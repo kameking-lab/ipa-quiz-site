@@ -1,0 +1,314 @@
+{
+  "question_id": "kanri-2021-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "管理費の滞納に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合、その専有部分の買受人である区分所有者が滞納管理費債務を承継し、当該滞納者は滞納管理費債務を免れる。"
+      },
+      {
+        "label_official": "2",
+        "text": "滞納者が破産手続開始の決定を受けた場合でも、その決定だけでは、当該滞納者は管理費の支払義務を免れるわけではない。"
+      },
+      {
+        "label_official": "3",
+        "text": "滞納者が死亡し、その相続人全員が相続放棄した場合には、いずれの相続人も滞納管理費債務を負わない。"
+      },
+      {
+        "label_official": "4",
+        "text": "管理規約に管理費について遅延損害金の定めがない場合でも、民法に定める法定利率によって遅延損害金を請求することができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "管理費の滞納について、最も不適切なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。管理費の滞納。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理費の滞納に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合、その専有部分の買受人である区分所有者が滞納管理費債務を承継し、当該滞納者は滞納管理費債務を免れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。滞納者が破産手続開始の決定を受けた場合でも、その決定だけでは、当該滞納者は管理費の支払義務を免れるわけではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。滞納者が死亡し、その相続人全員が相続放棄した場合には、いずれの相続人も滞納管理費債務を負わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。管理規約に管理費について遅延損害金の定めがない場合でも、民法に定める法定利率によって遅延損害金を請求することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管理費の滞納について、最も不適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう債務は、お金を返すなど、相手に対して果たすべき義務です。ここでいう専有部分は、住戸の内部など、区分所有者が単独で所有する部分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合、という内容でした。専有部分が売却されると、管理費の滞納分は特定承継人にも請求できる、区分所有法7、8条。売却した元の区分所有者の債務は、それだけでは消えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、滞納者が破産手続開始の決定を受けた場合でも、その決定だけでは、当該滞納者は管理費の支払義務を免れるわけではない、という内容でした。開始決定は破産手続を始める裁判で、従前の債務の免責には別に免責許可の決定が必要。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、滞納者が死亡し、その相続人全員が相続放棄した場合には、いずれの相続人も滞納管理費債務を負わない、という内容でした。相続放棄した者は初めから相続人にならなかったものと扱われるので、被相続人の管理費債務を相続しない、民法939条。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、管理規約に管理費について遅延損害金の定めがない場合でも、民法に定める法定利率によって遅延損害金を請求することができる、という内容でした。金銭債務の遅延損害金は、規約に定めがない場合も民法419条により法定利率で算定できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "売却した元の区分所有者の債務は、それだけでは消えない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合",
+      "error_span": "滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "滞納者が破産手続開始の決定を受けた場合でも、その決定だけでは、当該滞納者は管理費の支払義務を免れるわけではない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "滞納者が死亡し、その相続人全員が相続放棄した場合には、いずれの相続人も滞納管理費債務を負わない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "管理規約に管理費について遅延損害金の定めがない場合でも、民法に定める法定利率によって遅延損害金を請求することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(区分所有法7・8条)",
+      "meaning": "補足を区切って読む",
+      "reading": "区分所有法7・8条"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(民法939条)",
+      "meaning": "補足を区切って読む",
+      "reading": "民法939条"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "管理費の滞納の根拠",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20210401"
+    },
+    {
+      "claim": "管理費の滞納の根拠",
+      "source": "https://laws.e-gov.go.jp/law/337AC0000000069?occasion_date=20210401"
+    },
+    {
+      "claim": "管理費の滞納の根拠",
+      "source": "https://laws.e-gov.go.jp/law/416AC0000000075?occasion_date=20210401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.09",
+      "kind": "term_list",
+      "title": "管理費の滞納の用語",
+      "rows": [
+        [
+          "債務",
+          "お金を返すなど、相手に対して果たすべき義務です"
+        ],
+        [
+          "専有部分",
+          "住戸の内部など、区分所有者が単独で所有する部分です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q11.10",
+      "kind": "compare",
+      "title": "管理費の滞納",
+      "rows": [],
+      "error_span": "滞納者が、所有している専有部分を売却し、区分所有者でなくなった場合",
+      "caption": "専有部分が売却されると、管理費の滞納分は特定承継人にも請求できる(区分所有法"
+    }
+  ]
+}

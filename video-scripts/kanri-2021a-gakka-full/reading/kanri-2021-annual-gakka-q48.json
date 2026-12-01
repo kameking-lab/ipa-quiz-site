@@ -1,0 +1,305 @@
+{
+  "question_id": "kanri-2021-annual-gakka-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "管理業務主任者及び管理業務主任者証に関する次の記述のうち、マンション管理適正化法によれば、適切なものはいくつあるか。\nア　管理業務主任者証の有効期間は、5年である。\nイ　管理業務主任者が、管理業務主任者証がその効力を失ったにもかかわらず、速やかに、管理業務主任者証を国土交通大臣に返納しない場合は、10万円以下の過料に処せられる。\nウ　管理業務主任者証の有効期間は、申請により更新することができる。\nエ　管理業務主任者が、管理業務主任者として行う事務に関し、不正又は著しく不当な行為をし、その情状が特に重いときは、国土交通大臣は、当該管理業務主任者の登録を取り消さなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "四つ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "マンション管理適正化法について、適切なものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。管理業務主任者及び管理業務主任者証。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理業務主任者及び管理業務主任者証に関する次の記述のうち、マンション管理適正化法によれば、適切なものはいくつあるか。記述ア、 管理業務主任者証の有効期間は、5年である。記述イ、 管理業務主任者が、管理業務主任者証がその効力を失ったにもかかわらず、速やかに、管理業務主任者証を国土交通大臣に返納しない場合は、10万円以下の過料に処せられる。記述ウ、 管理業務主任者証の有効期間は、申請により更新することができる。記述エ、 管理業務主任者が、管理業務主任者として行う事務に関し、不正又は著しく不当な行為をし、その情状が特に重いときは、国土交通大臣は、当該管理業務主任者の登録を取り消さなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。四つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンション管理適正化法について、適切なものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。四つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、四つ、という内容でした。四つ。アの5年、イの10万円以下の過料、ウの申請による更新、エの重い事案の取消しがすべて適切。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、一つ、という内容でした。一つではない。5年の有効期間だけでなく、失効した証の返納義務及び未返納への過料も規定されている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、二つ、という内容でした。二つではない。有効期間は申請によって更新できるため、ウも適切。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、三つ、という内容でした。三つではない。事務に関する不正等の情状が特に重いときは登録を取り消さなければならず、エも適切。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "アの5年、イの10万円以下の過料、ウの申請による更新、エの重い事案の取消しがすべて適切。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一つ",
+      "error_span": "一つ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二つ",
+      "error_span": "二つ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q48.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": "三つ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "四つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "記述ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "記述のラベル",
+      "reading": "記述ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "記述のラベル",
+      "reading": "記述エ"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "管理業務主任者及び管理業務主任者証の根拠",
+      "source": "https://laws.e-gov.go.jp/law/412AC1000000149?occasion_date=20210401"
+    },
+    {
+      "claim": "管理業務主任者及び管理業務主任者証の根拠",
+      "source": "https://laws.e-gov.go.jp/law/413M60000800110?occasion_date=20210401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48.09",
+      "kind": "compare",
+      "title": "管理業務主任者及び管理業務主任者証",
+      "rows": [
+        [
+          "記述のポイント",
+          "四つ"
+        ],
+        [
+          "判断の根拠",
+          "四つ。アの5年、イの10万円以下の過料、ウの申請による更新"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q48.10",
+      "kind": "compare",
+      "title": "管理業務主任者及び管理業務主任者証",
+      "rows": [],
+      "error_span": "一つ",
+      "caption": "一つではない。5年の有効期間だけでなく"
+    }
+  ]
+}

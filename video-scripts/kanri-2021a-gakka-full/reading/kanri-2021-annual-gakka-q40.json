@@ -1,0 +1,306 @@
+{
+  "question_id": "kanri-2021-annual-gakka-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "マンションの売買又は賃貸借に関する次の記述のうち、消費者契約法が適用されるものはいくつあるか。\nア　マンションの分譲業者が、マンションの一住戸を合同会社に、その従業員の個人居住用として使用することの明示を受けて売却する契約\nイ　宅地建物取引業者が、いわゆる「買取再販事業」として、既存のマンションを購入し、個人に居住用として売却する契約\nウ　個人が、マンションの賃貸業者から、1階の店舗部分を店舗用として賃借する契約\nエ　マンションの賃貸業者から、マンションの一住戸を個人の居住用として賃借する契約の場合に、その賃借人が個人の宅地建物取引業者であるとき",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "四つ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "マンションの売買又は賃貸借について、適用されるものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。マンションの売買又は賃貸借。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの売買又は賃貸借に関する次の記述のうち、消費者契約法が適用されるものはいくつあるか。記述ア、 マンションの分譲業者が、マンションの一住戸を合同会社に、その従業員の個人居住用として使用することの明示を受けて売却する契約。記述イ、 宅地建物取引業者が、いわゆる、買取再販事業、として、既存のマンションを購入し、個人に居住用として売却する契約。記述ウ、 個人が、マンションの賃貸業者から、1階の店舗部分を店舗用として賃借する契約。記述エ、 マンションの賃貸業者から、マンションの一住戸を個人の居住用として賃借する契約の場合に、その賃借人が個人の宅地建物取引業者であるとき。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。四つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンションの売買又は賃貸借について、適用されるものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。二つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、二つ、という内容でした。二つ。イ、エが事業者と消費者との契約。職業が宅建業者でも本人の住まいを借りる契約では消費者となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、一つ、という内容でした。一つではない。イの個人の居住用購入と、エの宅建業者本人による居住用賃借の双方が該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、三つ、という内容でした。三つではない。アの契約当事者は合同会社であり、入居する従業員の用途を理由に法人を消費者とは扱わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、四つ、という内容でした。四つではない。ウの個人にも店を営業するための賃借という事業目的があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "職業が宅建業者でも本人の住まいを借りる契約では消費者となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一つ",
+      "error_span": "一つ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q40.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "二つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q40.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": "三つ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q40.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "四つ",
+      "error_span": "四つ",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q40.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "記述ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "記述のラベル",
+      "reading": "記述ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "記述のラベル",
+      "reading": "記述エ"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マンションの売買又は賃貸借の根拠",
+      "source": "https://laws.e-gov.go.jp/law/412AC0000000061?occasion_date=20210401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q40.09",
+      "kind": "compare",
+      "title": "マンションの売買又は賃貸借",
+      "rows": [
+        [
+          "記述のポイント",
+          "二つ"
+        ],
+        [
+          "判断の根拠",
+          "二つ。イ・エが事業者と消費者との契約。職業が宅建業者でも本人の住まいを借りる契約では消費"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q40.10",
+      "kind": "compare",
+      "title": "マンションの売買又は賃貸借",
+      "rows": [],
+      "error_span": "一つ",
+      "caption": "一つではない。イの個人の居住用購入と"
+    }
+  ]
+}

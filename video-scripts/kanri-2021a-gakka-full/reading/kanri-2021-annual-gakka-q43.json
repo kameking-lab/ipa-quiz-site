@@ -1,0 +1,295 @@
+{
+  "question_id": "kanri-2021-annual-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r03.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "国土交通省が公表している分譲マンションの新規供給戸数及びストック戸数の推計に関する次の記述のうち、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている。"
+      },
+      {
+        "label_official": "2",
+        "text": "公表の対象となっている分譲マンションとは、中高層（3階建て以上）・分譲・共同建で、鉄筋コンクリート、鉄骨鉄筋コンクリート又は鉄骨造の住宅をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "令和元年末における分譲マンションストック総数に対して、平成27年の国勢調査による一世帯当たり平均人員をかけると、国民の約2割が分譲マンションに居住していることになる。"
+      },
+      {
+        "label_official": "4",
+        "text": "令和元年末現在の分譲マンションストック総数は、約500万戸である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "分譲マンションについて、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。分譲マンション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国土交通省が公表している分譲マンションの新規供給戸数及びストック戸数の推計に関する次の記述のうち、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。公表の対象となっている分譲マンションとは、中高層、3階建て以上、分譲、共同建で、鉄筋コンクリート、鉄骨鉄筋コンクリート又は鉄骨造の住宅をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和元年末における分譲マンションストック総数に対して、平成27年の国勢調査による一世帯当たり平均人員をかけると、国民の約2割が分譲マンションに居住していることになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。令和元年末現在の分譲マンションストック総数は、約500万戸である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分譲マンションについて、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。公表の対象となっている分譲マンションとは、中高層、3階建て以上、分譲、共同建で、鉄筋コンクリート。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、公表の対象となっている分譲マンションとは、中高層、3階建て以上、分譲、共同建で、鉄筋コンクリート、という内容でした。国土交通省の推計対象は、3階建て以上の分譲、共同建てで、構造は鉄筋コンクリート造、鉄骨鉄筋コンクリート造、鉄骨造のいずれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている、という内容でした。2019年末の資料では、築40年超は当時の分譲マンションストックの約3割には達していない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、国民の約2割が分譲マンションに居住していることになる、という内容でした。2019年末の住戸数に1世帯当たりの人員を掛けた居住者数の推計は、総人口の約1割台。約2割とはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、令和元年末現在の分譲マンションストック総数は、約500万戸である、という内容でした。2019年末のストックは600万戸台で、約500万戸という記述は過小です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "国土交通省の推計対象は、3階建て以上の分譲、共同建てで、構造は鉄筋コンクリート造、鉄骨鉄筋コンクリート造、鉄骨造のいずれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている",
+      "error_span": "築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "公表の対象となっている分譲マンションとは、中高層（3階建て以上）・分譲・共同建で、鉄筋コンクリート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "国民の約2割が分譲マンションに居住していることになる",
+      "error_span": "国民の約2割が分譲マンションに居住していることになる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q43.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "令和元年末現在の分譲マンションストック総数は、約500万戸である",
+      "error_span": "令和元年末現在の分譲マンションストック総数は、約500万戸である",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q43.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(3階建て以上)",
+      "meaning": "補足を区切って読む",
+      "reading": "3階建て以上"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "分譲マンションの根拠",
+      "source": "https://www.mlit.go.jp/page/content/001746948.pdf"
+    },
+    {
+      "claim": "分譲マンションの根拠",
+      "source": "https://www.mlit.go.jp/saiyojoho/introduction/pdf/r03gyoumu_total.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q43.09",
+      "kind": "compare",
+      "title": "分譲マンション",
+      "rows": [
+        [
+          "記述のポイント",
+          "公表の対象となっている分譲マンションとは、中高層(3階建て以上)・分譲・共同建で"
+        ],
+        [
+          "判断の根拠",
+          "国土交通省の推計対象は、3階建て以上の分譲・共同建てで、構造は鉄筋コンクリート造"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q43.10",
+      "kind": "compare",
+      "title": "分譲マンション",
+      "rows": [],
+      "error_span": "築40年超の分譲マンションの戸数は、令和元年末において、分譲マンションストック総数の約3割を占めている",
+      "caption": "2019年末の資料では、築40年超は当時の分譲マンションストックの約3割には"
+    }
+  ]
+}
