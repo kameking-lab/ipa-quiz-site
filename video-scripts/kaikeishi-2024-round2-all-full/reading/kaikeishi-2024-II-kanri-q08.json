@@ -1,0 +1,345 @@
+{
+  "question_id": "kaikeishi-2024-II-kanri-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/tantou_mondai_r06b/02.pdf",
+    "answer_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/r6shiken/tantougoukaku_r06-2/06.pdf"
+  },
+  "original": {
+    "prompt": "問題 8    当工場では原料aを工程の始点で投入して製品Aを量産しており,パーシャル・プラン\nによる標準原価計算制度を実施している。正常な状態の下では仕損は生じることなく,工\n程の終点で減損が発生し,良品に対する標準減損率は 2 % である。そして,直接労務費\nの差異については,賃率差異,労働歩留差異,労働能率差異に分割して把握している。次\nの〔資料〕に基づき,労働歩留差異として正しいものの番号を一つ選びなさい。なお,計算\n過程で端数が生じる場合,計算途中では四捨五入せず,最終数値の円未満を四捨五入する\nこと。( 7 点)\n〔資料〕\n1.標準賃率    1,500 円/時間\n2.製品Aの標準直接作業時間           1 時間/ kg\n3.当月の生産データ\n月初仕掛品              350 kg (加工費進捗度 60 %)\n当 月 投 入       1,650 kg\n合        計    2,000 kg\n減        損         50 kg\n月末仕掛品              450 kg (加工費進捗度 50 %)\n完    成   品    1,500 kg\n4.当月実際直接作業時間       1,560 時間",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16,500円(不利)"
+      },
+      {
+        "label_official": "2",
+        "text": "15,000円(不利)"
+      },
+      {
+        "label_official": "3",
+        "text": "30,000円(不利)"
+      },
+      {
+        "label_official": "4",
+        "text": "7,500円(有利)"
+      },
+      {
+        "label_official": "5",
+        "text": "22,500円(不利)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。減損と労働歩留差異。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "当工場では原料aを工程の始点で投入して製品Aを量産しており,パーシャル、プランによる標準原価計算制度を実施している。正常な状態の下では仕損は生じることなく,工程の終点で減損が発生し,良品に対する標準減損率は 2 パーセント である。そして,直接労務費の差異については,賃率差異,労働歩留差異,労働能率差異に分割して把握している。次の、資料、に基づき,労働歩留差異として正しいものの番号を一つ選びなさい。なお,計算過程で端数が生じる場合,計算途中では四捨五入せず,最終数値の円未満を四捨五入すること、 7 点、資料。1.標準賃率、1500 円毎時間。2.製品Aの標準直接作業時間、1 時間毎キログラム。3.当月の生産データ月初仕掛品、350キログラム 、加工費進捗度 60 パーセント。当 月 投 入、1650キログラム。合、計、2000キログラム。減、損、50キログラム。月末仕掛品、450キログラム 、加工費進捗度 50 パーセント。完、成、品、1500キログラム。4.当月実際直接作業時間、1560 時間。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "製品の標準原価と、当月の生産データを示す資料です。標準の減損と、実際の減損の量を比較します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。16500円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15000円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30000円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7500円、有利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。22500円、不利。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。30000円、不利。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "減損は、製造中に原料の量が減ることです。歩留差異は、標準より多く失われた分を費用に換算します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "完成品は1500キログラムです。標準として失う量は30キログラムで、実際は50キログラムでした。標準では1キログラムに1時間かけ、賃率は1時間1500円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、30000円、不利という内容でした。完成品1500キログラムに対して標準減損は30キログラム、実際減損は50キログラムなので、超過減損は20キログラム。標準時間1時間毎キログラムと標準賃率1500円毎時間を掛け、労働歩留差異は30000円の不利差異となる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、16500円、不利という内容でした。標準減損30キログラムと実績50キログラムの差は20キログラムである。16500円に対応する11キログラムにはならない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、15000円、不利という内容でした。15000円になるのは超過減損を10キログラムとした場合であり、当月の超過量は20キログラムである。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "17-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、7500円、有利という内容でした。実際減損は完成品に対する標準減損より多く、歩留まりへの影響は不利となる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "18-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、22500円、不利という内容でした。22500円は標準直接作業時間と実際作業時間を比較する差異の金額で、減損の超過量20キログラムの労働歩留差異は30000円である。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "19-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ここまでの計算から、30000円、不利、が当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16,500円(不利)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15,000円(不利)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "30,000円(不利)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7,500円(有利)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "22,500円(不利)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "18-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaikeishi/2024-II-kanri-p10.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "製品の標準原価と、当月の生産データを示す資料です。標準の減損と、実際の減損の量を比較します。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaikeishi/2024-II-kanri-p10.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "section_label": "管理会計論",
+  "visuals": [
+    {
+      "after_segment": [
+        "13-reason",
+        "14-reason",
+        "19-summary"
+      ],
+      "kind": "calc",
+      "title": "減損と労働歩留差異",
+      "rows": [
+        [
+          "標準を超えた減損",
+          "50－30＝20 kg"
+        ],
+        [
+          "時間に直す",
+          "20 kg × 1時間/kg＝20時間"
+        ],
+        [
+          "労働歩留差異",
+          "20時間 × 1,500円/時間＝30,000円の不利"
+        ]
+      ],
+      "pinned_numbers": [
+        "完成品 1,500 kg",
+        "標準減損 30 kg",
+        "実際減損 50 kg",
+        "1時間/kg",
+        "1,500円/時間"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "question_id": "kaikeishi-2024-II-kanri-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/tantou_mondai_r06b/02.pdf",
+    "answer_url": "https://www.fsa.go.jp/cpaaob/kouninkaikeishi-shiken/r6shiken/tantougoukaku_r06-2/06.pdf"
+  },
+  "original": {
+    "prompt": "問題 2    当工場における次に示す〔資料〕に基づき,当月の原価計算の結果と月次損益計算に関す\nる記述として最も適切なものの番号を一つ選びなさい。なお,原価差異については,月次\nで我が国の「原価計算基準」における原則的な処理を行っている。( 7 点)\n〔資料〕\n(単位:千円)\n主要材料期首有高           5,000       直接労務費当期発生額        32,500\n主要材料当期購入代価        42,500       減価償却費(製造関連)       12,500\n主要材料当期引取費用         2,500       工場電力料・水道料          6,000\n主要材料期末帳簿残高         7,500       その他の工場間接費          1,500\n主要材料期末実際残高         7,250       間接労務費当期発生額        18,750\n期首仕掛品有高            3,750       受取利息               1,250\n期末仕掛品有高            6,250       製造間接費予定配賦額        46,250\n期首製品有高            21,250       販売員給料              8,500\n期末製品有高            12,500       広告費                5,000\n減価償却費(本社関連)        8,750       その他の販売費            4,250\n社長の役員報酬            3,750       売上高              200,750\nその他の一般管理費            750        営業所長給料             1,500\n補助材料当期消費高          8,000       支払利息                 750",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "製造間接費実際発生額は 46,750千円であり,売上原価は 128,250千円である。"
+      },
+      {
+        "label_official": "2",
+        "text": "直接材料費は 42,500千円であり,販売費及び一般管理費の合計は 23,750千円で  ある。"
+      },
+      {
+        "label_official": "3",
+        "text": "営業利益は 40,750千円であり,製品製造原価は 118,750千円である。"
+      },
+      {
+        "label_official": "4",
+        "text": "売上総利益は 72,500千円であり,経常利益は 41,250千円である。"
+      },
+      {
+        "label_official": "5",
+        "text": "製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40,000千円である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問2。原価計算と月次損益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "当工場における次に示す、資料、に基づき,当月の原価計算の結果と月次損益計算に関する記述として最も適切なものの番号を一つ選びなさい。なお,原価差異については,月次で我が国の原価計算基準における原則的な処理を行っている、 7 点、資料、単位:千円。主要材料期首有高、5000、直接労務費当期発生額、32500。主要材料当期購入代価、42500、減価償却費、製造関連、12500。主要材料当期引取費用、2500、工場電力料、水道料、6000。主要材料期末帳簿残高、7500、その他の工場間接費、1500。主要材料期末実際残高、7250、間接労務費当期発生額、18750。期首仕掛品有高、3750、受取利息、1250。期末仕掛品有高、6250、製造間接費予定配賦額、46250。期首製品有高、21250、販売員給料、8500。期末製品有高、12500、広告費、5000。減価償却費、本社関連、8750、その他の販売費、4250。社長の役員報酬、3750、売上高、200750。その他の一般管理費、750、営業所長給料、1500。補助材料当期消費高、8000、支払利息、750。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "資料は左右2列の費用と金額の表です。材料と仕掛品の在庫、労務費や工場経費、販売費、売上高の順に照合します。金額は千円単位です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。製造間接費実際発生額は 46750千円であり,売上原価は 128250千円である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。直接材料費は 42500千円であり,販売費及び一般管理費の合計は 23750千円で ある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。営業利益は 40750千円であり,製品製造原価は 118750千円である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。売上総利益は 72500千円であり,経常利益は 41250千円である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40000千円である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40000千円である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "当月の製造費用を整理し、在庫の増減を反映すると、売った製品にかかった費用を求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "材料の期首5000千円、購入42500千円、引取費用2500千円、期末帳簿残高7500千円です。予定配賦は46250千円、売上高は200750千円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40000千円であるという内容でした。直接材料費は5000たす42500たす2500-7500イコール42500千円。帳簿と実地の差250千円を含めた実際の間接費は47000千円で、予定配賦額46250千円との差は750千円の不利差異となる。製品製造原価118750千円に製品在庫の減少8750千円と差異750千円を反映すると、売上原価は128250千円。売上高200750千円から売上原価と販管費32500千円を引くと営業利益は40000千円となる。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、製造間接費実際発生額は 46750千円であり,売上原価は 128250千円であるという内容でした。売上原価128250千円は合うが、実際の間接費には材料の棚卸減耗250千円も含めるので47000千円になる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "16-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、直接材料費は 42500千円であり,販売費及び一般管理費の合計は 23750千円で あるという内容でした。直接材料費42500千円は合うが、販管費は本社減価償却費8750千円も含め32500千円となる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "17-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、営業利益は 40750千円であり,製品製造原価は 118750千円であるという内容でした。製品製造原価118750千円は合うが、営業利益は不利差異750千円を売上原価に賦課した後の40000千円となる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "18-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、売上総利益は 72500千円であり,経常利益は 41250千円であるという内容でした。売上総利益は72500千円だが、営業利益40000千円に受取利息1250千円を加えて支払利息750千円を引くと経常利益は40500千円となる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "19-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ここまでの計算から、製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40000千円である。が当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "製造間接費実際発生額は 46,750千円であり,売上原価は 128,250千円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "直接材料費は 42,500千円であり,販売費及び一般管理費の合計は 23,750千円で  ある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "営業利益は 40,750千円であり,製品製造原価は 118,750千円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "売上総利益は 72,500千円であり,経常利益は 41,250千円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "18-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "製造間接費配賦差異は 750千円の不利差異であり,営業利益は 40,000千円である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaikeishi/2024-II-kanri-p03.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "資料は左右2列の費用と金額の表です。材料と仕掛品の在庫、労務費や工場経費、販売費、売上高の順に照合します。金額は千円単位です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kaikeishi/2024-II-kanri-p03.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    }
+  ],
+  "section_label": "管理会計論",
+  "visuals": [
+    {
+      "after_segment": [
+        "13-reason",
+        "14-reason",
+        "19-summary"
+      ],
+      "kind": "calc",
+      "title": "原価計算と月次損益",
+      "rows": [
+        [
+          "直接材料費",
+          "5,000＋42,500＋2,500－7,500＝42,500千円"
+        ],
+        [
+          "配賦差異",
+          "47,000－46,250＝750千円の不利"
+        ],
+        [
+          "売上原価",
+          "118,750＋8,750＋750＝128,250千円"
+        ],
+        [
+          "営業利益",
+          "200,750－128,250－32,500＝40,000千円"
+        ]
+      ],
+      "pinned_numbers": [
+        "期首材料 5,000千円",
+        "購入 42,500千円",
+        "期末帳簿 7,500千円",
+        "予定配賦 46,250千円",
+        "売上 200,750千円"
+      ],
+      "progressive": true
+    }
+  ]
+}
