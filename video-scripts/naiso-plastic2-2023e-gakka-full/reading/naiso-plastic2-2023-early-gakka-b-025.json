@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。青です。",
+      "say": "正解はハ。有彩色は青です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "青は色相を持つ有彩色です。",
+      "say": "ハの青は、赤や緑とは違う色合いを持っています。その色合いを色相といいます。白から灰色を経て黒に至る色は、明るさが違い、色相はありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、白は無彩色です。",
+      "say": "イの白は明るさが高い無彩色です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、灰色は無彩色です。",
+      "say": "ロの灰色は、白と黒の間の明るさを持つ無彩色です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、黒は無彩色です。",
+      "say": "ニの黒は明るさが低い無彩色です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "色相がある色は有彩色で、白、灰色、黒は無彩色です。",
+      "say": "色相のある青などが有彩色で、白、灰色、黒は無彩色です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,8 +175,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "青",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,6 +186,23 @@
       "error_span": "黒",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "色相があるかで分ける",
+      "rows": [
+        [
+          "有彩色",
+          "青など色合いがある"
+        ],
+        [
+          "無彩色",
+          "白・灰色・黒で明るさだけが違う"
+        ]
+      ]
     }
   ]
 }

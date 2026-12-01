@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鋼板下地に直接使用できる。",
+      "say": "正解はニ。ゴム系ラテックス形接着剤を鋼板に直接使う説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -118,7 +118,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鋼板下地に直接使用できるとする組合せが適切ではありません。下地への適合を確認します。",
+      "say": "ニは、ゴム系ラテックス形を鋼板下地にそのまま使えるとしています。この接着剤は、ゴムの細かい粒が水に混ざったものです。床の下地がどの材質かを確かめ、その下地に適した接着剤を使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、この設問では、ゴム系ラテックス形の特徴として適切な記述です。",
+      "say": "イは引火性や毒性がないという説明です。設問では、揮発する有機溶剤を主に使わない水系の特徴を指しています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、下地の湿気によって接着強度が低下するという説明は適切です。",
+      "say": "ロは、下地の湿気が接着を弱めるという内容です。水分の多い下地では接着剤の水分も抜けにくくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、5度シー以上が望ましいという施工温度の説明は適切です。",
+      "say": "ハは、五度以上の施工が望ましいという内容です。低温だと乾きが遅れ、接着が進みにくくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接着剤は、施工温度と湿気だけでなく、下地の種類に合うものを選びます。",
+      "say": "接着強度を保つには、下地の材質、乾き具合、施工温度を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,24 +162,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "引火性や毒性がない。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "下地に湿気があると、接着強度が低下する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "施工するときの温度は、5℃以上が望ましい。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "鋼板下地に直接使用できる。",
       "error_span": "鋼板下地に直接使用できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -196,6 +196,27 @@
       "literal": "℃",
       "meaning": "セルシウス温度",
       "reading": "度シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ゴム系ラテックス形の施工条件",
+      "rows": [
+        [
+          "下地の湿気",
+          "接着強度を下げる"
+        ],
+        [
+          "施工温度",
+          "5℃以上が望ましい"
+        ],
+        [
+          "鋼板",
+          "直接施工には適さない"
+        ]
+      ]
     }
   ]
 }

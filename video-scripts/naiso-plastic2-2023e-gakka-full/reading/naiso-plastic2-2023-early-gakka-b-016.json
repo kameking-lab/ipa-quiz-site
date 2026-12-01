@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。30パーセントです。",
+      "say": "正解はハ。コンポジションビニル床タイルは、バインダーが三十パーセント未満です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "コンポジションビニル床タイルは、バインダー含有率30パーセント未満という区分です。",
+      "say": "ハの三十パーセントは、材料をつなぎ止めるバインダーの割合の境目です。日本産業規格では、その割合が三十パーセント未満ならコンポジションに分類します。未満なので、三十パーセントちょうどは入りません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンポジションビニル床タイルは、バインダー含有率の境界で分類されます。",
+      "say": "コンポジションの判定では、材料をつなぐ成分の割合が三十パーセント未満か確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,8 +172,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "30",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -195,6 +195,23 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "コンポジションビニル床タイル",
+      "rows": [
+        [
+          "バインダー",
+          "材料をつなぎ止める成分"
+        ],
+        [
+          "規格の区分",
+          "30%未満"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。リノリウムです。",
+      "say": "正解はハ。有機質系の床材はリノリウムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "リノリウムがこの中では有機質系の床材です。",
+      "say": "ハのリノリウムは、植物から取るあまに油などを使って作る床材です。このような原料を使うため、有機質系に分類されます。石や土を主な原料とする材料は無機質系です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、テラゾブロックは無機質系の床材です。",
+      "say": "イのテラゾブロックは、細かい石などを固める無機質系の床材です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、クリンカータイルは焼成した無機質系の床材です。",
+      "say": "ロのクリンカータイルは、土などの原料を高温で焼いて固めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、れんがは無機質系の材料です。",
+      "say": "ニのれんがも、粘土などを成形して焼く無機質系の材料です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リノリウムと、焼き物や鉱物を主体にした床材は、材料の系統が異なります。",
+      "say": "床材の有機質と無機質は、主な原料を見て判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,8 +175,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "リノリウム",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "れんが",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "床材のおもな原料",
+      "rows": [
+        [
+          "リノリウム",
+          "植物由来の油など"
+        ],
+        [
+          "テラゾブロック",
+          "石やセメントなど"
+        ],
+        [
+          "クリンカータイル・れんが",
+          "焼き固めた土系の原料"
+        ]
+      ]
     }
   ]
 }

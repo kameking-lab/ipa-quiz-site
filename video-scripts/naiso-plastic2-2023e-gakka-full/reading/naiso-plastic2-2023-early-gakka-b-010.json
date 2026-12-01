@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。75度です。",
+      "say": "正解はハ。脚立の脚と床の角度は七十五度以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則では、脚と水平面との角度は七十五度以下です。折りたたみ式の脚立には、その角度を確実に保つ金具なども必要です。",
+      "say": "ハの七十五度は、脚と水平な床が作る角度の上限です。脚が垂直に近づき過ぎないよう、開き具合を決めています。折りたたみ式には、その角度を保つ金具などが必要です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脚立では、脚と水平面の角度の上限と、折りたたみ式の角度保持がポイントです。",
+      "say": "脚立では、床から脚の角度を測り、開いた状態を金具で保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "75",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -186,6 +186,23 @@
     {
       "claim": "労働安全衛生規則第五百二十八条の脚立の水平面との角度の上限は七十五度",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "脚立の角度",
+      "rows": [
+        [
+          "上限",
+          "水平面から75度"
+        ],
+        [
+          "折りたたみ式",
+          "角度を確実に保つ金具など"
+        ]
+      ]
     }
   ]
 }

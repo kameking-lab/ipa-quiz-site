@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。フローリングです。",
+      "say": "正解はイ。選択肢の中で耐水材料に当てはまらないのはフローリングです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この四つではフローリングが耐水材料に該当しません。",
+      "say": "イのフローリングは、木を使った床の仕上げ材です。木は水を吸って膨らむことがあります。建築基準法関係法令で耐水材料の例に挙がるのは、石やコンクリート、ガラスなどです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、石は設問でいう耐水材料に含まれます。",
+      "say": "ロの石は、法令の耐水材料に挙げられています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、コンクリートは設問でいう耐水材料に含まれます。",
+      "say": "ハのコンクリートも、法令が挙げる耐水材料です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ガラスは設問でいう耐水材料に含まれます。",
+      "say": "ニのガラスは、水に耐える材料として法令に挙げられています。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐水材料として扱う範囲は、建築基準法関係法令の定義で確認します。",
+      "say": "耐水材料かは、法令で挙げる材料の種類で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,14 +160,14 @@
       "verdict": "correct",
       "judgement_span": "フローリング",
       "error_span": "フローリング",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "石",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "コンクリート",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,7 +183,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ガラス",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -192,6 +192,23 @@
     {
       "claim": "建築基準法施行令第一条の耐水材料の定義には石、コンクリート、ガラスが挙がる",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "耐水材料と設問の材料",
+      "rows": [
+        [
+          "耐水材料の例",
+          "石・コンクリート・ガラス"
+        ],
+        [
+          "設問のフローリング",
+          "該当しない"
+        ]
+      ]
     }
   ]
 }

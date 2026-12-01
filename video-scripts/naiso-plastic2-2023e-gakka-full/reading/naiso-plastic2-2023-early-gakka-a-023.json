@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。コンパス方式は、輪郭を写し取ってから切る方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "コンパス方式は寸法や輪郭を写して切断線をけがく方法です。対象物に押し付けたまま直接裁断する説明とは異なります。",
+      "say": "コンパス方式では、二つの脚の間隔を保てる道具で、壁などの輪郭を床シートへ移します。先に切る線ができるので、その線に沿って裁断します。対象物へ押し付けたまま切る方式という説明は誤りです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンパス方式では、対象物の輪郭を床シートに写してから裁断します。",
+      "say": "コンパス方式では、線を写す作業と、その線を切る作業を順に行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "床シートの裁断において、コンパス方式とは、床シートを施工する対象物に押し付けて直接裁断する方式をいう。",
-      "error_span": "床シートの裁断において、コンパス方式とは、床シートを施工する対象物に押し付けて直接裁断する方式をいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "床シートの裁断において、コンパス方式とは、床シートを施工する対象物に押し付けて直接裁断する方式をいう。",
-      "error_span": "",
+      "error_span": "床シートの裁断において、コンパス方式とは、床シートを施工する対象物に押し付けて直接裁断する方式をいう。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "コンパス方式の作業順",
+      "rows": [
+        [
+          "型取り",
+          "対象物の輪郭をシートへ移す"
+        ],
+        [
+          "裁断",
+          "シートに写した線に沿って切る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

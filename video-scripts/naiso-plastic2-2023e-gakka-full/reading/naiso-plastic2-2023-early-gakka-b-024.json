@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。樹脂ワックスは、水性ワックスよりも耐久性があり、床材を保護する性能が高い。",
+      "say": "正解はハ。樹脂ワックスは水性ワックスより耐久性と保護性能が高いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この設問では、樹脂ワックスの耐久性と床材保護性能についての説明が適切です。",
+      "say": "ハの樹脂ワックスは、乾くと樹脂の膜が表面を覆います。歩くときの摩擦などを膜が受けるので、床材を守れます。この設問で比べる水性ワックスより、その膜が長持ちします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、施工が終わってすぐに塗るとする説明は適切ではありません。接着剤の状態なども確認します。",
+      "say": "イは、プラスチック系床に施工直後から塗るという内容です。接着剤が落ち着くまでの時間などを確認してから保護します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、木質系床用の油性ワックスをプラスチック系床にも適するとする説明は誤りです。",
+      "say": "ロの木質床用油性ワックスは、木質用に作られています。プラスチック系の床は、その床に合う製品を使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、リノリウム床材への適合を無条件に述べたこの説明は、この設問では適切ではありません。",
+      "say": "ニは、リノリウムに樹脂ワックスが適するという内容です。リノリウムの場合は床材に適合する仕上げ剤を選ぶ必要があります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ワックスは床材の種類と、必要な耐久性に応じて選びます。",
+      "say": "ワックスは膜の強さだけで決めず、使う床材への適合も見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,8 +175,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "樹脂ワックスは、水性ワックスよりも耐久性があり、床材を保護する性能が高い。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "樹脂ワックスは、リノリウム床材のメンテナンスに適している。",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "床用ワックスの選び方",
+      "rows": [
+        [
+          "樹脂ワックス",
+          "乾いた膜で表面を保護"
+        ],
+        [
+          "施工直後",
+          "接着剤などの状態を確かめる"
+        ],
+        [
+          "床材の種類",
+          "適合する製品を選ぶ"
+        ]
+      ]
     }
   ]
 }

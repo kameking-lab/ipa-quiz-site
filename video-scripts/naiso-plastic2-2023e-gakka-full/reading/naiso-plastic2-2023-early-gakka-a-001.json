@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。フリーアクセスフロアには、床下に空間があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "フリーアクセスフロアは床下に空間を設ける床です。スラブに仕上げ材を直接張る説明とは異なり、床下の配線などに対応します。",
+      "say": "仕上げ材を床スラブに直張りすると、その下に空間はできません。フリーアクセスフロアは床の板を少し上げ、下に電線などを通せるようにします。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フリーアクセスフロアは、床下に配線などを通せる空間をつくります。",
+      "say": "床の下に配線などを出し入れできる空間があるかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "フリーアクセスフロアは、床スラブに床仕上げ材を直張りした床である。",
-      "error_span": "フリーアクセスフロアは、床スラブに床仕上げ材を直張りした床である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "フリーアクセスフロアは、床スラブに床仕上げ材を直張りした床である。",
-      "error_span": "",
+      "error_span": "フリーアクセスフロアは、床スラブに床仕上げ材を直張りした床である。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,23 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "床の仕上げと配線",
+      "rows": [
+        [
+          "直張り",
+          "床スラブに直接張る"
+        ],
+        [
+          "フリーアクセスフロア",
+          "床下に配線の空間"
+        ]
+      ]
     }
   ]
 }

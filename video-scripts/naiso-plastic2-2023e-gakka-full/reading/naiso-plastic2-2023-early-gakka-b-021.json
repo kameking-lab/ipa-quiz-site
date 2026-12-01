@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。コンクリートは、水の使用を多くして流動性を良くした方が、ひび割れの発生が少ない。",
+      "say": "正解はニ。水を増やせばひび割れが減るという説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "流動性が高いことと、ひび割れが少ないことは別です。水を増やすと乾燥時の収縮が大きくなり、ひび割れが生じやすくなることがあります。",
+      "say": "ニは、水を多くすると流れやすくなり、ひび割れも減るという内容です。水の多いコンクリートは、乾くときに縮みやすくなります。周りに引き止められて縮めないと、ひびが入りやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、アルカリ性と中性化に関する説明は適切です。",
+      "say": "イは、コンクリートがアルカリ性で鉄筋を守るという内容です。時間がたつと、空気中の二酸化炭素などでアルカリ性が弱まります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、スランプ試験はコンクリートの軟らかさを調べる試験です。",
+      "say": "ロのスランプ試験では、型を外した直後にコンクリートがどれだけ沈むかで、軟らかさを調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、セメントは水和反応によって硬化するため、適切な説明です。",
+      "say": "ハの水和反応は、水とセメントが反応することです。反応してできた物質がつながり、固まります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水の量を変えると、施工時の流動性だけでなく、硬化後の性質にも影響します。",
+      "say": "練ったときの流れやすさと、乾いて固まるときの縮みは、別に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,15 +159,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "コンクリートは、アルカリ性で鉄筋の錆を防止しているが、経年変化で徐々に中性化する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スランプ試験とは、コンクリートの軟度を測定する試験をいう。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,8 +175,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "セメントに水を加えると、水和反応が起こり硬化する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -186,6 +186,28 @@
       "error_span": "コンクリートは、水の使用を多くして流動性を良くした方が、ひび割れの発生が少ない。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "水が多いときの乾燥ひび割れ",
+      "rows": [
+        [
+          "水を多くする",
+          "練った状態では流れやすい"
+        ],
+        [
+          "乾燥する",
+          "縮む量が増えやすい"
+        ],
+        [
+          "周りに拘束される",
+          "ひび割れにつながる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

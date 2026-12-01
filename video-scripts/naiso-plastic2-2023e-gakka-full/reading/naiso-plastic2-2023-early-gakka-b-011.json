@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。20センチメートルです。",
+      "say": "正解はニ。足場板を重ねる長さは二十センチメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "支点上で重ね、重ね長さは20センチメートル以上とする条件です。",
+      "say": "ニの二十センチメートルは、足場板どうしが重なる長さの下限です。板の端を長手方向に重ねるときは、板を支えている位置の上で重ねます。足が載る面を安定させるため、重ねる位置と長さの両方を守ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "足場板を長手方向に重ねるときは、支点上の継ぎ目に必要な長さを確保します。",
+      "say": "足場板は、支点で重ね、重なりを二十センチメートル以上にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,8 +180,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "20",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -196,6 +196,23 @@
       "literal": "cm",
       "meaning": "長さ",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "足場板の重ね方",
+      "rows": [
+        [
+          "重ねる位置",
+          "支点の上"
+        ],
+        [
+          "重ねる長さ",
+          "20 cm以上"
+        ]
+      ]
     }
   ]
 }

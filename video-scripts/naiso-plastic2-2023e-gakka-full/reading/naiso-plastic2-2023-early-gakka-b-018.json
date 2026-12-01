@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。木質です。",
+      "say": "正解はイ。フローリングブロックは木質系床材です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "フローリングブロックは木質系床材です。",
+      "say": "イの木質とは、木を主な原料にした材料です。フローリングブロックは、小さな板を組み合わせてブロック状にした床材です。ブロックという語は形を表していて、材料は木です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、名称にブロックが含まれても、セメント系とは限りません。",
+      "say": "ロのセメントは、モルタルなどで砂や石を固める材料です。この床材の主材は木です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、フローリングブロックは石材系の床材ではありません。",
+      "say": "ハの石材は、大理石などを切って作る床の材料です。木の板を組むフローリングブロックとは原料が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、フローリングブロックは金属系の床材ではありません。",
+      "say": "ニの金属は、金属板などから作る床材です。設問のブロックは木の部材で組みます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フローリングブロックは、木材を用いた床材の一種です。",
+      "say": "フローリングブロックは、小さな木の板を組み合わせた床材です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,8 +173,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "木質",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "セメント",
       "error_span": "セメント",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "石材",
       "error_span": "石材",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "金属",
       "error_span": "金属",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ]

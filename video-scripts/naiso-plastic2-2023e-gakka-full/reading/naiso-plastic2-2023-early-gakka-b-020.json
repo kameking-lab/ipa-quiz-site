@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エッジトリマーです。",
+      "say": "正解はイ。床シートの端を切り整えるのはエッジトリマーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エッジトリマーは床シートの端部を切り整えるための工具です。",
+      "say": "イのエッジトリマーは、床シートの縁を切って整える道具です。エッジは端、トリマーは切り整える道具という意味です。切る場所と道具の名前が対応しています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、この設問の床シート端部を整える用途の正答ではありません。",
+      "say": "ロのストリップカッターは、材料を細長い帯に切り出す道具です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、ニーキッカーはカーペットを張る工具で、シート端部の切断用ではありません。",
+      "say": "ハのニーキッカーは、膝で押してカーペットを端へ張る道具です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ステアツールは、この設問の床シート端部を切り整える工具ではありません。",
+      "say": "ニのステアツールは、階段などでカーペットを角や端に押し込む道具です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エッジトリマーは、床シートのふちを整える工具です。",
+      "say": "床シートの縁の仕上げには、縁を切るためのエッジトリマーを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "エッジトリマー",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "ステアツール",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "切ったり張ったりする道具",
+      "rows": [
+        [
+          "エッジトリマー",
+          "シートの縁を整える"
+        ],
+        [
+          "ストリップカッター",
+          "帯状に切る"
+        ],
+        [
+          "ニーキッカー",
+          "カーペットを張る"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。置敷き方式です。",
+      "say": "正解はニ。高さ調節がなく、一番低くできるのは置敷き方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "置敷き方式が高さ調節を持たず、最も低くできる方式です。",
+      "say": "ニの置敷き方式では、専用のパネルを下地に置いて敷き並べます。高い脚を付けず、高さを調整する仕組みもないため、床の上がり幅を小さくできます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、根太方式は、この設問の高さ調節がない方式ではありません。",
+      "say": "イの根太方式は、根太という細長い支えの上にパネルをのせます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、独立した脚で支持する方式は、この設問の最も低くできる方式ではありません。",
+      "say": "ロの共通独立脚方式では、床から立てた脚の上で隣り合うパネルの角を支えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、脚付きパネル方式は、この設問の正答ではありません。",
+      "say": "ハの脚付きパネル方式では、パネル自体に付いた脚で下に空間を作ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "置敷き方式では、高さ調節の機構がない分、床を低く納められます。",
+      "say": "配線用の床で高さを一番抑えるなら、パネルの置敷き方式を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,8 +186,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "置敷き方式",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -196,6 +196,23 @@
       "literal": "JASS",
       "meaning": "原文の英字・型式・変数",
       "reading": "ジェーエーエスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "フリーアクセスフロアの支え方",
+      "rows": [
+        [
+          "置敷き",
+          "下地に置いて床を低くできる"
+        ],
+        [
+          "根太・脚方式",
+          "支えの上にパネルをのせる"
+        ]
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。両開きとびらです。",
+      "say": "正解はニ。二枚が弧を描いて開く両開きとびらです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "二枚の戸がそれぞれ弧を描いて開く図は両開きとびらです。",
+      "say": "ニの両開きとびらは、二枚の戸が別々の軸を中心に回って開きます。記号には、その戸が動く道を示す弧が二つあります。戸が横へ滑る場合とは、動きの描き方が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、窓を表す記号ではありません。",
+      "say": "イの回転窓では、開く部材が窓です。二枚のとびらがそれぞれ回る表示とは対象が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、左右に滑らせる戸の表示とは異なります。",
+      "say": "ロの引違い戸は、戸を回さず横に滑らせるので、開く道を弧で描きません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、開き方を特定しない出入口一般の表示ではありません。",
+      "say": "ハの出入口一般は、入口であることを表すもので、二枚の戸の開き方まで指定しません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開き戸を平面に描くときの弧は、戸が回って開く範囲を示します。",
+      "say": "弧の数と支点を見ると、戸がどのように開くかが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "回転窓",
       "error_span": "回転窓",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -207,8 +207,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "両開きとびら",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -225,5 +225,25 @@
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "戸の開き方と平面記号",
+      "rows": [
+        [
+          "両開きとびら",
+          "2枚がそれぞれの支点で回る"
+        ],
+        [
+          "引違い戸",
+          "戸が横へすれ違う"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-plastic2/naiso-plastic2-2023-early-032.png"
   ]
 }

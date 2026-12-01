@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。壁に囲まれた建物の下を、一枚の広い底板が支える基礎です。",
+      "say": "正解はニ。建物の下全体を板で支える、ニがべた基礎です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "べた基礎は建物の下を広い底板で支え、重さを面で地盤へ伝えます。",
+      "say": "ニは、建物の底に広いコンクリートの板を置いた形です。べた基礎は、この板で建物の重さを地面の広い範囲へ伝えます。柱ごとに土台を置く形や、帯状の土台とは支える範囲が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、柱一本ごとに台を設ける独立基礎です。",
+      "say": "イは柱ごとに別の台を置く形で、独立基礎です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、壁などを連続した帯で支える布基礎です。",
+      "say": "ロは壁などの下に細長い台をつなげる形で、布基礎です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、この図では二本の柱を一つの台で支えています。",
+      "say": "ハは二本の柱を共通の台で受けており、台の範囲は一部の柱の下に限られます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "べた基礎は、柱の直下や壁の下だけでなく、建物の下を面で支えます。",
+      "say": "べた基礎は、建物の下を広い面で支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -213,8 +213,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "図ニ",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -224,5 +224,29 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "基礎が地面に接する範囲",
+      "rows": [
+        [
+          "独立基礎",
+          "柱ごとの台"
+        ],
+        [
+          "布基礎",
+          "壁などに沿う帯"
+        ],
+        [
+          "べた基礎",
+          "建物の下の広い面"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-plastic2/naiso-plastic2-2023-early-030.png"
   ]
 }

@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。入母屋です。",
+      "say": "正解はイ。上が切妻、下が寄棟の形は入母屋です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "上部の切妻形状と下部の寄棟形状を組み合わせた入母屋です。",
+      "say": "イの入母屋は、上に山形の端があり、下では四方に屋根面が傾きます。上半分を横から見ると、切妻屋根のような三角の壁が残ります。下半分の形も合わせて名前を決めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、二面だけの単純な切妻屋根とは形状が異なります。",
+      "say": "ロの切妻は二つの屋根面が傾く形で、端が三角形の壁になります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、一つの頂点に集まる方形屋根とは異なります。",
+      "say": "ハの方形は、屋根面が頂点に集まり、屋根全体がピラミッドのようになります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、図は寄棟だけで構成した屋根とは異なります。",
+      "say": "ニの寄棟は屋根の四方に傾斜面を持ち、端にも屋根面があります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入母屋は、上部に切妻の形、下部に軒へ下る屋根面を持ちます。",
+      "say": "入母屋は、切妻と寄棟の特徴を上下に組み合わせた屋根です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "入母屋",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -216,5 +216,33 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "屋根の端と屋根面",
+      "rows": [
+        [
+          "入母屋",
+          "上は切妻、下は4方向に傾く"
+        ],
+        [
+          "切妻",
+          "2面に傾く"
+        ],
+        [
+          "方形",
+          "面が頂点に集まる"
+        ],
+        [
+          "寄棟",
+          "4方向に傾く"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-plastic2/naiso-plastic2-2023-early-029.png"
   ]
 }

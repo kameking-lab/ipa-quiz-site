@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。片落し方式です。",
+      "say": "正解はロ。上の端を定規代わりにして下を切るのは片落し方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "上のシートの端を定規として下を切るのが片落し方式です。",
+      "say": "ロの片落し方式では、先に上のシートの端を合わせる線として使います。その端に刃を沿わせ、重なった下の一枚だけを切ります。継ぎ目の位置を上下でそろえられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、落し込み方式は、下のシートを基準に上のシートをけがく方式です。",
+      "say": "イの落し込み方式では、下のシートの端から、上のシートに切る位置を写します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、この設問の上下のシートの使い方に対応する方式ではありません。",
+      "say": "ハの両落し方式では、継ぎ目の両側の端を処理して合わせます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、上下を一緒に切る重ね切り方式とは、切る対象が異なります。",
+      "say": "ニの重ね切り方式は、上下のシートを重ね、同じ位置でまとめて切ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "片落し方式では、上の床シートの端をガイドにして下のシートを切ります。",
+      "say": "片落し方式では、ガイドにするのが上、切るのが下のシートです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,8 +167,8 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "片落し方式",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "重ね切り方式",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "床シートの裁断方式",
+      "rows": [
+        [
+          "片落し",
+          "上の端に沿って下を切る"
+        ],
+        [
+          "落し込み",
+          "下の端から上に位置を写す"
+        ],
+        [
+          "重ね切り",
+          "上下を同時に切る"
+        ]
+      ]
     }
   ]
 }

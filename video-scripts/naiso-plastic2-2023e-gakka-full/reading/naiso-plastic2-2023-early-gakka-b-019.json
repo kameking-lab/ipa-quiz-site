@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。スクライバーです。",
+      "say": "正解はロ。壁の輪郭を床シートに写す道具はスクライバーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "スクライバーで壁の輪郭を写し取り、床シートにけがきます。",
+      "say": "ロのスクライバーは、壁に沿って動かしながら、形をシートへ線で写す工具です。けがきとは、切る場所の目印を付けることです。壁際の曲がりや出っ張りに、シートを合わせやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、かんなは切削する工具で、壁に沿わせてけがくための工具ではありません。",
+      "say": "イのかんなは、材料の表面を薄く削って形を整える道具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、たち包丁は切断用で、型取りのための工具ではありません。",
+      "say": "ハのたち包丁は、床シートを切るための刃物です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、カッターナイフは切断用で、壁の輪郭を写す工具ではありません。",
+      "say": "ニのカッターナイフも、写し取った線に沿って材料を切る工具です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "けがきには、壁の輪郭を床シートへ移せる工具を使います。",
+      "say": "床シートの型取りは、スクライバーで輪郭を写してから切ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,8 +169,8 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "スクライバー",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -188,6 +188,24 @@
       "error_span": "カッターナイフ",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "壁に合わせて床シートを切る",
+      "rows": [
+        [
+          "けがき",
+          "スクライバーで輪郭を写す"
+        ],
+        [
+          "切断",
+          "包丁やナイフで線に沿って切る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。シートを動かしにくい場所では、ディバイダで寸法を写せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディバイダは壁や柱際の寸法を写し取る用途に使います。床シートを動かしにくいときも、対象との位置関係を測ってけがきに反映できます。",
+      "say": "ディバイダは、二本の脚の間隔を保てる道具です。片方の脚を壁際に当て、もう片方で離れた位置に目印を付けられます。シートを大きく動かさず、壁や柱の形を写せます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディバイダの両脚で壁や柱からの距離を取り、床シートへ写します。",
+      "say": "ディバイダで間隔を一定に保つと、切る位置をシートに移せます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "ディバイダは、床シートを動かすことが困難な時の壁や柱際の採寸などに使用する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "ディバイダは、床シートを動かすことが困難な時の壁や柱際の採寸などに使用する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "壁際の寸法を写す",
+      "rows": [
+        [
+          "壁側の脚",
+          "壁の輪郭に沿わせる"
+        ],
+        [
+          "もう片方の脚",
+          "同じ間隔でシートに印を付ける"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

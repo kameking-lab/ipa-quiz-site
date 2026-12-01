@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。両面接着工法は、厚く硬いゴムタイルやコルクタイルに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "両面接着工法は、床材側と下地側の両方に接着剤を塗る方法です。厚く硬いゴムタイルやコルクタイルなどの張付けに使います。",
+      "say": "両面接着では、床タイルの裏と床下地の両方に接着剤を塗ります。厚く硬いゴムタイルなどを、下地にしっかり張るための工法です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両面接着工法では、下地と床材の両方に接着剤を塗ります。",
+      "say": "両面という名前は、塗る面が下地とタイル裏の両方であることを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "両面接着工法は、一般に、ゴムタイルやコルクタイルなどの厚く硬い材質の床タイルの張付けに用いられる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "両面接着工法は、一般に、ゴムタイルやコルクタイルなどの厚く硬い材質の床タイルの張付けに用いられる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "両面接着で塗る場所",
+      "rows": [
+        [
+          "床側",
+          "床の下地に塗る"
+        ],
+        [
+          "タイル側",
+          "張り付ける面に塗る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
