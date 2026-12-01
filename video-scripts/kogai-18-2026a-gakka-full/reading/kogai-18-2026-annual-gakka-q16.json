@@ -131,7 +131,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。過マンガン酸カリウム溶液です。",
+      "say": "正解は4番。該当するのは、過マンガン酸カリウム溶液です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "BODは、好気性微生物が有機物を酸化分解する際に消費する酸素量に着目する指標です。必要に応じて植種希釈水を用います。",
+      "say": "4番は、過マンガン酸カリウム溶液でした。これは一部のシーオーディー測定で、有機物などを薬品で酸化するときに使います。ビーオーディーでは、微生物が分解に使った酸素を測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -153,7 +153,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、BODは好気性微生物の作用を利用する測定です。",
+      "say": "1番の好気性微生物は、酸素を使って活動する微生物です。この微生物が、ビーオーディーの測定で酸素を消費します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、微生物が分解する対象となる有機物は、BODの概念に関係します。",
+      "say": "2番の有機物は、微生物が分解する水中の成分です。汚れのうち微生物が分解できる分などが、酸素の消費に関係します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、有機物の酸化分解に伴う酸素消費を捉えるので、適切な語句です。",
+      "say": "3番の酸化分解は、ここでは酸素を使って有機物を分解することです。その際に水中の酸素が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、微生物を補うために用いる植種希釈水は、BODの検定に関係します。",
+      "say": "5番の植種希釈水は、分解する微生物を補ってある希釈水です。試料中の微生物が足りないときに、測定を支えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "過マンガン酸カリウム溶液による酸化はCODと関連するため、この問いでは項目4。が不適切です。",
+      "say": "ビーオーディーは、薬品が使われた量からではなく、微生物が消費した酸素量から求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "好気性微生物",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機物",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化分解",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "植種希釈水",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -251,6 +251,24 @@
       "literal": "⑷",
       "meaning": "項目番号",
       "reading": "項目4。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "BODと過マンガン酸カリウム法",
+      "rows": [
+        [
+          "BOD",
+          "微生物が有機物を分解"
+        ],
+        [
+          "CODの測定法の例",
+          "薬品で有機物を酸化"
+        ]
+      ],
+      "caption": "何が酸化するかを確認"
     }
   ]
 }

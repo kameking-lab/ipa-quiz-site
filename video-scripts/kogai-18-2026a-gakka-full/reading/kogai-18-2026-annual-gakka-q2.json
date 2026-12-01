@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ストークスの式では、粒子の沈降速度は、粒子の直径に比例するという選択肢です。",
+      "say": "正解は4番。ストークスの式で、沈む速さが粒子の直径に比例するという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ストークスの式に従う沈降では、ほかの条件が同じなら終末沈降速度は粒子直径の二乗に比例します。直径に比例するとする項目4。が誤りです。",
+      "say": "4番は、直径を2倍にすると沈む速さも2倍という意味でした。ストークスの式が使える範囲では、速さは直径の二乗に比例します。ほかの条件が同じなら、直径が2倍の粒子は4倍の速さで沈みます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、重力と、浮力・抵抗力の合計が釣り合うと、速度が一定の終末沈降になります。",
+      "say": "1番は、浮力と水の抵抗を足すと重力に等しくなるという話でした。下向きと上向きの力が釣り合うと、沈む速さが一定になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適用する抵抗則は、粒子まわりの流れを示すレイノルズ数に応じて選びます。",
+      "say": "2番は、レイノルズ数で式を選ぶという話でした。この数は、粒のまわりで水の粘りがどれほど効くかを表します。流れ方が違えば、水の抵抗の式も変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、排水処理で扱う小さくゆっくり沈降する粒子に、ストークスの式を用いる説明です。",
+      "say": "3番は、小さくゆっくり沈む粒子の話でした。この範囲では水の粘りの影響が強く、ストークスの式が使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、実際の排水では粒子が一様でないので、沈降速度分布の測定が有用です。",
+      "say": "5番は、沈む速さの分布を測るという話でした。実際の水には大きさや重さの異なる粒が混ざっています。速い粒と遅い粒がどれくらいあるかを測ると、処理を計画できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "粒径が大きいほど速く沈みますが、一次比例ではない点が判断の要点です。",
+      "say": "小さな粒の沈む速さは、ストークスの式では直径の二乗で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,41 +207,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "粒子の終末沈降速度は，粒子に働く抵抗力と浮力の和が重力と等しくなった時点からの沈降速度を指す。",
+      "judgement_span": "抵抗力と浮力の和が重力と等しく",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "沈降速度は，レイノルズ数によって，ニュートンの式，アレンの式，ストークスの式のいずれかの式で表される。",
+      "judgement_span": "レイノルズ数によって",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "排水処理で取り扱う粒子は，一般に直径も沈降速度も小さく，ほとんどストークスの式に従うと考えてよい。",
+      "judgement_span": "直径も沈降速度も小さく",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ストークスの式では，粒子の沈降速度は，粒子の直径に比例する。",
-      "error_span": "ストークスの式では，粒子の沈降速度は，粒子の直径に比例する。",
+      "judgement_span": "粒子の直径に比例する",
+      "error_span": "粒子の直径に比例する",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "実用的には沈降速度分布を測定するとよい。",
+      "judgement_span": "沈降速度分布を測定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -250,6 +250,24 @@
       "literal": "⑷",
       "meaning": "項目番号",
       "reading": "項目4。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "粒子の直径と沈む速さ",
+      "rows": [
+        [
+          "直径1倍",
+          "速さ1倍"
+        ],
+        [
+          "直径2倍",
+          "速さ4倍"
+        ]
+      ],
+      "caption": "ほかの条件が同じ場合"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ヘキサン抽出物質です。",
+      "say": "正解は3番。ヘキサン抽出物質を測るときです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ヘキサン抽出物質を測る試料には、プラスチック容器を用いるのが適切ではありません。試料と容器との相互作用による測定への影響を避ける必要があります。したがって項目3。を選びます。",
+      "say": "3番のヘキサン抽出物質とは、ヘキサンという液体に移して取り出せる油分などです。油分が容器の壁に付いたり、容器由来の成分が混じったりすると、測る量が変わります。この試料はガラス容器に採ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この設問では、pHはプラスチック容器を避ける対象として選びません。",
+      "say": "1番のピーエイチは、水が酸性かアルカリ性かを示す値です。油分を取り出す検査なのでガラスが要る、という3番の理由は当てはまりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、全窒素は、この設問でプラスチック容器が不適切とされる項目ではありません。",
+      "say": "2番の全窒素では、水中にあるさまざまな形の窒素を合わせて測ります。油分を取り出して測る項目ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、BODは、この設問の選択対象ではありません。",
+      "say": "4番のビーオーディーは、微生物が汚れの分解で使う酸素の量です。試料採取の容器と、後で酸素を測るための容器は区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、CODは、この設問でプラスチック容器が不適切とされる項目ではありません。",
+      "say": "5番のシーオーディーは、汚れを薬品で酸化するときの酸素に相当する量です。ヘキサンで油分を取り出す測定とは仕組みが異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって項目3。を選びます。",
+      "say": "水中の油分などを測るときは、採取容器の材質も測定条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "pH",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "全窒素",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "BOD",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "COD",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -250,6 +250,24 @@
       "literal": "⑶",
       "meaning": "項目番号",
       "reading": "項目3。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "ヘキサン抽出物質の試料容器",
+      "rows": [
+        [
+          "測るもの",
+          "油分など"
+        ],
+        [
+          "採取容器",
+          "ガラス製"
+        ]
+      ],
+      "caption": "容器の影響を抑える"
     }
   ]
 }
