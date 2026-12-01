@@ -43,7 +43,7 @@
       "id": "s01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問71。牛の第一胃液検査。",
+      "say": "問71。牛の第1胃液検査。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,9 +132,10 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切、正答。正常な第一胃では酢酸などの揮発性脂肪酸を産生する発酵が主体である。",
+      "say": "3番は「健康な牛では乳酸産生菌よりも酢酸産生菌が優勢である」でした。適切、正答。正常な第一胃では酢酸などの揮発性脂肪酸を産生する発酵が主体である。",
       "transform_codes": [
-        "format"
+        "format",
+        "oral_syntax"
       ],
       "choice_label": "3"
     },
@@ -142,26 +143,31 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。不適切。唾液混入が問題となるのは主に経口採取で、第一胃穿刺では回避しやすい。",
-      "transform_codes": [],
+      "say": "1番は「穿刺による検体採取は唾液の混入が問題となる」でした。唾液混入が問題となるのは主に経口採取で、第一胃穿刺では回避しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "1"
     },
     {
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適切。第一胃液は採食後の時間で性状が変わり、この時間帯を一律に最適とはしない。検査目的に応じて採取時刻を選ぶ。",
-      "transform_codes": [],
+      "say": "2番は「飼料摂取30分から1時間後の採取が好ましい」でした。第一胃液は採食後の時間で性状が変わり、この時間帯を一律に最適とはしない。検査目的に応じて採取時刻を選ぶ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "2"
     },
     {
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。濃厚飼料多給では発酵酸の増加によりpHが低下しやすく、6点0から7点0と一律にはいえない。",
+      "say": "4番は「濃厚飼料多給の牛のpHは6点0から7点0である」でした。濃厚飼料多給では発酵酸の増加によりpHが低下しやすく、6点0から7点0と一律にはいえない。",
       "transform_codes": [
         "format",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -169,8 +175,10 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不適切。原虫数は飼料や第一胃内環境の影響を受け、蠕動の強弱を直接示す指標ではない。",
-      "transform_codes": [],
+      "say": "5番は「原虫数は第一胃蠕動運動の強弱を反映する」でした。原虫数は飼料や第一胃内環境の影響を受け、蠕動の強弱を直接示す指標ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "5"
     },
     {
