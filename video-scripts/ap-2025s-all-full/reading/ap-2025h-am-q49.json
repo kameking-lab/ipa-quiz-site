@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025h-am-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "分散システムの脆弱性を実験によって発見する手法であるカオスエンジニアリングには、五つの原則がある。この原則のうちの三つは、“定常状態における振る舞いの仮説を立てる”、“実世界の事象を多様化させる”, “継続的に実行できるよう実験を自動化する”である。あと二つの原則の組みはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "“開発環境で実験を行う”,“影響範囲を局所化する”"
+      },
+      {
+        "label_official": "イ",
+        "text": "“開発環境で実験を行う”,“影響範囲を広く捉える”"
+      },
+      {
+        "label_official": "ウ",
+        "text": "“本番環境で実験を行う”,“影響範囲を局所化する”"
+      },
+      {
+        "label_official": "エ",
+        "text": "“本番環境で実験を行う”,“影響範囲を広く捉える”"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "あと二つの原則の組みはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分散システムの脆弱性を実験によって発見する手法であるカオスエンジニアリングには、五つの原則がある。この原則のうちの三つは、“定常状態における振る舞いの仮説を立てる”、“実世界の事象を多様化させる”、 “継続的に実行できるよう実験を自動化する”である。あと二つの原則の組みはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。“開発環境で実験を行う”、“影響範囲を局所化する”。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。“開発環境で実験を行う”、“影響範囲を広く捉える”。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。“本番環境で実験を行う”、“影響範囲を局所化する”。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。“本番環境で実験を行う”、“影響範囲を広く捉える”。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "あと二つの原則の組みはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。“本番環境で実験を行う”、“影響範囲を局所化する”という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、“本番環境で実験を行う”、“影響範囲を局所化する”という内容でした。正しいです。本番の実態を確かめつつ影響は局所に抑える組合せなので、残る二つの原則として適切です。カオスエンジニアリングは現実に近い障害を計画的に与えて仮説を検証します。本問の原則は本番環境での検証と、障害の影響範囲の最小化を含みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、“開発環境で実験を行う”、“影響範囲を局所化する”という内容でした。誤りです。影響を局所化する点は合っていますが、原則が重視するのは開発環境だけの実験ではありません。カオスエンジニアリングは現実に近い障害を計画的に与えて仮説を検証します。本問の原則は本番環境での検証と、障害の影響範囲の最小化を含みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、“開発環境で実験を行う”、“影響範囲を広く捉える”という内容でした。誤りです。開発環境に限る点と、障害の影響を広げる点の両方が、本問の原則の組合せと異なります。カオスエンジニアリングは現実に近い障害を計画的に与えて仮説を検証します。本問の原則は本番環境での検証と、障害の影響範囲の最小化を含みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、“本番環境で実験を行う”、“影響範囲を広く捉える”という内容でした。誤りです。本番を使う点は合っていますが、影響を広げるのではなく、検証のリスクを抑えて最小化します。カオスエンジニアリングは現実に近い障害を計画的に与えて仮説を検証します。本問の原則は本番環境での検証と、障害の影響範囲の最小化を含みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カオスエンジニアリングの五つの原則は、定常状態における振る舞いの仮説を立てる、実世界の事象を多様化させる、本番環境で実験を行う、影響範囲を局所化する、継続的に実行できるよう実験を自動化する、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "“開発環境で実験を行う”,“影響範囲を局所化する”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "“開発環境で実験を行う”,“影響範囲を広く捉える”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "“本番環境で実験を行う”,“影響範囲を局所化する”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "“本番環境で実験を行う”,“影響範囲を広く捉える”",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "question_id": "ap-2025h-am-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合,その関係を分解する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "候補キー以外の属性間に関数従属性がある場合、その関係を分解する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合,その関係を分解する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一つの属性に複数の値が入っている場合、単一の値になるように分解する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "関係を第2正規形から第3正規形に変換する手順はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係を第2正規形から第3正規形に変換する手順はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。候補キー以外の属性間に関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合、その関係を分解する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。一つの属性に複数の値が入っている場合、単一の値になるように分解する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係を第2正規形から第3正規形に変換する手順はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。候補キー以外の属性間に関数従属性がある場合、その関係を分解するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、候補キー以外の属性間に関数従属性がある場合、その関係を分解するという内容でした。正しいです。非キー属性の間に関数従属があると、候補キーから非キー属性エーから非キー属性ビーという推移的関数従属が生じます。例えば社員番号から部署番号から部署名なら、部署番号と部署名を別の表に分けます。これが第2正規形から第3正規形への分解です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合、その関係を分解するという内容でした。誤りです。非キー属性から候補キーの一部の属性への関数従属を解消する分解は、ボイス・コッド正規形、ビー・シー・エヌ・エフ、にするための手順です。第3正規形では、キーを構成する属性、主属性、への従属は許されます。従属先を候補キー以外の属性とし、候補キー以外の属性間の関数従属を分解する、と直せば、第3正規形への手順になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合、その関係を分解するという内容でした。誤りです。候補キーの一部の属性から非キー属性への関数従属は部分関数従属です。これを分解して取り除くのは、第1正規形から第2正規形へ変換する手順です。第2正規形の関係には、既に部分関数従属がありません。起点を候補キーの一部ではなく候補キー以外の属性とし、非キー属性間の関数従属を分解する、と直せば、第3正規形への手順になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、一つの属性に複数の値が入っている場合、単一の値になるように分解するという内容でした。誤りです。一つの属性に複数の値や繰返し項目がある状態を単一値に分解するのは、非正規形から第1正規形への変換です。第2正規形の関係は、既に全属性が単一値です。第3正規形にするには、繰返しではなく候補キー以外の属性間の関数従属、推移的関数従属、を見つけて分解する、と直す必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "関係データベースの第2正規形から第3正規形への変換は、候補キー以外の属性間にある関数従属性、推移的関数従属、を排除することによって行われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "候補キー以外の属性から、候補キーの一部の属性に対して関数従属性がある場合,その関係を分解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "候補キー以外の属性間に関数従属性がある場合、その関係を分解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "候補キーの一部の属性から、候補キー以外の属性への関数従属性がある場合,その関係を分解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "一つの属性に複数の値が入っている場合、単一の値になるように分解する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "→",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "BCNF",
+      "meaning": "ビー・シー・エヌ・エフ",
+      "reading": "ビー・シー・エヌ・エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

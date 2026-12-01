@@ -1,0 +1,281 @@
+{
+  "question_id": "ap-2025h-am-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "DMA コントローラーの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MPUでは時間が掛かる積和演算を、高速に行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "仮想メモリ機能、メモリ保護機能などのメモリ管理機能を提供する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "動作クロックに合わせてカウントするカウントレジスタをもち、それによって時間の経過を保持する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "メモリと入出力装置,又はメモリとメモリとの間のデータ転送を、MPU を介さずに行う。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ディー・エム・エー コントローラーの説明として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ディー・エム・エー コントローラーの説明。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エム・エー コントローラーの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エム・ピー・ユーでは時間が掛かる積和演算を、高速に行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。仮想メモリ機能、メモリ保護機能などのメモリ管理機能を提供する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。動作クロックに合わせてカウントするカウントレジスタをもち、それによって時間の経過を保持する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。メモリと入出力装置、又はメモリとメモリとの間のデータ転送を、エム・ピー・ユー を介さずに行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディー・エム・エー コントローラーの説明として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。メモリと入出力装置、又はメモリとメモリとの間のデータ転送を、エム・ピー・ユー を介さずに行うという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、メモリと入出力装置、又はメモリとメモリとの間のデータ転送を、エム・ピー・ユー を介さずに行うという内容でした。正しいです。シー・ピー・ユーを介した逐次の転送を専用回路が代行するので、Direct Memory Accessの説明に一致します。ディー・エム・エーはシー・ピー・ユーが1データずつ転送する代わりに、専用回路がメモリなどの間でデータを転送します。シー・ピー・ユーは転送条件の設定や完了時の処理などを担います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エム・ピー・ユーでは時間が掛かる積和演算を、高速に行うという内容でした。誤りです。積和演算を高速に行うのはディー・エス・ピーなどの演算機能で、データ転送を代行するディー・エム・エーの役割ではありません。ディー・エム・エーはシー・ピー・ユーが1データずつ転送する代わりに、専用回路がメモリなどの間でデータを転送します。シー・ピー・ユーは転送条件の設定や完了時の処理などを担います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、仮想メモリ機能、メモリ保護機能などのメモリ管理機能を提供するという内容でした。誤りです。仮想記憶や保護はエム・エム・ユーなどの記憶管理機能で、装置間転送を行うディー・エム・エーとは違います。ディー・エム・エーはシー・ピー・ユーが1データずつ転送する代わりに、専用回路がメモリなどの間でデータを転送します。シー・ピー・ユーは転送条件の設定や完了時の処理などを担います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、動作クロックに合わせてカウントするカウントレジスタをもち、それによって時間の経過を保持するという内容でした。誤りです。クロックを数えて経過時間を保持するのはタイマーの役割で、データ転送回路の説明ではありません。ディー・エム・エーはシー・ピー・ユーが1データずつ転送する代わりに、専用回路がメモリなどの間でデータを転送します。シー・ピー・ユーは転送条件の設定や完了時の処理などを担います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・エム・エーコントローラー、Direct Memory Access Controller、は、シー・ピー・ユーを介さずにメモリと入出力装置、またはメモリとメモリの間で直接データ転送を行うハードウェアです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MPUでは時間が掛かる積和演算を、高速に行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "仮想メモリ機能、メモリ保護機能などのメモリ管理機能を提供する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "動作クロックに合わせてカウントするカウントレジスタをもち、それによって時間の経過を保持する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "メモリと入出力装置,又はメモリとメモリとの間のデータ転送を、MPU を介さずに行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DMA",
+      "meaning": "ディー・エム・エー",
+      "reading": "ディー・エム・エー"
+    },
+    {
+      "literal": "MPU",
+      "meaning": "エム・ピー・ユー",
+      "reading": "エム・ピー・ユー"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "シー・ピー・ユー",
+      "reading": "シー・ピー・ユー"
+    },
+    {
+      "literal": "DSP",
+      "meaning": "ディー・エス・ピー",
+      "reading": "ディー・エス・ピー"
+    },
+    {
+      "literal": "MMU",
+      "meaning": "エム・エム・ユー",
+      "reading": "エム・エム・ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "DMA コントローラーの説明",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

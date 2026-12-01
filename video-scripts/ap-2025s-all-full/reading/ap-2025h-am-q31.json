@@ -1,0 +1,293 @@
+{
+  "question_id": "ap-2025h-am-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のルーティングテーブルをもつルータが宛先IPアドレス 192.168.1.1 のパケットを受信したとき、選択されるネクストホップはどれか。ここで、宛先 IP アドレスの条件を満たす宛先ネットワークが複数あるときは、それらのうちで、サブネットマスクが最も長い宛先ネットワークのネクストホップを選択する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10.1.0.1"
+      },
+      {
+        "label_official": "イ",
+        "text": "10.1.0.2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "10.1.0.3"
+      },
+      {
+        "label_official": "エ",
+        "text": "10.1.0.4"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のルーティングテーブルをもつルータが宛先アイ・ピーアドレス 192.168.1.1 のパケットを受信したとき、選択されるネクストホップはどれか。ここで、宛先アイ・ピー アドレスの条件を満たす宛先ネットワークが複数あるときは、それらのうちで、サブネットマスクが最も長い宛先ネットワークのネクストホップを選択する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10.1.0.1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。10.1.0.2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。10.1.0.3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。10.1.0.4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。10.1.0.4です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、10.1.0.4という内容でした。192.168.1.1は192.168.1.26分の0の範囲、末尾0〜63、に入り、表で一致する経路の中で、26が最長なので、10.1.0.4を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、10.1.0.1という内容でした。10.1.0.1は任意の宛先に一致する0.0.0.0分の0の転送先です。表には192.168.1.1に一致する、より長い経路があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、10.1.0.2という内容でした。192.168.0.16分の0にも宛先が含まれますが、より長い、24と、26の両方が一致するため、16の転送先は選ばれません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、10.1.0.3という内容でした。192.168.1.24分の0は宛先に一致します。ただし、同じ宛先を含む192.168.1.26分の0があり、後者が優先されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "宛先192.168.1.1は、表の0.0.0.0分の0、192.168.0.16分の0、192.168.1.24分の0、192.168.1.26分の0の全てに一致します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10.1.0.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "10.1.0.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "10.1.0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "10.1.0.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "0/26",
+      "meaning": "26分の0",
+      "reading": "26分の0"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "0/0",
+      "meaning": "0分の0",
+      "reading": "0分の0"
+    },
+    {
+      "literal": "0/16",
+      "meaning": "16分の0",
+      "reading": "16分の0"
+    },
+    {
+      "literal": "0/24",
+      "meaning": "24分の0",
+      "reading": "24分の0"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ア",
+          "10.1.0.1は任意の宛先に一致する0.0.0.0/0の転送先です"
+        ],
+        [
+          "ウ",
+          "192.168.1.0/24は宛先に一致します"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s12": 1
+      }
+    }
+  ]
+}

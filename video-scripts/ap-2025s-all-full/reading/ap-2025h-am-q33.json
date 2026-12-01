@@ -1,0 +1,293 @@
+{
+  "question_id": "ap-2025h-am-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "TCP/IP ネットワークで、データ転送用と制御用とに異なるウェルノウンポート番号が割り当てられているプロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FTP"
+      },
+      {
+        "label_official": "イ",
+        "text": "POP3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP"
+      },
+      {
+        "label_official": "エ",
+        "text": "SNMP"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティー・シー・ピー、アイ・ピー ネットワークで、データ転送用と制御用とに異なるウェルノウンポート番号が割り当てられているプロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エフ・ティー・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピー・オー・ピー3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・エム・ティー・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エス・エヌ・エム・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エフ・ティー・ピーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エフ・ティー・ピーという内容でした。正しいです。コマンドを送る接続とは別にファイルを転送する接続を作るので、設問の特徴に当たります。エフ・ティー・ピーでは制御用の接続とデータ転送用の接続を分けます。能動モードの代表的なポートは制御用21、サーバのデータ用20です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ピー・オー・ピー3という内容でした。誤りです。ピー・オー・ピー3はメール取得のコマンドと本文を同じ接続でやり取りし、エフ・ティー・ピーのような接続分離ではありません。エフ・ティー・ピーでは制御用の接続とデータ転送用の接続を分けます。能動モードの代表的なポートは制御用21、サーバのデータ用20です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エス・エム・ティー・ピーという内容でした。誤りです。エス・エム・ティー・ピーはメール送信を扱い、制御コマンドとメールデータのために別々の転送用接続を設けません。エフ・ティー・ピーでは制御用の接続とデータ転送用の接続を分けます。能動モードの代表的なポートは制御用21、サーバのデータ用20です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、エス・エヌ・エム・ピーという内容でした。誤りです。エス・エヌ・エム・ピーにも複数の用途のポートがありますが、エフ・ティー・ピーのような制御接続とデータ接続の分離ではありません。エフ・ティー・ピーでは制御用の接続とデータ転送用の接続を分けます。能動モードの代表的なポートは制御用21、サーバのデータ用20です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エフ・ティー・ピー 、File Transfer Protocol、 は、データ転送用にポート20番、制御用にポート21番というように、それぞれ異なるウェルノウンポート番号を使用します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "FTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "POP3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SNMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TCP",
+      "meaning": "ティー・シー・ピー",
+      "reading": "ティー・シー・ピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "FTP",
+      "meaning": "エフ・ティー・ピー",
+      "reading": "エフ・ティー・ピー"
+    },
+    {
+      "literal": "POP",
+      "meaning": "ピー・オー・ピー",
+      "reading": "ピー・オー・ピー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "エス・エム・ティー・ピー",
+      "reading": "エス・エム・ティー・ピー"
+    },
+    {
+      "literal": "SNMP",
+      "meaning": "エス・エヌ・エム・ピー",
+      "reading": "エス・エヌ・エム・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

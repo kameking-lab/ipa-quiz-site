@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025h-am-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "オブジェクトストレージの特徴として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "オブジェクトにはユニークな識別子が割り当てられ、識別子を使ってアクセスする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "オブジェクトの内容を更新する際、上書き更新をする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "広域分散を実現するためには、遠隔地のストレージと静止点を設けて同期を行う必要がある。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ストレージはディレクトリの概念を使った階層構造である。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "オブジェクトストレージの特徴として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。オブジェクトストレージの特徴。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージの特徴として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。オブジェクトにはユニークな識別子が割り当てられ、識別子を使ってアクセスする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オブジェクトの内容を更新する際、上書き更新をする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。広域分散を実現するためには、遠隔地のストレージと静止点を設けて同期を行う必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ストレージはディレクトリの概念を使った階層構造である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージの特徴として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。オブジェクトにはユニークな識別子が割り当てられ、識別子を使ってアクセスするという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、オブジェクトにはユニークな識別子が割り当てられ、識別子を使ってアクセスするという内容でした。正しいです。固有の識別子から対象を取得するので、オブジェクト単位のデータアクセスの特徴を表しています。オブジェクトストレージは本体とメタデータを持つ単位へ識別子を付けてアクセスします。一般にファイルの階層パスではなく、オブジェクト全体を扱います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、オブジェクトの内容を更新する際、上書き更新をするという内容でした。誤りです。ファイル内の一部を直接上書きする方式を前提としません。一般には新しいオブジェクトで置換する形で更新します。オブジェクトストレージは本体とメタデータを持つ単位へ識別子を付けてアクセスします。一般にファイルの階層パスではなく、オブジェクト全体を扱います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、広域分散を実現するためには、遠隔地のストレージと静止点を設けて同期を行う必要があるという内容でした。誤りです。広域分散の実現に全装置を止める静止点が必須という性質はなく、同期方式は設計によって異なります。オブジェクトストレージは本体とメタデータを持つ単位へ識別子を付けてアクセスします。一般にファイルの階層パスではなく、オブジェクト全体を扱います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ストレージはディレクトリの概念を使った階層構造であるという内容でした。誤りです。ディレクトリの階層構造を基本にするのはファイルストレージで、識別子で扱う方式と混同しています。オブジェクトストレージは本体とメタデータを持つ単位へ識別子を付けてアクセスします。一般にファイルの階層パスではなく、オブジェクト全体を扱います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オブジェクトストレージは、データをファイルシステムのような階層構造ではなく、フラットなアドレス空間で、オブジェクト、として管理します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "オブジェクトにはユニークな識別子が割り当てられ、識別子を使ってアクセスする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "オブジェクトの内容を更新する際、上書き更新をする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "広域分散を実現するためには、遠隔地のストレージと静止点を設けて同期を行う必要がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ストレージはディレクトリの概念を使った階層構造である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "オブジェクトストレージの特徴",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

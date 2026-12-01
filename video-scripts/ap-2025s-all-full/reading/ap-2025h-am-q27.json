@@ -1,0 +1,292 @@
+{
+  "question_id": "ap-2025h-am-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "SQL 文に示す参照制約が存在する“商品”表と“受注”表とがある。“商品”表の行を削除したとき、削除した行の商品コードと同じ値の商品コードをもつ“受注”表の行を自動的に削除する SQL文として、aに入れる字句はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CASCADE"
+      },
+      {
+        "label_official": "イ",
+        "text": "RESTRICT"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SET DEFAULT"
+      },
+      {
+        "label_official": "エ",
+        "text": "SET NULL"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エス・キュー・エル文に示す参照制約が存在する“商品”表と“受注”表とがある。“商品”表の行を削除したとき、削除した行の商品コードと同じ値の商品コードをもつ“受注”表の行を自動的に削除するエス・キュー・エル文として、aに入れる字句はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シー・エー・エス・シー・エー・ディー・イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アール・イー・エス・ティー・アール・アイ・シー・ティー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・イー・ティー ディー・イー・エフ・エー・ユー・エル・ティー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エス・イー・ティー エヌ・ユー・エル・エル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。シー・エー・エス・シー・エー・ディー・イーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、シー・エー・エス・シー・エー・ディー・イーという内容でした。正しいです。参照先商品の削除に伴って関連する受注行も削除するので、シー・エー・エス・シー・エー・ディー・イーが指定する動作に一致します。オー・エヌディー・イー・エル・イー・ティー・イー シー・エー・エス・シー・エー・ディー・イーは参照先の行を消すと参照元の関連行も連動して消す指定です。削除を拒む指定や、外部キーの値だけを置換する指定と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アール・イー・エス・ティー・アール・アイ・シー・ティーという内容でした。誤りです。アール・イー・エス・ティー・アール・アイ・シー・ティーは参照している行があれば削除を制限する指定で、受注行を連動削除しません。オー・エヌディー・イー・エル・イー・ティー・イー シー・エー・エス・シー・エー・ディー・イーは参照先の行を消すと参照元の関連行も連動して消す指定です。削除を拒む指定や、外部キーの値だけを置換する指定と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エス・イー・ティー ディー・イー・エフ・エー・ユー・エル・ティーという内容でした。誤りです。エス・イー・ティー ディー・イー・エフ・エー・ユー・エル・ティーは参照元のキーを既定値へ変える指定で、受注行自体を削除する指定ではありません。オー・エヌディー・イー・エル・イー・ティー・イー シー・エー・エス・シー・エー・ディー・イーは参照先の行を消すと参照元の関連行も連動して消す指定です。削除を拒む指定や、外部キーの値だけを置換する指定と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、エス・イー・ティー エヌ・ユー・エル・エルという内容でした。誤りです。エス・イー・ティー エヌ・ユー・エル・エルは参照元のキーをエヌ・ユー・エル・エルへ変える指定で、受注行自体は残るため要件と異なります。オー・エヌディー・イー・エル・イー・ティー・イー シー・エー・エス・シー・エー・ディー・イーは参照先の行を消すと参照元の関連行も連動して消す指定です。削除を拒む指定や、外部キーの値だけを置換する指定と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "参照制約のオー・エヌディー・イー・エル・イー・ティー・イー シー・エー・エス・シー・エー・ディー・イーオプションは、親テーブルの行が削除された際に、その行を参照している子テーブルの関連する行も自動的に削除する動作を指定します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "CASCADE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RESTRICT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SET DEFAULT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SET NULL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    },
+    {
+      "literal": "CASCADE",
+      "meaning": "シー・エー・エス・シー・エー・ディー・イー",
+      "reading": "シー・エー・エス・シー・エー・ディー・イー"
+    },
+    {
+      "literal": "RESTRICT",
+      "meaning": "アール・イー・エス・ティー・アール・アイ・シー・ティー",
+      "reading": "アール・イー・エス・ティー・アール・アイ・シー・ティー"
+    },
+    {
+      "literal": "SET",
+      "meaning": "エス・イー・ティー",
+      "reading": "エス・イー・ティー"
+    },
+    {
+      "literal": "DEFAULT",
+      "meaning": "ディー・イー・エフ・エー・ユー・エル・ティー",
+      "reading": "ディー・イー・エフ・エー・ユー・エル・ティー"
+    },
+    {
+      "literal": "NULL",
+      "meaning": "エヌ・ユー・エル・エル",
+      "reading": "エヌ・ユー・エル・エル"
+    },
+    {
+      "literal": "ON",
+      "meaning": "オー・エヌ",
+      "reading": "オー・エヌ"
+    },
+    {
+      "literal": "DELETE",
+      "meaning": "ディー・イー・エル・イー・ティー・イー",
+      "reading": "ディー・イー・エル・イー・ティー・イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

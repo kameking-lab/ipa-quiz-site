@@ -1,0 +1,297 @@
+{
+  "question_id": "ap-2025h-am-q64",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "製品Xと製品Yを販売している企業が、見積作成と提案書作成に掛かる業務時間を,それぞれ 20%削減できるシステムの構築を検討している。Activity-Based Costingを用いて、次の条件が洗い出された。本システム構築による製品Xの見積作成と製品Xの提案書作成に関する月間総人件費削減効果は幾らか。",
+    "conditions": [
+      "〔条件〕\n- 製品Xの見積作成に掛かる月間業務時間は50時間\n- 製品Xの提案書作成に掛かる月間業務時間は50時間\n- 製品Yの見積作成に掛かる月間業務時間は100時間\n- 製品Yの提案書作成に掛かる月間業務時間は400時間\n- 製品Xと製品Yの見積作成に掛かる月間総人件費は60万円\n- 製品Xと製品Yの提案書作成に掛かる月間総人件費は360万円\n- 見積作成と提案書作成は、それぞれ人件費単価が異なる部門が担っている\n- 製品Xと製品Yの見積作成に掛かる人件費単価は同じ\n- 製品Xと製品Yの提案書作成に掛かる人件費単価は同じ"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "4万円"
+      },
+      {
+        "label_official": "イ",
+        "text": "8万円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "12万円"
+      },
+      {
+        "label_official": "エ",
+        "text": "14万円"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "経営戦略について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。経営戦略。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品エックスと製品ワイを販売している企業が、見積作成と提案書作成に掛かる業務時間を、それぞれ 20パーセント削減できるシステムの構築を検討している。Activity-Based Costingを用いて、次の条件が洗い出された。本システム構築による製品エックスの見積作成と製品エックスの提案書作成に関する月間総人件費削減効果は幾らか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。- 製品エックスの見積作成に掛かる月間業務時間は50時間。- 製品エックスの提案書作成に掛かる月間業務時間は50時間。- 製品ワイの見積作成に掛かる月間業務時間は100時間。- 製品ワイの提案書作成に掛かる月間業務時間は400時間。- 製品エックスと製品ワイの見積作成に掛かる月間総人件費は60万円。- 製品エックスと製品ワイの提案書作成に掛かる月間総人件費は360万円。- 見積作成と提案書作成は、それぞれ人件費単価が異なる部門が担っている。- 製品エックスと製品ワイの見積作成に掛かる人件費単価は同じ。- 製品エックスと製品ワイの提案書作成に掛かる人件費単価は同じ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。4万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。8万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。12万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。14万円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "経営戦略について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。12万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、12万円という内容でした。見積作成と提案書作成の単価は、それぞれ1時間当たり0.4万円と0.8万円です。製品エックスでは各10時間減るので、合計12万円削減できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、4万円という内容でした。4万円は製品エックスの見積作成だけの削減額です。見積作成とは単価の異なる提案書作成も10時間減るので、その分を足す必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、8万円という内容でした。8万円は製品エックスの提案書作成だけの削減額です。見積作成の単価は1時間当たり0.4万円なので、その削減10時間分の4万円も加えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、14万円という内容でした。二業務の費用420万円を合計600時間で割った平均単価を使うと14万円になります。担当部門が異なるため、単価と削減額は業務別に計算します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "業務ごとの単価を、エックスとワイを合わせた費用と時間から求めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "4万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "8万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "12万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "14万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "経営戦略",
+      "rows": [
+        [
+          "ウ",
+          "見積作成と提案書作成の単価は、それぞれ1時間当たり0.4万円と0.8万円です"
+        ],
+        [
+          "ア",
+          "4万円は製品Xの見積作成だけの削減額です"
+        ],
+        [
+          "イ",
+          "8万円は製品Xの提案書作成だけの削減額です"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

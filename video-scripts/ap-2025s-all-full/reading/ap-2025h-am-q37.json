@@ -1,0 +1,257 @@
+{
+  "question_id": "ap-2025h-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "暗号機能を実装した IoT 機器における脅威のうち、サイドチャネル攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "暗号化関数を線形近似する式を導き、その線形近似式から秘密情報の取得を試みる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "機器が発する電磁波を測定することによって秘密情報の取得を試みる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "二つの平文の差とそれぞれの暗号文の差の関係から、秘密情報の取得を試みる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "理論的にあり得る復号鍵の全てを機器に入力して秘密情報の取得を試みる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "暗号機能を実装したアイ・オー・ティー 機器について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。暗号機能を実装した IoT 機器。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "暗号機能を実装したアイ・オー・ティー 機器における脅威のうち、サイドチャネル攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。暗号化関数を線形近似する式を導き、その線形近似式から秘密情報の取得を試みる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。機器が発する電磁波を測定することによって秘密情報の取得を試みる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。二つの平文の差とそれぞれの暗号文の差の関係から、秘密情報の取得を試みる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。理論的にあり得る復号鍵の全てを機器に入力して秘密情報の取得を試みる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "暗号機能を実装したアイ・オー・ティー 機器について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。機器が発する電磁波を測定することによって秘密情報の取得を試みるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、機器が発する電磁波を測定することによって秘密情報の取得を試みるという内容でした。正しいです。機器の電磁波という副次的な出力から秘密を推定するので、サイドチャネル攻撃に該当します。サイドチャネル攻撃は暗号処理の際に副次的に出る物理的な情報などを観測します。暗号の数式自体を解く方法や、鍵を全て試す方法とは別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、暗号化関数を線形近似する式を導き、その線形近似式から秘密情報の取得を試みるという内容でした。誤りです。線形近似を使うのは線形解読法で、実装から漏れる電磁波や処理時間などを利用する攻撃とは違います。サイドチャネル攻撃は暗号処理の際に副次的に出る物理的な情報などを観測します。暗号の数式自体を解く方法や、鍵を全て試す方法とは別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、二つの平文の差とそれぞれの暗号文の差の関係から、秘密情報の取得を試みるという内容でした。誤りです。平文と暗号文の差の関係を使うのは差分解読法で、機器から漏れる物理情報の観測とは違います。サイドチャネル攻撃は暗号処理の際に副次的に出る物理的な情報などを観測します。暗号の数式自体を解く方法や、鍵を全て試す方法とは別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、理論的にあり得る復号鍵の全てを機器に入力して秘密情報の取得を試みるという内容でした。誤りです。全ての鍵候補を試すのは総当たり攻撃で、暗号処理の副次的な漏えいを解析する方法ではありません。サイドチャネル攻撃は暗号処理の際に副次的に出る物理的な情報などを観測します。暗号の数式自体を解く方法や、鍵を全て試す方法とは別です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サイドチャネル攻撃は、暗号処理を実行する機器が発する電磁波、消費電力、処理時間などの物理的な情報を観測・分析することで、暗号鍵などの秘密情報を不正に取得しようとする攻撃手法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "暗号化関数を線形近似する式を導き、その線形近似式から秘密情報の取得を試みる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "機器が発する電磁波を測定することによって秘密情報の取得を試みる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "二つの平文の差とそれぞれの暗号文の差の関係から、秘密情報の取得を試みる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "理論的にあり得る復号鍵の全てを機器に入力して秘密情報の取得を試みる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "アイ・オー・ティー",
+      "reading": "アイ・オー・ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "暗号機能を実装した IoT 機器",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

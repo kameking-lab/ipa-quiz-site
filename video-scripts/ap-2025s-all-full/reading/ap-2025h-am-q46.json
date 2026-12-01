@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025h-am-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムをバージョンアップするとき、システムの稼働環境を二つ用意しておき、一方の環境で現バージョンのシステムを稼働させた状態のままで他方の環境のシステムをバージョンアップし、ロードバランサーなどを使って稼働環境を切り替える。これによって、切替えに伴うシステムのダウンタイムを短くするとともに、バージョンアップしたシステムで不具合が発生したときには、元のバージョンに切り戻す時間を短くすることができる。この手法を何というか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ブルーグリーンデプロイメント"
+      },
+      {
+        "label_official": "イ",
+        "text": "ホットスタンバイ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ホットスワップ"
+      },
+      {
+        "label_official": "エ",
+        "text": "ローリングアップデート"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムをバージョンアップするとき、システムの稼働環境を二つ用意しておき、一方の環境で現バージョンのシステムを稼働させた状態のままで他方の環境のシステムをバージョンアップし、ロードバランサーなどを使って稼働環境を切り替える。これによって、切替えに伴うシステムのダウンタイムを短くするとともに、バージョンアップしたシステムで不具合が発生したときには、元のバージョンに切り戻す時間を短くすることができる。この手法を何というか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ブルーグリーンデプロイメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ホットスタンバイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ホットスワップ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ローリングアップデート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ブルーグリーンデプロイメントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ブルーグリーンデプロイメントという内容でした。正しいです。二環境の一方で新しい版を準備して切り替えるので、ブルーグリーンの手順に一致します。ブルーグリーンは旧版と新版の二つの環境を用意し、通信の向き先を切り替える配備方式です。旧環境を残せば、問題時に向き先を戻して復旧しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ホットスタンバイという内容でした。誤りです。ホットスタンバイは故障に備えて同等の待機系を動かす構成で、新旧版の配備方式そのものではありません。ブルーグリーンは旧版と新版の二つの環境を用意し、通信の向き先を切り替える配備方式です。旧環境を残せば、問題時に向き先を戻して復旧しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ホットスワップという内容でした。誤りです。ホットスワップは通電・稼働したまま部品を交換することなどで、二環境のトラフィック切替えではありません。ブルーグリーンは旧版と新版の二つの環境を用意し、通信の向き先を切り替える配備方式です。旧環境を残せば、問題時に向き先を戻して復旧しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ローリングアップデートという内容でした。誤りです。ローリングアップデートは複数の実行単位を順に更新する方式で、二つの環境を一括切替えする方法とは違います。ブルーグリーンは旧版と新版の二つの環境を用意し、通信の向き先を切り替える配備方式です。旧環境を残せば、問題時に向き先を戻して復旧しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ブルーグリーンデプロイメントは、現行バージョンのシステムが稼働している環境、ブルー、と、新しいバージョンをデプロイした待機環境、グリーン、を並行して用意し、ロードバランサーなどを使って切り替える手法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ブルーグリーンデプロイメント",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ホットスタンバイ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ホットスワップ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ローリングアップデート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

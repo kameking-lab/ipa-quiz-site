@@ -1,0 +1,262 @@
+{
+  "question_id": "ap-2025h-am-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "大量の IoT デバイスから送信される大量で、かつ様々な形式のデータを格納可能なデータモデルのうち、行ごとに任意の列数をもち、かつ列ごとに複数の値をもつことによって、柔軟なデータ格納を実現しているデータモデルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "グラフ"
+      },
+      {
+        "label_official": "イ",
+        "text": "ドキュメント"
+      },
+      {
+        "label_official": "ウ",
+        "text": "リレーショナル"
+      },
+      {
+        "label_official": "エ",
+        "text": "ワイドカラム"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量のアイ・オー・ティー デバイスから送信される大量で、かつ様々な形式のデータを格納可能なデータモデルのうち、行ごとに任意の列数をもち、かつ列ごとに複数の値をもつことによって、柔軟なデータ格納を実現しているデータモデルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。グラフ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ドキュメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。リレーショナル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ワイドカラム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ワイドカラムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ワイドカラムという内容でした。正しいです。行ごとに柔軟な列の構成を持つので、多様な形式を扱うワイドカラム型の特徴に一致します。ワイドカラム型は行ごとに持つ列を柔軟に変え、列をまとめた構造で値を管理します。全ての行に同一の固定列を要求する関係モデルと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、グラフという内容でした。誤りです。グラフ型は頂点と辺で関係を表すモデルで、可変の列を持つ行として管理する説明ではありません。ワイドカラム型は行ごとに持つ列を柔軟に変え、列をまとめた構造で値を管理します。全ての行に同一の固定列を要求する関係モデルと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ドキュメントという内容でした。誤りです。ドキュメント型は文書単位で柔軟な構造を保持しますが、設問の行と列を中心にしたモデルとは違います。ワイドカラム型は行ごとに持つ列を柔軟に変え、列をまとめた構造で値を管理します。全ての行に同一の固定列を要求する関係モデルと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、リレーショナルという内容でした。誤りです。リレーショナル型は表の列構造を定義して行を格納するので、行ごとに任意の列を持つ説明とは異なります。ワイドカラム型は行ごとに持つ列を柔軟に変え、列をまとめた構造で値を管理します。全ての行に同一の固定列を要求する関係モデルと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ワイドカラムデータモデルは、Noエス・キュー・エルデータベースの一種で、行ごとに異なる列、カラム、を持てる柔軟なスキーマが特徴です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ドキュメント",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "リレーショナル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ワイドカラム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "アイ・オー・ティー",
+      "reading": "アイ・オー・ティー"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

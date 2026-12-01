@@ -1,0 +1,267 @@
+{
+  "question_id": "ap-2025h-am-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "cookie に Secure 属性を設定しなかったときと比較した、設定したときの Web ブラウザの動作として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "cookie に設定された有効期間を過ぎると, Web ブラウザが cookie を無効であると判断する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "URL 内のスキームが https のときだけ, Web ブラウザから cookie が送出される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Web ブラウザがアクセスする URL 内のパスと cookie に設定されたパスのプレフィックスが一致するときだけ, Web ブラウザから cookie が送出される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "Web ブラウザでは JavaScript による cookie の読出しが禁止される。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "cookie に Secure 属性を設定しなかったときと比較した、設定したときの Web ブラウザの動作として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。cookie に設定された有効期間を過ぎると、 Web ブラウザが cookie を無効であると判断する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ユー・アール・エル内のスキームが https のときだけ、 Web ブラウザから cookie が送出される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Web ブラウザがアクセスするユー・アール・エル内のパスと cookie に設定されたパスのプレフィックスが一致するときだけ、 Web ブラウザから cookie が送出される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Web ブラウザでは JavaScript による cookie の読出しが禁止される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ユー・アール・エル内のスキームが https のときだけ、 Web ブラウザから cookie が送出されるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ユー・アール・エル内のスキームが https のときだけ、 Web ブラウザから cookie が送出されるという内容でした。正しいです。エイチ・ティー・ティー・ピー・エスの通信で送出するよう制限するため、平文エイチ・ティー・ティー・ピーへCookieが流れることを防ぐ属性です。Secure属性はCookieの送信をエイチ・ティー・ティー・ピー・エスなどの安全な通信へ制限します。有効期限、ユー・アール・エルの適用パス、JavaScriptからの読出し制限は別の属性の役割です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、cookie に設定された有効期間を過ぎると、 Web ブラウザが cookie を無効であると判断するという内容でした。誤りです。有効期限はExpiresやMax-Ageが指定する条件で、Secureを付けたことによる変更ではありません。Secure属性はCookieの送信をエイチ・ティー・ティー・ピー・エスなどの安全な通信へ制限します。有効期限、ユー・アール・エルの適用パス、JavaScriptからの読出し制限は別の属性の役割です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、Web ブラウザがアクセスするユー・アール・エル内のパスと cookie に設定されたパスのプレフィックスが一致するときだけ、 Web ブラウザから cookie が送出されるという内容でした。誤りです。適用するパスはPath属性で指定する条件であり、Secure属性による制限ではありません。Secure属性はCookieの送信をエイチ・ティー・ティー・ピー・エスなどの安全な通信へ制限します。有効期限、ユー・アール・エルの適用パス、JavaScriptからの読出し制限は別の属性の役割です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、Web ブラウザでは JavaScript による cookie の読出しが禁止されるという内容でした。誤りです。JavaScriptからの読出しを制限するのはHttpOnly属性で、Secureと役割が異なります。Secure属性はCookieの送信をエイチ・ティー・ティー・ピー・エスなどの安全な通信へ制限します。有効期限、ユー・アール・エルの適用パス、JavaScriptからの読出し制限は別の属性の役割です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "CookieのSecure属性を設定すると、Webブラウザはエイチ・ティー・ティー・ピー・エスなどのセキュアな接続が確立されている場合にのみ、そのCookieをサーバに送信します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "cookie に設定された有効期間を過ぎると, Web ブラウザが cookie を無効であると判断する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "URL 内のスキームが https のときだけ, Web ブラウザから cookie が送出される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Web ブラウザがアクセスする URL 内のパスと cookie に設定されたパスのプレフィックスが一致するときだけ, Web ブラウザから cookie が送出される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Web ブラウザでは JavaScript による cookie の読出しが禁止される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "URL",
+      "meaning": "ユー・アール・エル",
+      "reading": "ユー・アール・エル"
+    },
+    {
+      "literal": "HTTPS",
+      "meaning": "エイチ・ティー・ティー・ピー・エス",
+      "reading": "エイチ・ティー・ティー・ピー・エス"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "エイチ・ティー・ティー・ピー",
+      "reading": "エイチ・ティー・ティー・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

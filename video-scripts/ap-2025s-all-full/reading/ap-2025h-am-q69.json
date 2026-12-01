@@ -1,0 +1,283 @@
+{
+  "question_id": "ap-2025h-am-q69",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "カーシェアビジネスをビジネスモデルキャンバスに当てはめた。bに該当するものはどれか。なお、ア〜エはa~d のいずれかに該当する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "月会費,利用料"
+      },
+      {
+        "label_official": "イ",
+        "text": "車両"
+      },
+      {
+        "label_official": "ウ",
+        "text": "車両の時間貸し"
+      },
+      {
+        "label_official": "エ",
+        "text": "必要なときだけ車両を使いたい人"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "bに該当するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問69。経営戦略。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カーシェアビジネスをビジネスモデルキャンバスに当てはめた。bに該当するものはどれか。なお、ア〜エはaからd のいずれかに該当する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。月会費、利用料。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。車両。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。車両の時間貸し。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。必要なときだけ車両を使いたい人。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "bに該当するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。車両の時間貸しです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、車両の時間貸しという内容でした。必要な時間だけ車両を使えることが、会員に提供する具体的な便益です。表ではこの価値提案、ブイ・ピー、を記入する欄がbです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、月会費、利用料という内容でした。月会費や利用料は何に対して代金をもらうかを示す収益の流れ、アール・エス、です。ビジネスモデルキャンバスではbでなくdに入ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、車両という内容でした。車両は貸出サービスを提供するために必要な事業資産です。表では主要なリソース、ケー・アール、のaに当たり、bには顧客の得る価値を置きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、必要なときだけ車両を使いたい人という内容でした。必要なときだけ車両を使いたい人は、サービスを届ける対象です。表では顧客セグメント、シー・エス、のcであり、bはその対象に提供する価値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "bのブイ・ピーは価値提案です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "月会費,利用料",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "車両",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "車両の時間貸し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "必要なときだけ車両を使いたい人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "VP",
+      "meaning": "ブイ・ピー",
+      "reading": "ブイ・ピー"
+    },
+    {
+      "literal": "RS",
+      "meaning": "アール・エス",
+      "reading": "アール・エス"
+    },
+    {
+      "literal": "KR",
+      "meaning": "ケー・アール",
+      "reading": "ケー・アール"
+    },
+    {
+      "literal": "CS",
+      "meaning": "シー・エス",
+      "reading": "シー・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "経営戦略",
+      "rows": [
+        [
+          "ウ",
+          "必要な時間だけ車両を使えることが、会員に提供する具体的な便益です"
+        ],
+        [
+          "ア",
+          "月会費や利用料は何に対して代金をもらうかを示す収益の流れ(RS)です"
+        ],
+        [
+          "イ",
+          "車両は貸出サービスを提供するために必要な事業資産です"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "question_id": "ap-2025h-am-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "EVM を使用してマネジメントをしているプロジェクトで、進捗に関する指標値は次のとおりであった。このプロジェクトに対する適切な評価と対策はどれか。",
+    "conditions": [
+      "〔進捗に関する指標値〕\n- CPI（コスト効率指数）：0.9\n- SPI（スケジュール効率指数）：1.1\n- BAC（完成時総予算）に基づくTCPI（残作業効率指数）：1.2"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コストが予算を超えているが、スケジュールには余裕があり、残作業のコスト効率を計画よりも上げる必要はないので、CPI に基づいて完成までに必要なコストを予測する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "コストが予算を超えているので、完成時総予算を超過するおそれがあるが、スケジュールには余裕があるので、残作業のコスト効率を上げる対策を検討するか、コンティンジェンシー予備費の使用を検討する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コストには余裕があるが、スケジュールが予定より遅れており,残作業のコスト効率を計画よりも上げる必要があるので、ファストトラッキングなどを用いたスケジュール短縮を検討するとともに、コンティンジェンシー予備費の使用を検討する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "コストには余裕があるので、残作業のコスト効率を計画よりも上げる必要はないが、スケジュールが予定より遅れているので、クラッシングなどを用いたスケジュール短縮を検討する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "このプロジェクトに対する適切な評価と対策はどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。プロジェクトマネジメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イー・ブイ・エムを使用してマネジメントをしているプロジェクトで、進捗に関する指標値は次のとおりであった。このプロジェクトに対する適切な評価と対策はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "進捗に関する指標値。- シー・ピー・アイ、コスト効率指数、、0.9。- エス・ピー・アイ、スケジュール効率指数、、1.1。- ビー・エー・シー、完成時総予算、に基づくティー・シー・ピー・アイ、残作業効率指数、、1.2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コストが予算を超えているが、スケジュールには余裕があり、残作業のコスト効率を計画よりも上げる必要はないので、シー・ピー・アイに基づいて完成までに必要なコストを予測する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。コストが予算を超えているので、完成時総予算を超過するおそれがあるが、スケジュールには余裕があるので、残作業のコスト効率を上げる対策を検討するか、コンティンジェンシー予備費の使用を検討する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。コストには余裕があるが、スケジュールが予定より遅れており、残作業のコスト効率を計画よりも上げる必要があるので、ファストトラッキングなどを用いたスケジュール短縮を検討するとともに、コンティンジェンシー予備費の使用を検討する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。コストには余裕があるので、残作業のコスト効率を計画よりも上げる必要はないが、スケジュールが予定より遅れているので、クラッシングなどを用いたスケジュール短縮を検討する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このプロジェクトに対する適切な評価と対策はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。コストが予算を超えているのでです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、コストが予算を超えているのでという内容でした。シー・ピー・アイが1未満でコスト効率が悪く、エス・ピー・アイは1を超えて出来高が計画を上回ります。残作業に必要な効率は1.2なので、効率改善や予備費を検討します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、シー・ピー・アイに基づいて完成までに必要なコストを予測するという内容でした。シー・ピー・アイとエス・ピー・アイの向きは合っていますが、ビー・エー・シーを守るために必要な残作業の効率はティー・シー・ピー・アイイコール1.2です。効率改善の必要性まで否定するのは不適切です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、コストには余裕があるがという内容でした。シー・ピー・アイイコール0.9はコストに余裕がある状態を表さず、エス・ピー・アイイコール1.1も出来高の遅れを表しません。日程を短縮する前に、残作業のコスト効率を検討します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、コストには余裕があるのでという内容でした。コストと日程の評価が逆です。加えてティー・シー・ピー・アイイコール1.2は残作業で高いコスト効率が必要であることを示し、追加資源の投入が直接の対策にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シー・ピー・アイイコール0.9は、実コストに対する出来高の割合が1未満で、コスト効率が計画を下回ることを示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コストが予算を超えているが、スケジュールには余裕があり、残作業のコスト効率を計画よりも上げる必要はないので、CPI に基づいて完成までに必要なコストを予測する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "コストが予算を超えているので、完成時総予算を超過するおそれがあるが、スケジュールには余裕があるので、残作業のコスト効率を上げる対策を検討するか、コンティンジェンシー予備費の使用を検討する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コストには余裕があるが、スケジュールが予定より遅れており,残作業のコスト効率を計画よりも上げる必要があるので、ファストトラッキングなどを用いたスケジュール短縮を検討するとともに、コンティンジェンシー予備費の使用を検討する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "コストには余裕があるので、残作業のコスト効率を計画よりも上げる必要はないが、スケジュールが予定より遅れているので、クラッシングなどを用いたスケジュール短縮を検討する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "EVM",
+      "meaning": "イー・ブイ・エム",
+      "reading": "イー・ブイ・エム"
+    },
+    {
+      "literal": "CPI",
+      "meaning": "シー・ピー・アイ",
+      "reading": "シー・ピー・アイ"
+    },
+    {
+      "literal": "SPI",
+      "meaning": "エス・ピー・アイ",
+      "reading": "エス・ピー・アイ"
+    },
+    {
+      "literal": "BAC",
+      "meaning": "ビー・エー・シー",
+      "reading": "ビー・エー・シー"
+    },
+    {
+      "literal": "TCPI",
+      "meaning": "ティー・シー・ピー・アイ",
+      "reading": "ティー・シー・ピー・アイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "プロジェクトマネジメント",
+      "rows": [
+        [
+          "イ",
+          "CPIが1未満でコスト効率が悪く、SPIは1を超えて出来高が計画を上回ります"
+        ],
+        [
+          "エ",
+          "コストと日程の評価が逆です"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s13": 1
+      }
+    }
+  ]
+}

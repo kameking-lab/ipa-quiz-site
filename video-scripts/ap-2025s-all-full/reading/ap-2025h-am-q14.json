@@ -1,0 +1,262 @@
+{
+  "question_id": "ap-2025h-am-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "リアルタイム OS において、実行中のタスクがプリエンプションによって遷移する状態はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "休止状態"
+      },
+      {
+        "label_official": "イ",
+        "text": "実行可能状態"
+      },
+      {
+        "label_official": "ウ",
+        "text": "終了状態"
+      },
+      {
+        "label_official": "エ",
+        "text": "待ち状態"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "リアルタイムオー・エスにおいて、実行中のタスクがプリエンプションによって遷移する状態はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。リアルタイムオー・エス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リアルタイムオー・エスにおいて、実行中のタスクがプリエンプションによって遷移する状態はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。休止状態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。実行可能状態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。終了状態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。待ち状態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リアルタイムオー・エスにおいて、実行中のタスクがプリエンプションによって遷移する状態はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。実行可能状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、実行可能状態という内容でした。正しいです。実行条件は満たしていてシー・ピー・ユー割当てを待つので、実行可能状態への遷移になります。プリエンプションは実行中のタスクからシー・ピー・ユーを強制的に取り上げることです。タスクは再開可能で、資源や事象を待つ理由がなければ実行可能状態へ戻ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、休止状態という内容でした。誤りです。休止は起動していない状態であり、シー・ピー・ユーを一時的に譲っただけのタスクが戻る状態ではありません。プリエンプションは実行中のタスクからシー・ピー・ユーを強制的に取り上げることです。タスクは再開可能で、資源や事象を待つ理由がなければ実行可能状態へ戻ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、終了状態という内容でした。誤りです。処理が完了したわけではなく再開を待つので、プリエンプションだけで終了状態にはなりません。プリエンプションは実行中のタスクからシー・ピー・ユーを強制的に取り上げることです。タスクは再開可能で、資源や事象を待つ理由がなければ実行可能状態へ戻ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、待ち状態という内容でした。誤りです。待ち状態は入出力などの事象待ちの状態で、シー・ピー・ユーを取り上げられたための実行待ちとは違います。プリエンプションは実行中のタスクからシー・ピー・ユーを強制的に取り上げることです。タスクは再開可能で、資源や事象を待つ理由がなければ実行可能状態へ戻ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プリエンプションとは、実行中のタスクをより優先度の高いタスクのために一時的に中断させることです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "休止状態",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "実行可能状態",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "終了状態",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "待ち状態",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "オー・エス",
+      "reading": "オー・エス"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "シー・ピー・ユー",
+      "reading": "シー・ピー・ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リアルタイム OS",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

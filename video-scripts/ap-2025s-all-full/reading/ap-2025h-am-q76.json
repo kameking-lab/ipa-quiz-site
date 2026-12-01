@@ -1,0 +1,286 @@
+{
+  "question_id": "ap-2025h-am-q76",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "表から、卸売業A社と小売業B社の財務指標を比較したとき、卸売業A社について適切な記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "売上高、総資産の額がともに低く、総資産回転率も低い。"
+      },
+      {
+        "label_official": "イ",
+        "text": "売上高営業利益率が高く、総資産営業利益率も高い。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "営業利益,総資産の額がともに低く、総資産営業利益率も低い。"
+      },
+      {
+        "label_official": "エ",
+        "text": "総資産回転率が高く、総資産営業利益率も高い。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "経営戦略に関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。経営戦略。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表から、卸売業エー社と小売業ビー社の財務指標を比較したとき、卸売業エー社について適切な記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。売上高、総資産の額がともに低く、総資産回転率も低い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。売上高営業利益率が高く、総資産営業利益率も高い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。営業利益、総資産の額がともに低く、総資産営業利益率も低い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。総資産回転率が高く、総資産営業利益率も高い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "経営戦略に関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。総資産回転率が高く、総資産営業利益率も高いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、総資産回転率が高く、総資産営業利益率も高いという内容でした。エー社の総資産回転率は800割る100イコール8回、総資産営業利益率は20割る100イコール20パーセントです。ビー社の約1.11回、10パーセントをどちらも上回ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、売上高、総資産の額がともに低く、総資産回転率も低いという内容でした。エー社の売上高と総資産の金額はいずれもビー社より小さいですが、総資産回転率は800割る100イコール8回で、ビー社の約1.11回より高いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、売上高営業利益率が高く、総資産営業利益率も高いという内容でした。エー社の総資産営業利益率はビー社より高いですが、売上高営業利益率は20割る800イコール2.5パーセントで、ビー社の90割る1000イコール9パーセントを下回ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、営業利益、総資産の額がともに低く、総資産営業利益率も低いという内容でした。営業利益と総資産の額が小さくても、割った結果まで小さいとは限りません。総資産営業利益率はエー社20パーセント、ビー社10パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "総資産回転率は売上高割る総資産、総資産営業利益率は営業利益割る総資産です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "売上高、総資産の額がともに低く、総資産回転率も低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "売上高営業利益率が高く、総資産営業利益率も高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "営業利益,総資産の額がともに低く、総資産営業利益率も低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "総資産回転率が高く、総資産営業利益率も高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "経営戦略",
+      "rows": [
+        [
+          "エ",
+          "A社の総資産回転率は800÷100=8回、総資産営業利益率は20÷100=20%です"
+        ],
+        [
+          "ウ",
+          "営業利益と総資産の額が小さくても、割った結果まで小さいとは限りません"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s12": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "question_id": "ap-2025h-am-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "A, B, C の順序で入力されるデータがある。各データについてスタックへの挿入と取出しを1回ずつ行うことができる場合、データの出力順序は何通りあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3"
+      },
+      {
+        "label_official": "イ",
+        "text": "4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "5"
+      },
+      {
+        "label_official": "エ",
+        "text": "6"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "エー、 ビー、 シー の順序で入力されるデータがある。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。各データ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、 ビー、 シー の順序で入力されるデータがある。各データについてスタックへの挿入と取出しを1回ずつ行うことができる場合、データの出力順序は何通りあるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。5。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー、 ビー、 シー の順序で入力されるデータがある。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。5です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、5という内容でした。正しいです。六つの順列のうちシー・エー・ビーだけがスタックの後入れ先出しに反するため、可能なのは5通りです。スタックは後から入れたものを先に出します。エー・ビー・シー、エー・シー・ビー、ビー・エー・シー、ビー・シー・エー、シー・ビー・エーは可能ですが、シー・エー・ビーはシーを出す時点でビーがエーの上に残るため不可能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、3という内容でした。誤りです。3通りより多く、出し入れを途中に挟めばエー・ビー・シーやビー・エー・シーなども作れるので、可能な順を全て数えていません。スタックは後から入れたものを先に出します。エー・ビー・シー、エー・シー・ビー、ビー・エー・シー、ビー・シー・エー、シー・ビー・エーは可能ですが、シー・エー・ビーはシーを出す時点でビーがエーの上に残るため不可能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、4という内容でした。誤りです。4通りでは少なく、入力順と逆順のほか途中で取り出す順も含めると五つあります。スタックは後から入れたものを先に出します。エー・ビー・シー、エー・シー・ビー、ビー・エー・シー、ビー・シー・エー、シー・ビー・エーは可能ですが、シー・エー・ビーはシーを出す時点でビーがエーの上に残るため不可能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、6という内容でした。誤りです。全ての順列を出せるわけではなく、シー・エー・ビーはシーを先に出した後にビーより先にエーを出せないため除きます。スタックは後から入れたものを先に出します。エー・ビー・シー、エー・シー・ビー、ビー・エー・シー、ビー・シー・エー、シー・ビー・エーは可能ですが、シー・エー・ビーはシーを出す時点でビーがエーの上に残るため不可能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この問題は、スタックというデータ構造を用いた場合の可能な出力順序を問うています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "CAB",
+      "meaning": "シー・エー・ビー",
+      "reading": "シー・エー・ビー"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "エー・ビー・シー",
+      "reading": "エー・ビー・シー"
+    },
+    {
+      "literal": "ACB",
+      "meaning": "エー・シー・ビー",
+      "reading": "エー・シー・ビー"
+    },
+    {
+      "literal": "BAC",
+      "meaning": "ビー・エー・シー",
+      "reading": "ビー・エー・シー"
+    },
+    {
+      "literal": "BCA",
+      "meaning": "ビー・シー・エー",
+      "reading": "ビー・シー・エー"
+    },
+    {
+      "literal": "CBA",
+      "meaning": "シー・ビー・エー",
+      "reading": "シー・ビー・エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "各データ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

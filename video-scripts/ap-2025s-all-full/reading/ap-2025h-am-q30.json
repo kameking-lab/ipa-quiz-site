@@ -1,0 +1,303 @@
+{
+  "question_id": "ap-2025h-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "MTU (Maximum Transmission Unit) が 1,500 バイトに設定された IPv4 ネットワークで、2,000 バイトのデータをTCP を用いて送信するときに、二つ目に送信されるパケットに含まれるデータは何バイトか。ここで、TCP ヘッダー長は20バイト,IP ヘッダー長は20バイト, イーサネットのヘッダー長とトレーラー長は、それぞれ14バイトと4バイトとする。また、データを複数パケットに分割して送信するときは、先に送信するパケットに格納できる上限までデータを含めて送信するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "500"
+      },
+      {
+        "label_official": "イ",
+        "text": "540"
+      },
+      {
+        "label_official": "ウ",
+        "text": "580"
+      },
+      {
+        "label_official": "エ",
+        "text": "598"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エム・ティー・ユー 、Maximum Transmission Unit、 が 1500 バイトに設定されたアイPv4 ネットワークで、2000 バイトのデータをティー・シー・ピー を用いて送信するときに、二つ目に送信されるパケットに含まれるデータは何バイトか。ここで、ティー・シー・ピー ヘッダー長は20バイト、アイ・ピー ヘッダー長は20バイト、 イーサネットのヘッダー長とトレーラー長は、それぞれ14バイトと4バイトとする。また、データを複数パケットに分割して送信するときは、先に送信するパケットに格納できる上限までデータを含めて送信するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。500。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。540。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。580。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。598。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。540です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、540という内容でした。正しいです。ティー・シー・ピーとアイ・ピーのヘッダを差し引いた1460を先に送り、残り540となるので条件に一致します。エム・ティー・ユーはアイ・ピーパケットの上限であり、ティー・シー・ピーデータの上限は1500引く20引く20イコール1460バイトです。2個目のデータは2000引く1460イコール540バイトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、500という内容でした。誤りです。500はヘッダを無視して2000引く1500とした値で、最初のパケットへデータ1500を格納できません。エム・ティー・ユーはアイ・ピーパケットの上限であり、ティー・シー・ピーデータの上限は1500引く20引く20イコール1460バイトです。2個目のデータは2000引く1460イコール540バイトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、580という内容でした。誤りです。580はヘッダを余分に差し引いた値です。エム・ティー・ユーから除くのはアイ・ピー20とティー・シー・ピー20の計40です。エム・ティー・ユーはアイ・ピーパケットの上限であり、ティー・シー・ピーデータの上限は1500引く20引く20イコール1460バイトです。2個目のデータは2000引く1460イコール540バイトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、598という内容でした。誤りです。598はEthernetの18バイトも扱いに混ぜています。エム・ティー・ユーの1500にはEthernetのヘッダ等を含めません。エム・ティー・ユーはアイ・ピーパケットの上限であり、ティー・シー・ピーデータの上限は1500引く20引く20イコール1460バイトです。2個目のデータは2000引く1460イコール540バイトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エム・ティー・ユーが1500バイトはアイ・ピーパケット全体、アイ・ピーヘッダー足すティー・シー・ピーヘッダー足すデータ、の最大長を指します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "540",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "580",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "598",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MTU",
+      "meaning": "エム・ティー・ユー",
+      "reading": "エム・ティー・ユー"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "ティー・シー・ピー",
+      "reading": "ティー・シー・ピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "-",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

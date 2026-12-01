@@ -1,0 +1,261 @@
+{
+  "question_id": "ap-2025h-am-q44",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "パスワードクラックの対策のうち、ストレッチングに該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "あらかじめ利用者だけが知っている質問と答えをシステムに登録しておき、普段と異なるログイン方法の場合に追加で質問を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定時間内にパスワードを一定回数誤ったとき、それ以降のログインを試行できないようにする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "パスワードの照合のためのハッシュ値を、パスワードに対してハッシュ化を繰り返して、求める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "パスワードの照合のためのハッシュ値を、パスワードに利用者 ID ごとに異なる文字列を付加してからハッシュ化して、求める。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "パスワードクラックの対策のうち、ストレッチングに該当するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パスワードクラックの対策のうち、ストレッチングに該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。あらかじめ利用者だけが知っている質問と答えをシステムに登録しておき、普段と異なるログイン方法の場合に追加で質問を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一定時間内にパスワードを一定回数誤ったとき、それ以降のログインを試行できないようにする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。パスワードの照合のためのハッシュ値を、パスワードに対してハッシュ化を繰り返して、求める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。パスワードの照合のためのハッシュ値を、パスワードに利用者アイ・ディー ごとに異なる文字列を付加してからハッシュ化して、求める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パスワードクラックの対策のうち、ストレッチングに該当するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。パスワードの照合のためのハッシュ値を、パスワードに対してハッシュ化を繰り返して、求めるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、パスワードの照合のためのハッシュ値を、パスワードに対してハッシュ化を繰り返して、求めるという内容でした。正しいです。ハッシュ化を繰り返して候補検証の計算量を増やすため、ストレッチングの説明に一致します。ストレッチングはパスワードから検証値を作る計算を繰り返し、1候補を試すコストを増やします。漏えい後の大量のオフライン試行を遅くする狙いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、普段と異なるログイン方法の場合に追加で質問を行うという内容でした。誤りです。秘密の質問などの追加認証であり、パスワードのハッシュ計算そのものを重くする手法ではありません。ストレッチングはパスワードから検証値を作る計算を繰り返し、1候補を試すコストを増やします。漏えい後の大量のオフライン試行を遅くする狙いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、一定時間内にパスワードを一定回数誤ったとき、それ以降のログインを試行できないようにするという内容でした。誤りです。失敗回数でログインを止めるアカウントロックであり、保存したハッシュに対する計算コストの増加とは違います。ストレッチングはパスワードから検証値を作る計算を繰り返し、1候補を試すコストを増やします。漏えい後の大量のオフライン試行を遅くする狙いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、パスワードに利用者アイ・ディー ごとに異なる文字列を付加してからハッシュ化してという内容でした。誤りです。利用者ごとに異なる文字列を加えるのはソルトで、反復計算を行うストレッチングとは別の対策です。ストレッチングはパスワードから検証値を作る計算を繰り返し、1候補を試すコストを増やします。漏えい後の大量のオフライン試行を遅くする狙いです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パスワードクラック対策としてのストレッチングとは、パスワードからハッシュ値を生成する際に、ハッシュ計算を何度も繰り返すことで、計算に要する時間を長くする手法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "あらかじめ利用者だけが知っている質問と答えをシステムに登録しておき、普段と異なるログイン方法の場合に追加で質問を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一定時間内にパスワードを一定回数誤ったとき、それ以降のログインを試行できないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "パスワードの照合のためのハッシュ値を、パスワードに対してハッシュ化を繰り返して、求める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "パスワードの照合のためのハッシュ値を、パスワードに利用者 ID ごとに異なる文字列を付加してからハッシュ化して、求める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ID",
+      "meaning": "アイ・ディー",
+      "reading": "アイ・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

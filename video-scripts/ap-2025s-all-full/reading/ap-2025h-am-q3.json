@@ -1,0 +1,257 @@
+{
+  "question_id": "ap-2025h-am-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "AI における機械学習の過程において、過学習と疑われたときの解消方法として,最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "訓練した時と同じ精度を出すために、訓練データをテストデータとして使用する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "精度を高めるために、元の訓練データに加工を施し、訓練データの量を増やす。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "予測した結果に近づけるために、モデルをより複雑にする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "より多くの未知のデータに対して予測できるように、汎化性能を下げる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "エー・アイに関して最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。エー・アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー・アイにおける機械学習の過程において、過学習と疑われたときの解消方法として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。訓練した時と同じ精度を出すために、訓練データをテストデータとして使用する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。精度を高めるために、元の訓練データに加工を施し、訓練データの量を増やす。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。予測した結果に近づけるために、モデルをより複雑にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。より多くの未知のデータに対して予測できるように、汎化性能を下げる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー・アイに関して最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。精度を高めるために、元の訓練データに加工を施し、訓練データの量を増やすという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、精度を高めるために、元の訓練データに加工を施し、訓練データの量を増やすという内容でした。正しいです。過学習は、モデルが限られた訓練データの細部やノイズまで覚え込み、未知データへの汎化性能が落ちる状態です。回転・反転・ノイズ付加などのデータ拡張、データオーグメンテーション、で訓練データを加工して増やすと、多様なパターンを学習でき、特定データへの過剰適合が抑えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、訓練した時と同じ精度を出すために、訓練データをテストデータとして使用するという内容でした。誤りです。訓練データをテストデータに使うと、モデルが既に覚えたデータで評価することになり、見かけの精度が高く出るだけです。過学習は未知データに対する精度の低下なので、この方法では過学習を見逃します。解消にもなりません。テストデータは訓練に使わないデータを分けて用意します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、予測した結果に近づけるために、モデルをより複雑にするという内容でした。誤りです。モデルを複雑にする、層やパラメータを増やす、と表現力が上がり、訓練データへの適合がさらに強まるため、過学習は悪化します。過学習の対策は逆に、モデルの単純化、正則化、ドロップアウト、早期終了などで複雑さを抑える方向です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、より多くの未知のデータに対して予測できるように、汎化性能を下げるという内容でした。誤りです。汎化性能とは未知のデータに対して正しく予測できる能力であり、過学習はこの汎化性能が低下した状態です。未知データへの予測を良くしたいなら汎化性能は上げる必要があり、下げる、は目的と手段が逆になっています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "過学習は、モデルが訓練データに過度に適合し、未知のデータに対する汎化性能が低下する現象です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "訓練した時と同じ精度を出すために、訓練データをテストデータとして使用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "精度を高めるために、元の訓練データに加工を施し、訓練データの量を増やす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "予測した結果に近づけるために、モデルをより複雑にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "より多くの未知のデータに対して予測できるように、汎化性能を下げる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "エー・アイ",
+      "reading": "エー・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "AI",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "question_id": "ap-2025h-am-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "PKIを構成する OCSP を利用する目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "誤って破棄してしまった秘密鍵の再発行処理の進捗状況を問い合わせる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "デジタル証明書から生成した鍵情報の交換がOCSP クライアントとOCSP レスポンダーの間で失敗した際、認証状態を確認する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "デジタル証明書が失効しているかどうかの状態を問い合わせる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "有効期限が切れたデジタル証明書の更新処理の進捗状況を確認する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ピー・ケー・アイを構成するオー・シー・エス・ピー を利用する目的はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピー・ケー・アイを構成するオー・シー・エス・ピー を利用する目的はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。誤って破棄してしまった秘密鍵の再発行処理の進捗状況を問い合わせる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。デジタル証明書から生成した鍵情報の交換がオー・シー・エス・ピー クライアントとオー・シー・エス・ピー レスポンダーの間で失敗した際、認証状態を確認する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。デジタル証明書が失効しているかどうかの状態を問い合わせる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。有効期限が切れたデジタル証明書の更新処理の進捗状況を確認する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピー・ケー・アイを構成するオー・シー・エス・ピー を利用する目的はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。デジタル証明書が失効しているかどうかの状態を問い合わせるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、デジタル証明書が失効しているかどうかの状態を問い合わせるという内容でした。正しいです。証明書の状態を応答者へ問い合わせて確認するので、オー・シー・エス・ピーの利用目的に一致します。オー・シー・エス・ピーは証明書が失効していないかをオンラインで問合せるためのプロトコルです。有効期限内でも秘密鍵の漏えいなどで失効している場合を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、誤って破棄してしまった秘密鍵の再発行処理の進捗状況を問い合わせるという内容でした。誤りです。秘密鍵を復元したり再発行の進捗を調べたりするものではなく、証明書の失効状態を調べます。オー・シー・エス・ピーは証明書が失効していないかをオンラインで問合せるためのプロトコルです。有効期限内でも秘密鍵の漏えいなどで失効している場合を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、認証状態を確認するという内容でした。誤りです。鍵交換の失敗時の認証状態を確認する仕様ではなく、特定証明書の失効状況を回答する仕様です。オー・シー・エス・ピーは証明書が失効していないかをオンラインで問合せるためのプロトコルです。有効期限内でも秘密鍵の漏えいなどで失効している場合を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、有効期限が切れたデジタル証明書の更新処理の進捗状況を確認するという内容でした。誤りです。証明書の更新作業の進捗を調べるものではなく、既存証明書が失効しているかを確認します。オー・シー・エス・ピーは証明書が失効していないかをオンラインで問合せるためのプロトコルです。有効期限内でも秘密鍵の漏えいなどで失効している場合を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オー・シー・エス・ピー 、Online Certificate Status Protocol、 は、エックス.509デジタル証明書の失効状態をリアルタイムで確認するために用いられるプロトコルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "誤って破棄してしまった秘密鍵の再発行処理の進捗状況を問い合わせる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "デジタル証明書から生成した鍵情報の交換がOCSP クライアントとOCSP レスポンダーの間で失敗した際、認証状態を確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "デジタル証明書が失効しているかどうかの状態を問い合わせる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "有効期限が切れたデジタル証明書の更新処理の進捗状況を確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PKI",
+      "meaning": "ピー・ケー・アイ",
+      "reading": "ピー・ケー・アイ"
+    },
+    {
+      "literal": "OCSP",
+      "meaning": "オー・シー・エス・ピー",
+      "reading": "オー・シー・エス・ピー"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

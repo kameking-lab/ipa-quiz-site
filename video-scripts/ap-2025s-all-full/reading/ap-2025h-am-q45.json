@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2025h-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "デザインレビューの目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "設計工程内で、設計工程の成果物の問題点を発見する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "品質保証部門が,全成果物の出荷の可否を判定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "品質保証部門によるプログラムのサンプリング検査によって、設計者では気付かない品質上の問題点を発見する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロジェクトマネジメントのプロセス上の問題点を発見する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "デザインレビューの目的はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。デザインレビューの目的。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デザインレビューの目的はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。設計工程内で、設計工程の成果物の問題点を発見する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。品質保証部門が、全成果物の出荷の可否を判定する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。品質保証部門によるプログラムのサンプリング検査によって、設計者では気付かない品質上の問題点を発見する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プロジェクトマネジメントのプロセス上の問題点を発見する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デザインレビューの目的はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。設計工程内で、設計工程の成果物の問題点を発見するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、設計工程内で、設計工程の成果物の問題点を発見するという内容でした。正しいです。デザインレビューは設計工程の中で行うレビューです。基本設計書や詳細設計書などの成果物を関係者が確認し、設計の誤りや漏れ、要件との不整合を早期に見つけます。これにより、後工程での手戻りを減らし、品質を高めることが目的です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、品質保証部門が、全成果物の出荷の可否を判定するという内容でした。誤りです。品質保証部門が全成果物について出荷の可否を判定するのは、開発の最終段階で行う出荷判定、出荷審査、です。デザインレビューは設計工程内で設計成果物の問題点を見つける活動であり、出荷の可否を決めるものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、品質保証部門によるプログラムのサンプリング検査によってという内容でした。誤りです。品質保証部門が完成したプログラムを抜き取って検査するのは、サンプリング検査による品質監査の方法です。検査対象がプログラムであり、実施時期も製造後です。デザインレビューは、設計工程の成果物である設計書を対象に行う点が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プロジェクトマネジメントのプロセス上の問題点を発見するという内容でした。誤りです。プロジェクトマネジメントのプロセス上の問題点を見つけるのは、プロジェクト監査やレトロスペクティブ、プロセス改善活動の目的です。デザインレビューは、管理プロセスではなく、設計成果物そのものの内容を評価するものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "デザインレビューは、システムの設計段階において、設計書の品質や要求事項への適合性、潜在的な問題点などを、関係者間で評価・検討することを目的に行われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "設計工程内で、設計工程の成果物の問題点を発見する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "品質保証部門が,全成果物の出荷の可否を判定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "品質保証部門によるプログラムのサンプリング検査によって、設計者では気付かない品質上の問題点を発見する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "プロジェクトマネジメントのプロセス上の問題点を発見する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "デザインレビューの目的",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

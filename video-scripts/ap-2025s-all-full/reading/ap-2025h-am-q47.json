@@ -1,0 +1,257 @@
+{
+  "question_id": "ap-2025h-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェアの保守性を定量評価するときに使用する指標として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(運用期間中に発生した不具合件数)÷(プログラムの規模)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(適正規模の基準を満たすプログラムの数) ÷ (プログラムの総数)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(テスト実施済みの分岐の数) ÷ (プログラムの総分岐数)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(プログラムの推定総エラー数) - (摘出エラー数)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ソフトウェアの保守性を定量評価するときに使用する指標として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの保守性を定量評価するときに使用する指標として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。運用期間中に発生した不具合件数、割る、プログラムの規模。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。適正規模の基準を満たすプログラムの数、 割る 、プログラムの総数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。テスト実施済みの分岐の数、 割る 、プログラムの総分岐数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プログラムの推定総エラー数、 - 、摘出エラー数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの保守性を定量評価するときに使用する指標として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。適正規模の基準を満たすプログラムの数、 割る 、プログラムの総数という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、適正規模の基準を満たすプログラムの数、 割る 、プログラムの総数という内容でした。正しいです。適正な大きさのプログラムの割合を測るので、複雑さや修正のしやすさに関わる保守性の指標になります。プログラムが適切な大きさに分割されていれば、理解・修正・試験をしやすくなります。適正規模を満たす割合は保守のしやすさを定量的に評価する指標です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、運用期間中に発生した不具合件数、割る、プログラムの規模という内容でした。誤りです。不具合件数を規模で割るのは欠陥密度で、主に信頼性などを評価する指標です。プログラムが適切な大きさに分割されていれば、理解・修正・試験をしやすくなります。適正規模を満たす割合は保守のしやすさを定量的に評価する指標です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、テスト実施済みの分岐の数、 割る 、プログラムの総分岐数という内容でした。誤りです。分岐を試験で通った割合は分岐網羅率で、試験のカバー範囲を示すもので保守性の直接の指標ではありません。プログラムが適切な大きさに分割されていれば、理解・修正・試験をしやすくなります。適正規模を満たす割合は保守のしやすさを定量的に評価する指標です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プログラムの推定総エラー数、 - 、摘出エラー数という内容でした。誤りです。推定総数から摘出数を引くのは残存エラー数の推定で、修正や理解のしやすさを測っていません。プログラムが適切な大きさに分割されていれば、理解・修正・試験をしやすくなります。適正規模を満たす割合は保守のしやすさを定量的に評価する指標です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの保守性は、プログラムの変更や修正のしやすさを示す指標です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(運用期間中に発生した不具合件数)÷(プログラムの規模)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(適正規模の基準を満たすプログラムの数) ÷ (プログラムの総数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(テスト実施済みの分岐の数) ÷ (プログラムの総分岐数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(プログラムの推定総エラー数) - (摘出エラー数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}
