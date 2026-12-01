@@ -1,0 +1,230 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-zaimu-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/B1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026B.pdf"
+  },
+  "original": {
+    "prompt": "当社は製品別事業部制を採用しており、以下の3つの部門(A、B、C)の損益 データに基づき、部門責任者の業績評価を行う。部門責任者の業績評価に関する記 述として、最も適切なものを下記の解答群から選べ。 (単位:百万円) 部門 売上高 管理不能 個別固定費 管理可能 個別固定費 変動費 A 1,000 100 150 600 B 1,200 50 300 800 C 800 200 100 400 〔解答群〕",
+    "conditions": [
+      "部門の損益の単位は百万円です。売上高、管理不能個別固定費、管理可能個別固定費、変動費の順に読みます。エー部門は1000、100、150、600。ビー部門は1200、50、300、800。シー部門は800、200、100、400です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "すべての部門の責任者で同等である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "部門Aの責任者が最も優れている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "部門Bの責任者が最も優れている。"
+      },
+      {
+        "label_official": "エ",
+        "text": "部門Cの責任者が最も優れている。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "事業部責任者の業績。最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。事業部責任者の業績。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "当社は製品別事業部制を採用しており、以下の3つの部門、エー、ビー、シー、の損益データに基づき、部門責任者の業績評価を行う。部門責任者の業績評価に関する記述として、最も適切なものを下記の解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "部門の損益の単位は百万円です。売上高、管理不能個別固定費、管理可能個別固定費、変動費の順に読みます。エー部門は1000、100、150、600。ビー部門は1200、50、300、800。シー部門は800、200、100、400です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。すべての部門の責任者で同等である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。部門エーの責任者が最も優れている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。部門ビーの責任者が最も優れている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。部門シーの責任者が最も優れている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事業部責任者の業績。最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。部門シーの責任者が最も優れているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "責任者の管理可能利益は、売上高から変動費と管理可能な個別固定費を引きます。エーは250百万円、ビーは100百万円、シーは300百万円です。シー部門の責任者の管理可能利益が最大です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "責任者の評価には、その責任者が管理できる利益を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "すべての部門の責任者で同等である。",
+      "error_span": "すべての部門の責任者で同等である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "部門Aの責任者が最も優れている。",
+      "error_span": "部門Aの責任者が最も優れている。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "部門Bの責任者が最も優れている。",
+      "error_span": "部門Bの責任者が最も優れている。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "部門Cの責任者が最も優れている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

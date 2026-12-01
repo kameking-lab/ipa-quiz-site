@@ -1,0 +1,173 @@
+{
+  "question_id": "webdesign2-2026-round2-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "正しいものは1、間違っているものは2を選びなさい。\n\nCSS のbackground-image プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に （上に重なった状態で）表示される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "背景画像の重なり順。正しいものは1、間違っているものは2です。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。背景画像の重なり順。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいものは1、間違っているものは2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー エスエスのbackgroundハイフンimage プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に 、上に重なった状態で、表示される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "背景画像の重なり順。正しいものは1、間違っているものは2です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。間違っているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "背景画像を複数指定した場合は、リストの先頭に書いた画像ほど手前になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "後ろほど手前という説明は逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しいものは1、間違っているものは2を選びなさい。\n\nCSS のbackground-image プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に （上に重なった状態で）表示される。",
+      "error_span": "正しいものは1、間違っているものは2を選びなさい。\n\nCSS のbackground-image プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に （上に重なった状態で）表示される。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "正しいものは1、間違っているものは2を選びなさい。\n\nCSS のbackground-image プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に （上に重なった状態で）表示される。",
+      "error_span": "正しいものは1、間違っているものは2を選びなさい。\n\nCSS のbackground-image プロパティで複数の背景画像を指定した場合、後から指定した画像ほど手前に （上に重なった状態で）表示される。",
+      "reason_mode": "brief",
+      "covered_by": "reason-08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSS",
+      "meaning": "略称または固有名詞",
+      "reading": "シー エス エス"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "特殊記号",
+      "reading": "ハイフン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "背景画像を複数指定した場合は、リストの先頭に書いた画像ほど手前になります",
+      "source": "https://www.w3.org/TR/CSS/"
+    }
+  ]
+}

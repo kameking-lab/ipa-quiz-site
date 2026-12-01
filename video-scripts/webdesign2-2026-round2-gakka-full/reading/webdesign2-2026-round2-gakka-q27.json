@@ -1,0 +1,219 @@
+{
+  "question_id": "webdesign2-2026-round2-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "次のPHP コードを実行したとき、画面に表示される結果はどれか。以下より1 つ選択しなさい。\n\n```php\n<?php\n$path = \"img/banner/main.png\";\n$parts = explode(\"/\", $path);\necho $parts[0] . \"-\" . $parts[2];\n?>\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "img-banner"
+      },
+      {
+        "label_official": "2",
+        "text": "img-main.png"
+      },
+      {
+        "label_official": "3",
+        "text": "banner-main.png"
+      },
+      {
+        "label_official": "4",
+        "text": "img/banner/main.png"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ピーエイチピーの文字列処理を実行したときの出力を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。文字列の分割と連結。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーエイチピーのコードを実行すると、何が表示されるか。一つ選んでください。ピーエイチピーの開始タグの中で、ドルパスという変数に文字列、アイエムジー、スラッシュ、バナー、スラッシュ、メインドットピー エヌジー、を代入します。次にドルパーツへ、エクスプロードの結果を代入します。エクスプロードの第一引数はスラッシュ一文字の文字列、第二引数はドルパスです。エコーで、ドルパーツの添字ゼロの値、ハイフン一文字の文字列、ドルパーツの添字2の値を、ドット演算子でこの順に連結して出力します。最後にピーエイチピーの終了タグです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アイエムジー、ハイフン、バナー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アイエムジー、ハイフン、メインドットピー エヌジー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バナー、ハイフン、メインドットピー エヌジー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイエムジー、スラッシュ、バナー、スラッシュ、メインドットピー エヌジー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーエイチピーの文字列処理を実行したときの出力を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アイエムジー、ハイフン、メインドットピー エヌジーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "スラッシュで分割すると、添字ゼロがアイエムジー、添字1がバナー、添字2がメインドットピー エヌジーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "添字ゼロと2を、間にハイフンを入れて連結します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "img-banner",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "img-main.png",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "banner-main.png",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "img/banner/main.png",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "$",
+      "meaning": "PHP変数の先頭記号",
+      "reading": "ドル"
+    },
+    {
+      "literal": "/",
+      "meaning": "ファイルパスの区切り",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": ".",
+      "meaning": "PHPの文字列連結演算子",
+      "reading": "ドット"
+    },
+    {
+      "literal": "[]",
+      "meaning": "配列の添字",
+      "reading": "添字"
+    },
+    {
+      "literal": "-",
+      "meaning": "出力する文字",
+      "reading": "ハイフン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "スラッシュで分割すると、添字ゼロがアイ エム ジー、添字1がバナー、添字2がメイン ドット ピー エヌ ジーです",
+      "source": "https://www.php.net/manual/ja/"
+    }
+  ]
+}

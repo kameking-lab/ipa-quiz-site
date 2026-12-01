@@ -1,0 +1,413 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-joho-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/F1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026F.pdf"
+  },
+  "original": {
+    "prompt": "ある小売店では、以下に示す「販売記録」表を用いて販売管理を行っている。\n販売記録\n管理ID\n注文ID\n日付\n顧客ID\n顧客名\n商品ID\n数量\n販売金額\n1\nTK-10001\n2026-04-01\nC-0003\n会計 春香\nP-101\n2\n36000\n2\nTK-10001\n2026-04-01\nC-0003\n会計 春香\nP-102\n1\n25000\n3\nTK-10002\n2026-04-02\nC-0006\n法務 冬美\nP-102\n3\n75000\n4\nTK-10003\n2026-04-03\nC-0002\n政策 次郎\nP-101\n3\n54000\n5\nTK-10003\n2026-04-03\nC-0002\n政策 次郎\nP-103\n5\n60000\n6\nTK-10004\n2026-04-06\nC-0005\n運営 秋子\nP-102\n2\n50000\n7\nTK-10005\n2026-04-06\nC-0004\n経営 夏美\nP-101\n1\n18000\n8\nTK-10005\n2026-04-06\nC-0004\n経営 夏美\nP-102\n1\n25000\n9\nTK-10005\n2026-04-06\nC-0004\n経営 夏美\nP-103\n1\n12000\n10\nTK-10006\n2026-04-07\nC-0001\n経済 一郎\nP-102\n2\n50000\n…\n…\n…\n…\n…\n…\n…\n…\n　顧客や商品の販売傾向を分析するために、この「販売記録」表からいくつかの表を\n作成するSQL 文を考えた。次のSQL 文①とSQL 文②に対する説明文ａ～ｆの組\nみ合わせとして、最も適切なものを下記の解答群から選べ。\n【SQL 文①】\n　SELECT　顧客ID，SUM（販売金額）　AS　合計\n　FROM　販売記録　GROUP BY　顧客ID　ORDER BY　合計　DESC;\n【SQL 文②】\n　SELECT　商品ID，COUNT（顧客ID）　AS　総数\n　FROM　販売記録　GROUP BY　商品ID　ORDER BY　総数　ASC;\n\n［説明文］\nａ　顧客ID、および顧客ID ごとの販売金額の合計を、合計額の小さい順に表示\nする。\nｂ　顧客ID、および顧客ID ごとの販売金額の合計を、合計額の大きい順に表示\nする。\nｃ　顧客ID、および顧客ID ごとの販売商品数の合計を、合計数の多い順に表示\nする。\nｄ　商品ID、および商品ID ごとに販売したユニーク顧客数（同一顧客ID の重\n複を除く）の総数を、総数の多い順に表示する。\nｅ　商品ID、および商品ID ごとに販売したユニーク顧客数（同一顧客ID の重\n複を除く）の総数を、総数の少ない順に表示する。\nｆ　商品ID、および商品ID ごとに販売した延べ顧客数（同一顧客ID の重複を\n含む）の総数を、総数の少ない順に表示する。",
+    "conditions": [
+      "小売店では、販売記録という表で販売管理をしています。列は管理アイディー、注文アイディー、日付、顧客アイディー、顧客名、商品アイディー、数量、販売金額の順です。管理番号1。注文はTK-10001、日付は2026年4月1日、顧客はC-0003、会計 春香、商品はP-101、数量は2、販売金額は36000です。管理番号2。注文はTK-10001、日付は2026年4月1日、顧客はC-0003、会計 春香、商品はP-102、数量は1、販売金額は25000です。管理番号3。注文はTK-10002、日付は2026年4月2日、顧客はC-0006、法務 冬美、商品はP-102、数量は3、販売金額は75000です。管理番号4。注文はTK-10003、日付は2026年4月3日、顧客はC-0002、政策 次郎、商品はP-101、数量は3、販売金額は54000です。管理番号5。注文はTK-10003、日付は2026年4月3日、顧客はC-0002、政策 次郎、商品はP-103、数量は5、販売金額は60000です。管理番号6。注文はTK-10004、日付は2026年4月6日、顧客はC-0005、運営 秋子、商品はP-102、数量は2、販売金額は50000です。管理番号7。注文はTK-10005、日付は2026年4月6日、顧客はC-0004、経営 夏美、商品はP-101、数量は1、販売金額は18000です。管理番号8。注文はTK-10005、日付は2026年4月6日、顧客はC-0004、経営 夏美、商品はP-102、数量は1、販売金額は25000です。管理番号9。注文はTK-10005、日付は2026年4月6日、顧客はC-0004、経営 夏美、商品はP-103、数量は1、販売金額は12000です。管理番号10。注文はTK-10006、日付は2026年4月7日、顧客はC-0001、経済 一郎、商品はP-102、数量は2、販売金額は50000です。表には続きがあります。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SQL 文①：ａ　　SQL 文②：ｄ"
+      },
+      {
+        "label_official": "イ",
+        "text": "SQL 文①：ａ　　SQL 文②：ｅ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SQL 文①：ｂ　　SQL 文②：ｅ"
+      },
+      {
+        "label_official": "エ",
+        "text": "SQL 文①：ｂ　　SQL 文②：ｆ"
+      },
+      {
+        "label_official": "オ",
+        "text": "SQL 文①：ｃ　　SQL 文②：ｆ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "二つのエスキューエル文の説明の組合せとして、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。販売記録を集計する照会。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "小売店では、販売記録という表で販売管理をしています。列は管理アイディー、注文アイディー、日付、顧客アイディー、顧客名、商品アイディー、数量、販売金額の順です。管理番号1。注文はティー ケーハイフン10001、日付は2026年4月1日、顧客はシーハイフン0003、会計春香、商品はピーハイフン101、数量は2、販売金額は36000です。管理番号2。注文はティー ケーハイフン10001、日付は2026年4月1日、顧客はシーハイフン0003、会計春香、商品はピーハイフン102、数量は1、販売金額は25000です。管理番号3。注文はティー ケーハイフン10002、日付は2026年4月2日、顧客はシーハイフン0006、法務冬美、商品はピーハイフン102、数量は3、販売金額は75000です。管理番号4。注文はティー ケーハイフン10003、日付は2026年4月3日、顧客はシーハイフン0002、政策次郎、商品はピーハイフン101、数量は3、販売金額は54000です。管理番号5。注文はティー ケーハイフン10003、日付は2026年4月3日、顧客はシーハイフン0002、政策次郎、商品はピーハイフン103、数量は5、販売金額は60000です。管理番号6。注文はティー ケーハイフン10004、日付は2026年4月6日、顧客はシーハイフン0005、運営秋子、商品はピーハイフン102、数量は2、販売金額は50000です。管理番号7。注文はティー ケーハイフン10005、日付は2026年4月6日、顧客はシーハイフン0004、経営夏美、商品はピーハイフン101、数量は1、販売金額は18000です。管理番号8。注文はティー ケーハイフン10005、日付は2026年4月6日、顧客はシーハイフン0004、経営夏美、商品はピーハイフン102、数量は1、販売金額は25000です。管理番号9。注文はティー ケーハイフン10005、日付は2026年4月6日、顧客はシーハイフン0004、経営夏美、商品はピーハイフン103、数量は1、販売金額は12000です。管理番号10。注文はティー ケーハイフン10006、日付は2026年4月7日、顧客はシーハイフン0001、経済一郎、商品はピーハイフン102、数量は2、販売金額は50000です。表には続きがあります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顧客や商品の販売傾向を分析するために、販売記録の表からいくつかの表を作成するエスキューエル文を考えました。文一と文二の説明に当たる、エーからエフの組合せとして、最も適切なものを選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエル文一。セレクト、顧客アイディー、カンマ、サム、丸括弧に販売金額、アズ、合計。フロム、販売記録。グループバイ、顧客アイディー。オーダー バイ、合計、デスク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエル文二。セレクト、商品アイディー、カンマ、カウント、丸括弧に顧客アイディー、アズ、総数。フロム、販売記録。グループバイ、商品アイディー。オーダー バイ、総数、エー エスシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー。顧客アイディー、および顧客アイディー ごとの販売金額の合計を、合計額の小さい順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビー。顧客アイディー、および顧客アイディー ごとの販売金額の合計を、合計額の大きい順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー。顧客アイディー、および顧客アイディー ごとの販売商品数の合計を、合計数の多い順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー。商品アイディー、および商品アイディー ごとに販売したユニーク顧客数、同一顧客アイディー の重複を除く、の総数を、総数の多い順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-10",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イー。商品アイディー、および商品アイディー ごとに販売したユニーク顧客数、同一顧客アイディー の重複を除く、の総数を、総数の少ない順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-11",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エフ。商品アイディー、および商品アイディー ごとに販売した延べ顧客数、同一顧客アイディー の重複を含む、の総数を、総数の少ない順に表示する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。文一はエー、文二はディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。文一はエー、文二はイー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。文一はビー、文二はイー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。文一はビー、文二はエフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。文一はシー、文二はエフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つのエスキューエル文の説明の組合せとして、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-18",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。文一はビー、文二はエフです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "文一はサムで顧客ごとの販売金額を足し、デスクで大きい額から並べるので、ビーです。文二はカウントで商品ごとの顧客アイディーの件数を数えます。同じアイディーの重複を除く指定がないので延べ件数です。エー エスシーで小さい件数から並べるので、エフです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-20",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "集計する列、重複を除く指定の有無、並べる方向を一つずつ確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "SQL 文①：ａ　　SQL 文②：ｄ",
+      "error_span": "SQL 文①：ａ　　SQL 文②：ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-19"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SQL 文①：ａ　　SQL 文②：ｅ",
+      "error_span": "SQL 文①：ａ　　SQL 文②：ｅ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-19"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SQL 文①：ｂ　　SQL 文②：ｅ",
+      "error_span": "SQL 文①：ｂ　　SQL 文②：ｅ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-19"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "SQL 文①：ｂ　　SQL 文②：ｆ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-19"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "SQL 文①：ｃ　　SQL 文②：ｆ",
+      "error_span": "SQL 文①：ｃ　　SQL 文②：ｆ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-19"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "，",
+      "meaning": "選択する列を区切る",
+      "reading": "カンマ"
+    },
+    {
+      "literal": "（）",
+      "meaning": "集計関数の引数の範囲",
+      "reading": "丸括弧"
+    },
+    {
+      "literal": ";",
+      "meaning": "文の終わり",
+      "reading": "発話を区切る"
+    },
+    {
+      "literal": "TK",
+      "meaning": "英字または略称",
+      "reading": "ティー ケー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "-",
+      "meaning": "特殊記号",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "ID",
+      "meaning": "英字または略称",
+      "reading": "アイ ディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "e",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "イー"
+    },
+    {
+      "literal": "f",
+      "meaning": "記述のラベルまたは変数",
+      "reading": "エフ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

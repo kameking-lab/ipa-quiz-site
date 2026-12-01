@@ -1,0 +1,299 @@
+{
+  "question_id": "cfp-3-2026-round2-gakka-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_q.pdf#page=48",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問A)以下の<QT社のキャッシュフロー計算書>は<QT社のデータ>を反映して作成されている。空欄(ア)にあてはまる数値として、正しいものはどれか。なお、問題作成の都合上、一部を「***」にしてある。\n<QT社のデータ>",
+    "conditions": [
+      "中小法人の資金計画に関する以下の設問Aについて、答えを1~4の中から1つ選んでください。",
+      "キューティー社のデータとキャッシュフロー計算書の単位は千円です。貸倒引当金は前期末100、当期末300。棚卸資産は前期末1500、当期末1100。減価償却費は300です。計算書の期間は2025年4月1日から2026年3月31日まで。営業活動によるキャッシュフローの項目は、税金等調整前当期純利益1000、減価償却費は伏せ字、貸倒引当金の増減額は伏せ字、売上債権の増減額800、棚卸資産の増減額は伏せ字、仕入債務の増減額500、小計は伏せ字、利息および配当金の受領額50、利息の支払額マイナス100、営業活動によるキャッシュフローは空欄アです。以降は省略されています。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,750"
+      },
+      {
+        "label_official": "2",
+        "text": "1,950"
+      },
+      {
+        "label_official": "3",
+        "text": "2,150"
+      },
+      {
+        "label_official": "4",
+        "text": "3,150"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "営業活動のキャッシュフロー。正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。営業活動のキャッシュフロー。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "中小法人の資金計画に関する以下の設問エーについて、答えを1から4の中から1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エー、以下の。キュー ティー社のキャッシュフロー計算書。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "は。キュー ティー社のデータ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "を反映して作成されている。空欄アにあてはまる数値として、正しいものはどれか。なお、問題作成の都合上、一部を伏せ字にしてある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キュー ティー社のデータ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "キューティー社のデータとキャッシュフロー計算書の単位は千円です。貸倒引当金は前期末100、当期末300。棚卸資産は前期末1500、当期末1100。減価償却費は300です。計算書の期間は2025年4月1日から2026年3月31日まで。営業活動によるキャッシュフローの項目は、税金等調整前当期純利益1000、減価償却費は伏せ字、貸倒引当金の増減額は伏せ字、売上債権の増減額800、棚卸資産の増減額は伏せ字、仕入債務の増減額500、小計は伏せ字、利息および配当金の受領額50、利息の支払額マイナス100、営業活動によるキャッシュフローは空欄アです。以降は省略されています。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1750千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1950千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2150千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3150千円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "営業活動のキャッシュフロー。正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3150千円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "金額の単位は千円です。税引前利益1000に、減価償却300、貸倒引当金増加200を加えます。売上債権の減少800、棚卸資産の減少400、仕入債務の増加500を足し、受け取った利息と配当金50を加え、支払利息100を差し引くと3150千円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "現金を伴わない費用と、資産や負債の増減を利益に加減します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,750",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,950",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2,150",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "3,150",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "から"
+    },
+    {
+      "literal": "QT",
+      "meaning": "英字または略称",
+      "reading": "キュー ティー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(ア)",
+      "meaning": "穴埋め用のラベル",
+      "reading": "空欄ア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "金額の単位は千円です",
+      "source": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_q.pdf"
+    }
+  ]
+}

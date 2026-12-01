@@ -1,0 +1,205 @@
+{
+  "question_id": "es-2025a-am2-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "パイプラインの深さをD, パイプラインピッチをP秒とすると、I個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインは1本だけとし、全ての命令は処理にDステージ分の時間が掛かり、各ステージは1ピッチで処理されるものとする。また、パイプラインハザードについては、考慮しなくてよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(I+D)×P"
+      },
+      {
+        "label_official": "イ",
+        "text": "(I+D−1)×P"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(I×D)+P"
+      },
+      {
+        "label_official": "エ",
+        "text": "(I×D−1)+P"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "アイ個の命令を実行するのに要する時間の式を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。パイプラインの所要時間。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パイプラインの深さをディー、 パイプラインピッチをピー秒とすると、アイ個の命令をパイプラインで実行するのに要する時間を表す式はどれか。ここで、パイプラインは1本だけとし、全ての命令は処理にディーステージ分の時間が掛かり、各ステージは1ピッチで処理されるものとする。また、パイプラインハザードについては、考慮しなくてよい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。括弧、アイ足すディー、括弧閉じ、掛けるピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。括弧、アイ足すディー引く1、括弧閉じ、掛けるピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。括弧、アイ掛けるディー、括弧閉じ、足すピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。括弧、アイ掛けるディー引く1、括弧閉じ、足すピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイ個の命令を実行するのに要する時間の式を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。括弧、アイ足すディー引く1、括弧閉じ、掛けるピーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "最初の命令は、ディー個の段を通るので、ディー掛けるピー秒で完了します。残りはアイ引く1個で、各命令は1ピッチごとに完了します。この二つを足して、括弧、アイ足すディー引く1、括弧閉じ、掛けるピー秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "初めの命令が全段を通過したあとは、1ピッチごとに次の命令が完了します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(I+D)×P",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(I+D−1)×P",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D)+P",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(I×D−1)+P",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "英字または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字または略称",
+      "reading": "アイ"
+    }
+  ]
+}

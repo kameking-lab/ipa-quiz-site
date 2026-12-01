@@ -1,0 +1,213 @@
+{
+  "question_id": "es-2025a-am2-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "IPv4のネットワーク 192.168.128.0/24が、四つのサブネットに分割されているとき,このネットワークに接続される機器に付与できる IP アドレスの総数は幾つか。ここで、アドレスの“/24” はネットワーク部が24ビットであることを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "246"
+      },
+      {
+        "label_official": "イ",
+        "text": "248"
+      },
+      {
+        "label_official": "ウ",
+        "text": "254"
+      },
+      {
+        "label_official": "エ",
+        "text": "256"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワーク部が24ビットで四つのサブネットに分割したとき、機器に付与できるアドレスは合計幾つですか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。アイピーブイ4のサブネット。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IPv4のネットワーク 192.168.128.0スラッシュ24が、四つのサブネットに分割されているとき、このネットワークに接続される機器に付与できるアイピー アドレスの総数は幾つか。ここで、アドレスのスラッシュ24 はネットワーク部が24ビットであることを表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。246個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。248個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。254個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。256個。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワーク部が24ビットで四つのサブネットに分割したとき、機器に付与できるアドレスは合計幾つですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。248個です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "四つのサブネットを区別するために、ホスト部から2ビットを取ります。ホスト部は残り6ビットで、各サブネットに64個あります。このうちネットワークアドレスとブロードキャストアドレスの2個を除くので、機器には62個使えます。四つのサブネットで合計248個です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "機器に割り当てられる個数は、各サブネットで予約分を除いてから合計します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "246",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "248",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "254",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "256",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "英字または略称",
+      "reading": "アイ ピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "”",
+      "meaning": "原文の区切りまたは記号",
+      "reading": ""
+    },
+    {
+      "literal": "“",
+      "meaning": "原文の区切りまたは記号",
+      "reading": ""
+    }
+  ]
+}

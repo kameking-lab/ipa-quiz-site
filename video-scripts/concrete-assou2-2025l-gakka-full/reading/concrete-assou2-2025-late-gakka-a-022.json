@@ -1,0 +1,190 @@
+{
+  "question_id": "concrete-assou2-2025-late-gakka-a-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B50-%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B50-%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "コンクリートの圧送抵抗は、一般に、吐出量が30m³/hの場合よりも50m³/hの場合の方が小さい。",
+    "conditions": [
+      "各問題について、正しいものには○、誤っているものには×を解答する。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "吐出量と圧送抵抗。正しい場合はまる、誤りの場合はばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。吐出量と圧送抵抗。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各問題について、記述が正しい場合はまる、誤りの場合はばつを選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの圧送抵抗は、一般に、吐出量が30立方メートル毎時の場合よりも50立方メートル毎時の場合の方が小さい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "吐出量と圧送抵抗。正しい場合はまる、誤りの場合はばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-08",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "一般に、同じ条件で吐出量を増やすと管内の流速が増し、圧送抵抗も大きくなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-09",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "50立方メートル毎時の方が30立方メートル毎時より小さいという増減の関係が逆である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの圧送抵抗は、一般に、吐出量が30m³/hの場合よりも50m³/hの場合の方が小さい。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "コンクリートの圧送抵抗は、一般に、吐出量が30m³/hの場合よりも50m³/hの場合の方が小さい。",
+      "error_span": "コンクリートの圧送抵抗は、一般に、吐出量が30m³/hの場合よりも50m³/hの場合の方が小さい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³/h",
+      "meaning": "数値の単位",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "○",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しいと判断する選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "()",
+      "meaning": "式のグループ",
+      "reading": "括弧、×、括弧閉じ"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算子",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤りと判断する選択肢",
+      "reading": "ばつ"
+    }
+  ]
+}

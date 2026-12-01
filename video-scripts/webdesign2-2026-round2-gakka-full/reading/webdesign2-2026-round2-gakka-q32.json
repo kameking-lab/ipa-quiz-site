@@ -1,0 +1,237 @@
+{
+  "question_id": "webdesign2-2026-round2-gakka-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "次のCSS セレクタの適用先として最も適切なものはどれか。以下より1 つ選択しなさい。\n\n```css\nsection > h2 + p\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "section 要素の子要素であるh2 要素の直後にあるp 要素"
+      },
+      {
+        "label_official": "2",
+        "text": "section 要素の子孫であるすべてのh2 要素とp 要素"
+      },
+      {
+        "label_official": "3",
+        "text": "section 要素の子要素であるh2 要素およびp 要素"
+      },
+      {
+        "label_official": "4",
+        "text": "section 要素の後にあるすべてのh2 要素とp 要素"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "セクション、大なり記号、エイチ2、プラス記号、ピーの適用先として最も適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。隣接する要素の選択。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーエスエスのセレクタ、セクション、大なり記号、エイチ2、プラス記号、ピー。このセレクタの適用先として、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。section 要素の子要素であるh2 要素の直後にあるp 要素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。section 要素の子孫であるすべてのh2 要素とp 要素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。section 要素の子要素であるh2 要素およびp 要素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。section 要素の後にあるすべてのh2 要素とp 要素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セクション、大なり記号、エイチ2、プラス記号、ピーの適用先として最も適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。section 要素の子要素であるh2 要素の直後にあるp 要素という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "大なり記号は、直下の子をつなぐ結合子です。プラス記号は、同じ親を持つ直後の要素をつなぎます。セクション直下のエイチ2と同じ親を持ち、その直後にあるピーが対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "子孫のh2とp全体を一括選択する指定ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "h2自体は選択対象ではなく、最後のpが対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "sectionの外側に続くpを選ぶ指定ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "セレクタの最後のピーが対象で、それより前は適用される位置の条件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "section 要素の子要素であるh2 要素の直後にあるp 要素",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "section 要素の子孫であるすべてのh2 要素とp 要素",
+      "error_span": "section 要素の子孫であるすべてのh2 要素とp 要素",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "section 要素の子要素であるh2 要素およびp 要素",
+      "error_span": "section 要素の子要素であるh2 要素およびp 要素",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "section 要素の後にあるすべてのh2 要素とp 要素",
+      "error_span": "section 要素の後にあるすべてのh2 要素とp 要素",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ">",
+      "meaning": "子結合子",
+      "reading": "大なり記号"
+    },
+    {
+      "literal": "+",
+      "meaning": "隣接兄弟結合子",
+      "reading": "プラス記号"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "大なり記号は、直下の子をつなぐ結合子です",
+      "source": "https://www.w3.org/TR/CSS/"
+    }
+  ]
+}

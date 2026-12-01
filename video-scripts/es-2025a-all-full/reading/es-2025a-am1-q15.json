@@ -1,0 +1,283 @@
+{
+  "question_id": "es-2025a-am1-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダー に付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすま しや電子メールの改ざんを検知できる技術はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DKIM"
+      },
+      {
+        "label_official": "イ",
+        "text": "OP25B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "S/MIME"
+      },
+      {
+        "label_official": "エ",
+        "text": "SPF"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "電子メールのドメイン認証。当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。電子メールのドメイン認証。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの送信時に、送信側メールサーバでデジタル署名を電子メールヘッダー に付与し、受信側メールサーバでそれを検証することで、送信元ドメインのなりすましや電子メールの改ざんを検知できる技術はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー ケー アイエム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オー ピー25ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エススラッシュエムアイエムイー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エスピー エフ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子メールのドメイン認証。当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ディー ケー アイエムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ディーケーアイエムでは、送信側がメッセージにドメインの署名を付け、受信側がディーエヌエスで公開されている鍵で検証します。署名対象の範囲の変更を検知できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "オー ピー25ビー、Outbound Port 25 Blocking、は、アイエスピーが動的アイピーアドレスの利用者から外部への25番ポート宛の通信を遮断する対策です。迷惑メールの直接送信を防ぐためのもので、デジタル署名の付与や検証は行いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "エススラッシュエムアイエムイーは、利用者のメールクライアントが送信者個人の証明書を使い、メール本文の署名や暗号化を行う方式です。署名するのは送信者個人であり、送信側メールサーバがヘッダーに署名を付けてドメイン単位で検証する仕組みではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エスピー エフ、Sender Policy Framework、では、送信ドメインがディー エヌエスのティー エックスティーレコードで送信を許可するサーバのアイピーアドレスを公開します。受信側は接続元アイピーアドレスがそこに含まれるかを照合するだけなので、デジタル署名は使わず、本文の改ざんも検知できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "送信ドメインの署名を、公開されている鍵で検証する仕組みがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DKIM",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "OP25B",
+      "error_span": "OP25B",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIME",
+      "error_span": "S/MIME",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": "SPF",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DKIM",
+      "meaning": "英字または略称",
+      "reading": "ディー ケー アイ エム"
+    },
+    {
+      "literal": "OP",
+      "meaning": "英字または略称",
+      "reading": "オー ピー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字または略称",
+      "reading": "エス"
+    },
+    {
+      "literal": "MIME",
+      "meaning": "英字または略称",
+      "reading": "エム アイ エム イー"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "英字または略称",
+      "reading": "エス ピー エフ"
+    },
+    {
+      "literal": "ISP",
+      "meaning": "英字または略称",
+      "reading": "アイ エス ピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "英字または略称",
+      "reading": "アイ ピー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "英字または略称",
+      "reading": "ディー エヌ エス"
+    },
+    {
+      "literal": "TXT",
+      "meaning": "英字または略称",
+      "reading": "ティー エックス ティー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "電子メールにドメインの署名を付け、公開鍵で検証する仕様",
+      "source": "https://www.rfc-editor.org/rfc/rfc6376"
+    }
+  ]
+}

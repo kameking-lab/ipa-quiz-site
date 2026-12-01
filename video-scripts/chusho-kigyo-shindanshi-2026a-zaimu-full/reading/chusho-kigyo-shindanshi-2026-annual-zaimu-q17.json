@@ -1,0 +1,198 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-zaimu-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/B1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026B.pdf"
+  },
+  "original": {
+    "prompt": "当社の製造部門は、Y製品の受注増加に対応するため、現在は使用していない倉 庫を活用し、月間800 個増産することを検討している。以下の資料に基づき、増産 する場合と倉庫を転貸する場合の差額利益として、最も適切なものを下記の解答群 から選べ。 【資料】 1 遊休倉庫に関するデータ ・当該倉庫に関する月間賃借料は300,000 円であるが、増産の有無にかかわら ず発生する。 ・増産した場合には、追加的に月間80,000 円の管理費が発生する。 ・増産しない場合、当該倉庫を外部へ転貸できる。月間240,000 円の転貸料収 入が得られるが、追加的に月間20,000 円の管理費が発生する。増産する場 合は転貸できない。 2 Y製品に関するデータ ・Y製品の販売価格は1,800 円であり、単位当たり変動費は1,200 円である。 〔解答群〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "100,000 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "180,000 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "400,000 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "620,000 円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "増産と転貸の差額利益。最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。増産と転貸の差額利益。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "当社の製造部門は、ワイ製品の受注増加に対応するため、現在は使用していない倉庫を活用し、月間800 個増産することを検討している。以下の資料に基づき、増産する場合と倉庫を転貸する場合の差額利益として、最も適切なものを下記の解答群から選べ。 資料。 1 遊休倉庫に関するデータ 、当該倉庫に関する月間賃借料は300000 円であるが、増産の有無にかかわらず発生する。 、増産した場合には、追加的に月間80000 円の管理費が発生する。 、増産しない場合、当該倉庫を外部へ転貸できる。月間240000 円の転貸料収入が得られるが、追加的に月間20000 円の管理費が発生する。増産する場合は転貸できない。 2 ワイ製品に関するデータ 、ワイ製品の販売価格は1800 円であり、単位当たり変動費は1200 円である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。100000 円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。180000 円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。400000 円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。620000 円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "増産と転貸の差額利益。最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。180000 円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "増産の売上と変動費の差は、1個当たり1800円から1200円を引いた600円の800個分で480000円です。追加固定費80000円を引くと400000円です。転貸では賃料収入240000円から追加費用20000円を引き、220000円です。差は180000円です。どちらでも発生する倉庫賃借料300000円は差額に入りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "選択によって変わる収入と支出だけを、差額利益の計算に入れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "100,000 円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "180,000 円",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "400,000 円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "620,000 円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Y",
+      "meaning": "英字または略称",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

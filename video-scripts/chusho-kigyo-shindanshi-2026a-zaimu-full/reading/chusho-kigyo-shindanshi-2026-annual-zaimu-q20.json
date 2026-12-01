@@ -1,0 +1,207 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-zaimu-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/B1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026B.pdf"
+  },
+  "original": {
+    "prompt": "現在、当社は総資本5億円を負債と自己資本で調達して事業活動を行っており、 総資本営業利益率(ROA)は3%である。ここで営業利益から負債利子を差し引く と税引前当期純利益が算定される。当社は今後の事業活動において、負債による調 達と自己株式の買い入れによって総資本額を変えずに負債と自己資本との割合(資 本構成)を変化させることを検討しており、その影響について議論している。 税金が存在しない場合、資本構成を変化させたときの自己資本純利益率(ROE) への影響に関する記述として、最も適切なものはどれか。なお、負債利子率は3% であり、資本構成の変化によって総資本営業利益率は変化しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "負債比率が一定の基準を超えると、ROE は急激に上昇する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "負債比率にかかわらず、ROA とROE は等しい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "負債比率を高めるほど、ROE は上昇する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "負債比率を高めるほど、ROE は低下する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "資本構成と自己資本利益率。最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。資本構成と自己資本利益率。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "現在、当社は総資本5億円を負債と自己資本で調達して事業活動を行っており、 総資本営業利益率、アールオー エー、は3パーセントである。ここで営業利益から負債利子を差し引くと税引前当期純利益が算定される。当社は今後の事業活動において、負債による調達と自己株式の買い入れによって総資本額を変えずに負債と自己資本との割合、資本構成、を変化させることを検討しており、その影響について議論している。 税金が存在しない場合、資本構成を変化させたときの自己資本純利益率、アールオー イー、 への影響に関する記述として、最も適切なものはどれか。なお、負債利子率は3パーセントであり、資本構成の変化によって総資本営業利益率は変化しないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。負債比率が一定の基準を超えると、アールオー イー は急激に上昇する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。負債比率にかかわらず、アールオー エー とアールオー イー は等しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。負債比率を高めるほど、アールオー イー は上昇する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。負債比率を高めるほど、アールオー イー は低下する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資本構成と自己資本利益率。最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。負債比率にかかわらず、アールオー エー とアールオー イー は等しいという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "営業利益は総資本の3パーセントで、支払利息は負債の3パーセントです。二つの差は、総資本から負債を引いた自己資本の3パーセントです。したがって、負債比率を変えても自己資本純利益率は3パーセントで、総資本営業利益率と等しくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "総資本の営業利益率と借入利率が等しければ、負債比率を変えても自己資本利益率は変わりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "負債比率が一定の基準を超えると、ROE は急激に上昇する。",
+      "error_span": "負債比率が一定の基準を超えると、ROE は急激に上昇する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "負債比率にかかわらず、ROA とROE は等しい。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "負債比率を高めるほど、ROE は上昇する。",
+      "error_span": "負債比率を高めるほど、ROE は上昇する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "負債比率を高めるほど、ROE は低下する。",
+      "error_span": "負債比率を高めるほど、ROE は低下する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "ROA",
+      "meaning": "英字または略称",
+      "reading": "アール オー エー"
+    },
+    {
+      "literal": "ROE",
+      "meaning": "英字または略称",
+      "reading": "アール オー イー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    }
+  ]
+}
