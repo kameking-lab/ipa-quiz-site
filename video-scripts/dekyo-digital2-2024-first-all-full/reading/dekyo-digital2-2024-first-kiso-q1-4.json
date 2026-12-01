@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2024-first-kiso-q1-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2473/files2473664d2e6d6dc13.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2473/files2473664d2ead9a89c.pdf",
+    "official_question_label": "問4",
+    "attribution": "出典：日本データ通信協会 2024年度第1回 第二級デジタル通信 電気通信技術の基礎 第1問（4）"
+  },
+  "original": {
+    "prompt": "断面が円形の導線で、直径を2倍にすると単位長さ当たりの電気抵抗は何倍になるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 1/8"
+      },
+      {
+        "label_official": "2",
+        "text": "② 1/4"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 1/2"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "導線の抵抗について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。導線の抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "断面が円形の導線で、直径を2倍にすると単位長さ当たりの電気抵抗は何倍になるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8分の1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4分の1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2分の1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導線の抵抗について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4分の1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4分の1、という内容でした。直径が2倍になると断面積は4倍になる。単位長さ当たりの抵抗は断面積に反比例するので4分の1になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、8分の1、という内容でした。線の長さと材質が同じなら、抵抗は断面積に反比例する。断面積は直径の三乗ではなく二乗に比例する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2分の1、という内容でした。抵抗は直径ではなく断面積に反比例する。直径を2倍にすると面積は2倍ではなく4倍になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単位長さ当たりの抵抗は断面積に反比例するので4分の1になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 1/8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 1/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "導線の抵抗",
+      "after_segment": [
+        "q4.reason2",
+        "q4.reason1",
+        "q4.reason3"
+      ],
+      "rows": [
+        [
+          "2番",
+          "直径が2倍になると断面積は4倍になる"
+        ],
+        [
+          "1番",
+          "線の長さと材質が同じなら、抵抗は断面積に反比例する"
+        ],
+        [
+          "3番",
+          "抵抗は直径ではなく断面積に反比例する"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
