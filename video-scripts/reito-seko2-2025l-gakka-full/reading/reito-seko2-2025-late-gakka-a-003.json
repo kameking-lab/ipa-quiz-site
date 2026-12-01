@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。前後の圧力差で冷媒の流量が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "キャピラリーチューブは細長い管の流動抵抗によって冷媒を減圧します。開度を調節する弁はなく、入口と出口の圧力差の変化が流量に影響します。",
+      "say": "キャピラリーチューブは、とても細い管です。問題文では、入口の凝縮圧力と出口の蒸発圧力の差で流れる量が変わります。細い管は流れに抵抗しますが、差が大きいと冷媒を押す力も大きくなります。弁を開け閉めしなくても、流量は変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細い管を通る冷媒の流量は、管の両端の圧力差によって変わります。",
+      "say": "細い管の流量は、管の抵抗と前後から押す力の差で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "verdict": "correct",
       "judgement_span": "キャピラリーチューブは、凝縮圧力と蒸発圧力の圧力差によって流量が変わる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -143,6 +143,27 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "細い管を流れる冷媒",
+      "rows": [
+        [
+          "入口",
+          "凝縮側の高い圧力"
+        ],
+        [
+          "細い管",
+          "流れに抵抗"
+        ],
+        [
+          "出口",
+          "蒸発側の低い圧力"
+        ]
+      ]
     }
   ]
 }

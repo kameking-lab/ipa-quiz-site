@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。4倍です。",
+      "say": "正解はロ。銅線の抵抗はもとの四倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "材質と温度が同じなら、電気抵抗は長さに比例し、断面積に反比例します。長さの8倍を断面積の2倍で割るので、4倍になります。",
+      "say": "条件は、同じ温度の銅線で、断面積を二倍、長さを八倍にすることです。抵抗は電気の流れにくさです。長さを八倍にすると道が長くなり、抵抗は八倍です。断面積を二倍にすると道が広がり、抵抗は半分になります。八を二で割るので、ロの四倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電気抵抗は、長さには比例し、断面積には反比例します。",
+      "say": "材質と温度が同じなら、長さの倍率を断面積の倍率で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,6 +204,42 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "銅線の抵抗の変化",
+      "rows": [
+        [
+          "長さの影響",
+          "抵抗を8倍"
+        ],
+        [
+          "断面積の影響",
+          "抵抗を1/2にする"
+        ],
+        [
+          "合わせる",
+          "8 ÷ 2 ＝ 4倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "長さ",
+          "元の8倍"
+        ],
+        [
+          "断面積",
+          "元の2倍"
+        ],
+        [
+          "材質と温度",
+          "同じ"
+        ]
+      ]
     }
   ]
 }

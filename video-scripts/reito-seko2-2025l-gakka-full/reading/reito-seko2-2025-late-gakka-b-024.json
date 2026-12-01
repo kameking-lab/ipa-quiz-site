@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。定格出力50キロワット以上の業務用エアコンを2年に1回以上点検するという記述です。",
+      "say": "正解はロ。業務用エアコンの五十キロワット以上は一年に一回以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "50キロワット以上の業務用エアコンは1年に1回以上です。2年に1回では必要な頻度を満たしません。",
+      "say": "定期点検は、冷媒の漏れを防ぐために決まった間隔で調べることです。ロは、五十キロワット以上の業務用エアコンを二年に一回以上としていました。この区分では一年に一回以上が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。この出力範囲の業務用エアコンは、3年に1回以上の定期点検が必要です。",
+      "say": "イは、七・五キロワット以上で五十未満の業務用エアコンを三年に一回以上としていました。この小さい出力の区分では、その頻度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。7.5キロワット以上の冷凍冷蔵機器は、1年に1回以上の定期点検の対象です。",
+      "say": "ハは、七・五キロワット以上の冷凍冷蔵ショーケースを一年に一回以上としていました。冷凍冷蔵機器は、空調機と同じ出力でも区分が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。同一冷媒系統で接続された複数の圧縮機は、定格出力を合算して区分を判断します。",
+      "say": "ニは、同じ冷媒配管につながる圧縮機が複数あれば、電動機の出力を足すという説明でした。その合計で点検の区分を決めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定期点検の頻度は、機器の種類と圧縮機を駆動する電動機の定格出力で決まります。",
+      "say": "点検間隔は機器の用途と、同じ冷媒系統の圧縮機を動かす電動機の出力で決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,6 +251,32 @@
     {
       "claim": "第一種特定製品の種類と圧縮機の出力に応じた定期点検の頻度",
       "source": "https://www.env.go.jp/earth/furon/operator/isshu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "定期点検の頻度",
+      "rows": [
+        [
+          "業務用空調・7.5以上50 kW未満",
+          "3年に1回以上"
+        ],
+        [
+          "業務用空調・50 kW以上",
+          "1年に1回以上"
+        ],
+        [
+          "冷凍冷蔵・7.5 kW以上",
+          "1年に1回以上"
+        ]
+      ]
     }
   ]
 }

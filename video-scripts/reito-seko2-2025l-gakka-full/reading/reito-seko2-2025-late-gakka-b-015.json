@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄1が酸性、空欄2がアルカリ性です。",
+      "say": "正解はイ。ピーエイチ五は酸性、十はアルカリ性です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピーエイチ5は中性より低く酸性、ピーエイチ10は中性より高くアルカリ性です。",
+      "say": "ピーエイチは、水が酸性とアルカリ性のどちらに近いかを表す尺度です。イは、五が酸性、十がアルカリ性という組合せでした。普通の水質検査では、中性の目安が七です。五はそれより低く、十はそれより高いので、イに当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸性かアルカリ性かは、水素イオン濃度指数を中性の7と比べて判定します。",
+      "say": "水質のピーエイチは、七より低い側が酸性、高い側がアルカリ性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,6 +227,27 @@
       "literal": "（　）",
       "meaning": "語句を補う空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "水質を表すpH",
+      "rows": [
+        [
+          "pH 5",
+          "酸性"
+        ],
+        [
+          "pH 7",
+          "中性の目安"
+        ],
+        [
+          "pH 10",
+          "アルカリ性"
+        ]
+      ]
     }
   ]
 }
