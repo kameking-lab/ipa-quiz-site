@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。2500カウント毎秒です。",
+      "say": "正解は3番。計数器は1回を数えた直後のごく短い間、次の計数を取りこぼします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "12万カウント毎分は2000カウント毎秒です。",
+      "say": "測定値は1分あたり12万回です。60で割ると1秒あたり2000回になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "分解時間100マイクロ秒に測定計数率を掛けると0.2になります。",
+      "say": "分解時間100マイクロ秒は0.0001秒です。測定値に掛けると0.2になり、数えられる時間の割合は1引く0.2で0.8です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "非延長型の補正式では、測定計数率を1から0.2を引いた0.8で割るので、真の計数率は2500カウント毎秒です。",
+      "say": "真の計数率は測定値を0.8で割った値です。2000割る0.8で毎秒2500回です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "分解時間中に数え落とした分を補正します。",
+      "say": "毎秒に単位をそろえ、計数器が数えられた割合で割り戻します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,7 +223,7 @@
       "judgement_span": "2,500",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -267,6 +267,34 @@
       "literal": "cps",
       "meaning": "原文の式・単位・略語の読み",
       "reading": "毎秒の計数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "計数の取りこぼし補正",
+      "rows": [
+        [
+          "測定値",
+          "120,000 ÷ 60 = 2,000回/s;数えられる割合＝1 − 2,000 × 0.0001 = 0.8;真の計数率＝2,000 ÷ 0.8 = 2,500回/s"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "測定計数率",
+          "120,000回/分"
+        ],
+        [
+          "分解時間",
+          "100 μs"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

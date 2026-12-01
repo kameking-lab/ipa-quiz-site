@@ -155,7 +155,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。34の肢です。",
+      "say": "正解は3番。輸送容器の表面で、距離と鉛の遮蔽の両方を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "鉛の厚さ3センチメートルは半価層0.75センチメートルの4倍なので、透過後は16分の1です。",
+      "say": "鉛は3.0センチメートルあり、0.75センチメートルで線量率が半分になるので、4回半分になります。残る割合は16分の1です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "指定距離0.20メートルの2乗で線量当量率定数を割り、さらに16で割ります。",
+      "say": "線源から容器の表面までは0.20メートルです。線量当量率定数0.0927を距離の2乗で割り、さらに16で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "これに放射能を掛けた値が毎時5マイクロシーベルトとなるとき、放射能は約34.5メガベクレルです。",
+      "say": "表面の上限は毎時5マイクロシーベルトなので、上限を1メガベクレルあたりの線量率で割ると約34.5メガベクレルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "距離の逆二乗と半価層による減衰を、設問の条件で順に適用します。",
+      "say": "先に1メガベクレルあたりの表面線量率を出すと、上限に達する放射能を逆算できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "judgement_span": "34",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -265,6 +265,42 @@
       "literal": "μSv・m²・MBq⁻¹・h⁻¹",
       "meaning": "原文の式・単位・略語の読み",
       "reading": "マイクロシーベルト平方メートル毎メガベクレル毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "放射線防護の計算",
+      "rows": [
+        [
+          "鉛による透過割合",
+          "(1/2)⁴ = 1/16;表面での係数＝0.0927 ÷ 0.20² ÷ 16;放射能の上限＝5 ÷ 係数 ≈ 34.5 MBq"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "表面線量率の上限",
+          "5 μSv/h"
+        ],
+        [
+          "距離",
+          "0.20 m"
+        ],
+        [
+          "鉛の厚さ・半価層",
+          "3.0 cm・0.75 cm"
+        ],
+        [
+          "線量当量率定数",
+          "0.0927 μSv・m²/(MBq・h)"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

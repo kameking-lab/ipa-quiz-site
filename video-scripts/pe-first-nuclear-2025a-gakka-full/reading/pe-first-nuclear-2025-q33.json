@@ -195,7 +195,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。43パーセントの肢です。",
+      "say": "正解は2番。設備の大きさが同じなので、容量1キロワットあたりの費用で比べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "設備容量1キロワット当たりで比べます。",
+      "say": "2番の設備利用率は約43パーセントです。原子力の固定費は5万円、LNG火力は2万3000円なので、原子力の固定費は2万7000円高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "固定費の差は5万円から2万3000円を引いた2万7000円、発電量1キロワット時当たりの可変費の差は9.0円から1.9円を引いた7.1円です。",
+      "say": "可変費は1キロワット時あたり原子力1.9円、LNG火力9.0円。発電すると原子力が1キロワット時あたり7.1円安くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2万7000円を7.1円と1年の8760時間の積で割ると、設備利用率は約43パーセントです。",
+      "say": "1年8760時間に利用率を掛けると容量1キロワットあたりの発電量です。2万7000を、7.1掛ける8760で割ると約0.43です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -237,7 +237,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "固定費の差と、利用率に応じた可変費の差が等しくなる点を求めます。",
+      "say": "固定費の差と、発電量に応じて節約できる費用が等しくなるところを求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -259,7 +259,7 @@
       "judgement_span": "43%",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "③",
@@ -356,6 +356,38 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "総費用が等しくなる利用率",
+      "rows": [
+        [
+          "固定費の差",
+          "50,000 − 23,000 = 27,000円;可変費の差＝9.0 − 1.9 = 7.1円/kWh;利用率＝27,000 ÷ (7.1 × 8,760) ≈ 43%"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "原子力の固定費・可変費",
+          "50,000円/kW/年・1.9円/kWh"
+        ],
+        [
+          "LNGの固定費・可変費",
+          "23,000円/kW/年・9.0円/kWh"
+        ],
+        [
+          "年間の時間",
+          "8,760 h"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

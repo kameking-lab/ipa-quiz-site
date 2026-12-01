@@ -334,7 +334,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。空欄エー オア。空欄ビー ポンプエーとポンプビーの故障確率の和。空欄シー 4.34かける10のマイナス3乗。空欄ディー アンド。空欄イー 3.84かける10のマイナス6乗の肢です。",
+      "say": "正解は1番。必要な量に届かないのは、ポンプが何台止まったときかを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -347,7 +347,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "各ポンプが50パーセントの容量なら、片方でも故障すると必要量を満たせないのでオアです。",
+      "say": "各ポンプが必要量の50パーセントなら、どちらか一方が止まると量が足りません。故障の条件はORです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -357,7 +357,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "設問の近似では、水源と両ポンプの故障確率を足し、約4.34かける10のマイナス3乗になります。",
+      "say": "水源の故障確率は3.26掛ける10のマイナス6乗。ポンプは1.39掛ける10のマイナス4乗と4.20掛ける10のマイナス3乗です。小さい確率は問題の近似に従い、足して約4.34掛ける10のマイナス3乗です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -367,7 +367,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "各ポンプが100パーセントの容量なら、ポンプは両方が故障したときに送水できなくなるのでアンドです。",
+      "say": "各ポンプが必要量の100パーセントなら、どちらか一方は残れば足ります。両方の故障を扱うANDです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -377,7 +377,7 @@
       "id": "reason-correct-4",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "ポンプの故障確率の積に水源の故障確率を足すと、約3.84かける10のマイナス6乗です。",
+      "say": "両ポンプの確率の積に水源の故障確率を足すと、約3.84掛ける10のマイナス6乗になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -387,7 +387,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。50パーセントと100パーセントのゲートが逆。50パーセントではオア、100パーセントではアンド。",
+      "say": "50パーセントずつなら片方を失うだけで不足し、100パーセントずつなら両方を失うまで不足しません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -399,7 +399,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。イーがポンプ同時故障ピー エー ピー ビーだけになっている。共通水源ピー ティーを足す必要がある。",
+      "say": "ポンプが両方とも故障する確率に加え、どちらにも水を送れなくなる水源の故障を数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -410,7 +410,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番。ゲートも数値との対応も誤る。50パーセントで積を使うと一方故障による流量不足を見落とす。",
+      "say": "50パーセントの構成で積にすると、一方だけが止まって供給が不足する場合を見落とします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -422,7 +422,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。エーはオアなのにビーが積なのが誤り。和と積を故障論理に合わせて使う。",
+      "say": "ORの近似に使うのは和です。故障確率の積は独立な2件が両方起こる場合です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -434,7 +434,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "容量が変わると、送水失敗に必要なポンプの故障条件が変わります。",
+      "say": "故障が片方だけで足りるか、両方必要かを先に決めると、和か積かを選べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -448,7 +448,7 @@
       "judgement_span": "［a］ OR。［b］ ポンプAとポンプBの故障確率の和。［c］ 4.34×10⁻³。［d］ AND。［e］ 3.84×10⁻⁶。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "②",
@@ -626,5 +626,46 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3",
+        "reason-correct-4"
+      ],
+      "kind": "calc",
+      "title": "故障条件と確率",
+      "rows": [
+        [
+          "各ポンプ50%",
+          "片方が止まると不足 → OR → 約4.34 × 10⁻³;各ポンプ100%＝両方が止まると不足 → AND → 約3.84 × 10⁻⁶"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "ポンプ1台の容量",
+          "必要量の50%または100%"
+        ],
+        [
+          "水源の故障確率",
+          "3.26 × 10⁻⁶"
+        ],
+        [
+          "ポンプAの故障確率",
+          "1.39 × 10⁻⁴"
+        ],
+        [
+          "ポンプBの故障確率",
+          "4.20 × 10⁻³"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-nuclear-2025/511c5efaef9ef70497d1.png",
+    "https://www.kakomon-ai.jp/exam-library/pe-first-nuclear-2025/0f29e1fe891a71d0344d.png"
   ]
 }

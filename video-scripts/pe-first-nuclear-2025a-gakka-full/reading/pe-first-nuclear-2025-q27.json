@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。1かける10のマイナス3乗グレイの肢です。",
+      "say": "正解は2番。吸収線量は、受け取ったエネルギーをその物質の質量で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "5キロ電子ボルトは、5000に1.60かける10のマイナス19乗を掛けた8.0かける10のマイナス16乗ジュールです。",
+      "say": "細胞1個が受け取る5キロ電子ボルトは5000電子ボルトです。1電子ボルトあたり1.60掛ける10のマイナス19乗ジュールなので、1個あたり8.0掛ける10のマイナス16乗ジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "細胞が10の12乗個あり、それぞれ平均1回通過するので、全体で8.0かける10のマイナス4乗ジュールです。",
+      "say": "10の12乗個の細胞がそれぞれ平均1回受け取るので、全体は8.0掛ける10のマイナス4乗ジュールになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "質量0.8キログラムで割ると、1.0かける10のマイナス3乗グレイになります。",
+      "say": "臓器800グラムを0.8キログラムに直し、全体のエネルギーを割ると1.0掛ける10のマイナス3乗グレイです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "吸収線量は吸収エネルギーを質量で割った値です。",
+      "say": "電子ボルトをジュール、グラムをキログラムへ直してから割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "judgement_span": "1×10⁻³ Gy",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "③",
@@ -319,6 +319,38 @@
       "literal": "⁻²",
       "meaning": "指数",
       "reading": "のマイナス2乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "臓器の吸収線量",
+      "rows": [
+        [
+          "全細胞の吸収",
+          "8.0 × 10⁻¹⁶ × 10¹² = 8.0 × 10⁻⁴ J;吸収線量＝8.0 × 10⁻⁴ ÷ 0.8 = 1.0 × 10⁻³ Gy"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "臓器の質量・細胞の個数",
+          "800 g・10¹²個"
+        ],
+        [
+          "1細胞に渡るエネルギー",
+          "5 keV"
+        ],
+        [
+          "換算",
+          "1 eV = 1.60 × 10⁻¹⁹ J"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

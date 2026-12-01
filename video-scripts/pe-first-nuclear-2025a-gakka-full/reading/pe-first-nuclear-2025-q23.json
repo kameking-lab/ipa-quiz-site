@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。0.43の肢です。",
+      "say": "正解は5番。アルファ壊変1回で、ヘリウム原子核1個を数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "設問では放射能を一定とするので、毎秒3.7かける10の10乗回に、10年を秒に直した約3.15かける10の8乗秒を掛けます。",
+      "say": "放射能は一定とするので、毎秒3.7掛ける10の10乗回に、10年を秒に直した約3.15掛ける10の8乗秒を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "アルファ壊変で生じるヘリウムの原子数をアボガドロ数で割り、モル当たり2.24かける10の4乗立方センチメートルを掛けると、約0.43立方センチメートルです。",
+      "say": "ヘリウムの個数を6.02掛ける10の23乗で割り、1モルあたり2.24掛ける10の4乗立方センチメートルを掛けます。体積は約0.43立方センチメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "壊変回数をヘリウムの物質量に直して体積を求めます。",
+      "say": "壊変回数を出してモルへ直し、最後に1モルあたりの体積を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "judgement_span": "0.43",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     }
   ],
   "symbols": [
@@ -280,6 +280,41 @@
       "literal": "⁴",
       "meaning": "指数",
       "reading": "の4乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "壊変で生じるヘリウム",
+      "rows": [
+        [
+          "壊変の合計",
+          "放射能 × 経過秒数;体積＝合計 ÷ アボガドロ数 × モル体積 ≈ 0.43 cm³"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "放射能",
+          "3.7 × 10¹⁰ Bqで一定"
+        ],
+        [
+          "経過期間",
+          "10年"
+        ],
+        [
+          "モル体積",
+          "2.24 × 10⁴ cm³/mol"
+        ],
+        [
+          "アボガドロ数",
+          "6.02 × 10²³ /mol"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

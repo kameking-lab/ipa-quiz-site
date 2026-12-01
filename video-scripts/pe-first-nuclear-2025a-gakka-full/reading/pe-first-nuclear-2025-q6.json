@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。原子炉格納容器バウンダリを構成する機器である原子炉格納容器本体、ハッチ類、貫通部、隔離弁等はその内圧が設計圧力、最高使用圧力、を超えると放射性物質の閉じ込め機能を喪失するの肢です。",
+      "say": "正解は4番。設計で守る上限と、部品が実際に機能を失う条件を区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "誤りは設計圧力と破損限界の同一視。",
+      "say": "4番は格納容器の設計圧力を超えれば「閉じ込め機能を喪失する」と一律に述べています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "設計圧力超過が直ちに全構成要素の破損を意味するわけではない。",
+      "say": "設計圧力は使用条件を決める基準です。そこをわずかに超えただけで、全ての部分が直ちに破損するという意味ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "実際の限界は温度、荷重、材料、シールなどで決まる。",
+      "say": "実際の限界は、温度、力の掛かり方、材質や接続部などの条件に左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。燃料損傷後も圧力容器と格納容器が追加の障壁として働く。",
+      "say": "燃料が損傷した後も、圧力容器や格納容器が放射性物質を閉じ込める障壁になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。圧力容器破損と格納容器破損は別の事象です。",
+      "say": "原子炉の圧力容器と、それを取り囲む格納容器は別の障壁です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。障壁の早期喪失では放射性物質の閉じ込め、保持の時間と能力が失われる。",
+      "say": "障壁が早く機能を失うほど、物質を内部に留められる時間が短くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。急激なエネルギー放出が格納容器に機械、熱的負荷を与える。長期過圧などもあり、原因はこれだけではない。",
+      "say": "事故で急にエネルギーが放出されれば、格納容器は熱や機械的な力を受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "設計余裕があっても設計外状態を安全と断定するものではない。",
+      "say": "安全評価では、設計上の基準と、事故時に実際に機能を失う条件の両方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -250,7 +250,7 @@
       "judgement_span": "原子炉格納容器バウンダリを構成する機器である原子炉格納容器本体、ハッチ類、貫通部、隔離弁等はその内圧が設計圧力(最高使用圧力)を超えると放射性物質の閉じ込め機能を喪失する。",
       "error_span": "原子炉格納容器バウンダリを構成する機器である原子炉格納容器本体、ハッチ類、貫通部、隔離弁等はその内圧が設計圧力(最高使用圧力)を超えると放射性物質の閉じ込め機能を喪失する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -259,6 +259,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "格納容器の評価",
+      "rows": [
+        [
+          "設計圧力",
+          "使用条件の基準;実際の機能限界＝材質・温度・荷重などで変わる"
+        ]
+      ]
     }
   ]
 }

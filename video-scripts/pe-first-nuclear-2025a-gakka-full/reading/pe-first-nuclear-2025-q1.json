@@ -167,7 +167,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。0.24の肢です。",
+      "say": "正解は3番。1個の原子についての吸収しやすさと、鋼全体での吸収しやすさを結びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "密度に元素ごとの重量割合を掛け、原子量で割り、アボガドロ数を掛けて原子数密度を求めます。",
+      "say": "鋼の密度は7.93グラム毎立方センチメートルです。ニッケル8、クロム18、鉄74パーセントをそれぞれ掛け、各元素の原子量で割ってアボガドロ数を掛けると、体積あたりの原子数になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "それぞれのミクロ吸収断面積を平方センチメートルに換算して掛けると、ニッケルは約0.029、クロムは約0.050、鉄は約0.162です。",
+      "say": "各元素の吸収断面積は順に4.46、3.03、2.56バーンです。平方センチメートルに換算して原子数密度に掛けると、順に約0.029、0.050、0.162毎センチメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "合計は約0.241毎センチメートルです。",
+      "say": "3つを足すと約0.241毎センチメートルなので、選択肢では0.24が最も近くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "混合物のマクロ吸収断面積は各元素の寄与を足して求めます。",
+      "say": "材料全体の値を出すには、1個分の値に原子数密度を掛け、元素ごとに足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +238,7 @@
       "judgement_span": "0.24",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -317,6 +317,46 @@
       "literal": "²³",
       "meaning": "指数",
       "reading": "の23乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "ステンレス鋼の吸収",
+      "rows": [
+        [
+          "原子数密度",
+          "密度 × 質量割合 ÷ 原子量 × アボガドロ数;吸収への寄与＝Ni 0.029、Cr 0.050、Fe 0.162 cm⁻¹;合計＝0.241 cm⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "質量割合 Ni・Cr・Fe",
+          "8%・18%・74%"
+        ],
+        [
+          "密度",
+          "7.93 g/cm³"
+        ],
+        [
+          "原子量 Ni・Cr・Fe",
+          "58.7・52.0・55.8"
+        ],
+        [
+          "ミクロ吸収断面積",
+          "4.46・3.03・2.56 b"
+        ],
+        [
+          "換算",
+          "1 b = 10⁻²⁴ cm²、Nₐ = 6.02 × 10²³ /mol"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
