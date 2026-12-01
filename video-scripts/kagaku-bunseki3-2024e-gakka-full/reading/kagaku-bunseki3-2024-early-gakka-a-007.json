@@ -1,0 +1,148 @@
+{
+  "question_id": "kagaku-bunseki3-2024-early-gakka-a-007",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "標準液の濃度を表示濃度どおりに調製することは困難であるため、一般に、表示濃度に近い程度に調製し、ファクター(力価)を決めておく。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。標準液のファクター。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準液の濃度を表示濃度どおりに調製することは困難であるため、一般に、表示濃度に近い程度に調製し、力価ともいうファクターを決めておく。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q7.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q7.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q7.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表示濃度に近づけ、ファクターを決めておくという記述でした。実際の濃さを表示どおりに作るのは難しいので、別の測定で正確な濃度を確認します。それを表示濃度で割ると、補正に使う倍率が出ます。この倍率がファクターです。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q7.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ファクターは、表示と実際の濃さのずれを直すための倍率です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ファクター(力価)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ファクター(力価)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.c07",
+        "q7.c08"
+      ],
+      "kind": "compare",
+      "title": "標準液のファクター",
+      "rows": [
+        [
+          "表示濃度",
+          "目標の濃さ"
+        ],
+        [
+          "実濃度",
+          "測定した濃さ"
+        ],
+        [
+          "ファクター",
+          "実濃度 ÷ 表示濃度"
+        ]
+      ]
+    }
+  ]
+}
