@@ -1,0 +1,321 @@
+{
+  "question_id": "homusho-senmonshokuin-2025-annual-senmon-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016232.pdf#page=57",
+    "answer_url": "https://www.jinji.go.jp/content/000016232.pdf#page=63"
+  },
+  "original": {
+    "prompt": "都市に関する記述A～Dのうち、妥当なもののみを挙げているのはどれか。\nA　モータリゼーションは、我が国では1960年代頃から進んだとされ、道路交通網の発達とともに進展し、郊外に商業施設等を集積させ、人々のライフスタイルを自動車の利用を前提としたものに変容させたとされる。\nB　我が国では、高度経済成長期の集団就職により、主に大学を出た若者が労働力として農村から都市部に多数流入し、一時的に農村の過疎化と都市部の過密化が生じたが、その多くは結婚を機に農村に戻り、令和2年現在、都市人口*と農村人口*はほぼ同数となっている。\nC　都市の急速な発展により、都市から周辺部に向けて、住宅や工場などが虫食いのように無秩序に広がることをスプロール現象と呼び、道路体系の混乱や公共施設の整備の立ち後れなどの問題が生じるとされる。\nD　都心の地価の低下や生活環境の悪化などを原因として、工場などの施設が分散し、郊外の人口や施設が増加する一方で、都市の居住人口が減少し都市が空洞化することを、キャリーオーバー効果と呼ぶ。",
+    "conditions": [
+      "* 国勢調査における人口集中地区の人口を「都市人口」、人口集中地区以外の人口を「農村人口」とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A、B"
+      },
+      {
+        "label_official": "2",
+        "text": "A、C"
+      },
+      {
+        "label_official": "3",
+        "text": "A、D"
+      },
+      {
+        "label_official": "4",
+        "text": "B、C"
+      },
+      {
+        "label_official": "5",
+        "text": "B、D"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "都市に関する記述A～Dのうち、妥当なもののみを挙げているものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q56.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。都市の拡大。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市に関する記述エーからディーのうち、妥当なもののみを挙げているのはどれか。エーモータリゼーションは、我が国では1960年代頃から進んだとされ、道路交通網の発達とともに進展し、郊外に商業施設等を集積させ、人々のライフスタイルを自動車の利用を前提としたものに変容させたとされる。ビー我が国では、高度経済成長期の集団就職により、主に大学を出た若者が労働力として農村から都市部に多数流入し、一時的に農村の過疎化と都市部の過密化が生じたが、その多くは結婚を機に農村に戻り、令和2年現在、都市人口注、と農村人口注、はほぼ同数となっている。シー都市の急速な発展により、都市から周辺部に向けて、住宅や工場などが虫食いのように無秩序に広がることをスプロール現象と呼び、道路体系の混乱や公共施設の整備の立ち後れなどの問題が生じるとされる。ディー都心の地価の低下や生活環境の悪化などを原因として、工場などの施設が分散し、郊外の人口や施設が増加する一方で、都市の居住人口が減少し都市が空洞化することを、キャリーオーバー効果と呼ぶ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "注、国勢調査における人口集中地区の人口を都市人口、人口集中地区以外の人口を農村人口とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q56.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市に関する記述エーからディーのうち、妥当なもののみを挙げているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番の、エー、シーという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エー、シーという内容でした。自動車の普及は道路網を広げ、郊外への商業施設の立地を促した。周辺部へ開発が無秩序に広がるスプロールは、道路や公共施設の整備が追い付かない問題を起こす。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エー、ビーという内容でした。エーのモータリゼーションの説明は妥当です。ビーの集団就職は主に中学・高校卒業者が対象で、令和2年の人口集中地区人口とそれ以外の人口も同数に近くない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー、ディーという内容でした。エーのモータリゼーションは妥当です。ディーのような都心人口の減少と郊外人口の増加による空洞化はドーナツ化現象と呼ばれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビー、シーという内容でした。シーのスプロール現象の説明は妥当です。ビーの集団就職を担った主な層は大学卒業者ではなく、若年の中学・高校卒業者です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ビー、ディーという内容でした。ビーの集団就職は大学卒業者が中心ではなく、現在の都市人口と農村人口もほぼ同数ではない。ディーで述べられた都心の空洞化はドーナツ化現象です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q56.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "郊外へ開発が広がるときは、道路や公共施設が追い付くかが問題になります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A、C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c11"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A、B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A、D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B、C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "B、D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "*",
+      "meaning": "注記",
+      "reading": "注、"
+    }
+  ]
+}
