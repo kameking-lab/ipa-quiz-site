@@ -160,7 +160,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はエー。緊急手術です。",
+      "say": "正解はエー。腹膜炎が広がっているため、緊急手術です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "判断の軸は、穿孔からの漏れと腹腔内の汚染を止められるかです。汎発性腹膜炎では炎症が腹腔内に広がっているため、緊急手術で穿孔部を処理し、洗浄やドレナージを行います。",
+      "say": "穿孔とは、胃などの壁に穴が開くことです。胃の中身が漏れると、腹部の内側を覆う腹膜に炎症が広がります。エーは緊急手術でした。手術で漏れの元に対処し、腹の中に広がった汚れも除きます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -180,7 +180,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて。腹腔穿刺ドレナージは液体を排出する処置です。穿刺だけでは、穿孔部から続く漏れを止められず、広がった腹腔内汚染にも十分対応できません。",
+      "say": "ビーは腹腔穿刺ドレナージでした。針などを使い、たまった液を体の外に出します。液を抜くだけでは、胃の穴からの漏れが続きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて。抗癌治療よりも、まず穿孔と腹膜炎への対応を優先します。",
+      "say": "シーは抗癌薬による治療でしたが、穴が開いて腹膜炎が広がっているので、漏れへの対処を先に行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-e",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて。内視鏡によるクリッピングは、穴を内側から閉じる処置です。ただし、胃癌に伴う穿孔で汎発性腹膜炎となった本問では、腹腔内の汚染にも対応する緊急手術を選びます。",
+      "say": "イーは内視鏡で穴をクリップで留める方法でした。口から入れた器具で胃の内側に届きます。この症例では、腹の中に広がった汚れにも対処が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "汎発性腹膜炎では、感染源の制御を急ぐことが治療の軸です。",
+      "say": "胃の穴から腹膜炎が広がったら、漏れの元と腹の中の汚れに急いで対処します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -256,8 +256,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "上部消化管内視鏡によるクリッピング術",
-      "error_span": "上部消化管内視鏡によるクリッピング術",
+      "judgement_span": "クリッピング術",
+      "error_span": "クリッピング術",
       "reason_mode": "detailed",
       "covered_by": "reason-e",
       "judgement_note": "胃癌に伴う穿孔で汎発性腹膜炎に至った本問では、内視鏡的閉鎖を第一に選ぶ状況ではない。"
@@ -297,5 +297,26 @@
     }
   ],
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
-  "reading_notes": []
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "汎発性腹膜炎への対応",
+      "rows": [
+        [
+          "穴が開く",
+          "胃の中身が漏れる"
+        ],
+        [
+          "汎発性",
+          "炎症が腹部に広がる"
+        ],
+        [
+          "緊急手術",
+          "漏れの元と汚れに対処"
+        ]
+      ]
+    }
+  ]
 }

@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はディー。プロスタグランディン合成阻害薬が有効である、という記述です。",
+      "say": "正解はディー。プロスタグランディンの合成を抑える薬が有効です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "機能性月経困難症では、プロスタグランディンによる子宮の過収縮などが痛みの原因になります。その合成を抑える薬が有効です。",
+      "say": "機能性月経困難症は、痛みを直接起こす子宮などの病変が見つからない月経痛です。ディーは、プロスタグランディンを作りにくくする薬でした。これは子宮の筋肉を縮ませる物質です。作られる量を減らすと、強い収縮による痛みをやわらげられます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -173,7 +173,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて。機能性月経困難症は若年者に多く、三十歳以降に好発するという説明は適切ではありません。",
+      "say": "エーは30歳以降に多いという記述でしたが、機能性の月経痛は若い年代に多くみられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて。治療は薬物療法などが基本で、手術が第一選択ではありません。",
+      "say": "ビーは手術が最初の治療という記述でしたが、一般には痛みを抑える薬などから始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて。子宮筋腫や子宮内膜症など、原因となる病変があるものは器質性月経困難症です。原因となる病変を認めない機能性と区別します。",
+      "say": "シーは、子宮筋腫や子宮内膜症が原因という記述でした。このように原因となる病変がある月経痛を、器質性と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "reason-e",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて。機能性月経困難症の痛みは、月経開始頃から出血の多い時期が中心です。月経の一週間前から始まり、終了後も続くという経過は典型的ではありません。",
+      "say": "イーは月経の1週間前から終わったあとまで痛むという記述でした。機能性では、月経が始まるころから、出血が多い時期に痛みが出やすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "機能性ではプロスタグランディンの作用、器質性では原因となる病変に注目しましょう。",
+      "say": "機能性の月経痛では、子宮を強く縮ませる物質の働きを抑えると痛みがやわらぎます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -259,8 +259,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "月経開始の1 週間前から疼痛が始まり月経終了後も続く。",
-      "error_span": "月経開始の1 週間前から疼痛が始まり月経終了後も続く",
+      "judgement_span": "月経終了後も続く",
+      "error_span": "月経終了後も続く",
       "reason_mode": "detailed",
       "covered_by": "reason-e",
       "judgement_note": "機能性月経困難症では月経開始頃から出血の多い時期の痛みが特徴で、記述の経過は典型的でない。"
@@ -314,5 +314,26 @@
     }
   ],
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
-  "reading_notes": []
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "機能性月経困難症で痛む仕組み",
+      "rows": [
+        [
+          "物質",
+          "プロスタグランディン"
+        ],
+        [
+          "子宮",
+          "筋肉が強く収縮して痛む"
+        ],
+        [
+          "薬",
+          "物質の合成を抑える"
+        ]
+      ]
+    }
+  ]
 }

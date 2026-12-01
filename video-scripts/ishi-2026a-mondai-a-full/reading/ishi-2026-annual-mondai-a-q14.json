@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はビーとイー。手指振戦と、びまん性甲状腺腫です。",
+      "say": "正解はビーとイー。手の指のふるえと、甲状腺全体の腫れです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "両疾患とも、甲状腺ホルモンの作用が過剰となる甲状腺中毒症によって手指振戦がみられ、びまん性甲状腺腫も認め得ます。無痛性甲状腺炎は蓄えたホルモンの漏出、バセドウ病はホルモンの産生亢進という違いがあります。",
+      "say": "甲状腺は、体の活動を調節するホルモンを出す、首の器官です。ビーは手指振戦、つまり指が細かくふるえる症状でした。ホルモンの作用が強まり、どちらの病気でも起こります。イーは、びまん性甲状腺腫でした。首にある甲状腺が、全体として大きくなる所見です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -177,7 +177,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて。眼球突出はバセドウ病に特徴的な眼症状です。無痛性甲状腺炎と共通する典型的な所見としては選びません。",
+      "say": "エーは眼球突出でした。目が前に出て見える症状で、バセドウ病に特徴的です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて。脛骨前粘液水腫も、バセドウ病に特徴的な所見です。ホルモンの作用が過剰であれば、すべての所見が共通するわけではありません。",
+      "say": "シーは脛骨前粘液水腫でした。すねの前の皮膚が厚く腫れる変化です。これもバセドウ病に特徴的です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて。頸部リンパ節腫大は、両疾患に共通する典型的な所見ではありません。",
+      "say": "ディーは首のリンパ節が腫れるという所見でしたが、2つの病気に共通する典型的な所見には入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "甲状腺中毒症の共通所見と、バセドウ病に特徴的な所見を分けて整理しましょう。",
+      "say": "2つの病気に共通するのは指のふるえと甲状腺全体の腫れで、目やすねの変化はバセドウ病の手掛かりです。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -218,7 +218,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "眼球突出",
-      "error_span": "眼球突出",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-a",
       "judgement_note": "Basedow病に特徴的な眼症状であり、両疾患に共通する所見としては選ばない。"
@@ -236,7 +236,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "脛骨前粘液水腫",
-      "error_span": "脛骨前粘液水腫",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-c",
       "judgement_note": "Basedow病に特徴的な所見で、無痛性甲状腺炎との共通所見ではない。"
@@ -304,5 +304,26 @@
     }
   ],
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
-  "reading_notes": []
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-a",
+        "reason-c"
+      ],
+      "kind": "compare",
+      "title": "共通の症状とバセドウ病の特徴",
+      "rows": [
+        [
+          "共通",
+          "指のふるえ、甲状腺全体の腫れ"
+        ],
+        [
+          "バセドウ病の特徴",
+          "目が前に出る、すねの皮膚が厚く腫れる"
+        ]
+      ]
+    }
+  ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はシー。遺伝子治療です。",
+      "say": "正解はシー。出題時点で行われていない治療は、遺伝子治療です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "出題時点で国内で行われている治療かを問う問題です。公式正答は遺伝子治療です。ほかの治療も、全員に行うという意味ではなく、病態や適応に応じて選びます。",
+      "say": "拡張型心筋症では、心臓の部屋が広がり、血液を押し出す力が弱まります。シーは遺伝子治療でした。遺伝子の働きに働きかける治療ですが、試験時点の日本でこの病気に行われる治療には該当しません。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -171,7 +171,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて。緩和ケアは、重症心不全に伴う苦痛を軽減し、療養を支えるために行います。心不全の治療と並行して取り入れます。",
+      "say": "エーは緩和ケアでした。強い息苦しさや不安などを和らげ、生活を支えます。心不全の治療と一緒に取り入れられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて。治療抵抗性の重症心不全で適応を満たす患者には、心臓移植が行われます。",
+      "say": "ビーは心臓移植でしたが、重い心不全でほかの治療の効果が足りず、条件を満たす場合に行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて。拡張型心筋症に重症の僧帽弁逆流を伴う場合には、患者の状態と適応を評価して、弁置換術などの介入を検討します。",
+      "say": "ディーは僧帽弁置換術でした。僧帽弁は、左側の心臓の部屋をつなぐ扉です。血液の逆流が重く、患者の状態が合えば、弁を取り替える手術などを検討します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "reason-e",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて。植込み型除細動器は、致死性の心室性不整脈による突然死を防ぐために、適応に応じて用います。",
+      "say": "イーは植込み型除細動器の手術でした。体内の装置が、命に関わる心臓の異常なリズムを見つけます。必要に応じて電気を流し、突然死を防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "出題時点で実施されている治療かという問いと、個々の患者に適応があるかという判断を分けましょう。",
+      "say": "拡張型心筋症の治療は、息苦しさ、心臓の弁の逆流、危険な不整脈などに応じて選びます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -257,7 +257,7 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "植込み型除細動器〈ICD〉植込み術",
+      "judgement_span": "植込み型除細動器〈ICD〉",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-e",
@@ -310,5 +310,35 @@
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。未実施の治療を選ぶ設問であり、選ばない肢の治療自体は実施されているためerror_spanはnull。",
   "reading_notes": [
     "現時点は2026年2月7日の出題時点。公式正答cを維持し、現在の治療事情を断定しない。"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-a",
+        "reason-b",
+        "reason-d",
+        "reason-e"
+      ],
+      "kind": "table",
+      "title": "重症例で検討する治療や支援",
+      "rows": [
+        [
+          "緩和ケア",
+          "苦痛を和らげる"
+        ],
+        [
+          "心臓移植",
+          "適応がある重症心不全"
+        ],
+        [
+          "僧帽弁置換術",
+          "重い逆流に対処"
+        ],
+        [
+          "植込み型除細動器",
+          "危険な不整脈に対処"
+        ]
+      ]
+    }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はエー。咳嗽です。",
+      "say": "正解はエー。咳嗽、つまり咳が出ることです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "胃食道逆流症では、胸やけや呑酸に加えて、慢性的な咳がみられることがあります。食道以外の症状にも目を向けましょう。",
+      "say": "胃食道逆流症では、胃の内容物が食道に戻ります。エーの咳嗽は、咳のことです。胃酸などの逆流による刺激で、胸やけだけでなく、長く続く咳が出る場合があります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -171,7 +171,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて。過食は逆流を悪化させる要因になり得ますが、病気によって生じる症状とは区別します。",
+      "say": "ビーは食べ過ぎでした。食べ過ぎで逆流が起こりやすくなることはありますが、これは逆流を起こす側の要因です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて。逆流と喘息様の症状が関連する場合もあります。ただし、本問の公式正答はエーの咳嗽です。喘鳴が絶対に起こらないという意味には取りません。",
+      "say": "シーは喘鳴でした。息をするときにゼーゼーと音がする症状です。逆流と喘息の症状が重なることはありますが、この設問の公表正答は咳です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-e",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて。呼吸困難そのものは、本問の公式正答に含まれません。",
+      "say": "イーは息苦しさでしたが、公式に選ばれている食道以外の症状は長く続く咳です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "胃食道逆流症では、消化器症状に加えて、慢性の咳がみられることを押さえましょう。",
+      "say": "胃食道逆流症では、胸やけに加え、長く続く咳も手掛かりになります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -215,7 +215,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main",
-      "judgement_note": "慢性の咳嗽はGERDの食道外症状としてみられ、公式正答に該当する。"
+      "judgement_note": "胃食道逆流症でみられる食道以外の症状。厚労省の公式正答はa。"
     },
     {
       "choice_label": "b",
@@ -230,7 +230,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "喘　鳴",
-      "error_span": "喘　鳴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-c",
       "judgement_note": "逆流と喘息様症状の関連はあるが、本問の公式正答は喘鳴ではなく咳嗽である。"
@@ -248,7 +248,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "呼吸困難",
-      "error_span": "呼吸困難",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-e",
       "judgement_note": "呼吸困難は他の原因の評価も必要な症状であり、本問の公式正答には該当しない。"
@@ -302,5 +302,26 @@
     }
   ],
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
-  "reading_notes": []
+  "reading_notes": [],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "胃食道逆流症と咳",
+      "rows": [
+        [
+          "逆流",
+          "胃の内容物が食道へ戻る"
+        ],
+        [
+          "食道で起こる症状",
+          "胸やけ"
+        ],
+        [
+          "食道以外の症状",
+          "長く続く咳"
+        ]
+      ]
+    }
+  ]
 }

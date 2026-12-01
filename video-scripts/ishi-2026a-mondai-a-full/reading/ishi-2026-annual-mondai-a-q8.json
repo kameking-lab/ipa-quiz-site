@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解はイー。空欄の一番はイージーエフアール、空欄の二番は蛋白尿、括弧内はアルブミン尿です。",
+      "say": "正解はイー。空欄の1番はイージーエフアール、2番は尿たんぱく、または尿アルブミンです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "慢性腎臓病の重症度は、原疾患に加えて、腎機能の区分と尿蛋白の区分を組み合わせて評価します。体重を腎機能の代わりに使うことはできません。",
+      "say": "慢性腎臓病では、長期にわたる腎臓の異常を評価します。イーは、イージーエフアールと尿たんぱくの組み合わせでした。イージーエフアールは、腎臓が血液をどれだけろ過できるかの推定値です。尿たんぱくは、たんぱく質がどれだけ尿に漏れているかです。代表的なたんぱく質をアルブミンといいます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -177,7 +177,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて。クレアチニンと一日の食塩摂取量は、この重症度分類で組み合わせる二つの区分ではありません。食塩摂取量への注意と、重症度の分類は区別します。",
+      "say": "シーは、クレアチニンと1日の食塩摂取量を組み合わせていました。食塩をどれだけ取るかは生活を見直す情報です。ここで分類に使うのは、腎臓のろ過と尿へのたんぱく質の漏れです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて。クレアチニンはイージーエフアールの算出に使う情報です。両者を並べても、尿蛋白の区分が含まれません。",
+      "say": "ディーは、クレアチニンとイージーエフアールの組み合わせでした。血液中のクレアチニンは、ろ過能力を推定する材料です。ろ過側の指標が重なり、もう一方の尿たんぱくが欠けています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "慢性腎臓病の重症度は、腎機能と尿蛋白の二つの軸を組み合わせて捉えます。",
+      "say": "腎臓の重症度を見極めるには、ろ過の力と、たんぱく質の漏れを組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -207,8 +207,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "①　body weight②　eGFR",
-      "error_span": "①　body weight②　eGFR",
+      "judgement_span": "body weight",
+      "error_span": "body weight",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main",
       "judgement_note": "体重とeGFRだけでは、腎障害の指標である尿蛋白・尿アルブミンの区分が含まれない。"
@@ -216,8 +216,8 @@
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "①　body weight②　proteinuria（albuminuria）",
-      "error_span": "①　body weight②　proteinuria（albuminuria）",
+      "judgement_span": "body weight",
+      "error_span": "body weight",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main",
       "judgement_note": "尿蛋白は必要な指標だが、体重ではGFR区分を評価できない。"
@@ -234,8 +234,8 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "①　creatinine②　eGFR",
-      "error_span": "①　creatinine②　eGFR",
+      "judgement_span": "①　creatinine",
+      "error_span": "①　creatinine",
       "reason_mode": "detailed",
       "covered_by": "reason-d",
       "judgement_note": "クレアチニンとeGFRはともに腎機能に関係する情報で、尿蛋白の区分が欠けている。"
@@ -326,5 +326,22 @@
   "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
   "reading_notes": [
     "英語本文は人数・因果関係・空欄・指示・eGFRの定義をすべて保って日本語へ読み下す。選択肢の英単語は発音で読み、答えは先に補わない。"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "慢性腎臓病の重症度を見る指標",
+      "rows": [
+        [
+          "eGFR",
+          "血液をろ過する力の推定値"
+        ],
+        [
+          "蛋白尿・アルブミン尿",
+          "たんぱく質の尿への漏れ"
+        ]
+      ]
+    }
   ]
 }
