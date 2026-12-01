@@ -1,0 +1,224 @@
+{
+  "question_id": "junkango-saitama-2024-q101",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.saitama.lg.jp/documents/127968/r5junkangoshi_mondai.pdf",
+    "answer_url": "https://www.pref.saitama.lg.jp/documents/127968/r5junkangoshi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "耳疾患の症状と原因の組合せで、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "耳 漏 外耳炎"
+      },
+      {
+        "label_official": "2",
+        "text": "眩 暈（めまい） 中耳炎"
+      },
+      {
+        "label_official": "3",
+        "text": "耳 痛 耳垢閉塞"
+      },
+      {
+        "label_official": "4",
+        "text": "伝音難聴 内耳の障害"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "耳疾患の症状と原因の組合せで、正しいのはどれか。1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問101。耳疾患の症状と原因。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "耳疾患の症状と原因の組合せで、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。耳漏、外耳炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。眩、暈、めまい、中耳炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。耳痛、耳垢閉塞。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。伝音難聴、内耳の障害。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "耳疾患の症状と原因の組合せで、正しいのはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。耳漏、外耳炎です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "外耳道が炎症を起こすと、外耳道の分泌物が増えて耳漏がみられることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。通常の中耳炎では耳痛、発熱、耳漏などが中心で、回転性めまいがあれば内耳への波及なども考える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。耳垢による外耳道閉塞では耳閉感や伝音難聴が主で、強い痛みがあれば外耳道の傷や炎症にも注意します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。伝音難聴は外耳や中耳の音の伝達障害であり、内耳の障害では感音難聴が生じうる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "外耳道が炎症を起こすと、外耳道の分泌物が増えて耳漏がみられることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "耳 漏 外耳炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "眩 暈（めまい） 中耳炎",
+      "error_span": "眩 暈（めまい） 中耳炎",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "耳 痛 耳垢閉塞",
+      "error_span": "耳 痛 耳垢閉塞",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "伝音難聴 内耳の障害",
+      "error_span": "伝音難聴 内耳の障害",
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ]
+}

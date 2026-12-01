@@ -1,0 +1,251 @@
+{
+  "question_id": "junkango-saitama-2024-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.saitama.lg.jp/documents/127968/r5junkangoshi_mondai.pdf",
+    "answer_url": "https://www.pref.saitama.lg.jp/documents/127968/r5junkangoshi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "500 L の酸素ボンベ（14.7 MPa 充填）の圧力計が6 MPa を示している。3 L/分の酸素投\n与を行う場合、使用可能時間は何分か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "約6 分"
+      },
+      {
+        "label_official": "2",
+        "text": "約68 分"
+      },
+      {
+        "label_official": "3",
+        "text": "約204 分"
+      },
+      {
+        "label_official": "4",
+        "text": "約680 分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "1分に3リットルで酸素投与をするとき、酸素ボンベの使用可能時間は何分か。1つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。酸素ボンベの使用可能時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "500リットルの酸素ボンベ、14.7メガパスカル充填、の圧力計が6メガパスカルを示している。3リットル、分の酸素投与を行う場合、使用可能時間は何分か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。約6分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。約68分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。約204分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。約680分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1分に3リットルで酸素投与をするとき、酸素ボンベの使用可能時間は何分か。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。約68分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "残量は500かける6割る14.7で約204リットルとなり、毎分3リットルで割ると約68分になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。6分で使う酸素は18リットルで、圧力から推定される残量より少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。約204は残量をリットルで表した数字であり、使用時間はそれを毎分の流量で割って求める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。毎分3リットルで680分使うには2040リットルを要するため、本問のボンベの容量を超える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "残量は500かける6割る14.7で約204リットルとなり、毎分3リットルで割ると約68分になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約6 分",
+      "error_span": "約6 分",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "約68 分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "約204 分",
+      "error_span": "約204 分",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "約680 分",
+      "error_span": "約680 分",
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算又は列挙",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ]
+}
