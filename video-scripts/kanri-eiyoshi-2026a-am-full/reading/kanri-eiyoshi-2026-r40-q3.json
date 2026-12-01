@@ -1,0 +1,271 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "表は、ある年の人口動態統計から出生数と死亡数等をまとめたものである。分母を出産数（出生数と妊娠満22 週以後の死産数の和）として求められる周産期死亡率（出産千対）として、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0. 6"
+      },
+      {
+        "label_official": "2",
+        "text": "2. 7"
+      },
+      {
+        "label_official": "3",
+        "text": "3. 3"
+      },
+      {
+        "label_official": "4",
+        "text": "3. 5"
+      },
+      {
+        "label_official": "5",
+        "text": "4. 4"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "出産数を分母とした周産期死亡率の値として、最も適当なものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。周産期死亡率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある年の人口動態統計から出生数と死亡数等をまとめたものである。分母を出産数、出生数と妊娠満22週以後の死産数の和、として求められる周産期死亡率、出産千対、として、最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "ある年の人口動態統計の実数です。出生は770759人。死産は15179胎。そのうち妊娠満22週以後の死産は2061胎。早期新生児死亡は466人。新生児死亡は609人。乳児死亡は1356人です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0.6。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2.7。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3.3。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、3.5。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、4.4。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出産数を分母とした周産期死亡率の値として、最も適当なものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、3.3です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、分子は、妊娠満22週以後の死産2061胎と早期新生児死亡466人を合わせた2527です。分母は、出生770759人と妊娠満22週以後の死産2061胎を合わせた772820です。2527を772820で割って1000を掛けると、出産1000に対して約3.3になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.6は早期新生児死亡のみを出生数で割った値、466割る770759かける1000およそ0.6、に相当し、早期新生児死亡率の値です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2.7は妊娠満22週以後の死産のみを出産数で割った値、2061割る772820かける1000およそ2.7、で、早期新生児死亡を含めていない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3.5は早期新生児死亡の代わりに新生児死亡、生後4週未満、609、を加えた場合、2670割る772820かける1000およそ3.5、に相当し、周産期死亡の定義に合わない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、4.4は乳児死亡、1356、を加えた場合、3417割る772820かける1000およそ4.4、に相当し、定義に合わない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "周産期死亡率は、周産期死亡数を出産数で割り、1000を掛けた値です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0. 6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2. 7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3. 3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3. 5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4. 4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "≒",
+      "meaning": "近似記号",
+      "reading": "およそ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}
