@@ -43,7 +43,7 @@
     "answer_official_label": "エ"
   },
   "ask": {
-    "text": "解答欄7に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄7に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -134,7 +134,7 @@
       "id": "s08",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア、7.1かける104乗。",
+      "say": "ア、7.1かける10の4乗。",
       "transform_codes": [
         "label",
         "format",
@@ -147,7 +147,7 @@
       "id": "s09",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ、7.6かける104乗。",
+      "say": "イ、7.6かける10の4乗。",
       "transform_codes": [
         "label",
         "format",
@@ -160,7 +160,7 @@
       "id": "s10",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ、8.1かける104乗。",
+      "say": "ウ、8.1かける10の4乗。",
       "transform_codes": [
         "label",
         "format",
@@ -233,7 +233,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは「ユー下付き2ディー割る、ミュー割るロー」という内容でした。管内流れのReはユー下付き2ディー割るνで、動粘度νイコールミュー割るローを代入するとユー下付き2ディー割る、ミュー割るロー。",
+      "say": "エは「流速と内径を掛け、粘性係数割る密度で割る式」という内容でした。管の内径は43ミリメートル、水の密度は1立方メートル当たり997キログラムです。粘性係数は8.54かける10のマイナス4乗パスカル秒です。レイノルズ数は、水が流れ続けようとする働きと、粘り気の働きを比べる数です。流速と管の内径を掛け、動粘度で割ります。動粘度は、粘性係数を密度で割った値です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -244,7 +244,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「7.1かける104乗」という内容でした。これは計算後の数値であり、定義式ではない。",
+      "say": "アは「7.1かける10の4乗」という内容でした。これは計算後の数値であり、定義式ではない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -255,7 +255,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは「7.6かける104乗」という内容でした。これは数値候補であり、Reの定義式ではない。",
+      "say": "イは「7.6かける10の4乗」という内容でした。これは数値候補であり、Reの定義式ではない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -266,7 +266,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「8.1かける104乗」という内容でした。これは数値候補であり、流速、管径、動粘度による定義式ではない。",
+      "say": "ウは「8.1かける10の4乗」という内容でした。これは数値候補であり、流速、管径、動粘度による定義式ではない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -299,7 +299,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管内流れのReはユー下付き2ディー割るνで、動粘度νイコールミュー割るローを代入するとユー下付き2ディー割る、ミュー割るロー。",
+      "say": "流速と内径の積を、粘性係数割る密度で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -492,15 +492,24 @@
   "visuals": [
     {
       "after_segment": "s16",
-      "kind": "steps",
-      "title": "流体工学の基礎",
+      "kind": "calc",
+      "title": "管内流れのレイノルズ数",
       "rows": [
         [
-          "求めた式",
-          "U₂D/(μ/ρ)"
+          "動粘度",
+          "ν = μ/ρ"
+        ],
+        [
+          "レイノルズ数",
+          "Re = U₂D/ν = U₂D/(μ/ρ)"
         ]
       ],
-      "caption": "式の関係を整理する"
+      "caption": "流速と内径の積を、粘性係数割る密度で割ります。",
+      "pinned_numbers": [
+        "内径 43 mm",
+        "水の密度 997 kg/m³",
+        "粘性係数 8.54 × 10⁻⁴ Pa·s"
+      ]
     }
   ]
 }
