@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。アイシーピー質量分析法によるカドミウムの分析では、塩化ナトリウムが妨害成分になる。",
+      "say": "正解は五番。カドミウムのアイシーピー質量分析で塩化ナトリウムが妨害成分になる、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "カドミウムのアイシーピー質量分析で塩化ナトリウムを妨害成分とする記述が、この問の誤りです。測定対象の元素と分析方法の組合せごとに、妨害成分を区別します。",
+      "say": "五番は「カドミウムの質量分析では、塩化ナトリウムが測定を妨げる」でした。質量分析はイオンを重さと電気の量の比で識別します。測りたいイオンと、見分けにくいイオンがあると値がずれます。この設問の測定方法と元素の組合せでは、塩化ナトリウムを妨害成分とする説明が誤りです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。フレーム原子吸光法では、アセチレンと空気フレームを用います。",
+      "say": "一番は「フレーム原子吸光法ではアセチレンと空気の炎を使う」でした。その炎で試料を原子にし、原子が特定の光を吸う量を調べます。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。電気加熱原子吸光法では、硝酸パラジウム、二、をマトリックスモディファイヤーとして用います。",
+      "say": "二番は「電気加熱原子吸光法で硝酸パラジウムを加える」でした。マトリックスモディファイヤーとは、一緒に入っている成分の影響を抑えるための添加剤です。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。アイシーピー発光分光分析法は、誘導結合プラズマに導入された元素の発光強度を測定する方法です。",
+      "say": "三番は「試料を誘導結合プラズマに吹き付け、出る光の強さを測る」でした。プラズマは電気を帯びた粒を含む高温の気体です。元素ごとに異なる光から量を求めます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。この分析におけるアイシーピー質量分析法の内標準物質として、イットリウムを用いる説明は適切です。",
+      "say": "四番は「質量分析でイットリウムを内標準とする」でした。内標準は、試料に入れて基準にする物質です。同じ測定の中でその信号と比べて、装置の感度の揺れを補います。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "妨害の有無は、測定対象の元素と分析方法を組み合わせて判断します。",
+      "say": "装置が何を読み取るかを押さえ、その方法で目的の元素の測定を妨げる成分かを考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,7 +233,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "フレーム原子吸光法ではアセチレン－空気フレームが使用される。",
+      "judgement_span": "アセチレン－空気フレーム",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -241,7 +241,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "電気加熱原子吸光法では，硝酸パラジウム（Ⅱ）がマトリックスモディファイヤーとして使用される。",
+      "judgement_span": "マトリックスモディファイヤー",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -249,7 +249,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ICP発光分光分析法では，試料溶液を誘導結合プラズマ中に噴霧し，カドミウム，鉛による発光強度を測定する。",
+      "judgement_span": "発光強度を測定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -257,7 +257,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ICP質量分析法では，内標準物質としてイットリウムが使用される。",
+      "judgement_span": "内標準物質",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -265,8 +265,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ICP質量分析法によるカドミウムの分析では，塩化ナトリウムが妨害成分になる。",
-      "error_span": "ICP質量分析法によるカドミウムの分析では，塩化ナトリウムが妨害成分になる。",
+      "judgement_span": "塩化ナトリウムが妨害成分になる",
+      "error_span": "塩化ナトリウムが妨害成分になる",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -291,6 +291,32 @@
       "literal": "ICP",
       "meaning": "原文の記号・略号",
       "reading": "アイシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "3つの分析法が測る量",
+      "rows": [
+        [
+          "質量分析",
+          "質量と電荷の比"
+        ],
+        [
+          "原子吸光",
+          "原子に吸収された光"
+        ],
+        [
+          "発光分光",
+          "元素から出る光"
+        ]
+      ],
+      "caption": "同じ元素でも測定の仕組みが違う"
     }
   ]
 }

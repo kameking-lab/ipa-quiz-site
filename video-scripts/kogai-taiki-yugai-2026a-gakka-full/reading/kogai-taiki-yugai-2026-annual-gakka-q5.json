@@ -155,7 +155,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄アは、破過曲線。空欄イは、エス字形曲線。空欄ウは、破過点。",
+      "say": "正解は一番。アは破過曲線、イはエス字形曲線、ウは破過点です。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "層出口の濃度の時間変化は破過曲線で、通常はエス字形になります。出口濃度が所定の低い割合に達した点が破過点です。",
+      "say": "一番は「破過曲線、エス字形曲線、破過点」の組合せでした。吸着剤は、流れてくる物質を表面にくっつけて捕まえます。使い続けると捕まえきれなくなり、出口の濃度が上がります。その時間変化を表す破過曲線は、ゆるやかに始まり、途中で急に上がるエス字形です。出口が入口の五から十パーセントに達した点を、設問では破過点と呼びます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。吸着等温線は一定温度での吸着平衡を表すもので、層出口の経時変化を示す曲線ではありません。",
+      "say": "四番は「吸着等温線、対数曲線、終末点」でした。吸着等温線は、温度が一定のとき、落ち着いた状態でどれだけ吸着するかを表します。出口濃度を時間とともに追う破過曲線とは、比べる量が違います。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "破過点は、層出口の濃度が入口濃度の一定割合に達する点です。",
+      "say": "出口濃度を時間で追うのが破過曲線で、出口への漏れ出しを捉える目安が破過点です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -230,7 +230,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "吸着等温線／対数曲線／終末点",
+      "judgement_span": "吸着等温線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -259,6 +259,31 @@
       "literal": "S",
       "meaning": "原文の記号・略号",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "吸着の2種類の曲線",
+      "rows": [
+        [
+          "破過曲線",
+          "出口濃度と時間"
+        ],
+        [
+          "吸着等温線",
+          "一定温度での濃度と吸着量"
+        ],
+        [
+          "破過点",
+          "出口濃度が入口の5〜10%に到達"
+        ]
+      ],
+      "caption": "時間を追うか、平衡時の吸着量を比べるか"
     }
   ]
 }

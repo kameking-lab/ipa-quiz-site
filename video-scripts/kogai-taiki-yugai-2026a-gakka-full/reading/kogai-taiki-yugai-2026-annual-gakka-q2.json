@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。原料はふっ化ビニル、製造される化学品は乳白色ガラス。",
+      "say": "正解は四番。ふっ化ビニルから乳白色ガラスを作る、という組合せが誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ふっ化ビニルと乳白色ガラスの組合せが不適切です。ふっ化ビニルはふっ素を含む有機化合物で、ガラス用の無機ふっ化物と区別します。",
+      "say": "四番は「ふっ化ビニルから乳白色ガラス」でした。ふっ化ビニルは炭素を含む有機化合物で、樹脂を作るための原料です。この問でいうガラスに使う、無機のふっ化物とは区別します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。蛍石はふっ化水素酸を製造する原料です。",
+      "say": "一番は「蛍石からふっ化水素酸」でした。蛍石はふっ化カルシウムを主成分とする鉱物で、ふっ化水素酸のもとになる原料です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。ふっ化水素を用いてふっ化アルミニウムを製造する組合せは適切です。",
+      "say": "二番は「ふっ化水素からふっ化アルミニウム」でした。原料のふっ素が、できあがるアルミニウムの化合物に含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。酸性ふっ化ナトリウムを原料に人造氷晶石を得る組合せは適切です。",
+      "say": "三番は「酸性ふっ化ナトリウムから人造氷晶石」でした。人造氷晶石はナトリウムとアルミニウムを含むふっ化物です。両方にナトリウムとふっ素が含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。ふっ化ビニリデンはふっ素ゴムの製造に用いる原料です。",
+      "say": "五番は「ふっ化ビニリデンからふっ素ゴム」でした。ふっ化ビニリデンは、ふっ素を含むゴムを作る材料の一つです。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ふっ化ビニルのような有機化合物と、ガラスに用いられる無機ふっ化物を区別します。",
+      "say": "ふっ素を含む点が共通でも、無機の材料と樹脂やゴムの原料では使い道が違います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "蛍石／ふっ化水素酸",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "ふっ化水素／ふっ化アルミニウム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸性ふっ化ナトリウム／人造氷晶石",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -267,8 +267,34 @@
       "verdict": "incorrect",
       "judgement_span": "ふっ化ビニリデン／ふっ素ゴム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-5",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "ふっ素を含む材料と用途",
+      "rows": [
+        [
+          "ふっ化ビニル",
+          "樹脂の材料"
+        ],
+        [
+          "ふっ化ビニリデン",
+          "ふっ素ゴムの材料"
+        ],
+        [
+          "乳白色ガラス",
+          "無機のふっ化物を使用"
+        ]
+      ],
+      "caption": "炭素を含む原料の使い道を見分ける"
     }
   ]
 }
