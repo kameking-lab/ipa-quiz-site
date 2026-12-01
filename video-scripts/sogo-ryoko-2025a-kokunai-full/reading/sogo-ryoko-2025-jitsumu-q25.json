@@ -1,0 +1,296 @@
+{
+  "question_id": "sogo-ryoko-2025-jitsumu-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/10/2025-eqqbis03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_examsogo_correctan.pdf",
+    "law_reference_date": "2025-08-01"
+  },
+  "original": {
+    "prompt": "大人 1 人（自動車の運転者）、小学生 1 人、3 歳と 0 歳の未就学児各 1 人の計 4 人の家族が、自家用車 1 台（車長 4m 以上 5m 未満）で、フェリーの 2 等船室（自由席）を利用して片道で乗船する場合、旅客が支払うべき運賃の総額で正しいものは次のうちどれか。\n※海上運送法第 9 条第 3 項の規定に基づく標準運送約款によるものとする。\n※普通旅客運賃（片道）は、下記のとおりとする。\n大人 1 人　　250 円、小児 1 人　　130 円※自動車航送運賃（片道）は 1 台 2,350 円（車長 4 m 以上 5 m 未満）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "130 円× 1 人＋2,350 円＝2,480 円　　2,480 円"
+      },
+      {
+        "label_official": "b",
+        "text": "130 円× 2 人＋2,350 円＝2,610 円　　2,610 円"
+      },
+      {
+        "label_official": "c",
+        "text": "130 円× 3 人＋2,350 円＝2,740 円　　2,740 円"
+      },
+      {
+        "label_official": "d",
+        "text": "250 円× 1 人＋130 円× 2 人＋2,350 円＝2,860 円　　2,860 円"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "海上運送法に基づくフェリーについて、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。フェリー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大人 1人、自動車の運転者、小学生 1人、3歳と 0歳の未就学児各 1人の計 4人の家族が、自家用車 1台、車長 4メートル 以上 5メートル 未満、で、フェリーの 2 等船室、自由席、を利用して片道で乗船する場合、旅客が支払うべき運賃の総額で正しいものは次のうちどれか。海上運送法第 9 条第 3 項の規定に基づく標準運送約款によるものとする。普通旅客運賃、片道、は、次のとおりとする。大人 1人 250円、小児 1人 130円自動車航送運賃、片道、は 1台 2350円、車長 4メートル 以上 5メートル 未満、とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。130円かける 1人足す2350円イコール2480円 2480円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。130円かける 2人足す2350円イコール2610円 2610円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "選択肢シー。130円かける 3人足す2350円イコール2740円 2740円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディー。250円かける 1人足す130円かける 2人足す2350円イコール2860円 2860円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "海上運送法に基づくフェリーについて、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.08",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解は選択肢エー。「130円かける 1人足す2350円イコール2480円 2480円」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q25.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "約款は、同じ種類の契約に共通して使う取り決めです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。1人を使います。3歳。0歳。4人。1台。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「130円かける 1人足す2350円イコール2480円 2480円」という内容でした。運転者の2等運賃は航送運賃に含まれ、3歳児と乳児は無料です。小学生130円を加えて2480円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「130円かける 2人足す2350円イコール2610円 2610円」という内容でした。運転者に同伴する3歳児は1人まで無料の幼児枠に入るため、小児運賃は1人分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "選択肢シーは、「130円かける 3人足す2350円イコール2740円 2740円」という内容でした。3歳児は同伴幼児の無料枠に入り、0歳児も無料なので、小児運賃は3人分かかりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q25.14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディーは、「250円かける 1人足す130円かける 2人足す2350円イコール2860円 2860円」という内容でした。運転者の2等運賃は航送運賃に含まれており、幼児分も別に加算しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q25.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小学生130円を加えて2480円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "130 円× 1 人＋2,350 円＝2,480 円　　2,480 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "130 円× 2 人＋2,350 円＝2,610 円　　2,610 円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "130 円× 3 人＋2,350 円＝2,740 円　　2,740 円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "250 円× 1 人＋130 円× 2 人＋2,350 円＝2,860 円　　2,860 円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.10",
+        "q25.11"
+      ],
+      "kind": "calc",
+      "title": "フェリー",
+      "rows": [
+        [
+          "条件",
+          "1 人、3 歳、0 歳、4 人、1 台"
+        ],
+        [
+          "計算の考え方",
+          "小学生130円を加えて2,480円です"
+        ]
+      ],
+      "pinned_numbers": [
+        "1 人",
+        "3 歳",
+        "0 歳",
+        "4 人",
+        "1 台",
+        "4m",
+        "5m",
+        "250 円",
+        "130 円",
+        "2,350 円",
+        "4 m",
+        "5 m"
+      ],
+      "progressive": true
+    }
+  ]
+}
