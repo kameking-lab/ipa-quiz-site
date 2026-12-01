@@ -1,0 +1,282 @@
+{
+  "question_id": "jidosha-2025-second-3-gasoline-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_3g.pdf#page=7",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路において、次の文章の（　）に当てはまるものとして、適切なものはどれか。ただし、バッテリ、配線等の抵抗はないものとする。回路における電流計Aが示す電流値は（　）Aである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.5"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "1.5"
+      },
+      {
+        "label_official": "4",
+        "text": "2"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "計算について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す電気回路において、次の文章の空欄に当てはまるものとして、適切なものはどれか。ただし、バッテリ、配線等の抵抗はないものとする。回路における電流計エーが示す電流値は空欄アンペアである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "12ボルトの電源に8オームの抵抗が直列につながります。その先で6オームと12オームの2本の枝に分かれます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計算について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1、という内容でした。条件は、12ボルト、8オーム、6オーム、12オームです。6オームと12オームの並列は、6かける12を6足す12で割って4オームです。直列の8オームを足すと、回路全体で12オームです。電圧12ボルトを12オームで割ると、電流計は1アンペアを示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "電流計が分岐の手前にあるときは、全回路の抵抗を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "空欄に続く単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "12ボルトの電源に8オームの抵抗が直列につながります。その先で6オームと12オームの2本の枝に分かれます。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/60f9e3c491da2749f5e17d8c17a85207189ddaf17c6c604daa0ccf41b3aa6df7.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "計算の計算",
+      "pinned_numbers": [
+        "12 V",
+        "8 Ω",
+        "6 Ω",
+        "12 Ω"
+      ],
+      "rows": [
+        [
+          "条件",
+          "12 V、8 Ω、6 Ω"
+        ],
+        [
+          "式 1",
+          "6 × 12 ÷ (6 + 12) = 4 Ω"
+        ],
+        [
+          "式 2",
+          "8 + 4 = 12 Ω"
+        ],
+        [
+          "式 3",
+          "12 ÷ 12 = 1 A"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2025-second-3-gasoline-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_3g.pdf#page=8",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "鉛バッテリの充電に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "急速充電時の最大電流値は、充電しようとするバッテリの定格容量（Ah）の数値にアンペア（A）をつけた値である。"
+      },
+      {
+        "label_official": "2",
+        "text": "充電中は、電解液の温度が45℃（急速充電の場合は55℃）を超えないように注意する。"
+      },
+      {
+        "label_official": "3",
+        "text": "定電流充電法では、一般に定格容量の1/10程度の電流で充電を行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "補充電とは、放電状態にあるバッテリを、短時間でその放電量の幾らかを補うために、大電流（定電流充電の数倍～十倍程度）で充電を行う方法である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鉛バッテリの充電に関する記述として、不適切なものは次のうちどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。バッテリ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉛バッテリの充電に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。急速充電時の最大電流値は、充電しようとするバッテリの定格容量、Ah、の数値にアンペア、エー、をつけた値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。充電中は、電解液の温度が45度、急速充電の場合は55度、を超えないように注意する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。定電流充電法では、一般に定格容量の10分の1程度の電流で充電を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。補充電とは、放電状態にあるバッテリを、短時間でその放電量の幾らかを補うために、大電流、定電流充電の数倍から十倍程度、で充電を行う方法である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉛バッテリの充電に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。補充電とは、放電状態にあるバッテリを、短時間でその放電量の幾らかを補うために、大電流、定電流充電の数倍から十倍程度、で充電を行う方法である、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、補充電とは、放電状態にあるバッテリを、短時間でその放電量の幾らかを補うために、大電流、定電流充電の数倍から十倍程度、という内容でした。大電流で短時間充電するのは急速充電の説明。補充電とは使用で失われた電気量を補う充電。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、急速充電時の最大電流値は、充電しようとするバッテリの定格容量、Ah、の数値にアンペア、エー、をつけた値である、という内容でした。急速充電時の最大電流の目安。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、充電中は、電解液の温度が45度、急速充電の場合は55度、を超えないように注意する、という内容でした。充電中の液温上昇に注意する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、定電流充電法では、一般に定格容量の10分の1程度の電流で充電を行う、という内容でした。定電流は容量の約10分の1を目安とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "補充電とは使用で失われた電気量を補う充電。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "急速充電時の最大電流値は、充電しようとするバッテリの定格容量（Ah）の数値にアンペア（A）をつけた値である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "充電中は、電解液の温度が45℃（急速充電の場合は55℃）を超えないように注意する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "定電流充電法では、一般に定格容量の1/10程度の電流で充電を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "補充電とは、放電状態にあるバッテリを、短時間でその放電量の幾らかを補うために、大電流（定電流充電の数倍～十倍程度）で充電を行う方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "分数",
+      "reading": "10分の1"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}
