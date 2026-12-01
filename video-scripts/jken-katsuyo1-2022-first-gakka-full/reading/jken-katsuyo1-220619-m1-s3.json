@@ -1,0 +1,237 @@
+{
+  "question_id": "jken-katsuyo1-220619-m1-s3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "貸出処理と返却処理で使う台帳について、空欄3に入れるべき適切な字句はどれか。",
+    "conditions": [
+      "[処理内容]図２は、図書の貸出を行う図書貸出システムである。会員は会員登録済みである。図書には貸出カードが取り付けられており、図書を借りたい会員はその貸出カードに必要事項を記入し提出することにより、希望の図書を借りることができる。また、図書が返却されると貸出の時に取り外して保管していた貸出カードを取り付け書棚に戻す。また、会員台帳、図書台帳、貸出記録台帳に含まれるデータは下記の内容となっている。会員台帳：会員番号、氏名、住所、生年月日図書台帳：図書番号、図書名、著作者、登録日貸出記録台帳：貸出日、会員番号、返却予定日、返却日"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "会員台帳"
+      },
+      {
+        "label_official": "イ",
+        "text": "貸出記録台帳"
+      },
+      {
+        "label_official": "ウ",
+        "text": "図書台帳"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "貸出処理と返却処理で使う台帳について、空欄3に入れるべき適切な字句はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の3。図書貸出のデータの流れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貸出処理と返却処理で使う台帳について、空欄3に入れるべき適切な字句はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "処理内容、図2は、図書の貸出を行う図書貸出システムである。会員は会員登録済みである。図書には貸出カードが取り付けられており、図書を借りたい会員はその貸出カードに必要事項を記入し提出することにより、希望の図書を借りることができる。また、図書が返却されると貸出の時に取り外して保管していた貸出カードを取り付け書棚に戻す。また、会員台帳、図書台帳、貸出記録台帳に含まれるデータは下記の内容となっている。会員台帳、会員番号、氏名、住所、生年月日図書台帳、図書番号、図書名、著作者、登録日貸出記録台帳、貸出日、会員番号、返却予定日、返却日。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "会員、会員情報の検索と確認、貸出処理、返却処理を結ぶデータの流れ図です。空欄2は会員情報を取り出す台帳です。空欄3は貸出情報を記録し、返却の際に参照する台帳です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。会員台帳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。貸出記録台帳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。図書台帳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貸出処理と返却処理で使う台帳について、空欄3に入れるべき適切な字句はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ、貸出記録台帳です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、貸出記録台帳、という内容でした。貸出記録台帳に貸出情報を登録し、返却時にも同じ貸出を参照して返却日などを記録する。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、会員台帳、という内容でした。会員台帳は会員の登録情報を持つが、個別の貸出・返却の記録は別の台帳に入る。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、図書台帳、という内容でした。図書台帳は本そのものの情報を保持し、個別の貸出番号に対応した返却日の記録は貸出記録台帳が担う。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "貸出記録台帳に貸出情報を登録し、返却時にも同じ貸出を参照して返却日などを記録する。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "貸出記録台帳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "会員台帳",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "図書台帳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo1/220619/p03-official.png",
+    "/images/questions/jken-katsuyo1/220619/p04-official.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "会員、会員情報の検索と確認、貸出処理、返却処理を結ぶデータの流れ図です。空欄2は会員情報を取り出す台帳です。空欄3は貸出情報を記録し、返却の際に参照する台帳です。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "図書貸出のデータの流れ",
+      "rows": [
+        [
+          "貸出記録台帳",
+          "貸出記録台帳に貸出情報を登録し、返却時にも同じ貸出を参照して返却日などを記録する"
+        ],
+        [
+          "会員台帳",
+          "会員台帳は会員の登録情報を持つが、個別の貸出・返却の記録は別の台帳に入る"
+        ],
+        [
+          "図書台帳",
+          "図書台帳は本そのものの情報を保持し、個別の貸出番号に対応した返却日の記録は貸出記"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2
+      }
+    }
+  ]
+}

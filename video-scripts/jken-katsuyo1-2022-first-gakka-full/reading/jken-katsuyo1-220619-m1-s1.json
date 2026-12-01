@@ -1,0 +1,308 @@
+{
+  "question_id": "jken-katsuyo1-220619-m1-s1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "UMLを用いて表したデータモデルについて、多重度の説明のうち不適切なものはどれか。",
+    "conditions": [
+      "業務改善に向けた現状把握には、DFD、E-R図、UMLなどのモデリング手法があります。また、アルゴリズムの書き方の1つに流れ図があります。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "従業員が所属していない部署の存在も許す"
+      },
+      {
+        "label_official": "イ",
+        "text": "従業員は，必ず複数の部署に所属する"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従業員は，同時に複数の部署に所属してもよい"
+      },
+      {
+        "label_official": "エ",
+        "text": "どの部署にも所属しない従業員は存在しない"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "UMLを用いて表したデータモデルについて、多重度の説明のうち不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の1。データモデルの多重度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ユーエムエルを用いて表したデータモデルについて、多重度の説明のうち不適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "業務改善に向けた現状把握には、ディーエフディー、イー-アール図、ユーエムエルなどのモデリング手法があります。また、アルゴリズムの書き方の1つに流れ図があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "部署と従業員を線で結んだユーエムエルの関連図です。部署側は1以上、従業員側は0以上を表す記号が付いています。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。従業員が所属していない部署の存在も許す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。従業員は、必ず複数の部署に所属する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。従業員は、同時に複数の部署に所属してもよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。どの部署にも所属しない従業員は存在しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ユーエムエルを用いて表したデータモデルについて、多重度の説明のうち不適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ、従業員は、必ず複数の部署に所属するです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、従業員は、必ず複数の部署に所属する、という内容でした。部署側の1..かけるは従業員1人に対し部署が1つ以上であることを示す。1部署だけに所属する場合もあるため不適切です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、従業員が所属していない部署の存在も許す、という内容でした。従業員側が0..かけるなので、1つの部署に対して従業員が0人でもよい。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、従業員は、同時に複数の部署に所属してもよい、という内容でした。部署側の上限はかけるなので、複数部署への所属が可能です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、どの部署にも所属しない従業員は存在しない、という内容でした。部署側の下限は1であり、従業員には少なくとも1つ所属部署がある。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "1部署だけに所属する場合もあるため不適切です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "従業員は，必ず複数の部署に所属する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "従業員が所属していない部署の存在も許す",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "従業員は，同時に複数の部署に所属してもよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "どの部署にも所属しない従業員は存在しない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UML",
+      "meaning": "英字ラベル",
+      "reading": "ユーエムエル"
+    },
+    {
+      "literal": "DFD",
+      "meaning": "英字ラベル",
+      "reading": "ディーエフディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字ラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": "*",
+      "meaning": "演算・対応を示す記号",
+      "reading": "かける"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo1/220619/p03-official.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "部署と従業員を線で結んだUMLの関連図です。部署側は1以上、従業員側は0以上を表す記号が付いています。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "データモデルの多重度",
+      "rows": [
+        [
+          "従業員は，必ず複数の部署に所属する",
+          "部署側の1..*は従業員1人に対し部署が1つ以上であることを示す"
+        ],
+        [
+          "従業員が所属していない部署の存在も許す",
+          "従業員側が0..*なので、1つの部署に対して従業員が0人でもよい"
+        ],
+        [
+          "従業員は，同時に複数の部署に所属してもよい",
+          "部署側の上限は*なので、複数部署への所属が可能である"
+        ],
+        [
+          "どの部署にも所属しない従業員は存在しない",
+          "部署側の下限は1であり、従業員には少なくとも1つ所属部署がある"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

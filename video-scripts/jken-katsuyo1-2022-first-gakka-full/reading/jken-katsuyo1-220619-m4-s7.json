@@ -1,0 +1,296 @@
+{
+  "question_id": "jken-katsuyo1-220619-m4-s7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "空欄7に入れるべき適切な字句はどれか。",
+    "conditions": [
+      "インターネット上には悪意ある攻撃者などが存在しているため、外部に開かれているサーバを、機密情報等を含む内部ネットワークと同じ場所に置いてしまうと、サーバが攻撃を受けた際に内部ネットワークにも侵入されるリスクがある。これを解決する一つの手段として、図のようにインターネットと内部ネットワークの境界に、アクセス制御を行う、空欄6、などの仕組みを置くことが一般的である。そのため、外部との通信を行う Web サーバや、空欄7、は、外部ネットワークからも内部ネットワークからも隔離された、空欄8、に設置する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバ，メールサーバ，データベースサーバ"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS サーバ，メールサーバ，プロキシサーバ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイルサーバ，メールサーバ，プロキシサーバ"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイルサーバ，プロキシサーバ，データベースサーバ"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "空欄7に入れるべき適切な字句はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4の7。外部公開サーバ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空欄7に入れるべき適切な字句はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "インターネット上には悪意ある攻撃者などが存在しているため、外部に開かれているサーバを、機密情報等を含む内部ネットワークと同じ場所に置いてしまうと、サーバが攻撃を受けた際に内部ネットワークにも侵入されるリスクがある。これを解決する一つの手段として、図のようにインターネットと内部ネットワークの境界に、アクセス制御を行う、空欄6、などの仕組みを置くことが一般的である。そのため、外部との通信を行うWebサーバや、空欄7、は、外部ネットワークからも内部ネットワークからも隔離された、空欄8、に設置する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "インターネットと内部ネットワークを区別した構成図です。境界でアクセスを制御する仕組みが空欄6に当たります。ウェブサーバがある別の区画を空欄8で示します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスサーバ、メールサーバ、データベースサーバ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディーエヌエスサーバ、メールサーバ、プロキシサーバ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイルサーバ、メールサーバ、プロキシサーバ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ファイルサーバ、プロキシサーバ、データベースサーバ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄7に入れるべき適切な字句はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ、ディーエヌエスサーバ、メールサーバ、プロキシサーバです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ディーエヌエスサーバ、メールサーバ、プロキシサーバ、という内容でした。外部向けディーエヌエス、メールゲートウェイ、外部との通信を仲介するプロキシが候補になる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディーエヌエスサーバ、メールサーバ、データベースサーバ、という内容でした。外部向けディーエヌエスとメールの入口は配置できるが、データベースは通常は内部の保護区画に置く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ファイルサーバ、メールサーバ、プロキシサーバ、という内容でした。内部向けのファイル共有サーバをディーエムゼットへ置くのは通常の構成に合わない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ファイルサーバ、プロキシサーバ、データベースサーバ、という内容でした。ファイル共有とデータベースは通常、内部の保護区画に置く。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "外部向けディーエヌエス、メールゲートウェイ、外部との通信を仲介するプロキシが候補になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "DNS サーバ，メールサーバ，プロキシサーバ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバ，メールサーバ，データベースサーバ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイルサーバ，メールサーバ，プロキシサーバ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイルサーバ，プロキシサーバ，データベースサーバ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "英字ラベル",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "DMZ",
+      "meaning": "英字ラベル",
+      "reading": "ディーエムゼット"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo1/220619/p11-official.png",
+    "/images/questions/jken-katsuyo1/220619/p12-official.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "インターネットと内部ネットワークを区別した構成図です。境界でアクセスを制御する仕組みが空欄6に当たります。ウェブサーバがある別の区画を空欄8で示します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "外部公開サーバ",
+      "rows": [
+        [
+          "DNS サーバ，メールサーバ，プロキシサーバ",
+          "外部向けDNS、メールゲートウェイ、外部との通信を仲介するプロキシが候補になる"
+        ],
+        [
+          "DNS サーバ，メールサーバ",
+          "外部向けDNSとメールの入口は配置できるが"
+        ],
+        [
+          "ファイルサーバ，メールサーバ，プロキシサーバ",
+          "内部向けのファイル共有サーバをDMZへ置くのは通常の構成に合わない"
+        ],
+        [
+          "ファイルサーバ，プロキシサーバ",
+          "ファイル共有とデータベースは通常、内部の保護区画に置く"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
