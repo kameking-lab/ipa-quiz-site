@@ -1,0 +1,263 @@
+{
+  "question_id": "chiiki-ryoko-2025-jitsumu-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/kankocho/content/001968444.pdf",
+    "answer_url": "https://www.mlit.go.jp/kankocho/content/001968447.pdf",
+    "law_reference_date": "2025-06-01"
+  },
+  "original": {
+    "prompt": "２．旅客がフェリーで片道乗船する場合において、旅客が支払うべき運賃の総額について、資料に基づき、正\nしいものを1 つ選びなさい。\n（注１）「海上運送法第９条第３項の規定に基づく標準運送約款（フェリーを含む一般旅客定期航路事業に\n関する標準運送約款）」によるものとする。\n（注２）年齢は乗船日現在とする。\n（注３）本設問における貸切ジャンボタクシーの車の長さは約5.4ｍ、運転手は１人とする。\n（注４）本設問における自転車は手回り品及び受託手荷物として取り扱わないものとする。\n＜資料＞\n本設問におけるフェリー会社は、次のとおり運賃を定めている。\n①車の長さが５ｍ以上６ｍ未満の自動車航送運賃（片道）は１台10,000 円である。\n②２等船室の旅客運賃（片道）は大人１人1,000 円、小児１人500 円である。\n③２等指定制椅子席の旅客運賃（片道）は大人１人1,800 円、小児１人900 円である。\n④自転車の特殊手荷物運賃（片道）は１台1,200 円である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "自転車1 台と自転車の運送申込人（大人）１人が２等指定制椅子席を利用して乗船するとき\n1,200 円＋1,800 円＝3,000 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "貸切ジャンボタクシー１台、２等指定制椅子席を５席「大人３人、３歳の小児１人、２歳の小児１人」\n利用、２等船室を１人「貸切ジャンボタクシー運転手」が利用して乗船するとき\n10,000 円＋1,800 円×３人＋900 円＝16,300 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "貸切ジャンボタクシー１台、２等指定制椅子席を５席「大人３人、４歳の小児１人、貸切ジャンボタ\nクシー運転手１人」利用、座席を利用しない１歳の小児１人が乗船するとき\n10,000 円＋1,000 円＋1,800 円×３人＋900 円＝17,300 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "自転車１台と自転車の運送申込人（大人）１人が２等船室を利用して乗船するとき\n1,200 円"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "海上運送法第9条について、該当する選択肢を1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。2.旅客がフェリーで片道乗船する場合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2。旅客がフェリーで片道乗船する場合において、旅客が支払うべき運賃の総額について、資料に基づき、正しいものを1 つ選びなさい。注1、「海上運送法第9条第3項の規定に基づく標準運送約款、フェリーを含む一般旅客定期航路事業に関する標準運送約款、」によるものとする。注2、年齢は乗船日現在とする。注3、本設問における貸切ジャンボタクシーの車の長さは約5.4メートル、運転手は1人とする。注4、本設問における自転車は手回り品及び受託手荷物として取り扱わないものとする。資料。本設問におけるフェリー会社は、次のとおり運賃を定めている。1番車の長さが5メートル以上6メートル未満の自動車航送運賃、片道、は1台10000 円である。2番2等船室の旅客運賃、片道、は大人1人1000 円、小児1人500 円である。3番2等指定制椅子席の旅客運賃、片道、は大人1人1800 円、小児1人900 円である。4番自転車の特殊手荷物運賃、片道、は1台1200 円である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。自転車1 台と自転車の運送申込人、大人、1人が2等指定制椅子席を利用して乗船するとき。1200 円足す1800 円イコール3000 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。貸切ジャンボタクシー1台、2等指定制椅子席を5席「大人3人、3歳の小児1人、2歳の小児1人」。利用、2等船室を1人「貸切ジャンボタクシー運転手」が利用して乗船するとき。10000 円足す1800 円かける3人足す900 円イコール16300 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。貸切ジャンボタクシー1台、2等指定制椅子席を5席「大人3人、4歳の小児1人、貸切ジャンボタクシー運転手1人」利用、座席を利用しない1歳の小児1人が乗船するとき。10000 円足す1000 円足す1800 円かける3人足す900 円イコール17300 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。自転車1台と自転車の運送申込人、大人、1人が2等船室を利用して乗船するとき。1200 円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "海上運送法第9条について、該当する選択肢を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。アは、自転車1 台と自転車の運送申込人、大人、1人が2等指定制椅子席を利用して乗船するとき。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの要点は、「自転車1 台と自転車の運送申込人、大人、1人が2等指定制椅子席を利用して乗船するとき」です。約款は、旅行会社や交通機関が契約の共通ルールをまとめたものです。正しい。自転車は特殊手荷物で旅客運賃を含まず、1200円と指定制椅子席の大人運賃1800円を合計3000円とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの要点は、「貸切ジャンボタクシー1台、2等指定制椅子席を5席「大人3人、3歳の小児1人、2歳の小児1人」」です。誤り。指定制座席を使う3歳・2歳の小児にはそれぞれ小児運賃が必要で、10000足す1800かける3足す900かける2イコール17200円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの要点は、「貸切ジャンボタクシー1台、2等指定制椅子席を5席「大人3人、4歳の小児1人、貸切ジャンボタ」です。誤り。航送運賃に含まれる運転者の2等運賃に対し、指定制椅子席との差額800円を払う。10000足す800足す1800かける3足す900イコール17100円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの要点は、「自転車1台と自転車の運送申込人、大人、1人が2等船室を利用して乗船するとき」です。誤り。自転車の特殊手荷物運賃に申込人の旅客運賃は含まれないため、1200足す1000イコール2200円が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "公式正答、ア。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "自転車1 台と自転車の運送申込人（大人）１人が２等指定制椅子席を利用して乗船するとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.c09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "貸切ジャンボタクシー１台、２等指定制椅子席を５席「大人３人、３歳の小児１人、２歳の小児１人」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.c10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "貸切ジャンボタクシー１台、２等指定制椅子席を５席「大人３人、４歳の小児１人、貸切ジャンボタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.c11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "自転車１台と自転車の運送申込人（大人）１人が２等船室を利用して乗船するとき",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＜",
+      "meaning": "左が右より小さい",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "＞",
+      "meaning": "左が右より大きい",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/batch3/3124289f054a0290ac095debf7eeb4ff343ac8d6fd8461803e4fd0abae0d0a11.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4.c09",
+      "kind": "compare",
+      "title": "2.旅客がフェリーで片道乗船する場合",
+      "rows": [
+        [
+          "選択肢 ア",
+          "自転車1 台と自転車の運送申込人(大人)1人が2等指定制椅子席を利用して乗船するとき"
+        ],
+        [
+          "判断の根拠",
+          "正しい"
+        ]
+      ]
+    }
+  ]
+}
