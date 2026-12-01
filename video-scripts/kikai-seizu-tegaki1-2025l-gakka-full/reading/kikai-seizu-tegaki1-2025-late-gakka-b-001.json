@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。外形線、かくれ線、切断線、中心線、重心線、寸法補助線です。",
+      "say": "正解はイ。外形線から始まり、かくれ線、切断線、中心線、重心線、寸法補助線の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この六つの中では、外形線、かくれ線、切断線、中心線、重心線、寸法補助線の順に優先します。",
+      "say": "イの並びでは、見える形を描く外形線と、隠れた形を描くかくれ線が上位です。次が断面を切る位置を示す切断線です。中心線と重心線が続き、寸法のために引き出す補助線は最後です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "線を重ねて区別できない場所では、上位の線で表します。",
+      "say": "実際の輪郭を優先し、その後に切る場所、中心や重心、寸法の補助の線が来ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "verdict": "correct",
       "judgement_span": "外形線、かくれ線、切断線、中心線、重心線、寸法補助線",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
@@ -186,6 +186,27 @@
     {
       "claim": "製図の線の優先順位の判定に用いた規定または規格。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "重なった線を優先する順",
+      "rows": [
+        [
+          "先",
+          "外形線・かくれ線"
+        ],
+        [
+          "次",
+          "切断線・中心線・重心線"
+        ],
+        [
+          "最後",
+          "寸法補助線"
+        ]
+      ]
     }
   ]
 }

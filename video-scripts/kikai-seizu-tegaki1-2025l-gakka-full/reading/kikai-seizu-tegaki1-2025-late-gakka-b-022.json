@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ダイオード、トランジスタです。",
+      "say": "正解はニ。ダイオードとトランジスタは、どちらも非線形素子です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ダイオードもトランジスタも非線形の特性を持つ素子です。",
+      "say": "ニの「ダイオードとトランジスタ」は、電圧や電流を変えても、応答が単純な比例にならない部品です。例えばダイオードは、電流が流れやすい方向が決まっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。トランジスタは非線形ですが、抵抗との組合せは設問に合いません。",
+      "say": "イの「抵抗とトランジスタ」は、通常の抵抗が線形なので両方は当てはまりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。トランジスタとコンデンサの両方が非線形という組合せではありません。",
+      "say": "ロの「トランジスタとコンデンサ」も、理想的なコンデンサは線形です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。コイルとダイオードの両方が非線形という組合せではありません。",
+      "say": "ハの「コイルとダイオード」は、理想的なコイルを線形として扱うので違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "抵抗、コイル、コンデンサの基本的な線形モデルと、半導体素子の非線形な特性を区別します。",
+      "say": "組合せの両方について、応答が線形のモデルに当てはまるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,25 @@
       "verdict": "correct",
       "judgement_span": "ダイオード、トランジスタ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "回路の部品の分類",
+      "rows": [
+        [
+          "非線形の例",
+          "ダイオード・トランジスタ"
+        ],
+        [
+          "理想的に線形",
+          "抵抗・コンデンサ・コイル"
+        ]
+      ]
     }
   ]
 }

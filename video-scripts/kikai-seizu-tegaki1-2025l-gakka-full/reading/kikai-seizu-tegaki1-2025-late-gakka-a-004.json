@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。回転して求めたエープライムとシープライムの間が、線分エービーの実長です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "投影された線の長さは、一般に空間内の実長と一致するとは限りません。",
+      "say": "「実長はエープライムとシープライムを結ぶ線」とありました。実長は立体の中で測った本当の長さです。斜めの線は、見る方向で短く見えます。エーを中心にビーを回して、線を基準線と平行な向きにすると、対応する図で縮まずに見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図では回転によって実長を求めており、その結果がエープライムシープライムとして示されています。",
+      "say": "実長を出すには、線分を伸ばさず回し、投影先で奥行きの傾きがなくなる向きにそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図に示す直線の投影図において、直線ABの実長は、直線A′C′である。",
+      "judgement_span": "直線A′C′である",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -144,7 +144,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図に示す直線の投影図において、直線ABの実長は、直線A′C′である。",
+      "judgement_span": "直線A′C′である",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
@@ -188,6 +188,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "投影図で実長を求める",
+      "rows": [
+        [
+          "回転の中心",
+          "A"
+        ],
+        [
+          "回す点",
+          "BをCへ"
+        ],
+        [
+          "実長を読む線",
+          "A′とC′を結ぶ線"
+        ]
+      ]
     }
   ]
 }
