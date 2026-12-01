@@ -1,6 +1,6 @@
 # jidosha-1-small-written-2022s-gakka-full 台本の点検
 
-台本 1 問。保留 49 問。問題データ 50 問の順で照合。
+台本 2 問。保留 48 問。問題データ 50 問の順で照合。
 
 | R5 の観点 | 確認した項目 |
 |---|---|
@@ -10,6 +10,8 @@
 | 画面依存 | 図の発話に案内と概要を置き、画像の参照を確認しました。 |
 | 公式正答 | 公表正答からラベルを照合し、正解の発話と解説の判定に反映しました。 |
 
-解説用スライド指定は 1 問です。 保留理由は manifest の `held` に問ごとに記録しました。
+解説用スライド指定は 2 問です。
+
+保留理由は manifest の `held` に問ごとに記録しました。
 
 [公式問題 1](https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_1k.pdf) [公式正答 1](https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf)
