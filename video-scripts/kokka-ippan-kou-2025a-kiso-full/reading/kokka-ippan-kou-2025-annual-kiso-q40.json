@@ -187,7 +187,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは、0から255。空欄ビーは、2の96乗。空欄シーは、ドメイン名です。",
+      "say": "正解は4番。八ビットの範囲はゼロから二百五十五、個数の比は二の九十六乗、対応する名前はドメイン名です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "8ビットの最小値は0、最大値は2の8乗から1を引いた255です。128ビットと32ビットのアドレス数の比は、2の128乗を2の32乗で割った2の96乗です。ディーエヌエスはドメイン名とアイピーアドレスの対応を検索します。",
+      "say": "一ビットにはゼロと一があります。八ビットで二の八乗、二百五十六通りなので、ゼロから数えると最大は二百五十五です。アイピーブイシックスは百二十八ビット、ブイフォーは三十二ビットです。個数の比は指数を引いて二の九十六乗です。名前から住所に当たる値を調べるのがディーエヌエスです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -205,7 +205,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "8ビットで表せる最大値は255であり、IPv6とIPv4のアドレス空間の比は2の128乗割る2の32乗イコール2の96乗です。",
+      "say": "一番の百二十七は七ビットの最大値です。また、アドレスのビット数の差は六十四ではなく九十六です。",
       "transform_codes": [
         "formula"
       ],
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "倍率は正しいが、127は7ビットで表せる最大値です。ディー・エヌ・エスが扱う名前はドメイン名です。",
+      "say": "二番の倍率は合います。最大値は二百五十五で、名前はプロバイダ名ではなくドメイン名です。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "8ビットの範囲は正しいが、ビット数の差は96であり、ディー・エヌ・エスの検索対象はドメイン名です。",
+      "say": "三番のゼロから二百五十五は合います。百二十八から三十二を引くと九十六で、対応するのはドメイン名です。",
       "transform_codes": [
         "label"
       ],
@@ -235,7 +235,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "数値の組合せは正しい。ディー・エヌ・エスがアイ・ピーアドレスに対応づけるのはプロバイダの名称ではなくドメイン名です。",
+      "say": "五番の数値はどちらも合います。ディーエヌエスに問い合わせるのは、接続業者の名称ではなく、サイトなどのドメイン名です。",
       "transform_codes": [
         "label"
       ],
@@ -245,7 +245,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アイピーアドレスの通り数はビット数で決まり、ディーエヌエスが名前との対応を扱います。",
+      "say": "一ビット増えるごとに、表せる組合せは二倍になります。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -255,7 +255,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0～127／2⁶⁴／ドメイン名",
-      "error_span": "0～127／2⁶⁴／ドメイン名",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -265,7 +265,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0～127／2⁹⁶／プロバイダ名",
-      "error_span": "0～127／2⁹⁶／プロバイダ名",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -275,7 +275,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0～255／2⁶⁴／プロバイダ名",
-      "error_span": "0～255／2⁶⁴／プロバイダ名",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -295,7 +295,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0～255／2⁹⁶／プロバイダ名",
-      "error_span": "0～255／2⁹⁶／プロバイダ名",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-18"
@@ -427,6 +427,40 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "IPアドレスの大きさと名前",
+      "rows": [
+        [
+          "8ビットの範囲",
+          "0〜2⁸−1＝0〜255"
+        ],
+        [
+          "IPv4",
+          "32ビット"
+        ],
+        [
+          "IPv6",
+          "128ビット、個数はIPv4の2¹²⁸÷2³²＝2⁹⁶倍"
+        ],
+        [
+          "DNS",
+          "ドメイン名とIPアドレスを対応付ける"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "8",
+        "0",
+        "255",
+        "32",
+        "128",
+        "96"
+      ]
     }
   ]
 }

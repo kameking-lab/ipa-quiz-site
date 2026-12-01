@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。14点です。",
+      "say": "正解は5番。イーは十四点です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ディーより低い2人は、シーがディー足す3で全幅が5点なのでディーマイナス1とディーマイナス2に限られる。差が2点のエーとビーはディーを挟んで足す1と引く1となるため、合計5ディー足す1イコール81からディーイコール16、イーイコール14です。",
+      "say": "ディーは真ん中で、シーは三点上です。最高と最低の差が五点なので、ディーの下の二人は一点下と二点下です。エーとビーは二点差なので、ディーの一点上と一点下になります。五人を足すと、ディーの五倍に一点足して八十一点。ディーは十六点で、二点下のイーは十四点です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーを基準にすると可能な点差はシーが足す3、エーが足す1、ビーが引く1、イーが引く2に絞られる。イーが10点ならディーが12点で合計61点となります。",
+      "say": "一番の十点ならディーは十二点です。十二の五倍に一を加えると六十一点にしかなりません。",
       "transform_codes": [
         "label",
         "formula"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イーが11点なら2点上のディーは13点で、エー、ビー、シーは14点、12点、16点となり、合計66点です。",
+      "say": "二番の十一点では、ディーは十三点で、五人の合計は六十六点です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イーが12点ならディーは14点で、エー、ビー、シーは15点、13点、17点となり、合計71点です。",
+      "say": "三番の十二点ではディーが十四点となり、合計は七十一点です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イーが13点ならディーは15点で、エー、ビー、シーは16点、14点、18点となり、合計76点です。",
+      "say": "四番の十三点ならディーは十五点です。合計は七十六点で、八十一点に届きません。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "順位と点差の条件で五人の差を決めてから、合計点を使います。",
+      "say": "同じ基準からの差を足すと、五人の合計を一つの式にできます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "10点",
-      "error_span": "10点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "11点",
-      "error_span": "11点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "12点",
-      "error_span": "12点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -225,7 +225,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "13点",
-      "error_span": "13点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -292,6 +292,41 @@
       "literal": "+",
       "reading": "足す",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "Dを基準にした5人の得点",
+      "rows": [
+        [
+          "Dより上",
+          "Cが＋3、Aが＋1"
+        ],
+        [
+          "Dより下",
+          "Bが−1、Eが−2"
+        ],
+        [
+          "合計",
+          "5D＋1＝81、D＝16"
+        ],
+        [
+          "E",
+          "16−2＝14点"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3",
+        "1",
+        "2",
+        "5",
+        "81",
+        "16",
+        "14"
+      ]
     }
   ]
 }

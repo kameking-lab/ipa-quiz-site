@@ -166,7 +166,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、正。空欄ビーは、比例。空欄シーは、反比例。空欄ディーは、並列です。",
+      "say": "正解は3番。正、比例、反比例、並列の組です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電子を失った方は正に帯電します。導体の抵抗は抵抗率と長さの積を断面積で割って求めます。並列接続では各抵抗の逆数を足し、その値の逆数を取ります。そのため並列の合成抵抗は、各抵抗より小さくなります。",
+      "say": "電子は負の電気を持つので、失った物体は正に帯電します。同じ材質の線なら、長いほど抵抗は大きく、太いほど小さくなります。並列につなぐと電流の通り道が増えるため、合成抵抗は小さくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "負電荷を持つ電子を失った物体は正に帯電する。直列接続では抵抗値が加算される。",
+      "say": "一番は負に帯電し、直列だとします。負の電子を失うと正に寄り、直列では抵抗が足し合わされます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電子を失うと正に帯電する。また、同じ材質の抵抗は長さに比例し、断面積に反比例する。",
+      "say": "二番は長さに反比例とします。長い線ほど電流が流れにくく、断面積の広い線ほど流れやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "帯電と導体の抵抗の関係は合っているが、直列の合成抵抗は各抵抗の和になります。",
+      "say": "四番の帯電と導体の形については合います。最後の直列は各抵抗を足すので、合成抵抗が大きくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "長い導体ほど抵抗が大きく、断面積が大きいほど抵抗が小さい。直列接続では合成抵抗が増えます。",
+      "say": "五番は断面積が大きいほど抵抗が増すとします。電流の通り道は太いほど広いので、抵抗が減ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -216,7 +216,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "並列接続では、個々の抵抗の逆数の和をとってから逆数に戻します。",
+      "say": "電子の符号、線の長さと太さ、電流の経路をそれぞれ確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -226,7 +226,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "負／比例／反比例／直列",
-      "error_span": "負／比例／反比例／直列",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -236,7 +236,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "負／反比例／比例／並列",
-      "error_span": "負／反比例／比例／並列",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -256,7 +256,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "正／比例／反比例／直列",
-      "error_span": "正／比例／反比例／直列",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "正／反比例／比例／直列",
-      "error_span": "正／反比例／比例／直列",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -318,6 +318,27 @@
       "literal": "/",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "term_list",
+      "title": "帯電・電線・合成抵抗",
+      "rows": [
+        [
+          "電子を失う",
+          "正に帯電"
+        ],
+        [
+          "同じ材質",
+          "長さに比例、断面積に反比例"
+        ],
+        [
+          "並列",
+          "電流の枝が増えて合成抵抗が小さくなる"
+        ]
+      ]
     }
   ]
 }

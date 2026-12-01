@@ -142,7 +142,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーの部屋は2号室だったです。",
+      "say": "正解は2番。ビーの部屋は二号室です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "シーは端の部屋に住んでいて、隣はディーです。ビーは反対側で端の部屋を除く2号室か3号室です。午後10時にビーの部屋の前を通ったのは裏口から入ったエーなので、ビーの部屋はエーより裏口側です。すべてを満たすのは、エーが1号室、ビーが2号室、ディーが3号室、シーが4号室の並びです。",
+      "say": "シーは端で、隣はディーです。ビーは反対側の端ではない部屋なので、二号室か三号室です。午後十時にビーの前を通ったエーは裏口から入っています。ビーがエーより裏口側になれるのは、エーが一号室、ビーが二号室の並びです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビーが2号室、ディーが3号室、シーが4号室となるので、エーは残る1号室です。",
+      "say": "一番はエーを三号室としますが、そこはディーの部屋で、エーは一号室です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シーが1号室ならディーが2号室、ビーが3号室、エーが4号室です。その配置では裏口から入ったエーがビーの部屋の前を通らない。",
+      "say": "三番のようにシーが一号室なら、エーは四号室です。裏口からその部屋へ直行すると、三号室のビーの前を通りません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビーの部屋の前を午後8時に通るのはディーです。午後9時より前なので、ディーは玄関から入る。",
+      "say": "四番はディーが裏口から入ったとします。ディーがビーの前を通った午後八時には、玄関がまだ開いています。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーの帰寮時刻は午後10時ごろと分かるが、シーは午後9時以降のどの時刻に裏口から帰っても条件を満たします。シーがエーより後に帰る場合があります。",
+      "say": "五番のようにエーが最後とは限りません。シーも裏口を使い、午後十時より後に帰ることができます。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "前を通った順序は、入口が玄関か裏口かで逆になります。",
+      "say": "通過した時刻から入口が分かり、通った部屋と自室の位置関係を決められます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -210,8 +210,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aの部屋は3号室だった。",
-      "error_span": "Aの部屋は3号室だった。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Cの部屋は1号室だった。",
-      "error_span": "Cの部屋は1号室だった。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -240,7 +240,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Dは裏口から入った。",
-      "error_span": "Dは裏口から入った。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "一番最後に部屋に帰ったのは、Aだった。",
-      "error_span": "一番最後に部屋に帰ったのは、Aだった。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -305,6 +305,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "確定する部屋の並び",
+      "rows": [
+        [
+          "玄関側",
+          "1号室 A、2号室 B"
+        ],
+        [
+          "裏口側",
+          "3号室 D、4号室 C"
+        ],
+        [
+          "午後10時",
+          "AがBの前を通る"
+        ]
+      ]
     }
   ]
 }

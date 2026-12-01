@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。タンポポが好きでない生徒は、サクラが好きであるです。",
+      "say": "正解は4番。タンポポが好きでないなら、サクラが好きです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2番目の条件の対偶から、タンポポが好きでない生徒はカーネーションが好きです。最初の条件によりサクラも好きです。",
+      "say": "カーネーションが好きでなければ、タンポポが好きになります。そのため、タンポポが好きでないなら、カーネーションは好きなはずです。次に、カーネーションが好きならサクラが好きという最初の条件を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アジサイを好む生徒について分かるのはサクラを好むことまでで、カーネーションの好みは決まらない。",
+      "say": "一番はアジサイからカーネーションを決めています。アジサイが好きなとき、条件が直接決めるのはサクラの好みです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "最初の条件から、カーネーションが好きならサクラも好きです。",
+      "say": "二番のカーネーションが好きな人には、最初の条件によりサクラも好きだと言えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "最初の条件の対偶により、サクラが好きでなければアジサイもカーネーションも好きではありません。",
+      "say": "三番のサクラが好きでない人は、アジサイもカーネーションも好きではありません。片方でも好きならサクラが好きになるためです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2番目の条件の逆に当たり、タンポポもカーネーションも好きな生徒がいても条件に反しない。",
+      "say": "五番では条件を逆から読んでいます。タンポポもカーネーションも好きな人を、条件は排除しません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "条件の逆向きの結論を得るには、否定した対偶でつなぎます。",
+      "say": "結論を反対にして出発点も反対にする考え方を、対偶と呼びます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アジサイが好きな生徒は、カーネーションが好きである。",
-      "error_span": "アジサイが好きな生徒は、カーネーションが好きである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "カーネーションが好きな生徒は、サクラが好きでない。",
-      "error_span": "カーネーションが好きな生徒は、サクラが好きでない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "サクラが好きでない生徒は、アジサイが好きである。",
-      "error_span": "サクラが好きでない生徒は、アジサイが好きである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "タンポポが好きな生徒は、カーネーションが好きでない。",
-      "error_span": "タンポポが好きな生徒は、カーネーションが好きでない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -232,6 +232,27 @@
       "literal": "○",
       "reading": "白丸",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "タンポポからサクラまで",
+      "rows": [
+        [
+          "出発",
+          "タンポポが好きでない"
+        ],
+        [
+          "対偶",
+          "カーネーションが好き"
+        ],
+        [
+          "最初の条件",
+          "サクラが好き"
+        ]
+      ]
     }
   ]
 }

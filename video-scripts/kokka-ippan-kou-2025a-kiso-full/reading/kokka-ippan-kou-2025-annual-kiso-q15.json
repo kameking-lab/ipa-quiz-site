@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4分の1です。",
+      "say": "正解は2番。三回ちょうどで終了する確率は、四分の一です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "最初の2回の偶奇が異なり、3回目が2回目と同じ偶奇なら終了する。それぞれ確率2分の1なので、積は4分の1です。",
+      "say": "一回目は偶数でも奇数でも構いません。二回目は、一回目と違う偶奇なので二分の一です。三回目は二回目と同じ偶奇なので、やはり二分の一です。両方が続けて起こるので掛け算します。",
       "transform_codes": [
         "formula"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "奇・偶・偶のような出方1通りの確率です。偶・奇・奇も同じ確率で起こる。",
+      "say": "一番の八分の一は、奇数、偶数、偶数という一つの並びだけです。偶数、奇数、奇数の順でも三回で終わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "偶奇の並び8通りのうち対象は2通りであり、3通りにはなりません。",
+      "say": "三番の八分の三は、並びを三つ数えた値です。最初と二回目が別で、最後の二回が同じ並びは二つです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2分の1は最初の2回で終了する確率です。3回ちょうどで終わるには、最初の2回が異なることも必要です。",
+      "say": "四番の二分の一は、最初の二回で偶奇がそろう確率です。三回ちょうどでは、最初の二回でそろわない条件が加わります。",
       "transform_codes": [
         "formula"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "3回以内で終わる確率であり、2回で終わる場合の2分の1も含んでいる。",
+      "say": "五番の四分の三には二回目で終わる分も含まれます。問いは三回目に限っています。",
       "transform_codes": [
         "formula"
       ],
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ちょうど3回で終わるには、初めの2回では終了条件を満たしません。",
+      "say": "二回目で終わらない条件と、三回目で終わる条件を順番に考えます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1/8",
-      "error_span": "1/8",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -211,8 +211,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3/8",
-      "error_span": "3/8",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1/2",
-      "error_span": "1/2",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -231,8 +231,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3/4",
-      "error_span": "3/4",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -268,6 +268,34 @@
       "literal": "3/4",
       "reading": "4分の3",
       "meaning": "分数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "3回ちょうどで終了する偶奇",
+      "rows": [
+        [
+          "1回目と2回目",
+          "異なる、確率1/2"
+        ],
+        [
+          "2回目と3回目",
+          "同じ、確率1/2"
+        ],
+        [
+          "答え",
+          "1/2×1/2＝1/4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3",
+        "2",
+        "1/2",
+        "1/4"
+      ]
     }
   ]
 }

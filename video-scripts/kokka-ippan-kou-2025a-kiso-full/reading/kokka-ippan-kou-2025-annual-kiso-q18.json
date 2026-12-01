@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。66歳です。",
+      "say": "正解は5番。三人の年齢を足すと、六十六歳です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "朝食のエーは大5・中1・小1で上限25歳、夕食は大1個以上で下限25歳なのでエーは25歳です。夕食の中はエーの7個と合わせて10個以下、小はビーの5個と合わせて10個以下なので、シーは中3・小5で19歳となり、ビーの22歳を加えて66歳です。",
+      "say": "エーは朝のさや七個から多くても二十五歳、夕食のさやから少なくとも二十五歳なので、二十五歳です。ビーは夕食に大が三個、小が五個なので、十二と十を足した二十二歳です。夕食でエーは中が七個、ビーは小が五個です。各種類は全員で十個までなので、シーには中を三個まで、小を五個まで配れます。シーも八個受け取るため、中が三個、小が五個です。三粒を三つと二粒を五つで、十九歳です。二十五、二十二、十九を足します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "夕食のエーは大が少なくとも1個なので25歳以上、ビーは22歳、シーは中が少なくとも1個なので17歳以上です。50歳ではこの下限を下回ります。",
+      "say": "一番の五十歳では、夕食でエーが最低二十五、ビーが二十二、シーが最低十七という条件を下回ります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "夕食のさやだけからもエーは25歳以上、ビーは22歳、シーは17歳以上なので、合計54歳にはなりません。",
+      "say": "二番の五十四歳でも、エーとビーに四十七歳が必要なので、シーに七歳しか残りません。夕食のさや八個では少なすぎます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーとビーだけで少なくとも47歳となり、合計58歳ならシーが11歳以下になります。シーは夕食に8個のさやを受け取るのであり得ない。",
+      "say": "三番の五十八歳では、シーに残るのは多くても十一歳です。小のさや八個だけでも十六粒になります。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーの夕食の小は、ビーの小5個と合わせて10個以下なので、シーの小は5個以下、中は3個以上です。したがってシーは19歳以上で、合計は少なくとも66歳となります。",
+      "say": "四番では、シーが十五歳になります。夕食では小が五個までなので、中が少なくとも三個あり、最低でも十九歳です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "同じ年齢を朝食と夕食の両方の配り方で表せることが条件です。",
+      "say": "エーは朝の上限と夕食の下限を突き合わせると、年齢が一つに決まります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "50歳",
-      "error_span": "50歳",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "54歳",
-      "error_span": "54歳",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "58歳",
-      "error_span": "58歳",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "62歳",
-      "error_span": "62歳",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -258,6 +258,43 @@
       "literal": "○",
       "reading": "白丸",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "豆の粒で年齢を求める",
+      "rows": [
+        [
+          "A",
+          "朝の最大4×5＋3＋2＝25歳、夕の最小4＋3×7＝25歳"
+        ],
+        [
+          "B",
+          "22歳"
+        ],
+        [
+          "C",
+          "夕に中3・小5、3×3＋2×5＝19歳"
+        ],
+        [
+          "合計",
+          "25＋22＋19＝66歳"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "4",
+        "5",
+        "3",
+        "2",
+        "7",
+        "25",
+        "22",
+        "19",
+        "66"
+      ]
     }
   ]
 }

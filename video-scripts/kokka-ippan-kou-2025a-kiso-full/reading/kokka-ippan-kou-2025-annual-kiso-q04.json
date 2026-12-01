@@ -205,7 +205,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シーから移るエーから移るディーから移るイーから移るビーです。",
+      "say": "正解は4番。順番は、シー、エー、ディー、イー、ビーです。",
       "transform_codes": [
         "label"
       ],
@@ -215,7 +215,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーが内なる言葉の重要性を提示し、エーが定義、ディーが具体例を示します。イーが内なる言葉を育てる効果を示し、ビーがその関係を逆の向きから言い換える。",
+      "say": "シーで内なる言葉の大切さを示すと、エーの「この内なる言葉」がそれを受けます。ディーは考えが頭の中にあふれる例です。イーで内なる言葉を育てる効果を述べ、ビーで育てなければ外の言葉も磨けないと言い換えます。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーからディーへの流れは自然だが、ビーの、逆接的に言えば、が受ける、内なる言葉を育てれば外の言葉が磨かれるという説明イーが後に回っている。",
+      "say": "一番はビーをイーより先に置きます。何を逆の向きから説明するのかが、その時点では示されていません。",
       "transform_codes": [
         "format",
         "label"
@@ -236,7 +236,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーは先行する説明を言い換える文で、冒頭の二種類の言葉の紹介だけではつながらない。最後はビーによるイーの言い換えが必要です。",
+      "say": "二番はビーから始めます。冒頭では言葉を二種類に分けただけで、両者の関係はまだ説明していません。",
       "transform_codes": [
         "label"
       ],
@@ -246,7 +246,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーが受ける因果関係の説明イーがまだない。また、ディーはエーで説明した頭の中の言葉を具体例にするため、エーがディーより先になります。",
+      "say": "三番もビーで始まり、内なる言葉の具体例であるディーを、定義のエーより先に置いています。",
       "transform_codes": [
         "label"
       ],
@@ -256,7 +256,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ディーの状態説明にはエーでの定義が先に必要です。ビーはイーの内容を受けるので、イーより前に置くとつながらない。",
+      "say": "五番ではディーがエーより先で、頭の中の言葉の意味を説明する前に例が現れます。",
       "transform_codes": [
         "label"
       ],
@@ -266,7 +266,7 @@
       "id": "summary-22",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "前の文で導入した言葉を、次の文で定義し、具体例と効果につなげます。",
+      "say": "「この」の指す先と、「逆接的に言えば」が受ける内容を追います。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -276,7 +276,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A → D → B → E → C",
-      "error_span": "A → D → B → E → C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-18"
@@ -286,7 +286,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "B → A → C → D → E",
-      "error_span": "B → A → C → D → E",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-19"
@@ -296,7 +296,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "B → D → E → C → A",
-      "error_span": "B → D → E → C → A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-20"
@@ -316,7 +316,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C → D → B → A → E",
-      "error_span": "C → D → B → A → E",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-21"
@@ -368,6 +368,27 @@
       "literal": "→",
       "reading": "から移る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-17",
+      "kind": "steps",
+      "title": "内なる言葉の説明順",
+      "rows": [
+        [
+          "C → A",
+          "重要性から定義へ"
+        ],
+        [
+          "D",
+          "頭がもやもやする例"
+        ],
+        [
+          "E → B",
+          "効果を説明し、逆向きから述べる"
+        ]
+      ]
     }
   ]
 }

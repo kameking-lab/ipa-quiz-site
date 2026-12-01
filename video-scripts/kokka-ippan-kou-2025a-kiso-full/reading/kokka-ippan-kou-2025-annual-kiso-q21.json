@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。原点と横軸の正の位置の間に山があり、その外側でも横軸より上にあるグラフです。",
+      "say": "正解は5番。ゼロと三で横軸に触れ、その間だけ山形になるグラフです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エックスの二乗から3エックスを引くと、エックスと、エックスから3を引いた値との積です。エックスが0より大きく、3未満の範囲だけこの積が負です。その区間を横軸について上に折り返すと、0と3の間が山形になり、外側は元の放物線のままです。",
+      "say": "エックスの二乗引く三エックスは、エックスと、エックス引く三の積です。積がゼロになるのはゼロと三です。その間では、最初の因数が正、次の因数が負なので、積が負になります。絶対値によって、この部分だけが横軸の上に折り返されます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "これは絶対値を付ける前のワイイコールエックスの2乗マイナス3エックスの形です。絶対値を取った後は負の部分がエックス軸より上に移る。",
+      "say": "一番は絶対値を付ける前の形です。原点と三の間の、横軸より下にある部分が残っています。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "絶対値によって全体が非負になる点は合っているが、零点は負の側ではなくエックスイコール0とエックスイコール3です。",
+      "say": "二番は負の側にも横軸と接する点があります。式の零点はゼロと正の三です。",
       "transform_codes": [
         "label",
         "formula"
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "この放物線は零点の外で負になります。絶対値を取った関数はその区間でも負になりません。",
+      "say": "三番の下向きの放物線は、零点の外で横軸の下まで続きます。絶対値のグラフは下には出ません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この図の値は全体に0以下で、絶対値の値域と反対です。",
+      "say": "四番では値がゼロ以下になります。絶対値の値は常にゼロ以上です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "絶対値は負の部分だけを横軸について折り返し、零点はそのままです。",
+      "say": "まず値がゼロになる点を決め、負の部分だけを上に移します。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -210,7 +210,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "原点と正のx軸上の点を通り、その間でx軸より下にある上に開く放物線。",
-      "error_span": "原点と正のx軸上の点を通り、その間でx軸より下にある上に開く放物線。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -220,7 +220,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "負のx軸上の点と原点でx軸に接し、その間が山形になっているグラフ。",
-      "error_span": "負のx軸上の点と原点でx軸に接し、その間が山形になっているグラフ。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "原点と正のx軸上の点を通り、その間でx軸より上にある下に開く放物線。",
-      "error_span": "原点と正のx軸上の点を通り、その間でx軸より上にある下に開く放物線。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -240,8 +240,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "原点と正のx軸上の点でx軸に接し、全体がx軸以下のグラフ。",
-      "error_span": "原点と正のx軸上の点でx軸に接し、全体がx軸以下のグラフ。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -295,6 +295,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "絶対値で負の区間を折り返す",
+      "rows": [
+        [
+          "因数分解",
+          "x²−3x＝x(x−3)"
+        ],
+        [
+          "零点",
+          "x＝0と3"
+        ],
+        [
+          "途中",
+          "0＜x＜3で負のため上へ折り返す"
+        ],
+        [
+          "外側",
+          "元の放物線のまま"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0",
+        "3"
+      ]
     }
   ]
 }

@@ -141,7 +141,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。二つの四角錐が底面を共有する立体です。",
+      "say": "正解は5番。二つの四角すいが底面を共有する、正八面体が現れます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "各切断面が元の6面の中心に届くと、立方体の元の面はその中心の点だけになります。その6点を頂点とし、切断面の三角形8枚から成る正八面体が残る。",
+      "say": "八つの角を同じ深さで切ると、元の正方形の面が少しずつ小さくなります。元の六つの面がそれぞれ中心の一点になる深さでは、その六点を頂点に、切り口の三角形八枚が残ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -159,7 +159,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "8か所を同じ深さで切るので中心に関する対称性が保たれる。四面体の頂点は中心に関して対になりません。",
+      "say": "一番の四面体は、中心の反対側に対応する頂点がありません。同じ深さで対称に切った立体では、頂点も中心を挟んで対応します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "四角形の面が12枚ある立体です。四角形になり得るのは立方体の元の6面であり、8か所の切断面にはこの形の四角形が現れない。",
+      "say": "二番はひし形の面が十二枚あります。四角形が残り得る元の面は六枚で、切断面は三角形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "角を切った8枚の面が残るので、四角形6面だけの箱形にはなりません。",
+      "say": "三番は四角形だけの箱です。角を切ってできた八枚の面も残ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "平面で外側を切り落として残る部分は凸です。この形では二つの四角錐内の点を結んだ線分が立体の外を通り得る。",
+      "say": "四番のように頂点だけで接すると、二つのすいの端を結ぶ線が外へ出ます。平面で立方体を切った残りは、内部の二点を結ぶ線も内部にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "切断面の三角形が広がり、元の立方体の面の中心が頂点になる段階があります。",
+      "say": "元の面は頂点に縮み、角を切った面は三角形として残ります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -201,7 +201,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "四つの三角形を面に持つ四面体。",
-      "error_span": "四つの三角形を面に持つ四面体。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -211,7 +211,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ひし形の面が並ぶ多面体。",
-      "error_span": "ひし形の面が並ぶ多面体。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -221,8 +221,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "六つの平行四辺形を面に持つ箱形の立体。",
-      "error_span": "六つの平行四辺形を面に持つ箱形の立体。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -231,7 +231,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "二つの四角錐が頂点だけで接する立体。",
-      "error_span": "二つの四角錐が頂点だけで接する立体。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -271,6 +271,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "8つの角から切ると正八面体",
+      "rows": [
+        [
+          "切断",
+          "8か所を同じ深さで切る"
+        ],
+        [
+          "元の6面",
+          "中心点だけが残る"
+        ],
+        [
+          "できる形",
+          "6頂点と三角形8面"
+        ]
+      ]
     }
   ]
 }

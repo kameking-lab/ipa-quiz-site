@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シーが購入したのはジュースであるです。",
+      "say": "正解は3番。シーが買ったのはジュースです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シーの到着時にいたのはぬいぐるみを買った1人だけで、シーは2番目、イーは3番目に着いた。エーとビーは4番目と5番目なので、1番目のディーの直後に着いたシーがジュースを買った。",
+      "say": "シーが着いたとき、ぬいぐるみを買った人しかいません。シーは二番目です。その次にイーが着き、エーとビーはあとです。残るディーが最初なので、その直後に着くジュースの人はシーです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーはイーの直後に到着したのでピザを購入した。ケーキを購入したのは5番目のビーです。",
+      "say": "一番のケーキを買ったのはビーです。エーはイーのすぐあとに着いたのでピザです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピザを買った人は3番目のイーの直後に着いた4番目のエーであり、5番目のビーではありません。",
+      "say": "二番はビーがピザとしますが、ピザは四番目のエーで、ビーはその次です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーは2番目でイーは3番目、エーとビーは4番目と5番目であり、ディーは残る1番目です。",
+      "say": "四番はディーが三番目とします。シーが二番目、イーが三番目なので、ディーは最初です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ぬいぐるみを購入した人だけが到着済みだった時に着いたシーが2番目です。その直後のイーは3番目です。",
+      "say": "五番の二番目は、ぬいぐるみの人の次に着いたシーです。イーはその直後です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "到着順位と買った品物を分けて、確定するところから結び付けます。",
+      "say": "到着の前後関係を先に決めると、買った品を順番に置けます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aが購入したのはケーキである。",
-      "error_span": "Aが購入したのはケーキである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -202,7 +202,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Bが購入したのはピザである。",
-      "error_span": "Bが購入したのはピザである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -222,7 +222,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Dは3番目にXの家に到着した。",
-      "error_span": "Dは3番目にXの家に到着した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -232,7 +232,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Eは2番目にXの家に到着した。",
-      "error_span": "Eは2番目にXの家に到着した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -279,6 +279,31 @@
       "literal": "○",
       "reading": "白丸",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "timeline",
+      "title": "到着順と買った品",
+      "rows": [
+        [
+          "1番 D",
+          "ぬいぐるみ"
+        ],
+        [
+          "2番 C",
+          "ジュース"
+        ],
+        [
+          "3番 E",
+          "花束"
+        ],
+        [
+          "4番 A・5番 B",
+          "ピザ・ケーキ"
+        ]
+      ]
     }
   ]
 }

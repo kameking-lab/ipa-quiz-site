@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2.5倍です。",
+      "say": "正解は3番。ビーの速さは、エーの二点五倍です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "20分間にエーは1000メートル進み、ビーは一周分を余分に進んで2500メートルになります。同じ時間の道のりの比は2.5です。",
+      "say": "二十分は三分の一時間なので、時速三キロのエーは千メートル進みます。ビーが初めて追いつくには、一周の千五百メートルだけ余分に進みます。ビーの二千五百をエーの千で割ります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビーの時速が4.5キロメートルなら、エーとの差は時速1.5キロメートルです。20分間の差は500メートルなので一周分に足りない。",
+      "say": "一番の一点五倍なら、エーの千メートルに対し、ビーは千五百メートルです。差は五百メートルで一周に足りません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーの時速が6キロメートルなら20分間の距離差は1000メートルであり、1500メートルに届かない。",
+      "say": "二番の二倍なら、二十分で生じる差は千メートルです。千五百メートルより短いです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビーの時速が9キロメートルなら20分間の距離差は2000メートルです。1500メートルの差は20分より前に生じる。",
+      "say": "四番の三倍なら、差は二千メートルになり、二十分より前にもう追い越しています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ビーの時速が10.5キロメートルなら20分間の距離差は2500メートルとなり、すでに一度追い越している。",
+      "say": "五番の三点五倍なら、差は二千五百メートルです。一周分の差ができる時刻は二十分より早くなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -187,7 +187,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "同じ地点から同じ向きに進んだとき、最初の追い越しまでの道のりの差は一周分です。",
+      "say": "時間が同じなら、速さの比はその間に進んだ道のりの比です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -197,7 +197,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.5倍",
-      "error_span": "1.5倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2倍",
-      "error_span": "2倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -227,7 +227,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3倍",
-      "error_span": "3倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3.5倍",
-      "error_span": "3.5倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -299,6 +299,41 @@
       "literal": "9km",
       "reading": "9キロメートル",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "追い越しまでの道のり",
+      "rows": [
+        [
+          "20分",
+          "1/3時間"
+        ],
+        [
+          "A",
+          "3 km×1/3＝1,000 m"
+        ],
+        [
+          "B",
+          "1,000＋1,500＝2,500 m"
+        ],
+        [
+          "速さの比",
+          "2,500÷1,000＝2.5倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "20",
+        "1/3",
+        "3",
+        "1,000",
+        "1,500",
+        "2,500",
+        "2.5"
+      ]
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーが3個で、アの位置はエー、イの位置はビーの組合せです。",
+      "say": "正解は1番。エーは三枚、アの位置はエー、イの位置はビーです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "左下の頂点に入るビーとその右上のくぼみに入るエーを起点に、回転させた形を空いたマスに当てはめる。孤立したマスが残る配置を除くと、アはエー、イはビーに含まれ、全体はエー3枚とビー9枚で81マスを覆う。",
+      "say": "左下の角をビーで埋め、その右上にできるくぼみにエーを合わせます。下辺のアはエーで埋まり、右下のイはビーになります。エーの三枚が二十七個分なので、残る五十四個分はビー九枚で埋まります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アを含む下辺付近にビーを置くと、既にある駒と下辺の間をすきまなく埋められない。アを覆うのは、下辺まで届く向きに置いたエーです。",
+      "say": "二番のようにアにビーを置くと、駒と下辺の間に埋められないすき間が残ります。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは正三角形9個分、ビーは6個分です。エーを4枚使うと残りは81引く36イコール45個分で、6個ずつでは埋まらない。",
+      "say": "三番のエー四枚は三十六個分です。残る四十五個分を、六個ずつのビーで埋め切れません。",
       "transform_codes": [
         "label",
         "formula"
@@ -187,7 +187,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アとイの種類は合うが、9掛ける4イコール36個分を使うと、残り45個分をビーの6個単位で埋められない。",
+      "say": "四番はアとイの駒は合っていますが、エー四枚では残りの四十五が六の倍数になりません。",
       "transform_codes": [
         "label",
         "formula"
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーが4枚では面積条件を満たさず、さらに完成する配置では右下隅のイをビーが覆う。",
+      "say": "五番はエー四枚で個数が合わず、右下のイもエーではなくビーが覆います。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "形を裏返せないので、回転だけで隙間を埋められる配置に絞ります。",
+      "say": "すき間の形と、一枚ごとに覆える小三角形の個数を両方確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3／B／A",
-      "error_span": "3／B／A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4／A／A",
-      "error_span": "4／A／A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -248,7 +248,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4／A／B",
-      "error_span": "4／A／B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -258,7 +258,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4／B／A",
-      "error_span": "4／B／A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -313,6 +313,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "三角形を埋める駒",
+      "rows": [
+        [
+          "大きな三角形",
+          "小三角形81個"
+        ],
+        [
+          "Aを3枚",
+          "9×3＝27個分"
+        ],
+        [
+          "残り",
+          "81−27＝54個分、Bは54÷6＝9枚"
+        ],
+        [
+          "配置",
+          "アはA、イはB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "81",
+        "9",
+        "3",
+        "27",
+        "54",
+        "6"
+      ]
     }
   ]
 }
