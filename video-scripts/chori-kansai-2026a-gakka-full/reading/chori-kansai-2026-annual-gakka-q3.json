@@ -1,0 +1,249 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=4",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "日本の衛生統計に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "人口動態統計は、国勢調査をもとにつくられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "出生率とは、人口 1,000 に対する年間の出生数のことで、最近は減少傾向で、令和 6年までの 1～2 年は 6 程度になっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "死亡率とは、人口 1,000 に対する年間の死亡数のことで、人口減少に伴い減少傾向を示している。"
+      },
+      {
+        "label_official": "4",
+        "text": "疾病統計の受療率は、国民生活基礎調査により把握されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "日本の衛生統計に関する記述について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。日本の衛生統計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の衛生統計に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。人口動態統計は、国勢調査をもとにつくられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出生率とは、人口1000に対する年間の出生数のことで、最近は減少傾向で、令和6年までの1から2年は6程度になっている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。死亡率とは、人口1000に対する年間の死亡数のことで、人口減少に伴い減少傾向を示している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。疾病統計の受療率は、国民生活基礎調査により把握されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の衛生統計に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。出生率とは、人口1000に対する年間の出生数のことで、最近は減少傾向で、令和6年までの1から2年は6程度になっている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "出生率は年間出生数の人口千人当たりの比率で、令和5から6年は6前後まで低下した。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。人口動態統計の基礎資料は出生届や死亡届などで、国勢調査は人口や世帯の実態を調べる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。人口千人当たりの年間死亡数という定義は合っているが、近年の粗死亡率は上昇傾向にある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。受療率は患者調査で推計される。国民生活基礎調査では通院の状況などを調べる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日本の衛生統計は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "人口動態統計は、国勢調査をもとにつくられる。",
+      "error_span": "人口動態統計は、国勢調査をもとにつくられる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "出生率とは、人口 1,000 に対する年間の出生数のことで、最近は減少傾向で、令和 6年までの 1～2 年は 6 程度になっている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "死亡率とは、人口 1,000 に対する年間の死亡数のことで、人口減少に伴い減少傾向を示している。",
+      "error_span": "死亡率とは、人口 1,000 に対する年間の死亡数のことで、人口減少に伴い減少傾向を示している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "疾病統計の受療率は、国民生活基礎調査により把握されている。",
+      "error_span": "疾病統計の受療率は、国民生活基礎調査により把握されている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "1,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "1"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

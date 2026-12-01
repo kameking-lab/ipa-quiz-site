@@ -1,0 +1,261 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=5",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "感染症に関する記述について、誤っているものを一つ選べ。\n※感染症法：感染症の予防及び感染症の患者に対する医療に関する法律",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空中をただよっている患者の分泌物、病原体が付着した塵や 埃 などを口や鼻から吸い込むことで感染することを、空気感染という。"
+      },
+      {
+        "label_official": "2",
+        "text": "感染症を予防するために、感染症法で、市町村長による定期接種が規定されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "結核は、感染症法で 2 類感染症に分類されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "細菌性赤痢の感染者は、感染症法で食品に直接接触する業務に就かない就業制限が規定されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "感染症法と感染症の予防について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。感染症の制度と予防。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "感染症に関する記述について、誤っているものを一つ選べ。注記。感染症法、感染症の予防及び感染症の患者に対する医療に関する法律。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空中をただよっている患者の分泌物、病原体が付着した塵や埃などを口や鼻から吸い込むことで感染することを、空気感染という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。感染症を予防するために、感染症法で、市町村長による定期接種が規定されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。結核は、感染症法で2類感染症に分類されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。細菌性赤痢の感染者は、感染症法で食品に直接接触する業務に就かない就業制限が規定されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "感染症法と感染症の予防について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。感染症を予防するために、感染症法で、市町村長による定期接種が規定されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "市町村長が行う定期接種の根拠は予防接種法です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。病原体を含む微粒子が空中に浮遊し、それを吸い込んで起こる感染を空気感染という。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。結核は感染症法上の二類感染症に位置づけられている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。細菌性赤痢は三類感染症で、飲食物に直接接触する業務が就業制限の対象となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "感染症の制度と予防は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空中をただよっている患者の分泌物、病原体が付着した塵や 埃 などを口や鼻から吸い込むことで感染することを、空気感染という。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "感染症を予防するために、感染症法で、市町村長による定期接種が規定されている。",
+      "error_span": "感染症を予防するために、感染症法で、市町村長による定期接種が規定されている。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "結核は、感染症法で 2 類感染症に分類されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "細菌性赤痢の感染者は、感染症法で食品に直接接触する業務に就かない就業制限が規定されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "※",
+      "meaning": "注記",
+      "reading": "注記。"
+    },
+    {
+      "literal": "：",
+      "meaning": "記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "市町村長が行う定期接種の根拠は予防接種法です。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000068"
+    },
+    {
+      "claim": "市町村長が行う定期接種の根拠は予防接種法です。",
+      "source": "https://laws.e-gov.go.jp/law/410AC0000000114"
+    }
+  ]
+}

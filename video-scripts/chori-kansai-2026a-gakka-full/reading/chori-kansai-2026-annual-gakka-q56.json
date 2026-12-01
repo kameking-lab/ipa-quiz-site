@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=23",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "大量調理に関する記述として、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炒め物は、1回に炒める量を少なくすると仕上がりが良い。"
+      },
+      {
+        "label_official": "2",
+        "text": "水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。"
+      },
+      {
+        "label_official": "4",
+        "text": "余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "大量調理に関する記述として、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。大量調理の特徴。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大量調理に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炒め物は、1回に炒める量を少なくすると仕上がりが良い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理に関する記述として、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "大量調理では、食材量当たりの液面が小さくなり蒸発率が低い傾向があるため、加える汁は少なめでよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。一度に投入する量を減らせば鍋の温度低下を抑え、水っぽくなるのを防ぎやすい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。大量では食品や液体の総量が大きく、中心まで温度が上がるのに時間がかかる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。大量の食品は余熱が残りやすく、加熱を止めた後の火の通り方まで考慮する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大量調理の特徴は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炒め物は、1回に炒める量を少なくすると仕上がりが良い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水を媒体とする加熱調理操作では、少量調理と比べて温度上昇速度が緩慢であるため調理時間が長くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "error_span": "加熱中の蒸発率が高いため、加える水又はだし汁の量を多くする。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "余熱が大きいため、煮物は煮くずれを防ぐために、余熱を考慮した加熱条件にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

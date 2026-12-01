@@ -1,0 +1,272 @@
+{
+  "question_id": "chori-kansai-2026-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=10",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/r8cyouri_mondai.pdf#page=27",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "エネルギー代謝に関する記述について、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "基礎代謝基準値（kcal/kg 体重/日）は、加齢に伴い増加する。"
+      },
+      {
+        "label_official": "2",
+        "text": "基礎代謝（kcal/日）は、統計上、同年齢では女性よりも男性の方が大きい傾向にある。"
+      },
+      {
+        "label_official": "3",
+        "text": "基礎代謝（kcal/日）は、冬よりも夏の方が大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "基礎代謝（kcal/日）は、骨格筋や内臓器官などの除脂肪体重に反比例する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エネルギー代謝に関する記述について、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。エネルギー代謝。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エネルギー代謝に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。基礎代謝基準値、ケーシーエーエル、キログラム体重、日、は、加齢に伴い増加する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。基礎代謝、キロカロリー毎日、は、統計上、同年齢では女性よりも男性の方が大きい傾向にある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。基礎代謝、キロカロリー毎日、は、冬よりも夏の方が大きい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。基礎代謝、キロカロリー毎日、は、骨格筋や内臓器官などの除脂肪体重に反比例する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エネルギー代謝に関する記述について、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。基礎代謝、キロカロリー毎日、は、統計上、同年齢では女性よりも男性の方が大きい傾向にある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "基礎代謝量は除脂肪量などに関係し、同年齢の集団では男性のほうが大きい傾向にある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。体重1キログラム当たりの基礎代謝基準値は、一般に加齢に伴って低下する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。寒さに対する熱産生があり、一般には冬のほうが基礎代謝は高い傾向にある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。筋肉や内臓などの代謝活性がある組織が多いほど、基礎代謝量が大きくなる傾向があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エネルギー代謝は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "基礎代謝基準値（kcal/kg 体重/日）は、加齢に伴い増加する。",
+      "error_span": "基礎代謝基準値（kcal/kg 体重/日）は、加齢に伴い増加する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "基礎代謝（kcal/日）は、統計上、同年齢では女性よりも男性の方が大きい傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "基礎代謝（kcal/日）は、冬よりも夏の方が大きい。",
+      "error_span": "基礎代謝（kcal/日）は、冬よりも夏の方が大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "基礎代謝（kcal/日）は、骨格筋や内臓器官などの除脂肪体重に反比例する。",
+      "error_span": "基礎代謝（kcal/日）は、骨格筋や内臓器官などの除脂肪体重に反比例する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ケーシーエーエル"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "kcal/日",
+      "meaning": "単位",
+      "reading": "キロカロリー毎日"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}
