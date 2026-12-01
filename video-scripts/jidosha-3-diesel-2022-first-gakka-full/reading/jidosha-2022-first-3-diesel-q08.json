@@ -1,0 +1,237 @@
+{
+  "question_id": "jidosha-2022-first-3-diesel-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_3d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジンのカムシャフトに関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カムシャフトは、クランクシャフトの1/2の回転速度で回る。"
+      },
+      {
+        "label_official": "2",
+        "text": "カムシャフトの振れは、カムシャフトの曲がりの1/2である。"
+      },
+      {
+        "label_official": "3",
+        "text": "カムシャフトの振れの測定は、マイクロメータで行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "カムの形状のうち、長径と短径との差をカムの高さという。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エンジンのカムシャフトに関する記述として、適切なものは次のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。エンジンのカムシャフト。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンのカムシャフトに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。カムシャフトは、クランクシャフトの2分の1の回転速度で回る。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。カムシャフトの振れは、カムシャフトの曲がりの2分の1である。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。カムシャフトの振れの測定は、マイクロメータで行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。カムの形状のうち、長径と短径との差をカムの高さという。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジンのカムシャフトに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番、カムシャフトは、クランクシャフトの2分の1の回転速度で回るです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、カムシャフトは、クランクシャフトの2分の1の回転速度で回る、という内容でした。クランクシャフトは、ピストンの往復を回転に変える軸です。4サイクルではクランクシャフトが2回転する間に吸排気弁がそれぞれ1回ずつ作動するため、カムシャフトはその間に1回転する。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、カムシャフトの振れは、カムシャフトの曲がりの2分の1である、という内容でした。ダイヤル・ゲージで得た最大値と最小値の差が振れであり、軸中心の曲がりは通常その半分で評価する。設問は関係を逆にしている。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、カムシャフトの振れの測定は、マイクロメータで行う、という内容でした。振れは、シャフトを支持して回しながらダイヤル・ゲージで測る。マイクロメータはカムの高さや軸の外径などの測定に用いる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、カムの形状のうち、長径と短径との差をカムの高さという、という内容でした。長径と短径の差はカムのリフト量に対応する。カムの高さはカム山頂を含む最大寸法を指す。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "4サイクルではクランクシャフトが2回転する間に吸排気弁がそれぞれ1回ずつ作動するため、カムシャフトはその間に1回転する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "カムシャフトは、クランクシャフトの1/2の回転速度で回る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "カムシャフトの振れは、カムシャフトの曲がりの1/2である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "カムシャフトの振れの測定は、マイクロメータで行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "カムの形状のうち、長径と短径との差をカムの高さという。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分数",
+      "reading": "分の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "エンジンのカムシャフト",
+      "rows": [
+        [
+          "カムシャフトは、クランクシャフトの1/2の回転",
+          "4サイクルではクランクシャフトが2回転する間に吸排気弁がそれぞれ1回ずつ作動する"
+        ],
+        [
+          "カムシャフトの振れは、カムシャフトの曲がりの1",
+          "ダイヤル・ゲージで得た最大値と最小値の差が振れであり"
+        ],
+        [
+          "カムシャフトの振れの測定は",
+          "振れは、シャフトを支持して回しながらダイヤル・ゲージで測る"
+        ],
+        [
+          "カムの形状のうち、長径と短径との差をカムの高さ",
+          "長径と短径の差はカムのリフト量に対応する"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

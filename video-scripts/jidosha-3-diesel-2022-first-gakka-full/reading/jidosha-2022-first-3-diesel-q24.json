@@ -1,0 +1,275 @@
+{
+  "question_id": "jidosha-2022-first-3-diesel-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_3d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジンの出力（仕事率）の単位として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "W（ワット）"
+      },
+      {
+        "label_official": "2",
+        "text": "J（ジュール）"
+      },
+      {
+        "label_official": "3",
+        "text": "N（ニュートン）"
+      },
+      {
+        "label_official": "4",
+        "text": "N・m（ニュートン・メートル）"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "エンジンの出力（仕事率）の単位として、適切なものは次のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。エンジン出力の単位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンの出力、仕事率、の単位として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダブリュー、ワット。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ジェー、ジュール。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エヌ、ニュートン。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エヌ・エム、ニュートン・メートル。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジンの出力、仕事率、の単位として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番、ダブリュー、ワット、です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ダブリュー、ワット。という内容でした。仕事率は単位時間当たりの仕事です。1ワットは1秒間に1ジェーの仕事をする出力に等しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ジェー、ジュール。という内容でした。ジュールは仕事やエネルギーそのものの単位です。仕事率は仕事を時間で割って求める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エヌ、ニュートン。という内容でした。ニュートンは力の単位です。仕事率の単位には時間当たりの仕事を表すワットを使う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エヌ・エム、ニュートン・メートル。という内容でした。エンジンではニュートン・メートルはトルクを表す。出力はトルクに角速度を掛けた仕事率です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "1ワットは1秒間に1ジェーの仕事をする出力に等しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "W（ワット）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "J（ジュール）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "N（ニュートン）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "N・m（ニュートン・メートル）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "英字ラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字ラベル",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字ラベル",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字ラベル",
+      "reading": "エム"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "エンジン出力の単位",
+      "rows": [
+        [
+          "W（ワット）",
+          "仕事率は単位時間当たりの仕事である"
+        ],
+        [
+          "J（ジュール）",
+          "ジュールは仕事やエネルギーそのものの単位である"
+        ],
+        [
+          "N（ニュートン）",
+          "ニュートンは力の単位である"
+        ],
+        [
+          "N・m（ニュートン・メートル）",
+          "エンジンではニュートン・メートルはトルクを表す"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

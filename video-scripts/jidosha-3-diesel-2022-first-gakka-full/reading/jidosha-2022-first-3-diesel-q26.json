@@ -1,0 +1,241 @@
+{
+  "question_id": "jidosha-2022-first-3-diesel-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_3d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "燃料（軽油）に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "寒冷地では、一般に流動点の低い3号又は特3号が用いられている。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般に軽油は、着火点が250℃〜350℃で、やや黄色味を帯びている。"
+      },
+      {
+        "label_official": "3",
+        "text": "軽油は、揮発性に優れ、引火点が低く、オクタン価が高いことが要求される。"
+      },
+      {
+        "label_official": "4",
+        "text": "流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "燃料（軽油）に関する記述として、不適切なものは次のうちどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。軽油の性質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "燃料、軽油、に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。寒冷地では、一般に流動点の低い3号又は特3号が用いられている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般に軽油は、着火点が250度セルシウスから350度セルシウスで、やや黄色味を帯びている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。軽油は、揮発性に優れ、引火点が低く、オクタン価が高いことが要求される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃料、軽油、に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番、軽油は、揮発性に優れ、引火点が低く、オクタン価が高いことが要求されるです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、軽油は、揮発性に優れ、引火点が低く、オクタン価が高いことが要求される、という内容でした。オクタン価はガソリンの耐ノック性の指標です。ジーゼル燃料の着火性はセタン価で評価し、軽油はガソリンより揮発しにくく引火点も高い。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、寒冷地では、一般に流動点の低い3号又は特3号が用いられている、という内容でした。3号や特3号は低温でも流動性を確保しやすい等級であり、寒冷地の使用に適する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、一般に軽油は、着火点が250度セルシウスから350度セルシウスで、やや黄色味を帯びている、という内容でした。軽油は一般にやや黄色味があり、火源を近づけずに自着火する温度はおおむねこの範囲にある。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである、という内容でした。流動点は所定の操作で冷却した燃料が流動する最低温度であり、低温時の流動性を判断する目安になる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "ジーゼル燃料の着火性はセタン価で評価し、軽油はガソリンより揮発しにくく引火点も高い。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "軽油は、揮発性に優れ、引火点が低く、オクタン価が高いことが要求される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "寒冷地では、一般に流動点の低い3号又は特3号が用いられている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般に軽油は、着火点が250℃〜350℃で、やや黄色味を帯びている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "流動点とは、軽油を静止させ冷却したときに流動し得る最低の温度のことである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度セルシウス"
+    },
+    {
+      "literal": "〜",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "軽油の性質",
+      "rows": [
+        [
+          "軽油は、揮発性に優れ、引火点が低く",
+          "オクタン価はガソリンの耐ノック性の指標である"
+        ],
+        [
+          "寒冷地では、一般に流動点の低い3号又は特3号が",
+          "3号や特3号は低温でも流動性を確保しやすい等級であり、寒冷地の使用に適する"
+        ],
+        [
+          "一般に軽油は、着火点が250℃〜350℃で",
+          "軽油は一般にやや黄色味があり、火源を近づけずに自着火する温度はおおむねこの範囲に"
+        ],
+        [
+          "流動点とは、軽油を静止させ冷却したときに流動し",
+          "流動点は所定の操作で冷却した燃料が流動する最低温度であり"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
