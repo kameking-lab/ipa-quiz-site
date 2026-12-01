@@ -1,0 +1,1866 @@
+{
+  "question_id": "nw-2023h-pm2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "マルチクラウド利用による可用性向上に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "A 社は，従業員 500 人のシステム開発会社である。A 社では，IaaS を積極的に活用して開発業務を行ってきたが，利用している IaaS 事業者である B 社で大規模な障害が発生し，開発業務に多大な影響を受けた。A 社のシステム部では，利用する IaaS 事業者をもう 1 社追加してマルチクラウド環境にし，本社を中心にネットワーク環境も含めた可用性向上に取り組むことになり，E さんを担当者として任命した。",
+      "現在の A 社のネットワーク構成を図1に示す。",
+      "図1の概要を次に示す。",
+      "A 社は本社と 2 か所の営業所で構成されている。",
+      "D 社閉域 NW を利用して，本社と 2 か所の営業所を接続している。R11 及び R20 といった A 社と D 社閉域 NW とを接続するルータは，D 社からネットワークサービスとして提供されている。",
+      "D 社閉域 NW と B 社 IaaS は相互接続しており，A 社は D 社閉域 NW 経由で B 社 IaaS を利用している。",
+      "A 社ネットワークでは静的経路制御を利用している。",
+      "B 社からは，Web ブラウザを利用した画面操作によって，IaaS 上に仮想ネットワーク，仮想サーバを簡単に構築できる管理コンソールが提供されている。",
+      "A 社のシステム部は，受託した開発業務ごとに開発サーバB を構築し，A 社の担当部門に引き渡している。開発サーバB の運用管理は担当部門で実施する。",
+      "システム部は，共用のファイルサーバB を構築し，A 社の全部門に提供している。",
+      "A 社の全部門で利用する電子メールやチャット，スケジューラーなどのオフィスアプリケーションソフトウェアはインターネット上の SaaS を利用している。これらの SaaS は HTTPS 通信を用いている。",
+      "A 社の一部の部門では，担当する業務に応じてインターネット上の SaaS を独自に契約し，利用している。これらの SaaS では送信元 IP アドレスによってアクセス制限をしているものもある。これらの SaaS も HTTPS 通信を用いている。",
+      "プロキシサーバA は，従業員が利用する PC やサーバからインターネット向けの HTTP 通信，HTTPS 通信をそれぞれ中継する。従業員はプロキシサーバとして proxy.a-sha.co.jp を PC の Web ブラウザやサーバに指定している。",
+      "A 社は，本社設置の R10 を経由してインターネットに接続している。FW10 にはグローバル IP アドレスを付与しており，FW10 を経由するインターネット宛ての通信は NAPT 機能によって IP アドレスとポート番号の変換が行われる。",
+      "キャッシュ DNS サーバは，PC やサーバからの問合せを受け，ほかの DNS サーバへ問い合わせた結果を応答する。キャッシュ DNS サーバは複数台設置されている。",
+      "コンテンツ DNS サーバは，PC やサーバのホスト名などを管理し，PC やサーバなどに関する情報を応答する。コンテンツ DNS サーバは複数台設置されている。",
+      "監視サーバは，ICMP を利用する死活監視（以下，ping 監視という）を用いて DMZ や IaaS にあるサーバの監視を行っている。監視サーバで検知された異常はシステム部の担当者に通知され，復旧作業などの必要な対応が行われる。",
+      "システム部では，ネットワーク環境の可用性向上の要件を次のとおりまとめた。",
+      "新規に C 社の IaaS を契約し，B 社 IaaS と併せたマルチクラウド環境にし，D 社閉域 NW 経由で利用する。",
+      "A 社本社と D 社閉域 NW との接続回線を追加し，マルチホーム接続とする。",
+      "インターネット接続を本社経由から D 社閉域 NW 経由に切り替える。",
+      "可用性向上後の A 社のネットワーク構成を図2に示す。",
+      "〔B 社と C 社の IaaS 利用〕",
+      "C 社からも，B 社と同様に管理コンソールが提供されている。B 社 IaaS に構築された仮想ネットワーク，仮想サーバと C 社 IaaS に構築された仮想ネットワーク，仮想サーバは D 社閉域 NW を経由して相互に通信できる。",
+      "E さんは，B 社と C 社の IaaS 利用方針を次のとおり策定した。",
+      "C 社 IaaS にファイルサーバC を新たに構築し，ファイルサーバB と常に同期をとるように設定する。A 社従業員はファイルサーバB 又はファイルサーバC を利用する。",
+      "B 社 IaaS にプロキシサーバB を，C 社 IaaS にプロキシサーバC を新たに構築し，プロキシサーバA から切り替える。",
+      "B 社 IaaS を利用して開発サーバB を，C 社 IaaS を利用して開発サーバC を構築し，A 社の担当部門に引き渡す。",
+      "〔プロキシサーバの利用方法の検討〕",
+      "E さんは，IaaS に構築するプロキシサーバB とプロキシサーバC の利用方法を検討した。プロキシサーバの利用方法の案を表1に示す。",
+      "E さんは，従業員が利用するプロキシサーバを，DNS の機能を利用して制御することを考えた。プロキシサーバに障害が発生した際には，DNS の機能を利用して切り替える。",
+      "プロキシサーバに関する DNS ゾーンファイルの記述内容を表2に示す。",
+      "E さんは，プロキシサーバの監視運用について検討した。監視サーバで利用できる①ping 監視では不十分だと考え，新たに TCP 監視機能を追加し，プロキシサーバのアプリケーションプロセスが動作するポート番号に TCP 接続可能か監視することにした。また，監視対象として，従業員がプロキシサーバとして指定するホストに加えて，プロキシサーバA，プロキシサーバB，プロキシサーバC のホストを設定することにした。",
+      "次に，監視サーバでプロキシサーバB の異常を検知した際に，従業員がプロキシサーバの利用を再開できるようにするための復旧方法として，②DNS ゾーンファイルの変更内容を案1，案2それぞれについて検討した。また，③平常時から proxy.a-sha.co.jp に関するリソースレコードの TTL の値を小さくすることにした。",
+      "これらの検討の結果，プロキシサーバの負荷分散ができること，及びプロキシサーバの有効活用ができることから案2の方が優れていると考え，E さんは案2を採用することにした。",
+      "さらに，E さんは，自動でプロキシサーバを切り替えるために，④DNS とは異なる方法で従業員が利用するプロキシサーバを切り替える方法も検討した。プロキシサーバを利用する側の環境に依存することから，DNS ゾーンファイルの書換えによる切替えと併用することにした。",
+      "〔マルチホーム接続〕",
+      "次に，E さんは D 社閉域 NW とのマルチホーム接続について検討した。A 社本社に増設するルータ及び回線は D 社からネットワークサービスとして提供される。マルチホーム接続の設計について D 社担当者から説明を受けた。",
+      "D 社担当者から説明を受けたマルチホーム接続構成を図3に示す。",
+      "図3の概要は次のとおりである。",
+      "本社と D 社閉域 NW との間で，新たに R13 と専用線が D 社からネットワークサービスとして提供される。R11 と R13 とを併せてマルチホーム接続とする。",
+      "増設する専用線の契約帯域幅は既設の専用線と同じにし，平常時は既設の専用線を利用し，障害発生時には増設する専用線を利用する。",
+      "既存の R11 と R12 は，静的経路制御から BGP による動的経路制御に変更する。",
+      "R11 と R12 との間，R13 と R14 との間は eBGP で接続する。⑤R11 と R13 との間は iBGP で接続し，あわせて next-hop-self 設定を行う。",
+      "R11 と R13 との間では VRRP を利用する。FW10 は VRRP で定義する仮想 IP アドレスをネクストホップとして静的経路設定を行う。",
+      "D 社担当者からの説明を受けた E さんは，BGP について調査した。",
+      "RFC 4271 で規定されている BGP は， ［a］ 間の経路交換のために作られたプロトコルで，TCP ポート 179 番を利用して接続し，経路交換を行う。経路交換を行う隣接のルータを ［b］ と呼ぶ。BGP で交換されるメッセージは 4 タイプあり，表3に示す。",
+      "経路制御は， ［c］ メッセージに含まれる BGP パスアトリビュートの一つである LOCAL_PREF を利用して行うとの説明を D 社担当者から受けた。LOCAL_PREF は，iBGP ピアに対して通知する，外部の AS に存在する宛先ネットワークアドレスの優先度を定義する。BGP では，ピアリングで受信した経路情報を BGP テーブルとして構成し，最適経路選択アルゴリズムによって経路情報を一つだけ選択し，ルータの ［e］ に反映する。LOCAL_PREF の場合では，最も ［f］ 値をもつ経路情報が選択される。",
+      "また，E さんは，D 社担当者から静的経路制御から BGP による動的経路制御に構成変更する手順の説明を受けた。この時，⑥BGP の導入を行った後に VRRP の導入を行う必要があるとの説明だった。E さんが説明を受けた手順を表4に示す。",
+      "E さんは，設計どおりにマルチホームによる可用性向上が実現できたかどうかを確認するための障害試験を行うことにし，⑨想定する障害の発生箇所と内容を障害一覧としてまとめた。",
+      "〔インターネット接続の切替え〕",
+      "次に，E さんはインターネット接続を本社経由から D 社閉域 NW 経由へ切り替えることについて検討した。",
+      "インターネット接続の切替え期間中の構成を図4に示す。",
+      "FW40 を使ってインターネット接続する。FW40 は D 社からネットワークサービスとして提供される。FW40 には新たにグローバル IP アドレスが割り当てられる。FW40 を経由するインターネット宛ての通信は NAPT 機能によって IP アドレスとポート番号の変換が行われる。A 社とインターネットとの通信を，R10 経由から FW40 経由になるようにインターネット接続を切り替える。",
+      "E さんは，設定変更の作業影響による通信断時間を極力短くするために，⑩FW10 の設定変更は D 社閉域 NW の設定変更とタイミングを合わせて実施する必要があると考えた。",
+      "E さんは，⑪インターネット接続の切替えを行うと一部の部門で業務に影響があると考えた。対策として，全てのインターネット宛ての通信は FW40 経由へと切り替えるが，⑫一定期間，プロキシサーバA からのインターネット宛ての通信だけは既存の R10 経由になるようにする。あわせて，E さんは，業務に影響がある一部の部門には切替え期間中はプロキシサーバA が利用可能なことを案内するとともに，⑬恒久対応として設定変更の依頼を事前に行うことにした。",
+      "E さんは，プロキシサーバA のログを定期的に調査し，利用がなくなったことを確認した後に，プロキシサーバA を廃止することにした。",
+      "E さんが検討した可用性向上の検討案は承認され，システム部では可用性向上プロジェクトを開始した。",
+      "設問1(1)。表2中の案2の初期設定について，負荷分散を目的として一つのドメイン名に対して複数の IP アドレスを割り当てる方式名を答えよ。",
+      "設問1(2)。本文中の下線①について，ping 監視では不十分な理由を 40 字以内で答えよ。",
+      "設問1(3)。本文中の下線②について，表2の案1の初期設定を対象に，ドメイン名 proxy.a-sha.co.jp. の書換え後の IP アドレスを答えよ。",
+      "設問1(4)。本文中の下線③について，TTL の値を小さくする目的を 40 字以内で答えよ。",
+      "設問1(5)。本文中の下線④について，DNS とは異なる方法を 20 字以内で答えよ。また，その方法の制限事項を，プロキシサーバを利用する側の環境に着目して 25 字以内で答えよ。",
+      "設問2(1)。本文中及び表3中の ［a］ 〜 ［f］ に入れる適切な字句を答えよ。",
+      "設問2(2)。本文中の下線⑤について，next-hop-self 設定を行うと，iBGP で広告する経路情報のネクストホップの IP アドレスには何が設定されるか。15 字以内で答えよ。",
+      "設問2(3)。表3について，BGP ピア間で定期的にやり取りされるメッセージを一つ選び，タイプで答えよ。また，そのメッセージが一定時間受信できなくなるとどのような動作をするか。30 字以内で答えよ。",
+      "設問2(4)。本文中の下線⑥について，BGP の導入を行った後に VRRP の導入を行うべき理由を，R13 が何らかの理由で VRRP マスターになったときの R13 の経路情報の状態を想定し，50 字以内で答えよ。",
+      "設問2(5)。表4中の下線⑦について，ping コマンドの試験で確認すべき内容を 20 字以内で答えよ。また，ping コマンドの試験で確認すべき送信元と宛先の組合せを二つ挙げ，図3中の機器名で答えよ。",
+      "設問2(6)。表4中の下線⑧について，R11 及び R12 では静的経路制御の経路情報を削除することで同じ宛先ネットワークの BGP の経路情報が有効になる。その理由を 40 字以内で答えよ。",
+      "設問2(7)。本文中の下線⑨について，想定する障害を六つ挙げ，それぞれの障害発生箇所を答えよ。ただし，R12 と R14 については D 社で障害試験実施済みとする。",
+      "設問3(1)。本文中の下線⑩について，D 社閉域 NW の設定変更より前に FW10 のデフォルトルートの設定変更を行うとどのような状況になるか。25 字以内で答えよ。",
+      "設問3(2)。本文中の下線⑪について，業務に影響が発生する理由を 20 字以内で答えよ。",
+      "設問3(3)。本文中の下線⑫について，FW10 にどのようなポリシーベースルーティング設定が必要か。70 字以内で答えよ。",
+      "設問3(4)。本文中の下線⑬について，どのような設定変更を依頼すればよいか。40 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "表2中の案2の初期設定について，負荷分散を目的として一つのドメイン名に対して複数の IP アドレスを割り当てる方式名を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線①について，ping 監視では不十分な理由を 40 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "本文中の下線②について，表2の案1の初期設定を対象に，ドメイン名 proxy.a-sha.co.jp. の書換え後の IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問1(4)",
+        "prompt": "本文中の下線③について，TTL の値を小さくする目的を 40 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(5)",
+        "prompt": "本文中の下線④について，DNS とは異なる方法を 20 字以内で答えよ。また，その方法の制限事項を，プロキシサーバを利用する側の環境に着目して 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中及び表3中の ［a］ 〜 ［f］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線⑤について，next-hop-self 設定を行うと，iBGP で広告する経路情報のネクストホップの IP アドレスには何が設定されるか。15 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "表3について，BGP ピア間で定期的にやり取りされるメッセージを一つ選び，タイプで答えよ。また，そのメッセージが一定時間受信できなくなるとどのような動作をするか。30 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(4)",
+        "prompt": "本文中の下線⑥について，BGP の導入を行った後に VRRP の導入を行うべき理由を，R13 が何らかの理由で VRRP マスターになったときの R13 の経路情報の状態を想定し，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(5)",
+        "prompt": "表4中の下線⑦について，ping コマンドの試験で確認すべき内容を 20 字以内で答えよ。また，ping コマンドの試験で確認すべき送信元と宛先の組合せを二つ挙げ，図3中の機器名で答えよ。"
+      },
+      {
+        "label": "設問2(6)",
+        "prompt": "表4中の下線⑧について，R11 及び R12 では静的経路制御の経路情報を削除することで同じ宛先ネットワークの BGP の経路情報が有効になる。その理由を 40 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(7)",
+        "prompt": "本文中の下線⑨について，想定する障害を六つ挙げ，それぞれの障害発生箇所を答えよ。ただし，R12 と R14 については D 社で障害試験実施済みとする。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線⑩について，D 社閉域 NW の設定変更より前に FW10 のデフォルトルートの設定変更を行うとどのような状況になるか。25 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑪について，業務に影響が発生する理由を 20 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "本文中の下線⑫について，FW10 にどのようなポリシーベースルーティング設定が必要か。70 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(4)",
+        "prompt": "本文中の下線⑬について，どのような設定変更を依頼すればよいか。40 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "令和5 年度 春期 ネットワークスペシャリスト試験 解答例\n\n午後Ⅱ試験\n\n問１\n\n                       出題趣旨\n オンプレミスからクラウドサービスへの移行が進み，クラウドサービスを利用する企業はますます増えてい\nる。業務環境の可用性についてクラウド事業者に依存する傾向が強くなり，事業継続性の観点から対策が必要\nとなっている。また，企業の情報システム部門が，企業内部のクラウドサービス利用を全て把握することが困\n難なケースも想定される。\n 本問では，マルチクラウド利用による可用性向上を題材として，BGP やVRRP を利用した可用性向上，これら\nを組み合わせたネットワーク構成の考慮点及びインターネット接続の変更に伴うグローバルIP アドレスの変\n更による影響と対策について問う。\n\n\n  設問                解答例・解答の要点                 備考\n 設問１(1) DNS ラウンドロビン\n         (2) プロキシサーバのアプリケーションプロセスが停止した場合に検知できないか\n      ら\n         (3) 192.168.2.145\n         (4) キャッシュDNS サーバがキャッシュを保持する時間を短くするため\n         (5)  方法  プロキシ自動設定機能を利用する。\n       制限事項 対応するPC やサーバでしか利用できない。\n 設問２(1)  a  AS\n              b ピア\n              c  UPDATE\n              d  KEEPALIVE\n              e ルーティングテーブル\n              f 大きい\n         (2) 自身のIP アドレス\n         (3) タイプ  4\n       動作   BGP 接続を切断し，経路情報がクリアされる。\n         (4) VRRP マスターになったR13 が経路情報を保持していないと受信したパケットを\n      転送できないから\n         (5) 確認すべき内容 パケットロスが発生しないこと\n       ① 送信元  R13            宛先   FW10\n                        又は\n         送信元  FW10            宛先   R13\n                        又は\n         送信元  R13            宛先   R11\n                                          ①と②は順不同\n                        又は\n         送信元  R11            宛先   R13\n       ② 送信元  R13            宛先   R14\n                        又は\n         送信元  R14            宛先   R13\n         (6) 経路情報は，BGP と比較して静的経路制御の方が優先されるから\n\n\n\n\n\n                                                1/3\n\n                                                                            ©2023 独立行政法人情報処理推進機構       (7) ① ・R11\n      ② ・R13\n      ③ ・R11 とR12 とを接続する回線\n      ④ ・R13 とR14 とを接続する回線\n      ⑤ ・R11 とL2SW10 とを接続する回線\n      ⑥ ・R13 とL2SW10 とを接続する回線\n設問３(1) ルーティングのループが発生する。\n       (2) 送信元IP アドレスが変わるから\n       (3) 送信元IP アドレスがプロキシサーバA で宛先IP アドレスがインターネットで\n      あった場合にネクストホップをR10 とする設定\n       (4) SaaS の送信元IP アドレスによるアクセス制限の設定変更\n\n\n\n\n\n                                               2/3\n\n                                                                           ©2023 独立行政法人情報処理推進機構",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "",
+          "answer": "DNSラウンドロビン"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "",
+          "answer": "プロキシサーバのアプリケーションプロセスが停止した場合に検知できないから"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "",
+          "answer": "192.168.2.145"
+        }
+      ],
+      "設問1(4)": [
+        {
+          "field": "",
+          "answer": "キャッシュDNSサーバがキャッシュを保持する時間を短くするため"
+        }
+      ],
+      "設問1(5)": [
+        {
+          "field": "方法",
+          "answer": "プロキシ自動設定機能を利用する。"
+        },
+        {
+          "field": "制限事項",
+          "answer": "対応するPCやサーバでしか利用できない。"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "a",
+          "answer": "AS"
+        },
+        {
+          "field": "b",
+          "answer": "ピア"
+        },
+        {
+          "field": "c",
+          "answer": "UPDATE"
+        },
+        {
+          "field": "d",
+          "answer": "KEEPALIVE"
+        },
+        {
+          "field": "e",
+          "answer": "ルーティングテーブル"
+        },
+        {
+          "field": "f",
+          "answer": "大きい"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "自身のIPアドレス"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "タイプ",
+          "answer": "4"
+        },
+        {
+          "field": "動作",
+          "answer": "BGP接続を切断し，経路情報がクリアされる。"
+        }
+      ],
+      "設問2(4)": [
+        {
+          "field": "",
+          "answer": "VRRPマスターになったR13が経路情報を保持していないと受信したパケットを転送できないから"
+        }
+      ],
+      "設問2(5)": [
+        {
+          "field": "確認すべき内容",
+          "answer": "パケットロスが発生しないこと"
+        },
+        {
+          "field": "①",
+          "answer": "送信元 R13，宛先 FW10又は送信元 FW10，宛先 R13又は送信元 R13，宛先 R11又は送信元 R11，宛先 R13"
+        },
+        {
+          "field": "②",
+          "answer": "送信元 R13，宛先 R14又は送信元 R14，宛先 R13"
+        }
+      ],
+      "設問2(6)": [
+        {
+          "field": "",
+          "answer": "経路情報は，BGPと比較して静的経路制御の方が優先されるから"
+        }
+      ],
+      "設問2(7)": [
+        {
+          "field": "①",
+          "answer": "R11"
+        },
+        {
+          "field": "②",
+          "answer": "R13"
+        },
+        {
+          "field": "③",
+          "answer": "R11とR12とを接続する回線"
+        },
+        {
+          "field": "④",
+          "answer": "R13とR14とを接続する回線"
+        },
+        {
+          "field": "⑤",
+          "answer": "R11とL2SW10とを接続する回線"
+        },
+        {
+          "field": "⑥",
+          "answer": "R13とL2SW10とを接続する回線"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "ルーティングのループが発生する。"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "送信元IPアドレスが変わるから"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "",
+          "answer": "送信元IPアドレスがプロキシサーバAで宛先IPアドレスがインターネットであった場合にネクストホップをR10とする設定"
+        }
+      ],
+      "設問3(4)": [
+        {
+          "field": "",
+          "answer": "SaaSの送信元IPアドレスによるアクセス制限の設定変更"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。マルチクラウドの可用性。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルチクラウド利用による可用性向上に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー社は、従業員 500 人のシステム開発会社である。エー社では、イアース を積極的に活用して開発業務を行ってきたが、利用している イアース 事業者である ビー社で大規模な障害が発生し、開発業務に多大な影響を受けた。エー社のシステム部では、利用する イアース 事業者をもう 1 社追加してマルチクラウド環境にし、本社を中心にネットワーク環境も含めた可用性向上に取り組むことになり、イーさんを担当者として任命した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現在の エー社のネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 現在の エー社のネットワーク構成、抜粋、エー社本社では、エフダブリュー10 に、ディーエムゼット、192ドット168ドット0ドット0、先頭24ビットがネットワーク部分、の エル2スイッチ11、R10、エル2スイッチ10、エル3スイッチ10 が接続している。ディーエムゼット の エル2スイッチ11 には、コンテンツ ディーエヌエス サーバ、複数台、プロキシサーバA、キャッシュ ディーエヌエス サーバ、複数台、が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "R10 はインターネットに接続し、インターネットの先に サース、複数、がある。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "図1の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エー社は本社と 2 か所の営業所で構成されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ディー社閉域 NW を利用して、本社と 2 か所の営業所を接続している。R11 及び R20 といった エー社と ディー社閉域 NW とを接続するルータは、ディー社からネットワークサービスとして提供されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ディー社閉域 NW と ビー社 イアース は相互接続しており、エー社は ディー社閉域 NW 経由で ビー社 イアース を利用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "エー社ネットワークでは静的経路制御を利用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ビー社からは、ウェブ ブラウザを利用した画面操作によって、イアース 上に仮想ネットワーク、仮想サーバを簡単に構築できる管理コンソールが提供されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エー社のシステム部は、受託した開発業務ごとに開発サーバB を構築し、エー社の担当部門に引き渡している。開発サーバB の運用管理は担当部門で実施する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "システム部は、共用のファイルサーバB を構築し、エー社の全部門に提供している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "エー社の全部門で利用する電子メールやチャット、スケジューラーなどのオフィスアプリケーションソフトウェアはインターネット上の サース を利用している。これらの サース は エイチティーティーピーエス 通信を用いている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "エー社の一部の部門では、担当する業務に応じてインターネット上の サース を独自に契約し、利用している。これらの サース では送信元 アイピー アドレスによってアクセス制限をしているものもある。これらの サース も エイチティーティーピーエス 通信を用いている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "プロキシサーバA は、従業員が利用する PC やサーバからインターネット向けの エイチティーティーピー 通信、エイチティーティーピーエス 通信をそれぞれ中継する。従業員はプロキシサーバとして proxyドットaハイフンshaドットcoドットjp を PC の ウェブ ブラウザやサーバに指定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "エー社は、本社設置の R10 を経由してインターネットに接続している。エフダブリュー10 にはグローバル アイピー アドレスを付与しており、エフダブリュー10 を経由するインターネット宛ての通信は エヌエーピーティー 機能によって アイピー アドレスとポート番号の変換が行われる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.20",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "キャッシュ ディーエヌエス サーバは、PC やサーバからの問合せを受け、ほかの ディーエヌエス サーバへ問い合わせた結果を応答する。キャッシュ ディーエヌエス サーバは複数台設置されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.21",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "コンテンツ ディーエヌエス サーバは、PC やサーバのホスト名などを管理し、PC やサーバなどに関する情報を応答する。コンテンツ ディーエヌエス サーバは複数台設置されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "監視サーバは、アイシーエムピー を利用する死活監視、以下、ピング 監視という、を用いて ディーエムゼット や イアース にあるサーバの監視を行っている。監視サーバで検知された異常はシステム部の担当者に通知され、復旧作業などの必要な対応が行われる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "システム部では、ネットワーク環境の可用性向上の要件を次のとおりまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.24",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "新規に シー社の イアース を契約し、ビー社 イアース と併せたマルチクラウド環境にし、ディー社閉域 NW 経由で利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "エー社本社と ディー社閉域 NW との接続回線を追加し、マルチホーム接続とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "インターネット接続を本社経由から ディー社閉域 NW 経由に切り替える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.27",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "可用性向上後の エー社のネットワーク構成を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.28",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 可用性向上後の エー社のネットワーク構成、抜粋、エー社本社では、エフダブリュー10 に、ディーエムゼット、192ドット168ドット0ドット0、先頭24ビットがネットワーク部分、の エル2スイッチ11、エル2スイッチ10、エル3スイッチ10 が接続している、R10 とプロキシサーバA は無い、ディーエムゼット の エル2スイッチ11 には、コンテンツ ディーエヌエス サーバ、複数台、とキャッシュ ディーエヌエス サーバ、複数台、が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "ビー社と シー社の イアース 利用。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.30",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "シー社からも、ビー社と同様に管理コンソールが提供されている。ビー社 イアース に構築された仮想ネットワーク、仮想サーバと シー社 イアース に構築された仮想ネットワーク、仮想サーバは ディー社閉域 NW を経由して相互に通信できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "イーさんは、ビー社と シー社の イアース 利用方針を次のとおり策定した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.32",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "シー社 イアース にファイルサーバC を新たに構築し、ファイルサーバB と常に同期をとるように設定する。エー社従業員はファイルサーバB 又はファイルサーバC を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.33",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ビー社 イアース にプロキシサーバB を、シー社 イアース にプロキシサーバC を新たに構築し、プロキシサーバA から切り替える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.34",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ビー社 イアース を利用して開発サーバB を、シー社 イアース を利用して開発サーバC を構築し、エー社の担当部門に引き渡す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "プロキシサーバの利用方法の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.36",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "イーさんは、イアース に構築するプロキシサーバB とプロキシサーバC の利用方法を検討した。プロキシサーバの利用方法の案を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.37",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表1 プロキシサーバの利用方法の案。案と概要の表。案1、平常時はプロキシサーバB を利用し、プロキシサーバB に障害が発生した際にはプロキシサーバC を利用するように切り替える。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.38",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "案2、平常時からプロキシサーバB 及びプロキシサーバC を利用し、片方に障害が発生した際には正常稼働しているもう片方を利用するように切り替える。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.39",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "イーさんは、従業員が利用するプロキシサーバを、ディーエヌエス の機能を利用して制御することを考えた。プロキシサーバに障害が発生した際には、ディーエヌエス の機能を利用して切り替える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "プロキシサーバに関する ディーエヌエス ゾーンファイルの記述内容を表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "表2 プロキシサーバに関する ディーエヌエス ゾーンファイルの記述内容。設定ごとの ディーエヌエス ゾーンファイルの記述内容の表。現在の設定、proxyドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット0ドット145、従業員が指定するホスト、proxyaドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット0ドット145、プロキシサーバA のホスト。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "案1の初期設定、proxyドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット1ドット145、従業員が指定するホスト、proxyaドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット0ドット145、プロキシサーバA のホスト、proxybドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット1ドット145、プロキシサーバB のホスト、proxycドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット2ドット145、プロキシサーバC のホスト。案2の初期設定、proxyドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット1ドット145、従業員が指定するホスト、proxyドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット2ドット145、従業員が指定するホスト、proxyaドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット0ドット145、プロキシサーバA のホスト、proxybドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット1ドット145、プロキシサーバB のホスト、proxycドットaハイフンshaドットcoドットjp. IN A 192ドット168ドット2ドット145、プロキシサーバC のホスト。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "注記 切替え期間中の設定を含む。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "イーさんは、プロキシサーバの監視運用について検討した。監視サーバで利用できる丸1、ピング 監視では不十分だと考え、新たに ティーシーピー 監視機能を追加し、プロキシサーバのアプリケーションプロセスが動作するポート番号に ティーシーピー 接続可能か監視することにした。また、監視対象として、従業員がプロキシサーバとして指定するホストに加えて、プロキシサーバA、プロキシサーバB、プロキシサーバC のホストを設定することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.45",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "次に、監視サーバでプロキシサーバB の異常を検知した際に、従業員がプロキシサーバの利用を再開できるようにするための復旧方法として、丸2、ディーエヌエス ゾーンファイルの変更内容を案1、案2それぞれについて検討した。また、丸3、平常時から proxyドットaハイフンshaドットcoドットjp に関するリソースレコードの ティーティーエル の値を小さくすることにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.46",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "これらの検討の結果、プロキシサーバの負荷分散ができること、及びプロキシサーバの有効活用ができることから案2の方が優れていると考え、イーさんは案2を採用することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "さらに、イーさんは、自動でプロキシサーバを切り替えるために、丸4、ディーエヌエス とは異なる方法で従業員が利用するプロキシサーバを切り替える方法も検討した。プロキシサーバを利用する側の環境に依存することから、ディーエヌエス ゾーンファイルの書換えによる切替えと併用することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "マルチホーム接続。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "次に、イーさんは ディー社閉域 NW とのマルチホーム接続について検討した。エー社本社に増設するルータ及び回線は ディー社からネットワークサービスとして提供される。マルチホーム接続の設計について ディー社担当者から説明を受けた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.50",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "ディー社担当者から説明を受けたマルチホーム接続構成を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図3 ディー社担当者から説明を受けたマルチホーム接続構成、抜粋、エー社本社で エフダブリュー10 が エル2スイッチ10 に接続し、エル2スイッチ10 が R11 と R13 に接続している。R11 と R13 は ブイアールアールピー、Virtual Router Redundancy Protocol、を構成し、点線の囲み、R11 と R13 の間は アイビージーピー、internal ビージーピー、で接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "図3の概要は次のとおりである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.53",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "本社と ディー社閉域 NW との間で、新たに R13 と専用線が ディー社からネットワークサービスとして提供される。R11 と R13 とを併せてマルチホーム接続とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.54",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "増設する専用線の契約帯域幅は既設の専用線と同じにし、平常時は既設の専用線を利用し、障害発生時には増設する専用線を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "既存の R11 と R12 は、静的経路制御から ビージーピー による動的経路制御に変更する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.56",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "R11 と R12 との間、R13 と R14 との間は イービージーピー で接続する。丸5、R11 と R13 との間は アイビージーピー で接続し、あわせて nextハイフンhopハイフンself 設定を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "R11 と R13 との間では ブイアールアールピー を利用する。エフダブリュー10 は ブイアールアールピー で定義する仮想 アイピー アドレスをネクストホップとして静的経路設定を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.58",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "ディー社担当者からの説明を受けた イーさんは、ビージーピー について調査した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "アールエフシー 4271 で規定されている ビージーピー は、空欄エー 間の経路交換のために作られたプロトコルで、ティーシーピー ポート 179 番を利用して接続し、経路交換を行う。経路交換を行う隣接のルータを 空欄ビー と呼ぶ。ビージーピー で交換されるメッセージは 4 タイプあり、表3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.60",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "表3 ビージーピー で交換されるメッセージ。タイプ、名称、説明の表。タイプ1 OPEN、ビージーピー 接続開始時に交換する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "自 エーエス 番号、BGPID、バージョンなどの情報を含む。タイプ2 空欄シー、経路情報の交換に利用する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "経路の追加や削除が発生した場合に送信される。タイプ3 NOTIFICATION、エラーを検出した場合に送信される。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "タイプ4 空欄ディー、ビージーピー 接続の確立や ビージーピー 接続の維持のために交換する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.64",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "経路制御は、空欄シー メッセージに含まれる ビージーピー パスアトリビュートの一つである LOCALアンダースコアPREF を利用して行うとの説明を ディー社担当者から受けた。LOCALアンダースコアPREF は、アイビージーピー ピアに対して通知する、外部の エーエス に存在する宛先ネットワークアドレスの優先度を定義する。ビージーピー では、ピアリングで受信した経路情報を ビージーピー テーブルとして構成し、最適経路選択アルゴリズムによって経路情報を一つだけ選択し、ルータの 空欄イー に反映する。LOCALアンダースコアPREF の場合では、最も 空欄エフ 値をもつ経路情報が選択される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.65",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "また、イーさんは、ディー社担当者から静的経路制御から ビージーピー による動的経路制御に構成変更する手順の説明を受けた。この時、丸6、ビージーピー の導入を行った後に ブイアールアールピー の導入を行う必要があるとの説明だった。イーさんが説明を受けた手順を表4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.66",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "表4 イーさんが説明を受けた手順。項番と作業内容の表。項番1、R13 及び R14 を増設する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.67",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "項番2、R13 と増設する専用線とを接続する。R14 と増設する専用線とを接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.68",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "R13 と エル2スイッチ10 とを接続する。項番3、R13 及び R14 のインタフェースに アイピー アドレスを設定する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.69",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "項番4、丸7、増設した機器や回線に故障がないことを確認するために ピング コマンドで試験を行う。この内容に下線丸7、が付いている、項番5、R11からR14 に ビージーピー の設定を追加する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.70",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "ただし、この時点では ビージーピー 接続は確立しない。項番6、全ての ビージーピー 接続を確立させ、送受信する経路情報が正しいことを確認する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.71",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "項番7、丸8、R11 及び R12 の不要になる静的経路制御の経路情報を削除する。この内容に下線丸8、が付いている、項番8、R11 と R13 との間の ブイアールアールピー で利用する新しい仮想 アイピー アドレスを割り当て、ブイアールアールピー を構成する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.72",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "項番9、エフダブリュー10 において ブイアールアールピー で利用する仮想 アイピー アドレスをネクストホップとする静的経路制御の経路情報を設定する。項番10、エフダブリュー10 で不要になる静的経路制御の経路情報を削除する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.73",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "イーさんは、設計どおりにマルチホームによる可用性向上が実現できたかどうかを確認するための障害試験を行うことにし、丸9、想定する障害の発生箇所と内容を障害一覧としてまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.74",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "インターネット接続の切替え。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.75",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "次に、イーさんはインターネット接続を本社経由から ディー社閉域 NW 経由へ切り替えることについて検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.76",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "インターネット接続の切替え期間中の構成を図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.77",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "図4 インターネット接続の切替え期間中の構成、抜粋、エー社本社では、エフダブリュー10 に ディーエムゼット、192ドット168ドット0ドット0、先頭24ビットがネットワーク部分、の エル2スイッチ11、R10、エル2スイッチ10 が接続している。ディーエムゼット の エル2スイッチ11 にはプロキシサーバA が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.78",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "R10 はインターネットに接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.79",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "エフダブリュー40 を使ってインターネット接続する。エフダブリュー40 は ディー社からネットワークサービスとして提供される。エフダブリュー40 には新たにグローバル アイピー アドレスが割り当てられる。エフダブリュー40 を経由するインターネット宛ての通信は エヌエーピーティー 機能によって アイピー アドレスとポート番号の変換が行われる。エー社とインターネットとの通信を、R10 経由から エフダブリュー40 経由になるようにインターネット接続を切り替える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.80",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "イーさんは、設定変更の作業影響による通信断時間を極力短くするために、丸10、エフダブリュー10 の設定変更は ディー社閉域 NW の設定変更とタイミングを合わせて実施する必要があると考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.81",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "イーさんは、丸11、インターネット接続の切替えを行うと一部の部門で業務に影響があると考えた。対策として、全てのインターネット宛ての通信は エフダブリュー40 経由へと切り替えるが、丸12、一定期間、プロキシサーバA からのインターネット宛ての通信だけは既存の R10 経由になるようにする。あわせて、イーさんは、業務に影響がある一部の部門には切替え期間中はプロキシサーバA が利用可能なことを案内するとともに、丸13、恒久対応として設定変更の依頼を事前に行うことにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.82",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "イーさんは、プロキシサーバA のログを定期的に調査し、利用がなくなったことを確認した後に、プロキシサーバA を廃止することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.83",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "イーさんが検討した可用性向上の検討案は承認され、システム部では可用性向上プロジェクトを開始した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.84",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "設問1の1。表2中の案2の初期設定について、負荷分散を目的として一つのドメイン名に対して複数の アイピー アドレスを割り当てる方式名を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.85",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "設問1の2。本文中の下線丸1、について、ピング 監視では不十分な理由を 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.86",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "設問1の3。本文中の下線丸2、について、表2の案1の初期設定を対象に、ドメイン名 proxyドットaハイフンshaドットcoドットjp. の書換え後の アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.87",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "設問1の4。本文中の下線丸3、について、ティーティーエル の値を小さくする目的を 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.88",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "設問1の5。本文中の下線丸4、について、ディーエヌエス とは異なる方法を 20 字以内で答えよ。また、その方法の制限事項を、プロキシサーバを利用する側の環境に着目して 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.89",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "設問2の1。本文中及び表3中の 空欄エー から 空欄エフ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.90",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "設問2の2。本文中の下線丸5、について、nextハイフンhopハイフンself 設定を行うと、アイビージーピー で広告する経路情報のネクストホップの アイピー アドレスには何が設定されるか。15 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.91",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "設問2の3。表3について、ビージーピー ピア間で定期的にやり取りされるメッセージを一つ選び、タイプで答えよ。また、そのメッセージが一定時間受信できなくなるとどのような動作をするか。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.92",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "設問2の4。本文中の下線丸6、について、ビージーピー の導入を行った後に ブイアールアールピー の導入を行うべき理由を、R13 が何らかの理由で ブイアールアールピー マスターになったときの R13 の経路情報の状態を想定し、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.93",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "設問2の5。表4中の下線丸7、について、ピング コマンドの試験で確認すべき内容を 20 字以内で答えよ。また、ピング コマンドの試験で確認すべき送信元と宛先の組合せを二つ挙げ、図3中の機器名で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.94",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "設問2の6。表4中の下線丸8、について、R11 及び R12 では静的経路制御の経路情報を削除することで同じ宛先ネットワークの ビージーピー の経路情報が有効になる。その理由を 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.95",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "設問2の7。本文中の下線丸9、について、想定する障害を六つ挙げ、それぞれの障害発生箇所を答えよ。ただし、R12 と R14 については ディー社で障害試験実施済みとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.96",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "設問3の1。本文中の下線丸10、について、ディー社閉域 NW の設定変更より前に エフダブリュー10 のデフォルトルートの設定変更を行うとどのような状況になるか。25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.97",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "設問3の2。本文中の下線丸11、について、業務に影響が発生する理由を 20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.98",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "設問3の3。本文中の下線丸12、について、エフダブリュー10 にどのようなポリシーベースルーティング設定が必要か。70 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.99",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "設問3の4。本文中の下線丸13、について、どのような設定変更を依頼すればよいか。40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.100",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.101",
+      "role": "reveal",
+      "source_ref": "conditions[58]",
+      "say": "設問1の1の解答例。ディーエヌエスラウンドロビン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.102",
+      "role": "reveal",
+      "source_ref": "conditions[59]",
+      "say": "設問1の2の解答例。プロキシサーバのアプリケーションプロセスが停止した場合に検知できないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.103",
+      "role": "reveal",
+      "source_ref": "conditions[60]",
+      "say": "設問1の3の解答例。192ドット168ドット2ドット145。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.104",
+      "role": "reveal",
+      "source_ref": "conditions[61]",
+      "say": "設問1の4の解答例。キャッシュディーエヌエスサーバがキャッシュを保持する時間を短くするため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.105",
+      "role": "reveal",
+      "source_ref": "conditions[62]",
+      "say": "設問1の5の解答例。方法は、プロキシ自動設定機能を利用する。。制限事項は、対応するPCやサーバでしか利用できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.106",
+      "role": "reason",
+      "source_ref": "conditions[58]",
+      "say": "設問1のポイントは、名前解決と死活監視です。1つの名前に複数のアイピーアドレスを登録すると、接続先を分けられます。名前解決の結果は一時保存されるため、保持時間を短くすると変更が早く届きます。ピングは機器の応答を見ます。プロキシの処理が使えるかは、そのポートも確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.107",
+      "role": "reveal",
+      "source_ref": "conditions[63]",
+      "say": "設問2の1の解答例。空欄エーは、エーエス。空欄ビーは、ピア。空欄シーは、UPDATE。空欄ディーは、KEEPALIVE。空欄イーは、ルーティングテーブル。空欄エフは、大きい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.108",
+      "role": "reveal",
+      "source_ref": "conditions[64]",
+      "say": "設問2の2の解答例。自身のアイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.109",
+      "role": "reveal",
+      "source_ref": "conditions[65]",
+      "say": "設問2の3の解答例。タイプは、4。動作は、ビージーピー接続を切断し、経路情報がクリアされる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.110",
+      "role": "reveal",
+      "source_ref": "conditions[66]",
+      "say": "設問2の4の解答例。ブイアールアールピーマスターになったR13が経路情報を保持していないと受信したパケットを転送できないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.111",
+      "role": "reveal",
+      "source_ref": "conditions[67]",
+      "say": "設問2の5の解答例。確認すべき内容は、パケットロスが発生しないこと。丸1は、送信元 R13、宛先 エフダブリュー10又は送信元 エフダブリュー10、宛先 R13又は送信元 R13、宛先 R11又は送信元 R11、宛先 R13。丸2は、送信元 R13、宛先 R14又は送信元 R14、宛先 R13。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.112",
+      "role": "reveal",
+      "source_ref": "conditions[68]",
+      "say": "設問2の6の解答例。経路情報は、ビージーピーと比較して静的経路制御の方が優先されるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.113",
+      "role": "reveal",
+      "source_ref": "conditions[69]",
+      "say": "設問2の7の解答例。丸1は、R11。丸2は、R13。丸3は、R11とR12とを接続する回線。丸4は、R13とR14とを接続する回線。丸5は、R11とエル2スイッチ10とを接続する回線。丸6は、R13とエル2スイッチ10とを接続する回線。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.114",
+      "role": "reason",
+      "source_ref": "conditions[63]",
+      "say": "設問2のポイントは、経路を保った切替えです。ビージーピーはネットワーク同士で経路を交換します。ブイアールアールピーは予備の機器を入口に切り替えます。入口が動き始めても、宛先までの道を知らなければ転送できません。切替えの検証では、必要な向きで実際に通信を送ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.115",
+      "role": "reveal",
+      "source_ref": "conditions[70]",
+      "say": "設問3の1の解答例。ルーティングのループが発生する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.116",
+      "role": "reveal",
+      "source_ref": "conditions[71]",
+      "say": "設問3の2の解答例。送信元アイピーアドレスが変わるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.117",
+      "role": "reveal",
+      "source_ref": "conditions[72]",
+      "say": "設問3の3の解答例。送信元アイピーアドレスがプロキシサーバAで宛先アイピーアドレスがインターネットであった場合にネクストホップをR10とする設定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.118",
+      "role": "reveal",
+      "source_ref": "conditions[73]",
+      "say": "設問3の4の解答例。サースの送信元アイピーアドレスによるアクセス制限の設定変更。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.119",
+      "role": "reason",
+      "source_ref": "conditions[70]",
+      "say": "設問3のポイントは、外から見える住所です。経路の指定を組み合わせる場合は、同じ場所を回り続けないかを追います。回線を切り替えて外から見える送信元アドレスが変わったら、クラウドの許可リストも合わせて変えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.120",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器、経路、アプリの3段階で通信が続くかを確かめることが、クラウド切替えの基本です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p02.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p03.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p04.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p05.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p06.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p07.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p08.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p09.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p10.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p11.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 現在の A 社のネットワーク構成（抜粋）",
+      "source_note": "A 社本社では，FW10 に，DMZ（192.168.0.0/24）の L2SW11，R10，L2SW10，L3SW10 が接続している。DMZ の L2SW11 には，コンテンツ DNS サーバ（複数台），プロキシサーバA，キャッシュ DNS サーバ（複数台）が接続している。R10 はインターネットに接続し，インターネットの先に SaaS（複数）がある。L2SW10 は R11 に接続し，R11 は D 社閉域 NW の R12 に接続している。L3SW10 の下の内部ネットワークには L2SW12〜L2SW15 があり，L2SW12 には監視サーバと複数の PC が，L2SW15 には複数の PC が接続している。D 社閉域 NW には B 社 IaaS（192.168.1.0/24。開発サーバB（複数），ファイルサーバB）が接続している。また，D 社閉域 NW の R21 に A 社営業所（2 か所）の R20 が接続し，営業所の内部ネットワークでは R20 の下の L2SW20 に複数の PC が接続している。凡例：R：ルータ，FW：ファイアウォール，L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ，D 社閉域 NW：回線事業者である D 社が提供する閉域ネットワークサービス。"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 可用性向上後の A 社のネットワーク構成（抜粋）",
+      "source_note": "A 社本社では，FW10 に，DMZ（192.168.0.0/24）の L2SW11，L2SW10，L3SW10 が接続している（R10 とプロキシサーバA は無い）。DMZ の L2SW11 には，コンテンツ DNS サーバ（複数台）とキャッシュ DNS サーバ（複数台）が接続している。L2SW10 は R11 と R13 の2台に接続し，R11 は D 社閉域 NW の R12 に，R13 は D 社閉域 NW の R14 に接続している。L3SW10 の下の内部ネットワークは図1と同じ（L2SW12〜L2SW15，監視サーバ，PC）。D 社閉域 NW には FW40 があり，FW40 がインターネットに接続し，インターネットの先に SaaS（複数）がある。D 社閉域 NW には B 社 IaaS（192.168.1.0/24。開発サーバB（複数），ファイルサーバB，プロキシサーバB）と C 社 IaaS（192.168.2.0/24。開発サーバC（複数），ファイルサーバC，プロキシサーバC）が接続している。A 社営業所（2 か所）は図1と同じく R21 に R20 で接続し，L2SW20 の下に PC がある。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 プロキシサーバの利用方法の案",
+      "source_note": "案と概要の表。案1：平常時はプロキシサーバB を利用し，プロキシサーバB に障害が発生した際にはプロキシサーバC を利用するように切り替える。案2：平常時からプロキシサーバB 及びプロキシサーバC を利用し，片方に障害が発生した際には正常稼働しているもう片方を利用するように切り替える。"
+    },
+    {
+      "id": "figure4",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 プロキシサーバに関する DNS ゾーンファイルの記述内容",
+      "source_note": "設定ごとの DNS ゾーンファイルの記述内容の表。現在の設定：proxy.a-sha.co.jp. IN A 192.168.0.145 ; 従業員が指定するホスト，proxya.a-sha.co.jp. IN A 192.168.0.145 ; プロキシサーバA のホスト。案1の初期設定：proxy.a-sha.co.jp. IN A 192.168.1.145 ; 従業員が指定するホスト，proxya.a-sha.co.jp. IN A 192.168.0.145 ; プロキシサーバA のホスト，proxyb.a-sha.co.jp. IN A 192.168.1.145 ; プロキシサーバB のホスト，proxyc.a-sha.co.jp. IN A 192.168.2.145 ; プロキシサーバC のホスト。案2の初期設定：proxy.a-sha.co.jp. IN A 192.168.1.145 ; 従業員が指定するホスト，proxy.a-sha.co.jp. IN A 192.168.2.145 ; 従業員が指定するホスト，proxya.a-sha.co.jp. IN A 192.168.0.145 ; プロキシサーバA のホスト，proxyb.a-sha.co.jp. IN A 192.168.1.145 ; プロキシサーバB のホスト，proxyc.a-sha.co.jp. IN A 192.168.2.145 ; プロキシサーバC のホスト。注記 切替え期間中の設定を含む。"
+    },
+    {
+      "id": "figure5",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 D 社担当者から説明を受けたマルチホーム接続構成（抜粋）",
+      "source_note": "A 社本社で FW10 が L2SW10 に接続し，L2SW10 が R11 と R13 に接続している。R11 と R13 は VRRP（Virtual Router Redundancy Protocol）を構成し（点線の囲み），R11 と R13 の間は iBGP（internal BGP）で接続している。R11 は D 社閉域 NW の R12 と，R13 は D 社閉域 NW の R14 と，それぞれ eBGP（external BGP）で接続している。凡例：両方向の矢印は BGP（Border Gateway Protocol）接続，点線の囲みは VRRP。注記 網掛け部分（R13，R14）は，追加する機器を示す。"
+    },
+    {
+      "id": "figure6",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表3 BGP で交換されるメッセージ",
+      "source_note": "タイプ，名称，説明の表。タイプ1 OPEN：BGP 接続開始時に交換する。自 AS 番号，BGPID，バージョンなどの情報を含む。タイプ2 ［ c ］：経路情報の交換に利用する。経路の追加や削除が発生した場合に送信される。タイプ3 NOTIFICATION：エラーを検出した場合に送信される。タイプ4 ［ d ］：BGP 接続の確立や BGP 接続の維持のために交換する。"
+    },
+    {
+      "id": "figure7",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表4 E さんが説明を受けた手順",
+      "source_note": "項番と作業内容の表。項番1：R13 及び R14 を増設する。項番2：R13 と増設する専用線とを接続する。R14 と増設する専用線とを接続する。R13 と L2SW10 とを接続する。項番3：R13 及び R14 のインタフェースに IP アドレスを設定する。項番4：⑦増設した機器や回線に故障がないことを確認するために ping コマンドで試験を行う。（この内容に下線⑦が付いている）項番5：R11〜R14 に BGP の設定を追加する。ただし，この時点では BGP 接続は確立しない。項番6：全ての BGP 接続を確立させ，送受信する経路情報が正しいことを確認する。項番7：⑧R11 及び R12 の不要になる静的経路制御の経路情報を削除する。（この内容に下線⑧が付いている）項番8：R11 と R13 との間の VRRP で利用する新しい仮想 IP アドレスを割り当て，VRRP を構成する。項番9：FW10 において VRRP で利用する仮想 IP アドレスをネクストホップとする静的経路制御の経路情報を設定する。項番10：FW10 で不要になる静的経路制御の経路情報を削除する。"
+    },
+    {
+      "id": "figure8",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図4 インターネット接続の切替え期間中の構成（抜粋）",
+      "source_note": "A 社本社では，FW10 に DMZ（192.168.0.0/24）の L2SW11，R10，L2SW10 が接続している。DMZ の L2SW11 にはプロキシサーバA が接続している。R10 はインターネットに接続している。プロキシサーバA，プロキシサーバA と L2SW11 との間，R10，R10 と FW10 との間，R10 とインターネットとの間は点線で描かれており，インターネット接続の切替え期間中だけ利用する。L2SW10 は R11 と R13 に接続し，R11 は D 社閉域 NW の R12 に，R13 は D 社閉域 NW の R14 に接続している。D 社閉域 NW の FW40 がインターネットに接続し，インターネットの先に SaaS（複数）がある。D 社閉域 NW には B 社 IaaS（192.168.1.0/24。プロキシサーバB）と C 社 IaaS（192.168.2.0/24。プロキシサーバC）が接続している。凡例：点線はインターネット接続の切替え期間中だけ利用する。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.106",
+      "kind": "table",
+      "title": "名前解決と死活監視",
+      "rows": [
+        [
+          "設問1",
+          "名前解決と死活監視"
+        ],
+        [
+          "設問1(1)",
+          "DNSラウンドロビン"
+        ],
+        [
+          "設問1(3)",
+          "192.168.2.145"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.114",
+      "kind": "table",
+      "title": "経路を保った切替え",
+      "rows": [
+        [
+          "設問2",
+          "経路を保った切替え"
+        ],
+        [
+          "設問2(2)",
+          "自身のIPアドレス"
+        ],
+        [
+          "設問2(3)",
+          "4、BGP接続を切断し，経路情報がクリアされる。"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.119",
+      "kind": "table",
+      "title": "外から見える住所",
+      "rows": [
+        [
+          "設問3",
+          "外から見える住所"
+        ],
+        [
+          "設問3(1)",
+          "ルーティングのループが発生する。"
+        ],
+        [
+          "設問3(2)",
+          "送信元IPアドレスが変わるから"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_ans.pdf"
+    }
+  ]
+}

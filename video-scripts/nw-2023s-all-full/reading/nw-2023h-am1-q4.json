@@ -1,0 +1,214 @@
+{
+  "question_id": "nw-2023h-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 4,
+    "prompt": "動作周波数 1.25GHz のシングルコアCPUが1秒間に10億回の命令を実行するとき,このCPUの平均CPI (Cycles Per Instruction) として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.8"
+      },
+      {
+        "label_official": "イ",
+        "text": "1.25"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2.5"
+      },
+      {
+        "label_official": "エ",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "シーピーユーの平均シーピーアイを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。CPUの平均CPI。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "動作周波数 1.25ギガヘルツ のシングルコアシーピーユーが1秒間に10億回の命令を実行するとき、このシーピーユーの平均シーピーアイ、Cycles Per Instruction、として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。0.8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。1.25。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。2.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。10。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シーピーユーの平均シーピーアイを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1.25。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、1.25、という内容でした。条件は、動作周波数1.25ギガヘルツで、実行速度が1秒に10億命令です。ギガは10億なので、1秒に刻むクロックは12.5億回です。シーピーアイは、1命令に平均何回のクロックを使うかです。12.5億を10億で割って1.25です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "12.5億を10億で割って1.25です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "1.25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4.09",
+      "kind": "calc",
+      "title": "CPUの平均CPI",
+      "rows": [
+        [
+          "1秒のクロック数",
+          "1.25 GHz ＝ 12.5億回/秒"
+        ],
+        [
+          "1命令当たり",
+          "12.5億 ÷ 10億 ＝ 1.25回/命令"
+        ]
+      ],
+      "pinned_numbers": [
+        "動作周波数1.25 GHz",
+        "1秒に10億命令"
+      ],
+      "progressive": true
+    }
+  ]
+}

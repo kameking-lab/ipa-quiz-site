@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2023h-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 22,
+    "prompt": "メモリインタリーブの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "外部記憶装置を利用して,主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "主記憶と入出力装置との間でCPUを介さずにデータ転送を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "主記憶を複数のバンクに分けて、CPUからのアクセス要求を並列的に処理できるようにする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "主記憶のアクセス方式について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。主記憶のアクセス方式。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メモリインタリーブの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。主記憶と入出力装置との間でシーピーユーを介さずにデータ転送を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。主記憶を複数のバンクに分けて、シーピーユーからのアクセス要求を並列的に処理できるようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "主記憶のアクセス方式について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。主記憶を複数のバンクに分けて、シーピーユーからのアクセス要求を並列的に処理できるようにする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、主記憶を複数のバンクに分けて、シーピーユーからのアクセス要求を並列的に処理できるようにする、という内容でした。正しいです。主記憶を複数のバンクに分け、各バンクへのアクセスを重ねて処理します。一つのバンクの完了を待つ間にも別のバンクを使い、全体の処理能力を高められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする、という内容でした。誤りです。外部記憶を使って物理容量より大きな空間を提供するのは仮想記憶です。インタリーブは容量の拡張でなく、複数のバンクへのアクセスを重ねて性能を高めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う、という内容でした。誤りです。主記憶とディスクの間にバッファを置く説明です。メモリインタリーブは主記憶自体を複数バンクに分け、別のバンクのアクセスを並行して処理する仕組みです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、主記憶と入出力装置との間でシーピーユーを介さずにデータ転送を行う、という内容でした。誤りです。シーピーユーを介さず主記憶と入出力装置で転送するのはDMAです。インタリーブは転送の担当でなく、主記憶を複数バンクにしてアクセスを重ねる技術です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インタリーブは主記憶自身のバンク構成を利用する点が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "外部記憶装置を利用して,主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "主記憶と入出力装置との間でCPUを介さずにデータ転送を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "主記憶を複数のバンクに分けて、CPUからのアクセス要求を並列的に処理できるようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    }
+  ]
+}

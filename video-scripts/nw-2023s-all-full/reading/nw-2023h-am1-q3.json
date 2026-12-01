@@ -1,0 +1,214 @@
+{
+  "question_id": "nw-2023h-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 3,
+    "prompt": "配列に格納されたデータ 2, 3, 5, 4, 1に対して、クイックソートを用いて昇順に並べ替える。2回目の分割が終わった状態はどれか。ここで、分割は基準値より小さい値と大きい値のグループに分けるものとする。また、分割のたびに基準値はグループ内の配列の左端の値とし、グループ内の配列の値の順番は元の配列と同じとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1, 2, 3, 5, 4"
+      },
+      {
+        "label_official": "イ",
+        "text": "1, 2, 5, 4, 3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2, 3, 1, 4, 5"
+      },
+      {
+        "label_official": "エ",
+        "text": "2, 3, 4, 5, 1"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "クイックソートについて該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。クイックソート。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "配列に格納されたデータ 2、3、5、4、1に対して、クイックソートを用いて昇順に並べ替える。2回目の分割が終わった状態はどれか。ここで、分割は基準値より小さい値と大きい値のグループに分けるものとする。また、分割のたびに基準値はグループ内の配列の左端の値とし、グループ内の配列の値の順番は元の配列と同じとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。1、2、3、5、4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。1、2、5、4、3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。2、3、1、4、5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。2、3、4、5、1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クイックソートについて該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。1、2、3、5、4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、1、2、3、5、4、という内容でした。最初の基準値は左端の2です。小さい値は1、大きい値は元の順に3、5、4です。1回目は1、2、3、5、4になります。大きい側の基準値は3です。5と4はどちらも3より大きく、順番は変えません。2回目も1、2、3、5、4です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分割で決めるのは基準値の左右です。各グループの中では、次に分割するまで元の順番を保ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "1, 2, 3, 5, 4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "1, 2, 5, 4, 3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2, 3, 1, 4, 5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2, 3, 4, 5, 1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.09",
+      "kind": "steps",
+      "title": "クイックソート",
+      "rows": [
+        [
+          "開始",
+          "2、3、5、4、1"
+        ],
+        [
+          "基準値2",
+          "1｜2｜3、5、4"
+        ],
+        [
+          "基準値3",
+          "1、2｜3｜5、4"
+        ]
+      ]
+    }
+  ]
+}

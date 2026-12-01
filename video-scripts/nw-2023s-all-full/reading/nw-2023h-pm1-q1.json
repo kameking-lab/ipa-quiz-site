@@ -1,0 +1,1224 @@
+{
+  "question_id": "nw-2023h-pm1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_qs.pdf#page=2",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_ans.pdf#page=1"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "Web システムの更改に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "G 社は，一般消費者向け商品を取り扱う流通業者である。インターネットを介して消費者へ商品を販売する EC サイトを運営している。G 社の EC サイトは，G 社データセンターに Web システムとして構築されているが，システム利用者の増加に伴って負荷が高くなってきていることや，機器の老朽化などによって，Web システムの更改をすることになった。",
+      "〔現行のシステム構成〕",
+      "G 社のシステム構成を図1に示す。",
+      "Web システムは DMZ に置かれた Web サーバ，DNS サーバ及びサーバセグメントに置かれた AP サーバから構成される。",
+      "EC サイトのコンテンツは，あらかじめ用意された静的コンテンツと，利用者からの要求を受けてアプリケーションプログラムで生成する動的コンテンツがある。",
+      "Web サーバでは HTTP サーバが稼働しており，静的コンテンツは Web サーバから直接配信される。一方，AP サーバの動的コンテンツは，Web サーバで中継して配信される。この中継処理の仕組みを ［a］ プロキシと呼ぶ。",
+      "DMZ の DNS サーバは，G 社のサービス公開用ドメインに対する ［b］ DNS サーバであると同時に，サーバセグメントのサーバがインターネットにアクセスするときの名前解決要求に応答する ［c］ DNS サーバである。",
+      "〔G 社 Web システム構成見直しの方針と実施内容〕",
+      "G 社は，Web システムの更改に伴うシステム構成の変更について次の方針を立て，担当者として情報システム部の H さんを任命した。",
+      "Web システムの一部のサーバを J 社が提供するクラウドサービスに移行する。",
+      "通信の効率化のため，一部に HTTP/2 プロトコルを導入する。",
+      "H さんは，システム構成変更の内容を次のように考えた。",
+      "DMZ の Web サーバで行っていた処理を J 社クラウドサービス上の仮想サーバで行うよう構成を変更する。また，この仮想サーバは複数台で負荷分散構成にする。",
+      "重要なデータが格納されている AP サーバは，現構成のまま G 社データセンターに残す。",
+      "J 社の負荷分散サービス（以下，仮想 LB という）を導入する。仮想 LB は，HTTP リクエストに対する負荷分散機能をもち，HTTP/1.1 プロトコルと HTTP/2 プロトコルに対応している。",
+      "Web ブラウザからのリクエストを受信した仮想 LB は，リクエストの URL に応じて AP サーバ又は Web サーバに振り分ける。",
+      "Web ブラウザと仮想 LB との間の通信を HTTP/2 とし，仮想 LB と AP サーバ及び Web サーバとの間の通信を HTTP/1.1 とする。",
+      "H さんが考えた Web ブラウザからサーバへのリクエストを図2に示す。",
+      "H さんは，次に HTTP/2 プロトコルについて調査を行った。",
+      "〔HTTP/2 の概要と特徴〕",
+      "HTTP/2 は，HTTP/1.1 との互換性を保ちながら主に通信の効率化を目的とした拡張が行われている。H さんが注目した HTTP/2 の主な特徴を次に示す。",
+      "通信の多重化：HTTP/1.1 には，同一の TCP コネクション内で通信を多重化する方式として HTTP パイプラインがあるが，HTTP/2 では，TCP コネクション内で複数のリクエストとレスポンスのやり取りを ［d］ と呼ばれる仮想的な通信路で多重化している。①HTTP パイプラインは，複数のリクエストが送られた場合にサーバが返すべきレスポンスの順序に制約があるが，HTTP/2 ではその制約がない。",
+      "ヘッダー圧縮：HPACK と呼ばれるアルゴリズムによって，HTTP ヘッダー情報がバイナリフォーマットに圧縮されている。ヘッダーフィールドには，［e］，:scheme，:path といった必須フィールドがある。",
+      "フロー制御：［d］ ごとのフロー制御によって，一つの ［d］ がリソースを占有してしまうことを防止する。",
+      "互換性：HTTP/2 は，HTTP/1.1 と互換性が保たれるように設計されている。一般的に HTTP/2 は，HTTP/1.1 と同じく“https://”の URI スキームが用いられる。そのため，通信開始処理において ［f］ プロトコルの拡張の一つである②ALPN（Application-Layer Protocol Negotiation）を利用する。",
+      "〔HTTP/2 における通信開始処理〕",
+      "HTTP/2 では，通信方法として，h2 という識別子で示される方式が定義されている。その方式の特徴を次に示す。",
+      "TLS を用いた暗号化コネクション上で HTTP/2 通信を行う方式である。",
+      "TLS のバージョンとして 1.2 以上が必要である。",
+      "HTTP/2 の通信を開始するときに，ALPN を用いて③クライアントとサーバとの間でネゴシエーションを行う。",
+      "H さんが理解した h2 の通信シーケンスを図3に示す。",
+      "このシーケンスによって，上位プロトコルが HTTP/2 であることが決定される。",
+      "〔新 Web システム構成〕",
+      "H さんは新たな Web システムの構成を考えた。H さんが考えた新 Web システム構成を図4に示す。",
+      "図4の新 Web システム構成に関する H さんの考えを次に示す。",
+      "J 社クラウドの VPC サービスを用いて，G 社用 VPC を確保する。G 社用 VPC セグメントでは IP アドレスとして，172.21.10.0/24 を用いる。",
+      "G 社用 VPC セグメントの仮想ルータと G 社データセンターの L3SW との間を，J 社が提供する専用線接続サービスを利用して接続する。専用線接続の IP アドレスとして，172.21.11.0/24 を用い，L3SW の IP アドレスを 172.21.11.1 とし，仮想ルータの IP アドレスを 172.21.11.2 とする。",
+      "G 社データセンターと J 社クラウドとの間で通信できるように，L3SW 及び仮想ルータに表1の静的経路を設定する。",
+      "G 社用 VPC セグメント中に，仮想サーバを複数起動し，Web サーバとする。",
+      "G 社用 VPC セグメントの Web サーバは静的コンテンツを配信する。",
+      "G 社データセンターのサーバセグメントの AP サーバは動的コンテンツを配信する。",
+      "Web サーバ及び AP サーバは，これまでと同様に G 社データセンターの DMZ の DNS サーバを利用して名前解決を行う。",
+      "H さんは，J 社クラウドの仮想 LB の仕様について調べたところ，表2に示す動作モードがあることが分かった。",
+      "④H さんは，今回のシステム構成の変更内容を考慮して仮想 LB で設定すべき動作モードを決めた。",
+      "H さんは，ここまでの検討内容を情報システム部長へ報告し，承認を得た。",
+      "設問1。本文中及び図3中の ［a］ 〜 ［f］ に入れる適切な字句を答えよ。",
+      "設問2(1)。本文中の下線①について，複数のリクエストを受けたサーバは，それぞれのリクエストに対するレスポンスをどのような順序で返さなければならないか。35 字以内で答えよ。",
+      "設問2(2)。本文中の下線②について，ALPN を必要とする目的は何か。30 字以内で答えよ。",
+      "設問3(1)。本文中の下線③について，h2 のネゴシエーションが含まれるシーケンス部分を，図3中の (a)〜(i) の記号で全て答えよ。",
+      "設問3(2)。本文中の下線③について，ネゴシエーションでクライアントから送られる情報は何か。35 字以内で答えよ。",
+      "設問4(1)。表1中の ［ ア ］ 〜 ［ ウ ］ に入れる適切な IP アドレスを答えよ。",
+      "設問4(2)。本文中の下線④について，H さんが決めた動作モードを答えよ。また，その理由を“HTTP/2”という字句を用いて 35 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1",
+        "prompt": "本文中及び図3中の ［a］ 〜 ［f］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線①について，複数のリクエストを受けたサーバは，それぞれのリクエストに対するレスポンスをどのような順序で返さなければならないか。35 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，ALPN を必要とする目的は何か。30 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線③について，h2 のネゴシエーションが含まれるシーケンス部分を，図3中の (a)〜(i) の記号で全て答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線③について，ネゴシエーションでクライアントから送られる情報は何か。35 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "表1中の ［ ア ］ 〜 ［ ウ ］ に入れる適切な IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の下線④について，H さんが決めた動作モードを答えよ。また，その理由を“HTTP/2”という字句を用いて 35 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "設問１     a リバース\n              b 権威\n              c キャッシュ\n              d ストリーム\n              e  :method\n              f  TLS\n 設問２(1) リクエストを受けたのと同じ順序でレスポンスを返す必要がある。\n         (2) 通信開始時にTCP の上位のプロトコルを決定するため\n 設問３(1) (d)，(e)\n         (2) クライアントが利用可能なアプリケーション層のプロトコル\n 設問４(1) ア  172.21.10.0/24\n       イ  172.21.11.2\n       ウ  172.21.11.1\n         (2) 動作モード アプリケーションモード\n      理由        HTTP/2 リクエストをHTTP/1.1 に変換して負荷分散するから",
+    "official_answer_examples": {
+      "設問1": [
+        {
+          "field": "a",
+          "answer": "リバース"
+        },
+        {
+          "field": "b",
+          "answer": "権威"
+        },
+        {
+          "field": "c",
+          "answer": "キャッシュ"
+        },
+        {
+          "field": "d",
+          "answer": "ストリーム"
+        },
+        {
+          "field": "e",
+          "answer": ":method"
+        },
+        {
+          "field": "f",
+          "answer": "TLS"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "リクエストを受けたのと同じ順序でレスポンスを返す必要がある。"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "通信開始時にTCPの上位のプロトコルを決定するため"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "(d)，(e)"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "クライアントが利用可能なアプリケーション層のプロトコル"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "ア",
+          "answer": "172.21.10.0/24"
+        },
+        {
+          "field": "イ",
+          "answer": "172.21.11.2"
+        },
+        {
+          "field": "ウ",
+          "answer": "172.21.11.1"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "動作モード",
+          "answer": "アプリケーションモード"
+        },
+        {
+          "field": "理由",
+          "answer": "HTTP/2リクエストをHTTP/1.1に変換して負荷分散するから"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ウェブシステムの更改。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウェブ システムの更改に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ジー社は、一般消費者向け商品を取り扱う流通業者である。インターネットを介して消費者へ商品を販売する EC サイトを運営している。ジー社の EC サイトは、ジー社データセンターに ウェブ システムとして構築されているが、システム利用者の増加に伴って負荷が高くなってきていることや、機器の老朽化などによって、ウェブ システムの更改をすることになった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現行のシステム構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ジー社のシステム構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ジー社のシステム構成、抜粋、インターネットの下に ジー社データセンターの枠がある。インターネットはルータに接続し、ルータは エフダブリュー に接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エフダブリュー の下に エル3スイッチ があり、エル3スイッチ はサーバセグメント、破線の枠、の エル2スイッチ に接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ウェブ システムは ディーエムゼット に置かれた ウェブ サーバ、ディーエヌエス サーバ及びサーバセグメントに置かれた AP サーバから構成される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "EC サイトのコンテンツは、あらかじめ用意された静的コンテンツと、利用者からの要求を受けてアプリケーションプログラムで生成する動的コンテンツがある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ウェブ サーバでは エイチティーティーピー サーバが稼働しており、静的コンテンツは ウェブ サーバから直接配信される。一方、AP サーバの動的コンテンツは、ウェブ サーバで中継して配信される。この中継処理の仕組みを 空欄エー プロキシと呼ぶ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "ディーエムゼット の ディーエヌエス サーバは、ジー社のサービス公開用ドメインに対する 空欄ビー ディーエヌエス サーバであると同時に、サーバセグメントのサーバがインターネットにアクセスするときの名前解決要求に応答する 空欄シー ディーエヌエス サーバである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ジー社 ウェブ システム構成見直しの方針と実施内容。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ジー社は、ウェブ システムの更改に伴うシステム構成の変更について次の方針を立て、担当者として情報システム部の エイチさんを任命した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ウェブ システムの一部のサーバを ジェー社が提供するクラウドサービスに移行する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "通信の効率化のため、一部に エイチティーティーピー割る2 プロトコルを導入する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "エイチさんは、システム構成変更の内容を次のように考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ディーエムゼット の ウェブ サーバで行っていた処理を ジェー社クラウドサービス上の仮想サーバで行うよう構成を変更する。また、この仮想サーバは複数台で負荷分散構成にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "重要なデータが格納されている AP サーバは、現構成のまま ジー社データセンターに残す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.20",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ジェー社の負荷分散サービス、以下、仮想 エルビー という、を導入する。仮想 エルビー は、エイチティーティーピー リクエストに対する負荷分散機能をもち、エイチティーティーピー割る1.1 プロトコルと エイチティーティーピー割る2 プロトコルに対応している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.21",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ウェブ ブラウザからのリクエストを受信した仮想 エルビー は、リクエストの ユーアールエル に応じて AP サーバ又は ウェブ サーバに振り分ける。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "ウェブ ブラウザと仮想 エルビー との間の通信を エイチティーティーピー割る2 とし、仮想 エルビー と AP サーバ及び ウェブ サーバとの間の通信を エイチティーティーピー割る1.1 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "エイチさんが考えた ウェブ ブラウザからサーバへのリクエストを図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.24",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 ウェブ ブラウザからサーバへのリクエスト。左が変更前、右が変更後。変更前、ウェブ ブラウザから ウェブ サーバ、静的コンテンツ、へ エイチティーティーピー割る1.1 でリクエストし、ウェブ サーバから AP サーバ、動的コンテンツ、へ エイチティーティーピー割る1.1 でリクエストする。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "変更後、ウェブ ブラウザから仮想 エルビー へ エイチティーティーピー割る2 でリクエストし、仮想 エルビー から ウェブ サーバ、静的コンテンツ、へ エイチティーティーピー割る1.1、仮想 エルビー から AP サーバ、動的コンテンツ、へ エイチティーティーピー割る1.1 でリクエストする。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "エイチさんは、次に エイチティーティーピー割る2 プロトコルについて調査を行った。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.27",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "エイチティーティーピー割る2 の概要と特徴。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.28",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "エイチティーティーピー割る2 は、エイチティーティーピー割る1.1 との互換性を保ちながら主に通信の効率化を目的とした拡張が行われている。エイチさんが注目した エイチティーティーピー割る2 の主な特徴を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "通信の多重化、エイチティーティーピー割る1.1 には、同一の ティーシーピー コネクション内で通信を多重化する方式として エイチティーティーピー パイプラインがあるが、エイチティーティーピー割る2 では、ティーシーピー コネクション内で複数のリクエストとレスポンスのやり取りを 空欄ディー と呼ばれる仮想的な通信路で多重化している。丸1、エイチティーティーピー パイプラインは、複数のリクエストが送られた場合にサーバが返すべきレスポンスの順序に制約があるが、エイチティーティーピー割る2 ではその制約がない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.30",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "ヘッダー圧縮、HPACK と呼ばれるアルゴリズムによって、エイチティーティーピー ヘッダー情報がバイナリフォーマットに圧縮されている。ヘッダーフィールドには、空欄イー、scheme、path といった必須フィールドがある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "フロー制御、空欄ディー ごとのフロー制御によって、一つの 空欄ディー がリソースを占有してしまうことを防止する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.32",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "互換性、エイチティーティーピー割る2 は、エイチティーティーピー割る1.1 と互換性が保たれるように設計されている。一般的に エイチティーティーピー割る2 は、エイチティーティーピー割る1.1 と同じくエイチティーティーピーエス、コロン、スラッシュ2つ、の URI スキームが用いられる。そのため、通信開始処理において 空欄エフ プロトコルの拡張の一つである丸2、ALPN、ApplicationハイフンLayer Protocol Negotiation、を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.33",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "エイチティーティーピー割る2 における通信開始処理。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.34",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "エイチティーティーピー割る2 では、通信方法として、h2 という識別子で示される方式が定義されている。その方式の特徴を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ティーエルエス を用いた暗号化コネクション上で エイチティーティーピー割る2 通信を行う方式である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.36",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "ティーエルエス のバージョンとして 1.2 以上が必要である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.37",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "エイチティーティーピー割る2 の通信を開始するときに、ALPN を用いて丸3、クライアントとサーバとの間でネゴシエーションを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.38",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "エイチさんが理解した h2 の通信シーケンスを図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.39",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図3 h2 の通信シーケンス、抜粋、左にクライアント、右にサーバの縦線がある。上から順に、a、Syn、クライアントから、次に、サーバ、b、Syn割るAck、サーバから、次に、クライアント、c、Ack、クライアントから、次に、サーバ、の3つをティーシーピー3ウェイハンドシェイクとまとめている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "続いて、d、ClientHello、クライアントから、次に、サーバ、e、ServerHello、サーバから、次に、クライアント、省略、をティーエルエスセッション開始とまとめている。その下の破線の枠がエイチティーティーピー割る2 通信で、その中に、空欄空欄ディー ID、1 として、f、エイチティーティーピーリクエスト、クライアントから、次に、サーバ、と、g、エイチティーティーピーレスポンス、サーバから、次に、クライアント、を破線で囲み、次に空欄空欄ディー ID、3 として、h、エイチティーティーピーリクエスト、クライアントから、次に、サーバ、と、i、エイチティーティーピーレスポンス、サーバから、次に、クライアント、を破線で囲んでいる。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "その後も、省略、と続く。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "このシーケンスによって、上位プロトコルが エイチティーティーピー割る2 であることが決定される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "新 ウェブ システム構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "エイチさんは新たな ウェブ システムの構成を考えた。エイチさんが考えた新 ウェブ システム構成を図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.45",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図4 新 ウェブ システム構成、抜粋、インターネットは、ジェー社クラウドの仮想 エルビー と、ジー社データセンターのルータに接続する。ジェー社クラウドの枠の中に ジー社用 VPC セグメント、破線の枠、があり、仮想 エルビー はそのセグメントに接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.46",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ジー社用 VPC セグメントには ウェブ サーバ、複数台、で省略、と仮想ルータが接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "図4の新 ウェブ システム構成に関する エイチさんの考えを次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ジェー社クラウドの VPC サービスを用いて、ジー社用 VPC を確保する。ジー社用 VPC セグメントでは アイピー アドレスとして、172ドット21ドット10ドット0、先頭24ビットがネットワーク部分 を用いる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "ジー社用 VPC セグメントの仮想ルータと ジー社データセンターの エル3スイッチ との間を、ジェー社が提供する専用線接続サービスを利用して接続する。専用線接続の アイピー アドレスとして、172ドット21ドット11ドット0、先頭24ビットがネットワーク部分 を用い、エル3スイッチ の アイピー アドレスを 172ドット21ドット11ドット1 とし、仮想ルータの アイピー アドレスを 172ドット21ドット11ドット2 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.50",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "ジー社データセンターと ジェー社クラウドとの間で通信できるように、エル3スイッチ 及び仮想ルータに表1の静的経路を設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "表1 静的経路設定。列は、機器、宛先ネットワーク、ネクストホップ。エル3スイッチ、宛先ネットワークは空欄空欄ア、ネクストホップは空欄空欄イ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "仮想ルータ、宛先ネットワークは 0ドット0ドット0ドット0、先頭0ビットがネットワーク部分、ネクストホップは空欄空欄ウ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.53",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "ジー社用 VPC セグメント中に、仮想サーバを複数起動し、ウェブ サーバとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.54",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "ジー社用 VPC セグメントの ウェブ サーバは静的コンテンツを配信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "ジー社データセンターのサーバセグメントの AP サーバは動的コンテンツを配信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.56",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "ウェブ サーバ及び AP サーバは、これまでと同様に ジー社データセンターの ディーエムゼット の ディーエヌエス サーバを利用して名前解決を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "エイチさんは、ジェー社クラウドの仮想 エルビー の仕様について調べたところ、表2に示す動作モードがあることが分かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.58",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "表2 仮想 エルビー の動作モード。列は、動作モード、説明。アプリケーションモード、レイヤー7で動作して負荷分散処理を行う。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "ネットワークモード、レイヤー4で動作して負荷分散処理を行う。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.60",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "丸4、エイチさんは、今回のシステム構成の変更内容を考慮して仮想 エルビー で設定すべき動作モードを決めた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "エイチさんは、ここまでの検討内容を情報システム部長へ報告し、承認を得た。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "設問1。本文中及び図3中の 空欄エー から 空欄エフ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "設問2の1。本文中の下線丸1、について、複数のリクエストを受けたサーバは、それぞれのリクエストに対するレスポンスをどのような順序で返さなければならないか。35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.64",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "設問2の2。本文中の下線丸2、について、ALPN を必要とする目的は何か。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.65",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "設問3の1。本文中の下線丸3、について、h2 のネゴシエーションが含まれるシーケンス部分を、図3中の、a、から、i、の記号で全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.66",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "設問3の2。本文中の下線丸3、について、ネゴシエーションでクライアントから送られる情報は何か。35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.67",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "設問4の1。表1中の 空欄ア から 空欄ウ に入れる適切な アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.68",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "設問4の2。本文中の下線丸4、について、エイチさんが決めた動作モードを答えよ。また、その理由をエイチティーティーピー割る2という字句を用いて 35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.69",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.70",
+      "role": "reveal",
+      "source_ref": "conditions[45]",
+      "say": "設問1の解答例。空欄エーは、リバース。空欄ビーは、権威。空欄シーは、キャッシュ。空欄ディーは、ストリーム。空欄イーは、method。空欄エフは、ティーエルエス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.71",
+      "role": "reason",
+      "source_ref": "conditions[45]",
+      "say": "設問1のポイントは、役割の違いです。リバースプロキシは利用者とサーバの間の窓口です。権威ディーエヌエスは自分の担当範囲の情報を答えます。キャッシュは、その答えを一時的に記憶します。ストリームは、1つの接続内で区別される通信の流れです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.72",
+      "role": "reveal",
+      "source_ref": "conditions[46]",
+      "say": "設問2の1の解答例。リクエストを受けたのと同じ順序でレスポンスを返す必要がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.73",
+      "role": "reveal",
+      "source_ref": "conditions[47]",
+      "say": "設問2の2の解答例。通信開始時にティーシーピーの上位のプロトコルを決定するため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.74",
+      "role": "reason",
+      "source_ref": "conditions[46]",
+      "say": "設問2のポイントは、応答と接続の順序です。エイチティーティーピー1.1では、まとめてリクエストを送っても、応答は受信順に返します。2では、別々のストリームを使うので、待ち合わせが減ります。接続を始めるときに、使える通信の約束を知らせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.75",
+      "role": "reveal",
+      "source_ref": "conditions[48]",
+      "say": "設問3の1の解答例。d、e。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.76",
+      "role": "reveal",
+      "source_ref": "conditions[49]",
+      "say": "設問3の2の解答例。クライアントが利用可能なアプリケーション層のプロトコル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.77",
+      "role": "reason",
+      "source_ref": "conditions[48]",
+      "say": "設問3のポイントは、暗号化の上で使う方式です。エーエルピーエヌは、暗号化接続の開始時に、アプリケーションが使う方式を選ぶ機能です。クライアントが使える候補を示し、サーバが選んだ方式を返します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.78",
+      "role": "reveal",
+      "source_ref": "conditions[50]",
+      "say": "設問4の1の解答例。空欄アは、172ドット21ドット10ドット0、先頭24ビットがネットワーク部分。空欄イは、172ドット21ドット11ドット2。空欄ウは、172ドット21ドット11ドット1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.79",
+      "role": "reveal",
+      "source_ref": "conditions[51]",
+      "say": "設問4の2の解答例。動作モードは、アプリケーションモード。理由は、エイチティーティーピー割る2リクエストをエイチティーティーピー割る1.1に変換して負荷分散するから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.80",
+      "role": "reason",
+      "source_ref": "conditions[50]",
+      "say": "設問4のポイントは、クラウドの経路です。経路表は宛先の範囲と次の中継先の組です。行きと帰りを別に確認します。アプリケーションモードの負荷分散装置なら、利用者から受けた方式を、既存サーバが理解する方式に変えて渡せます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.81",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "更改では、名前と宛先の対応、両方向の経路、ウェブ接続の方式をそれぞれ追います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p02.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p03.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p04.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p05.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p06.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p07.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 G 社のシステム構成（抜粋）",
+      "source_note": "インターネットの下に G 社データセンターの枠がある。インターネットはルータに接続し，ルータは FW に接続する。FW の下に L3SW があり，L3SW はサーバセグメント（破線の枠）の L2SW に接続する。サーバセグメントの L2SW には AP サーバが2台接続している。FW の右には DMZ（破線の枠）があり，FW は DMZ の L2SW に接続する。DMZ の L2SW には Web サーバと DNS サーバが接続している。凡例：FW：ファイアウォール，L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ，AP サーバ：アプリケーションサーバ。"
+    },
+    {
+      "id": "figure2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図2 Web ブラウザからサーバへのリクエスト",
+      "source_note": "左が変更前，右が変更後。変更前：Web ブラウザから Web サーバ（静的コンテンツ）へ HTTP/1.1 でリクエストし，Web サーバから AP サーバ（動的コンテンツ）へ HTTP/1.1 でリクエストする。変更後：Web ブラウザから仮想 LB へ HTTP/2 でリクエストし，仮想 LB から Web サーバ（静的コンテンツ）へ HTTP/1.1，仮想 LB から AP サーバ（動的コンテンツ）へ HTTP/1.1 でリクエストする。"
+    },
+    {
+      "id": "figure3",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図3 h2 の通信シーケンス（抜粋）",
+      "source_note": "左にクライアント，右にサーバの縦線がある。上から順に，(a)Syn（クライアント→サーバ），(b)Syn/Ack（サーバ→クライアント），(c)Ack（クライアント→サーバ）の3つを“TCP3ウェイハンドシェイク”とまとめている。続いて (d)ClientHello（クライアント→サーバ），(e)ServerHello（サーバ→クライアント），…（省略）を“TLSセッション開始”とまとめている。その下の破線の枠が“HTTP/2 通信”で，その中に，空欄［ d ］ ID：1 として (f)HTTPリクエスト（クライアント→サーバ）と (g)HTTPレスポンス（サーバ→クライアント）を破線で囲み，次に空欄［ d ］ ID：3 として (h)HTTPリクエスト（クライアント→サーバ）と (i)HTTPレスポンス（サーバ→クライアント）を破線で囲んでいる。その後も…（省略）と続く。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図4 新 Web システム構成（抜粋）",
+      "source_note": "インターネットは，J 社クラウドの仮想 LB と，G 社データセンターのルータに接続する。J 社クラウドの枠の中に G 社用 VPC セグメント（破線の枠）があり，仮想 LB はそのセグメントに接続している。G 社用 VPC セグメントには Web サーバ（複数台，…で省略）と仮想ルータが接続している。仮想ルータは専用線で G 社データセンターの L3SW に接続する。G 社データセンターでは，ルータの下に FW，FW の下に L3SW があり，L3SW はサーバセグメント（破線の枠）の L2SW に接続し，L2SW には AP サーバが2台接続している。FW は DMZ（破線の枠）の L2SW に接続し，DMZ の L2SW には DNS サーバが接続している（DMZ に Web サーバは無い）。凡例：VPC：仮想プライベートクラウド。"
+    },
+    {
+      "id": "figure5",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 静的経路設定",
+      "source_note": "列は，機器，宛先ネットワーク，ネクストホップ。L3SW：宛先ネットワークは空欄［ ア ］，ネクストホップは空欄［ イ ］。仮想ルータ：宛先ネットワークは 0.0.0.0/0，ネクストホップは空欄［ ウ ］。"
+    },
+    {
+      "id": "figure6",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 仮想 LB の動作モード",
+      "source_note": "列は，動作モード，説明。アプリケーションモード：レイヤー7で動作して負荷分散処理を行う。ネットワークモード：レイヤー4で動作して負荷分散処理を行う。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.74",
+      "kind": "table",
+      "title": "応答と接続の順序",
+      "rows": [
+        [
+          "設問2",
+          "応答と接続の順序"
+        ],
+        [
+          "設問2(2)",
+          "通信開始時にTCPの上位のプロトコルを決定するため"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.77",
+      "kind": "table",
+      "title": "暗号化の上で使う方式",
+      "rows": [
+        [
+          "設問3",
+          "暗号化の上で使う方式"
+        ],
+        [
+          "設問3(1)",
+          "(d)，(e)"
+        ],
+        [
+          "設問3(2)",
+          "クライアントが利用可能なアプリケーション層のプロトコル"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_ans.pdf#page=1"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2023h-am2-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 17,
+    "prompt": "NTP を使った増幅型のDDoS 攻撃に対して、NTP サーバが踏み台にされることを防止する対策の一つとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "NTP サーバの設定変更によって、NTP サーバの状態確認機能 (monlist) を無効にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "NTP サーバの設定変更によって,自ネットワーク外の NTP サーバへの時刻問合せができないようにする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイアウォールの設定変更によって、自ネットワーク外からのUDP サービスへのアクセスはNTPだけを許す。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "NTPサーバの増幅対策について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。NTPサーバの増幅対策。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "NTP を使った増幅型のディードス 攻撃に対して、NTP サーバが踏み台にされることを防止する対策の一つとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。NTP サーバの設定変更によって、NTP サーバの状態確認機能、monlist、を無効にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。NTP サーバの設定変更によって、自ネットワーク外の NTP サーバへの時刻問合せができないようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ファイアウォールの設定変更によって、自ネットワーク外からのユーディーピー サービスへのアクセスはNTPだけを許す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "NTPサーバの増幅対策について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。NTP サーバの設定変更によって、NTP サーバの状態確認機能、monlist、を無効にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、NTP サーバの設定変更によって、NTP サーバの状態確認機能、monlist、を無効にする、という内容でした。正しいです。monlistは多数の情報を返し、増幅に悪用される機能です。無効化することで、送信元を偽装した要求に大きな応答を返す経路の一つを取り除けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、NTP サーバの設定変更によって、自ネットワーク外の NTP サーバへの時刻問合せができないようにする、という内容でした。誤りです。外部へ時刻を問い合わせる動作を止めても、外部の偽装要求へ大きな応答を返す動作は止まりません。問い合わせ先の制限と、公開している応答機能の対策は別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する、という内容でした。誤りです。ブロードキャスト宛てを止めても、サーバ自体のアドレスへ届く偽装要求は防げません。monlistの悪用には、応答する機能の無効化などが必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ファイアウォールの設定変更によって、自ネットワーク外からのユーディーピー サービスへのアクセスはNTPだけを許す、という内容でした。誤りです。ユーディーピーでNTPだけを許可しても、そのNTPが反射・増幅に悪用されます。不要なサービスを止めるだけでなく、NTPの応答機能や受付範囲にも制限が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ウはブロードキャスト宛てに限った制限であり、エはNTPへのアクセスを許したままなので対策になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "NTP サーバの設定変更によって、NTP サーバの状態確認機能 (monlist) を無効にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "NTP サーバの設定変更によって,自ネットワーク外の NTP サーバへの時刻問合せができないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ファイアウォールの設定変更によって、自ネットワーク外からのUDP サービスへのアクセスはNTPだけを許す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    }
+  ]
+}

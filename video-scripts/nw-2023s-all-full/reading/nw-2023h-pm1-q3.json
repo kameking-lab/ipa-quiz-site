@@ -1,0 +1,1213 @@
+{
+  "question_id": "nw-2023h-pm1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_qs.pdf#page=14",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_ans.pdf#page=3"
+  },
+  "original": {
+    "question_number": 3,
+    "prompt": "高速無線 LAN の導入に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "A 専門学校では新校舎ビルを建設中で，その新校舎ビルの LAN システムの RFP が公示された。主な要件は次のとおりである。",
+      "新校舎ビルは 5 階建てで，3 階にマシン室，各階に 3 教室ずつ計 15 の教室がある。この LAN システムとして (ア)〜(ケ) を提案すること",
+      "(ア) 基幹レイヤー3 スイッチ（以下，基幹 L3SW という）のマシン室への導入",
+      "(イ) サーバ用レイヤー2 スイッチ（以下，サーバ L2SW という）のマシン室への導入",
+      "(ウ) フロア用レイヤー2 スイッチ（以下，フロア L2SW という）の各階への導入",
+      "(エ) 無線 LAN アクセスポイント（以下，AP という）の各教室への導入",
+      "(オ) 無線 LAN に接続する全ての端末（以下，WLAN 端末という）について，利用者認証を行うシステム（以下，認証システムという）のマシン室への導入",
+      "(カ) WLAN 端末用 DHCP サーバのマシン室への導入",
+      "(キ) インターネット接続用ファイアウォール（以下，FW という）のマシン室への導入",
+      "(ク) 新校舎ビル内 LAN ケーブルの提供と敷設",
+      "(ケ) 基幹 L3SW，サーバ L2SW，認証システム，DHCP サーバ及び FW に対する，故障交換作業及び設定復旧作業（以下，保守という）",
+      "基幹 L3SW とサーバ L2SW はそれぞれ 2 台の冗長構成とすること",
+      "フロア L2SW と AP はシングル構成とし，A 専門学校の職員が保守を行う前提で，予備機を配備し保守手順書を準備すること",
+      "AP は各教室に 1 台設置し，同じ階のフロア L2SW から PoE で電力供給すること",
+      "無線 LAN は Wi-Fi 4，Wi-Fi 5，Wi-Fi 6 の WLAN 端末を混在して接続可能とし，セキュリティ規格は WPA2 又は WPA3 を混在して利用できること",
+      "生徒及び教職員がノート PC を 1 人 1 台持ち込み，無線 LAN 接続することを前提に，事前に認証システムに利用者を登録し，接続時に認証することで無線 LAN に接続可能とすること。また，Web カメラなどの IoT 機器を無線 LAN に接続できること",
+      "1 教室当たり 50 人分のノート PC を無線 LAN に接続し，4K UHDTV 画質（1 時間当たり 7.2 G バイト）の動画を同時に再生できること。なお，動画コンテンツは A 専門学校が保有する計 4 台のサーバ（学年ごとに 2 台ずつ）で提供し，A 専門学校がサーバの保守を行っている。",
+      "AP の状態及び WLAN 端末の接続状況（台数及び利用者）について，定常的に監視とログ収集を行い，職員が確認できること",
+      "A 専門学校の RFP 公示を受けて，システムインテグレータ X 社の C 課長は B 主任に提案書の作成を指示した。",
+      "〔Wi-Fi 6 の特長〕",
+      "B 主任は始めに Wi-Fi 6 について調査した。Wi-Fi の世代の仕様比較を表1に示す。",
+      "(1) 通信の高速化",
+      "Wi-Fi 6 では，最大通信速度の理論値が 9.6 Gbps に引き上げられている。また，Wi-Fi 6 では 2.4 GHz 帯と 5 GHz 帯の二つの周波数帯によるデュアルバンドに加え，①5 GHz 帯を二つに区別し，2.4 GHz 帯と合わせて計三つの周波数帯を同時に利用できる ［a］ に対応した AP が多く登場している。なお，②5 GHz 帯の一部は気象観測レーダーや船舶用レーダーと干渉する可能性があるので，AP はこの干渉を回避するための DFS（Dynamic Frequency Selection）機能を実装している。",
+      "(2) 多数の WLAN 端末接続時の通信速度低下を軽減",
+      "Wi-Fi 6 では，送受信側それぞれ複数の ［b］ を用いて複数のストリームを生成し，複数の WLAN 端末で同時に通信する MU-MIMO が拡張されている。また，OFDMA によってサブキャリアを複数の WLAN 端末で共有することができる。これらの技術によって，AP に WLAN 端末が密集した場合の通信効率を向上させている。",
+      "(3) セキュリティの強化",
+      "Wi-Fi 6 では，セキュリティ規格である WPA3 が必須となっている。個人向けの WPA3-Personal では，PSK に代わって SAE（Simultaneous Authentication of Equals）を採用することで WPA2 の脆弱性を改善し，更に利用者が指定した ［c］ の解読を試みる辞書攻撃に対する耐性を強化している。また，企業向けの WPA3-Enterprise では，192 ビットセキュリティモードがオプションで追加され，WPA2-Enterprise よりも高いセキュリティを実現している。",
+      "〔LAN システムの構成〕",
+      "次に B 主任は，新校舎ビルの LAN システムの提案構成を作成した。新校舎ビルの LAN システム提案構成を図1に示す。",
+      "次は，C 課長と B 主任がレビューを行った際の会話である。",
+      "C 課長：始めに，無線 LAN では三つの周波数帯をどのように利用しますか。",
+      "B 主任：二つの 5 GHz 帯にはそれぞれ異なる ESSID を付与し，生徒及び教職員のノート PC を半数ずつ接続します。2.4 GHz 帯は 5 GHz 帯が全断した場合の予備，及び低優先の端末や IoT 機器に利用します。",
+      "C 課長：ノート PC 1 台当たりの実効スループットは確保できていますか。",
+      "B 主任：はい，20 MHz 帯域幅チャネルを ［d］ によって二つ束ねた 40 MHz 帯域幅チャネルによって，要件を満たす目途がついています。",
+      "C 課長：運用中の監視はどのように行うのですか。",
+      "B 主任：WLC を導入して AP の死活監視，利用者認証，WLAN 端末接続の監視などを行い，これらの状態を A 専門学校の職員が WLC の管理画面で閲覧できるように設定します。また，利用者認証後の WLAN 端末の通信を WLC を経由せずに通信するモードに設定します。",
+      "C 課長：分かりました。では次に有線 LAN の構成を説明してください。",
+      "B 主任：AP はフロア L2SW に接続し，PoE でフロア L2SW から AP へ電力供給します。PoE の方式は PoE+ と呼ばれる IEEE802.3at の最大 30 W では電力不足のリスクがありますので，［e］ と呼ばれる IEEE802.3bt を採用します。",
+      "C 課長：フロア L2SW と AP との間は 1 Gbps のようですが，ボトルネックになりませんか。",
+      "B 主任：③ノート PC の台数と動画コンテンツの要件に従ってフロア L2SW と AP との間のトラフィック量を試算してみたところ，1 Gbps 以下に収まると判断しました。",
+      "C 課長：しかし，教室の AP が故障した場合，ノート PC は隣接教室の AP に接続することがありますね。そうなると 1 Gbps は超えるのではないですか。",
+      "B 主任：確かにその可能性はあります。それではフロア L2SW と AP との間には ［f］ と呼ばれる 2.5 GBASE-T か 5 GBASE-T を検討してみます。",
+      "C 課長：将来の Wi-Fi 6E 認定製品への対応を考えると，10 GBASE-T も検討した方が良いですね。",
+      "B 主任：承知しました。AP の仕様や価格，敷設する LAN ケーブルの種類も考慮する必要がありますので，コストを試算しながら幾つかの案を考えてみます。",
+      "C 課長：基幹部分の構成についても説明してください。",
+      "B 主任：まず，基幹部分及び高負荷が見込まれる部分は 10 GbE リンクを複数本接続します。そして，レイヤー2 ではスパニングツリーを設定してループを回避し，レイヤー3 では基幹 L3SW を VRRP（Virtual Router Redundancy Protocol）で冗長化する構成にしました。",
+      "C 課長：④スパニングツリーと VRRP では，高負荷時に 10 GbE リンクがボトルネックになる可能性がありますし，トラフィックを平準化するには設計が複雑になりませんか。",
+      "B 主任：おっしゃるとおりですので，もう一つの案も考えました。基幹 L3SW とサーバ L2SW はそれぞれ 2 台を ［g］ 接続して論理的に 1 台とし，⑤サーバ，FW，WLC 及びフロア L2SW を含む全てのリンクを，スイッチをまたいだリンクアグリゲーションで接続する構成です。",
+      "C 課長：分かりました。この案の方が良いと思います。ほかの部分も説明してください。",
+      "B 主任：WLAN 端末への IP アドレス配布は DHCP サーバを使用しますので，基幹 L3SW には ［h］ を設定します。また，基幹 L3SW のデフォルトルートは上位の FW に指定します。",
+      "C 課長：⑥この LAN システム提案構成では，職員が保守を行った際にブロードキャストストームが発生するリスクがありますね。作業ミスに備えてループ対策も入れておいた方が良いと思います。",
+      "B 主任：承知しました。全てのスイッチでループ検知機能の利用を検討してみます。",
+      "その他，様々な視点でレビューを行った後，B 主任は提案構成の再考と再見積りを行い，C 課長の承認を得た上で A 専門学校に提案した。",
+      "設問1。本文中の ［a］ 〜 ［h］ に入れる適切な字句を答えよ。",
+      "設問2(1)。本文中の下線①について，5 GHz 帯を二つに区別したそれぞれの周波数帯を表1中から二つ答えよ。また，三つの周波数帯を同時に利用できることの利点を，デュアルバンドと比較して 30 字以内で答えよ。",
+      "設問2(2)。本文中の下線②について，気象観測レーダーや船舶用レーダーと干渉する可能性がある周波数帯を表1中から二つ答えよ。また，気象観測レーダーや船舶用レーダーを検知した場合の AP の動作を 40 字以内で，その時の WLAN 端末への影響を 25 字以内で，それぞれ答えよ。",
+      "設問3(1)。本文中の下線③について，フロア L2SW と AP との間の最大トラフィック量を，Mbps で答えよ。ここで，通信の各レイヤーにおけるヘッダー，トレーラー，プリアンブルなどのオーバーヘッドは一切考慮しないものとする。",
+      "設問3(2)。本文中の下線④について，C 課長がボトルネックを懸念した接続の区間はどこか。図1中の (ⅰ)〜(ⅴ) の記号で答えよ。また，本文中の下線⑤について，リンクアグリゲーションで接続することでボトルネックが解決するのはなぜか。30 字以内で答えよ。",
+      "設問3(3)。本文中の下線⑥について，A 専門学校の職員が故障交換作業と設定復旧作業を行う対象の機器を，図1中の機器名を用いて 3 種類答えよ。また，どのような作業ミスによってブロードキャストストームが発生し得るか。25 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1",
+        "prompt": "本文中の ［a］ 〜 ［h］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線①について，5 GHz 帯を二つに区別したそれぞれの周波数帯を表1中から二つ答えよ。また，三つの周波数帯を同時に利用できることの利点を，デュアルバンドと比較して 30 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，気象観測レーダーや船舶用レーダーと干渉する可能性がある周波数帯を表1中から二つ答えよ。また，気象観測レーダーや船舶用レーダーを検知した場合の AP の動作を 40 字以内で，その時の WLAN 端末への影響を 25 字以内で，それぞれ答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線③について，フロア L2SW と AP との間の最大トラフィック量を，Mbps で答えよ。ここで，通信の各レイヤーにおけるヘッダー，トレーラー，プリアンブルなどのオーバーヘッドは一切考慮しないものとする。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線④について，C 課長がボトルネックを懸念した接続の区間はどこか。図1中の (ⅰ)〜(ⅴ) の記号で答えよ。また，本文中の下線⑤について，リンクアグリゲーションで接続することでボトルネックが解決するのはなぜか。30 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "本文中の下線⑥について，A 専門学校の職員が故障交換作業と設定復旧作業を行う対象の機器を，図1中の機器名を用いて 3 種類答えよ。また，どのような作業ミスによってブロードキャストストームが発生し得るか。25 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "設問１     a トライバンド\n              b アンテナ\n              c パスワード\n              d チャネルボンディング\n              e  PoE++\n              f マルチギガビットイーサネット\n              g スタック\n              h  DHCP リレーエージェント\n 設問２(1) 周波数帯 ①  ・W52/W53\n            ② ・W56\n         利点    より多くのWLAN 端末が安定して通信できる。\n         (2) 周波数帯 ① ・W53\n            ② ・W56\n         動作   検知したチャネルの電波を停止し，他のチャネルに遷移して再\n             開する。\n         影響      AP との接続断や通信断が不定期に発生する。\n 設問３(1) 800\n         (2) 区間  (ii)\n       理由 平常時にリンク本数分の帯域を同時に利用できるから\n         (3)  機器  ① ・AP\n            ② ・フロアL2SW\n            ③ ・動画コンテンツサーバ\n        作業ミス  ループ状態になるような誤接続や設定ミス",
+    "official_answer_examples": {
+      "設問1": [
+        {
+          "field": "a",
+          "answer": "トライバンド"
+        },
+        {
+          "field": "b",
+          "answer": "アンテナ"
+        },
+        {
+          "field": "c",
+          "answer": "パスワード"
+        },
+        {
+          "field": "d",
+          "answer": "チャネルボンディング"
+        },
+        {
+          "field": "e",
+          "answer": "PoE++"
+        },
+        {
+          "field": "f",
+          "answer": "マルチギガビットイーサネット"
+        },
+        {
+          "field": "g",
+          "answer": "スタック"
+        },
+        {
+          "field": "h",
+          "answer": "DHCPリレーエージェント"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "周波数帯①",
+          "answer": "W52/W53"
+        },
+        {
+          "field": "周波数帯②",
+          "answer": "W56"
+        },
+        {
+          "field": "利点",
+          "answer": "より多くのWLAN端末が安定して通信できる。"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "周波数帯①",
+          "answer": "W53"
+        },
+        {
+          "field": "周波数帯②",
+          "answer": "W56"
+        },
+        {
+          "field": "動作",
+          "answer": "検知したチャネルの電波を停止し，他のチャネルに遷移して再開する。"
+        },
+        {
+          "field": "影響",
+          "answer": "APとの接続断や通信断が不定期に発生する。"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "800"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "区間",
+          "answer": "(ⅱ)"
+        },
+        {
+          "field": "理由",
+          "answer": "平常時にリンク本数分の帯域を同時に利用できるから"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "機器①",
+          "answer": "AP"
+        },
+        {
+          "field": "機器②",
+          "answer": "フロアL2SW"
+        },
+        {
+          "field": "機器③",
+          "answer": "動画コンテンツサーバ"
+        },
+        {
+          "field": "作業ミス",
+          "answer": "ループ状態になるような誤接続や設定ミス"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。校舎の高速無線LAN。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高速無線 ラン の導入に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "A 専門学校では新校舎ビルを建設中で、その新校舎ビルの ラン システムの RFP が公示された。主な要件は次のとおりである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "新校舎ビルは 5 階建てで、3 階にマシン室、各階に 3 教室ずつ計 15 の教室がある。この ラン システムとして、ア、から、ケ、を提案すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ア、基幹レイヤー3 スイッチ、以下、基幹 エル3スイッチ という、のマシン室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "イ、サーバ用レイヤー2 スイッチ、以下、サーバ エル2スイッチ という、のマシン室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ウ、フロア用レイヤー2 スイッチ、以下、フロア エル2スイッチ という、の各階への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エ、無線 ラン アクセスポイント、以下、AP という、の各教室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "オ、無線 ラン に接続する全ての端末、以下、ダブリューラン 端末という、について、利用者認証を行うシステム、以下、認証システムという、のマシン室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.11",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "カ、ダブリューラン 端末用 ディーエイチシーピー サーバのマシン室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.12",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "キ、インターネット接続用ファイアウォール、以下、エフダブリュー という、のマシン室への導入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.13",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ク、新校舎ビル内 ラン ケーブルの提供と敷設。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.14",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "ケ、基幹 エル3スイッチ、サーバ エル2スイッチ、認証システム、ディーエイチシーピー サーバ及び エフダブリュー に対する、故障交換作業及び設定復旧作業、以下、保守という。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.15",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "基幹 エル3スイッチ とサーバ エル2スイッチ はそれぞれ 2 台の冗長構成とすること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.16",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "フロア エル2スイッチ と AP はシングル構成とし、A 専門学校の職員が保守を行う前提で、予備機を配備し保守手順書を準備すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.17",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "AP は各教室に 1 台設置し、同じ階のフロア エル2スイッチ から ピーオーイー で電力供給すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.18",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "無線 ラン は ワイファイ 4、ワイファイ 5、ワイファイ6 の ダブリューラン 端末を混在して接続可能とし、セキュリティ規格は ダブリューピーエー2 又は ダブリューピーエー3 を混在して利用できること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.19",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "生徒及び教職員がノート PC を 1 人 1 台持ち込み、無線 ラン 接続することを前提に、事前に認証システムに利用者を登録し、接続時に認証することで無線 ラン に接続可能とすること。また、ウェブ カメラなどの IoT 機器を無線 ラン に接続できること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.20",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "1 教室当たり 50 人分のノート PC を無線 ラン に接続し、4K UHDTV 画質、1 時間当たり 7.2ギガバイト、の動画を同時に再生できること。なお、動画コンテンツは A 専門学校が保有する計 4 台のサーバ、学年ごとに 2 台ずつ、で提供し、A 専門学校がサーバの保守を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.21",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "AP の状態及び ダブリューラン 端末の接続状況、台数及び利用者、について、定常的に監視とログ収集を行い、職員が確認できること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.22",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "A 専門学校の RFP 公示を受けて、システムインテグレータ エックス社の シー課長は ビー主任に提案書の作成を指示した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.23",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "ワイファイ6 の特長。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.24",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "ビー主任は始めに ワイファイ6 について調査した。ワイファイ の世代の仕様比較を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.25",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表1 ワイファイ の世代の仕様比較。列は、ワイファイ 4、ワイファイ 5、ワイファイ6。無線 ラン 規格、ワイファイ 4 は アイ・トリプルイー802.11n、ワイファイ 5 は アイ・トリプルイー802.11ac、ワイファイ6 は アイ・トリプルイー802.11ax。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.26",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "最大通信速度、理論値、ワイファイ 4 は 600 Mbps、ワイファイ 5 は 6.9 Gbps、ワイファイ6 は 9.6 Gbps。周波数帯、ワイファイ 4 は 2.4 ギガヘルツ と 5 ギガヘルツ、W52割るW53割るW56、ワイファイ 5 は 5 ギガヘルツ、W52割るW53割るW56、ワイファイ6 は 2.4 ギガヘルツ と 5 ギガヘルツ、W52割るW53割るW56。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.27",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "変調方式、ワイファイ 4 は 64ハイフンQAM、ワイファイ 5 は 256ハイフンQAM、ワイファイ6 は 1024ハイフンQAM。空間分割多重、ワイファイ 4 は MIMO、ワイファイ 5 は MUハイフンMIMO 4 台、下り、ワイファイ6 は MUハイフンMIMO 8 台、上り割る下り。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.28",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "多重方式、ワイファイ 4 は OFDM、ワイファイ 5 は OFDM、ワイファイ6 は OFDMA。凡例、bps、ビット毎秒、QAM、Quadrature Amplitude Modulation、MIMO、Multiple Input and Multiple Output、OFDM、Orthogonal Frequency Division Multiplexing、MUハイフンMIMO、MultiハイフンUser Multiple Input and Multiple Output、OFDMA、Orthogonal Frequency Division Multiple Access。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.29",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "1番、通信の高速化。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.30",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "ワイファイ6 では、最大通信速度の理論値が 9.6 Gbps に引き上げられている。また、ワイファイ6 では 2.4 ギガヘルツ 帯と 5 ギガヘルツ 帯の二つの周波数帯によるデュアルバンドに加え、丸1、5 ギガヘルツ 帯を二つに区別し、2.4 ギガヘルツ 帯と合わせて計三つの周波数帯を同時に利用できる 空欄エー に対応した AP が多く登場している。なお、丸2、5 ギガヘルツ 帯の一部は気象観測レーダーや船舶用レーダーと干渉する可能性があるので、AP はこの干渉を回避するための DFS、Dynamic Frequency Selection、機能を実装している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.31",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "2番、多数の ダブリューラン 端末接続時の通信速度低下を軽減。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.32",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "ワイファイ6 では、送受信側それぞれ複数の 空欄ビー を用いて複数のストリームを生成し、複数の ダブリューラン 端末で同時に通信する MUハイフンMIMO が拡張されている。また、OFDMA によってサブキャリアを複数の ダブリューラン 端末で共有することができる。これらの技術によって、AP に ダブリューラン 端末が密集した場合の通信効率を向上させている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.33",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "3番、セキュリティの強化。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.34",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ワイファイ6 では、セキュリティ規格である ダブリューピーエー3 が必須となっている。個人向けの ダブリューピーエー3ハイフンPersonal では、PSK に代わって SAE、Simultaneous Authentication of Equals、を採用することで ダブリューピーエー2 の脆弱性を改善し、更に利用者が指定した 空欄シー の解読を試みる辞書攻撃に対する耐性を強化している。また、企業向けの ダブリューピーエー3ハイフンEnterprise では、192 ビットセキュリティモードがオプションで追加され、ダブリューピーエー2ハイフンEnterprise よりも高いセキュリティを実現している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.35",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ラン システムの構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.36",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "次に ビー主任は、新校舎ビルの ラン システムの提案構成を作成した。新校舎ビルの ラン システム提案構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.37",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図1 新校舎ビルの ラン システム提案構成、抜粋、A 専門学校 新校舎ビルの枠の中に、マシン室、3F、の破線の枠がある。インターネットは エフダブリュー に 10GbE で接続する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.38",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "マシン室では、エフダブリュー が基幹 エル3スイッチ1 と基幹 エル3スイッチ2 の両方に 10GbE で接続し、この区間を、i、としている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.39",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "次は、シー課長と ビー主任がレビューを行った際の会話である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.40",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "シー課長、始めに、無線 ラン では三つの周波数帯をどのように利用しますか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.41",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "ビー主任、二つの 5 ギガヘルツ 帯にはそれぞれ異なる ESSID を付与し、生徒及び教職員のノート PC を半数ずつ接続します。2.4 ギガヘルツ 帯は 5 ギガヘルツ 帯が全断した場合の予備、及び低優先の端末や IoT 機器に利用します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.42",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "シー課長、ノート PC 1 台当たりの実効スループットは確保できていますか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.43",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "ビー主任、はい、20 メガヘルツ 帯域幅チャネルを 空欄ディー によって二つ束ねた 40 メガヘルツ 帯域幅チャネルによって、要件を満たす目途がついています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.44",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "シー課長、運用中の監視はどのように行うのですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.45",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ビー主任、WLC を導入して AP の死活監視、利用者認証、ダブリューラン 端末接続の監視などを行い、これらの状態を A 専門学校の職員が WLC の管理画面で閲覧できるように設定します。また、利用者認証後の ダブリューラン 端末の通信を WLC を経由せずに通信するモードに設定します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.46",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "シー課長、分かりました。では次に有線 ラン の構成を説明してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.47",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "ビー主任、AP はフロア エル2スイッチ に接続し、ピーオーイー でフロア エル2スイッチ から AP へ電力供給します。ピーオーイー の方式は ピーオーイー+ と呼ばれる アイ・トリプルイー802.3at の最大 30 W では電力不足のリスクがありますので、空欄イー と呼ばれる アイ・トリプルイー802.3bt を採用します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.48",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "シー課長、フロア エル2スイッチ と AP との間は 1 Gbps のようですが、ボトルネックになりませんか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.49",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "ビー主任、丸3、ノート PC の台数と動画コンテンツの要件に従ってフロア エル2スイッチ と AP との間のトラフィック量を試算してみたところ、1 Gbps 以下に収まると判断しました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.50",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "シー課長、しかし、教室の AP が故障した場合、ノート PC は隣接教室の AP に接続することがありますね。そうなると 1 Gbps は超えるのではないですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.51",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "ビー主任、確かにその可能性はあります。それではフロア エル2スイッチ と AP との間には 空欄エフ と呼ばれる 2.5 GBASEハイフンT か 5 GBASEハイフンT を検討してみます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.52",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "シー課長、将来の ワイファイ 6E 認定製品への対応を考えると、10 GBASEハイフンT も検討した方が良いですね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.53",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "ビー主任、承知しました。AP の仕様や価格、敷設する ラン ケーブルの種類も考慮する必要がありますので、コストを試算しながら幾つかの案を考えてみます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.54",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "シー課長、基幹部分の構成についても説明してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.55",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "ビー主任、まず、基幹部分及び高負荷が見込まれる部分は 10 GbE リンクを複数本接続します。そして、レイヤー2 ではスパニングツリーを設定してループを回避し、レイヤー3 では基幹 エル3スイッチ を ブイアールアールピー、Virtual Router Redundancy Protocol、で冗長化する構成にしました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.56",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "シー課長、丸4、スパニングツリーと ブイアールアールピー では、高負荷時に 10 GbE リンクがボトルネックになる可能性がありますし、トラフィックを平準化するには設計が複雑になりませんか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.57",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "ビー主任、おっしゃるとおりですので、もう一つの案も考えました。基幹 エル3スイッチ とサーバ エル2スイッチ はそれぞれ 2 台を 空欄ジー 接続して論理的に 1 台とし、丸5、サーバ、エフダブリュー、WLC 及びフロア エル2スイッチ を含む全てのリンクを、スイッチをまたいだリンクアグリゲーションで接続する構成です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.58",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "シー課長、分かりました。この案の方が良いと思います。ほかの部分も説明してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.59",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "ビー主任、ダブリューラン 端末への アイピー アドレス配布は ディーエイチシーピー サーバを使用しますので、基幹 エル3スイッチ には 空欄エイチ を設定します。また、基幹 エル3スイッチ のデフォルトルートは上位の エフダブリュー に指定します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.60",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "シー課長、丸6、この ラン システム提案構成では、職員が保守を行った際にブロードキャストストームが発生するリスクがありますね。作業ミスに備えてループ対策も入れておいた方が良いと思います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.61",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "ビー主任、承知しました。全てのスイッチでループ検知機能の利用を検討してみます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.62",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "その他、様々な視点でレビューを行った後、ビー主任は提案構成の再考と再見積りを行い、シー課長の承認を得た上で A 専門学校に提案した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.63",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "設問1。本文中の 空欄エー から 空欄エイチ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.64",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "設問2の1。本文中の下線丸1、について、5 ギガヘルツ 帯を二つに区別したそれぞれの周波数帯を表1中から二つ答えよ。また、三つの周波数帯を同時に利用できることの利点を、デュアルバンドと比較して 30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.65",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "設問2の2。本文中の下線丸2、について、気象観測レーダーや船舶用レーダーと干渉する可能性がある周波数帯を表1中から二つ答えよ。また、気象観測レーダーや船舶用レーダーを検知した場合の AP の動作を 40 字以内で、その時の ダブリューラン 端末への影響を 25 字以内で、それぞれ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.66",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "設問3の1。本文中の下線丸3、について、フロア エル2スイッチ と AP との間の最大トラフィック量を、Mbps で答えよ。ここで、通信の各レイヤーにおけるヘッダー、トレーラー、プリアンブルなどのオーバーヘッドは一切考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.67",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "設問3の2。本文中の下線丸4、について、シー課長がボトルネックを懸念した接続の区間はどこか。図1中の、i、から、v、の記号で答えよ。また、本文中の下線丸5、について、リンクアグリゲーションで接続することでボトルネックが解決するのはなぜか。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.68",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "設問3の3。本文中の下線丸6、について、A 専門学校の職員が故障交換作業と設定復旧作業を行う対象の機器を、図1中の機器名を用いて 3 種類答えよ。また、どのような作業ミスによってブロードキャストストームが発生し得るか。25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.69",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.70",
+      "role": "reveal",
+      "source_ref": "conditions[53]",
+      "say": "設問1の解答例。空欄エーは、トライバンド。空欄ビーは、アンテナ。空欄シーは、パスワード。空欄ディーは、チャネルボンディング。空欄イーは、ピーオーイープラスプラス。空欄エフは、マルチギガビットイーサネット。空欄ジーは、スタック。空欄エイチは、ディーエイチシーピーリレーエージェント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.71",
+      "role": "reason",
+      "source_ref": "conditions[53]",
+      "say": "設問1のポイントは、機器と通信の役割です。チャネルは電波の通り道です。複数のチャネルを束ねれば、一度に運べる量が増えます。ピーオーイーは通信ケーブルを通じて電源も供給します。別のネットワークにあるディーエイチシーピーサーバへは、中継機能で住所の要求を届けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.72",
+      "role": "reveal",
+      "source_ref": "conditions[54]",
+      "say": "設問2の1の解答例。周波数帯丸1は、W52割るW53。周波数帯丸2は、W56。利点は、より多くのダブリューラン端末が安定して通信できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.73",
+      "role": "reveal",
+      "source_ref": "conditions[55]",
+      "say": "設問2の2の解答例。周波数帯丸1は、W53。周波数帯丸2は、W56。動作は、検知したチャネルの電波を停止し、他のチャネルに遷移して再開する。。影響は、APとの接続断や通信断が不定期に発生する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.74",
+      "role": "reason",
+      "source_ref": "conditions[54]",
+      "say": "設問2のポイントは、周波数帯の選び方です。通り道となる周波数帯を分けると、多くの端末が重ならずにつながれます。レーダーと共用する帯域では、レーダーの電波を見つけると別チャネルへ移ります。切替えの間、端末からの通信は止まることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.75",
+      "role": "reveal",
+      "source_ref": "conditions[56]",
+      "say": "設問3の1の解答例。800。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.76",
+      "role": "reason",
+      "source_ref": "conditions[56]",
+      "say": "条件は1教室50台で、1台が1時間に7.2ギガバイトの動画を受け取ります。8を掛けてギガビットに直し、1時間の3,600秒で割ります。1台は毎秒16メガビットです。50台の分を足して毎秒800メガビットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.77",
+      "role": "reveal",
+      "source_ref": "conditions[57]",
+      "say": "設問3の2の解答例。区間は、ii。理由は、平常時にリンク本数分の帯域を同時に利用できるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.78",
+      "role": "reveal",
+      "source_ref": "conditions[58]",
+      "say": "設問3の3の解答例。機器丸1は、AP。機器丸2は、フロアエル2スイッチ。機器丸3は、動画コンテンツサーバ。作業ミスは、ループ状態になるような誤接続や設定ミス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.79",
+      "role": "reason",
+      "source_ref": "conditions[56]",
+      "say": "設問3のポイントは、通信量と配線です。教室ごとのアクセスポイントから出る通信を、上のスイッチに集めます。複数リンクを束ねると合計帯域を使えます。配線のつなぎ間違いで輪ができると、宛先を全員とする通信が回り続けるおそれがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.80",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "無線の電波だけでなく、各教室の映像通信を集める有線区間にも容量が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p14.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p15.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p16.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p17.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p18.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-official/nw/2023-spring-pm1/p19.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 Wi-Fi の世代の仕様比較",
+      "source_note": "列は，Wi-Fi 4，Wi-Fi 5，Wi-Fi 6。無線 LAN 規格：Wi-Fi 4 は IEEE802.11n，Wi-Fi 5 は IEEE802.11ac，Wi-Fi 6 は IEEE802.11ax。最大通信速度（理論値）：Wi-Fi 4 は 600 Mbps，Wi-Fi 5 は 6.9 Gbps，Wi-Fi 6 は 9.6 Gbps。周波数帯：Wi-Fi 4 は 2.4 GHz と 5 GHz（W52/W53/W56），Wi-Fi 5 は 5 GHz（W52/W53/W56），Wi-Fi 6 は 2.4 GHz と 5 GHz（W52/W53/W56）。変調方式：Wi-Fi 4 は 64-QAM，Wi-Fi 5 は 256-QAM，Wi-Fi 6 は 1024-QAM。空間分割多重：Wi-Fi 4 は MIMO，Wi-Fi 5 は MU-MIMO 4 台（下り），Wi-Fi 6 は MU-MIMO 8 台（上り／下り）。多重方式：Wi-Fi 4 は OFDM，Wi-Fi 5 は OFDM，Wi-Fi 6 は OFDMA。凡例：bps：ビット／秒，QAM：Quadrature Amplitude Modulation，MIMO：Multiple Input and Multiple Output，OFDM：Orthogonal Frequency Division Multiplexing，MU-MIMO：Multi-User Multiple Input and Multiple Output，OFDMA：Orthogonal Frequency Division Multiple Access。"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 新校舎ビルの LAN システム提案構成（抜粋）",
+      "source_note": "A 専門学校 新校舎ビルの枠の中に，マシン室（3F）の破線の枠がある。インターネットは FW に 10GbE で接続する。マシン室では，FW が基幹 L3SW1 と基幹 L3SW2 の両方に 10GbE で接続し，この区間を (ⅰ) としている。基幹 L3SW1 と基幹 L3SW2 は互いに 10GbE で接続する。基幹 L3SW1・基幹 L3SW2 のそれぞれが，サーバ L2SW1 とサーバ L2SW2 の両方に 10GbE で接続し，この区間を (ⅱ) としている。基幹 L3SW1・基幹 L3SW2 のそれぞれが，マシン室の外のフロア L2SW（5F）〜フロア L2SW（1F）（5F，…，2F，1F）の全てに 10GbE で接続し，この区間を (ⅲ) としている。サーバ L2SW1 とサーバ L2SW2 は互いに 10GbE で接続する。サーバ L2SW1・サーバ L2SW2 のそれぞれが，動画コンテンツサーバ（複数台）に 10GbE で接続し，この区間を (ⅳ) としている。サーバ L2SW1・サーバ L2SW2 のそれぞれが，WLC（複数台）に 10GbE で接続し，この区間を (ⅴ) としている。サーバ L2SW1・サーバ L2SW2 のそれぞれが，DHCP サーバと RADIUS サーバに 1GbE で接続する。各階のフロア L2SW は，同じ階の 3 教室の AP に 1GbE で接続する（フロア L2SW（5F）は教室51〜53 の AP51〜AP53，フロア L2SW（2F）は教室21〜23 の AP21〜AP23，フロア L2SW（1F）は教室11〜13 の AP11〜AP13）。凡例：太線：10G ビットイーサネット（10GbE），細線：1G ビットイーサネット（1GbE），WLC：無線 LAN コントローラ。注記1 (ⅰ)〜(ⅴ) は，接続の区間を表す。設問3で使用する。注記2 動画コンテンツサーバ及び WLC は，それぞれ 10G ビットイーサネットが 2 本ずつ接続されている。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.76",
+      "kind": "calc",
+      "title": "通信量と配線",
+      "rows": [
+        [
+          "1台の動画",
+          "7.2 GB × 8 ÷ 3,600秒 ＝ 16 Mbps"
+        ],
+        [
+          "50台分",
+          "16 × 50 ＝ 800 Mbps"
+        ]
+      ],
+      "pinned_numbers": [
+        "1教室50台",
+        "7.2 GB/時・台",
+        "通信の付加情報は除く"
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm1_ans.pdf#page=3"
+    }
+  ]
+}

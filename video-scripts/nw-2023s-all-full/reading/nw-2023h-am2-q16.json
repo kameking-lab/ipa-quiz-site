@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2023h-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 16,
+    "prompt": "ポリモーフィック型マルウェアの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インターネットを介して、攻撃者から遠隔操作される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "感染ごとに自身のコードを異なる鍵で暗号化するなどの手法によって、過去に発見されたマルウェアのパターンでは検知されないようにする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "複数のOS上で利用できるプログラム言語で作成され、複数のOS上で動作する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ルートキットを利用して自身を隠蔽し、マルウェア感染が起きていないように見せかける。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マルウェアの変化について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。マルウェアの変化。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ポリモーフィック型マルウェアの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。インターネットを介して、攻撃者から遠隔操作される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。感染ごとに自身のコードを異なる鍵で暗号化するなどの手法によって、過去に発見されたマルウェアのパターンでは検知されないようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。複数のOS上で利用できるプログラム言語で作成され、複数のOS上で動作する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ルートキットを利用して自身を隠蔽し、マルウェア感染が起きていないように見せかける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルウェアの変化について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。感染ごとに自身のコードを異なる鍵で暗号化するなどの手法によって、過去に発見されたマルウェアのパターンでは検知されないようにする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、感染ごとに自身のコードを異なる鍵で暗号化するなどの手法によって、過去に発見されたマルウェアのパターンでは検知されないようにする、という内容でした。正しいです。感染ごとに暗号化鍵などを変え、同じ機能でもコードのパターンを変化させます。既知のコード列との単純な照合で検知されにくくする、ポリモーフィック型の性質です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、インターネットを介して、攻撃者から遠隔操作される、という内容でした。誤りです。遠隔操作される性質はボットなどの説明です。ポリモーフィック型の特徴は感染ごとにコードの見え方を変え、既知のパターンとの一致による検出を避けることです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、複数のOS上で利用できるプログラム言語で作成され、複数のOS上で動作する、という内容でした。誤りです。複数のOSで動く性質はクロスプラットフォームの説明です。ポリモーフィックは対応OSの数ではなく、コードの表現を変えてパターンによる検出を避ける性質です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ルートキットを利用して自身を隠蔽し、マルウェア感染が起きていないように見せかける、という内容でした。誤りです。ルートキットは動作やファイルの存在を隠すための技術です。ポリモーフィック型はコードの見え方を変えるのが特徴で、存在の隠蔽そのものと同じ意味ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、同じマルウェアであっても、以前に発見されたパターンとは異なる姿で存在するため、セキュリティソフトウェアによる検知が困難になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "インターネットを介して、攻撃者から遠隔操作される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "感染ごとに自身のコードを異なる鍵で暗号化するなどの手法によって、過去に発見されたマルウェアのパターンでは検知されないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "複数のOS上で利用できるプログラム言語で作成され、複数のOS上で動作する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ルートキットを利用して自身を隠蔽し、マルウェア感染が起きていないように見せかける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    }
+  ]
+}

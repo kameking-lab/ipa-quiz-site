@@ -1,0 +1,310 @@
+{
+  "question_id": "nw-2023h-am1-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 15,
+    "prompt": "次に示すような組織の業務環境において、特定のIP セグメントのIPアドレスを幹部の PC に動的に割り当て、一部のサーバへのアクセスをそのIP セグメントからだけ許可することによって、幹部の PC だけが当該サーバにアクセスできるようにしたい。利用するセキュリティ技術として、適切なものはどれか。",
+    "conditions": [
+      "[組織の業務環境]",
+      "・業務ではサーバにアクセスする。サーバは、組織の内部ネットワークからだけアクセスできる。",
+      "・幹部及び一般従業員は同一フロアで業務を行っており、日によって席が異なるフリーアドレス制を取っている。",
+      "・各席には有線LAN ポートが設置されており, PCを接続して組織の内部ネットワークに接続する。",
+      "・ネットワークスイッチ1台に全てのPCとサーバが接続される。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IDS"
+      },
+      {
+        "label_official": "イ",
+        "text": "IPマスカレード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スタティック VLAN"
+      },
+      {
+        "label_official": "エ",
+        "text": "認証 VLAN"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "幹部のパソコンだけが指定サーバを使えるネットワーク方式を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。組織のネットワーク分離。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示すような組織の業務環境において、特定のアイピー セグメントのアイピーアドレスを幹部の PC に動的に割り当て、一部のサーバへのアクセスをそのアイピー セグメントからだけ許可することによって、幹部の PC だけが当該サーバにアクセスできるようにしたい。利用するセキュリティ技術として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "組織の業務環境。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "・業務ではサーバにアクセスする。サーバは、組織の内部ネットワークからだけアクセスできる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "・幹部及び一般従業員は同一フロアで業務を行っており、日によって席が異なるフリーアドレス制を取っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "・各席には有線ラン ポートが設置されており、PCを接続して組織の内部ネットワークに接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "・ネットワークスイッチ1台に全てのPCとサーバが接続される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。IDS。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。アイピーマスカレード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。スタティック ブイラン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。認証 ブイラン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "幹部のパソコンだけが指定サーバを使えるネットワーク方式を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.13",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。認証 ブイラン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、認証 ブイラン、という内容でした。認証ブイランは、PCがネットワークに接続された際に、ユーザー認証、IDとパスワードなど、に基づいてブイラン、Virtual Local Area Network、仮想的なラン、を動的に割り当てる技術です。これにより、幹部用のアイピーセグメントへの接続を認証された幹部PCに限定し、そのセグメントからのアクセスのみを許可することで、目的のサーバへのアクセス制御を実現できます。IDS、侵入検知システム、は不正アクセスを検知するもので、アクセス制御自体は行えません。アイピーマスカレードは、プライベートアイピーアドレスをグローバルアイピーアドレスに変換する技術で、内部ネットワークのアイピーアドレスを隠蔽する目的で使われますが、特定のユーザーにアイピーセグメントを動的に割り当てる機能はありません。スタティックブイランは、マックアドレスなどであらかじめ固定的にブイランを割り当てるため、フリーアドレス制で席が固定されない環境には不向きです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、IDS、という内容でした。アイディーエスは不審な通信を見つけます。本人に応じた接続先の振分けは担当しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、アイピーマスカレード、という内容でした。アイピーマスカレードは、外向けに端末のアドレスをまとめて変換するしくみです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、スタティック ブイラン、という内容でした。スタティックは固定という意味です。接続する口ごとに決めた区画を使い、利用者に応じて切り替えません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "認証ブイランは、PCがネットワークに接続された際に、ユーザー認証、IDとパスワードなど、に基づいてブイラン、Virtual Local Area Network、仮想的なラン、を動的に割り当てる技術です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "IDS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.15"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "IPマスカレード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.16"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "スタティック VLAN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.17"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "認証 VLAN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q15.14",
+      "kind": "compare",
+      "title": "組織のネットワーク分離",
+      "rows": [
+        [
+          "認証",
+          "利用者を確認"
+        ],
+        [
+          "割当て",
+          "利用者ごとのVLANへ接続"
+        ],
+        [
+          "通信許可",
+          "幹部のVLANからだけ許可"
+        ]
+      ]
+    }
+  ]
+}

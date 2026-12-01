@@ -1,0 +1,256 @@
+{
+  "question_id": "nw-2023h-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 7,
+    "prompt": "NAND素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで、・は論理積、＋は論理和、¬XはXの否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "X・Y"
+      },
+      {
+        "label_official": "イ",
+        "text": "X＋Y"
+      },
+      {
+        "label_official": "ウ",
+        "text": "¬(X・Y)"
+      },
+      {
+        "label_official": "エ",
+        "text": "¬(X＋Y)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "NAND素子の組合せについて該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。NAND素子の組合せ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで、論理積の記号は論理積、プラス記号は論理和、否定したXはXの否定を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エックスを最初のナンド素子の両方の入力へ、ワイを別のナンド素子の両方の入力へ入れます。この2つの出力が、最後のナンド素子に入ります。最後の出力がゼットです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。エックスとワイの論理積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。エックスとワイの論理和。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。否定した、エックスとワイの論理積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。否定した、エックスとワイの論理和。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "NAND素子の組合せについて該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エックスとワイの論理和。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、エックスとワイの論理和、という内容でした。ナンドは、2入力の論理積を取って反転します。同じ信号を2本の入口に入れると、出るのは元の信号の反転です。最初の2つから、エックスの反転とワイの反転が出ます。その両方を掛けて反転すると、エックスとワイの論理和と同じです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "途中のナンドが単なるANDではなく出力を否定することと、同じ信号を二入力に入れる構成に注意します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "X・Y",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "X＋Y",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "¬(X・Y)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "¬(X＋Y)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q7.11"
+    }
+  ],
+  "imageUrls": [
+    "video-scripts/nw-2023s-all-full/figures/am1-q7.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "video-scripts/nw-2023s-all-full/figures/am1-q7.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7.11",
+      "kind": "steps",
+      "title": "NAND素子の組合せ",
+      "rows": [
+        [
+          "NANDの入力X・X",
+          "Xの否定"
+        ],
+        [
+          "NANDの入力Y・Y",
+          "Yの否定"
+        ],
+        [
+          "最後のNAND",
+          "XとYの論理和"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¬",
+      "meaning": "論理否定",
+      "reading": "否定"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "question_id": "nw-2023h-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 9,
+    "prompt": "UML を用いて表した図のデータモデルの空欄a、空欄bに入れる多重度はどれか。",
+    "conditions": [
+      "〔条件〕(1)部門には1人以上の社員が所属する。(2)社員はいずれか一つの部門に所属する。(3)社員が部門に所属した履歴を所属履歴として記録する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a=0..*, b=0..*"
+      },
+      {
+        "label_official": "イ",
+        "text": "a=0..*, b=1..*"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a=1..*, b=0..*"
+      },
+      {
+        "label_official": "エ",
+        "text": "a=1..*, b=1..*"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "UMLの多重度について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。UMLの多重度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ユーエムエル を用いて表した図のデータモデルの空欄a、空欄bに入れる多重度はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左から部門、所属履歴、社員です。部門側と社員側の端は、どちらも1です。所属履歴側の端は、部門との線で空欄エー、社員との線で空欄ビーです。部門の項目は部門コードと部門名、所属履歴は開始日と終了日、社員は社員コードと氏名です。ほかにも項目があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。1番、部門には1人以上の社員が所属する。2番、社員はいずれか一つの部門に所属する。3番、社員が部門に所属した履歴を所属履歴として記録する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。空欄エーが0以上で上限なし、空欄ビーが0以上で上限なし。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。空欄エーが0以上で上限なし、空欄ビーが1以上で上限なし。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。空欄エーが1以上で上限なし、空欄ビーが0以上で上限なし。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。空欄エーが1以上で上限なし、空欄ビーが1以上で上限なし。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "UMLの多重度について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。空欄エーが1以上で上限なし、空欄ビーが1以上で上限なし。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、空欄エーが1以上で上限なし、空欄ビーが1以上で上限なし、という内容でした。図のaは一つの部門に対応する所属履歴の件数です。部門には必ず1人以上が所属し、その所属を記録するので最低1件、社員や異動が増えれば複数件となり1以上で上限なしです。bは一人の社員に対応する所属履歴の件数で、必ずいずれかの部門に所属するので最低1件あり、異動履歴も残すため上限は1件ではありません。したがってa・bとも1以上で上限なしのエが正解です。社員は一つの部門に所属する、は現在の所属の条件であり、過去を含む所属履歴の件数を1に限定するものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図のaは一つの部門に対応する所属履歴の件数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "a=0..*, b=0..*",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "a=0..*, b=1..*",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "a=1..*, b=0..*",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "a=1..*, b=1..*",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    }
+  ],
+  "imageUrls": [
+    "video-scripts/nw-2023s-all-full/figures/am1-q9.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "video-scripts/nw-2023s-all-full/figures/am1-q9.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9.12",
+      "kind": "compare",
+      "title": "UMLの多重度",
+      "rows": [
+        [
+          "部門→所属履歴",
+          "履歴は1件以上"
+        ],
+        [
+          "社員→所属履歴",
+          "異動の履歴も含めて1件以上"
+        ]
+      ]
+    }
+  ]
+}

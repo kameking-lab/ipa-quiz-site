@@ -1,0 +1,2476 @@
+{
+  "question_id": "nw-2023h-pm2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 2,
+    "prompt": "EC サーバの増強に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "Y 社は，従業員 300 名の事務用品の販売会社であり，会員企業向けにインターネットを利用して通信販売を行っている。EC サイトは，Z 社のデータセンター（以下，z-DC という）に構築されており，Y 社の運用 PC を使用して運用管理を行っている。",
+      "EC サイトに関連するシステムの構成を図1に示し，DNS サーバに設定されているゾーン情報を図2に示す。",
+      "〔EC サイトに関連するシステムの構成，運用及びセッション管理方法〕",
+      "会員企業の事務用品購入の担当者（以下，購買担当者という）は，Web ブラウザで https://ecsv.example.jp/ を指定して EC サーバにアクセスする。",
+      "運用担当者は，運用 PC の Web ブラウザで https://ecsv.y-sha.example.lan/ を指定して，広域イーサ網経由で EC サーバにアクセスする。",
+      "EC サーバに登録されているサーバ証明書は一つであり，マルチドメインに対応していない。",
+      "EC サーバは，アクセス元の IP アドレスなどをログとして管理している。",
+      "DMZ の DNS サーバは，EC サイトのインターネット向けドメイン example.jp と，社内向けドメイン y-sha.example.lan の二つのドメインのゾーン情報を管理する。",
+      "L3SW には，DMZ への経路とデフォルトルートが設定されている。",
+      "運用 PC は，DMZ の DNS サーバで名前解決を行う。",
+      "FWz には，表1に示す静的 NAT が設定されている。",
+      "EC サーバは，次の方法でセッション管理を行っている。",
+      "Web ブラウザから最初にアクセスを受けたときに，ランダムな値のセッション ID を生成する。",
+      "Web ブラウザへの応答時に，Cookie にセッション ID を書き込んで送信する。",
+      "Web ブラウザによる EC サーバへのアクセスの開始から終了までの一連の通信を，セッション ID を基に，同一のセッションとして管理する。",
+      "〔EC サイトの応答速度の低下〕",
+      "最近，購買担当者から，EC サイト利用時の応答が遅くなったというクレームが入るようになった。そこで，Y 社の情報システム部（以下，情シスという）のネットワークチームの X 主任は，運用 PC を使用して次の手順で原因究明を行った。",
+      "(1) 購買担当者と同じ URL でアクセスし，応答が遅いことを確認した。",
+      "(2) ecsv.example.jp 及び ecsv.y-sha.example.lan 宛てに，それぞれ ping コマンドを発行して応答時間を測定したところ，両者の測定結果に大きな違いはなかった。",
+      "(3) FWz のログからはサイバー攻撃の兆候は検出されなかった。",
+      "(4) ssh コマンドで①ecsv.y-sha.example.lan にアクセスして CPU 使用率を調べたところ，設計値を大きく超えていた。",
+      "この結果から，X 主任は，EC サーバが処理能力不足になったと判断した。",
+      "〔EC サーバの増強構成の設計〕",
+      "X 主任は，EC サーバの増強が必要になったことを上司の W 課長に報告し，W 課長から EC サーバの増強構成の設計指示を受けた。",
+      "EC サーバの増強策としてスケール ［g］ 方式とスケール ［h］ 方式を比較検討し，EC サイトを停止せずに EC サーバの増強を行える，スケール ［h］ 方式を採用することを考えた。",
+      "X 主任は，②EC サーバを 2 台にすれば EC サイトは十分な処理能力をもつことになるが，2 台増設して 3 台にし，負荷分散装置（以下，LB という）によって処理を振り分ける構成を設計した。EC サーバの増強構成を図3に示し，DNS サーバに追加する社内向けドメインのリソースレコードを図4に示す。",
+      "EC サーバ増強後，購買担当者が Web ブラウザで https://ecsv.example.jp/ を指定して EC サーバにアクセスし，アクセス先が既設 EC サーバに振り分けられたときのパケットの転送経路を図5に示す。",
+      "導入する LB には，負荷分散用の IP アドレスである仮想 IP アドレスで受信したパケットを EC サーバに振り分けるとき，送信元 IP アドレスを変換する方式（以下，ソース NAT という）と変換しない方式の二つがある。図5中の(ⅰ)〜(ⅵ)での IP ヘッダーの IP アドレスの内容を表2に示す。",
+      "〔EC サーバの増強構成と LB の設定〕",
+      "X 主任が設計した内容を W 課長に説明したときの，2 人の会話を次に示す。",
+      "X 主任：LB を利用して EC サーバを増強する構成を考えました。購買担当者が EC サーバにアクセスするときの URL の変更は不要です。",
+      "W 課長：DNS サーバに対しては，図4のレコードを追加するだけで良いのでしょうか。",
+      "X 主任：そうです。EC サーバの増強後も，図2で示したゾーン情報の変更は不要ですが，③図2中の項番5と項番11のリソースレコードは，図3の構成では図1とは違う機器の特別な IP アドレスを示すことになります。また，④図4のリソースレコードの追加に対応して，既設 EC サーバに設定されている二つの情報を変更します。",
+      "W 課長：分かりました。LB ではソース NAT を行うのでしょうか。",
+      "X 主任：現在の EC サーバの運用を変更しないために，ソース NAT は行わない予定です。この場合，パケットの転送を図5の経路にするために，⑤既設 EC サーバでは，デフォルトゲートウェイの IP アドレスを変更します。",
+      "W 課長：次に，EC サーバのメンテナンス方法を説明してください。",
+      "X 主任：はい。まず，メンテナンスを行う EC サーバを負荷分散の対象から外し，その後に，運用 PC から当該 EC サーバにアクセスして，メンテナンス作業を行います。",
+      "W 課長：X 主任が考えている設定では，運用 PC から EC サーバとは通信できないと思いますが，どうでしょうか。",
+      "X 主任：うっかりしていました。導入予定の LB はルータとしては動作しませんから，ご指摘の問題が発生してしまいます。対策方法として，EC サーバに設定するデフォルトゲートウェイを図1の構成時のままとし，LB ではソース NAT を行うとともに，⑥EC サーバ宛てに送信する HTTP ヘッダーに X-Forwarded-For フィールドを追加するようにします。",
+      "W 課長：それで良いでしょう。ところで，図3の構成では，増設 EC サーバにもサーバ証明書をインストールすることになるのでしょうか。",
+      "X 主任：いいえ。増設 EC サーバにはインストールせずに⑦既設 EC サーバ内のサーバ証明書の流用で対応できます。",
+      "W 課長：分かりました。負荷分散やセッション維持などの方法は設計済みでしょうか。",
+      "X 主任：構成が決まりましたので，これから LB の制御方式について検討します。",
+      "〔LB の制御方式の検討〕",
+      "X 主任は，導入予定の LB がもつ負荷分散機能，セッション維持機能，ヘルスチェック機能の三つについて調査し，次の方式を利用することにした。",
+      "負荷分散機能",
+      "アクセス元であるクライアントからのリクエストを，負荷分散対象のサーバに振り分ける機能である。Y 社の EC サーバは，リクエストの内容によってサーバに掛かる負荷が大きく異なるので，EC サーバにエージェントを導入し，エージェントが取得した情報を基に，EC サーバに掛かる負荷の偏りを小さくすることが可能な動的振分け方式を利用する。",
+      "セッション維持機能",
+      "同一のアクセス元からのリクエストを，同一セッションの間は同じサーバに転送する機能である。アクセス元の識別は，IP アドレス，IP アドレスとポート番号との組合せ，及び Cookie に記録された情報によって行う，三つの方式がある。IP アドレスでアクセス元を識別する場合，インターネットアクセス時に送信元 IP アドレスが同じアドレスになる会員企業では，複数の購買担当者がアクセスする EC サーバが同一になってしまう問題が発生する。⑧IP アドレスとポート番号との組合せでアクセス元を識別する場合は，TCP コネクションが切断されると再接続時にセッション維持ができなくなる問題が発生する。そこで，⑨Cookie 中のセッション ID と振分け先のサーバから構成されるセッション管理テーブルを LB が作成し，このテーブルを使用してセッションを維持する方式を利用する。",
+      "ヘルスチェック機能",
+      "振分け先のサーバの稼働状態を定期的に監視し，障害が発生したサーバを負荷分散の対象から外す機能である。⑩ヘルスチェックは，レイヤー3，4 及び 7 の各レイヤーで稼働状態を監視する方式があり，ここではレイヤー7 方式を利用する。",
+      "X 主任が，LB の制御方式の検討結果を W 課長に説明した後，W 課長から新たな検討事項の指示を受けた。そのときの，2 人の会話を次に示す。",
+      "W 課長：運用チームから，EC サイトのアカウント情報の管理負荷が大きくなってきたので，管理負荷の軽減策の検討要望が挙がっています。会員企業からは，自社で管理しているアカウント情報を使って EC サーバにログインできるようにして欲しいとの要望があります。これらの要望に応えるために，EC サーバの SAML2.0（Security Assertion Markup Language 2.0）への対応について検討してください。",
+      "X 主任：分かりました。検討してみます。",
+      "〔SAML2.0 の調査と EC サーバへの対応の検討〕",
+      "X 主任が SAML2.0 について調査して理解した内容を次に示す。",
+      "SAML は，認証・認可の要求／応答のプロトコルとその情報を表現するための標準規格であり，一度の認証で複数のサービスが利用できるシングルサインオン（以下，SSO という）を実現することができる。",
+      "SAML では，利用者にサービスを提供する SP（Service Provider）と，利用者の認証・認可の情報を SP に提供する IdP（Identity Provider）との間で，情報の交換を行う。",
+      "IdP は，SAML アサーションと呼ばれる XML ドキュメントを作成し，利用者を介して SP に送信する。SAML アサーションには，次の三つの種類がある。",
+      "(a) 利用者が IdP にログインした時刻，場所，使用した認証の種類などの情報が記述される。",
+      "(b) 利用者の名前，生年月日など利用者を識別する情報が記述される。",
+      "(c) 利用者がもつサービスを利用する権限などの情報が記述される。",
+      "SP は，IdP から提供された SAML アサーションを基に，利用者にサービスを提供する。",
+      "IdP，SP 及び利用者間の情報の交換方法は，SAML プロトコルとしてまとめられており，メッセージの送受信には HTTP などが使われる。",
+      "z-DC で稼働する Y 社の EC サーバが SAML の SP に対応すれば，購買担当者は，自社内のディレクトリサーバ（以下，DS という）などで管理するアカウント情報を使って，EC サーバに安全に SSO でアクセスできる。",
+      "X 主任は，ケルベロス認証を利用して社内のサーバに SSO でアクセスしている会員企業 e 社を例として取り上げ，e 社内の PC が SAML を利用して Y 社の EC サーバにも SSO でアクセスする場合のシステム構成及び通信手順について考えた。",
+      "会員企業 e 社のシステム構成を図6に示す。",
+      "図6で示した会員企業 e 社のシステムの概要を次に示す。",
+      "e 社ではケルベロス認証を利用し，社内サーバに SSO でアクセスしている。",
+      "e 社内の DS は，従業員のアカウント情報を管理している。",
+      "PC 及び社内サーバは，それぞれ自身の共通鍵を保有している。",
+      "DS は，PC 及び社内サーバそれぞれの共通鍵の管理を行うとともに，チケットの発行を行う鍵配布センター（以下，KDC という）機能をもっている。",
+      "KDC が発行するチケットには，PC の利用者の身分証明書に相当するチケット（以下，TGT という）と PC の利用者がアクセスするサーバで認証を受けるためのチケット（以下，ST という）の 2 種類がある。",
+      "認証連携サーバは IdP として働き，ケルベロス認証と SAML との間で認証連携を行う。",
+      "X 主任は，e 社内の PC から Y 社の EC サーバに SAML を利用して SSO でアクセスするときの通信手順と処理の概要を，次のようにまとめた。",
+      "e 社内の PC から EC サーバに SSO でアクセスするときの通信手順を図7に示す。",
+      "図7中の，(ⅰ)〜(ⅸ)の処理の概要を次に示す。",
+      "(ⅰ) 購買担当者が PC を使用して EC サーバにログイン要求を行う。",
+      "(ⅱ) SP である EC サーバは，⑪SAML 認証要求（SAML Request）を作成し IdP である認証連携サーバにリダイレクトを要求する応答を行う。ここで，EC サーバには，⑫IdP が作成するデジタル署名の検証に必要な情報などが設定され，IdP との間で信頼関係が構築されている。",
+      "(ⅲ) PC は SAML Request を IdP に転送する。",
+      "(ⅳ) IdP は PC に認証を求める。",
+      "(ⅴ) PC は，KDC に TGT を提示して IdP へのアクセスに必要な ST の発行を要求する。",
+      "(ⅵ) KDC は，TGT を基に，購買担当者の身元情報やセッション鍵が含まれた ST を発行し，IdP の鍵で ST を暗号化する。さらに，KDC は，暗号化した ST にセッション鍵などを付加し，全体を PC の鍵で暗号化した情報を PC に払い出す。",
+      "(ⅶ) PC は，⑬受信した情報の中から ST を取り出し，ケルベロス認証向けの API を利用して，ST を IdP に提示する。",
+      "(ⅷ) IdP は，ST の内容を基に購買担当者を認証し，デジタル署名付きの SAML アサーションを含む SAML 応答（SAML Response）を作成して，SP にリダイレクトを要求する応答を行う。",
+      "(ⅸ) PC は，SAML Response を SP に転送する。SP は，SAML Response に含まれる⑭デジタル署名を検証し，検証結果に問題がない場合，SAML アサーションを基に，購買担当者が正当な利用者であることの確認，及び購買担当者に対して提供するサービス範囲を定めた利用権限の付与の，二つの処理を行う。",
+      "X 主任は，EC サーバの SAML2.0 対応の検討結果を基に，SAML2.0 に対応する場合の EC サーバプログラムの改修作業の概要を W 課長に説明した。",
+      "W 課長は，X 主任の設計した EC サーバの増強案，及び SAML2.0 対応のための EC サーバの改修などについて，経営会議で提案して承認を得ることができた。",
+      "設問1。図2中の ［a］，［b］ に入れる適切なリソースレコード名を， ［c］ 〜 ［f］ に入れる適切な IP アドレスを，それぞれ答えよ。",
+      "設問2(1)。URL を https://ecsv.y-sha.example.lan/ に設定して EC サーバにアクセスすると，TLS のハンドシェイク中にエラーメッセージが Web ブラウザに表示される。その理由を，サーバ証明書のコモン名に着目して，25 字以内で答えよ。",
+      "設問2(2)。本文中の下線①でアクセスしたとき，運用 PC が送信したパケットが EC サーバに届くまでに経由する機器を，図1中の機器名で全て答えよ。",
+      "設問3(1)。本文中の ［g］，［h］ に入れる適切な字句を答えよ。",
+      "設問3(2)。本文中の下線②について，2 台ではなく 3 台構成にする目的を，35 字以内で答えよ。ここで，将来のアクセス増加については考慮しないものとする。",
+      "設問3(3)。表2中の ［i］ 〜 ［k］ に入れる適切な IP アドレスを答えよ。",
+      "設問4(1)。本文中の下線③について，どの機器を示すことになるかを，図3中の機器名で答えよ。また，下線③の特別な IP アドレスは何と呼ばれるかを，本文中の字句で答えよ。",
+      "設問4(2)。本文中の下線④について，ホスト名のほかに変更する情報を答えよ。",
+      "設問4(3)。本文中の下線⑤について，どの機器からどの機器の IP アドレスに変更するのかを，図3中の機器名で答えよ。",
+      "設問4(4)。本文中の下線⑥について，X-Forwarded-For フィールドを追加する目的を，35 字以内で答えよ。",
+      "設問4(5)。本文中の下線⑦について，対応するための作業内容を，50 字以内で答えよ。",
+      "設問5(1)。本文中の下線⑧について，セッション維持ができなくなる理由を，50 字以内で答えよ。",
+      "設問5(2)。本文中の下線⑨について，LB がセッション管理テーブルに新たなレコードを登録するのは，どのような場合か。60 字以内で答えよ。",
+      "設問5(3)。本文中の下線⑩について，レイヤー3 及びレイヤー4 方式では適切な監視が行われない。その理由を 25 字以内で答えよ。",
+      "設問6(1)。本文中の下線⑪について，ログイン要求を受信した EC サーバがリダイレクト応答を行うために必要とする情報を，購買担当者の認証・認可の情報を提供する IdP が会員企業によって異なることに着目して，30 字以内で答えよ。",
+      "設問6(2)。本文中の下線⑫について，図7の手順の処理を行うために，EC サーバに登録すべき情報を，15 字以内で答えよ。",
+      "設問6(3)。本文中の下線⑬について，取り出した ST を PC は改ざんすることができない。その理由を 20 字以内で答えよ。",
+      "設問6(4)。本文中の下線⑭について，受信した SAML アサーションに対して検証できる内容を二つ挙げ，それぞれ 25 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1",
+        "prompt": "図2中の ［a］，［b］ に入れる適切なリソースレコード名を， ［c］ 〜 ［f］ に入れる適切な IP アドレスを，それぞれ答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "URL を https://ecsv.y-sha.example.lan/ に設定して EC サーバにアクセスすると，TLS のハンドシェイク中にエラーメッセージが Web ブラウザに表示される。その理由を，サーバ証明書のコモン名に着目して，25 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線①でアクセスしたとき，運用 PC が送信したパケットが EC サーバに届くまでに経由する機器を，図1中の機器名で全て答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の ［g］，［h］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線②について，2 台ではなく 3 台構成にする目的を，35 字以内で答えよ。ここで，将来のアクセス増加については考慮しないものとする。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "表2中の ［i］ 〜 ［k］ に入れる適切な IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の下線③について，どの機器を示すことになるかを，図3中の機器名で答えよ。また，下線③の特別な IP アドレスは何と呼ばれるかを，本文中の字句で答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の下線④について，ホスト名のほかに変更する情報を答えよ。"
+      },
+      {
+        "label": "設問4(3)",
+        "prompt": "本文中の下線⑤について，どの機器からどの機器の IP アドレスに変更するのかを，図3中の機器名で答えよ。"
+      },
+      {
+        "label": "設問4(4)",
+        "prompt": "本文中の下線⑥について，X-Forwarded-For フィールドを追加する目的を，35 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(5)",
+        "prompt": "本文中の下線⑦について，対応するための作業内容を，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(1)",
+        "prompt": "本文中の下線⑧について，セッション維持ができなくなる理由を，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(2)",
+        "prompt": "本文中の下線⑨について，LB がセッション管理テーブルに新たなレコードを登録するのは，どのような場合か。60 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(3)",
+        "prompt": "本文中の下線⑩について，レイヤー3 及びレイヤー4 方式では適切な監視が行われない。その理由を 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問6(1)",
+        "prompt": "本文中の下線⑪について，ログイン要求を受信した EC サーバがリダイレクト応答を行うために必要とする情報を，購買担当者の認証・認可の情報を提供する IdP が会員企業によって異なることに着目して，30 字以内で答えよ。"
+      },
+      {
+        "label": "設問6(2)",
+        "prompt": "本文中の下線⑫について，図7の手順の処理を行うために，EC サーバに登録すべき情報を，15 字以内で答えよ。"
+      },
+      {
+        "label": "設問6(3)",
+        "prompt": "本文中の下線⑬について，取り出した ST を PC は改ざんすることができない。その理由を 20 字以内で答えよ。"
+      },
+      {
+        "label": "設問6(4)",
+        "prompt": "本文中の下線⑭について，受信した SAML アサーションに対して検証できる内容を二つ挙げ，それぞれ 25 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "問２\n\n                       出題趣旨\n インターネット上でサービスを提供するシステムは，顧客数の変化に対応して適切な処理能力をもつ構成を\n維持することが重要である。また，登録する顧客数の増加によって，顧客のアカウント情報の管理負荷も増大\nするので，異なるドメイン間で認証，認可情報の交換が可能な認証連携技術の活用も求められる。\n このような状況を基に，本問では，サーバ負荷分散装置（以下，LB という）によってシステムの処理能力を\n 増強させる構成設計と，SAML2.0 を利用するための方式検討を事例として取り上げた。\n  本問では，EC サーバの増強を題材として，LB 導入に伴う構成設計及びSAML2.0 を利用するための方式検討\nにおいて，受験者が習得した技術が活用できる水準かどうかを問う。\n\n\n  設問                解答例・解答の要点                 備考\n  設問１     a  NS\n              b  MX\n              c  100.α.β.1\n              d  100.α.β.3\n              e  192.168.1.1\n              f  192.168.1.3\n 設問２(1) コモン名とURL のドメインとが異なるから\n         (2) L3SW，FWｚ，L2SW\n 設問３(1)  g アップ\n              h アウト\n         (2) 1 台故障時にも，EC サイトの応答速度の低下を発生させないため\n         (3)  i  100.α.β.2\n              j  192.168.1.2\n              k  192.168.1.4\n 設問４(1)   どの機器      LB\n             IP アドレスの呼称仮想IP アドレス\n         (2) （自身の）IP アドレス\n         (3) FWz から  LB に変更\n         (4) EC サーバに，アクセス元PC のIP アドレスを通知するため\n         (5) 既設EC サーバにインストールされているサーバ証明書と秘密鍵のペアを，LB\n      に移す。\n 設問５(1) TCP コネクションが再設定されるたびに，ポート番号が変わる可能性があるか\n      ら\n         (2) サーバからの応答に含まれるCookie 中のセッションID が，セッション管理テ\n      ーブルに存在しない場合\n         (3) サービスが稼働しているかどうか検査しないから\n 設問６(1) アクセス元の購買担当者が所属している会員企業の情報\n         (2) IdP の公開鍵証明書\n         (3) IdP の鍵を所有していないから\n         (4) ① ・信頼関係のあるIdP が生成したものであること\n       ② ・SAML アサーションが改ざんされていないこと\n\n\n\n\n\n                                                3/3\n\n                                                                            ©2023 独立行政法人情報処理推進機構",
+    "official_answer_examples": {
+      "設問1": [
+        {
+          "field": "a",
+          "answer": "NS"
+        },
+        {
+          "field": "b",
+          "answer": "MX"
+        },
+        {
+          "field": "c",
+          "answer": "100.α.β.1"
+        },
+        {
+          "field": "d",
+          "answer": "100.α.β.3"
+        },
+        {
+          "field": "e",
+          "answer": "192.168.1.1"
+        },
+        {
+          "field": "f",
+          "answer": "192.168.1.3"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "コモン名とURLのドメインとが異なるから"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "L3SW，FWz，L2SW"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "g",
+          "answer": "アップ"
+        },
+        {
+          "field": "h",
+          "answer": "アウト"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "1台故障時にも，ECサイトの応答速度の低下を発生させないため"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "i",
+          "answer": "100.α.β.2"
+        },
+        {
+          "field": "j",
+          "answer": "192.168.1.2"
+        },
+        {
+          "field": "k",
+          "answer": "192.168.1.4"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "どの機器",
+          "answer": "LB"
+        },
+        {
+          "field": "IPアドレスの呼称",
+          "answer": "仮想IPアドレス"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "",
+          "answer": "（自身の）IPアドレス"
+        }
+      ],
+      "設問4(3)": [
+        {
+          "field": "",
+          "answer": "FWz から LB に変更"
+        }
+      ],
+      "設問4(4)": [
+        {
+          "field": "",
+          "answer": "ECサーバに，アクセス元PCのIPアドレスを通知するため"
+        }
+      ],
+      "設問4(5)": [
+        {
+          "field": "",
+          "answer": "既設ECサーバにインストールされているサーバ証明書と秘密鍵のペアを，LBに移す。"
+        }
+      ],
+      "設問5(1)": [
+        {
+          "field": "",
+          "answer": "TCPコネクションが再設定されるたびに，ポート番号が変わる可能性があるから"
+        }
+      ],
+      "設問5(2)": [
+        {
+          "field": "",
+          "answer": "サーバからの応答に含まれるCookie中のセッションIDが，セッション管理テーブルに存在しない場合"
+        }
+      ],
+      "設問5(3)": [
+        {
+          "field": "",
+          "answer": "サービスが稼働しているかどうか検査しないから"
+        }
+      ],
+      "設問6(1)": [
+        {
+          "field": "",
+          "answer": "アクセス元の購買担当者が所属している会員企業の情報"
+        }
+      ],
+      "設問6(2)": [
+        {
+          "field": "",
+          "answer": "IdPの公開鍵証明書"
+        }
+      ],
+      "設問6(3)": [
+        {
+          "field": "",
+          "answer": "IdPの鍵を所有していないから"
+        }
+      ],
+      "設問6(4)": [
+        {
+          "field": "①",
+          "answer": "信頼関係のあるIdPが生成したものであること"
+        },
+        {
+          "field": "②",
+          "answer": "SAMLアサーションが改ざんされていないこと"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ECサーバの増強。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "EC サーバの増強に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ワイ社は、従業員 300 名の事務用品の販売会社であり、会員企業向けにインターネットを利用して通信販売を行っている。EC サイトは、ゼット社のデータセンター、以下、zハイフンDC という、に構築されており、ワイ社の運用 PC を使用して運用管理を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "EC サイトに関連するシステムの構成を図1に示し、ディーエヌエス サーバに設定されているゾーン情報を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 EC サイトに関連するシステムの構成、抜粋、複数の会員企業がインターネットに接続している。zハイフンDC では、インターネットに FWz が接続し、FWz は ディーエムゼット、192ドット168ドット1ドット0、先頭24ビットがネットワーク部分、の エル2スイッチ と広域イーサ網に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "EC サイト、点線の囲み、の エル2スイッチ には、EC サーバ、ホスト名 ecsv、メールサーバ、ホスト名 mail、ディーエヌエス サーバ、ホスト名 ns、が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 ディーエヌエス サーバに設定されているゾーン情報、抜粋、項番とゾーン情報の表。項番1から6と項番7から12がそれぞれ太枠で囲まれている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番1、@ IN SOA nsドットexampleドットjp. hostmasterドットexampleドットjp.、省略、項番2、IN 空欄エー nsドットexampleドットjp.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番3、IN 空欄ビー 10 mailドットexampleドットjp.。項番4、ns IN A 空欄シー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番5、ecsv IN A、省略、項番6、mail IN A 空欄ディー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番7、@ IN SOA nsドットyハイフンshaドットexampleドットlan. hostmasterドットyハイフンshaドットexampleドットlan.、省略、項番8、IN 空欄エー nsドットyハイフンshaドットexampleドットlan.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番9、IN 空欄ビー 10 mailドットyハイフンshaドットexampleドットlan.。項番10、ns IN A 空欄イー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.14",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "項番11、ecsv IN A、省略、項番12、mail IN A 空欄エフ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.15",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "EC サイトに関連するシステムの構成、運用及びセッション管理方法。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.16",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "会員企業の事務用品購入の担当者、以下、購買担当者という、は、ウェブ ブラウザで エイチティーティーピーエス、コロン、スラッシュ2つ、ecsvドットexampleドットjp、スラッシュ、を指定して EC サーバにアクセスする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.17",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "運用担当者は、運用 PC の ウェブ ブラウザで エイチティーティーピーエス、コロン、スラッシュ2つ、ecsvドットyハイフンshaドットexampleドットlan、スラッシュ、を指定して、広域イーサ網経由で EC サーバにアクセスする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.18",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "EC サーバに登録されているサーバ証明書は一つであり、マルチドメインに対応していない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "EC サーバは、アクセス元の アイピー アドレスなどをログとして管理している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ディーエムゼット の ディーエヌエス サーバは、EC サイトのインターネット向けドメイン exampleドットjp と、社内向けドメイン yハイフンshaドットexampleドットlan の二つのドメインのゾーン情報を管理する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エル3スイッチ には、ディーエムゼット への経路とデフォルトルートが設定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.22",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "運用 PC は、ディーエムゼット の ディーエヌエス サーバで名前解決を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.23",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "FWz には、表1に示す静的 ナット が設定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.24",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表1 FWz に設定されている静的 ナット の内容、抜粋、変換前 アイピー アドレス、変換後 アイピー アドレス、プロトコル割る宛先ポート番号の表。100ドットアルファドットベータドット1 から、次に、192ドット168ドット1ドット1、ティーシーピー割る53、ユーディーピー割る53。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.25",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "100ドットアルファドットベータドット2 から、次に、192ドット168ドット1ドット2、ティーシーピー割る443。100ドットアルファドットベータドット3 から、次に、192ドット168ドット1ドット3、ティーシーピー割る25。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.26",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "注記 100ドットアルファドットベータドット1から100ドットアルファドットベータドット3 は、グローバル アイピー アドレスを示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.27",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "EC サーバは、次の方法でセッション管理を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.28",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ウェブ ブラウザから最初にアクセスを受けたときに、ランダムな値のセッション ID を生成する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.29",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "ウェブ ブラウザへの応答時に、Cookie にセッション ID を書き込んで送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.30",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ウェブ ブラウザによる EC サーバへのアクセスの開始から終了までの一連の通信を、セッション ID を基に、同一のセッションとして管理する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.31",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "EC サイトの応答速度の低下。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.32",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "最近、購買担当者から、EC サイト利用時の応答が遅くなったというクレームが入るようになった。そこで、ワイ社の情報システム部、以下、情シスという、のネットワークチームの エックス主任は、運用 PC を使用して次の手順で原因究明を行った。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.33",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "1番、購買担当者と同じ ユーアールエル でアクセスし、応答が遅いことを確認した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.34",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "2番、ecsvドットexampleドットjp 及び ecsvドットyハイフンshaドットexampleドットlan 宛てに、それぞれ ピング コマンドを発行して応答時間を測定したところ、両者の測定結果に大きな違いはなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.35",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "3番、FWz のログからはサイバー攻撃の兆候は検出されなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.36",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "4番、ssh コマンドで丸1、ecsvドットyハイフンshaドットexampleドットlan にアクセスして シーピーユー 使用率を調べたところ、設計値を大きく超えていた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.37",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "この結果から、エックス主任は、EC サーバが処理能力不足になったと判断した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.38",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "EC サーバの増強構成の設計。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.39",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "エックス主任は、EC サーバの増強が必要になったことを上司の ダブリュー課長に報告し、ダブリュー課長から EC サーバの増強構成の設計指示を受けた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.40",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "EC サーバの増強策としてスケール 空欄ジー 方式とスケール 空欄エイチ 方式を比較検討し、EC サイトを停止せずに EC サーバの増強を行える、スケール 空欄エイチ 方式を採用することを考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.41",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "エックス主任は、丸2、EC サーバを 2 台にすれば EC サイトは十分な処理能力をもつことになるが、2 台増設して 3 台にし、負荷分散装置、以下、エルビー という、によって処理を振り分ける構成を設計した。EC サーバの増強構成を図3に示し、ディーエヌエス サーバに追加する社内向けドメインのリソースレコードを図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.42",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図3 EC サーバの増強構成、抜粋、zハイフンDC では、インターネットに FWz が接続し、FWz は広域イーサ網と ディーエムゼット、192ドット168ドット1ドット0、先頭24ビットがネットワーク部分、の エル2スイッチ に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.43",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図4 ディーエヌエス サーバに追加する社内向けドメインのリソースレコード。4 行のリソースレコード。lbs IN A 192ドット168ドット1ドット4、エルビー の物理 アイピー アドレス。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.44",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "ecsv1 IN A 192ドット168ドット1ドット5、既設 EC サーバの アイピー アドレス。ecsv2 IN A 192ドット168ドット1ドット6、増設 EC サーバ1の アイピー アドレス。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.45",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "ecsv3 IN A 192ドット168ドット1ドット7、増設 EC サーバ2の アイピー アドレス。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.46",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "EC サーバ増強後、購買担当者が ウェブ ブラウザで エイチティーティーピーエス、コロン、スラッシュ2つ、ecsvドットexampleドットjp、スラッシュ、を指定して EC サーバにアクセスし、アクセス先が既設 EC サーバに振り分けられたときのパケットの転送経路を図5に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.47",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "図5 既設 EC サーバに振り分けられたときのパケットの転送経路。PC、200ドットエードットビードットシー、から、次に、インターネットから、次に、FWzから、次に、エルビー、lbs、から、次に、既設 EC サーバ、ecsv1、の経路。行きのパケットは、PC からインターネットへ、及びインターネットから FWz へが、i、FWz から エルビー へが、ii、エルビー から既設 EC サーバへが、iii。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.48",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "戻りのパケットは、既設 EC サーバから エルビー へが、iv、エルビー から FWz へが、v、FWz からインターネットへ、及びインターネットから PC へが、vi、点線の矢印はパケットの転送方向を示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.49",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "注記 200ドットエードットビードットシー は、グローバル アイピー アドレスを示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.50",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "導入する エルビー には、負荷分散用の アイピー アドレスである仮想 アイピー アドレスで受信したパケットを EC サーバに振り分けるとき、送信元 アイピー アドレスを変換する方式、以下、ソース ナット という、と変換しない方式の二つがある。図5中の、i、から、vi、での アイピー ヘッダーの アイピー アドレスの内容を表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.51",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "表2 図5中の、i、から、vi、での アイピー ヘッダーの アイピー アドレスの内容。図5中の番号ごとに、エルビー でソース ナット を行わない場合と行う場合の送信元 アイピー アドレス・宛先 アイピー アドレスを示す表。i、行わない場合 送信元 200ドットエードットビードットシー、宛先 空欄アイ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.52",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 200ドットエードットビードットシー、宛先 空欄アイ。ii、行わない場合 送信元 200ドットエードットビードットシー、宛先 空欄ジェー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.53",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 200ドットエードットビードットシー、宛先 空欄ジェー。iii、行わない場合 送信元 200ドットエードットビードットシー、宛先 192ドット168ドット1ドット5。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.54",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 空欄ケー、宛先 192ドット168ドット1ドット5。iv、行わない場合 送信元 192ドット168ドット1ドット5、宛先 200ドットエードットビードットシー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.55",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 192ドット168ドット1ドット5、宛先 空欄ケー。v、行わない場合 送信元 空欄ジェー、宛先 200ドットエードットビードットシー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.56",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 空欄ジェー、宛先 200ドットエードットビードットシー。vi、行わない場合 送信元 空欄アイ、宛先 200ドットエードットビードットシー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.57",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "行う場合 送信元 空欄アイ、宛先 200ドットエードットビードットシー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.58",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "EC サーバの増強構成と エルビー の設定。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.59",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "エックス主任が設計した内容を ダブリュー課長に説明したときの、2 人の会話を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.60",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "エックス主任、エルビー を利用して EC サーバを増強する構成を考えました。購買担当者が EC サーバにアクセスするときの ユーアールエル の変更は不要です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.61",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "ダブリュー課長、ディーエヌエス サーバに対しては、図4のレコードを追加するだけで良いのでしょうか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.62",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "エックス主任、そうです。EC サーバの増強後も、図2で示したゾーン情報の変更は不要ですが、丸3、図2中の項番5と項番11のリソースレコードは、図3の構成では図1とは違う機器の特別な アイピー アドレスを示すことになります。また、丸4、図4のリソースレコードの追加に対応して、既設 EC サーバに設定されている二つの情報を変更します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.63",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "ダブリュー課長、分かりました。エルビー ではソース ナット を行うのでしょうか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.64",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "エックス主任、現在の EC サーバの運用を変更しないために、ソース ナット は行わない予定です。この場合、パケットの転送を図5の経路にするために、丸5、既設 EC サーバでは、デフォルトゲートウェイの アイピー アドレスを変更します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.65",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "ダブリュー課長、次に、EC サーバのメンテナンス方法を説明してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.66",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "エックス主任、はい。まず、メンテナンスを行う EC サーバを負荷分散の対象から外し、その後に、運用 PC から当該 EC サーバにアクセスして、メンテナンス作業を行います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.67",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "ダブリュー課長、エックス主任が考えている設定では、運用 PC から EC サーバとは通信できないと思いますが、どうでしょうか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.68",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "エックス主任、うっかりしていました。導入予定の エルビー はルータとしては動作しませんから、ご指摘の問題が発生してしまいます。対策方法として、EC サーバに設定するデフォルトゲートウェイを図1の構成時のままとし、エルビー ではソース ナット を行うとともに、丸6、EC サーバ宛てに送信する エイチティーティーピー ヘッダーに XハイフンForwardedハイフンFor フィールドを追加するようにします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.69",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "ダブリュー課長、それで良いでしょう。ところで、図3の構成では、増設 EC サーバにもサーバ証明書をインストールすることになるのでしょうか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.70",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "エックス主任、いいえ。増設 EC サーバにはインストールせずに丸7、既設 EC サーバ内のサーバ証明書の流用で対応できます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.71",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "ダブリュー課長、分かりました。負荷分散やセッション維持などの方法は設計済みでしょうか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.72",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "エックス主任、構成が決まりましたので、これから エルビー の制御方式について検討します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.73",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "エルビー の制御方式の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.74",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "エックス主任は、導入予定の エルビー がもつ負荷分散機能、セッション維持機能、ヘルスチェック機能の三つについて調査し、次の方式を利用することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.75",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "負荷分散機能。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.76",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "アクセス元であるクライアントからのリクエストを、負荷分散対象のサーバに振り分ける機能である。ワイ社の EC サーバは、リクエストの内容によってサーバに掛かる負荷が大きく異なるので、EC サーバにエージェントを導入し、エージェントが取得した情報を基に、EC サーバに掛かる負荷の偏りを小さくすることが可能な動的振分け方式を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.77",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "セッション維持機能。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.78",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "同一のアクセス元からのリクエストを、同一セッションの間は同じサーバに転送する機能である。アクセス元の識別は、アイピー アドレス、アイピー アドレスとポート番号との組合せ、及び Cookie に記録された情報によって行う、三つの方式がある。アイピー アドレスでアクセス元を識別する場合、インターネットアクセス時に送信元 アイピー アドレスが同じアドレスになる会員企業では、複数の購買担当者がアクセスする EC サーバが同一になってしまう問題が発生する。丸8、アイピー アドレスとポート番号との組合せでアクセス元を識別する場合は、ティーシーピー コネクションが切断されると再接続時にセッション維持ができなくなる問題が発生する。そこで、丸9、Cookie 中のセッション ID と振分け先のサーバから構成されるセッション管理テーブルを エルビー が作成し、このテーブルを使用してセッションを維持する方式を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.79",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "ヘルスチェック機能。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.80",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "振分け先のサーバの稼働状態を定期的に監視し、障害が発生したサーバを負荷分散の対象から外す機能である。丸10、ヘルスチェックは、レイヤー3、4 及び 7 の各レイヤーで稼働状態を監視する方式があり、ここではレイヤー7 方式を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.81",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "エックス主任が、エルビー の制御方式の検討結果を ダブリュー課長に説明した後、ダブリュー課長から新たな検討事項の指示を受けた。そのときの、2 人の会話を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.82",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "ダブリュー課長、運用チームから、EC サイトのアカウント情報の管理負荷が大きくなってきたので、管理負荷の軽減策の検討要望が挙がっています。会員企業からは、自社で管理しているアカウント情報を使って EC サーバにログインできるようにして欲しいとの要望があります。これらの要望に応えるために、EC サーバの サムル2.0、Security Assertion Markup Language 2.0、への対応について検討してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.83",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "エックス主任、分かりました。検討してみます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.84",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "サムル2.0 の調査と EC サーバへの対応の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.85",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "エックス主任が サムル2.0 について調査して理解した内容を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.86",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "サムル は、認証・認可の要求割る応答のプロトコルとその情報を表現するための標準規格であり、一度の認証で複数のサービスが利用できるシングルサインオン、以下、エスエスオー という、を実現することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.87",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "サムル では、利用者にサービスを提供する SP、Service Provider、と、利用者の認証・認可の情報を SP に提供する アイディーピー、Identity Provider、との間で、情報の交換を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.88",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "アイディーピー は、サムル アサーションと呼ばれる XML ドキュメントを作成し、利用者を介して SP に送信する。サムル アサーションには、次の三つの種類がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.89",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "a、利用者が アイディーピー にログインした時刻、場所、使用した認証の種類などの情報が記述される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.90",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "b、利用者の名前、生年月日など利用者を識別する情報が記述される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.91",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "c、利用者がもつサービスを利用する権限などの情報が記述される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.92",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "SP は、アイディーピー から提供された サムル アサーションを基に、利用者にサービスを提供する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.93",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "アイディーピー、SP 及び利用者間の情報の交換方法は、サムル プロトコルとしてまとめられており、メッセージの送受信には エイチティーティーピー などが使われる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.94",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "zハイフンDC で稼働する ワイ社の EC サーバが サムル の SP に対応すれば、購買担当者は、自社内のディレクトリサーバ、以下、DS という、などで管理するアカウント情報を使って、EC サーバに安全に エスエスオー でアクセスできる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.95",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "エックス主任は、ケルベロス認証を利用して社内のサーバに エスエスオー でアクセスしている会員企業 イー 社を例として取り上げ、e 社内の PC が サムル を利用して ワイ社の EC サーバにも エスエスオー でアクセスする場合のシステム構成及び通信手順について考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.96",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "会員企業 イー 社のシステム構成を図6に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.97",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "図6 会員企業 イー 社のシステム構成、抜粋、インターネットに zハイフンDC、ワイ社の EC サイト、と会員企業 イー 社の エフダブリュー が接続している。e 社では エフダブリュー の下に エル2スイッチ があり、エル2スイッチ に複数の社内サーバ、PC、DS、認証連携サーバが接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.98",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "注記 網掛けの認証連携サーバは、サムル を利用するために新たに導入する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.99",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "図6で示した会員企業 イー 社のシステムの概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.100",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "イー 社ではケルベロス認証を利用し、社内サーバに エスエスオー でアクセスしている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.101",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "イー 社内の DS は、従業員のアカウント情報を管理している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.102",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "PC 及び社内サーバは、それぞれ自身の共通鍵を保有している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.103",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "DS は、PC 及び社内サーバそれぞれの共通鍵の管理を行うとともに、チケットの発行を行う鍵配布センター、以下、KDC という、機能をもっている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.104",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "KDC が発行するチケットには、PC の利用者の身分証明書に相当するチケット、以下、TGT という、と PC の利用者がアクセスするサーバで認証を受けるためのチケット、以下、ST という、の 2 種類がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.105",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "認証連携サーバは アイディーピー として働き、ケルベロス認証と サムル との間で認証連携を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.106",
+      "role": "condition",
+      "source_ref": "conditions[74]",
+      "say": "エックス主任は、e 社内の PC から ワイ社の EC サーバに サムル を利用して エスエスオー でアクセスするときの通信手順と処理の概要を、次のようにまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.107",
+      "role": "condition",
+      "source_ref": "conditions[75]",
+      "say": "イー 社内の PC から EC サーバに エスエスオー でアクセスするときの通信手順を図7に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.108",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "図7 イー 社内の PC から EC サーバに エスエスオー でアクセスするときの通信手順、抜粋、登場するのは、会員企業 イー 社の購買担当者の PC、DS、KDC、アイディーピー である認証連携サーバ、及び zハイフンDC の SP である ワイ社の EC サーバ。i、PCから、次に、EC サーバ、エイチティーティーピー 要求、ログイン要求。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.109",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "ii、EC サーバから、次に、PC、エイチティーティーピー 応答 アイディーピー にリダイレクト、アイディーピー に認証を要求する サムル Request。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.110",
+      "role": "condition",
+      "source_ref": "conditions[76]",
+      "say": "図7中の、i、から、ix、の処理の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.111",
+      "role": "condition",
+      "source_ref": "conditions[77]",
+      "say": "i、購買担当者が PC を使用して EC サーバにログイン要求を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.112",
+      "role": "condition",
+      "source_ref": "conditions[78]",
+      "say": "ii、SP である EC サーバは、丸11、サムル 認証要求、サムル Request、を作成し アイディーピー である認証連携サーバにリダイレクトを要求する応答を行う。ここで、EC サーバには、丸12、アイディーピー が作成するデジタル署名の検証に必要な情報などが設定され、アイディーピー との間で信頼関係が構築されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.113",
+      "role": "condition",
+      "source_ref": "conditions[79]",
+      "say": "iii、PC は サムル Request を アイディーピー に転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.114",
+      "role": "condition",
+      "source_ref": "conditions[80]",
+      "say": "iv、アイディーピー は PC に認証を求める。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.115",
+      "role": "condition",
+      "source_ref": "conditions[81]",
+      "say": "v、PC は、KDC に TGT を提示して アイディーピー へのアクセスに必要な ST の発行を要求する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.116",
+      "role": "condition",
+      "source_ref": "conditions[82]",
+      "say": "vi、KDC は、TGT を基に、購買担当者の身元情報やセッション鍵が含まれた ST を発行し、アイディーピー の鍵で ST を暗号化する。さらに、KDC は、暗号化した ST にセッション鍵などを付加し、全体を PC の鍵で暗号化した情報を PC に払い出す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.117",
+      "role": "condition",
+      "source_ref": "conditions[83]",
+      "say": "vii、PC は、丸13、受信した情報の中から ST を取り出し、ケルベロス認証向けの API を利用して、ST を アイディーピー に提示する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.118",
+      "role": "condition",
+      "source_ref": "conditions[84]",
+      "say": "viii、アイディーピー は、ST の内容を基に購買担当者を認証し、デジタル署名付きの サムル アサーションを含む サムル 応答、サムル Response、を作成して、SP にリダイレクトを要求する応答を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.119",
+      "role": "condition",
+      "source_ref": "conditions[85]",
+      "say": "ix、PC は、サムル Response を SP に転送する。SP は、サムル Response に含まれる丸14、デジタル署名を検証し、検証結果に問題がない場合、サムル アサーションを基に、購買担当者が正当な利用者であることの確認、及び購買担当者に対して提供するサービス範囲を定めた利用権限の付与の、二つの処理を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.120",
+      "role": "condition",
+      "source_ref": "conditions[86]",
+      "say": "エックス主任は、EC サーバの サムル2.0 対応の検討結果を基に、サムル2.0 に対応する場合の EC サーバプログラムの改修作業の概要を ダブリュー課長に説明した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.121",
+      "role": "condition",
+      "source_ref": "conditions[87]",
+      "say": "ダブリュー課長は、エックス主任の設計した EC サーバの増強案、及び サムル2.0 対応のための EC サーバの改修などについて、経営会議で提案して承認を得ることができた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.122",
+      "role": "condition",
+      "source_ref": "conditions[88]",
+      "say": "設問1。図2中の 空欄エー、空欄ビー に入れる適切なリソースレコード名を、空欄シー から 空欄エフ に入れる適切な アイピー アドレスを、それぞれ答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.123",
+      "role": "condition",
+      "source_ref": "conditions[89]",
+      "say": "設問2の1。ユーアールエル を エイチティーティーピーエス、コロン、スラッシュ2つ、ecsvドットyハイフンshaドットexampleドットlan、スラッシュ、に設定して EC サーバにアクセスすると、ティーエルエス のハンドシェイク中にエラーメッセージが ウェブ ブラウザに表示される。その理由を、サーバ証明書のコモン名に着目して、25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.124",
+      "role": "condition",
+      "source_ref": "conditions[90]",
+      "say": "設問2の2。本文中の下線丸1、でアクセスしたとき、運用 PC が送信したパケットが EC サーバに届くまでに経由する機器を、図1中の機器名で全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.125",
+      "role": "condition",
+      "source_ref": "conditions[91]",
+      "say": "設問3の1。本文中の 空欄ジー、空欄エイチ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.126",
+      "role": "condition",
+      "source_ref": "conditions[92]",
+      "say": "設問3の2。本文中の下線丸2、について、2 台ではなく 3 台構成にする目的を、35 字以内で答えよ。ここで、将来のアクセス増加については考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.127",
+      "role": "condition",
+      "source_ref": "conditions[93]",
+      "say": "設問3の3。表2中の 空欄アイ から 空欄ケー に入れる適切な アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.128",
+      "role": "condition",
+      "source_ref": "conditions[94]",
+      "say": "設問4の1。本文中の下線丸3、について、どの機器を示すことになるかを、図3中の機器名で答えよ。また、下線丸3、の特別な アイピー アドレスは何と呼ばれるかを、本文中の字句で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.129",
+      "role": "condition",
+      "source_ref": "conditions[95]",
+      "say": "設問4の2。本文中の下線丸4、について、ホスト名のほかに変更する情報を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.130",
+      "role": "condition",
+      "source_ref": "conditions[96]",
+      "say": "設問4の3。本文中の下線丸5、について、どの機器からどの機器の アイピー アドレスに変更するのかを、図3中の機器名で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.131",
+      "role": "condition",
+      "source_ref": "conditions[97]",
+      "say": "設問4の4。本文中の下線丸6、について、XハイフンForwardedハイフンFor フィールドを追加する目的を、35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.132",
+      "role": "condition",
+      "source_ref": "conditions[98]",
+      "say": "設問4の5。本文中の下線丸7、について、対応するための作業内容を、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.133",
+      "role": "condition",
+      "source_ref": "conditions[99]",
+      "say": "設問5の1。本文中の下線丸8、について、セッション維持ができなくなる理由を、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.134",
+      "role": "condition",
+      "source_ref": "conditions[100]",
+      "say": "設問5の2。本文中の下線丸9、について、エルビー がセッション管理テーブルに新たなレコードを登録するのは、どのような場合か。60 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.135",
+      "role": "condition",
+      "source_ref": "conditions[101]",
+      "say": "設問5の3。本文中の下線丸10、について、レイヤー3 及びレイヤー4 方式では適切な監視が行われない。その理由を 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.136",
+      "role": "condition",
+      "source_ref": "conditions[102]",
+      "say": "設問6の1。本文中の下線丸11、について、ログイン要求を受信した EC サーバがリダイレクト応答を行うために必要とする情報を、購買担当者の認証・認可の情報を提供する アイディーピー が会員企業によって異なることに着目して、30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.137",
+      "role": "condition",
+      "source_ref": "conditions[103]",
+      "say": "設問6の2。本文中の下線丸12、について、図7の手順の処理を行うために、EC サーバに登録すべき情報を、15 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.138",
+      "role": "condition",
+      "source_ref": "conditions[104]",
+      "say": "設問6の3。本文中の下線丸13、について、取り出した ST を PC は改ざんすることができない。その理由を 20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.139",
+      "role": "condition",
+      "source_ref": "conditions[105]",
+      "say": "設問6の4。本文中の下線丸14、について、受信した サムル アサーションに対して検証できる内容を二つ挙げ、それぞれ 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.140",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.141",
+      "role": "reveal",
+      "source_ref": "conditions[88]",
+      "say": "設問1の解答例。空欄エーは、NS。空欄ビーは、エムエックス。空欄シーは、100ドットアルファドットベータドット1。空欄ディーは、100ドットアルファドットベータドット3。空欄イーは、192ドット168ドット1ドット1。空欄エフは、192ドット168ドット1ドット3。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.142",
+      "role": "reason",
+      "source_ref": "conditions[88]",
+      "say": "設問1のポイントは、名前と住所です。ディーエヌエスの登録情報には、サーバ名、配送先、アイピーアドレスなど、それぞれ役割があります。サーバが置かれた区画と、外側から見せる住所を対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.143",
+      "role": "reveal",
+      "source_ref": "conditions[89]",
+      "say": "設問2の1の解答例。コモン名とユーアールエルのドメインとが異なるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.144",
+      "role": "reveal",
+      "source_ref": "conditions[90]",
+      "say": "設問2の2の解答例。エル3スイッチ、FWz、エル2スイッチ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.145",
+      "role": "reason",
+      "source_ref": "conditions[89]",
+      "say": "設問2のポイントは、接続の条件です。証明書が示す名前と、ブラウザがアクセスする名前が合う必要があります。パケットが通る機器は、どの区画から入り、どこでアドレスが変わるかを順に追うと分かります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.146",
+      "role": "reveal",
+      "source_ref": "conditions[91]",
+      "say": "設問3の1の解答例。空欄ジーは、アップ。空欄エイチは、アウト。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.147",
+      "role": "reveal",
+      "source_ref": "conditions[92]",
+      "say": "設問3の2の解答例。1台故障時にも、ECサイトの応答速度の低下を発生させないため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.148",
+      "role": "reveal",
+      "source_ref": "conditions[93]",
+      "say": "設問3の3の解答例。空欄アイは、100ドットアルファドットベータドット2。空欄ジェーは、192ドット168ドット1ドット2。空欄ケーは、192ドット168ドット1ドット4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.149",
+      "role": "reason",
+      "source_ref": "conditions[91]",
+      "say": "設問3のポイントは、台数と予備です。処理能力を増やす方法には、1台を強くする方法と、台数を増やす方法があります。この設計では1台が故障しても2台で必要な量を処理できるよう、3台に増やします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.150",
+      "role": "reveal",
+      "source_ref": "conditions[94]",
+      "say": "設問4の1の解答例。どの機器は、エルビー。アイピーアドレスの呼称は、仮想アイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.151",
+      "role": "reveal",
+      "source_ref": "conditions[95]",
+      "say": "設問4の2の解答例。自身の、アイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.152",
+      "role": "reveal",
+      "source_ref": "conditions[96]",
+      "say": "設問4の3の解答例。FWz から エルビー に変更。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.153",
+      "role": "reveal",
+      "source_ref": "conditions[97]",
+      "say": "設問4の4の解答例。ECサーバに、アクセス元PCのアイピーアドレスを通知するため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.154",
+      "role": "reveal",
+      "source_ref": "conditions[98]",
+      "say": "設問4の5の解答例。既設ECサーバにインストールされているサーバ証明書と秘密鍵のペアを、エルビーに移す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.155",
+      "role": "reason",
+      "source_ref": "conditions[94]",
+      "say": "設問4のポイントは、負荷分散の窓口です。利用者は仮想アイピーアドレスを目指し、負荷分散装置が後ろのサーバへ振り分けます。往復が装置を通るように設定します。装置で暗号化をほどくなら、そこで必要な証明書と秘密鍵を保管します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.156",
+      "role": "reveal",
+      "source_ref": "conditions[99]",
+      "say": "設問5の1の解答例。ティーシーピーコネクションが再設定されるたびに、ポート番号が変わる可能性があるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.157",
+      "role": "reveal",
+      "source_ref": "conditions[100]",
+      "say": "設問5の2の解答例。サーバからの応答に含まれるCookie中のセッションIDが、セッション管理テーブルに存在しない場合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.158",
+      "role": "reveal",
+      "source_ref": "conditions[101]",
+      "say": "設問5の3の解答例。サービスが稼働しているかどうか検査しないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.159",
+      "role": "reason",
+      "source_ref": "conditions[99]",
+      "say": "設問5のポイントは、利用者の通信を保つです。ポート番号は接続を作り直すと変わることがあります。クッキーならアプリで使う識別番号を保存し、同じサーバへつなげます。機器の生存に加えて、サービス自体の応答を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.160",
+      "role": "reveal",
+      "source_ref": "conditions[102]",
+      "say": "設問6の1の解答例。アクセス元の購買担当者が所属している会員企業の情報。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.161",
+      "role": "reveal",
+      "source_ref": "conditions[103]",
+      "say": "設問6の2の解答例。アイディーピーの公開鍵証明書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.162",
+      "role": "reveal",
+      "source_ref": "conditions[104]",
+      "say": "設問6の3の解答例。アイディーピーの鍵を所有していないから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.163",
+      "role": "reveal",
+      "source_ref": "conditions[105]",
+      "say": "設問6の4の解答例。丸1は、信頼関係のあるアイディーピーが生成したものであること。丸2は、サムルアサーションが改ざんされていないこと。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.164",
+      "role": "reason",
+      "source_ref": "conditions[102]",
+      "say": "設問6のポイントは、認証の連携です。サムルでは、利用者を確認した別の組織から、確認結果の文書を受け取ります。信頼する発行者の公開鍵で署名を調べれば、誰が発行したかと、途中で書き換えられていないかを確かめられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.165",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "増強では、負荷を分けるだけでなく、同じ買い物の途中経過と本人確認が引き継がれることを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p12.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p13.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p14.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p15.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p16.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p17.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p18.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p19.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p20.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p21.webp",
+    "https://www.kakomon-ai.jp/images/ipa-written-qb7/nw/2023-spring-pm2/question-p22.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 EC サイトに関連するシステムの構成（抜粋）",
+      "source_note": "複数の会員企業がインターネットに接続している。z-DC では，インターネットに FWz が接続し，FWz は DMZ（192.168.1.0/24）の L2SW と広域イーサ網に接続している。EC サイト（点線の囲み）の L2SW には，EC サーバ（ホスト名 ecsv），メールサーバ（ホスト名 mail），DNS サーバ（ホスト名 ns）が接続している。Y 社では，FWy がインターネットと L3SW に接続し，L3SW は広域イーサ網と 2 台の運用 PC（192.168.0.0/24）に接続している。凡例：広域イーサ網：広域イーサネットサービス網，FW：ファイアウォール，L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ。注記 ecsv，mail，ns は，ホスト名である。"
+    },
+    {
+      "id": "figure2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図2 DNS サーバに設定されているゾーン情報（抜粋）",
+      "source_note": "項番とゾーン情報の表。項番1〜6と項番7〜12がそれぞれ太枠で囲まれている。項番1：@ IN SOA ns.example.jp. hostmaster.example.jp.（省略）。項番2：IN ［ a ］ ns.example.jp.。項番3：IN ［ b ］ 10 mail.example.jp.。項番4：ns IN A ［ c ］。項番5：ecsv IN A（省略）。項番6：mail IN A ［ d ］。項番7：@ IN SOA ns.y-sha.example.lan. hostmaster.y-sha.example.lan.（省略）。項番8：IN ［ a ］ ns.y-sha.example.lan.。項番9：IN ［ b ］ 10 mail.y-sha.example.lan.。項番10：ns IN A ［ e ］。項番11：ecsv IN A（省略）。項番12：mail IN A ［ f ］。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 FWz に設定されている静的 NAT の内容（抜粋）",
+      "source_note": "変換前 IP アドレス，変換後 IP アドレス，プロトコル／宛先ポート番号の表。100.α.β.1 → 192.168.1.1，TCP/53，UDP/53。100.α.β.2 → 192.168.1.2，TCP/443。100.α.β.3 → 192.168.1.3，TCP/25。注記 100.α.β.1〜100.α.β.3 は，グローバル IP アドレスを示す。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 EC サーバの増強構成（抜粋）",
+      "source_note": "z-DC では，インターネットに FWz が接続し，FWz は広域イーサ網と DMZ（192.168.1.0/24）の L2SW に接続している。EC サイト（点線の囲み）の L2SW には，LB（ホスト名 lbs），既設 EC サーバ（ホスト名 ecsv1），増設 EC サーバ1（ホスト名 ecsv2），増設 EC サーバ2（ホスト名 ecsv3），メールサーバ（ホスト名 mail），DNS サーバ（ホスト名 ns）が接続している。注記 lbs は LB のホスト名であり，ecsv1〜ecsv3 は増強後の EC サーバのホスト名である。"
+    },
+    {
+      "id": "figure5",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図4 DNS サーバに追加する社内向けドメインのリソースレコード",
+      "source_note": "4 行のリソースレコード。lbs IN A 192.168.1.4 ;LB の物理 IP アドレス。ecsv1 IN A 192.168.1.5 ;既設 EC サーバの IP アドレス。ecsv2 IN A 192.168.1.6 ;増設 EC サーバ1の IP アドレス。ecsv3 IN A 192.168.1.7 ;増設 EC サーバ2の IP アドレス。"
+    },
+    {
+      "id": "figure6",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図5 既設 EC サーバに振り分けられたときのパケットの転送経路",
+      "source_note": "PC（200.a.b.c）→インターネット→FWz→LB（lbs）→既設 EC サーバ（ecsv1）の経路。行きのパケットは，PC からインターネットへ，及びインターネットから FWz へが (ⅰ)，FWz から LB へが (ⅱ)，LB から既設 EC サーバへが (ⅲ)。戻りのパケットは，既設 EC サーバから LB へが (ⅳ)，LB から FWz へが (ⅴ)，FWz からインターネットへ，及びインターネットから PC へが (ⅵ)。点線の矢印はパケットの転送方向を示す。注記 200.a.b.c は，グローバル IP アドレスを示す。"
+    },
+    {
+      "id": "figure7",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 図5中の(ⅰ)〜(ⅵ)での IP ヘッダーの IP アドレスの内容",
+      "source_note": "図5中の番号ごとに，LB でソース NAT を行わない場合と行う場合の送信元 IP アドレス・宛先 IP アドレスを示す表。(ⅰ)：行わない場合 送信元 200.a.b.c，宛先 ［ i ］。行う場合 送信元 200.a.b.c，宛先 ［ i ］。(ⅱ)：行わない場合 送信元 200.a.b.c，宛先 ［ j ］。行う場合 送信元 200.a.b.c，宛先 ［ j ］。(ⅲ)：行わない場合 送信元 200.a.b.c，宛先 192.168.1.5。行う場合 送信元 ［ k ］，宛先 192.168.1.5。(ⅳ)：行わない場合 送信元 192.168.1.5，宛先 200.a.b.c。行う場合 送信元 192.168.1.5，宛先 ［ k ］。(ⅴ)：行わない場合 送信元 ［ j ］，宛先 200.a.b.c。行う場合 送信元 ［ j ］，宛先 200.a.b.c。(ⅵ)：行わない場合 送信元 ［ i ］，宛先 200.a.b.c。行う場合 送信元 ［ i ］，宛先 200.a.b.c。"
+    },
+    {
+      "id": "figure8",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図6 会員企業 e 社のシステム構成（抜粋）",
+      "source_note": "インターネットに z-DC（Y 社の EC サイト）と会員企業 e 社の FW が接続している。e 社では FW の下に L2SW があり，L2SW に複数の社内サーバ，PC，DS，認証連携サーバが接続している。注記 網掛けの認証連携サーバは，SAML を利用するために新たに導入する。"
+    },
+    {
+      "id": "figure9",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図7 e 社内の PC から EC サーバに SSO でアクセスするときの通信手順（抜粋）",
+      "source_note": "登場するのは，会員企業 e 社の購買担当者の PC，DS（KDC），IdP である認証連携サーバ，及び z-DC の SP である Y 社の EC サーバ。(ⅰ) PC→EC サーバ：HTTP 要求（ログイン要求）。(ⅱ) EC サーバ→PC：HTTP 応答 IdP にリダイレクト（IdP に認証を要求する SAML Request）。(ⅲ) PC→認証連携サーバ：HTTP 要求 ログイン画面要求（SAML Request）。(ⅳ) 認証連携サーバ→PC：HTTP 応答（401，WWW-Authenticate）。(ⅴ) PC→DS（KDC）：IdP の ST 要求（TGT を提示）。(ⅵ) DS（KDC）→PC：IdP の ST 提供。(ⅶ) PC→認証連携サーバ：HTTP 要求（ケルベロス認証向けの API を利用して ST を提示）。(ⅷ) 認証連携サーバ→PC：HTTP 応答 SP にリダイレクト（SAML Response）。(ⅸ) PC→EC サーバ：HTTP 要求（SAML Response）。その後，EC サーバ→PC：HTTP 通信（サービス提供）。注記1 本図では，購買担当者は PC にログインして TGT を取得しているが，IdP 向けの ST を所有していない状態での通信手順を示している。注記2 LB の記述は，図中から省略している。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.145",
+      "kind": "table",
+      "title": "接続の条件",
+      "rows": [
+        [
+          "設問2",
+          "接続の条件"
+        ],
+        [
+          "設問2(1)",
+          "コモン名とURLのドメインとが異なるから"
+        ],
+        [
+          "設問2(2)",
+          "L3SW，FWz，L2SW"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.149",
+      "kind": "table",
+      "title": "台数と予備",
+      "rows": [
+        [
+          "設問3",
+          "台数と予備"
+        ],
+        [
+          "設問3(1)",
+          "アップ、アウト"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.155",
+      "kind": "table",
+      "title": "負荷分散の窓口",
+      "rows": [
+        [
+          "設問4",
+          "負荷分散の窓口"
+        ],
+        [
+          "設問4(1)",
+          "LB、仮想IPアドレス"
+        ],
+        [
+          "設問4(2)",
+          "（自身の）IPアドレス"
+        ],
+        [
+          "設問4(3)",
+          "FWz から LB に変更"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.159",
+      "kind": "table",
+      "title": "利用者の通信を保つ",
+      "rows": [
+        [
+          "設問5",
+          "利用者の通信を保つ"
+        ],
+        [
+          "設問5(3)",
+          "サービスが稼働しているかどうか検査しないから"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.164",
+      "kind": "table",
+      "title": "認証の連携",
+      "rows": [
+        [
+          "設問6",
+          "認証の連携"
+        ],
+        [
+          "設問6(1)",
+          "アクセス元の購買担当者が所属している会員企業の情報"
+        ],
+        [
+          "設問6(2)",
+          "IdPの公開鍵証明書"
+        ],
+        [
+          "設問6(3)",
+          "IdPの鍵を所有していないから"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_pm2_ans.pdf"
+    }
+  ]
+}

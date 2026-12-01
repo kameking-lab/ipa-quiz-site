@@ -1,0 +1,279 @@
+{
+  "question_id": "nw-2023h-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 11,
+    "prompt": "IP ネットワークにおいて IEEE 802.1Qで使用される VLAN タグは図のイーサネットフレームのどの位置に挿入されるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①。エスエフディーと宛先マックアドレスの間。"
+      },
+      {
+        "label_official": "イ",
+        "text": "②。送信元マックアドレスとタイプ又は長さの間。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "③。タイプ又は長さとアイピーヘッダーの間。"
+      },
+      {
+        "label_official": "エ",
+        "text": "④。アイピーヘッダーとデータの間。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "VLANタグの位置について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。VLANタグの位置。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピー ネットワークにおいて アイ・トリプルイー 802.1Qで使用される ブイラン タグは図のイーサネットフレームのどの位置に挿入されるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "先頭から、プリアンブル、エスエフディー、宛先マックアドレス、送信元マックアドレス、タイプ又は長さ、アイピーヘッダー、データ、エフシーエスの順です。番号は4つの境目に付いています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。丸1、エスエフディーと宛先マックアドレスの間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。丸2、送信元マックアドレスとタイプ又は長さの間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。丸3、タイプ又は長さとアイピーヘッダーの間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。丸4、アイピーヘッダーとデータの間。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "VLANタグの位置について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。丸2、送信元マックアドレスとタイプ又は長さの間。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、丸2、送信元マックアドレスとタイプ又は長さの間、という内容でした。正しいです。802.1Qのブイランタグは送信元マックアドレスと元のタイプ又は長さの間に入ります。本文の丸2、がこの境界であり、ブイランアイディーなどの識別情報を追加できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、丸1、エスエフディーと宛先マックアドレスの間、という内容でした。誤りです。丸1、は宛先マックアドレスより前なので、タグの正しい挿入位置ではありません。ブイランタグはマックアドレスの並びの前でなく、送信元マックアドレスの直後に置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、丸3、タイプ又は長さとアイピーヘッダーの間、という内容でした。誤りです。丸3、は元のタイプ又は長さとアイピーヘッダーの間です。タグはそれより前、送信元マックアドレスの直後に入り、元のタイプ又は長さはタグの後ろへ続きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、丸4、アイピーヘッダーとデータの間、という内容でした。誤りです。丸4、はアイピーヘッダーの後ろであり、Ethernetのデータ部分の内側です。ブイランタグはアイピーデータへ入れるのでなく、マックアドレスに続くレイヤ2のヘッダーに置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "丸1、は宛先マックアドレスの前、丸3、はアイピーヘッダーの前、丸4、はアイピーヘッダーの後なので該当しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "①。エスエフディーと宛先マックアドレスの間。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "②。送信元マックアドレスとタイプ又は長さの間。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "③。タイプ又は長さとアイピーヘッダーの間。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "④。アイピーヘッダーとデータの間。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.14"
+    }
+  ],
+  "imageUrls": [
+    "video-scripts/nw-2023s-all-full/figures/am2-q11.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "video-scripts/nw-2023s-all-full/figures/am2-q11.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.11",
+      "kind": "steps",
+      "title": "VLANタグの位置",
+      "rows": [
+        [
+          "既存フィールド",
+          "送信元MACアドレス"
+        ],
+        [
+          "追加フィールド",
+          "VLANタグ"
+        ],
+        [
+          "既存フィールド",
+          "タイプ又は長さ"
+        ]
+      ]
+    }
+  ]
+}

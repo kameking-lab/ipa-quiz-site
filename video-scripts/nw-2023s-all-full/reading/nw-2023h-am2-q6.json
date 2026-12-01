@@ -1,0 +1,226 @@
+{
+  "question_id": "nw-2023h-am2-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 6,
+    "prompt": "平均ビット誤り率が1×10⁻⁵の回線を用いて,200,000 バイトのデータを100バイトずつの電文に分けて送信する。送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2"
+      },
+      {
+        "label_official": "イ",
+        "text": "4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "8"
+      },
+      {
+        "label_official": "エ",
+        "text": "16"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "誤りが発生する電文の平均個数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。電文のビット誤り。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均ビット誤り率が1かける10のマイナス5乗の回線を用いて、200、000 バイトのデータを100バイトずつの電文に分けて送信する。送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。16。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤りが発生する電文の平均個数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。16。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、16、という内容でした。条件は20万バイトを100バイトずつに分け、1ビットの誤り率は10万分の1です。電文は2,000個です。100バイトをビットに直すと800ビットです。誤りがまれなので、電文1個の誤り確率はおよそ800かける10万分の1、0.008です。2,000を掛けて約16個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2,000を掛けて約16個です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q6.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q6.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q6.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6.09",
+      "kind": "calc",
+      "title": "電文のビット誤り",
+      "rows": [
+        [
+          "電文の数",
+          "200,000 ÷ 100 ＝ 2,000個"
+        ],
+        [
+          "電文1個の誤り確率",
+          "800 × 10⁻⁵ ≈ 0.008"
+        ],
+        [
+          "誤りを含む電文",
+          "2,000 × 0.008 ≈ 16個"
+        ]
+      ],
+      "pinned_numbers": [
+        "200,000バイト",
+        "100バイト/電文",
+        "ビット誤り率 10⁻⁵"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}
