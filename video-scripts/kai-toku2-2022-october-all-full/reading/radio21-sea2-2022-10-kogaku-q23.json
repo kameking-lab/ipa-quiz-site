@@ -1,0 +1,258 @@
+{
+  "question_id": "radio21-sea2-2022-10-kogaku-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/4/kai-toku-2-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "船舶用レーダーの映像において、図のように多数 の斑点が現れ変化する現象は、どのようなときに生 ずると考えられるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "他のレーダーによる干渉があるとき。"
+      },
+      {
+        "label_official": "2",
+        "text": "送電線が近くにあるとき。"
+      },
+      {
+        "label_official": "3",
+        "text": "海岸線が近くにあるとき。"
+      },
+      {
+        "label_official": "4",
+        "text": "位置変化の速いものが近くにあるとき。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "レーダーに多数の斑点が現れ変化するのは、どのようなときですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問23。船舶用レーダーの斑点。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "船舶用レーダーの映像において、図のように多数の斑点が現れ変化する現象は、どのようなときに生ずると考えられるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "レーダーの丸い表示の図です。中心の周りに多くの斑点があり、斑点の列は曲線を描いて外側へ広がっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。他のレーダーによる干渉があるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。送電線が近くにあるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。海岸線が近くにあるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。位置変化の速いものが近くにあるとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レーダーに多数の斑点が現れ変化するのは、どのようなときですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。他のレーダーによる干渉があるとき。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、他のレーダーによる干渉があるときという内容でした。レーダーは自分で送った電波の反射を使って、物の位置を表示します。他のレーダーの電波を受けると、反射とは異なる時刻に信号が入ります。それが変化する斑点の列として表示される場合があります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、送電線が近くにあるときという内容でした。送電線の近接という位置条件は、図の多数の変化する干渉斑点を説明する原因ではない。図示されたパルスの干渉による映像を選ぶ。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、海岸線が近くにあるときという内容でした。海岸線からの反射は通常その地形に対応する方向、距離に現れる。図のような多数の変化する曲線状の斑点は、海岸線の近接を示したものではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、位置変化の速いものが近くにあるときという内容でした。高速で位置が変わる一つの物標はその物標の映像位置を変えるが、図の多数の干渉斑点全体の原因とはならない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "位置が変わる多数の点が並ぶ場合は、他レーダーの電波との干渉を考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "他のレーダーによる干渉があるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "送電線が近くにあるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "海岸線が近くにあるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "位置変化の速いものが近くにあるとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kai-toku2/radio21-sea2-2022-10-kogaku-q23-original.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "レーダーの丸い表示の図です。中心の周りに多くの斑点があり、斑点の列は曲線を描いて外側へ広がっています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/images/questions/kai-toku2/radio21-sea2-2022-10-kogaku-q23-original.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ]
+}
