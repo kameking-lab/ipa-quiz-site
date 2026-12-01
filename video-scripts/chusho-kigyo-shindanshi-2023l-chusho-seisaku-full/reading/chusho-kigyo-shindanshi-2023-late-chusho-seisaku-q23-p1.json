@@ -1,0 +1,310 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2023-late-chusho-seisaku-q23-p1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji(sai)2023/G1JI2023-2.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r05/1ji(sai)_seikai/G.pdf",
+    "law_reference_date": "2023-11-10"
+  },
+  "original": {
+    "prompt": "次の文章を読んで、下記の設問に答えよ。雇用調整助成金は、景気の変動など経済上の理由により、事業活動の縮小を余儀なくされた事業主が、一時的な雇用調整を実施することによって、労働者の雇用の維持を図る場合に休業手当などの一部を助成する制度である。支給限度日数は原則として Ａ 、 Ｂ である。",
+    "conditions": [
+      "（設問1）雇用調整助成金に関する記述の正誤の組み合わせとして、最も適切なものを下記の解答群から選べ。",
+      "ａ 中小企業の助成率は、休業手当または賃金相当額の ３ 分の ２ である。",
+      "ｂ 受給額は、 １ 人 １ 日当たり雇用保険基本手当日額の最高額の 80 ％ を限度とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：正 ｂ：正"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：正 ｂ：誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：誤 ｂ：正"
+      },
+      {
+        "label_official": "エ",
+        "text": "ａ：誤 ｂ：誤"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "雇用調整助成金に関する記述の正誤の組み合わせとして、最も適切なものを選択肢から、選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。雇用調整助成金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問1、次の文章を読んで、下記の設問に答えよ。雇用調整助成金は、景気の変動など経済上の理由により、事業活動の縮小を余儀なくされた事業主が、一時的な雇用調整を実施することによって、労働者の雇用の維持を図る場合に休業手当などの一部を助成する制度である。支給限度日数は原則として、A、Bである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "設問1、雇用調整助成金に関する記述の正誤の組み合わせとして、最も適切なものを下記の解答群から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "a中小企業の助成率は、休業手当または賃金相当額の、3分の、2である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "b受給額は、1人、1日当たり雇用保険基本手当日額の最高額の、80パーセント、を限度とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、a、正、b、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、a、正、b、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、a、誤、b、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、a、誤、b、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雇用調整助成金に関する記述の正誤の組み合わせとして、最も適切なものを選択肢から、選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。a、正、b、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "中小企業は、従業員の数や資本金などが制度で定める規模内の企業です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、a、正、b、誤という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "中小企業の助成率は休業手当等相当額の3分の2です。受給額の1人1日当たりの上限は雇用保険基本手当日額の最高額です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、a、正、b、正という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "中小企業の通常の助成率3分の2は正しい。1人1日当たりの上限は雇用保険基本手当日額の最高額であり、その80パーセントではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、a、誤、b、正という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "中小企業の原則の助成率は3分の2なのでaは正しい。bは上限額に80パーセントを掛ける点が誤りです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、a、誤、b、誤という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "bは誤りだが、aの中小企業の助成率3分の2は制度に合う。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-21",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "受給額の1人1日当たりの上限は雇用保険基本手当日額の最高額です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ｂ：正",
+      "error_span": "ａ：正 ｂ：正",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ａ：正 ｂ：誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ｂ：正",
+      "error_span": "ａ：誤 ｂ：正",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ｂ：誤",
+      "error_span": "ａ：誤 ｂ：誤",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "term_list",
+      "title": "雇用調整助成金",
+      "rows": [
+        [
+          "中小企業",
+          "従業員の数や資本金などが制度で定める規模内の企業"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}
