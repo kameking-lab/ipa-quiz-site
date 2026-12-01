@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。全ての有機溶剤は、脂溶性があるほか、揮発性、引火性を有する。",
+      "say": "正解は一番。有機溶剤はすべて引火性を持つ、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述は誤り。有機溶剤は脂溶性と揮発性を共通にもつが、引火性まで全てにあるわけではない。政府ジーエイチエス分類は、テトラクロロエチレンを不燃性として引火性液体の区分に該当しないとしている。",
+      "say": "一番は「すべての有機溶剤には脂溶性、揮発性、引火性がある」でした。揮発性は蒸気になりやすい性質です。引火性は火が付きやすい性質です。蒸気になりやすくても、火が付きにくい有機溶剤はあります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。記述は正しい。皮膚表面の水分層と角質層の脂質の両方を通り抜けやすいため、水溶性と脂溶性を併せもつ溶剤、エヌ、エヌとジメチルホルムアミド等、は経皮吸収されやすい。気中濃度だけではばく露を評価しきれない。この一般原則は政府資料本文で確認できていない。",
+      "say": "二番は「水にも脂にもなじむ溶剤は、皮膚や粘膜から吸収されやすい」でした。成分が皮膚の表面や、体の内側へ移りやすい性質が関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。記述は正しい。有機溶剤の蒸気は粘膜を刺激するため、吸入すると咳や上気道の刺激、炎症を起こすことがある。麻酔作用などの中枢神経症状とは別の局所的な作用である。ただし、有機溶剤全般についてのこの記述は政府資料本文で直接確認できていない。",
+      "say": "三番は「有機溶剤の蒸気を吸うと、せきや上気道の炎症が起こることがある」でした。上気道とは鼻やのどなど、吸った空気が最初に通る部分です。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。記述は正しい。一、四とジオキサンは環状エーテルで、密度は約一点〇三ジー毎立方センチメートルと水とほぼ同じである。政府ジーエイチエス分類では水への溶解度が百万ミリグラム毎リットル、水と自由に混ざる、とされ、有機溶剤として脂溶性ももつ。密度の数値は政府ページで直接確認できていない。",
+      "say": "四番は「一、四ジオキサンの密度は水に近く、脂にも水にもなじむ」でした。密度と、水や脂に溶けやすいかは別の性質です。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。記述は正しい。二硫化炭素の労災認定基準、昭和五十一年基発第百二十三号、は、長期ばく露で起こる網膜症の特徴を微細動脈瘤あるいは点状出血とし、糖尿病性網膜症によく似ると記している。二硫化炭素の健診で眼底検査を行う理由にあたる。",
+      "say": "五番は「二硫化炭素に長くさらされると、網膜の細い血管にこぶができることがある」でした。その変化を調べるため、目の奥を見る眼底検査が用いられます。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全ての有機溶剤が引火性を有するという断定が誤りです。",
+      "say": "蒸気になりやすいことと、蒸気に火が付きやすいことは別の性質です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,41 +232,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "全ての有機溶剤は、脂溶性があるほか、揮発性、引火性を有する。",
-      "error_span": "全ての有機溶剤は、脂溶性があるほか、揮発性、引火性を有する。",
+      "judgement_span": "全ての有機溶剤",
+      "error_span": "全ての有機溶剤",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "水溶性と脂溶性を共に有する有機溶剤は、皮膚や粘膜から吸収されやすい。",
+      "judgement_span": "水溶性と脂溶性",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "有機溶剤の蒸気を吸入すると、咳や上気道の炎症などを起こすことがある。",
+      "judgement_span": "咳や上気道の炎症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "1,4-ジオキサンは、密度が水とほぼ同じ有機溶剤で、脂溶性と水溶性をともに有している。",
+      "judgement_span": "脂溶性と水溶性",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "二硫化炭素の低濃度の長期間ばく露では、網膜の血管に微細動脈瘤を生じることがあるため、二硫化炭素に係る健康診断においては、眼底検査を行う。",
+      "judgement_span": "眼底検査",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],

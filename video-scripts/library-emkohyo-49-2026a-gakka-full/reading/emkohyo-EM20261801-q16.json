@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。放射性物質の半減期は温度に依存し、温度が高くなるほど半減期は短くなる。",
+      "say": "正解は一番。温度を上げると放射性物質の半減期が短くなる、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "これが誤りの記述。日本原子力研究開発機構の報告は、原子核の半減期は周囲の温度、圧力、化学環境を変えても変化しないと明示する。",
+      "say": "一番は「温度が高いほど放射性物質の半減期が短い」でした。半減期は、放射性の原子核が変化して、元の原子核の数が半分になるまでの時間です。普通の温度変化で速くなる化学反応とは違い、この時間は原子核の種類で決まります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。文自体は正しい。環境省の透過力の説明では、アルファ線は空気中で数センチメートル程度しか進まず紙一枚で止まり、ベータ線はアルファ線より遠くまで進む。一方、ガンマ線とエックス線は透過力が強く体の奥まで届く。したがって列挙されたアルファ、ベータ、ガンマのうち最も透過力が大きいのはガンマ線です。",
+      "say": "二番は「アルファ線、ベータ線、ガンマ線の中ではガンマ線が最も物を通り抜けやすい」でした。透過力は、紙や金属などの物質を通り抜ける力です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。結晶中の原子面の間隔と同程度か短い波長のエックス線は、条件が合うと回折します。回折強度の角度による違いから、固体試料の結晶相を同定したり定量したりできます。",
+      "say": "三番は「エックス線が結晶で回折することを利用し、固体を調べる」でした。回折は波が広がる現象です。結晶では原子の並びに応じて特定の方向の波が強まり、その特徴から何の物質かを調べられます。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。文自体は正しい。環境省の資料ピー。三のアイシーアールピー勧告、報告書百十八に基づくしきい線量表は、白内障による視力低下を約ゼロ点五ジーワイ、一時的脱毛を約四ジーワイと示す。同じ表に載る二つの組織反応を線量で比べると、白内障の方が小さい。",
+      "say": "四番は「白内障のしきい値は脱毛より小さい」でした。しきい値とは、ここでは組織に影響が現れる線量の境目です。どの影響かによって境目の値が違います。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。文自体は正しい。国立保健医療科学院が公開する労災疾病臨床研究の報告では、確率的影響は線量が増すと発生確率が上がる一方、起きた影響の重篤度は変わらないと説明する。がんなどは発生するリスクと症状の重さを区別するため、この記述は正しい。",
+      "say": "五番は「確率的影響では、線量で症状の重さが変わるとは扱わない」でした。線量が関わるのは、がんなどの影響が起こる確率です。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度で変わる化学反応速度と、核種に固有の確率で起こる放射性壊変を混同しているため、この選択肢が誤りです。",
+      "say": "半減期は原子核の種類で決まり、温度で変わる通常の化学反応の速さとは別に考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,23 +232,23 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "放射性物質の半減期は温度に依存し、温度が高くなるほど半減期は短くなる。",
-      "error_span": "放射性物質の半減期は温度に依存し、温度が高くなるほど半減期は短くなる。",
+      "judgement_span": "温度が高くなるほど半減期は短くなる",
+      "error_span": "温度が高くなるほど半減期は短くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "α線、β線、γ線の中で、最も透過力が大きいのは、γ線である。",
+      "judgement_span": "γ線である",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ｘ線のうち、固体の原子の並びの間隔と同程度かそれ以下の波長のものは、その固体に入射すると回折現象を起こすため、これを利用することにより、固体試料の同定や定量を行うことができる。",
+      "judgement_span": "回折現象を起こす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -256,17 +256,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "確定的影響にはしきい値があるが、このうち、白内障と脱毛とでは、白内障の方がしきい値が小さい。",
+      "judgement_span": "白内障の方がしきい値が小さい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "確率的影響では、障害の重篤度は線量に依存しない。",
+      "judgement_span": "障害の重篤度は線量に依存しない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -332,6 +332,27 @@
     {
       "claim": "電離放射線と生体影響の判定根拠",
       "source": "https://www.niph.go.jp/soshiki/09seikatsu/EMA/radiation/pdf/occupational_radiation_kunugita_fy2018.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "線量による影響の評価",
+      "rows": [
+        [
+          "組織反応",
+          "しきい値がある"
+        ],
+        [
+          "確率的影響",
+          "線量は起こる確率に関わる"
+        ]
+      ],
+      "caption": "発生の境目と、発生する確率を区別"
     }
   ]
 }

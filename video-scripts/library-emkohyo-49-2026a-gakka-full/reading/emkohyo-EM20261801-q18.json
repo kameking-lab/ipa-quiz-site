@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。化学防護手袋を使用後に再使用する場合は、手袋に付着した化学物質を溶解できる溶液や溶剤などに八時間以上浸漬の上、十分に洗浄、乾燥を行ってから再使用する。",
+      "say": "正解は三番。化学防護手袋を溶剤に八時間以上浸して洗えば再使用できる、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "通達では、乾燥や洗浄をしても手袋の内部に入り込んだ化学物質は除けないとし、使用可能時間を超えた手袋は再使用させないよう定めている。",
+      "say": "三番は「化学防護手袋を八時間以上溶剤に浸し、洗って乾かせば再使用できる」でした。化学物質が手袋の材質の中に入り込むことがあります。表面を洗っても、中まで入った物質を除けるとは限りません。使ってよい時間を超えた手袋は再使用しません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。告示では、顔面と面体との密着の程度を示す係数をフィットファクタ、面体の外側濃度割る内側濃度、とし、それが要求フィットファクタ、全面形五百、半面形百、を上回ることをフィットテストで確認する。記述は正しい。",
+      "say": "一番は「フィットファクタで面体と顔の密着を確かめる」でした。面体は顔に当たる部分です。外と内の粒子濃度を比べて、すき間からの漏れを評価します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。電動ファン付き呼吸用保護具の規格では、防じん機能をもつものを漏れ率でエス級、エー級、ビー級に分ける。漏れ率はエス級ゼロ点一パーセント、エー級一点〇パーセント、ビー級五点〇パーセントなので、性能が高い順にエス級、エー級、ビー級で正しい。",
+      "say": "二番は「粒の漏れにくさでは、エス級、エー級、ビー級の順」でした。エス級が最も漏れ率が小さい区分です。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。防振手袋は、手のひら側の緩衝材で振動を吸収するように作られている。内側や外側に別の手袋を重ねると、手と工具の間の条件が変わり、想定した振動吸収性能が出ないおそれがある。この注意は正しい。",
+      "say": "四番は「防振手袋に別の手袋を重ねると効果が落ちることがある」でした。振動を吸収する部分の当たり方が変わるからです。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。エイチ、エム、エル値で遮音性能を示す方式、エイチエムエル法、では、騒音のシー特性とエー特性の差を使って予測遮音量を計算し、環境騒音レベルから差し引いて装着時の耳に届く音の大きさを見積もる。記述は正しい。",
+      "say": "五番は「聴覚保護具のエイチ、エム、エルの値から遮音量を求め、周囲の騒音から引く」でした。音の高さに応じた遮音性能を使い、装着時に耳へ届く音を見積もります。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶剤に八時間以上浸せば再使用できるという記述は誤り。",
+      "say": "化学防護手袋は、表面の汚れが落ちたかではなく、物質に対して使用できる時間も確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,7 +232,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "労働者の顔面と呼吸用保護具の面体との密着の程度を示す係数をフィットファクタといい、フィットテストに当たっては、フィットファクタが、定められた要求フィットファクタを上回っていることを確認する。",
+      "judgement_span": "フィットファクタ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -240,31 +240,31 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "防じん機能を有する電動ファン付き呼吸用保護具は、粒子の漏れ率に係る性能が高い順に、S級、A級及びB級に区分される。",
+      "judgement_span": "S級、A級及びB級",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "化学防護手袋を使用後に再使用する場合は、手袋に付着した化学物質を溶解できる溶液や溶剤などに８時間以上浸漬の上、十分に洗浄、乾燥を行ってから再使用する。",
-      "error_span": "化学防護手袋を使用後に再使用する場合は、手袋に付着した化学物質を溶解できる溶液や溶剤などに８時間以上浸漬の上、十分に洗浄、乾燥を行ってから再使用する。",
+      "judgement_span": "８時間以上浸漬",
+      "error_span": "８時間以上浸漬",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "防振手袋の内側や外側に他の手袋を装着すると、振動吸収性能が損なわれるおそれがある。",
+      "judgement_span": "振動吸収性能が損なわれる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "聴覚保護具の遮音性能を表す数値として、H、M、Lの３つの値が表示されている場合があるが、この場合、聴覚保護具着用時に聞こえるおおよその音の大きさは、これらの値から計算して求めた値を環境騒音から差し引いて求める。",
+      "judgement_span": "環境騒音から差し引いて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"

@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。紫外線は、波長が二百ナノメートル程度より長い遠紫外線と、短い近紫外線に分けられ、近紫外線の方が有害性が大きいが、太陽光に含まれる近紫外線は、大気中で吸収され地上には届かない。",
+      "say": "正解は三番。近紫外線と遠紫外線の波長や、地表へ届くかを述べた記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "近紫外線は可視光に近い長波長側で、遠紫外線はおよそ二百ナノメートルより短い側である。設問は長短の対応を逆にしている。",
+      "say": "三番は「近紫外線は遠紫外線より短く、地上には届かない」でした。波長とは、波の山と次の山の間隔です。近紫外線の近は、見える光に近いという意味です。近紫外線は遠紫外線より波長が長く、その多くは大気を通って地表へ届きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。真空中では、電磁波の種類にかかわらず、波長に周波数を掛けると光の速さになります。",
+      "say": "一番は「波長と周波数を掛けた値は電磁波の種類で変わらない」でした。同じ媒質で同じ速さとして扱う条件では、その積が光の速さを表します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。可視光線の波長は、緑色がおよそ四百九十五から五百七十ナノメートル、黄色がおよそ五百七十から五百九十ナノメートルである。黄色は緑色より赤に近く、波長が長い側にある。黄色の光の波長は緑色より長いは正しい。",
+      "say": "二番は「黄色の方が緑色より波長が長い」でした。可視光は、緑から黄、赤へ向かうほど波長が長くなります。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。溶鉱炉やガラス溶融炉など、高温の物体が出す赤外線に長い間さらされると、水晶体に熱が蓄積して白内障、ガラス工白内障、を起こすことがある。赤外線による代表的な眼の障害として、記述は正しい。",
+      "say": "四番は「高温の物体からの赤外線で白内障が起こることがある」でした。白内障は、水晶体という目のレンズが濁ることです。高温の環境での赤外線は、目のレンズに影響することがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。厚労省通達はレーザー光線を、百八十ナノメートルから一ミリメートルの波長域にあり、単一波長で位相のそろった指向性の強い光としている。紫外域から赤外域まで含まれ、エックス線自由電子レーザーのようにエックス線領域のものもあるので、記述は正しい。",
+      "say": "五番は「レーザーは可視光以外の波長でも作れる」でした。波の山や谷がそろった光を作る仕組みで、使う波長は目に見える範囲に限りません。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "さらに、近紫外線にあたるユーブイとエー、三百十五から四百ナノメートル、は大気にあまり吸収されずに地表へ届き、地表に届かないのは短波長のユーブイとシーである。",
+      "say": "近紫外線は可視光に近い長い波長側で、太陽光の一部として地上へ届きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,31 +232,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電磁波の波長と周波数の積は、電磁波の種類にかかわらず同じ値となる。",
+      "judgement_span": "波長と周波数の積",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "可視光線のうち、黄色の光の波長は緑色の光の波長より長い。",
+      "judgement_span": "黄色の光の波長は緑色の光の波長より長い",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "紫外線は、波長が200nm程度より長い遠紫外線と、短い近紫外線に分けられ、近紫外線の方が有害性が大きいが、太陽光に含まれる近紫外線は、大気中で吸収され地上には届かない。",
-      "error_span": "紫外線は、波長が200nm程度より長い遠紫外線と、短い近紫外線に分けられ、近紫外線の方が有害性が大きいが、太陽光に含まれる近紫外線は、大気中で吸収され地上には届かない。",
+      "judgement_span": "地上には届かない",
+      "error_span": "地上には届かない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "高温の物体から放射される赤外線は、白内障を起こすことがある。",
+      "judgement_span": "白内障を起こす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -264,9 +264,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "レーザーは、ほぼ単一波長の位相のそろった人工光で、その波長は、可視光領域に限らず、赤外線領域や紫外線領域、Ｘ線領域のものもある。",
+      "judgement_span": "可視光領域に限らず",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -320,6 +320,24 @@
     {
       "claim": "電磁波の判定根拠",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc0756&dataType=1&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "近紫外線と遠紫外線",
+      "rows": [
+        [
+          "近紫外線",
+          "遠紫外線より波長が長い。地表に届く"
+        ],
+        [
+          "遠紫外線",
+          "近紫外線より波長が短い"
+        ]
+      ],
+      "caption": "近紫外線は可視光に近い波長"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。音は、空気中よりも水中の方が速く伝わるが、水中では空気中に比べ減衰しやすく、遠くまでは届かない。",
+      "say": "正解は一番。水中では音が減衰しやすく遠くまで届かない、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水中の音速は約千五百メートル毎秒で、空気中の約三百四十メートル毎秒より速い。ここまでは正しい。しかし水中の音は減衰しにくく遠くまで届くので、電磁波が届かない海中では通信や測位に音波が使われる。",
+      "say": "一番は「水では音が空気より速いが、遠くまでは届かない」でした。音が伝わる速さと、弱まり方は別です。水中では音は空気中より速く伝わります。周波数などによっては、水中で遠くまで伝わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。反射のない空間の点音源は、距離が二倍になるごとに、音圧レベルが約六デシベル下がります。",
+      "say": "二番は「反射がない場所の点音源では、距離を二倍にすると約六デシベル下がる」でした。点から音が広がり、遠い場所ほど広い面積に音のエネルギーが分かれるからです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。基準音圧は二十マイクロパスカルです。これと同じ音圧はゼロデシベルで、これより小さい音圧は負の値になります。",
+      "say": "三番は「二十マイクロパスカルがゼロデシベル」でした。ゼロは無音という意味ではなく、決められた基準と同じ音圧です。基準より小さければ、負の値になります。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。騒音障害防止ガイドラインの評価表で第一管理区分になるのは、エー測定平均値が八十五デシベル未満かつビー測定値が八十五デシベル未満のマスだけである。どちらかが八十五デシベル以上なら第二区分以上になる。エー、ビー両方を測った場合の説明として正しい。",
+      "say": "四番は「エー測定の平均とビー測定の値がどちらも八十五デシベル未満なら第一管理区分」でした。職場全体の傾向と、大きな音が出る場所の両方を確かめます。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。難聴には、外耳、中耳の障害による伝音性難聴と、内耳や聴神経の障害による感音性難聴がある。騒音性難聴は内耳の蝸牛の有毛細胞が傷むことで起こる感音性難聴で、初期には四千ヘルツ付近の聴力が落ちる、シー五ディーアイピー。記述は正しい。",
+      "say": "五番は「騒音による難聴は、内耳が傷む感音性難聴」でした。耳の奥で音を感じ取る仕組みが傷むためです。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "減衰しやすく遠くまで届かないが誤り。",
+      "say": "音が水の中を伝わる速さと、どれほど遠くまで聞こえるかを、同じ性質として扱いません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,15 +232,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "音は、空気中よりも水中の方が速く伝わるが、水中では空気中に比べ減衰しやすく、遠くまでは届かない。",
-      "error_span": "音は、空気中よりも水中の方が速く伝わるが、水中では空気中に比べ減衰しやすく、遠くまでは届かない。",
+      "judgement_span": "水中では空気中に比べ減衰しやすく、遠くまでは届かない",
+      "error_span": "水中では空気中に比べ減衰しやすく、遠くまでは届かない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "音源を点音源とみなすことができ、音を反射する物体がない広い空間では、音源からの距離が２倍になると、音圧レベルは約６dB小さくなる。",
+      "judgement_span": "距離が２倍になると、音圧レベルは約６dB小さく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -248,7 +248,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ヒトが聴くことができる最も小さな音圧とされる20μPaを音圧レベルで表すと０dBとなり、これより小さい音圧の音圧レベルはマイナスの値となる。",
+      "judgement_span": "０dB",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -256,17 +256,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "騒音の作業環境測定において、A測定及びB測定を行った結果、第Ⅰ管理区分となるのは、A測定平均値及びB測定値がいずれも85dB未満の場合のみである。",
+      "judgement_span": "いずれも85dB未満",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "難聴には、感音性難聴と伝音性難聴があるが、騒音性難聴は、内耳の障害によって起こる感音性難聴である。",
+      "judgement_span": "内耳の障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -330,6 +330,24 @@
     {
       "claim": "音と騒音の判定根拠",
       "source": "https://www.jamstec.go.jp/engd/j/uatrg.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "音の伝わる速さと弱まり方",
+      "rows": [
+        [
+          "伝わる速さ",
+          "水中の方が速い"
+        ],
+        [
+          "弱まり方",
+          "周波数や環境によって異なる"
+        ]
+      ],
+      "caption": "水中でも条件によって音は遠くに届く"
     }
   ]
 }

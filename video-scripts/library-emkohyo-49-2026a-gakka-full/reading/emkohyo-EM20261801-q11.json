@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。低体温症となった者への対応としては、毛布などでくるんだ上で、暖かい場所で体温の回復を待ちながら、温かいアルコール飲料を摂取させるとよい。",
+      "say": "正解は五番。低体温症の人に温かいアルコール飲料を飲ませるという記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "消防庁資料は、意識のある低体温症者に乾いた衣服、温かい飲み物と保温を勧める一方、アルコール、タバコは厳禁と明記する。",
+      "say": "五番は「毛布でくるみ、温かいアルコール飲料を与える」でした。毛布で包むことは冷えを防ぎます。しかしアルコールを飲むと皮膚の血管が広がり、体内の熱が逃げやすくなります。飲み物が温かくても、アルコールを使うのは適切ではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。体温調節のための温熱性発汗は、手のひらと足の裏を除く全身の汗腺から出る。手のひらと足の裏は、緊張したときに汗が出る精神性発汗の部位である。この区別に合っており、記述は正しい。",
+      "say": "一番は「暑さに対する温熱性発汗は、手のひらなどを除く全身で起こる」でした。汗が蒸発するときに体の熱を奪い、体温を調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。厚生労働省の暑さ指数のページに熱へのばく露が中断すると四日後には順化の顕著な喪失が始まり、三から四週間後には完全に失われるとある。四日、三から四週間という数値も本文と一致しており、正しい。",
+      "say": "二番は「暑さから離れると、数日で慣れが薄れ始め、数週間で失われる」でした。暑熱順化とは、暑い環境に体が慣れることです。その状態は、暑さにさらされなくなると続きません。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。ダブリュービージーティー基準値は、身体作業強度を安静、低代謝率、中程度代謝率、高代謝率、極高代謝率の五区分に分け、区分ごとに熱に順化している人と順化していない人の値を定めている。五区分かける順化の有無という構造で正しい。",
+      "say": "三番は「暑さの指標の基準は、仕事の強さと暑さに慣れているかで分ける」でした。同じ環境でも、体をどれだけ動かすかや慣れによって、負担が変わります。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。消防庁の山岳救助マニュアルは、低体温症では心拍が非常に遅く、脈が弱く、呼吸も遅く浅くなり、生存兆候を見つけるのが難しいと記す。一般的な死の指標は当てにならず、現場で死亡を診断するのが難しいとも明記するため、一見死亡したように見えることがあるという記述は正しい。",
+      "say": "四番は「重い低体温症では呼吸と脈が分かりにくくなる」でした。冷えが進むと、体の基本的な働きが落ち、呼吸が少なくなることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "毛布でくるむ点はよいが、温かくてもアルコール飲料を与える点が誤りです。",
+      "say": "低体温の設問では、体を保温することと、飲酒で熱を失いやすくすることを分けて判断します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,15 +232,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "発汗のうち、高温環境下で体温調節のために行われるものは温熱性発汗と呼ばれ、手のひら、足の裏を除く全身にみられる。",
+      "judgement_span": "温熱性発汗",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "熱に順化した者であっても、熱へのばく露が中断すると、４日程度で順化の顕著な喪失が始まり、３～４週間後には熱への順化は完全に失われる。",
+      "judgement_span": "順化の顕著な喪失",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -248,24 +248,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "WBGT 基準値は、身体作業強度に応じて、安静、低代謝率、中程度代謝率、高代謝率、極高代謝率の５つの区分ごとに、暑熱順化者と暑熱非順化者に対して、それぞれ定められている。",
+      "judgement_span": "身体作業強度に応じて",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "重度の低体温症では、呼吸数が極端に少なくなり、脈拍も非常に弱くなって、一見死亡したかのように見えることがある。",
+      "judgement_span": "呼吸数が極端に少なく",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "低体温症となった者への対応としては、毛布などでくるんだ上で、暖かい場所で体温の回復を待ちながら、温かいアルコール飲料を摂取させるとよい。",
-      "error_span": "低体温症となった者への対応としては、毛布などでくるんだ上で、暖かい場所で体温の回復を待ちながら、温かいアルコール飲料を摂取させるとよい。",
+      "judgement_span": "温かいアルコール飲料",
+      "error_span": "温かいアルコール飲料",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }

@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。局所排気装置の制御風速とは、作業者の呼吸位置において必要な最小の風速をいう。",
+      "say": "正解は三番。作業者が呼吸する位置で必要な最小風速を、局所排気の制御風速とした記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "有機溶剤中毒予防規則第十六条は、囲い式フードなら開口面の最小風速、外付け式フードなら開口面から最も離れた作業位置の風速を制御風速の基準位置とする。",
+      "say": "三番は「呼吸する位置での最小の風速が制御風速」でした。制御風速は、有害物質を吸い取る装置で、規定の場所に確保する風速です。囲い式では吸込み口の面、外付け式では対象範囲のうち吸込み口から最も離れた作業位置を使います。作業者の呼吸の位置とは決まっていません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。厚生労働省の換気装置解説では、全体換気装置を希釈換気装置とも呼び、外気の清浄空気と作業場の汚染空気が混ざって薄まり、最後に換気扇等で排気されると説明する。発散源付近の有害物質を希釈するという肢の説明は正しい。",
+      "say": "一番は「全体換気では外から空気を入れ、汚れを薄めて外へ出す」でした。作業する場所全体の空気を入れ替える方式です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。有機則第十六条は下方吸引型にゼロ点五メートル毎秒、上方吸引型に一点〇メートル毎秒の制御風速を求め、上方型では同じ捕捉のためより大きい風速を要する。厚生労働省の対策例は、払拭作業では側方、下方吸引を勧め、開放式洗浄槽では上方吸引を避ける。肢は温熱上昇気流の場合を例外とし、有機則にもその気流を利用する規定があるため整合する。",
+      "say": "二番は「上に向かう熱気などがなければ、外付け式は一般に下から吸う方が有効」でした。吸い取る向きは、汚れた空気の流れ方を考えて選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。有機則第十六条の二に基づく告示は、密閉式と開放式の両方で捕捉面を原則十六以上の等面積四辺形に分ける。各四辺形の中心点で捕捉面に垂直な風速を測り、その平均がゼロ点二メートル毎秒以上という式を置くため、この肢は正しい。",
+      "say": "四番は「プッシュプル型の捕捉面の平均風速は、毎秒ゼロ点二メートル以上」でした。これは押し出す気流と吸い込む気流で汚れを捉える装置を、規定の面で評価する値です。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。特定化学物質障害予防規則の排ガス処理装置の表は、吸収方式、直接燃焼方式、酸化、還元方式、吸着方式を物質別の処理方式として挙げる。これらの方式が存在するという肢の列挙は正しい。",
+      "say": "五番は「排気の処理には吸収、燃焼、酸化や還元、吸着などがある」でした。排気を集めた後、どの処理を行うかは、含まれる有害物質に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業者の呼吸位置で測る最小風速という定義ではないため、この肢が誤りです。",
+      "say": "換気装置の風速は、装置の方式ごとに決まる場所と値で確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,41 +232,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "全体換気装置は、作業場所全体を換気する装置で、通常、吸気口から入った空気により発散源付近の有害物質を含む空気が希釈され、排気口に吸引排出されるものである。",
+      "judgement_span": "作業場所全体を換気",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "局所排気装置のフードを外付け式とする場合、熱による上昇気流がある場合などを除き、一般に、上方吸引型より下方吸引型の方が有効である。",
+      "judgement_span": "下方吸引型の方が有効",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "局所排気装置の制御風速とは、作業者の呼吸位置において必要な最小の風速をいう。",
-      "error_span": "局所排気装置の制御風速とは、作業者の呼吸位置において必要な最小の風速をいう。",
+      "judgement_span": "作業者の呼吸位置",
+      "error_span": "作業者の呼吸位置",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "プッシュプル型換気装置の捕捉面における気流は、所定の方法で測定した場合の平均風速が毎秒0.2m以上でなければならない。",
+      "judgement_span": "平均風速が毎秒0.2m以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "局所排気装置やプッシュプル型換気装置に付設する排ガス処理装置には、吸収方式、直接燃焼方式、酸化還元方式、吸着方式などがある。",
+      "judgement_span": "吸収方式、直接燃焼方式、酸化還元方式、吸着方式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -302,6 +302,31 @@
     {
       "claim": "有害物質と換気の判定根拠",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74097000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "換気装置の風速を確認する位置",
+      "rows": [
+        [
+          "囲い式フード",
+          "開口面"
+        ],
+        [
+          "外付け式フード",
+          "開口面から最も離れた作業位置"
+        ],
+        [
+          "プッシュプル型",
+          "規定の捕捉面で平均0.2 m/s以上"
+        ]
+      ],
+      "caption": "制御風速は呼吸位置に統一されていない"
     }
   ]
 }

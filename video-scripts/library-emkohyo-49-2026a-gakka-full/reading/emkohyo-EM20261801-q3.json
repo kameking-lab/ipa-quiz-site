@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。半数致死量、エルディー五〇、は、急性毒性を評価する指標で、試験動物の致死量の一毎二に相当する投与量である。",
+      "say": "正解は二番。半数致死量を、致死量の半分とした記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤っている記述なので、これが正答。職場のあんぜんサイトは半数致死量を一回の投与で一群の実験動物の五十パーセントを死亡させると予想される投与量と定義している。",
+      "say": "二番は「エルディー五十は、致死量を半分にした値」でした。半数とは、一群の試験動物のうち、半分が死亡すると推定されるという意味です。半分にするのは投与量ではなく、割合を数えるときの動物の数です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。食品安全委員会は、閾値のない遺伝毒性発がん物質などで、生涯摂取したときのリスクが許容できる低い水準となるばく露量を実質安全量と説明する。発がんリスクを低く抑える目安として使うため、本肢は定義と一致する。",
+      "say": "一番は「発がんリスクの増加が許容できる確率に収まる量」でした。明確に影響が出なくなる境目を決めにくい物質について使う指標です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。エルオーイーエルは影響が認められた最低量、エヌオーイーエルは影響が認められなかった最高量を示す。厚生労働省は慢性毒性試験で毒性影響が現れる量と現れない量を明らかにすると説明しており、両指標は慢性毒性の評価にも使える。ただし慢性毒性試験だけに限定される名称ではない。",
+      "say": "三番は「最小影響量と無影響量は慢性毒性の指標」でした。試験した量の中で、影響があった最も低い量と、なかった最も高い量を区別します。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。厚生労働省の用語解説は生殖毒性を、性的機能、妊孕性と児の発生、発達への有害影響として説明する。本肢の性機能及び生殖能と子の発生はそれぞれこの内容に対応するため、誤りではない。",
+      "say": "四番は「生殖毒性には性機能や子が育つ過程への悪影響が含まれる」でした。親の生殖に関わる働きと、子の発達の両方を見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。厚生労働省は変異原性を遺伝子に突然変異を起こす性質と説明し、発がん性の予測に使う試験として、ネズミチフス菌や大腸菌による復帰突然変異試験を挙げる。したがって細菌を使う変異原性試験が発がん性のスクリーニングに使われるという本肢は妥当です。",
+      "say": "五番は「遺伝子の変化を調べ、発がん性を調べる手がかりにする」でした。細菌を用いる試験は、物質が突然変異を起こす性質の有無を調べます。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エルディー五〇の五十は集団の死亡率五十パーセントのことで、ある致死量を一毎二にした量という意味ではない。",
+      "say": "半数致死量の五十は、量の割合ではなく、動物のうち死亡すると推定される割合です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,23 +232,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "実質安全量（VSD）は、しきい値がないとされる発がん物質のリスク評価に用いられる指標であり、当該物質へのばく露によるがんのリスクの増加が、ある限られた確率以下にとどまると考えられる量である。",
+      "judgement_span": "実質安全量（VSD）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "半数致死量（LD₅₀）は、急性毒性を評価する指標で、試験動物の致死量の１／２に相当する投与量である。",
-      "error_span": "半数致死量（LD₅₀）は、急性毒性を評価する指標で、試験動物の致死量の１／２に相当する投与量である。",
+      "judgement_span": "致死量の１／２",
+      "error_span": "致死量の１／２",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "最小影響量（LOEL）及び無影響量（NOEL）は、いずれも慢性毒性を評価する指標である。",
+      "judgement_span": "最小影響量（LOEL）及び無影響量（NOEL）",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -256,17 +256,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "生殖毒性とは、性機能及び生殖能に対する悪影響並びに子の発生に対する悪影響をいう。",
+      "judgement_span": "子の発生に対する悪影響",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "変異原性試験は、化学物質が細胞内の遺伝子に突然変異を引き起こすかどうかを調べる発がん性のスクリーニングのための試験で、細菌を用いたものが広く利用されている。",
+      "judgement_span": "細菌を用いたもの",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -329,6 +329,31 @@
     {
       "claim": "化学物質の健康影響と指標の判定根拠",
       "source": "https://www.mhlw.go.jp/shingi/2002/12/s1219-5c.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "term_list",
+      "title": "毒性を表す試験指標",
+      "rows": [
+        [
+          "LD₅₀",
+          "動物群の50%が死亡すると推定される量"
+        ],
+        [
+          "LOEL",
+          "影響が出た最も低い量"
+        ],
+        [
+          "NOEL",
+          "影響が出なかった最も高い量"
+        ]
+      ],
+      "caption": "何を数える指標かを区別"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。エー、ヨウ化メチル、ビー、甲状腺がんです。",
+      "say": "正解は五番。ヨウ化メチルと甲状腺がんの組合せが誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ヨウ化メチルはアイエーアールシーでグループ三であり、これを受けて厚労省モデルエスディーエスはジーエイチエス分類の発がん性を分類できないとしている。ヒトでの発がん性の証拠は不十分で、甲状腺がんを主要ながんとする根拠はない。",
+      "say": "五番は「ヨウ化メチルで甲状腺がん」でした。動物で臓器に変化が起きたというデータと、人でその臓器のがんを起こす根拠は違います。ヨウ化メチルは、人への発がん性を判定できるだけの証拠がなく、この組合せは支持されません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。厚労省モデルエスディーエス、水酸化カドミウム、は、アイエーアールシーがカドミウム及びカドミウム化合物へのばく露をヒトの肺がんリスクの増加と関連づけ、十分な証拠ありと結論したと記す。食品安全委員会も、職業曝露による肺がんリスクの研究に基づきアイエーアールシーがグループ一に分類したとしている。",
+      "say": "一番は「カドミウム化合物と肺がん」でした。仕事でカドミウムにさらされた人を調べ、肺がんのリスクとの関連が確認されています。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。労働基準法施行規則別表第一の二は、ニッケルの製錬、精錬工程の業務による肺がん又は上気道のがんを業務上疾病としている。厚労省モデルエスディーエス、亜硫化ニッケル、もニッケル化合物をアイエーアールシーグループ一とする。ラット吸入試験で肺の腺腫、癌腫が増えたという記載は動物での補足データです。",
+      "say": "二番は「ニッケル化合物と肺がん」でした。ニッケルを製錬する工程でのばく露は、肺や上気道のがんとの関連が知られています。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。厚労省モデルエスディーエス、三酸化二ヒ素、は、アイエーアールシーの評価として、亜ヒ酸塩やヒ酸塩を含む無機ヒ素化合物は肺がん、膀胱がん及び皮膚がんを生じることが明らかにされたと記す。無機ヒ素化合物と膀胱がんの組合せは正しい。",
+      "say": "三番は「無機ヒ素化合物と膀胱がん」でした。無機ヒ素へのばく露は、膀胱がんのリスクと関係します。",
       "transform_codes": [
         "label",
         "format",
@@ -206,7 +206,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。労働基準法施行規則別表第一の二は、オーラミンを製造する工程の業務による尿路系腫瘍、膀胱がんを含む、を業務上疾病としており、これが主な根拠となる。膀胱がんとの関連の根拠はオーラミン単体、アイエーアールシー分類二ビー、ではなく製造工程でのばく露にある。モデルエスディーエスも製造作業者集団の膀胱腫瘍増加を記すが、他の膀胱発がん物質との同時ばく露の可能性を注記している。",
+      "say": "四番は「オーラミンと膀胱がん」でした。根拠は、オーラミンを製造する工程で働いた人の尿路のがんです。物質単体の評価と、工程全体のばく露を区別します。",
       "transform_codes": [
         "label",
         "format",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同エスディーエスにあるラットの甲状腺重量増加、濾胞上皮過形成などは動物の反復ばく露影響で、ヒトの主要ながんの根拠にはならない。",
+      "say": "がんとの組合せでは、人での証拠なのか、動物での別の変化なのかまで確かめます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -232,31 +232,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ⓐ カドミウム化合物｜Ⓑ 肺がん",
+      "judgement_span": "Ⓑ 肺がん",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ⓐ ニッケル化合物｜Ⓑ 肺がん",
+      "judgement_span": "Ⓐ ニッケル化合物",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ⓐ 無機ヒ素化合物｜Ⓑ 膀胱がん",
+      "judgement_span": "Ⓐ 無機ヒ素化合物",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ⓐ オーラミン｜Ⓑ 膀胱がん",
+      "judgement_span": "Ⓐ オーラミン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
