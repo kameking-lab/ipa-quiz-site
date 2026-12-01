@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。工場で作り、荷卸し時の品質を指定して買う、生のコンクリートです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "工場で製造され、荷卸し時点の品質を指定して購入するフレッシュコンクリートが問われています。",
+      "say": "「工場から、荷卸しの時点の品質を指定して買える」とありました。フレッシュコンクリートとは、練ったばかりでまだ固まっていないものです。工場で材料を混ぜ、現場へ運び、車から降ろすときの品質を指定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現場で練り混ぜるものと区別します。",
+      "say": "レディーミクストコンクリートは、固めた製品ではなく、現場で使う直前の生の状態で買う材料です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、レディーミクストコンクリートとは、整備されたコンクリート製造設備を持つ工場から、荷卸し時点における品質を指定して購入することができるフレッシュコンクリートのことをいう。",
+      "judgement_span": "荷卸し時点における品質を指定して購入することができるフレッシュコンクリート",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、レディーミクストコンクリートとは、整備されたコンクリート製造設備を持つ工場から、荷卸し時点における品質を指定して購入することができるフレッシュコンクリートのことをいう。",
+      "judgement_span": "荷卸し時点における品質を指定して購入することができるフレッシュコンクリート",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -150,6 +150,27 @@
     {
       "claim": "レディーミクストコンクリートの判定に用いた規定または規格。",
       "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "生コンクリートの流れ",
+      "rows": [
+        [
+          "工場",
+          "設備で材料を練る"
+        ],
+        [
+          "運搬",
+          "固まる前に現場へ運ぶ"
+        ],
+        [
+          "荷卸し",
+          "指定した品質で受け取る"
+        ]
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1平方メートル当たりの防水用ガラスマットの重量が450グラムである。",
+      "say": "正解はハ。ガラスマット1平方メートル当たりの重さが450グラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "番号450はガラスマットの単位面積重量450グラム毎平方メートルを示します。",
+      "say": "ハの「マット1平方メートルで450グラム」が記号の意味です。ガラスマットは、樹脂をしみ込ませる前の繊維の材料です。同じ面積のマットで、繊維がどれほどの重さかを比べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。記号は硬化後の厚さを示すものではありません。",
+      "say": "イの「しみ込ませた後の厚さが4.5ミリメートル」は、樹脂も含む層の厚さです。記号は厚さを示しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。記号は伸び率を示すものではありません。",
+      "say": "ロの「伸び率が450パーセント」は、どのくらい伸びるかの割合で、マットの重さとは別の量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。記号が示すのはマットの重量であり、含浸させる樹脂量ではありません。",
+      "say": "ニの「しみ込ませる樹脂が450グラム」は、量る対象が違います。樹脂を入れる前のマット自身の重さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "450という番号が表す重さは、樹脂を含ませる前のガラスマットの重さです。",
+      "say": "450という番号では、何の重さかと、1平方メートル当たりという単位を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,16 +180,16 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "防水用ポリエステル樹脂を含浸したときの防水層の厚みが4.5mmである。",
-      "error_span": "防水用ポリエステル樹脂を含浸したときの防水層の厚みが4.5mmである。",
-      "reason_mode": "brief",
+      "judgement_span": "防水層の厚みが4.5mm",
+      "error_span": "防水層の厚みが4.5mm",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "防水用ガラスマットの伸び率が450%である。",
-      "error_span": "防水用ガラスマットの伸び率が450%である。",
+      "judgement_span": "伸び率が450%",
+      "error_span": "伸び率が450%",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,15 +198,15 @@
       "verdict": "correct",
       "judgement_span": "1m²当たりの防水用ガラスマットの重量が450gである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "防水用ガラスマット1m²に含浸させる樹脂量が450gである。",
-      "error_span": "防水用ガラスマット1m²に含浸させる樹脂量が450gである。",
-      "reason_mode": "brief",
+      "judgement_span": "含浸させる樹脂量が450g",
+      "error_span": "含浸させる樹脂量が450g",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -245,6 +245,27 @@
       "literal": "g/m²",
       "meaning": "単位",
       "reading": "グラム毎平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "ガラスマットの番号450",
+      "rows": [
+        [
+          "量るもの",
+          "樹脂を含まないガラスマット"
+        ],
+        [
+          "基準の面積",
+          "1 m²"
+        ],
+        [
+          "その面積での重さ",
+          "450 g"
+        ]
+      ]
     }
   ]
 }

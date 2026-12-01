@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。表面に凹凸がある。",
+      "say": "正解はイ。表面に凹凸があるという条件は適切ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "表面の凹凸は均一な施工を妨げるため、不適切な条件です。",
+      "say": "イは「表面に凹凸がある」でした。でこぼこした面に樹脂を塗ると、厚い所や薄い所ができやすくなります。防水層が均一になるよう、下地は平らに整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。排水のために所定の勾配を確保することは適切です。",
+      "say": "ロの「所定の勾配がある」は適切です。排水口へ水が流れるように傾きを付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。この設問では金ごて1回押え程度の平場仕上げは適切です。",
+      "say": "ハの「平場を金ごてで1回押さえる程度」は、設問の床面の仕上げです。金属のこてで面をならします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。この設問では立上りの打放し仕上げは適切です。",
+      "say": "ニの「立上りは打放し」は、型を外したコンクリート面を使う仕上げで、この設問では適切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "防水下地では、水を流すための勾配と、施工を均一にする平滑さの両方を確保します。",
+      "say": "排水用の傾きは面全体に付け、局所的なでこぼこは残さないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,9 +175,9 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "表面に凹凸がある。",
-      "error_span": "表面に凹凸がある。",
-      "reason_mode": "brief",
+      "judgement_span": "表面に凹凸がある",
+      "error_span": "表面に凹凸がある",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "所定の勾配となっている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "平場の表面仕上げが、金ごてで1回押え程度である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -210,6 +210,23 @@
       "literal": "FRP",
       "meaning": "略語・型番または文字ラベル",
       "reading": "エフアールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "下地の高さの違い",
+      "rows": [
+        [
+          "所定の勾配",
+          "排水のために必要"
+        ],
+        [
+          "局所的な凹凸",
+          "層の厚みがそろいにくい"
+        ]
+      ]
     }
   ]
 }
