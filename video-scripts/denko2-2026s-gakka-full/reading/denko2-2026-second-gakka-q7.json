@@ -1,0 +1,284 @@
+{
+  "question_id": "denko2-2026-second-gakka-q7",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_a01.pdf",
+    "attribution": "出典：令和8年度下期第二種電気工事士学科試験 問7（電気技術者試験センター）。改行・空白を整理し，原本のイ・ロ・ハ・ニをア・イ・ウ・エへ対応。図・写真は原本から切出し，図形の選択肢に説明を付記。解説は本サイト作成。",
+    "data_path": "data/questions/denko2/2026-second.json",
+    "data_question_id": "denko2-2026-second-gakka-q7"
+  },
+  "original": {
+    "prompt": "図のような単相3線式回路で，消費電力100 W，500 Wの2つの負荷はともに抵抗負荷である。図中の×印点で断線した場合，a-b間の電圧［V］は。ただし，断線によって負荷の抵抗値は変化しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "33"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "100"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "167"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "200"
+      }
+    ],
+    "answer_official_label": "ハ",
+    "answer_data_label": "ウ"
+  },
+  "label_mapping": {
+    "data_to_official": {
+      "ア": "イ",
+      "イ": "ロ",
+      "ウ": "ハ",
+      "エ": "ニ"
+    },
+    "official_reading": {
+      "イ": "い",
+      "ロ": "ろ",
+      "ハ": "は",
+      "ニ": "に"
+    }
+  },
+  "ask": {
+    "text": "a-b間の電圧［V］は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問7。断線後の電圧。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q7-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "q7-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q7-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような単相3線式回路で、消費電力100ワット、500ワットの2つの負荷はともに抵抗負荷である。図中のばつ印点で断線した場合、エー、ビー間の電圧は。単位はボルトです。ただし、断線によって負荷の抵抗値は変化しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q7-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "q7-figure",
+      "say": "100、200ボルトの単相3線式で、100ワットの負荷は100オーム、500ワットの負荷は20オームです。中性線に断線のばつ印があり、エー、ビーは100ワット負荷の両端です。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q7-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。33ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。100ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q7-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。167ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q7-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。200ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q7-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー、ビー間の電圧は。単位はボルトです。1つ選んでください。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q7-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、は。167ボルトです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q7-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "中性線が切れると、2つの負荷が200ボルトに直列につながります。100ワット側の抵抗は100オーム、500ワット側は20オームです。エー、ビー間は100オーム側なので、200かける100を、100たす20で割ります。約167ボルトです。消費電力の小さい負荷ほど抵抗が大きく、断線後の電圧が高くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q7-12-summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "中性線断線後は、負荷の抵抗値に応じて電圧が分かれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "choice_label_data": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "33",
+      "error_span": "33",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "choice_label_data": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": "100",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "choice_label_data": "ウ",
+      "verdict": "correct",
+      "judgement_span": "167",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "choice_label_data": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7-11-reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "電力の単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "×印",
+      "meaning": "中性線の断線位置",
+      "reading": "ばつ印"
+    },
+    {
+      "literal": "a-b",
+      "meaning": "端子エーと端子ビーの間",
+      "reading": "エー、ビー"
+    },
+    {
+      "literal": "V",
+      "meaning": "電圧の単位",
+      "reading": "ボルト"
+    }
+  ],
+  "figures": [
+    {
+      "id": "q7-figure",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "形・結線・表示の判定に関係する部分を説明。住宅配線図の全座標や無関係な器具位置は省略。",
+      "assets": [
+        "/images/denko2/2026-second/q7-figure.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の理由と各肢の判断。図の表示・結線・写真の特徴は問題原本に基づく。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+      "locator": "問7、正答は正答PDFの問7。計算結果は台本の式を数値再計算。"
+    },
+    {
+      "claim": "解説の元となる記述と選択肢別の理由",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q7.explanation,choiceExplanations"
+    }
+  ]
+}

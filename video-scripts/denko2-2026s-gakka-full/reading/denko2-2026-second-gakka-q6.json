@@ -1,0 +1,284 @@
+{
+  "question_id": "denko2-2026-second-gakka-q6",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_a01.pdf",
+    "attribution": "出典：令和8年度下期第二種電気工事士学科試験 問6（電気技術者試験センター）。改行・空白を整理し，原本のイ・ロ・ハ・ニをア・イ・ウ・エへ対応。図・写真は原本から切出し，図形の選択肢に説明を付記。解説は本サイト作成。",
+    "data_path": "data/questions/denko2/2026-second.json",
+    "data_question_id": "denko2-2026-second-gakka-q6"
+  },
+  "original": {
+    "prompt": "図のような単相2線式回路で，電源電圧は105 V，電線1線当たりの抵抗は0.25 Ωである。スイッチSを閉じると，抵抗負荷の両端の電圧は100 Vになった。この配線の電力損失［W］は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "25"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "50"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "75"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "answer_data_label": "イ"
+  },
+  "label_mapping": {
+    "data_to_official": {
+      "ア": "イ",
+      "イ": "ロ",
+      "ウ": "ハ",
+      "エ": "ニ"
+    },
+    "official_reading": {
+      "イ": "い",
+      "ロ": "ろ",
+      "ハ": "は",
+      "ニ": "に"
+    }
+  },
+  "ask": {
+    "text": "この配線の電力損失［W］は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問6。配線の電力損失。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q6-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "q6-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q6-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような単相2線式回路で、電源電圧は105ボルト、電線1線当たりの抵抗は0.25オームである。スイッチエスを閉じると、抵抗負荷の両端の電圧は100ボルトになった。この配線の電力損失は。単位はワットです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q6-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "q6-figure",
+      "say": "単相2線式電源と抵抗負荷を、往路と復路それぞれ0.25オームの電線でつないだ回路です。電線の途中にスイッチ、エスが入っています。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q6-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。25ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。50ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。75ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q6-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。100ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q6-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この配線の電力損失は。単位はワットです。1つ選んでください。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q6-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ろ。50ワットです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "往路と復路の抵抗を合わせると0.5オームです。電源105ボルトと負荷100ボルトとの差、5ボルトが配線で失われています。5を0.5で割ると電流は10アンペア。配線の損失は、10の2乗かける0.5で50ワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q6-12-summary",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "配線損失は往路と復路を合わせた抵抗で計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "choice_label_data": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": "25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q6-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "choice_label_data": "イ",
+      "verdict": "correct",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "choice_label_data": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "75",
+      "error_span": "75",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q6-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "choice_label_data": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": "100",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q6-11-reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "電圧の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "電気抵抗の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "S",
+      "meaning": "スイッチのラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "W",
+      "meaning": "電力の単位",
+      "reading": "ワット"
+    }
+  ],
+  "figures": [
+    {
+      "id": "q6-figure",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "形・結線・表示の判定に関係する部分を説明。住宅配線図の全座標や無関係な器具位置は省略。",
+      "assets": [
+        "/images/denko2/2026-second/q6-figure.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の理由と各肢の判断。図の表示・結線・写真の特徴は問題原本に基づく。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+      "locator": "問6、正答は正答PDFの問6。計算結果は台本の式を数値再計算。"
+    },
+    {
+      "claim": "解説の元となる記述と選択肢別の理由",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q6.explanation,choiceExplanations"
+    }
+  ]
+}

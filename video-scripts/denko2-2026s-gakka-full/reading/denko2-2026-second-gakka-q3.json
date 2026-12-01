@@ -1,0 +1,260 @@
+{
+  "question_id": "denko2-2026-second-gakka-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_a01.pdf",
+    "attribution": "出典：令和8年度下期第二種電気工事士学科試験 問3（電気技術者試験センター）。改行・空白を整理し，原本のイ・ロ・ハ・ニをア・イ・ウ・エへ対応。図・写真は原本から切出し，図形の選択肢に説明を付記。解説は本サイト作成。",
+    "data_path": "data/questions/denko2/2026-second.json",
+    "data_question_id": "denko2-2026-second-gakka-q3"
+  },
+  "original": {
+    "prompt": "抵抗器に100 V の電圧を印加したとき，5 Aの電流が流れた。1 時間30 分の間に抵抗器で発生する熱量［kJ］は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "750"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "1 800"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "2 700"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "5 400"
+      }
+    ],
+    "answer_official_label": "ハ",
+    "answer_data_label": "ウ"
+  },
+  "label_mapping": {
+    "data_to_official": {
+      "ア": "イ",
+      "イ": "ロ",
+      "ウ": "ハ",
+      "エ": "ニ"
+    },
+    "official_reading": {
+      "イ": "い",
+      "ロ": "ろ",
+      "ハ": "は",
+      "ニ": "に"
+    }
+  },
+  "ask": {
+    "text": "1 時間30 分の間に抵抗器で発生する熱量［kJ］は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問3。電力量と熱量。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q3-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗器に100ボルトの電圧を印加したとき、5アンペアの電流が流れた。1時間30分の間に抵抗器で発生する熱量は。単位はキロジュールです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q3-03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。750キロジュール。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3-04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。1800キロジュール。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。2700キロジュール。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。5400キロジュール。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1時間30分の間に抵抗器で発生する熱量は。単位はキロジュールです。1つ選んでください。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q3-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、は。2700キロジュールです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3-09-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "まず電力を求めます。100ボルトかける5アンペアで500ワットです。1時間30分は5400秒なので、500かける5400で270万ジュール。1000で割って2700キロジュールです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3-10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの750という値は、500ワットに1.5時間を掛けて得られるワットアワーの値です。キロジュールへ直すには、さらに3.6を掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "熱量は電力かける時間で、ワットを使うときの時間は秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "choice_label_data": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "750",
+      "error_span": "750",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3-10-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "choice_label_data": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1 800",
+      "error_span": "1 800",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q3-09-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "choice_label_data": "ウ",
+      "verdict": "correct",
+      "judgement_span": "2 700",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3-09-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "choice_label_data": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "5 400",
+      "error_span": "5 400",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q3-09-reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "電圧の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "電流の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "kJ",
+      "meaning": "熱量の単位",
+      "reading": "キロジュール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の理由と各肢の判断。図の表示・結線・写真の特徴は問題原本に基づく。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+      "locator": "問3、正答は正答PDFの問3。計算結果は台本の式を数値再計算。"
+    },
+    {
+      "claim": "解説の元となる記述と選択肢別の理由",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q3.explanation,choiceExplanations"
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "question_id": "denko2-2026-second-gakka-q18",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261025_co_second_a01.pdf",
+    "attribution": "出典：令和8年度下期第二種電気工事士学科試験 問18（電気技術者試験センター）。改行・空白を整理し，原本のイ・ロ・ハ・ニをア・イ・ウ・エへ対応。図・写真は原本から切出し，図形の選択肢に説明を付記。解説は本サイト作成。",
+    "data_path": "data/questions/denko2/2026-second.json",
+    "data_question_id": "denko2-2026-second-gakka-q18"
+  },
+  "original": {
+    "prompt": "写真に示す測定器の用途は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "照度の測定に用いる。"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "作業者に帯電している静電気を除去するために用いる。"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "機器の取り付け位置の基準線を描くために用いる。"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "低圧の電気回路に電圧が印加されているかいないかを確かめるのに用いる。"
+      }
+    ],
+    "answer_official_label": "ニ",
+    "answer_data_label": "エ"
+  },
+  "label_mapping": {
+    "data_to_official": {
+      "ア": "イ",
+      "イ": "ロ",
+      "ウ": "ハ",
+      "エ": "ニ"
+    },
+    "official_reading": {
+      "イ": "い",
+      "ロ": "ろ",
+      "ハ": "は",
+      "ニ": "に"
+    }
+  },
+  "ask": {
+    "text": "写真に示す測定器の用途は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問18。測定器の用途。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q18-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "q18-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q18-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "写真に示す測定器の用途は。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q18-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "q18-figure",
+      "say": "黄色と白色の細長い、ペン形の測定器の写真です。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q18-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。照度の測定に用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。作業者に帯電している静電気を除去するために用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q18-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。機器の取り付け位置の基準線を描くために用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q18-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。低圧の電気回路に電圧が印加されているかいないかを確かめるのに用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q18-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "写真に示す測定器の用途は。1つ選んでください。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q18-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は、に。低圧回路に電圧が印加されているかいないかを確かめる用途です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q18-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "写真はペン形の低圧用検電器です。回路に電圧が加わっているかどうかを確かめるために使います。電圧の有無を調べる器具であり、照度を数値で測る器具ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q18-12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの照度を測るには、光を受ける部分を備えた照度計を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q18-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの位置の基準線を描く用途には、レーザ墨出し器などを使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q18-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ニ]",
+      "say": "検電器は電圧が加わっているかどうかを調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "choice_label_data": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "照度の測定に用いる。",
+      "error_span": "照度の測定に用いる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18-12-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "choice_label_data": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "作業者に帯電している静電気を除去するために用いる。",
+      "error_span": "作業者に帯電している静電気を除去するために用いる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q18-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "choice_label_data": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "機器の取り付け位置の基準線を描くために用いる。",
+      "error_span": "機器の取り付け位置の基準線を描くために用いる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18-13-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "choice_label_data": "エ",
+      "verdict": "correct",
+      "judgement_span": "低圧の電気回路に電圧が印加されているかいないかを確かめるのに用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q18-11-reason"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "q18-figure",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "形・結線・表示の判定に関係する部分を説明。住宅配線図の全座標や無関係な器具位置は省略。",
+      "assets": [
+        "/images/denko2/2026-second/q18-figure.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の理由と各肢の判断。図の表示・結線・写真の特徴は問題原本に基づく。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf",
+      "locator": "問18、正答は正答PDFの問18。計算結果は台本の式を数値再計算。"
+    },
+    {
+      "claim": "解説の元となる記述と選択肢別の理由",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q18.explanation,choiceExplanations"
+    }
+  ]
+}
