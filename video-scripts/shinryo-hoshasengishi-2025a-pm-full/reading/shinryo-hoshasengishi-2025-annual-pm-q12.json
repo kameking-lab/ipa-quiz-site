@@ -1,0 +1,366 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf",
+    "reference_urls": [
+      "https://www.aapm.org/pubs/reports/RPT_177.pdf",
+      "https://www.siemens-healthineers.com/fr-dz/molecular-imaging/spect-and-spect-ct/symbia-evo"
+    ]
+  },
+  "original": {
+    "prompt": "ガンマカメラで正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "シンチレータが厚いほど空間分解能が高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "位置計算には抵抗マトリクス方式が用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "NaI（Tl）シンチレータの厚さは2 インチ程度である。"
+      },
+      {
+        "label_official": "4",
+        "text": "エネルギー演算機構はZ 信号加算回路と波高分析器からなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "入射γ 線エネルギーが高いほどシンチレータの光電吸収検出効率は高い。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "ガンマカメラで正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ガンマカメラ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガンマカメラで正しいのはどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シンチレータが厚いほど空間分解能が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。位置計算には抵抗マトリクス方式が用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ヨウ化ナトリウム、タリウム添加シンチレータの厚さは2 インチ程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エネルギー演算機構はゼット 信号加算回路と波高分析器からなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。入射ガンマ 線エネルギーが高いほどシンチレータの光電吸収検出効率は高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガンマカメラで正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番と4番。2番は、位置計算には抵抗マトリクス方式が用いられる。4番は、エネルギー演算機構はゼット 信号加算回路と波高分析器からなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「位置計算には抵抗マトリクス方式が用いられる」という内容でした。古典的なアンガー型では、抵抗マトリクス方式で光電子増倍管の出力を重み付けして加算し、入射位置を計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エネルギー演算機構はゼット 信号加算回路と波高分析器からなる」という内容でした。エネルギー演算は、全光電子増倍管の出力を加算してゼット信号を作る回路と、その波高を判別する波高分析器で行います。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「シンチレータが厚いほど空間分解能が高い」という内容でした。シンチレータを厚くすると検出効率、感度、は上がります。しかし、発光した光が広がることや、斜めに入ったガンマ線の相互作用位置がずれることで、固有空間分解能は下がります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ヨウ化ナトリウム、タリウム添加シンチレータの厚さは2 インチ程度である」という内容でした。代表的な装置ではヨウ化ナトリウム、タリウム添加結晶厚に3割る8インチ、約9.5 ミリメートル、や5割る8インチなどが使われます。2インチ程度という記述は不適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「入射ガンマ 線エネルギーが高いほどシンチレータの光電吸収検出効率は高い」という内容でした。入射ガンマ線のエネルギーが高いほど、シンチレータを素通りしやすくなり、コンプトン散乱の割合も増えます。そのため光電吸収による検出効率は下がります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "古典的なアンガー型ガンマカメラは、複数の光電子増倍管の出力を抵抗マトリクスで重み付けして足し合わせ、エックス・ワイ位置信号を求めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "シンチレータが厚いほど空間分解能が高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "位置計算には抵抗マトリクス方式が用いられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "NaI（Tl）シンチレータの厚さは2 インチ程度である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "エネルギー演算機構はZ 信号加算回路と波高分析器からなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "入射γ 線エネルギーが高いほどシンチレータの光電吸収検出効率は高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.10",
+        "q12.11",
+        "q12.12",
+        "q12.13"
+      ],
+      "kind": "term_list",
+      "title": "ガンマカメラ",
+      "rows": [
+        [
+          "2の判断",
+          "古典的なアンガー型では、抵抗マトリクス方式で光電子増倍管の出力を重み付けして加算し、入射位置を計算します"
+        ],
+        [
+          "4の判断",
+          "エネルギー演算は、全光電子増倍管の出力を加算してZ信号を作る回路と、その波高を判別する波高分析器で行います"
+        ],
+        [
+          "シンチレータが厚いほど空間分解能が高い",
+          "シンチレータを厚くすると検出効率（感度）は上がります"
+        ],
+        [
+          "3の判断",
+          "代表的な装置ではNaI(Tl)結晶厚に3/8インチ（約9.5 mm）や5/8インチなどが使われます"
+        ]
+      ],
+      "active": {
+        "q12.10": 0,
+        "q12.11": 1,
+        "q12.12": 2,
+        "q12.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NaI（Tl）",
+      "meaning": "ヨウ化ナトリウム、タリウム添加",
+      "reading": "ヨウ化ナトリウム、タリウム添加"
+    },
+    {
+      "literal": "Z",
+      "meaning": "ゼット",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "γ",
+      "meaning": "ガンマ",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "NaI(Tl)",
+      "meaning": "ヨウ化ナトリウム、タリウム添加",
+      "reading": "ヨウ化ナトリウム、タリウム添加"
+    },
+    {
+      "literal": "3/8",
+      "meaning": "3割る8",
+      "reading": "3割る8"
+    },
+    {
+      "literal": "5/8",
+      "meaning": "5割る8",
+      "reading": "5割る8"
+    },
+    {
+      "literal": "mm",
+      "meaning": "ミリメートル",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    }
+  ]
+}

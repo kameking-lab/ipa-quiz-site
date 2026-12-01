@@ -1,0 +1,307 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "10 MV X 線を用いて照射野が10 cm × 10 cm のときの基準点の吸収線量が1 MU あたり1 cGy であった。\n　照射野20 cm × 20 cm、深さ5 cm の点に2 Gy 照射するとき、MU 値で最も近いのはどれか。",
+    "conditions": [
+      "ただし、照射野20 cm × 20 cm、深さ5 cm の組織最大線量比を0.8、照射野10 cm × 10 cm に対する出力係数を1.2 とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "145"
+      },
+      {
+        "label_official": "2",
+        "text": "176"
+      },
+      {
+        "label_official": "3",
+        "text": "208"
+      },
+      {
+        "label_official": "4",
+        "text": "250"
+      },
+      {
+        "label_official": "5",
+        "text": "275"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "照射野20cm×20cm、深さ5cmの点に2Gy照射するとき、MU値で最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。放射線治療のモニターユニット値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "10 メガボルト エックス 線を用いて照射野が10 センチメートル かける 10 センチメートル のときの基準点の吸収線量が1 モニターユニット あたり1 センチグレイ であった。照射野20 センチメートル かける 20 センチメートル、深さ5 センチメートル の点に2 グレイ 照射するとき、モニターユニット 値で最も近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、照射野20 センチメートル かける 20 センチメートル、深さ5 センチメートル の組織最大線量比を0.8、照射野10 センチメートル かける 10 センチメートル に対する出力係数を1.2 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。145。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。176。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。208。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。250。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。275。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "照射野20センチメートルかける20センチメートル、深さ5センチメートルの点に2グレイ照射するとき、モニターユニット値で最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。208です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「208」という内容でした。条件は基準が1エムユーあたり1センチグレイ、目標が2グレイです。出力係数は1.2、深さ5センチメートルでの比は0.8です。実際の条件での線量は1かける1.2かける0.8で、1エムユーあたり0.96センチグレイです。2グレイを200センチグレイに直します。200を0.96で割ると約208.3エムユーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める線量を、照射条件での1エムユーあたりの線量で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "145",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "176",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "208",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "250",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "275",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.11",
+        "q30.12"
+      ],
+      "kind": "calc",
+      "title": "放射線治療のMU値",
+      "rows": [
+        [
+          "条件での出力",
+          "1 × 1.2 × 0.8 = 0.96 cGy/MU"
+        ],
+        [
+          "目標の換算",
+          "2 Gy = 200 cGy"
+        ],
+        [
+          "MU値",
+          "200 ÷ 0.96 ≈ 208.3"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 MV",
+        "基準 1 cGy/MU",
+        "目標 2 Gy",
+        "出力係数 1.2",
+        "組織最大線量比 0.8"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MU",
+      "meaning": "モニターユニット",
+      "reading": "モニターユニット"
+    },
+    {
+      "literal": "MV",
+      "meaning": "メガボルト",
+      "reading": "メガボルト"
+    },
+    {
+      "literal": "cm",
+      "meaning": "センチメートル",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "cGy",
+      "meaning": "センチグレイ",
+      "reading": "センチグレイ"
+    },
+    {
+      "literal": "Gy",
+      "meaning": "グレイ",
+      "reading": "グレイ"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ]
+}

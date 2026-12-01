@@ -1,0 +1,402 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q71",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "高エネルギーX 線の深部量百分率曲線の図を示す。\n 正しいのはどれか。",
+    "conditions": [
+      "ただし、照射野は全て等しいものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原図1"
+      },
+      {
+        "label_official": "2",
+        "text": "原図2"
+      },
+      {
+        "label_official": "3",
+        "text": "原図3"
+      },
+      {
+        "label_official": "4",
+        "text": "原図4"
+      },
+      {
+        "label_official": "5",
+        "text": "原図5"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "高エネルギーX線の深部量について、正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q71.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。高エネルギーエックス線の深部量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高エネルギーエックス 線の深部量百分率曲線の図を示す。正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、照射野は全て等しいものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は水中の深さ、縦軸は深部量百分率です。候補1と2に、4、6、10メガボルトの3本ずつの曲線が描かれています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.06",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "候補3から5も同じ軸です。3つのエネルギーで、表面、線量が最大になる深さ、そこから先の曲線を比べます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原図1。3本は表面でほぼ同じ値から出発し、ほぼ同じ深さで最大になります。深いところでは点線の10メガボルトが一番高いです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q71.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。原図2。表面の値は3本ともほぼ同じです。深くなると、最大になる位置が3本でずれます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q71.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。原図3。深いところでは一点鎖線の4メガボルトが最も高く、点線の10メガボルトが最も低くなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q71.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原図4。表面で低い線ほど、最大になる位置が深く、深いところでは10メガボルトが最も高いです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q71.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。原図5。最大になる深さはずれます。深いところで4メガボルトが最も高くなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q71.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高エネルギーエックス線の深部量について、正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.13",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。原図4。表面で低い線ほど、最大になる位置が深く、深いところでは10メガボルトが最も高いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q71.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「原図4。表面で低い線ほど、最大になる位置が深く、深いところでは10メガボルトが最も高いです」という内容でした。照射野は、検査や治療のときに放射線を当てる範囲です。同じ照射野の高エネルギーエックス線では、エネルギーが高いほど線量最大となる深さが深く、表面線量の相対値は低く、最大深より深い領域のピーディーディーは大きくなる。4、6、10メガボルトのこの関係を同時に表したのは原図4、選択肢4、である。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q71.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「原図1。3本は表面でほぼ同じ値から出発し、ほぼ同じ深さで最大になります。深いところでは点線の10メガボルトが一番高いです」という内容でした。深部のピーディーディーの大小は示しているが、異なるエネルギーの表面線量と線量最大深をほぼ同じに描いている。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q71.16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「原図2。表面の値は3本ともほぼ同じです。深くなると、最大になる位置が3本でずれます」という内容でした。表面のピーディーディーが4、6、10メガボルトで同じ約60パーセントに描かれ、エネルギーが高いほど表面の相対線量が低くなる関係を示していません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q71.17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「原図3。深いところでは一点鎖線の4メガボルトが最も高く、点線の10メガボルトが最も低くなります」という内容でした。深部のピーディーディーが4メガボルトで最も高く10メガボルトで最も低く描かれ、エネルギーの関係が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q71.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「原図5。最大になる深さはずれます。深いところで4メガボルトが最も高くなります」という内容でした。線量最大深の関係は示しているが、深部のピーディーディーの大小が4メガボルト、6メガボルト、10メガボルトの順となり逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q71.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ照射野の高エネルギーエックス線では、エネルギーが高いほど線量最大となる深さが深く、表面線量の相対値は低く、最大深より深い領域のピーディーディーは大きくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原図1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "原図2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "原図3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "原図4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "原図5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q71.15",
+        "q71.16",
+        "q71.17",
+        "q71.18"
+      ],
+      "kind": "term_list",
+      "title": "高エネルギーX線の深部量",
+      "rows": [
+        [
+          "原図1",
+          "深部のPDDの大小は示しているが、異なるエネルギーの表面線量と線量最大深をほぼ同じに描いている"
+        ],
+        [
+          "原図2",
+          "表面のPDDが4、6、10MVで同じ約60％に描かれ、エネルギーが高いほど表面の相対線量が低くなる関係を示していません"
+        ],
+        [
+          "原図3",
+          "深部のPDDが4MVで最も高く10MVで最も低く描かれ、エネルギーの関係が逆です"
+        ],
+        [
+          "原図5",
+          "線量最大深の関係は示しているが、深部のPDDの大小が4MV、6MV、10MVの順となり逆です"
+        ]
+      ],
+      "active": {
+        "q71.15": 0,
+        "q71.16": 1,
+        "q71.17": 2,
+        "q71.18": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2025/pm/q71-1.png"
+      ],
+      "gist_note": "横軸は水中の深さ、縦軸は深部量百分率です。候補1と2に、4、6、10メガボルトの3本ずつの曲線が描かれています。"
+    },
+    {
+      "id": "figure2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2025/pm/q71-2.png"
+      ],
+      "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/shinryo-hoshasengishi/2025/pm/q71-1.png",
+    "/images/questions/shinryo-hoshasengishi/2025/pm/q71-2.png"
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "MV",
+      "meaning": "メガボルト",
+      "reading": "メガボルト"
+    },
+    {
+      "literal": "PDD",
+      "meaning": "ピーディーディー",
+      "reading": "ピーディーディー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ]
+}

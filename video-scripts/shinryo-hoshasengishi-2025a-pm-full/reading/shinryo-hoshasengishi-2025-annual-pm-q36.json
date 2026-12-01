@@ -1,0 +1,326 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf",
+    "reference_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12559128/"
+    ]
+  },
+  "original": {
+    "prompt": "造影CT 施行後に一過性の血圧低下があった。\n　次にこの患者の造影CT 施行が必要になった場合に備えて共有すべき今回のCT\nの情報はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "体　重"
+      },
+      {
+        "label_official": "2",
+        "text": "管電圧"
+      },
+      {
+        "label_official": "3",
+        "text": "投与した造影剤の総量"
+      },
+      {
+        "label_official": "4",
+        "text": "投与した造影剤の製品名"
+      },
+      {
+        "label_official": "5",
+        "text": "推算糸球体濾過量〈eGFR〉"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次にこの患者の造影CT施行が必要になった場合に備えて共有すべき今回のCTの情報はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q36.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。造影シーティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "造影シーティー 施行後に一過性の血圧低下があった。次にこの患者の造影シーティー 施行が必要になった場合に備えて共有すべき今回のシーティー。の情報はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。体重。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。管電圧。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。投与した造影剤の総量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。投与した造影剤の製品名。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。推算糸球体濾過量、イージーエフアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q36.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次にこの患者の造影シーティー施行が必要になった場合に備えて共有すべき今回のシーティーの情報はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q36.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。投与した造影剤の製品名です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q36.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「投与した造影剤の製品名」という内容でした。使用した製品名を共有すれば原因薬剤を特定でき、反応の内容と重症度に応じた次回の造影剤選択や検査計画に役立ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q36.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「体重」という内容でした。体重は造影剤量を決めるための情報ですが、どの造影剤で反応が起きたかは特定できません。本問では製品名の共有が最も直接的です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q36.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「管電圧」という内容でした。管電圧は撮影条件です。今回使った造影剤を特定する情報ではなく、次回の薬剤選択には製品名が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q36.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「投与した造影剤の総量」という内容でした。総量も診療記録に残す情報ですが、総量だけでは原因となった製品を特定できません。次回の薬剤選択に直接役立つのは製品名です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q36.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「推算糸球体濾過量、イージーエフアール」という内容でした。イージーエフアールは腎機能の評価に使う指標ですが、今回の有害反応の原因となった製品は分かりません。本問では製品名を共有します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q36.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "造影シーティー後の一過性の血圧低下は、造影剤による有害反応の可能性があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "体 重",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "管電圧",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "投与した造影剤の総量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "投与した造影剤の製品名",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "推算糸球体濾過量〈eGFR〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q36.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q36.10",
+        "q36.11",
+        "q36.12",
+        "q36.13"
+      ],
+      "kind": "term_list",
+      "title": "造影CT",
+      "rows": [
+        [
+          "投与した造影剤の製品名",
+          "使用した製品名を共有すれば原因薬剤を特定でき、反応の内容と重症度に応じた次回の造影剤選択や検査計画に役立ちます"
+        ],
+        [
+          "体 重",
+          "体重は造影剤量を決めるための情報ですが、どの造影剤で反応が起きたかは特定できません"
+        ],
+        [
+          "管電圧",
+          "今回使った造影剤を特定する情報ではなく、次回の薬剤選択には製品名が必要です"
+        ],
+        [
+          "投与した造影剤の総量",
+          "総量も診療記録に残す情報ですが、総量だけでは原因となった製品を特定できません"
+        ]
+      ],
+      "active": {
+        "q36.10": 0,
+        "q36.11": 1,
+        "q36.12": 2,
+        "q36.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "eGFR",
+      "meaning": "イージーエフアール",
+      "reading": "イージーエフアール"
+    }
+  ]
+}

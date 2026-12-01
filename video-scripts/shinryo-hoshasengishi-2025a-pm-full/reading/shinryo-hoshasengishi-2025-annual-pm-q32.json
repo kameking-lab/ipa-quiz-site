@@ -1,0 +1,382 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "集合A、B からなるベン図で斜線部分を表すのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NOT A"
+      },
+      {
+        "label_official": "2",
+        "text": "A XOR B"
+      },
+      {
+        "label_official": "3",
+        "text": "A NAND B"
+      },
+      {
+        "label_official": "4",
+        "text": "NOT（A XOR B）"
+      },
+      {
+        "label_official": "5",
+        "text": "（NOT A）AND B"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "集合A、Bからなるベン図で斜線部分を表すのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。集合のベン図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "集合エー、ビー からなるベン図で斜線部分を表すのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "集合エーは左側、集合ビーは右側の円です。円は一部が重なり、右側の円のうち重ならない部分に斜線があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エヌオーティー エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー エックスオーアール ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー エヌエーエヌディー ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エヌオーティー、引数はエー エックスオーアール ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エヌオーティー エー、エーエヌディー ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q32.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集合エー、ビーからなるベン図で斜線部分を表すのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q32.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。エヌオーティー エー、エーエヌディー ビーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q32.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エヌオーティー エー、エーエヌディー ビー」という内容でした。図で斜線がかかっているのは、円ビーのうち円エーと重ならない部分だけです。円エーだけの部分、エーとビーの重なり、円の外側にはかかっていません。つまり「エーに属さず、かつビーに属する」領域なので、エヌオーティー エー、エーエヌディー ビー で表されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q32.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エヌオーティー エー」という内容でした。エヌオーティー エー は円エーの外側すべてです。円の外側、エーでもビーでもない部分、も含んでしまいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q32.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー エックスオーアール ビー」という内容でした。エー エックスオーアール ビー は「エーだけ」と「ビーだけ」を合わせた領域です。円エーだけの部分まで含んでしまいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q32.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー エヌエーエヌディー ビー」という内容でした。エー エヌエーエヌディー ビー は エヌオーティー、引数はエー エーエヌディー ビー、で、エーとビーの重なり以外のすべてです。エーだけの部分と円の外側も含んでしまいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q32.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エヌオーティー、引数はエー エックスオーアール ビー」という内容でした。エヌオーティー、引数はエー エックスオーアール ビー、は、エーとビーの重なりと、円の外側を合わせた領域です。斜線部分とは一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q32.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図で斜線がかかっているのは、円ビーのうち円エーと重ならない部分だけです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "NOT A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A XOR B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A NAND B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "NOT（A XOR B）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "（NOT A）AND B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q32.12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "集合Aと集合Bの範囲",
+      "rows": [
+        [
+          "条件",
+          "Bに含まれる"
+        ],
+        [
+          "除外する範囲",
+          "Aとの重なり"
+        ]
+      ],
+      "marks": [
+        {
+          "box": [
+            0.57,
+            0.3,
+            0.76,
+            0.65
+          ]
+        }
+      ],
+      "caption": "BのうちAに入らない部分",
+      "after_segment": [
+        "q32.12",
+        "q32.17"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/questions/shinryo-hoshasengishi/2025-annual-pm-q32.png"
+      ],
+      "gist_note": "集合エーは左側、集合ビーは右側の円です。円は一部が重なり、右側の円のうち重ならない部分に斜線があります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/shinryo-hoshasengishi/2025-annual-pm-q32.png"
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "NOT",
+      "meaning": "エヌオーティー",
+      "reading": "エヌオーティー"
+    },
+    {
+      "literal": "XOR",
+      "meaning": "エックスオーアール",
+      "reading": "エックスオーアール"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "エヌエーエヌディー",
+      "reading": "エヌエーエヌディー"
+    },
+    {
+      "literal": "T(A XOR B)",
+      "meaning": "T、引数はA XOR B、",
+      "reading": "T、引数はA XOR B、"
+    },
+    {
+      "literal": "AND",
+      "meaning": "エーエヌディー",
+      "reading": "エーエヌディー"
+    },
+    {
+      "literal": "T(A AND B)",
+      "meaning": "T、引数はA AND B、",
+      "reading": "T、引数はA AND B、"
+    }
+  ]
+}

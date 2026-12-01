@@ -1,0 +1,356 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf",
+    "reference_urls": [
+      "https://pubmed.ncbi.nlm.nih.gov/23907247/"
+    ]
+  },
+  "original": {
+    "prompt": "脳卒中が疑われる場合のMRI の撮影順で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "MRA→拡散強調像→FLAIR 像→T2 強調像→T1 強調像→T2\n＊強調像"
+      },
+      {
+        "label_official": "2",
+        "text": "T1 強調像→T2 強調像→FLAIR 像→T2\n＊強調像→MRA→拡散強調像"
+      },
+      {
+        "label_official": "3",
+        "text": "T1 強調像→T2 強調像→T2\n＊強調像→拡散強調像→MRA→FLAIR 像"
+      },
+      {
+        "label_official": "4",
+        "text": "拡散強調像→MRA→FLAIR 像→T2\n＊強調像→T2 強調像→T1 強調像"
+      },
+      {
+        "label_official": "5",
+        "text": "拡散強調像→T1 強調像→T2\n＊強調像→FLAIR 像→T2 強調像→MRA"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "脳卒中が疑われる場合のMRIの撮影順で適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。エムアールアイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脳卒中が疑われる場合のエムアールアイ の撮影順で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エムアールエー、次に、拡散強調像、次に、フレア 像、次に、ティーツー 強調像、次に、ティーワン 強調像、次に、ティーツースター強調像。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ティーワン 強調像、次に、ティーツー 強調像、次に、フレア 像、次に、ティーツースター強調像、次に、エムアールエー、次に、拡散強調像。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ティーワン 強調像、次に、ティーツー 強調像、次に、ティーツースター強調像、次に、拡散強調像、次に、エムアールエー、次に、フレア 像。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。拡散強調像、次に、エムアールエー、次に、フレア 像、次に、ティーツースター強調像、次に、ティーツー 強調像、次に、ティーワン 強調像。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。拡散強調像、次に、ティーワン 強調像、次に、ティーツースター強調像、次に、フレア 像、次に、ティーツー 強調像、次に、エムアールエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脳卒中が疑われる場合のエムアールアイの撮影順で適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。拡散強調像、次に、エムアールエー、次に、フレア 像、次に、ティーツースター強調像、次に、ティーツー 強調像、次に、ティーワン 強調像です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「拡散強調像、次に、エムアールエー、次に、フレア 像、次に、ティーツースター強調像、次に、ティーツー 強調像、次に、ティーワン 強調像」という内容でした。本問で適切です。拡散強調像、梗塞、とエムアールエー、血管閉塞、を先に評価し、フレア像、ティー、添え字2、強調像、ティー、添え字2、強調像、ティー、添え字1、強調像を続ける順です。全施設共通の固定順序という意味ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エムアールエー、次に、拡散強調像、次に、フレア 像、次に、ティーツー 強調像、次に、ティーワン 強調像、次に、ティーツースター強調像」という内容でした。本問の比較では不適切です。拡散強調像よりエムアールエーが先で、出血を評価するティー、添え字2、強調像も最後になっています。選択肢4は梗塞・血管閉塞を早く評価できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ティーワン 強調像、次に、ティーツー 強調像、次に、フレア 像、次に、ティーツースター強調像、次に、エムアールエー、次に、拡散強調像」という内容でした。本問の比較では不適切です。ティー、添え字1、強調像から始めており、急性期梗塞を評価する拡散強調像が最後になっています。途中で検査を中止すると重要な情報が得られません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ティーワン 強調像、次に、ティーツー 強調像、次に、ティーツースター強調像、次に、拡散強調像、次に、エムアールエー、次に、フレア 像」という内容でした。本問の比較では不適切です。ティー、添え字1、強調像・ティー、添え字2、強調像を先に撮るため、拡散強調像とエムアールエーの情報が後回しになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「拡散強調像、次に、ティーワン 強調像、次に、ティーツースター強調像、次に、フレア 像、次に、ティーツー 強調像、次に、エムアールエー」という内容でした。本問の比較では不適切です。拡散強調像から始める点は適切ですが、血管閉塞を評価するエムアールエーが最後になり、治療判断に必要な情報が遅れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "脳卒中が疑われる急性期の患者は、途中で状態が悪化したり体が動いたりして、検査を続けられなくなることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "MRA→拡散強調像→FLAIR 像→T2 強調像→T1 強調像→T2 ＊強調像",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "T1 強調像→T2 強調像→FLAIR 像→T2 ＊強調像→MRA→拡散強調像",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "T1 強調像→T2 強調像→T2 ＊強調像→拡散強調像→MRA→FLAIR 像",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "拡散強調像→MRA→FLAIR 像→T2 ＊強調像→T2 強調像→T1 強調像",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "拡散強調像→T1 強調像→T2 ＊強調像→FLAIR 像→T2 強調像→MRA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.11",
+        "q2.12",
+        "q2.13"
+      ],
+      "kind": "term_list",
+      "title": "MRI",
+      "rows": [
+        [
+          "4の判断",
+          "拡散強調像（梗塞）とMRA（血管閉塞）を先に評価し、FLAIR像、T₂*強調像、T₂強調像、T₁強調像を続ける順です"
+        ],
+        [
+          "1の判断",
+          "拡散強調像よりMRAが先で、出血を評価するT₂*強調像も最後になっています"
+        ],
+        [
+          "2の判断",
+          "T₁強調像から始めており、急性期梗塞を評価する拡散強調像が最後になっています"
+        ],
+        [
+          "3の判断",
+          "T₁強調像・T₂強調像を先に撮るため、拡散強調像とMRAの情報が後回しになります"
+        ]
+      ],
+      "active": {
+        "q2.10": 0,
+        "q2.11": 1,
+        "q2.12": 2,
+        "q2.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRI",
+      "meaning": "エムアールアイ",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "T2\n＊",
+      "meaning": "ティーツースター",
+      "reading": "ティーツースター"
+    },
+    {
+      "literal": "T2",
+      "meaning": "ティーツー",
+      "reading": "ティーツー"
+    },
+    {
+      "literal": "T1",
+      "meaning": "ティーワン",
+      "reading": "ティーワン"
+    },
+    {
+      "literal": "MRA",
+      "meaning": "エムアールエー",
+      "reading": "エムアールエー"
+    },
+    {
+      "literal": "FLAIR",
+      "meaning": "フレア",
+      "reading": "フレア"
+    },
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "T",
+      "meaning": "ティー",
+      "reading": "ティー"
+    }
+  ]
+}

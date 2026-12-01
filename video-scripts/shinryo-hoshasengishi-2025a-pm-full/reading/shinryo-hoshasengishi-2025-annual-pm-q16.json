@@ -1,0 +1,425 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_02.pdf"
+    ]
+  },
+  "original": {
+    "prompt": "正常の脳核医学画像（別冊No. 6）を別に示す。\n　使用した放射性医薬品はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "123I－IMP"
+      },
+      {
+        "label_official": "2",
+        "text": "18F－FDG"
+      },
+      {
+        "label_official": "3",
+        "text": "15O－CO2 ガス"
+      },
+      {
+        "label_official": "4",
+        "text": "123I－イオフルパン"
+      },
+      {
+        "label_official": "5",
+        "text": "18F－フルテメタモル"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "使用した放射性医薬品はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。脳の核医学画像。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正常の脳核医学画像、別冊ナンバー 6、を提示します。使用した放射性医薬品はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "頭部の輪切り像で、左右に似た色の模様が広がっています。脳の内側の組織と外側の組織で、薬剤の信号の強さが違います。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヨウ素123、アイエムピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フッ素18、エフディージー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。酸素15、シーオーツー ガス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヨウ素123・イオフルパン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。フッ素18・フルテメタモル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "使用した放射性医薬品はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。フッ素18・フルテメタモルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「フッ素18・フルテメタモル」という内容でした。核医学では、放射線を出す薬剤で体の働きを調べたり治療したりします。正常像で白質に強い集積があり、皮質の集積が相対的に低い分布はアミロイドペットの陰性像に対応します。選択肢ではフッ素18・フルテメタモルです。脳血流、糖代謝、線条体ドパミントランスポーターの画像と集積部位を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ヨウ素123、アイエムピー」という内容でした。ヨウ素123、アイエムピーは脳血流スペクトに用い、正常では血流の多い大脳皮質などの灰白質が優位に描出されます。本図の白質優位の分布とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「フッ素18、エフディージー」という内容でした。フッ素18、エフディージーは糖代謝を反映し、正常脳では皮質や基底核など灰白質の集積が高い。本図の白質優位の像とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「酸素15、シーオーツー ガス」という内容でした。酸素15、シーオーツーガスによるペットは脳血流の評価に用いる。正常では灰白質の血流が白質より多く、この白質優位のアミロイド陰性像とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ヨウ素123・イオフルパン」という内容でした。ヨウ素123・イオフルパンはドパミントランスポータースペクトに用い、正常では両側線条体が特徴的に描出されます。本図の広い白質集積とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正常像で白質に強い集積があり、皮質の集積が相対的に低い分布はアミロイドペットの陰性像に対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "123I－IMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "18F－FDG",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15O－CO2 ガス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "123I－イオフルパン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "18F－フルテメタモル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.12",
+        "q16.13",
+        "q16.14",
+        "q16.15"
+      ],
+      "kind": "term_list",
+      "title": "脳の核医学画像",
+      "rows": [
+        [
+          "18F－フルテメタモル",
+          "正常像で白質に強い集積があり、皮質の集積が相対的に低い分布はアミロイドPETの陰性像に対応します"
+        ],
+        [
+          "123I－IMP",
+          "123I-IMPは脳血流SPECTに用い、正常では血流の多い大脳皮質などの灰白質が優位に描出されます"
+        ],
+        [
+          "18F－FDG",
+          "18F-FDGは糖代謝を反映し、正常脳では皮質や基底核など灰白質の集積が高い"
+        ],
+        [
+          "15O－CO2 ガス",
+          "15O-CO2ガスによるPETは脳血流の評価に用いる"
+        ]
+      ],
+      "active": {
+        "q16.12": 0,
+        "q16.13": 1,
+        "q16.14": 2,
+        "q16.15": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2025/pm/q16-supp-1.png"
+      ],
+      "gist_note": "頭部の輪切り像で、左右に似た色の模様が広がっています。脳の内側の組織と外側の組織で、薬剤の信号の強さが違います。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/shinryo-hoshasengishi/2025/pm/q16-supp-1.png"
+  ],
+  "symbols": [
+    {
+      "literal": "No.",
+      "meaning": "ナンバー",
+      "reading": "ナンバー"
+    },
+    {
+      "literal": "I－I",
+      "meaning": "I、I",
+      "reading": "I、I"
+    },
+    {
+      "literal": "123I",
+      "meaning": "ヨウ素123",
+      "reading": "ヨウ素123"
+    },
+    {
+      "literal": "IMP",
+      "meaning": "アイエムピー",
+      "reading": "アイエムピー"
+    },
+    {
+      "literal": "F－F",
+      "meaning": "F、F",
+      "reading": "F、F"
+    },
+    {
+      "literal": "18F",
+      "meaning": "フッ素18",
+      "reading": "フッ素18"
+    },
+    {
+      "literal": "FDG",
+      "meaning": "エフディージー",
+      "reading": "エフディージー"
+    },
+    {
+      "literal": "O－C",
+      "meaning": "O、C",
+      "reading": "O、C"
+    },
+    {
+      "literal": "15O",
+      "meaning": "酸素15",
+      "reading": "酸素15"
+    },
+    {
+      "literal": "CO2",
+      "meaning": "シーオーツー",
+      "reading": "シーオーツー"
+    },
+    {
+      "literal": "PET",
+      "meaning": "ペット",
+      "reading": "ペット"
+    },
+    {
+      "literal": "I-I",
+      "meaning": "I、I",
+      "reading": "I、I"
+    },
+    {
+      "literal": "SPECT",
+      "meaning": "スペクト",
+      "reading": "スペクト"
+    },
+    {
+      "literal": "F-F",
+      "meaning": "F、F",
+      "reading": "F、F"
+    },
+    {
+      "literal": "O-C",
+      "meaning": "O、C",
+      "reading": "O、C"
+    }
+  ]
+}

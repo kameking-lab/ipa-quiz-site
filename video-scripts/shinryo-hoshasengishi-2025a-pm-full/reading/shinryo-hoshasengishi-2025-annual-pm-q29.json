@@ -1,0 +1,352 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-pm-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "直線加速器で平坦な線量プロファイルを期待して測定したところ、図のような線量プロファイルが得られた。\n　考えられる原因はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "X 線出力が不足していた。"
+      },
+      {
+        "label_official": "2",
+        "text": "コリメータが非対称に開口していた。"
+      },
+      {
+        "label_official": "3",
+        "text": "コリメータの下に意図しない構造物が入っていた。"
+      },
+      {
+        "label_official": "4",
+        "text": "照射野サイズに対応しない平坦化フィルタを使用していた。"
+      },
+      {
+        "label_official": "5",
+        "text": "X 線のエネルギーに対応しない平坦化フィルタを使用していた。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "考えられる原因はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。直線加速器の線量分布。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "直線加速器で平坦な線量プロファイルを期待して測定したところ、図のような線量プロファイルが得られた。考えられる原因はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "平坦化フィルタとコリメータの下に照射範囲が開きます。測定された線量は両端で下がり、照射範囲の中では左より右が高くなっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス 線出力が不足していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コリメータが非対称に開口していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コリメータの下に意図しない構造物が入っていた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。照射野サイズに対応しない平坦化フィルタを使用していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックス 線のエネルギーに対応しない平坦化フィルタを使用していた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "考えられる原因はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。コリメータの下に意図しない構造物が入っていたです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「コリメータの下に意図しない構造物が入っていた」という内容でした。線量分布は、受ける放射線の量が場所ごとにどのように違うかを示します。図のプロファイルは、照射野の一方から他方へ直線的に線量が高くなっています。中心軸に対して非対称な傾きです。これは、ウェッジのように位置によって厚さが変わる減弱体が線束の中に入ったときの線量分布に似ています。コリメータの下に意図しない構造物が入っていたと考えるのが最も妥当です。平坦化フィルタが合っていない場合は、中心軸に対して左右対称な山形やホーン、肩の盛り上がり、になるはずで、一方向への傾斜にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エックス 線出力が不足していた」という内容でした。出力が不足すると、プロファイル全体の線量が一様に下がるだけです。形が一方向に傾くことはありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「コリメータが非対称に開口していた」という内容でした。コリメータが非対称に開くと、照射野の端の位置が中心軸に対してずれます。照射野内の線量が直線的に傾く原因にはなりません。図でも、プロファイルの両端は照射野の端、破線、とほぼ一致しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「照射野サイズに対応しない平坦化フィルタを使用していた」という内容でした。照射野サイズに合わない平坦化フィルタでも、フィルタは中心軸に対して対称です。中心が凹む、またはホーンが出るといった左右対称の変化になり、一方向への傾きにはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エックス 線のエネルギーに対応しない平坦化フィルタを使用していた」という内容でした。エネルギーに合わない平坦化フィルタでは、補正が過剰または不足になり、中心部が盛り上がるか凹んだ左右対称のプロファイルになります。一方向への傾きにはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q29.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図のプロファイルは、照射野の一方から他方へ直線的に線量が高くなっています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "X 線出力が不足していた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コリメータが非対称に開口していた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "コリメータの下に意図しない構造物が入っていた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "照射野サイズに対応しない平坦化フィルタを使用していた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "X 線のエネルギーに対応しない平坦化フィルタを使用していた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.12",
+        "q29.13",
+        "q29.14",
+        "q29.15"
+      ],
+      "kind": "term_list",
+      "title": "直線加速器の線量分布",
+      "rows": [
+        [
+          "3の判断",
+          "図のプロファイルは、照射野の一方から他方へ直線的に線量が高くなっています"
+        ],
+        [
+          "X 線出力が不足していた",
+          "出力が不足すると、プロファイル全体の線量が一様に下がるだけです"
+        ],
+        [
+          "コリメータが非対称に開口していた",
+          "コリメータが非対称に開くと、照射野の端の位置が中心軸に対してずれます"
+        ],
+        [
+          "4の判断",
+          "照射野サイズに合わない平坦化フィルタでも、フィルタは中心軸に対して対称です"
+        ]
+      ],
+      "active": {
+        "q29.12": 0,
+        "q29.13": 1,
+        "q29.14": 2,
+        "q29.15": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/questions/shinryo-hoshasengishi/2025-annual-pm-q29.png"
+      ],
+      "gist_note": "平坦化フィルタとコリメータの下に照射範囲が開きます。測定された線量は両端で下がり、照射範囲の中では左より右が高くなっています。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/shinryo-hoshasengishi/2025-annual-pm-q29.png"
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    }
+  ]
+}
