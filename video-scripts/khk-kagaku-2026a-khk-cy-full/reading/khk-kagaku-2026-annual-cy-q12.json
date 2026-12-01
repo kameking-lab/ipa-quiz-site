@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述ロと記述ハです。",
+      "say": "正解は二番。全一次空気式のロと、ブンゼン式とセミブンゼン式を比べるハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。全一次空気式は燃焼前に必要空気を混合するため、高温を得られる一方で逆火に注意する方式である。記述ハ。いずれも一次空気を燃焼前に混ぜるが、一次空気の割合が異なる方式である。記述イ。外部混合型はガスと空気を出口の外で混ぜるため、予混合型と同様の逆火の危険があるとする点が誤り。記述ニ。エルピーガスはメタンより単位体積当たりの発熱量が大きい。同じ熱量に必要なガス体積が小さいことと取り違えている。",
+      "say": "一次空気は、火が付く前にガスへ混ぜる空気です。ロの全一次空気式では、必要な空気を先に全部混ぜます。高温にできますが、炎が混合部へ戻る逆火に注意します。ハの二つのブンゼン式はどちらも一部を先に混ぜ、その割合が異なります。イの外部混合型では、ガスと空気は出口の外で初めて混じります。先に混ぜる方式と同じように逆火するという説明は適切ではありません。ニは、エルピーガスはメタンより同じ体積で出す熱が少ないとしています。実際は多いので、同じ熱に必要な体積は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バーナの方式は、空気とガスがどこでどの割合で混ざるかに着目します。",
+      "say": "バーナは、燃える前に空気を全部混ぜるか、一部を混ぜるか、出口の外で混ぜるかで区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,8 +214,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -267,6 +267,28 @@
     {
       "claim": "記述ロ。全一次空気式は燃焼前に必要空気を混合するため、高温を得られる一方で逆火に注意する方式である。記述ハ。いずれも一次空気を燃焼前に混ぜるが、一次空気の割合が異なる方式である。記述イ。外部混合型はガスと空気を出口の外で混ぜるため、予混合型と同様の逆火の危険があるとする点が誤り。記述ニ。LPガスはメタンより単位体積当たりの発熱量が大きい。同じ熱量に必要なガス体積が小さいことと取り違えている。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "ガスと空気を混ぜる位置・割合",
+      "rows": [
+        [
+          "全一次空気式",
+          "必要な空気を先に全部混ぜる"
+        ],
+        [
+          "ブンゼン式・セミブンゼン式",
+          "先に混ぜる空気の割合が異なる"
+        ],
+        [
+          "外部混合型",
+          "出口の外で混ぜる"
+        ]
+      ],
+      "caption": "一次空気は燃焼前の空気"
     }
   ]
 }

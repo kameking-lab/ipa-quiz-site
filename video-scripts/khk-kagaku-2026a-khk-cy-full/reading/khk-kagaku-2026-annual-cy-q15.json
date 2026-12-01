@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハと記述ニです。",
+      "say": "正解は三番。二次外観検査の前処理を説明したハと、傷などを測って判定するニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。二次外観検査の前に塗膜、さび、付着物を除去し、素地の状態を確認できるようにする。記述ニ。傷、腐食、へこみを測定器具で評価し、それぞれの判定基準と比較する。記述イ。容器再検査の耐圧試験は各容器に対して行う。一定本数の抜取りで済ませるものではない。記述ロ。膨張測定では、除圧後に残る恒久増加量と全増加量の関係を用いて判定する。内容積に対する全増加量だけで判定する説明は誤り。",
+      "say": "容器の再検査では、圧力をかけたときの変形と、外側の損傷を調べます。ハのショットブラストは、粒を当てて外の塗膜やさびなどを落とす処理です。金属の表面を調べられる状態にします。ニは、深さを測る器具などで傷、腐食、へこみを測り、それぞれの基準と比べます。イは、水槽式の耐圧試験を一部の容器だけに行うとしています。再検査では各容器を調べます。ロは、圧力をかけて増えた体積だけで判定しています。圧力を抜いた後に戻らず残る増加量を、圧力をかけたときの全増加量と比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力をかける検査と、外面の損傷を測る検査を区別します。",
+      "say": "外観では傷の寸法を測り、耐圧試験では圧力を抜いても残る変形を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,15 +214,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,16 +237,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -271,6 +271,24 @@
     {
       "claim": "記述ハ。二次外観検査の前に塗膜、さび、付着物を除去し、素地の状態を確認できるようにする。記述ニ。傷、腐食、へこみを測定器具で評価し、それぞれの判定基準と比較する。記述イ。容器再検査の耐圧試験は各容器に対して行う。一定本数の抜取りで済ませるものではない。記述ロ。膨張測定では、除圧後に残る恒久増加量と全増加量の関係を用いて判定する。内容積に対する全増加量だけで判定する説明は誤り。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "容器再検査で見るもの",
+      "rows": [
+        [
+          "耐圧試験",
+          "全増加量と圧力解除後の恒久増加量"
+        ],
+        [
+          "二次外観検査",
+          "傷・腐食・へこみの寸法"
+        ]
+      ],
+      "caption": "外観と耐圧で確認する量が異なる"
     }
   ]
 }

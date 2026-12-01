@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ロと記述ニです。",
+      "say": "正解は三番。蒸発器からの液の流出を防ぐロと、圧力を2段階で下げるニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ロ。液流出防止装置は、蒸発しきらない液体が熱交換器の下流へ流れ出ることを防ぐ。記述ニ。二段減圧では、遠距離の区間を比較的高い圧力で送れるため、その区間の配管径を小さくできる。記述イ。自然気化量は外気温や残液組成の影響を受ける。温度にかかわらず一定量、一定組成を供給できるという利点はない。記述ハ。空温式は外気から熱を得るため、外気温が低い寒冷地では能力が制限されやすい。",
+      "say": "消費設備には、液を気体に戻し、使用する圧力に調整して送ります。ロの液流出防止装置は、蒸発しきらなかった液が熱交換器の先に進むのを防ぎます。ニの二段減圧では、遠い区間は比較的高い圧力で送り、使う場所に近いところでさらに下げます。その長い区間で細い管を使えるのが利点です。イは、自然に気化させても温度に関係なく一定量と一定の組成が得られるとしています。実際は外気温や残っている液の組成の影響を受けます。ハは、空気の熱を使う蒸発器が寒冷地に向くとしています。外気が冷たいと蒸発に使える熱が得にくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気化する方法と、配管で送るときに圧力を下げる方法は別の選択です。",
+      "say": "蒸発器の出口では液を通さず、遠くへ送る配管では二段減圧で圧力を使い分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,15 +216,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,15 +240,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -273,6 +273,28 @@
     {
       "claim": "記述ロ。液流出防止装置は、蒸発しきらない液体が熱交換器の下流へ流れ出ることを防ぐ。記述ニ。二段減圧では、遠距離の区間を比較的高い圧力で送れるため、その区間の配管径を小さくできる。記述イ。自然気化量は外気温や残液組成の影響を受ける。温度にかかわらず一定量・一定組成を供給できるという利点はない。記述ハ。空温式は外気から熱を得るため、外気温が低い寒冷地では能力が制限されやすい。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "液から使用するガスになるまで",
+      "rows": [
+        [
+          "蒸発器",
+          "液を気体にする"
+        ],
+        [
+          "液流出防止装置",
+          "残った液を下流に通さない"
+        ],
+        [
+          "2段減圧",
+          "遠距離区間と使用場所で圧力を分ける"
+        ]
+      ],
+      "caption": "気化と圧力調整は別の操作"
     }
   ]
 }

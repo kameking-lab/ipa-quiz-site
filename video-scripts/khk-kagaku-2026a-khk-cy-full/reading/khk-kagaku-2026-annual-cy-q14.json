@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述イと記述ロと記述ハです。",
+      "say": "正解は四番。締め過ぎによる損傷、左ねじ、グランドナットの固定を説明したイ、ロ、ハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。工具による過度な締付けは弁シートを傷めるおそれがある。強く締めるほど安全になるわけではない。記述ロ。ピー・オー・エル接続口は、対応する継手を接続する左ねじのめねじである。記述ハ。ピー・オー・エル接続容器バルブでは、グランドナットのねじ部を金属接着剤で固定して緩みを防止する。記述ニ。スピンドルとグランドナット間からの漏れはグランド部の漏れである。閉弁時の弁座からのシート漏れと区別する。",
+      "say": "容器のバルブには、流れを止める面と、軸が通る部分があります。イの弁シートは、弁を閉じたときに流れを止める面です。工具で締め過ぎると傷むことがあります。ロのピー・オー・エル接続口は、対応する継手に合う左ねじのめねじです。ハのグランドナットは軸の周りの密封を支える部品です。ねじ部を金属接着剤で固定して緩みを防ぎます。ニは、開栓中に軸とナットの間から漏れることをシート漏れと呼びます。そこはグランド部です。シート漏れは閉じた弁の密封面を通る漏れです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "漏れの呼び方は、弁座か、軸の周りかという発生箇所で決まります。",
+      "say": "締めた弁の密封面を通るのがシート漏れで、軸の周りから出るのはグランド部の漏れです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,16 +223,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,8 +247,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -273,6 +273,24 @@
     {
       "claim": "記述イ。工具による過度な締付けは弁シートを傷めるおそれがある。強く締めるほど安全になるわけではない。記述ロ。POL接続口は、対応する継手を接続する左ねじのめねじである。記述ハ。POL接続容器バルブでは、グランドナットのねじ部を金属接着剤で固定して緩みを防止する。記述ニ。スピンドルとグランドナット間からの漏れはグランド部の漏れである。閉弁時の弁座からのシート漏れと区別する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "容器バルブの漏れの位置",
+      "rows": [
+        [
+          "シート漏れ",
+          "閉じた弁の密封面を通る"
+        ],
+        [
+          "グランド部の漏れ",
+          "弁の軸の周りから出る"
+        ]
+      ],
+      "caption": "漏れる場所で名前を区別"
     }
   ]
 }

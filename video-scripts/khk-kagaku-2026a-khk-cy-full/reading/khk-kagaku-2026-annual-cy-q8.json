@@ -178,7 +178,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述イと記述ハと記述ニです。",
+      "say": "正解は五番。始動前の液の確認、振動の原因、曲がる継手についてのイ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。起動前にはポンプ内部と吸込み、吐出し配管が液で満たされていることを確かめる。気体が残る状態での運転を避けるためである。記述ハ。キャビテーションに伴うベーパロックが、激しい振動の原因となることがある。記述ニ。可とう継手を用いると、圧縮機の振動が配管経由で他の設備に伝わることを抑えられる。記述ロ。サーマルリレーは、モータの過電流によるリレー内の熱的な作動を利用する。モータ自体の温度を直接検知する装置という説明ではない。",
+      "say": "ポンプは液を送る装置なので、気体が混じると流れが乱れます。イは始動前に、吸込み側、出口側、ポンプの中が液で満たされているかを確認しています。ハのベーパロックは、発生した蒸気で液がうまく流れなくなる状態です。泡を作るキャビテーションに伴い、激しい振動につながることがあります。ニは、曲がる継手を配管に入れて、圧縮機の振動が他の設備に伝わるのを抑えます。ロはリレーがモーター自体の温度を測るとしています。このリレーは、大きな電流が流れたときのリレー内の発熱で作動します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポンプの異常と配管に伝わる振動は、それぞれの原因に応じて対策します。",
+      "say": "液送ポンプの振動には気泡を疑い、サーマルリレーは過電流で生じる発熱を使うと覚えましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,16 +213,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,8 +237,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -271,6 +271,28 @@
     {
       "claim": "記述イ。起動前にはポンプ内部と吸込み・吐出し配管が液で満たされていることを確かめる。気体が残る状態での運転を避けるためである。記述ハ。キャビテーションに伴うベーパロックが、激しい振動の原因となることがある。記述ニ。可とう継手を用いると、圧縮機の振動が配管経由で他の設備に伝わることを抑えられる。記述ロ。サーマルリレーは、モータの過電流によるリレー内の熱的な作動を利用する。モータ自体の温度を直接検知する装置という説明ではない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "設備の異常に対する3つの着目点",
+      "rows": [
+        [
+          "始動前",
+          "ポンプ内と前後の配管を液で満たす"
+        ],
+        [
+          "振動の伝達",
+          "曲がる継手で抑える"
+        ],
+        [
+          "過電流",
+          "サーマルリレーが発熱で作動"
+        ]
+      ],
+      "caption": "振動・液の状態・電流を区別"
     }
   ]
 }

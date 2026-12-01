@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述イと記述ハです。",
+      "say": "正解は一番。圧力計の取付けを説明したイと、液に直接触れない温度計のハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。圧力は気相部から取り出して測る。元弁により圧力計を切り離せるため、修理や検査を行いやすい。記述ハ。温度計の感温部は密閉された保護管内にあり、液相部のエルピーガスと直接接触しない。記述ロ。放出ガスを安全に排出するため、安全弁の放出管は上向きに開口させる。雨やほこりへの対策を理由に下向きとするのは誤り。記述ニ。動力源喪失時の緊急遮断弁は、ガスを遮断する閉止側へ働く。開放側ではない。",
+      "say": "貯槽には、下に液体、上に気体があります。イの圧力計は上の気体につなぎます。元弁という入口の弁を閉じると、点検する圧力計を貯槽から切り離せます。ハの温度計は液のある高さに付けます。先端を密閉した保護管に入れ、液には直接触れさせません。ロは安全弁の出口を下向きとしています。放出したガスを安全に逃がすため、出口は上向きです。ニは動力が失われると緊急遮断弁が開くとしています。ガスを止めるため、閉じる方に働きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貯槽の気相と液相のどちらを測るかによって、測定器の取り付け方が異なります。",
+      "say": "圧力は気体側、液温は液体側で測り、緊急遮断弁は動力を失うと閉じます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,8 +222,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,15 +231,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -267,6 +267,28 @@
     {
       "claim": "記述イ。圧力は気相部から取り出して測る。元弁により圧力計を切り離せるため、修理や検査を行いやすい。記述ハ。温度計の感温部は密閉された保護管内にあり、液相部のLPガスと直接接触しない。記述ロ。放出ガスを安全に排出するため、安全弁の放出管は上向きに開口させる。雨やほこりへの対策を理由に下向きとするのは誤り。記述ニ。動力源喪失時の緊急遮断弁は、ガスを遮断する閉止側へ働く。開放側ではない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "貯槽の付属品と役割",
+      "rows": [
+        [
+          "圧力計",
+          "上部の気体につなぐ"
+        ],
+        [
+          "温度計",
+          "液相部の密閉保護管に入れる"
+        ],
+        [
+          "緊急遮断弁",
+          "動力が失われると閉じる"
+        ]
+      ],
+      "caption": "圧力と液温では測る位置が異なる"
     }
   ]
 }

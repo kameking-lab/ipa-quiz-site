@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述ロと記述ハです。",
+      "say": "正解は二番。表面の傷を調べる浸透探傷のロと、内部の傷を調べる放射線透過試験のハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。浸透探傷は表面に開口した欠陥を検出する方法で、非鉄金属にも適用できる。記述ハ。放射線透過試験は、放射線の透過量の違いから内部欠陥を調べる方法である。記述イ。磁粉探傷は強磁性材料に適用する。通常強磁性を示さないオーステナイト系ステンレス鋼を含め、すべての金属に使えるわけではない。記述ニ。超音波厚さ測定は外面から行うことができ、厚さ測定のために必ず内部のエルピーガスを排除する必要はない。",
+      "say": "試験は、傷のある場所と材料の性質に合わせて選びます。ロの浸透探傷は、表面に開いた傷に液をしみ込ませる方法で、鉄以外の金属にも使えます。ハの放射線透過試験は、材料を通り抜ける放射線の量の差で、中の傷を調べます。イは、磁粉を使う試験がすべての金属に使えるとしています。この方法は、炭素鋼など、十分に磁化できる材料に限られます。ニは、超音波で厚さを測る前に必ず中のガスを除くとしています。外側から測れるので、肉厚測定だけを理由にガスを除く必要はありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "表面に開口した欠陥、内部欠陥、肉厚では適する方法が異なります。",
+      "say": "表面の開いた傷には浸透探傷、内部には放射線、外からの肉厚測定には超音波を使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,8 +214,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -267,6 +267,32 @@
     {
       "claim": "記述ロ。浸透探傷は表面に開口した欠陥を検出する方法で、非鉄金属にも適用できる。記述ハ。放射線透過試験は、放射線の透過量の違いから内部欠陥を調べる方法である。記述イ。磁粉探傷は強磁性材料に適用する。通常強磁性を示さないオーステナイト系ステンレス鋼を含め、すべての金属に使えるわけではない。記述ニ。超音波厚さ測定は外面から行うことができ、厚さ測定のために必ず内部のLPガスを排除する必要はない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "検査方法と測れるもの",
+      "rows": [
+        [
+          "浸透探傷",
+          "表面に開いた傷"
+        ],
+        [
+          "磁粉探傷",
+          "磁化できる材料の傷"
+        ],
+        [
+          "放射線透過",
+          "材料内部の傷"
+        ],
+        [
+          "超音波厚さ計",
+          "外側から測る肉厚"
+        ]
+      ],
+      "caption": "材料と調べる位置で選ぶ"
     }
   ]
 }

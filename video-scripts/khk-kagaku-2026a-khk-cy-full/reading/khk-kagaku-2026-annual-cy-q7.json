@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述ロと記述ハです。",
+      "say": "正解は二番。充塡機のローラを清掃するロと、容器のバルブをキャップで守るハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。台上ローラへの泥等の堆積は正しい計量を妨げるため、定期的な清掃が必要である。記述ハ。プロテクタのない容器には、充塡後にキャップを取り付けてバルブを保護する。記述イ。火災を受けた痕跡は容器の健全性を疑う理由になる。検査の有効期間内でバルブに異常がなくても、そのまま充塡する判断は不適切。記述ニ。過充塡分を液状のまま大気放出してはならない。大量の気化、拡散を招くため、この処置は不適切である。",
+      "say": "充塡では、容器の状態と、入れる量の両方を確かめます。ロは台のローラの泥を落とす対策です。泥で計量が狂うおそれがあるので、定期的に清掃します。ハは五十キログラム型など、バルブを囲って保護する部品がない容器です。充塡後はキャップを取り付け、バルブを守ります。イは火災の跡がある容器に、検査期間内だからと充塡しています。熱で容器が傷んだおそれを、検査日やバルブの外見では打ち消せません。ニは過充塡の液を大気に放出しています。液が気体になって広がるので、その処置は不適切です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "充塡前に容器の状態を、充塡後には保護部品の取り付けを確認します。",
+      "say": "充塡の前に容器の損傷と計量機を確認し、充塡後はバルブを保護します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,8 +215,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,8 +231,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,7 +240,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "記述ロ。台上ローラへの泥等の堆積は正しい計量を妨げるため、定期的な清掃が必要である。記述ハ。プロテクタのない容器には、充塡後にキャップを取り付けてバルブを保護する。記述イ。火災を受けた痕跡は容器の健全性を疑う理由になる。検査の有効期間内でバルブに異常がなくても、そのまま充塡する判断は不適切。記述ニ。過充塡分を液状のまま大気放出してはならない。大量の気化・拡散を招くため、この処置は不適切である。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "充塡の前後で確認すること",
+      "rows": [
+        [
+          "充塡前",
+          "容器に火災痕や損傷がないか"
+        ],
+        [
+          "計量",
+          "ローラに泥がたまっていないか"
+        ],
+        [
+          "充塡後",
+          "保護枠がない容器はキャップを装着"
+        ]
+      ],
+      "caption": "火災痕と過充塡は通常処置で済ませない"
     }
   ]
 }

@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述イと記述ロです。",
+      "say": "正解は一番。第2類危険箇所を説明したイと、内圧防爆を説明したロです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。第二類危険箇所は、通常は爆発性雰囲気が生じにくく、生じても短時間しか続かない場所である。記述ロ。内圧防爆は、保護ガスによる内圧保持や希釈により、着火に至る雰囲気の形成を防ぐ方式である。記述ハ。水滴やさびなどを伴う高圧ガス噴出は、静電気帯電の原因になり得る。接地の効果があるから帯電しないとはいえない。記述ニ。ボンディングは設備間の電位差を小さくする措置であり、接地を省略できる根拠にはならない。",
+      "say": "爆発性雰囲気とは、可燃性ガスと空気が着火すると燃え広がり得る状態です。イの第2類危険箇所は、通常はその状態になりにくく、なっても長く続かない場所です。ロの内圧防爆では、保護用のガスで外のガスを入れないか、内部の可燃性ガスを十分薄くします。ハは水滴やさびを伴う高圧ガスが帯電しないとしています。噴出時に粒などが伴うと、静電気が生じる場合があります。ニのボンディングは、機器をつないで機器同士の電圧の差を抑えます。電荷を地面に逃がす接地の代わりにはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "爆発性雰囲気が生じる場所では、電気設備も静電気も着火源になり得ます。",
+      "say": "ボンディングは設備同士の電圧差を抑え、接地は電荷を地面に逃がします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,8 +219,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,23 +228,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -257,6 +257,24 @@
     {
       "claim": "記述イ。第二類危険箇所は、通常は爆発性雰囲気が生じにくく、生じても短時間しか続かない場所である。記述ロ。内圧防爆は、保護ガスによる内圧保持や希釈により、着火に至る雰囲気の形成を防ぐ方式である。記述ハ。水滴やさびなどを伴う高圧ガス噴出は、静電気帯電の原因になり得る。接地の効果があるから帯電しないとはいえない。記述ニ。ボンディングは設備間の電位差を小さくする措置であり、接地を省略できる根拠にはならない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "静電気対策の役割",
+      "rows": [
+        [
+          "ボンディング",
+          "機器と機器をつなぐ"
+        ],
+        [
+          "接地",
+          "機器と地面をつなぐ"
+        ]
+      ],
+      "caption": "どこを電気的につなぐかが判断材料"
     }
   ]
 }

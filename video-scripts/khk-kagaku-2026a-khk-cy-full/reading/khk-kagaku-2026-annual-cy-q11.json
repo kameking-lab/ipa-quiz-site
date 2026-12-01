@@ -181,7 +181,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述ロと記述ハと記述ニです。",
+      "say": "正解は五番。ダイリュートガスの発熱量、露点、ガス比重を説明したロ、ハ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ロ。空気による希釈割合を変えることで、単位体積当たりの発熱量を調整できる。記述ハ。空気で希釈するとエルピーガス成分の分圧が下がり、露点が低下して再液化しにくくなる。記述ニ。空気のガス比重は一であり、一より大きいエルピーガスへ空気を混ぜるとガス比重は原料より小さくなる。記述イ。エルピーガスと空気の混合は、爆発範囲内の組成をねらって行うものではない。",
+      "say": "ダイリュートガスは、エルピーガスを空気で薄めたガスです。ロのように空気の割合を変えると、同じ体積を燃やしたときの熱の量が変わります。ハの露点は、冷やしたときに液ができ始める温度です。薄めると露点が下がるので、前より冷えないと液に戻りません。ニのガス比重は、同じ条件で空気の重さを一としたときの値です。エルピーガスは空気より重いので、空気を混ぜると元より小さくなります。イは、爆発範囲に入るように混ぜるとしています。安全上、その範囲に入る組成をねらう説明は誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空気を混ぜると、発熱量だけでなく露点とガス比重も変化します。",
+      "say": "空気で薄めると、同じ体積の発熱量、液に戻る温度、空気に対する重さが変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,16 +216,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,8 +240,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -279,6 +279,28 @@
     {
       "claim": "記述ロ。空気による希釈割合を変えることで、単位体積当たりの発熱量を調整できる。記述ハ。空気で希釈するとLPガス成分の分圧が下がり、露点が低下して再液化しにくくなる。記述ニ。空気のガス比重は1であり、1より大きいLPガスへ空気を混ぜるとガス比重は原料より小さくなる。記述イ。LPガスと空気の混合は、爆発範囲内の組成をねらって行うものではない。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "空気で薄めると変わる3つの性質",
+      "rows": [
+        [
+          "発熱量",
+          "単位体積当たりの発熱量を調整できる"
+        ],
+        [
+          "露点温度",
+          "低くなり、液に戻りにくい"
+        ],
+        [
+          "ガス比重",
+          "空気の値である1に近づく"
+        ]
+      ],
+      "caption": "元のLPガスと比較"
     }
   ]
 }

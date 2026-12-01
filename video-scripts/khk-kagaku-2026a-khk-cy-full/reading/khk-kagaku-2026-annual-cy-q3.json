@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハと記述ニです。",
+      "say": "正解は三番。流量を絞ったときのサージングのハと、圧縮に必要な仕事量のニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。低流量域でのサージングは、流れや圧力が不安定になり振動、騒音を生じる現象である。記述ニ。同じ圧縮条件では、熱を除く等温圧縮の仕事が小さく、断熱圧縮の仕事が大きい。記述イ。容積形ポンプを吐出し弁全閉で起動すると、吐出し側が過圧になるおそれがある。遠心形ポンプの操作と区別する。記述ロ。据付位置を高くし吸込み配管を細くすると、吸込み圧力低下や損失を増やし、キャビテーションの防止に逆行する。",
+      "say": "液を送るポンプと、ガスを縮める圧縮機を分けて考えます。ハのサージングは、流量が小さくなった圧縮機などで、流れや圧力が不安定になり、振動や騒音が出る現象です。ニでは同じ条件までガスを縮めます。熱を逃がして温度を保つと仕事は最小で、熱を逃がさない断熱圧縮では最大です。イは、一定量ずつ液を押し出すポンプの出口を閉めて起動します。押し出す先がなく、圧力が上がり過ぎます。ロは、ポンプを高くし、吸込み管を細くしています。入り口の圧力低下が大きくなり、液に泡ができるキャビテーションを起こしやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サージングとキャビテーションは原因と対策が異なります。",
+      "say": "サージングは低流量での流れの不安定、キャビテーションは液の圧力低下による泡の発生です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,15 +213,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -236,16 +236,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -265,6 +265,24 @@
     {
       "claim": "記述ハ。低流量域でのサージングは、流れや圧力が不安定になり振動・騒音を生じる現象である。記述ニ。同じ圧縮条件では、熱を除く等温圧縮の仕事が小さく、断熱圧縮の仕事が大きい。記述イ。容積形ポンプを吐出し弁全閉で起動すると、吐出し側が過圧になるおそれがある。遠心形ポンプの操作と区別する。記述ロ。据付位置を高くし吸込み配管を細くすると、吸込み圧力低下や損失を増やし、キャビテーションの防止に逆行する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "回転機器で起きる2つの現象",
+      "rows": [
+        [
+          "サージング",
+          "流量を絞った圧縮機などで流れが不安定"
+        ],
+        [
+          "キャビテーション",
+          "液の圧力が下がって泡ができる"
+        ]
+      ],
+      "caption": "振動があっても原因は異なる"
     }
   ]
 }

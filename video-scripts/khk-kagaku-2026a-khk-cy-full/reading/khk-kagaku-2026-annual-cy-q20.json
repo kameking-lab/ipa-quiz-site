@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述イと記述ロと記述ニです。",
+      "say": "正解は四番。火花の飛散防止、配管からのガス流入防止、異常時の監視員の対応を述べたイ、ロ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。溶接、溶断の火花が周囲へ飛散しないよう、防火シート等で対策する。記述ロ。元弁の閉止に加え仕切板で縁切りし、開放禁止の標示を行って、他の部分からのガス流入を防ぐ。記述ニ。異常時に監視員が無断で槽内へ入ると二次災害のおそれがある。責任者への連絡より先に入ってはならない。記述ハ。中断中に雰囲気が変化するおそれがあるため、作業再開時にもエルピーガス濃度と酸素濃度を測定する。",
+      "say": "設備を開けて行う作業では、外から来る危険と、作業場所の空気の両方を確認します。イの防火シートは、溶接や溶断の火花が周囲へ飛ぶのを抑えます。ロは、つながった設備の元弁を閉じ、仕切板で流路を断ち、札で開放を防いでいます。弁の操作だけに頼らない対策です。ニは、異常時に監視員が責任者に連絡する前に入ってはいけない、という記述です。監視員自身が被害に遭う二次災害を避けます。ハは、中断後に測定せず作業を再開しています。空気の状態は中断中にも変わるので、再開前にガス濃度と酸素濃度を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開放作業では、ガスの流入を止め、再開前にも作業場所の状態を確かめます。",
+      "say": "中断後も空気の安全を確かめ、異常時には監視員が単独で貯槽へ入らないことが大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,16 +223,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -247,8 +247,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -273,6 +273,28 @@
     {
       "claim": "記述イ。溶接・溶断の火花が周囲へ飛散しないよう、防火シート等で対策する。記述ロ。元弁の閉止に加え仕切板で縁切りし、開放禁止の標示を行って、他の部分からのガス流入を防ぐ。記述ニ。異常時に監視員が無断で槽内へ入ると二次災害のおそれがある。責任者への連絡より先に入ってはならない。記述ハ。中断中に雰囲気が変化するおそれがあるため、作業再開時にもLPガス濃度と酸素濃度を測定する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "開放作業の安全確認",
+      "rows": [
+        [
+          "作業前",
+          "火花の飛散とガス流入を防ぐ"
+        ],
+        [
+          "再開前",
+          "LPガス濃度と酸素濃度を測る"
+        ],
+        [
+          "異常時",
+          "監視員は責任者に連絡する"
+        ]
+      ],
+      "caption": "中断後に空気の状態が変わり得る"
     }
   ]
 }

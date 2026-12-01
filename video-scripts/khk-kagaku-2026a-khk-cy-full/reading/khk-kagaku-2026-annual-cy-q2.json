@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述ハと記述ニです。",
+      "say": "正解は三番。鋼管の内径を説明したハと、液を閉じ込める箇所の安全弁を述べたニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。同じ呼び径ではスケジュール番号が大きいほど肉厚が増すため、内径は小さくなる。記述ニ。液封部では温度上昇による液膨張で圧力が上がるため、安全弁で過圧を逃がす。記述イ。ねじ込み継手は、分解困難な箇所や激しい振動を受ける箇所には適さない。ねじ部の緩みや保守性を考慮する。記述ロ。ボール弁は通常九十度の回転で全開、全閉を切り替える。何回転も必要とする説明が誤り。",
+      "say": "呼び径は、管のサイズを表す呼び名です。ハでは、同じ呼び径ならスケジュール番号が大きい管ほど壁が厚くなり、内側が狭くなります。ニは、弁の間に液が閉じ込められる箇所の話です。液が温まって膨らむと圧力が上がるので、安全弁を設けます。イはねじ込み継手を激しく振動する箇所に使うとしています。ねじが緩むおそれがあります。ロはボール弁を何回も回すとしています。普通はハンドルを九十度回すと全開と全閉が切り替わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管では、呼び径と実際の内径、さらに液を閉じ込めたときの圧力を確認します。",
+      "say": "同じ呼び径でも管壁が厚いと内径は狭くなり、液を閉じ込めると圧力の逃げ道が必要になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,15 +216,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,16 +239,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,24 @@
     {
       "claim": "記述ハ。同じ呼び径ではスケジュール番号が大きいほど肉厚が増すため、内径は小さくなる。記述ニ。液封部では温度上昇による液膨張で圧力が上がるため、安全弁で過圧を逃がす。記述イ。ねじ込み継手は、分解困難な箇所や激しい振動を受ける箇所には適さない。ねじ部の緩みや保守性を考慮する。記述ロ。ボール弁は通常90度の回転で全開・全閉を切り替える。何回転も必要とする説明が誤り。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "配管の寸法と液封",
+      "rows": [
+        [
+          "同じ呼び径",
+          "肉厚が増えると内径が小さくなる"
+        ],
+        [
+          "液封",
+          "温まった液の膨張で圧力が上がる"
+        ]
+      ],
+      "caption": "配管を選ぶ条件と圧力を逃がす条件"
     }
   ]
 }
