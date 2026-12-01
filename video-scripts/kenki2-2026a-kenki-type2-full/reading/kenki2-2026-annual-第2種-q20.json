@@ -1,0 +1,259 @@
+{
+  "question_id": "kenki2-2026-annual-第2種-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/4_2kyu_1ji_2shu_shikenmondai.pdf#page=7",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf"
+  },
+  "original": {
+    "prompt": "下記の条件で、バックホウ1台で掘削積込みを行う場合の運転1時間当たりの掘削積込み作業量として次のうち、適切なものはどれか。",
+    "conditions": [
+      "1サイクル当たりの掘削積込み量：0.5m³",
+      "土量換算係数：1.0",
+      "作業効率：0.5",
+      "1サイクル当たりの所要時間：20秒"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5m³/h"
+      },
+      {
+        "label_official": "2",
+        "text": "20m³/h"
+      },
+      {
+        "label_official": "3",
+        "text": "45m³/h"
+      },
+      {
+        "label_official": "4",
+        "text": "90m³/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "バックホウの運転1時間当たりの掘削積込み作業量として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。バックホウの時間作業量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の条件で、バックホウ1台で掘削積込みを行う場合の運転1時間当たりの掘削積込み作業量として次のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1サイクル当たりの掘削積込み量、0.5立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "土量換算係数、1.0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "作業効率、0.5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "1サイクル当たりの所要時間、20秒。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。90立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バックホウの運転1時間当たりの掘削積込み作業量として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。45立方メートル毎時です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "1時間は3600秒です。1サイクルが20秒なので、3600を20で割って毎時180回です。1回の0.5立方メートルをかけると90立方メートル。土量換算係数1.0と作業効率0.5をかけ、毎時45立方メートルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "90立方メートル毎時は、作業効率0.5をかける前の作業量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一時間のサイクル数に、一回当たりの量、土量換算係数、作業効率を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5m³/h",
+      "error_span": "5m³/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20m³/h",
+      "error_span": "20m³/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "45m³/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "90m³/h",
+      "error_span": "90m³/h",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³/h",
+      "meaning": "単位・機器の略号・規格記号",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "m³",
+      "meaning": "単位・機器の略号・規格記号",
+      "reading": "立方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題と各肢の判定・技術上の説明",
+      "source": "data/qualification-staging/kenki/level2/2026-type2.json#20"
+    }
+  ]
+}
