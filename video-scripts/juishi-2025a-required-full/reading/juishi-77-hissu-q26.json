@@ -1,0 +1,240 @@
+{
+  "question_id": "juishi-77-hissu-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-140.pdf",
+    "answer_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-146.pdf",
+    "paper_page": 11
+  },
+  "original": {
+    "prompt": "三毛猫雄の多くでみられる染色体異常はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "常染色体モノソミー（2N-1）"
+      },
+      {
+        "label_official": "2",
+        "text": "常染色体トリソミー（2N+1）"
+      },
+      {
+        "label_official": "3",
+        "text": "常染色体テトラソミー（2N+2）"
+      },
+      {
+        "label_official": "4",
+        "text": "性染色体モノソミー（XO）"
+      },
+      {
+        "label_official": "5",
+        "text": "性染色体トリソミー（XXY）"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "三毛猫雄の多くでみられる染色体異常はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。三毛猫と染色体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三毛猫雄の多くでみられる染色体異常はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。常染色体モノソミー、2エヌ引く1。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。常染色体トリソミー、2エヌ足す1。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。常染色体テトラソミー、2エヌ足す2。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。性染色体モノソミー、エックスオー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。性染色体トリソミー、エックスエックスワイ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三毛猫雄の多くでみられる染色体異常はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。性染色体トリソミー、エックスエックスワイです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "三毛の雄の多くはエックス染色体が2本、ワイ染色体が1本あります。2本のエックス染色体が毛色に関わる異なる型の遺伝情報を持つことで、三毛の模様が生じます。常染色体の数の異常を指す1番から3番は当てはまりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。性染色体がエックスオーの場合、エックス染色体は1本です。三毛の毛色に関わる異なる型の遺伝情報を二つ持つという条件を満たしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "エックス染色体を2本持つことが、雄で三毛の模様が生じる手がかりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "常染色体モノソミー（2N-1）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "常染色体トリソミー（2N+1）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "常染色体テトラソミー（2N+2）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "性染色体モノソミー（XO）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "性染色体トリソミー（XXY）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2N-1",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "2エヌ引く1"
+    },
+    {
+      "literal": "2N+1",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "2エヌ足す1"
+    },
+    {
+      "literal": "2N+2",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "2エヌ足す2"
+    },
+    {
+      "literal": "XO",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "エックスオー"
+    },
+    {
+      "literal": "XXY",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "エックスエックスワイ"
+    }
+  ]
+}

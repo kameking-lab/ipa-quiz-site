@@ -1,0 +1,223 @@
+{
+  "question_id": "shuzo1-2025-early-gakka-b-025",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B61-%E9%85%92%E9%80%A0%EF%BC%88%E6%B8%85%E9%85%92%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B61-%E9%85%92%E9%80%A0%EF%BC%88%E6%B8%85%E9%85%92%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、正しいものはどれか。\n労働安全衛生法関係法令における「酸素欠乏」とは、空気中の酸素の濃度が(　)%未満である状態をいう。",
+    "conditions": [
+      "労働安全衛生法関係法令における「酸素欠乏」とは、空気中の酸素の濃度が(　)%未満である状態をいう。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "6"
+      },
+      {
+        "label_official": "ロ",
+        "text": "12"
+      },
+      {
+        "label_official": "ハ",
+        "text": "18"
+      },
+      {
+        "label_official": "ニ",
+        "text": "24"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令で酸素欠乏に当たるのは、何パーセント未満ですか。正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。酸素欠乏の定義。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "労働安全衛生法関係法令における酸素欠乏とは、空気中の酸素の濃度が空欄パーセント未満である状態をいう。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。12。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。18。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。24。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令で酸素欠乏に当たるのは、何パーセント未満ですか。正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は、選択肢のハ。18パーセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "酸素欠乏症等防止規則では、空気中の酸素濃度が18パーセント未満の状態を酸素欠乏と定義します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "18パーセントちょうどは、18パーセント未満には含まれません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "24",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "酸素欠乏は空気中の酸素の濃度が18パーセント未満である状態。酸素欠乏症等防止規則第2条。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000042"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "設問の穴埋め",
+      "reading": "空欄"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の記号",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の記号",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の記号",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の記号",
+      "reading": "ニ"
+    }
+  ]
+}
