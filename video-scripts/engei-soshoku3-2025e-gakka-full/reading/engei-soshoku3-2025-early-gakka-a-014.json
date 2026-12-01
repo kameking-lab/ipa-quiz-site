@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "根は土の中から水分や、土壌の水に溶けた無機養分を取り込みます。",
+      "say": "「根は水分や養分を吸収する」は正しいです。養分には、植物の生長に必要な成分が含まれます。土の水に溶けた成分を、根は水と一緒に取り込めます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "根には吸収する働きと、植物体を支える働きがあります。",
+      "say": "根は土の中から、水と水に溶けた養分を取り込みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,15 +107,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "根は、水分や養分を吸収する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "根は、水分や養分を吸収する。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "根が取り込むもの",
+      "rows": [
+        [
+          "土の水",
+          "養分が溶けている"
+        ],
+        [
+          "根",
+          "水とともに養分を吸収"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
