@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エックスはマイナス6とマイナス4。",
+      "say": "正解は2番。エックスはマイナス6とマイナス4です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "足すと10、掛けると24になる数は6と4です。左辺は、エックスたす6とエックスたす4を掛けた形です。積が0になるのは、エックスがマイナス6かマイナス4のときです。",
+      "say": "2番はマイナス6とマイナス4です。条件は、エックスの2乗たす10エックスたす24が0です。足して10、掛けて24になる数を探すと、6と4です。そこで、エックスたす6とエックスたす4を掛ける形に直せます。積が0なら、どちらかのかっこが0です。それぞれの式を解くと、マイナス6とマイナス4です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -122,7 +122,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積がゼロなら、掛け合わせた因数の少なくとも一方がゼロになります。",
+      "say": "因数を見つけたら、それぞれのかっこが0になる値を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,6 +159,33 @@
       "error_span": "x＝4、6",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2次方程式の解を出す",
+      "rows": [
+        [
+          "和と積を確認",
+          "6 + 4 = 10、6 × 4 = 24"
+        ],
+        [
+          "因数分解",
+          "(x + 6)(x + 4) = 0"
+        ],
+        [
+          "どちらかが0",
+          "x = −6 または −4"
+        ]
+      ],
+      "caption": "かっこの中を0にするため符号が反対",
+      "progressive": true,
+      "pinned_numbers": [
+        "xの係数10",
+        "定数24"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

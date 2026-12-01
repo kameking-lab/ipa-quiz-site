@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは、黄群、イは、赤群、ウは、緑群です。",
+      "say": "正解は1番。アが黄群、イが赤群、ウが緑群です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "主にエネルギーになる穀類や油脂類は黄群、体をつくるたんぱく質を多く含む魚、肉、卵は赤群である。体の調子を整える野菜やきのこは緑群です。",
+      "say": "1番は、ごはんやパンなどが黄、魚や肉や卵は赤、野菜やきのこは緑という組合せです。この分け方は見た目の色で決めません。黄は主に体を動かすエネルギー、赤は体を作る材料、緑は体の調子を整える働きです。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体の調子を整える野菜やきのこは緑群です。",
+      "say": "食品の色ではなく、体の中での主な役割で分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,6 +192,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "3色の食品群と主な働き",
+      "rows": [
+        [
+          "黄群",
+          "エネルギー／ごはん・パン・油脂"
+        ],
+        [
+          "赤群",
+          "体を作る／魚・肉・卵"
+        ],
+        [
+          "緑群",
+          "体の調子を整える／野菜・きのこ"
+        ]
+      ],
+      "caption": "食品の見た目の色とは別",
+      "after_segment": "reason-main"
     }
   ]
 }

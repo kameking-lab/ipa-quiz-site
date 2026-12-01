@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、次に、ア、次に、ウ、次に、エです。",
+      "say": "正解は3番。イ、ア、ウ、エの順です。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーの上にエーが堆積し、その両方をシーの断層が切っている。断層は不整合面より上のディーに達していないため、ビー、エー、シーの断層、ディーの順となります。",
+      "say": "3番は、ビーの地層、エーの地層、シーの断層、ディーの地層の順です。地層は、上下が逆さになるような変化がなければ、下から順にたまります。ビーより上にエーができた後、シーが両方を切っています。ディーの下には堆積の中断を示す境目があります。シーはそこより上のディーを切っていないので、ディーが最後です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断層は不整合面より上のディーに達していないため、ビー、エー、シーの断層、ディーの順となります。",
+      "say": "下からたまる順と、断層がどこまで切っているかを組み合わせます。",
       "transform_codes": [
         "format",
         "label"
@@ -272,5 +272,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "古い出来事から並べる",
+      "rows": [
+        [
+          "イ：地層B",
+          "先に堆積"
+        ],
+        [
+          "ア：地層A",
+          "Bの上に堆積"
+        ],
+        [
+          "ウ：断層C",
+          "AとBを切る"
+        ],
+        [
+          "エ：地層D",
+          "不整合面の上に堆積"
+        ]
+      ],
+      "caption": "断層CはDを切っていない",
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2026/senmon-13.webp"
   ]
 }

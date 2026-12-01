@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。箱の左端16、中央線22、右端23。",
+      "say": "正解は3番。最小14、箱の区切り16・22・23、最大26の図3です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中央値は5番目の22である。下位4個の中央二値の平均は16、上位4個の中央二値の平均は23で、最小14、最大26となる図3が一致する。",
+      "say": "3番です。データは9人分で、小さい順に並んでいます。真ん中の5番目の22が中央値です。下の4人の真ん中2つは15.5と16.5です。平均は16です。上の4人では22.5と23.5の平均で23です。両端には最小の14と最大の26を置きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "箱ひげ図の箱の両端は四分位数で、中央の線は中央値を表します。",
+      "say": "全体の真ん中を決めた後、下半分と上半分にも同じ考え方を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,5 +186,40 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "箱ひげ図の5つの値",
+      "rows": [
+        [
+          "最小・最大",
+          "14.0 cm／26.0 cm"
+        ],
+        [
+          "中央値",
+          "9人中5番目の22.0 cm"
+        ],
+        [
+          "第1四分位数",
+          "(15.5 + 16.5) ÷ 2 = 16.0 cm"
+        ],
+        [
+          "第3四分位数",
+          "(22.5 + 23.5) ÷ 2 = 23.0 cm"
+        ]
+      ],
+      "caption": "図3が一致",
+      "progressive": true,
+      "pinned_numbers": [
+        "9人分・単位 cm",
+        "下の中央2値 15.5・16.5 cm",
+        "上の中央2値 22.5・23.5 cm"
+      ],
+      "after_segment": "reason-main"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2026/senmon-08.webp"
   ]
 }
