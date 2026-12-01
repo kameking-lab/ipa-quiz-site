@@ -109,7 +109,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。発光素子と受光素子を内部に封止せずに露出させ、封止パッケージの外部に配置するという記述です。",
+      "say": "正解はニ。フォトカプラの発光部と受光部を、パッケージの外に置くという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "発光素子と受光素子は通常同じパッケージの内部に収めます。",
+      "say": "ニは、信号を光にする部品と光を受ける部品を外に出すとしています。通常は両方を一つのパッケージの中に収め、短い距離で光を確実に伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、入力と出力を光で結ぶため、電気的な絶縁を保った信号伝達ができます。",
+      "say": "イは、基準電位が違う回路を電気的に絶縁してつなぐ記述です。光が間を渡るので電流を通す線で直接つなぐ必要がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、電気から光へ、さらに受光側の電気信号へと変換して伝えます。",
+      "say": "ロは、電気を光にして送り、受けた側に電気の信号を生じさせるという記述です。光を通して信号の変化だけを伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、発光側にエルイーディーを用いる構造の説明です。",
+      "say": "ハは、光を出す部品にエルイーディーを使う記述です。電流に応じて光るので信号を光へ変えられます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外部に露出して配置するという説明が誤りです。",
+      "say": "フォトカプラは、電気的に分かれた二つの回路の間で信号を光にして伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,32 +171,32 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "入力と出力が電気的に絶縁されるため、基準電位が異なる回路間の信号伝達等に用いられる。",
-      "error_span": "入力と出力が電気的に絶縁されるため、基準電位が異なる回路間の信号伝達等に用いられる。",
-      "reason_mode": "brief",
+      "judgement_span": "入力と出力が電気的に絶縁",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "入力された電気信号を光に変換し、その光で受光素子を導通させることにより信号を伝達する。",
-      "error_span": "入力された電気信号を光に変換し、その光で受光素子を導通させることにより信号を伝達する。",
-      "reason_mode": "brief",
+      "judgement_span": "受光素子を導通させる",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "発光素子として、発光ダイオード（LED）が用いられる。",
-      "error_span": "発光素子として、発光ダイオード（LED）が用いられる。",
-      "reason_mode": "brief",
+      "judgement_span": "発光ダイオード（LED）",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "発光素子と受光素子を内部に封止せずに露出させ、封止パッケージの外部に配置する。",
-      "error_span": "発光素子と受光素子を内部に封止せずに露出させ、封止パッケージの外部に配置する。",
+      "judgement_span": "露出させ、封止パッケージの外部に配置する",
+      "error_span": "露出させ、封止パッケージの外部に配置する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -206,6 +206,29 @@
       "literal": "LED",
       "meaning": "英字の表記",
       "reading": "エルイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "フォトカプラで信号が伝わる流れ",
+      "rows": [
+        [
+          "入力",
+          "電気の信号でLEDが光る"
+        ],
+        [
+          "絶縁された間",
+          "光で信号を渡す"
+        ],
+        [
+          "出力",
+          "受光素子が電気の信号を出す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "入力と出力を電線で直接つながない"
     }
   ]
 }

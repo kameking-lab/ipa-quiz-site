@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1点二五アンペアです。",
+      "say": "正解はイ。中央の2オームには、右から左へ1.25アンペアが流れます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "右の節点の電位から左の節点の電位を引いた値をブイと置きます。二つの電源から右へ流れ込む電流は、5からブイを引いて5で割った値と、10からブイを引いて10で割った値です。合計は、中央の枝を右から左へ流れる電流、ブイを2で割った値に等しくなります。これを解くとブイは2点五ボルトです。",
+      "say": "イの1.25アンペアを求める条件は、上の枝が5ボルトと5オーム、下の枝が10ボルトと10オームです。中央は2オームです。右の電圧から左の電圧を引いた差をブイと置きます。上から右に入る流れは、5からブイを引いて5で割った値です。下からは、10からブイを引いて10で割った値です。二つの流れの合計は、中央を右から左へ流れるブイ割る2に等しくなります。式を整理すると、2が0.8掛けるブイに等しく、ブイは2.5ボルトです。2オームで割ると1.25アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2点五ボルトを中央の抵抗2オームで割ると、1点二五アンペアです。",
+      "say": "枝が集まる点で、流れ込む電流と流れ出る電流の合計を等しくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "0.75 A",
-      "error_span": "0.75 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "0.5 A",
-      "error_span": "0.5 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "0.25 A",
-      "error_span": "0.25 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -229,6 +229,47 @@
       "literal": "0.25",
       "meaning": "小数",
       "reading": "零点二五"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "3本の枝を流れる電流の釣り合い",
+      "rows": [
+        [
+          "流れ込む電流",
+          "(5 − V) ÷ 5 ＋ (10 − V) ÷ 10"
+        ],
+        [
+          "中央から流れ出る電流",
+          "V ÷ 2"
+        ],
+        [
+          "式を整理",
+          "2 ＝ 0.8V → V ＝ 2.5 V"
+        ],
+        [
+          "答え",
+          "2.5 V ÷ 2 Ω ＝ 1.25 A"
+        ]
+      ],
+      "progressive": true,
+      "caption": "Vは右の電圧から左の電圧を引いた値",
+      "pinned_numbers": [
+        [
+          "上の枝",
+          "5 V、5 Ω"
+        ],
+        [
+          "中央の枝",
+          "2 Ω"
+        ],
+        [
+          "下の枝",
+          "10 V、10 Ω"
+        ]
+      ]
     }
   ]
 }

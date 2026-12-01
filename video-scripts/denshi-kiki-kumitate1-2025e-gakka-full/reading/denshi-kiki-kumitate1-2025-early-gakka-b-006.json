@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。570、キロオームです。",
+      "say": "正解はロ。ベース抵抗は570キロオームです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "コレクタ電流4ミリアンペアをエイチの添字エフイーの200で割ると、ベース電流は20マイクロアンペアです。ベース抵抗の両端には、電源の12ボルトからベース、エミッタ間の零点六ボルトを引いた11点四ボルトがかかります。",
+      "say": "ロの570キロオームを出す条件は、電源12ボルト、ベースとエミッタの間が0.6ボルトです。コレクタ側には4ミリアンペアが流れ、電流の増幅率は200です。まず4ミリアンペアを200で割り、ベース電流は20マイクロアンペアです。ベース抵抗にかかる電圧は、12から0.6を引いた11.4ボルトです。この電圧を20マイクロアンペアで割ると、57万オームです。キロオームでは570です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "11点四ボルトを20マイクロアンペアで割ると570キロオームです。",
+      "say": "ベース抵抗にかかる電圧を、コレクタ電流から求めたベース電流で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "540 kΩ",
-      "error_span": "540 kΩ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "600 kΩ",
-      "error_span": "600 kΩ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -196,7 +196,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "630 kΩ",
-      "error_span": "630 kΩ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -224,6 +224,43 @@
       "literal": "h_FE",
       "meaning": "電流増幅率",
       "reading": "エイチの添字エフイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "固定バイアス回路のベース抵抗",
+      "rows": [
+        [
+          "ベース電流",
+          "4 mA ÷ 200 ＝ 20 µA"
+        ],
+        [
+          "抵抗の両端の電圧",
+          "12 − 0.6 ＝ 11.4 V"
+        ],
+        [
+          "ベース抵抗",
+          "11.4 V ÷ 20 µA ＝ 570 kΩ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "抵抗にかかる電圧を先に求める",
+      "pinned_numbers": [
+        [
+          "電源とベース・エミッタ間",
+          "12 V、0.6 V"
+        ],
+        [
+          "コレクタ電流",
+          "4 mA"
+        ],
+        [
+          "電流増幅率",
+          "hFE＝200"
+        ]
+      ]
     }
   ]
 }

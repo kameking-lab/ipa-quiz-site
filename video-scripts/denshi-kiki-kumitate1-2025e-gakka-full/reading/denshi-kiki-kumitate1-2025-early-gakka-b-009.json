@@ -122,7 +122,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。二つの最大値をそれぞれ平方根2で割って掛ける式です。",
+      "say": "正解はロ。電圧の実効値と電流の実効値を掛けた式です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "電圧と電流の式は、同じ位相のサインを使っています。同相なら平均電力は電圧と電流の実効値を掛けた値です。正弦波の実効値は、最大値を平方根2で割ります。",
+      "say": "ロを選ぶ条件は、電圧と電流がどちらも正弦波で、位相が同じことです。位相が同じとは、波の山と谷が同じ時刻に来ることです。平均電力は実効値を掛けます。各実効値は最大値を平方根2で割った値です。両方を掛けるので、最大電圧と最大電流の積の半分になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、これは瞬時電力であり、時間平均を取っていません。",
+      "say": "ハは、その時刻の電圧と電流を掛ける式です。これは瞬時電力です。イは波の平均に関する係数を使い、ニは最大値をそのまま使うため、同相の平均電力の値とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧と電流の最大値を掛けた値の半分が、ここでの平均電力です。",
+      "say": "電圧と電流が同相の正弦波なら、平均電力は二つの実効値の積です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "(2E_m/π)×(2I_m/π)",
-      "error_span": "(2E_m/π)×(2I_m/π)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -180,15 +180,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "E_m sin(ωt＋φ)×I_m sin(ωt＋φ)",
-      "error_span": "E_m sin(ωt＋φ)×I_m sin(ωt＋φ)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "E_m×I_m",
-      "error_span": "E_m×I_m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -253,6 +253,39 @@
       "literal": "/",
       "meaning": "分数の区切り",
       "reading": "で割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同相の正弦波の平均電力",
+      "rows": [
+        [
+          "電圧と電流の実効値",
+          "Eₘ ÷ √2、Iₘ ÷ √2"
+        ],
+        [
+          "平均電力",
+          "実効電圧 × 実効電流"
+        ],
+        [
+          "整理",
+          "(Eₘ × Iₘ) ÷ 2"
+        ]
+      ],
+      "progressive": true,
+      "caption": "双方の最大値を実効値に直す",
+      "pinned_numbers": [
+        [
+          "電圧・電流の最大値",
+          "Eₘ、Iₘ"
+        ],
+        [
+          "位相",
+          "電圧と電流は同相"
+        ]
+      ]
     }
   ]
 }

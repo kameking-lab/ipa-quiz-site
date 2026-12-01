@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。159点九八ミリメートルです。",
+      "say": "正解はハ。実際の寸法は159.98ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "器差が正なら、器械の読みは実寸法より大きく出ます。160点零零ミリメートルから零点零二ミリメートルを引きます。",
+      "say": "ハの値を出す条件は、読みが160.00ミリメートルで、器差はプラス0.02ミリメートルです。器差は、計器が実際の値よりどれだけ大きく出たかです。この場合は0.02ミリメートル大きく出るので、表示から0.02を引きます。実際の寸法は159.98ミリメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "補正後の実寸法は159点九八ミリメートルです。",
+      "say": "器差がプラスなら、計器が大きく示した分を表示から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "160.20 mm",
-      "error_span": "160.20 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "160.02 mm",
-      "error_span": "160.02 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "159.80 mm",
-      "error_span": "159.80 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -201,6 +201,31 @@
       "literal": "159.80",
       "meaning": "小数",
       "reading": "159点八零"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "マイクロメータの器差を補正",
+      "rows": [
+        [
+          "実際の寸法",
+          "160.00 − 0.02 ＝ 159.98 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "プラスの器差は読みから引く",
+      "pinned_numbers": [
+        [
+          "計器の読み",
+          "160.00 mm"
+        ],
+        [
+          "器差",
+          "＋0.02 mm"
+        ]
+      ]
     }
   ]
 }

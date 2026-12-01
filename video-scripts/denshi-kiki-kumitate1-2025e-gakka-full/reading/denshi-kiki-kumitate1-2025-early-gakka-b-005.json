@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。最初の枝で論理積、次の枝で論理和を取り、その二つの論理和の全体を否定した式です。",
+      "say": "正解はイ。上の論理積と下の論理和を、論理和でまとめて全体を反転する式です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "上のゲートはエックスの添字1と2の論理積、下のゲートは添字2と3の論理和を出します。次に二つの出力の論理和を取り、反転器で全体を否定します。",
+      "say": "イは、二つの枝を別々に計算してから結びます。上は、エックスの1と2が両方とも1なら1になる論理積です。下は、エックスの2と3のどちらかが1なら1になる論理和です。合流する部分では二つの結果の論理和を取り、最後に0と1を入れ替えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、二つの枝の出力をまとめる段はエー、エヌ、ディーではなくオー、アールです。",
+      "say": "ロは、上と下を最後に論理積でまとめています。図では、どちらかの枝が1なら合流した値が1となる論理和です。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、上側と下側のゲートの種類が原図と逆です。",
+      "say": "ハは、上を論理和、下を論理積にしています。ニも上と下を入れ替えているため、元の接続と異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最後の否定は、二つの枝の出力を合わせた式全体にかかります。",
+      "say": "枝ごとの論理を先に書き、合流のゲートと最後の反転を外側に付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,24 +190,24 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "Y＝¬((X₁・X₂)・(X₂＋X₃))",
-      "error_span": "Y＝¬((X₁・X₂)・(X₂＋X₃))",
+      "judgement_span": "(X₁・X₂)・(X₂＋X₃)",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "Y＝¬((X₁＋X₂)＋(X₂・X₃))",
-      "error_span": "Y＝¬((X₁＋X₂)＋(X₂・X₃))",
+      "judgement_span": "(X₁＋X₂)＋(X₂・X₃)",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "Y＝¬((X₁＋X₂)・(X₂・X₃))",
-      "error_span": "Y＝¬((X₁＋X₂)・(X₂・X₃))",
+      "judgement_span": "(X₁＋X₂)・(X₂・X₃)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -260,6 +260,33 @@
       "literal": "X₃",
       "meaning": "入力変数",
       "reading": "エックスの添字3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "論理回路の出力を式にする",
+      "rows": [
+        [
+          "上の枝",
+          "X₁ AND X₂"
+        ],
+        [
+          "下の枝",
+          "X₂ OR X₃"
+        ],
+        [
+          "合流",
+          "上の出力 OR 下の出力"
+        ],
+        [
+          "最後",
+          "NOTで全体を反転"
+        ]
+      ],
+      "progressive": true,
+      "caption": "枝を別々に計算し、合流してから反転"
     }
   ]
 }

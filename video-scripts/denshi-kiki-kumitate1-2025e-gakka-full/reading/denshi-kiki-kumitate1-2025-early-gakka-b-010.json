@@ -160,7 +160,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。各ゼットの第1添字が電圧側、第2添字が電流側に対応する組合せです。",
+      "say": "正解はニ。測りたい係数に掛かる電流を残し、もう一方をゼロにする式です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電流アイの添字2をゼロにすると、ブイの添字1をアイの添字1で割ってゼットの添字1、1、ブイの添字2をアイの添字1で割ってゼットの添字2、1が求まります。アイの添字1をゼロにすると、同じ考え方でゼットの添字1、2と添字2、2が求まります。",
+      "say": "ニは、二つの電流のうち片方だけを流して、電圧との関係を調べる式です。添字の最初は測る電圧の側、次は流す電流の側です。電流2をゼロにすると、電圧1と電圧2はどちらも電流1だけに比例します。その電圧を電流1で割ると、ゼット11とゼット21です。電流1をゼロにしたときは、電圧1と電圧2を電流2で割り、ゼット12とゼット22になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ゼット₁₁とゼット₁₂、ゼット₂₁とゼット₂₂の定義をそれぞれ取り違えています。",
+      "say": "イは、ゼット11に電圧1と電流2の比を使います。ゼット11は添字がどちらも1なので、電流1で割ります。ハもゼット11で同じ取り違えをしています。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -191,7 +191,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ゼット₁₂とゼット₂₁で、求める電圧側と加える電流側の対応が違います。",
+      "say": "ロは、ゼット12とゼット21を入れ替えています。ゼット12なら、電圧は1側、電流は2側です。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゼットの添字は、前が電圧側の端子、後ろが電流側の端子を表します。",
+      "say": "ゼットの添字は、どこの電圧を、どこの電流で割るかを順に示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,31 +213,31 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "Z₁₁＝(V₁/I₂)［I₁＝0］、Z₁₂＝(V₁/I₁)［I₂＝0］、Z₂₁＝(V₂/I₂)［I₁＝0］、Z₂₂＝(V₂/I₁)［I₂＝0］",
-      "error_span": "Z₁₁＝(V₁/I₂)［I₁＝0］、Z₁₂＝(V₁/I₁)［I₂＝0］、Z₂₁＝(V₂/I₂)［I₁＝0］、Z₂₂＝(V₂/I₁)［I₂＝0］",
+      "judgement_span": "Z₁₁＝(V₁/I₂)［I₁＝0］",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "Z₁₁＝(V₁/I₁)［I₂＝0］、Z₁₂＝(V₂/I₁)［I₂＝0］、Z₂₁＝(V₁/I₂)［I₁＝0］、Z₂₂＝(V₂/I₂)［I₁＝0］",
-      "error_span": "Z₁₁＝(V₁/I₁)［I₂＝0］、Z₁₂＝(V₂/I₁)［I₂＝0］、Z₂₁＝(V₁/I₂)［I₁＝0］、Z₂₂＝(V₂/I₂)［I₁＝0］",
-      "reason_mode": "brief",
+      "judgement_span": "Z₁₂＝(V₂/I₁)［I₂＝0］",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "Z₁₁＝(V₁/I₂)［I₁＝0］、Z₁₂＝(V₂/I₂)［I₁＝0］、Z₂₁＝(V₁/I₁)［I₂＝0］、Z₂₂＝(V₂/I₁)［I₂＝0］",
-      "error_span": "Z₁₁＝(V₁/I₂)［I₁＝0］、Z₁₂＝(V₂/I₂)［I₁＝0］、Z₂₁＝(V₁/I₁)［I₂＝0］、Z₂₂＝(V₂/I₁)［I₂＝0］",
+      "judgement_span": "Z₁₁＝(V₁/I₂)［I₁＝0］",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "Z₁₁＝(V₁/I₁)［I₂＝0］、Z₁₂＝(V₁/I₂)［I₁＝0］、Z₂₁＝(V₂/I₁)［I₂＝0］、Z₂₂＝(V₂/I₂)［I₁＝0］",
+      "judgement_span": "Z₁₂＝(V₁/I₂)［I₁＝0］",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -271,6 +271,25 @@
       "literal": "［I₂＝0］",
       "meaning": "測定時の条件の例",
       "reading": "アイの添字2がゼロのとき"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "4端子回路のZパラメータ",
+      "rows": [
+        [
+          "電流I₂を0にする",
+          "Z₁₁＝V₁/I₁、Z₂₁＝V₂/I₁"
+        ],
+        [
+          "電流I₁を0にする",
+          "Z₁₂＝V₁/I₂、Z₂₂＝V₂/I₂"
+        ]
+      ],
+      "progressive": true,
+      "caption": "添字は電圧の側、電流の側の順"
     }
   ]
 }
