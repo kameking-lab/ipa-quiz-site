@@ -178,7 +178,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、200。イ、200という選択肢です。",
+      "say": "正解は1番。4パーセントの食塩水も、後から加える水も200グラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "混合で目標とする食塩は300掛ける0点06イコール18グラムであり、4点0パーセントを200グラム、10点0パーセントを100グラム使えば18グラムになる。10点0パーセントの300グラムには食塩30グラムがあり、6点0パーセントにする全体量500グラムとの差から、水を200グラム加える。",
+      "say": "1番を求めます。最初は4パーセントと10パーセントから、6パーセントを300グラム作ります。必要な塩は18グラムです。全部が10パーセントなら塩は30グラムです。4パーセントの方へ1グラム置き換えるごとに、塩が0点06グラム減ります。30から18まで減らす12グラムを、0点06で割ります。4パーセントの方は200グラムです。次は10パーセントが300グラムなので塩が30グラムです。塩は水を加えても減りません。30グラムが6パーセントになる全体は500グラムです。差の200グラムが加える水です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "10点0パーセントの300グラムには食塩30グラムがあり、6点0パーセントにする全体量500グラムとの差から、水を200グラム加える。",
+      "say": "溶けている塩の量と、食塩水全体の量を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：200　イ：180",
-      "error_span": "ア：200　イ：180",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：100　イ：200",
-      "error_span": "ア：100　イ：200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：100　イ：180",
-      "error_span": "ア：100　イ：180",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -243,7 +243,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：100　イ：150",
-      "error_span": "ア：100　イ：150",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -268,6 +268,39 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "食塩の量から混ぜる量を求める",
+      "rows": [
+        [
+          "最初の目標",
+          "300 g × 0.06 = 食塩18 g"
+        ],
+        [
+          "4%食塩水の量",
+          "(30 − 18) ÷ (0.10 − 0.04) = 200 g"
+        ],
+        [
+          "水で薄める",
+          "300×0.10 = 食塩30 g。30/0.06 = 食塩水500 g"
+        ],
+        [
+          "加える水",
+          "500 − 300 = 200 g"
+        ]
+      ],
+      "caption": "水を加えると全体は増えるが食塩の量は同じ",
+      "pinned_numbers": [
+        "4.0%・10.0%",
+        "目標6.0%",
+        "混合後300 g",
+        "水を加える前300 g"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。浮力は、液体の密度と物体の沈んでいる体積で決まり、食塩水は水より密度が大きいため、物体の沈んでいる体積が小さくても大きな浮力が得られるという選択肢です。",
+      "say": "正解は4番。食塩水では沈む部分が小さくても、卵を浮かせる力が得られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "浮力は、押しのけた体積と液体の密度に比例する。食塩水は真水より密度が大きいため、卵が一部だけ沈んだ状態でも浮力が重力と釣り合う。",
+      "say": "4番の浮力は、物体が液体から受ける上向きの力です。その大きさは、物体が押しのけた液体の重さです。食塩水は、同じ体積の水より重いです。卵の体積のうち少しだけ沈んだ状態でも、押しのけた液体が十分重くなり、卵の重さと釣り合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,7 +223,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。浮力は押しのけた液体の重さに等しい。卵の質量だけで浮力は決まらない。",
+      "say": "1番は卵の質量で浮力が決まるとしますが、液体の密度と押しのけた体積を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。液体の密度も浮力に影響する。沈んだ部分の体積が小さくなっても、密な食塩水では卵の重さと釣り合う浮力を得られる。",
+      "say": "2番は沈んだ体積だけを見ます。食塩水では密度も大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。食塩水に浮いても卵の重力の大きさは変わらない。釣り合う相手である浮力が、押しのけた液体の重さに応じて大きくなる。",
+      "say": "3番は卵自体の重さが軽くなるとします。卵の重さは変わらず、上向きの浮力が釣り合っています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -256,7 +256,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。浮力に関係するのは沈んだ部分の表面積ではなく、押しのけた液体の体積と密度です。",
+      "say": "5番は沈んだ表面の面積を使いますが、押しのけた液体の体積が関係します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食塩水は真水より密度が大きいため、卵が一部だけ沈んだ状態でも浮力が重力と釣り合う。",
+      "say": "浮かぶときは、上向きの浮力と下向きの重さが同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -279,24 +279,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "浮力の大きさは物体の質量で決まるため、水の中に比べて食塩水の中では浮力が大きくなる。",
-      "error_span": "浮力の大きさは物体の質量で決まるため、水の中に比べて食塩水の中では浮力が大きくなる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "浮力の大きさは物体の沈んでいる体積で決まるため、水の中に比べて食塩水の中では浮力は小さくなる。",
-      "error_span": "浮力の大きさは物体の沈んでいる体積で決まるため、水の中に比べて食塩水の中では浮力は小さくなる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水の中に比べて食塩水の中では物体の重さが軽くなるため、物体の沈んでいる体積が小さくなる。",
-      "error_span": "水の中に比べて食塩水の中では物体の重さが軽くなるため、物体の沈んでいる体積が小さくなる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -311,8 +311,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "浮力は、物体の沈んでいる表面積で決まるため、食塩水の中では浮力が小さくなる。",
-      "error_span": "浮力は、物体の沈んでいる表面積で決まるため、食塩水の中では浮力が小さくなる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -328,6 +328,31 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "食塩水で卵が浮く理由",
+      "rows": [
+        [
+          "浮力",
+          "物体が押しのけた液体の重さに等しい"
+        ],
+        [
+          "食塩水",
+          "水より密度が高い。同じ体積で重い"
+        ],
+        [
+          "浮いて止まる",
+          "小さな体積を押しのけても卵の重さと釣り合う"
+        ]
+      ],
+      "caption": "物体自体の重さは変わらない"
     }
   ]
 }

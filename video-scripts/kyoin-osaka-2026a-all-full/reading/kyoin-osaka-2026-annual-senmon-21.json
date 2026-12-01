@@ -205,7 +205,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ア、ディー。イ、エー、ビー、シー、ディーのすべて。ウ、妨げるという選択肢です。",
+      "say": "正解は5番。ダイオードはディーでも光り、豆電球は全部の図で光ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ディーは磁石の極とダイオードの向きがエーと比べてともに逆なので点灯する。豆電球は全図で点灯し、誘導電流は磁界の変化を妨げる向きに流れる。",
+      "say": "5番の実験では、磁石をコイルから遠ざけると、コイルを通る磁界が変わり電流が生じます。エーではエヌ極を遠ざけ、ダイオードが光りました。ディーでは磁石の極が反対で、流れる向きが逆です。ダイオードの向きも逆なので光ります。ビーは磁石だけ、シーはダイオードだけが逆なので、どちらも光りません。豆電球は電流がどちら向きでも光ります。電流は、もとの磁界の変化を妨げる向きに流れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "豆電球は全図で点灯し、誘導電流は磁界の変化を妨げる向きに流れる。",
+      "say": "極が逆になると電流が逆です。整流するダイオードと豆電球では、点灯の条件が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +238,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：Ｂ　イ：ＡとＤのみ　ウ：妨げる",
-      "error_span": "ア：Ｂ　イ：ＡとＤのみ　ウ：妨げる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -246,7 +246,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：Ｃ　イ：ＢとＣのみ　ウ：助ける",
-      "error_span": "ア：Ｃ　イ：ＢとＣのみ　ウ：助ける",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -254,7 +254,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：Ｄ　イ：ＢとＣのみ　ウ：妨げる",
-      "error_span": "ア：Ｄ　イ：ＢとＣのみ　ウ：妨げる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -262,7 +262,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：Ｃ　イ：ＡとＤのみ　ウ：助ける",
-      "error_span": "ア：Ｃ　イ：ＡとＤのみ　ウ：助ける",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -287,6 +287,35 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-21.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s16",
+      "kind": "table",
+      "title": "磁石の極と電球の種類で点灯を確かめる",
+      "rows": [
+        [
+          "A・DのLED",
+          "磁石の極とLEDの向きが両方逆。両方とも点灯"
+        ],
+        [
+          "B・CのLED",
+          "磁石の極かLEDの向きの片方だけが逆。点灯しない"
+        ],
+        [
+          "豆電球",
+          "電流の向きに関係なく、4つの図で点灯"
+        ],
+        [
+          "誘導電流",
+          "磁界の変化を妨げる向きに流れる"
+        ]
+      ],
+      "caption": "LEDは電流を原則として決まった向きに通す"
     }
   ]
 }

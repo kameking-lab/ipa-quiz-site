@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、宵の明星。イ、9。ウ、内。エ、黄道。オ、起こるという選択肢です。",
+      "say": "正解は1番。宵の明星で、午後9時ごろまで見えると考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "夕方の西の空に見える金星は宵の明星です。地球は1時間に約15度自転するので、45度は約3時間分です。日没の午後6時から約3時間後の午後9時まで見えると考えます。金星は地球より内側を公転し、ほかの惑星と同じく黄道の近くに見えます。見える明るい部分の形は、太陽、金星、地球の位置関係で変わります。",
+      "say": "1番の時刻を求めます。日没は午後6時で、太陽と金星の開きは約45度です。地球は24時間で360度回るので、1時間に約15度です。45を15で割ると約3時間です。この設問では金星は太陽より遅く沈むので、午後9時ごろです。金星の軌道は地球より内側で、太陽が空を通る道である黄道の近くに見えます。照らされた面をどちらから見るかで、満ち欠けも起こります。2番は朝に見える明けの明星とし、軌道も外としています。3番と5番は天の赤道や満ち欠けの記述が違います。4番は宵の明星などが合いますが、午後8時ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "見える明るい部分の形は、太陽、金星、地球の位置関係で変わります。",
+      "say": "夕方なら宵の明星です。太陽との角度を地球の自転で時間に置き換えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -244,7 +244,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：明けの明星　イ：９　ウ：外　エ：黄道　オ：起こる",
-      "error_span": "ア：明けの明星　イ：９　ウ：外　エ：黄道　オ：起こる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -252,7 +252,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：明けの明星　イ：８　ウ：外　エ：天の赤道　オ：起こらない",
-      "error_span": "ア：明けの明星　イ：８　ウ：外　エ：天の赤道　オ：起こらない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -260,7 +260,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：宵の明星　イ：８　ウ：内　エ：黄道　オ：起こる",
-      "error_span": "ア：宵の明星　イ：８　ウ：内　エ：黄道　オ：起こる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：宵の明星　イ：８　ウ：内　エ：天の赤道　オ：起こらない",
-      "error_span": "ア：宵の明星　イ：８　ウ：内　エ：天の赤道　オ：起こらない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s16"
     }
@@ -295,6 +295,41 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-24.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s16",
+      "kind": "calc",
+      "title": "金星が見える時間を概算",
+      "rows": [
+        [
+          "地球の自転",
+          "360° ÷ 24時間 ≈ 15°/時間"
+        ],
+        [
+          "太陽と金星の開き",
+          "45° ÷ 15°/時間 ≈ 3時間"
+        ],
+        [
+          "見える時刻",
+          "日没18時 + 約3時間 = 約21時"
+        ],
+        [
+          "観察する方向と形",
+          "黄道の近く。地球の内側を公転し、満ち欠けが起こる"
+        ]
+      ],
+      "caption": "夕方の西の空に見える金星は宵の明星",
+      "pinned_numbers": [
+        "角度 約45°",
+        "日没18時",
+        "約15°/時間"
+      ],
+      "progressive": true
     }
   ]
 }

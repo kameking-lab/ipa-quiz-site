@@ -348,7 +348,7 @@
       "id": "s25",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1、ア、2、ウ、3、ウです。",
+      "say": "正解は2番。コピー、レビュー、テイク・ワン・カードの組です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -359,7 +359,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "名前を書き写す指示にcopy、授業を振り返る指示にreview、カードを1枚取る指示にtake one cardが合う。",
+      "say": "2番の最初は、絵辞典の動物の名前を用紙に書き写すのでコピーです。次は今日何を学んだか振り返るのでレビューです。最後は相手に見せないようにカードを1枚取るので、テイク・ワン・カードです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -369,7 +369,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。今日の授業を振り返るはreview today’エスclassで表す。goはこの文型と意味に合わない。",
+      "say": "1番のゴーは行くという語です。この形で、今日の授業を振り返るという指示にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -380,7 +380,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ワークシートに名前を書くにはcopyが合う。相手に見せないよう指示している物はカードです。",
+      "say": "3番は、名前を読むリードと、数えるカウントを選んでいます。名前を書き写し、学んだことを振り返る場面です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -391,7 +391,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。絵辞典の名前をワークシートに移す動作はcopyで、ゲームではカードを1枚取る必要がある。",
+      "say": "4番もリードを選び、最後は2列作る指示です。ここで取るのはカードです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -402,7 +402,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。sayは声に出す動作で、ワークシートに名前を書く指示に合わない。授業を振り返るにはreviewを使います。",
+      "say": "5番は名前をセイ、つまり声に出すとしています。書き写す動作とは違い、授業を振り返る語も違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -413,7 +413,7 @@
       "id": "s31",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名前を書き写す指示にcopy、授業を振り返る指示にreview、カードを1枚取る指示にtake one cardが合う。",
+      "say": "空欄の前後で、児童がその場で行う動作を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -425,8 +425,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（１）ア　（２）イ　（３）ウ",
-      "error_span": "（１）ア　（２）イ　（３）ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s27"
     },
     {
@@ -441,24 +441,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（１）イ　（２）ア　（３）イ",
-      "error_span": "（１）イ　（２）ア　（３）イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s28"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（１）イ　（２）ウ　（３）ア",
-      "error_span": "（１）イ　（２）ウ　（３）ア",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s29"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "（１）ウ　（２）ア　（３）イ",
-      "error_span": "（１）ウ　（２）ア　（３）イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s30"
     }
   ],
@@ -467,6 +467,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s26",
+      "kind": "table",
+      "title": "教室で行う3つの動作",
+      "rows": [
+        [
+          "copy the name",
+          "名前を用紙に書き写す"
+        ],
+        [
+          "review today’s class",
+          "今日の授業を振り返る"
+        ],
+        [
+          "take one card",
+          "カードを1枚取る"
+        ]
+      ],
+      "caption": "声に出すこと、読むこと、書き写すことの違い"
     }
   ]
 }

@@ -382,7 +382,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。While cooking meat containing less fat is recommended for this dish, higher fat meat could be used.です。",
+      "say": "正解は3番。脂肪の少ない肉が勧められますが、脂肪の多い肉も使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -393,7 +393,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低脂肪の牛肉が好ましいが、好みのひき肉を使える。脂肪分が多い場合は、加熱しながら余分な脂を取り除く。",
+      "say": "3番はひき肉を選ぶ説明と合っています。脂肪分の少ない牛肉が好ましいとされています。好みのひき肉も使え、脂肪が多ければ、加熱しながら余分な脂を除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -403,7 +403,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。材料はどのスーパーマーケットでも買えると冒頭に明記されている。材料の入手が難しいという記述は一致しません。",
+      "say": "1番はスーパーマーケットで材料を買いにくいとしています。資料はどのスーパーマーケットでも買えると説明します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -414,7 +414,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。煮込み時間は長いが、冒頭では初心者にも非常に作りやすい料理だとしている。調理経験の少ない人には難しいとは書かれていない。",
+      "say": "2番は料理に慣れていない人には難しいとしています。煮る時間はかかりますが、初心者でも作りやすいとあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -425,7 +425,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。みそは少量で、味が強すぎると料理に合わない。大量に入れるという選択肢は材料欄の注意と逆です。",
+      "say": "4番はみそをたくさん入れるとしています。資料では少なめにし、味が強くなりすぎないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -436,7 +436,7 @@
       "id": "s33",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。手順3番ではにんじんとピーマンを入れ、トマトは手順4番で加える。選択肢では投入の順序が逆になっている。",
+      "say": "5番はトマトの後ににんじんやピーマンを入れるとしています。資料ではにんじんとピーマンを先に入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -447,7 +447,7 @@
       "id": "s34",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脂肪分が多い場合は、加熱しながら余分な脂を取り除く。",
+      "say": "材料の選び方と、調理する順番を資料の別々の箇所から確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -459,16 +459,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A wide variety of spices are needed for this dish, so that is why people have difficulty buying them at supermarkets.",
-      "error_span": "A wide variety of spices are needed for this dish, so that is why people have difficulty buying them at supermarkets.",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s30"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "It takes more than one hour to cook this recipe, and it is said that making this recipe is difficult for people who are not experienced at cooking.",
-      "error_span": "It takes more than one hour to cook this recipe, and it is said that making this recipe is difficult for people who are not experienced at cooking.",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s31"
     },
     {
@@ -483,16 +483,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "This recipe should be seasoned with a lot of miso paste because this makes the dish taste like a traditional chili con carne.",
-      "error_span": "This recipe should be seasoned with a lot of miso paste because this makes the dish taste like a traditional chili con carne.",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s32"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "After cooking tomatoes, carrots and green peppers should be added into the frying pan.",
-      "error_span": "After cooking tomatoes, carrots and green peppers should be added into the frying pan.",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s33"
     }
   ],
@@ -501,6 +501,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s29",
+      "kind": "table",
+      "title": "チリコンカンの資料の要点",
+      "rows": [
+        [
+          "ひき肉",
+          "低脂肪を推奨。ほかのひき肉も使える"
+        ],
+        [
+          "みそ",
+          "少量。味が強くなりすぎないように"
+        ],
+        [
+          "入れる順番",
+          "にんじん・ピーマンを先、トマトを後"
+        ]
+      ],
+      "caption": "調理時間が長くても初心者に難しいとは書かれていない"
     }
   ]
 }

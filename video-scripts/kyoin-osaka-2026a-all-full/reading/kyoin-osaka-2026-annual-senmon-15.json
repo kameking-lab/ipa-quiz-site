@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。20平方センチメートルです。",
+      "say": "正解は3番。台形シーディーイーエフは20平方センチメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シーとディーを結ぶ線を底辺にすると、上の三角形と下の三角形の高さが4対3です。よって下の三角形の面積は84の7分の3で、36平方センチメートルです。そこから、相似比が2対3で面積16平方センチメートルの下端の小三角形を引くと、20平方センチメートルです。",
+      "say": "3番を求めます。平行線の間隔は同じで、三角形全体は84平方センチメートルです。シーとディーを結ぶ線を底辺にすると、上に4間隔、下に3間隔です。底辺が同じなので下の三角形は全体の7分の3、36です。そこから下の小三角形を引きます。高さが2対3で形が相似なので、面積は36の9分の4、16です。36から引いて20です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さの比で面積を分け、相似な三角形の面積を引くと求められます。",
+      "say": "同じ底辺の三角形は高さの比で、相似の三角形は高さの比の2乗で比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "12 cm²",
-      "error_span": "12 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "16 cm²",
-      "error_span": "16 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "24 cm²",
-      "error_span": "24 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "28 cm²",
-      "error_span": "28 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -252,6 +252,41 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-15.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "2つの三角形の差で台形を求める",
+      "rows": [
+        [
+          "CDを共通の底辺とする",
+          "上と下の高さは4：3"
+        ],
+        [
+          "三角形BCD",
+          "84 × 3/7 = 36 cm²"
+        ],
+        [
+          "三角形BEF",
+          "高さ2：3で相似。36 × (2/3)² = 16 cm²"
+        ],
+        [
+          "台形CDEF",
+          "36 − 16 = 20 cm²"
+        ]
+      ],
+      "caption": "面積比は同じ底辺なら高さの比、相似なら長さの比の2乗",
+      "pinned_numbers": [
+        "全体84 cm²",
+        "上と下の高さ4：3",
+        "相似比2：3"
+      ],
+      "progressive": true
     }
   ]
 }

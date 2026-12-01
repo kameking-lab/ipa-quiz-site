@@ -188,7 +188,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ア、クレジットカード。イ、デビットカード。ウ、電子マネー。エ、コード決済という選択肢です。",
+      "say": "正解は5番。クレジットカード、デビットカード、電子マネー、コード決済です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "最多のアがクレジットカード、最少のイがデビットカード、横ばいに近いウが電子マネー、急伸したエがコード決済です。",
+      "say": "5番は、積み上げ棒の中で各決済手段に書かれた件数を比べます。アは各年で最も多いクレジットカードです。イは最も少ないデビットカードです。ウは約60億件でほぼ横ばいの電子マネーです。エは約27億件から約115億件へ増えたコード決済です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。デビットカードは全年度で件数が最少のイです。2024年に202億件を超えるアがクレジットカードです。",
+      "say": "1番は件数が最多のアをデビットカードとします。デビットカードはイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。コード決済は2020年から2024年にかけて急増したエです。クレジットカードは各年とも最多のアとなります。",
+      "say": "2番はアをコード決済としています。件数が約27億件から急に伸びたエがコード決済です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウは件数が年60億件前後の電子マネーです。最多のアがクレジットカードに当たります。",
+      "say": "3番はウをクレジットカードとします。ウは約60億件前後で推移し、最多のアとは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イは各年で最少のデビットカードであり、ウが電子マネーに当たります。この組合せはイとウが逆です。",
+      "say": "4番はイとウが逆です。少ないイがデビットカードで、横ばいのウが電子マネーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最多のアがクレジットカード、最少のイがデビットカード、横ばいに近いウが電子マネー、急伸したエがコード決済です。",
+      "say": "積み上げた棒全体の高さではなく、模様ごとに書かれた件数と変化を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -265,32 +265,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：デビットカード　イ：電子マネー　ウ：コード決済　エ：クレジットカード",
-      "error_span": "ア：デビットカード　イ：電子マネー　ウ：コード決済　エ：クレジットカード",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：コード決済　イ：電子マネー　ウ：デビットカード　エ：クレジットカード",
-      "error_span": "ア：コード決済　イ：電子マネー　ウ：デビットカード　エ：クレジットカード",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：電子マネー　イ：デビットカード　ウ：クレジットカード　エ：コード決済",
-      "error_span": "ア：電子マネー　イ：デビットカード　ウ：クレジットカード　エ：コード決済",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：クレジットカード　イ：電子マネー　ウ：デビットカード　エ：コード決済",
-      "error_span": "ア：クレジットカード　イ：電子マネー　ウ：デビットカード　エ：コード決済",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -314,6 +314,35 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-12.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "決済手段の件数の推移",
+      "rows": [
+        [
+          "ア クレジットカード",
+          "最多。12,705 → 20,277百万件"
+        ],
+        [
+          "イ デビットカード",
+          "最少。495 → 1,041百万件"
+        ],
+        [
+          "ウ 電子マネー",
+          "ほぼ横ばい。5,923 → 6,010百万件"
+        ],
+        [
+          "エ コード決済",
+          "大幅に増加。2,718 → 11,514百万件"
+        ]
+      ],
+      "caption": "積み上げ棒グラフの各区分を、2020年と2024年で比較"
     }
   ]
 }

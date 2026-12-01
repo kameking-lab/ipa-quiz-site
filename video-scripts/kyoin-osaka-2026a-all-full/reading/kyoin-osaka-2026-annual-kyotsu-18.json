@@ -285,7 +285,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。climateです。",
+      "say": "正解は2番。クライメート、気候を表す単語です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -296,7 +296,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "横の答えは順に clean, sustainable, community, recycling です。縦は consume, learning, nation, development です。星印は横からエル、アイ、エム、シー、縦からイー、エー、ティーで、並べ替えると climate になります。",
+      "say": "2番の単語に使う文字を、完成させたクロスワードから取ります。横はクリーンの2文字目がエル、サステイナブルの6文字目がアイ、コミュニティーの3文字目がエム、リサイクリングの5文字目がシーです。縦はコンシュームの最後がイー、ネーションの2文字目がエー、ディベロップメントの最後がティーです。並べ直すと、シー、エル、アイ、エム、エー、ティー、イーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -306,7 +306,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1番、シーエルイーエーエヌからエル、8番DEVELOPMENTからティーが入り、二つとも含む必要がある。シーイーエヌティーアールエーエルはアイとエムを含まない。",
+      "say": "1番のセントラルには、横の答えから取ったアイとエムがありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -317,7 +317,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。星印にはRECYCLINGのシー、SUSTAINABLEのアイ、COMMUNITYのエムが入る。イーエーアールエヌイーエスティーにはこれら三字がない。",
+      "say": "3番のアーネストには、横から取ったシーとアイとエムがありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -328,7 +328,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。星印にはDEVELOPMENTの末尾のティーが入る。エムアイアールエーシーエルイーは六字が共通するがアールを含み、必要なティーを欠く。",
+      "say": "4番のミラクルは6文字が共通ですが、末尾から取ったティーがなく、代わりにアールが入っています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。シーオーエヌエスユーエムイーの末尾のイーとDEVELOPMENTの末尾のティーも使う。エムユーエスアイシーエーエルのユー・エスは星印に入らず、イー・ティーが足りない。",
+      "say": "5番のミュージカルにはユーとエスが入ります。星印にはその2つがなく、必要なイーとティーも抜けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -350,7 +350,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "横と縦の手がかりで語を求めてから、星印の位置にある文字を取り出します。",
+      "say": "単語の意味から推測するだけでなく、星印の文字をすべて1回ずつ使えるか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -362,8 +362,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "CENTRAL",
-      "error_span": "CENTRAL",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -378,24 +378,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "EARNEST",
-      "error_span": "EARNEST",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s24"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "MIRACLE",
-      "error_span": "MIRACLE",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s25"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "MUSICAL",
-      "error_span": "MUSICAL",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s26"
     }
   ],
@@ -416,6 +416,31 @@
       "literal": "→",
       "meaning": "並び順",
       "reading": "次に"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q18.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s22",
+      "kind": "table",
+      "title": "星印から取り出す文字",
+      "rows": [
+        [
+          "横1〜4",
+          "CLEANの2、SUSTAINABLEの6、COMMUNITYの3、RECYCLINGの5"
+        ],
+        [
+          "縦5・7・8",
+          "CONSUMEの7、NATIONの2、DEVELOPMENTの11"
+        ],
+        [
+          "7文字",
+          "L・I・M・C・E・A・T → CLIMATE（気候）"
+        ]
+      ],
+      "caption": "抜き出した文字をすべて使う"
     }
   ]
 }

@@ -160,7 +160,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。3分の16センチメートルです。",
+      "say": "正解は2番。水面は3分の16センチメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "はじめの水の体積は、半径4センチメートルの円の面積に水深4センチメートルを掛けた、64パイ立方センチメートルです。石を入れた後に水が占める断面積は、半径4と半径2の円の面積の差で、12パイ平方センチメートルです。水の体積をこの面積で割ると、3分の16センチメートルです。",
+      "say": "2番を出します。容器の半径は4センチで、元の水深は4センチです。石の半径は2センチです。水の体積は、16パイの底面積に深さ4を掛け、64パイです。石を入れた後は、水が通れる断面が16パイ引く4パイで12パイです。同じ体積を12パイで割ると、3分の16センチです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水の体積を、容器の断面積から石の断面積を引いた面積で割ります。",
+      "say": "水の量は変わらず、水が入れる断面が狭くなった分だけ水位が上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "8/3 cm",
-      "error_span": "8/3 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6 cm",
-      "error_span": "6 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20/3 cm",
-      "error_span": "20/3 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8 cm",
-      "error_span": "8 cm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -257,6 +257,37 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/senmon-17.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "石を入れて狭くなった部分の水位",
+      "rows": [
+        [
+          "はじめの水の体積",
+          "π×4²×4 = 64π cm³"
+        ],
+        [
+          "水の入る断面積",
+          "π×4² − π×2² = 12π cm²"
+        ],
+        [
+          "水位",
+          "64π ÷ 12π = 16/3 cm"
+        ]
+      ],
+      "caption": "石は容器の底まで入り、水は石の中に入らない",
+      "pinned_numbers": [
+        "容器の半径4 cm",
+        "元の水深4 cm",
+        "石の半径2 cm"
+      ],
+      "progressive": true
     }
   ]
 }

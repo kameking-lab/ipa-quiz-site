@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、イ、エです。",
+      "say": "正解は2番。ア、イ、エが禁止対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは授業での特定政党の支持誘導、イは学級便りでの投票勧誘、エは後援団体への加入の勧誘です。ウは個人の投票なので含めない。",
+      "say": "2番のアは授業で特定の政党を支持させようとする行為です。イは学級便りでその政党への投票を求め、エは教え子に候補者の後援団体への加入を勧めています。ウは教員自身が個人として投票しただけです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アとイに加え、エの後援団体への勧誘も禁止対象です。ウの個人としての投票は認められる。",
+      "say": "1番は後援団体への加入を勧めたエを外し、個人の投票のウを入れています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウの投票は個人の権利として行える。特定政党を支持させる目的で授業を行ったアが禁止対象に入る。",
+      "say": "3番は特定政党を支持させようとした授業のアを外し、個人の投票を入れています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -246,7 +246,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ウは含まれず、学級便りで保護者に投票を求めたイは含まれる。",
+      "say": "4番は学級便りで他人に投票を求めたイを外し、自分の投票を入れています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -257,7 +257,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。禁止対象はア・イ・エに限られる。ウの行為として示されているのは、自分が投票することです。",
+      "say": "5番は3つの禁止行為を入れていますが、個人としての投票を加えています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -268,7 +268,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウは個人の投票なので含めない。",
+      "say": "自分で投票することと、教員として教室や連絡網を使い他の人に働きかけることを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -280,8 +280,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア　イ　ウ",
-      "error_span": "ア　イ　ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -296,24 +296,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ　ウ　エ",
-      "error_span": "イ　ウ　エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア　ウ　エ",
-      "error_span": "ア　ウ　エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア　イ　ウ　エ",
-      "error_span": "ア　イ　ウ　エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -322,6 +322,32 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s16",
+      "kind": "table",
+      "title": "教育公務員の政治的行為",
+      "rows": [
+        [
+          "ア 授業",
+          "特定政党を支持させる目的"
+        ],
+        [
+          "イ 学級便り",
+          "保護者に特定政党への投票を勧誘"
+        ],
+        [
+          "ウ 自身の投票",
+          "個人として投票"
+        ],
+        [
+          "エ 教え子への連絡",
+          "候補者の後援団体への加入を勧誘"
+        ]
+      ],
+      "caption": "禁止対象はア・イ・エ"
     }
   ]
 }

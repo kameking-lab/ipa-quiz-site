@@ -197,7 +197,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シー・ディーです。",
+      "say": "正解は4番。シーとディーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "緯線は赤道で最も長く、極に向かうほど短くなる。旧グリニッジ天文台を通る経度0度の経線は本初子午線です。",
+      "say": "4番のシーは、赤道を離れ極に近づくほど、緯度が同じ点を結ぶ円が小さくなることです。ディーの本初子午線は、旧グリニッジ天文台を通る経度0度の基準の線です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。本初子午線についてのディーは正しい。エーの赤道はアフリカ大陸を通るが、オーストラリア大陸はその南に位置する。",
+      "say": "1番のエーは赤道がオーストラリア大陸を通るとしますが、大陸は赤道より南です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。シーは正しい。ビーの両極を結ぶ線は経線です。",
+      "say": "2番のビーは両極を結ぶ線を緯線とします。その線は経線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。赤道はオーストラリア大陸を通らない。また、経線間の距離は赤道上で最大になる。",
+      "say": "3番のイーは経線の間隔が赤道で最も狭いとします。赤道で最も広く、極へ行くと狭まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。両極を結ぶのは経線です。経線同士は極に向かうほど近づく。",
+      "say": "5番のビーとイーは、両極を結ぶ線の名前と経線が離れる場所の両方が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -262,7 +262,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "旧グリニッジ天文台を通る経度0度の経線は本初子午線です。",
+      "say": "経線は極から極へ、緯線は赤道に平行な輪としてイメージします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -274,24 +274,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ・Ｄ",
-      "error_span": "Ａ・Ｄ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂ・Ｃ",
-      "error_span": "Ｂ・Ｃ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ・Ｅ",
-      "error_span": "Ａ・Ｅ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -306,8 +306,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｂ・Ｅ",
-      "error_span": "Ｂ・Ｅ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -316,6 +316,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "地球上の経線と緯線",
+      "rows": [
+        [
+          "緯線",
+          "同じ緯度を結ぶ。赤道が最長で、極に近いほど短い"
+        ],
+        [
+          "経線",
+          "北極と南極を結ぶ。赤道では隣の経線との間が広い"
+        ],
+        [
+          "本初子午線",
+          "経度0°の基準。旧グリニッジ天文台を通る"
+        ]
+      ],
+      "caption": "正しいのはC・D"
     }
   ]
 }

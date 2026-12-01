@@ -231,7 +231,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イー組です。",
+      "say": "正解は5番。優勝はイー組です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "1回戦の勝者はエフと準優勝チームで、2試合目で当たるシー・ディーはその敗者。イーの最初の相手はシー・ディーでなく、エーは2試合目でビーと当たるので、イーが2回戦でエフを破り、決勝でエーに勝つ。",
+      "say": "5番を確かめます。3試合した準優勝とエフ組は、どちらも1回戦で勝ちました。2試合目同士の対戦が決勝や3位決定戦になるには、両方が1回戦を免除されていないといけません。この2試合には、3試合目を行う準優勝とエフがいます。シーとディーの対戦は5位決定戦です。イーは最初にシーとディーと当たらず、1回戦を免除されました。ビーは2試合だけで、シーでもディーでもないので、もう一方の免除組です。エーは2試合目にビーに勝ち、決勝へ進みます。イーがエフに勝って決勝に出て、エーに勝ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,7 +252,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シーとディーの2試合目は5位決定戦です。エーとエフが1回戦を勝ち上がった結果、条件により決勝ではエーが準優勝となります。",
+      "say": "1番のエーは1回戦の勝者で、3試合を行った後、準優勝です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -263,7 +263,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ビーは2試合しかしておらず、エフは3試合で4位なので、2回戦でエーに負けたビーが3位決定戦でエフに勝つ。ビーは3位です。",
+      "say": "2番のビーは2回戦でエーに負けます。4位のエフと3位決定戦を行い、3位です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -274,7 +274,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーとディーが2試合目で対戦するのは5位決定戦です。決勝には3試合目の準優勝チーム、3位決定戦にも3試合目のエフが出るためです。",
+      "say": "3番のシーはディーとの対戦が5位決定戦なので、優勝できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -285,7 +285,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。シーとディーはともに1回戦で敗れ、2試合目は5位決定戦になる。ディーはそこで5位か6位になる。",
+      "say": "4番のディーも1回戦で負け、5位か6位です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -296,7 +296,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーの最初の相手はシー・ディーでなく、エーは2試合目でビーと当たるので、イーが2回戦でエフを破り、決勝でエーに勝つ。",
+      "say": "試合数を手がかりに、1回戦の勝者と免除組を決めると、対戦相手が絞れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -308,32 +308,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ組",
-      "error_span": "Ａ組",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂ組",
-      "error_span": "Ｂ組",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｃ組",
-      "error_span": "Ｃ組",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｄ組",
-      "error_span": "Ｄ組",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -357,6 +357,35 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q25.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s18",
+      "kind": "table",
+      "title": "大会の試合数から組合せを決める",
+      "rows": [
+        [
+          "5位決定戦",
+          "CとD。両方とも2試合目"
+        ],
+        [
+          "1回戦の勝者",
+          "AとF。両方とも3試合を行う"
+        ],
+        [
+          "1回戦免除",
+          "BとE。2回戦でBはAに、EはFに当たる"
+        ],
+        [
+          "決勝",
+          "EがAに勝つ。Aは準優勝"
+        ]
+      ],
+      "caption": "Fは4位、Bは3位"
     }
   ]
 }

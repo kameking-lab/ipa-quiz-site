@@ -194,7 +194,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー・イーです。",
+      "say": "正解は4番。ビーとイーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "曾根崎心中は人形浄瑠璃の作者である近松門左衛門の作品で、東海道五十三次は歌川広重の浮世絵版画です。",
+      "say": "4番のビーは近松門左衛門の曾根崎心中です。義理や人情を題材にした人形浄瑠璃の脚本です。イーの東海道五十三次は、歌川広重が東海道の宿場の風景を描いた浮世絵です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,7 +215,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ビーは正しい。代表的な風神雷神図屏風の作者は俵屋宗達です。",
+      "say": "1番は曾根崎心中が合いますが、風神雷神図屏風を葛飾北斎としています。代表的な作品の作者は俵屋宗達です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ビーは正しいが、紅白梅図屏風を描いたのは尾形光琳です。",
+      "say": "2番は、紅白梅図屏風を描いた人を菱川師宣とします。作者は尾形光琳です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -237,7 +237,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーの屏風は俵屋宗達の作品として知られる。ディーの見返り美人図は菱川師宣の肉筆画です。",
+      "say": "3番は風神雷神図屏風の作者を取り違え、見返り美人図を喜多川歌麿の版画としています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -248,7 +248,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イーは正しい。ディーの見返り美人図は喜多川歌麿の錦絵ではなく菱川師宣の肉筆画です。",
+      "say": "5番の東海道五十三次は合いますが、見返り美人図は菱川師宣が筆で描いた絵です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -259,7 +259,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曾根崎心中は人形浄瑠璃の作者である近松門左衛門の作品で、東海道五十三次は歌川広重の浮世絵版画です。",
+      "say": "作品の題名、作者、脚本か絵かを組にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -271,24 +271,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ・Ｂ",
-      "error_span": "Ａ・Ｂ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂ・Ｃ",
-      "error_span": "Ｂ・Ｃ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ・Ｄ",
-      "error_span": "Ａ・Ｄ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -303,8 +303,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ・Ｅ",
-      "error_span": "Ｄ・Ｅ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -313,6 +313,32 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "江戸時代の作品と作者",
+      "rows": [
+        [
+          "曾根崎心中",
+          "近松門左衛門。人形浄瑠璃の脚本"
+        ],
+        [
+          "東海道五十三次",
+          "歌川広重。浮世絵版画"
+        ],
+        [
+          "屏風絵",
+          "風神雷神図屏風は俵屋宗達。紅白梅図屏風は尾形光琳"
+        ],
+        [
+          "見返り美人図",
+          "菱川師宣。筆で描いた絵"
+        ]
+      ],
+      "caption": "正しい組はB・E"
     }
   ]
 }

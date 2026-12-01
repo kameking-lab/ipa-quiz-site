@@ -157,7 +157,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。48です。",
+      "say": "正解は4番。色のついた面積は48です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "色のない部分は三つあります。正方形から四分円を引いた部分の半分が、32引く8パイです。四分円のうち中央にある二つの小さな弓形は、それぞれ4パイ引く8です。三つを足すと16なので、正方形の面積64から引いて48になります。",
+      "say": "4番を出すため、白い部分を引きます。正方形の辺は8、半円の半径は4、四分円の半径は8です。四分円の外で対角線より下の白は、正方形から四分円を引いた面積の半分です。32引く8パイです。半円の中で対角線より下の小さな白は、半径4の四分円から直角三角形を引き、4パイ引く8です。四分円を対角線で半分にした上側は、半円全体と同じ8パイです。そこから色付きの半円部分を引くと、上に残る白も4パイ引く8です。白は計16で、64から引いて48です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正方形から、半円、扇形、対角線で囲まれる色のない部分の面積を引きます。",
+      "say": "重なりが複雑なときは、白い部分で面積を分け、正方形全体から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "64－8π",
-      "error_span": "64－8π",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "42",
-      "error_span": "42",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "64－6π",
-      "error_span": "64－6π",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -222,7 +222,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "64－4π",
-      "error_span": "64－4π",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -244,6 +244,44 @@
       "literal": "−",
       "meaning": "減算",
       "reading": "引く"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-17.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "白い面積から色付き部分を求める",
+      "rows": [
+        [
+          "四分円の外の白",
+          "(64 − 16π) ÷ 2 = 32 − 8π"
+        ],
+        [
+          "半円内、対角線より下の白",
+          "半径4の四分円 − 直角三角形 = 4π − 8"
+        ],
+        [
+          "残る白",
+          "8π − (8π − (4π − 8)) = 4π − 8"
+        ],
+        [
+          "色付き",
+          "64 − ((32 − 8π) + 2(4π − 8)) = 48"
+        ]
+      ],
+      "caption": "白の面積を足すと円周率の項が消える",
+      "pinned_numbers": [
+        "正方形の辺8",
+        "半円の半径4",
+        "扇形の半径8・中心角90°"
+      ],
+      "progressive": true
     }
   ]
 }

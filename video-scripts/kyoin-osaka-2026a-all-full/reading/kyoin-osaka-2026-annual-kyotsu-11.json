@@ -135,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。教育職員等による児童生徒性暴力等の防止等に関する施策は、児童生徒等が安心して学習その他の活動に取り組むことができるようという選択肢です。",
+      "say": "正解は1番。防止施策の基本理念は学校の内外に及びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第3条は学校の内外における教育職員等による児童生徒性暴力等の根絶を掲げる。学校内だけに限定する下線部は誤りです。",
+      "say": "1番は教育職員等による児童生徒への性暴力の根絶を、学校内の出来事に限っています。法律は児童生徒が安心して生活できるよう、学校の中でも外でも根絶を目指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。第5条により、勤務校に在籍する児童生徒等が性暴力等を受けた疑いがある時点で、教職員には適切かつ迅速に対処する責務がある。",
+      "say": "2番は自校に在籍する児童生徒が被害を受けたと思われる場合、教育職員等が適切に、すぐ対処する責務を述べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。第12条は研修・啓発によって、児童生徒等の人権や特性と、性暴力等の防止についての理解を深めることを定めている。",
+      "say": "3番は国と地方公共団体が、人権や防止の理解を深める研修などを行う規定です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。第17条は早期発見のため、在籍する児童生徒等と教育職員等を対象とする定期的な調査等を学校の設置者と学校に求める。",
+      "say": "4番は学校と設置者が、早く発見するため定期的な調査などを行う規定です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。学校の設置者と学校は、専門家の協力を得ながら、被害を受けた児童生徒等とその保護者を継続的に支援する。",
+      "say": "5番は専門家の協力を得て、被害を受けた児童生徒の保護や、保護者への支援も続ける規定です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学校内だけに限定する下線部は誤りです。",
+      "say": "基本理念、発見、対処、継続支援はそれぞれの主体と責務を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "学校内における教育職員等による児童生徒性暴力等を根絶すること",
-      "error_span": null,
+      "error_span": "学校内における",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "その勤務する学校に在籍する児童生徒等が教育職員等による児童生徒性暴力等を受けたと思われるとき",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "児童生徒等の人権、特性等に関する理解及び児童生徒性暴力等の防止等に関する理解を深めるための研修及び啓発を行う",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "当該学校における教育職員等による児童生徒性暴力等を早期に発見するため",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "教育職員等による児童生徒性暴力等を受けた当該学校に在籍する児童生徒等の保護及び支援並びにその保護者に対する支援を継続的に行う",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -254,6 +254,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "児童生徒性暴力等の防止と支援",
+      "rows": [
+        [
+          "基本理念",
+          "学校の内外で根絶を目指す"
+        ],
+        [
+          "予防と発見",
+          "研修や啓発、学校・設置者による調査"
+        ],
+        [
+          "被害が疑われるとき",
+          "適切かつ迅速に対処し、本人や保護者を継続して支援"
+        ]
+      ],
+      "caption": "対象を校内に限った1番が誤り"
     }
   ]
 }

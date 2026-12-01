@@ -161,7 +161,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。17対19です。",
+      "say": "正解は5番。白と色付きの面積の比は17対19です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "各正三角形を単位三角形36個に分ける。色付きは中央で1足す5足す9、両側で各3足す7足す11なので計57個、白は51個となり、51対57イコール17対19です。",
+      "say": "5番を求めます。3つの正三角形の辺を6等分するので、それぞれ小さな三角形36個分の面積です。頂点から各段に1、3、5、7、9、11個分が入ります。中央の色付きは1、5、9の合計15個分です。左右は3、7、11の合計21個分ずつです。色付きは57個分で、全体108個分から引くと白は51個分です。51対57を3で割って、17対19です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "帯ごとに単位三角形の個数へ換算すると、白と色付きの面積を比較できます。",
+      "say": "段ごとに面積が違うので、段の数ではなく、小さな三角形の面積を単位にして数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4：5",
-      "error_span": "4：5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -202,7 +202,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5：7",
-      "error_span": "5：7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7：11",
-      "error_span": "7：11",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "13：23",
-      "error_span": "13：23",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -253,6 +253,41 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q22.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "色の付いた段を小三角形で数える",
+      "rows": [
+        [
+          "全体",
+          "3 × 6² = 108個分"
+        ],
+        [
+          "中央の色付き",
+          "1 + 5 + 9 = 15個分"
+        ],
+        [
+          "左右の色付き",
+          "各3 + 7 + 11 = 21個分。色付き合計57個分"
+        ],
+        [
+          "白：色付き",
+          "(108 − 57)：57 = 51：57 = 17：19"
+        ]
+      ],
+      "caption": "頂点からの段は1、3、5、7、9、11個分",
+      "pinned_numbers": [
+        "正三角形3つ",
+        "辺を6等分",
+        "36個分ずつ"
+      ],
+      "progressive": true
     }
   ]
 }
