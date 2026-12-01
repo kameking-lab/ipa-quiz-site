@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。二つの項の論理和です。第一項は否定したエーとビーと否定したシーの論理積。第二項はエーと否定したビーとシーの論理積。",
+      "say": "正解は4番。残るのは、エーの否定とビーとシーの否定の積、またはエーとビーの否定とシーの積です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "左の大きな否定を展開すると、エーの否定とビーの積、またはビーの否定とシーの積です。右側もド、モルガンの法則で展開すると、エーとビーの否定の積、またはビーとシーの否定の積です。二つを掛けるとビーとビーの否定が共にある項は消えます。残るのは、エーの否定、ビー、シーの否定の積と、エー、ビーの否定、シーの積です。",
+      "say": "4番を求めるには式を囲う否定を内側に移します。掛け算の否定は、各部分を否定して足し算にします。左の括弧は、否定エーとビーの積、または否定ビーとシーの積です。右は、エーと否定ビーの積、またはビーと否定シーの積です。2組を掛けて、ビーと否定ビーを同時に含む積を消します。残る2項が4番の式です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "否定の上線がどの論理積にかかるかを確かめてから展開します。",
+      "say": "否定を内側へ動かすたびに、足し算と掛け算を入れ替えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "¬A・B・C＋A・¬B・¬C",
-      "error_span": "¬A・B・C＋A・¬B・¬C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "¬A・¬B・C＋A・¬B・¬C",
-      "error_span": "¬A・¬B・C＋A・¬B・¬C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A・¬B・¬C＋¬A・B・¬C",
-      "error_span": "A・¬B・¬C＋¬A・B・¬C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -209,9 +209,34 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "¬A・¬B・C＋A・B・¬C",
-      "error_span": "¬A・¬B・C＋A・B・¬C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g03-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "論理式の否定を展開する",
+      "rows": [
+        [
+          "左側",
+          "¬A・B ＋ ¬B・C"
+        ],
+        [
+          "右側",
+          "A・¬B ＋ B・¬C"
+        ],
+        [
+          "残る積",
+          "¬A・B・¬C ＋ A・¬B・C"
+        ]
+      ],
+      "caption": "Bと¬Bを含む項は0"
     }
   ]
 }

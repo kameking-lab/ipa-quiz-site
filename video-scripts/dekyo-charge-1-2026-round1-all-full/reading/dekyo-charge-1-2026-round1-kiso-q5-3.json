@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1掛ける10のマイナス3乗。",
+      "say": "正解は5番。10のマイナス3乗です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "この設問のパーセントエスイーエスは、1秒間の平均符号誤り率が10のマイナス3乗を超えた秒の割合です。",
+      "say": "5番は、回線がひどく乱れた秒を数えるときの基準です。この設問では、1秒ごとに送信した符号のうち何割を誤ったかを測ります。誤り率が0点001を超えた秒を数えます。数えた秒数を全稼働時間の秒数で割り、パーセントで示します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "誤りビット数そのものの割合を表すビーイーアールと区別します。",
+      "say": "誤った符号の総数ではなく、基準を超えた秒の数を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1×10⁻⁸",
-      "error_span": "1×10⁻⁸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1×10⁻⁶",
-      "error_span": "1×10⁻⁶",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1×10⁻⁵",
-      "error_span": "1×10⁻⁵",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1×10⁻⁴",
-      "error_span": "1×10⁻⁴",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -239,6 +239,27 @@
       "literal": "R",
       "meaning": "英字の名称",
       "reading": "アール"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g05-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "%SESで数える秒",
+      "rows": [
+        [
+          "1秒ごと",
+          "符号誤り率が10⁻³を超えたか確認"
+        ],
+        [
+          "%SES",
+          "該当する秒数 ÷ 稼働秒数 × 100"
+        ]
+      ],
+      "caption": "設問が定義する率は時間の割合"
     }
   ]
 }

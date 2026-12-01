@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ゼロデイ。",
+      "say": "正解は4番。修正がまだ利用できない弱点を狙うゼロデイ攻撃です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "修正プログラムが利用できる前の脆弱性を狙う攻撃がゼロデイ攻撃です。",
+      "say": "4番のゼロデイは、ソフトの弱点を直す更新がまだ使えない段階を指します。弱点そのものが未公表の場合も、公開済みで更新が出ていない場合もあります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディーオーエスは、サービスの利用を妨げる攻撃の分類です。設問は脆弱性が公表された時期や、対策の提供状態に着目しています。",
+      "say": "1番の標的型は相手を絞っていることを表します。更新が利用できるかどうかを表す名前ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "大量の通信を送り付けるディーオーエスや総当たりとは、攻撃の分類の観点が異なります。",
+      "say": "設問では攻撃される相手より、弱点への修正が提供された時期を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "標的型",
-      "error_span": "標的型",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "タイミング",
-      "error_span": "タイミング",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -206,8 +206,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＤｏＳ",
-      "error_span": "ＤｏＳ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -222,7 +222,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ブルートフォース",
-      "error_span": "ブルートフォース",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -242,6 +242,31 @@
       "literal": "S",
       "meaning": "英字の名称",
       "reading": "エス"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g08-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "脆弱性の公表と修正の時期",
+      "rows": [
+        [
+          "脆弱性",
+          "ソフトウェアにあるセキュリティ上の弱点"
+        ],
+        [
+          "ゼロデイ",
+          "弱点への修正が利用できない段階で悪用が発生"
+        ],
+        [
+          "標的型",
+          "狙う相手を絞った攻撃"
+        ]
+      ],
+      "caption": "脆弱性が知られることと、更新が配布されることは別"
     }
   ]
 }

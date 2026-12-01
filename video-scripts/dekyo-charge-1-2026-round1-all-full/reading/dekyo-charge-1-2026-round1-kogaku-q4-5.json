@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。代表グループ内の内線がおおむね均等に利用されるように内線を選択する。",
+      "say": "正解は4番。特定の内線に偏らないよう、順に選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ラウンドロビンは内線を順次選択し、特定の内線だけに着信が偏らないようにする方式です。",
+      "say": "4番のラウンドロビンは、同じ代表番号に来る電話を内線の順番に振り分けます。たとえば空きがあれば、前の着信の次の内線から選び、最後の次は先頭に戻ります。利用がほぼ均等になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。いつも優先順位の最も高い空き内線を選ぶと、着信が特定の内線に偏りやすくなります。",
+      "say": "5番は常に優先順位の高い内線から探します。高い順位の内線が空いていれば毎回そこに偏ります。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "常に最優先の空き内線を選ぶ方式とは異なります。",
+      "say": "次に探す場所が順送りされるか、毎回同じ優先順位で探すかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "代表グループ内の内線番号をダイヤルして呼び出す。",
-      "error_span": "代表グループ内の内線番号をダイヤルして呼び出す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "代表グループ内の全ての内線を選択して一斉に呼び出す。",
-      "error_span": "代表グループ内の全ての内線を選択して一斉に呼び出す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -206,7 +206,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "代表グループ内のあらかじめ設定した内線を直接呼び出す。",
-      "error_span": "代表グループ内のあらかじめ設定した内線を直接呼び出す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -222,8 +222,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "代表グループ内の内線に優先順位を設け、常に優先順位が高い空いている内線を選択する。",
-      "error_span": "代表グループ内の内線に優先順位を設け、常に優先順位が高い空いている内線を選択する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     }
   ],
@@ -242,6 +242,27 @@
       "literal": "X",
       "meaning": "英字の名称",
       "reading": "エックス"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g09-p5-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "代表着信を内線へ振り分ける",
+      "rows": [
+        [
+          "ラウンドロビン",
+          "前回から順に回し、利用が偏りにくい"
+        ],
+        [
+          "固定の優先順位",
+          "毎回順位の高い空き内線を選ぶ"
+        ]
+      ],
+      "caption": "全内線を同時に鳴らす方式とも異なる"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。メッセージ種別。",
+      "say": "正解は5番。共通部分の3つ目はメッセージ種別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "レイヤ3メッセージの共通部は、プロトコル識別子、呼番号、メッセージ種別から構成されます。",
+      "say": "5番のメッセージ種別は、接続の要求や切断など、何を行う情報かを示します。レイヤ3の共通部には、どの通信手順か、どの呼か、何をするかが入ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。サブアドレス情報は、共通部の三要素ではなく、個別の情報要素です。",
+      "say": "1番のサブアドレスは、相手の内部で宛先を特定する情報です。共通部の3要素ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。チャネル識別子も個別の情報要素の一つです。",
+      "say": "2番のチャネル識別子は、どの通信チャネルを使うかの個別情報です。",
       "transform_codes": [
         "format",
         "label",
@@ -191,7 +191,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "チャネル識別子やサブアドレスは個別の情報要素です。",
+      "say": "すべてのメッセージに共通して、手順、呼、動作の3つを示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,23 +203,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "サブアドレス情報",
-      "error_span": "サブアドレス情報",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "チャネル識別子",
-      "error_span": "チャネル識別子",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "情報転送属性",
-      "error_span": "情報転送属性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -227,7 +227,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "送信元アドレス",
-      "error_span": "送信元アドレス",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -260,6 +260,31 @@
       "literal": "N",
       "meaning": "英字の名称",
       "reading": "エヌ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g07-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "レイヤ3メッセージの共通部",
+      "rows": [
+        [
+          "プロトコル識別子",
+          "どの通信手順か"
+        ],
+        [
+          "呼番号",
+          "どの呼び出しか"
+        ],
+        [
+          "メッセージ種別",
+          "接続要求など、何を行うか"
+        ]
+      ],
+      "caption": "サブアドレスやチャネル識別子は個別の情報要素"
     }
   ]
 }

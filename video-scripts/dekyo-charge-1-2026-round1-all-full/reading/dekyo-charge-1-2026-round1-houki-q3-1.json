@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。専用通信回線設備等端末とは、端末設備であって、専ら専用通信回線設備に接続されるものをいう。",
+      "say": "正解は4番。専用通信回線設備だけに接続するとした点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番が誤りです。専用通信回線設備等端末の接続先の定義を、専用通信回線設備だけに限定している点が不適切です。",
+      "say": "4番の専用通信回線設備等端末には、専用通信回線設備につながる端末と、デジタルデータ伝送用設備につながる端末が入ります。専ら専用通信回線設備に接続されるもの、という説明では、後者が抜けます。3番の固定電話端末も、どの設備につなぐかで決まります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "名称中の、等、にも注意します。",
+      "say": "用語に、などを表す等がある場合は、定義が含める設備を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "電話用設備とは、電気通信事業の用に供する電気通信回線設備であって、主として音声の伝送交換を目的とする電気通信役務の用に供するものをいう。",
-      "error_span": "電話用設備とは、電気通信事業の用に供する電気通信回線設備であって、主として音声の伝送交換を目的とする電気通信役務の用に供するものをいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "インターネットプロトコル移動電話用設備とは、移動電話用設備(電気通信番号規則別表に掲げる音声伝送携帯電話番号を使用して提供する音声伝送役務の用に供するものに限る。)であって、端末設備又は自営電気通信設備との接続においてインターネットプロトコルを使用するものをいう。",
-      "error_span": "インターネットプロトコル移動電話用設備とは、移動電話用設備(電気通信番号規則別表に掲げる音声伝送携帯電話番号を使用して提供する音声伝送役務の用に供するものに限る。)であって、端末設備又は自営電気通信設備との接続においてインターネットプロトコルを使用するものをいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "固定電話端末とは、端末設備であって、固定電話用設備に接続されるものをいう。",
-      "error_span": "固定電話端末とは、端末設備であって、固定電話用設備に接続されるものをいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "専用通信回線設備等端末とは、端末設備であって、専ら専用通信回線設備に接続されるものをいう。",
-      "error_span": null,
+      "error_span": "専ら専用通信回線設備に接続される",
       "reason_mode": "detailed",
       "covered_by": "reason"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "選択信号とは、主として相手の端末設備を指定するために使用する信号をいう。",
-      "error_span": "選択信号とは、主として相手の端末設備を指定するために使用する信号をいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -231,6 +231,27 @@
       "literal": "④",
       "meaning": "丸で囲まれた番号",
       "reading": "4番"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g13-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "専用通信回線設備等端末の接続先",
+      "rows": [
+        [
+          "接続先1",
+          "専用通信回線設備"
+        ],
+        [
+          "接続先2",
+          "デジタルデータ伝送用設備"
+        ]
+      ],
+      "caption": "規則の定義は接続先のどちらも含む"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電流。",
+      "say": "正解は1番。電力線に流れる電流です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電磁誘導は電力線に流れる電流が作る磁界によって生じます。",
+      "say": "1番の電流の周りには磁界ができます。交流で磁界が変化すると、近くの通信線に電圧が生じます。この影響を電磁誘導といいます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電圧による電界の影響は、静電誘導として区別します。",
+      "say": "2番の電圧は、近くに電界を作ります。電界を通じて影響する場合は静電誘導です。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "静電誘導を生じさせる電界、電圧との違いを押さえます。",
+      "say": "磁界による誘導では電流、電界による誘導では電圧に目を向けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,15 +198,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "電圧",
-      "error_span": "電圧",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "インダクタンス",
-      "error_span": "インダクタンス",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -214,7 +214,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "抵抗",
-      "error_span": "抵抗",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -222,9 +222,30 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "線径",
-      "error_span": "線径",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g04-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "電力線から通信線への誘導",
+      "rows": [
+        [
+          "電磁誘導",
+          "電流が作る磁界の変化による"
+        ],
+        [
+          "静電誘導",
+          "電圧による電界が関係する"
+        ]
+      ],
+      "caption": "電流と電圧が生む作用を区別"
     }
   ]
 }

@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。検査。",
+      "say": "正解は4番。原則、回線を提供する事業者の検査を受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適合表示端末機器などの例外を除き、接続後に必要なのは電気通信事業者による検査です。",
+      "say": "4番の検査で、接続が定められた技術基準に合うかを確認します。適合表示端末機器などの例外を除き、設備の接続や変更の後に検査を受け、適合と認められてから使います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。事業の登録と、利用者が端末設備を接続した後に受ける検査は別の手続です。",
+      "say": "1番の登録は事業を始める人の手続に出てくる言葉です。この設問で問うのは、接続の状態を確認する検査です。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "接続が技術基準に適合することを確認した後に使用します。",
+      "say": "誰が確認し、いつ使えるようになるかを確認しましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,15 +202,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "登録",
-      "error_span": "登録",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "審査",
-      "error_span": "審査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "承諾",
-      "error_span": "承諾",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -234,9 +234,34 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "認可",
-      "error_span": "認可",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g11-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "端末設備を接続・変更した後の流れ",
+      "rows": [
+        [
+          "原則",
+          "回線を提供する事業者の検査を受ける"
+        ],
+        [
+          "使用開始",
+          "技術基準への適合が認められてから"
+        ],
+        [
+          "例外",
+          "適合表示端末機器など"
+        ]
+      ],
+      "caption": "事業の登録とは別の手続"
     }
   ]
 }

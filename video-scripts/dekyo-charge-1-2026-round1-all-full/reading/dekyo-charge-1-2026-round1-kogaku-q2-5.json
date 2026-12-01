@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーのみ正しい。",
+      "say": "正解は1番。フレームを24個集めるというエーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーのみ正しい記述です。1点5エムビーアイティースラッシュエス方式のマルチフレームは193ビットのフレーム24個で構成されます。",
+      "say": "1番のエーでは、193ビットのフレームを24個まとめて1つのマルチフレームにします。ビーはマルチフレームの先頭を合わせるための信号を、ディーチャネルのビットで作るとしています。同期用の決まったパターンには、各フレームの同期などに使うビットが関係します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ビーは同期パターンに使うビットの名称が誤っています。",
+      "say": "1フレームの長さ、まとまりの個数、同期信号を組み立てるビットを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂのみ正しい",
-      "error_span": "Ｂのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しい",
-      "error_span": "ＡもＢも正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しくない",
-      "error_span": "ＡもＢも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -254,6 +254,31 @@
       "literal": "s",
       "meaning": "英字の名称",
       "reading": "エス"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g07-p5-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "1.5 Mbit/s方式のマルチフレーム",
+      "rows": [
+        [
+          "基本単位",
+          "193ビットのフレーム"
+        ],
+        [
+          "まとめる数",
+          "24フレームで1マルチフレーム"
+        ],
+        [
+          "同期パターン",
+          "Dチャネルビットから作るわけではない"
+        ]
+      ],
+      "caption": "Aは正しく、Bの説明は同期に使うビットが違う"
     }
   ]
 }

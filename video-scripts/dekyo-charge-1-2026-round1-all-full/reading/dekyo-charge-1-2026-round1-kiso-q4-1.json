@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。60。",
+      "say": "正解は5番。遠端漏話減衰量は60デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "40デシベルの増幅で電圧は100倍、変成器で3スラッシュ5倍です。漏話先の電圧は15割る100掛ける5スラッシュ3イコール0点25ミリボルト。",
+      "say": "5番を出すには、電圧計の15ミリボルトから逆にたどります。変成器の巻数比は5対3なので、入力側の電圧は15かける5割る3で25ミリボルトです。増幅器は40デシベル、つまり電圧100倍です。その前は0点25ミリボルトです。回線1への入力250を0点25で割ると1000倍の差です。電圧比が10倍ごとに20デシベルなので、60デシベルです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "入力250ミリボルトとの比1000から20エルオージー10、イチ、ゼロ、ゼロ、ゼロ、イコール60デシベルです。",
+      "say": "測った15ミリボルトには増幅と変成が入っています。両方を戻して漏話による減少を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２０",
-      "error_span": "２０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３０",
-      "error_span": "３０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "４０",
-      "error_span": "４０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５０",
-      "error_span": "５０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -304,6 +304,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g04-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "遠端漏話の電圧を逆にたどる",
+      "rows": [
+        [
+          "変成器の入力",
+          "15 mV × 5/3 = 25 mV"
+        ],
+        [
+          "増幅器の入力",
+          "25 mV ÷ 100 = 0.25 mV"
+        ],
+        [
+          "漏話減衰量",
+          "250/0.25 = 1,000倍 → 60 dB"
+        ]
+      ],
+      "caption": "各部で整合し、電圧の比が10倍で20 dB",
+      "pinned_numbers": [
+        "250 mV",
+        "15 mV",
+        "40 dB",
+        "5：3"
+      ],
+      "progressive": true
     }
   ]
 }

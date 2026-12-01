@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6。",
+      "say": "正解は3番。右の抵抗に流れる電流は6アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "抵抗アール添字1とアール添字2の並列合成は、5掛ける20を5足す20で割って4オームです。上側の電位をブイとします。46引くブイを4で割った電流と、38引くブイを4で割った電流を足すと、ブイを5で割った値です。これを解くとブイは30ボルトで、30を5で割って6アンペアです。",
+      "say": "3番の6アンペアを求めます。左は46ボルトで、5オームと20オームが並列です。中央は38ボルトと4オーム、右は5オームです。左の並列抵抗は5かける20を、5たす20で割って4オームです。下を0ボルト、上をブイとします。左と中央から上の点へ来る電流は、それぞれ46と38からブイを引いて4で割ります。2つの合計は、右へ流れるブイ割る5です。この式を解くとブイは30です。30割る5なので6アンペアです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "共通点へ入る電流の合計は、そこから出る電流と等しくなります。",
+      "say": "接続点に流れ込む電流を足し、流れ出る電流と等しいと置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２",
-      "error_span": "２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "４",
-      "error_span": "４",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "８",
-      "error_span": "８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "１０",
-      "error_span": "１０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -242,6 +242,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g01-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "3本の枝がつながる点の電圧",
+      "rows": [
+        [
+          "左枝の合成抵抗",
+          "(5 × 20) ÷ (5 + 20) = 4 Ω"
+        ],
+        [
+          "接続点で電流がつり合う",
+          "(46 − V)/4 + (38 − V)/4 = V/5"
+        ],
+        [
+          "右枝の電流",
+          "V = 30 V → 30/5 = 6 A"
+        ]
+      ],
+      "caption": "下の接続点を0 Vとする",
+      "pinned_numbers": [
+        "46 V",
+        "38 V",
+        "5 Ω",
+        "20 Ω",
+        "4 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

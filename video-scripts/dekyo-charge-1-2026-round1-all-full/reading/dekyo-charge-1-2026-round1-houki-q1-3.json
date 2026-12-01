@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。適切に配慮。",
+      "say": "正解は5番。重要通信に適切に配慮していない場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "重要通信について適切に配慮していない場合が、この業務改善命令の規定に対応します。",
+      "say": "5番の適切な配慮は、災害時などの重要な連絡が通るように扱うことです。配慮が不十分なら、総務大臣は利用者や公共の利益のために必要な範囲で、業務の改善を命じられます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。技術基準への適合は別の要件です。ここでの命令は重要通信に対する配慮に関するものです。",
+      "say": "3番の技術基準への適合は別の要件です。ここで確認するのは、重要通信をどのように扱っているかです。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "技術基準への適合や届出の有無を問う文章ではありません。",
+      "say": "改善命令は、何が不足した場合かと、命令できる範囲を組にして読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "管理規程を遵守",
-      "error_span": "管理規程を遵守",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -210,7 +210,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "安全を確保",
-      "error_span": "安全を確保",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -218,15 +218,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "技術基準に適合",
-      "error_span": "技術基準に適合",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "総務大臣へ届出",
-      "error_span": "総務大臣へ届出",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -237,6 +237,31 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g11-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "重要通信に関する業務改善命令",
+      "rows": [
+        [
+          "条件",
+          "事業者が重要通信に適切に配慮していない"
+        ],
+        [
+          "権限",
+          "総務大臣が業務方法の改善などを命じる"
+        ],
+        [
+          "範囲",
+          "利用者または公共の利益の確保に必要な限度"
+        ]
+      ],
+      "caption": "設問では重要通信への配慮が不足"
     }
   ]
 }

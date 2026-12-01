@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ブイ分のエヌ。",
+      "say": "正解は4番。エヌをブイで割った秒数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1標本をエヌビットで符号化して毎秒ブイビット送るので、標本化周波数はブイスラッシュエヌです。",
+      "say": "4番を出す条件は、取った音の値1個がエヌビットで、1秒にブイビット送れることです。1秒に送れる値の個数は、ブイをエヌで割ります。知りたいのは1個を送るのに何秒かなので、その逆数を取り、エヌをブイで割ります。1番のブイ割るエヌは、時間ではなく1秒当たりの個数です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "標本化間隔はその逆数のエヌスラッシュブイ秒となります。",
+      "say": "1秒当たりの個数から、1個当たりの秒数へ直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "V/n",
-      "error_span": "V/n",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1/(nV)",
-      "error_span": "1/(nV)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "V/(2n)",
-      "error_span": "V/(2n)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -209,7 +209,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2n/V",
-      "error_span": "2n/V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -244,6 +244,32 @@
       "literal": "/",
       "meaning": "記号の文脈上の読み",
       "reading": "スラッシュ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g05-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "サンプリング間隔を単位で確認",
+      "rows": [
+        [
+          "標本化周波数",
+          "V bit/s ÷ n bit/標本 = V/n 標本/s"
+        ],
+        [
+          "サンプリング間隔",
+          "1 ÷ (V/n) = n/V 秒"
+        ]
+      ],
+      "caption": "周波数と間隔は逆数の関係",
+      "pinned_numbers": [
+        "n bit/標本",
+        "V bit/s"
+      ],
+      "progressive": true
     }
   ]
 }

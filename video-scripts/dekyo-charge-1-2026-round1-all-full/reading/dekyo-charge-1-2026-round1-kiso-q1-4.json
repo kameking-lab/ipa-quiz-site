@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。皮相電力。",
+      "say": "正解は5番。力率は有効電力を皮相電力で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "力率は有効電力ピーと皮相電力エスの比ピースラッシュエスです。",
+      "say": "5番の皮相電力は、交流の電圧と電流を、どちらも実効値で掛けたものです。実効値は、直流に相当する大きさです。そのうち実際に仕事や熱に使われる有効電力の割合が力率です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。実効電流だけでは電力を表せません。電圧実効値を掛けると皮相電力になります。",
+      "say": "1番の実効電流だけでは、電力の大きさを求められません。電圧も掛けます。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。無効電力は、電源と負荷の間で往復する成分を表します。",
+      "say": "2番の無効電力は、電源と機器の間でエネルギーを行き来させる成分です。割り算の分母は皮相電力です。",
       "transform_codes": [
         "format",
         "label",
@@ -191,7 +191,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "皮相電力は交流の電圧実効値と電流実効値の積で表されます。",
+      "say": "見かけの電力のうち、実際の仕事に使われる割合を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,23 +203,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "実効電流",
-      "error_span": "実効電流",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "無効電力",
-      "error_span": "無効電力",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "最大電力",
-      "error_span": "最大電力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -227,7 +227,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "実効電圧",
-      "error_span": "実効電圧",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -255,6 +255,31 @@
       "literal": "/",
       "meaning": "記号の文脈上の読み",
       "reading": "スラッシュ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g01-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "力率を求める電力の区別",
+      "rows": [
+        [
+          "皮相電力",
+          "電圧実効値 × 電流実効値"
+        ],
+        [
+          "有効電力",
+          "実際に消費され、仕事や熱などになる"
+        ],
+        [
+          "力率",
+          "有効電力 ÷ 皮相電力"
+        ]
+      ],
+      "caption": "同じ有効電力なら力率が低いほど大きな皮相電力が必要"
     }
   ]
 }

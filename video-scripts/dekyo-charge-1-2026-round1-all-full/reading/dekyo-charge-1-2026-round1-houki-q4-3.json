@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。50オーム以上1、700オーム以下。",
+      "say": "正解は2番。端末と線路を合わせて50オーム以上、1700オーム以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "端末と線路の直流抵抗値の和が50オーム以上1700オーム以下なら、設問の端末単独の抵抗範囲の例外になります。",
+      "say": "2番の範囲は、回路を閉じた状態で端末と線路を合わせた値に使います。端末だけでは20から120ミリアンペアで測り、50から300オームが原則です。ただし端末と交換設備までの線路の抵抗を足して、50から1700オームならこの限りではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "端末の値と合計値を取り違えないことが要点です。",
+      "say": "300オームという上限が端末だけの値で、1700オームが合計の上限です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３０オーム以上１,５００オーム以下",
-      "error_span": "３０オーム以上１,５００オーム以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -216,7 +216,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "７０オーム以上１,９００オーム以下",
-      "error_span": "７０オーム以上１,９００オーム以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -224,7 +224,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１００オーム以上２,０００オーム以下",
-      "error_span": "１００オーム以上２,０００オーム以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -232,7 +232,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "１２０オーム以上２,２００オーム以下",
-      "error_span": "１２０オーム以上２,２００オーム以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -242,6 +242,27 @@
       "literal": "Ω",
       "meaning": "記号の文脈上の読み",
       "reading": "オーム"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g14-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "アナログ電話端末の直流抵抗",
+      "rows": [
+        [
+          "端末単独の原則",
+          "20〜120 mAで測定し、50〜300 Ω"
+        ],
+        [
+          "端末と線路の合計の例外",
+          "50 Ω以上1,700 Ω以下なら端末単独の範囲の例外"
+        ]
+      ],
+      "caption": "直流回路を閉じた状態"
     }
   ]
 }

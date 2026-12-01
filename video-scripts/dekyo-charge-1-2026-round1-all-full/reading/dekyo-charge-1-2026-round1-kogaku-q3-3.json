@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0点25。",
+      "say": "正解は2番。呼損率は0点25です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "運ばれた呼量は25掛ける0点6イコール15アーランです。",
+      "say": "2番を求めます。回線25本に20アーランの呼量が来て、平均使用率は60パーセントです。1アーランは回線1本をずっと使う量です。実際に運べた量は25かける0点6で15です。来た20との差は5なので、5を20で割ると0点25です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "加わった20アーランのうち失われた量は5なので、呼損率は5割る20イコール0点25です。",
+      "say": "失われた量を、実際に運べた量ではなく、申し込まれた呼量で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "０.１５",
-      "error_span": "０.１５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "０.４８",
-      "error_span": "０.４８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "０.５２",
-      "error_span": "０.５２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -209,7 +209,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "０.７５",
-      "error_span": "０.７５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -234,6 +234,37 @@
       "literal": "÷",
       "meaning": "記号の文脈上の読み",
       "reading": "割る"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g08-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "交換線群で失われた呼の割合",
+      "rows": [
+        [
+          "運んだ呼量",
+          "25回線 × 0.60 = 15 Erl"
+        ],
+        [
+          "失われた呼量",
+          "20 − 15 = 5 Erl"
+        ],
+        [
+          "呼損率",
+          "5 ÷ 20 = 0.25"
+        ]
+      ],
+      "caption": "1 Erlは回線1本を継続して使う呼量",
+      "pinned_numbers": [
+        "25回線",
+        "20 Erl",
+        "60%"
+      ],
+      "progressive": true
     }
   ]
 }

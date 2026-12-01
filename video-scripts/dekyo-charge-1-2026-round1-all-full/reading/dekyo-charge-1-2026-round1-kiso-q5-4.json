@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーもビーも正しい。",
+      "say": "正解は3番。エーもビーも正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーもビーも正しい記述です。",
+      "say": "3番のエーは、受信した信号の時刻を取り出す回路の揺れについてです。時刻を示すパルスがずれると、信号を読む時刻も揺れます。これがジッタです。ビーは信号を送れる周波数の幅が足りない場合です。1つ前の信号の形が隣の符号まで重なり、誤読の原因になります。これが符号間干渉です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "タイミングパルスの位相変動はジッタを生み、伝送帯域の不足は隣接する符号の波形を重ねて符号間干渉を起こします。",
+      "say": "再生中継でも、読む時刻が揺れる場合と、隣の信号が重なる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａのみ正しい",
-      "error_span": "Ａのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂのみ正しい",
-      "error_span": "Ｂのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しくない",
-      "error_span": "ＡもＢも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -199,6 +199,27 @@
       "literal": "B",
       "meaning": "英字の名称",
       "reading": "ビー"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g05-p4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "デジタル中継の誤りの原因",
+      "rows": [
+        [
+          "A ジッタ",
+          "受信のタイミングを示すパルスの位置が揺れる"
+        ],
+        [
+          "B 符号間干渉",
+          "帯域不足などで隣の符号の波形が重なる"
+        ]
+      ],
+      "caption": "A・Bとも正しい"
     }
   ]
 }

@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。250。",
+      "say": "正解は3番。使用電圧250ボルト以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "2エムオーム以上の絶縁抵抗を求める区分で、空欄に入る使用電圧は300ボルトです。",
+      "say": "3番の250ボルトは、2メガオーム以上の絶縁抵抗が必要となる区分の上限です。絶縁抵抗は、本来電気を通さない部分に電気が漏れにくいかを示します。電源回路と機器の外側、電源回路と事業者の設備の間で求められます。300ボルトとする4番はこの区分の上限を超えています。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "電源回路と筐体、電源回路と事業用電気通信設備との間が対象です。",
+      "say": "使用電圧250ボルトちょうどは、絶縁抵抗が2メガオーム以上の区分に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１５０",
-      "error_span": "１５０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -197,7 +197,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２００",
-      "error_span": "２００",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３００",
-      "error_span": "３００",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "６００",
-      "error_span": "６００",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -241,6 +241,37 @@
       "literal": "Ω",
       "meaning": "記号の文脈上の読み",
       "reading": "オーム"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g13-p3-1.png"
+  ],
+  "evidence": [
+    {
+      "claim": "端末設備の使用電圧250 V以下の場合の絶縁抵抗は2 MΩ以上。",
+      "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "端末設備の電源回路の絶縁",
+      "rows": [
+        [
+          "使用電圧",
+          "250 V以下"
+        ],
+        [
+          "絶縁抵抗",
+          "2 MΩ以上"
+        ],
+        [
+          "確認箇所",
+          "電源回路と筐体の間、電源回路と事業用設備の間"
+        ]
+      ],
+      "caption": "端末設備等規則第6条"
     }
   ]
 }

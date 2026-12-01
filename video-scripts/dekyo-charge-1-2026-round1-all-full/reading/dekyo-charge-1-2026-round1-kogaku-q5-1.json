@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番。最後のジャックを終端するというビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーのみ正しい記述です。バスの末端には終端抵抗を置き、信号の反射を抑えます。",
+      "say": "2番のビーは、バス配線の最後に終端抵抗を入れる説明です。信号が線の端から跳ね返るのを抑えます。エーは送信側の2本の向きが合っているかを、静電容量で調べるとしています。静電容量だけでは、2本を取り違えていないかを判別できません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "静電容量の測定だけで送信線の極性を判定するというエーは不適切です。",
+      "say": "配線を試すときは、極性の確認と、信号の反射を防ぐ終端を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａのみ正しい",
-      "error_span": "Ａのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しい",
-      "error_span": "ＡもＢも正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しくない",
-      "error_span": "ＡもＢも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -234,6 +234,27 @@
       "literal": "/",
       "meaning": "記号の文脈上の読み",
       "reading": "スラッシュ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g10-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ISDNバス配線の検査",
+      "rows": [
+        [
+          "極性",
+          "送信線TAとTBが取り違えられていないか"
+        ],
+        [
+          "終端",
+          "最終端のジャックに終端抵抗を入れて反射を抑える"
+        ]
+      ],
+      "caption": "静電容量測定による極性確認を述べたAは誤り"
     }
   ]
 }

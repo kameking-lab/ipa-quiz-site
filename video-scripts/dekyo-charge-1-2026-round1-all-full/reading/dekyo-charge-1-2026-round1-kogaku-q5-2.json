@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーもビーも正しい。",
+      "say": "正解は3番。端子3から6は給電にも信号にも使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーもビーも正しい記述です。",
+      "say": "3番のエーは、ファントム給電に端子3から6の4つを使う説明です。ファントム給電は信号を通す線を利用して電源を届けます。ビーでは、その4つを送信側と受信側の2本ずつの組に使います。両方とも同じ端子を指すので正しいです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "3から6番の4端子で送受信の2対を構成し、その対を利用してファントムモードの給電も行います。",
+      "say": "同じ4本を使いながら、通信信号と給電の両方を通します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａのみ正しい",
-      "error_span": "Ａのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂのみ正しい",
-      "error_span": "Ｂのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しくない",
-      "error_span": "ＡもＢも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -249,6 +249,27 @@
       "literal": "〜",
       "meaning": "記号の文脈上の読み",
       "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g10-p2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ISDN基本インタフェースの8端子",
+      "rows": [
+        [
+          "A ファントム給電",
+          "端子3〜6の4端子を使用"
+        ],
+        [
+          "B 送信線・受信線",
+          "同じ端子3〜6で各1対"
+        ]
+      ],
+      "caption": "給電と通信で端子を共有する"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ラムダとダブリューの積。",
+      "say": "正解は1番。ラムダとダブリューを掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リトルの公式は平均個数エルイコール到着率ラムダばつ平均滞在時間ダブリューです。",
+      "say": "1番の式では、呼の到着率がラムダで、平均待ち時間がダブリューです。回線が空くまで待ち、待てる呼の数に上限はありません。たとえば1分に2件の呼が来て、平均3分待つなら、2かける3で平均6件が待ちます。到着率の時間単位と待ち時間の時間単位を合わせます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "待ち行列に適用すると平均待ち呼数イコール呼の生起率ばつ平均待ち時間となります。",
+      "say": "単位時間の到着数に、どれだけの時間待つかを掛けると、列にいる平均数になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "√(λW)",
-      "error_span": "√(λW)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "λ/W",
-      "error_span": "λ/W",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "W/λ",
-      "error_span": "W/λ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -209,7 +209,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1/(λW)",
-      "error_span": "1/(λW)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -239,6 +239,37 @@
       "literal": "×",
       "meaning": "真偽・盤面の印",
       "reading": "ばつ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g08-p2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "平均待ち呼数を求めるリトルの公式",
+      "rows": [
+        [
+          "条件",
+          "呼は接続まで待つ。待ち呼数の上限なし"
+        ],
+        [
+          "式",
+          "L = λ × W"
+        ],
+        [
+          "例",
+          "2件/分 × 3分 = 6件"
+        ]
+      ],
+      "caption": "到着率と待ち時間の時間単位をそろえる",
+      "pinned_numbers": [
+        "λ：到着率",
+        "W：平均待ち時間",
+        "L：平均待ち呼数"
+      ],
+      "progressive": true
     }
   ]
 }

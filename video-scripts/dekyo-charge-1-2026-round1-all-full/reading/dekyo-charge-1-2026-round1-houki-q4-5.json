@@ -182,7 +182,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。平均レベルでマイナス3。",
+      "say": "正解は3番。平均レベルでマイナス3デシベルミリワット以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アナログ信号に変換した送出電力の上限は、平均レベルでマイナス3ディービーエムです。",
+      "say": "3番は通話以外でデジタル端末とアナログ電話端末が通信する場合の上限です。両設備の境目でデジタル信号をアナログに変えます。そこで送り出す電力を平均レベルで測り、マイナス3デシベルミリワット以下とします。6番は同じ数値でも、最大レベルに対する上限という点が違います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平均か最大かという評価方法と、数値の双方を対応させます。",
+      "say": "送出電力を測る位置、平均か最大か、数値の3つをそろえて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "平均レベルでマイナス８",
-      "error_span": "平均レベルでマイナス８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -225,7 +225,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "平均レベルでマイナス５",
-      "error_span": "平均レベルでマイナス５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -241,7 +241,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "最大レベルでマイナス８",
-      "error_span": "最大レベルでマイナス８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -249,7 +249,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "最大レベルでマイナス５",
-      "error_span": "最大レベルでマイナス５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -257,7 +257,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "最大レベルでマイナス３",
-      "error_span": "最大レベルでマイナス３",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -277,6 +277,31 @@
       "literal": "m",
       "meaning": "英字の名称",
       "reading": "エム"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g14-p5-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "デジタル信号をアナログに変えた後の送出電力",
+      "rows": [
+        [
+          "適用",
+          "デジタル端末とアナログ電話端末の通信で通話に使わない場合"
+        ],
+        [
+          "測定場所",
+          "総合デジタル通信用設備とアナログ電話用設備の接続点"
+        ],
+        [
+          "限度",
+          "平均レベルで −3 dBm以下"
+        ]
+      ],
+      "caption": "最大レベルではなく平均値の条件"
     }
   ]
 }

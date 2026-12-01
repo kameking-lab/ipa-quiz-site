@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1点0。",
+      "say": "正解は3番。誤差の範囲はプラスマイナス1点0ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "読取値による成分は50点0掛ける0点008イコール0点4ボルト、桁数による成分は6掛ける0点1イコール0点6ボルトです。",
+      "say": "3番は割合で決まる誤差と、最下位の桁で決まる誤差を足します。読取値は50点0ボルトで、その0点8パーセントは0点4ボルトです。最下位の1目盛りは0点1ボルトです。6目盛りで0点6ボルト。合わせて1点0ボルトです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "両者を加えて測定誤差はプラスマイナス1点0ボルトです。",
+      "say": "割合は100ボルトの測定レンジではなく、50点0ボルトの読取値に掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "０.２",
-      "error_span": "０.２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "０.６",
-      "error_span": "０.６",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１.４",
-      "error_span": "１.４",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -209,7 +209,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "１.８",
-      "error_span": "１.８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -259,6 +259,38 @@
       "literal": "±",
       "meaning": "記号の文脈上の読み",
       "reading": "プラスマイナス"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g09-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "デジタルテスタの誤差を足す",
+      "rows": [
+        [
+          "読取値に対する成分",
+          "50.0 V × 0.008 = 0.4 V"
+        ],
+        [
+          "最下位桁に対する成分",
+          "6 × 0.1 V = 0.6 V"
+        ],
+        [
+          "合計",
+          "0.4 + 0.6 = 1.0 V → ±1.0 V"
+        ]
+      ],
+      "caption": "0.8%を掛ける対象は実際の読取値",
+      "pinned_numbers": [
+        "50.0 V",
+        "0.8%",
+        "6桁分",
+        "0.1 V/桁"
+      ],
+      "progressive": true
     }
   ]
 }

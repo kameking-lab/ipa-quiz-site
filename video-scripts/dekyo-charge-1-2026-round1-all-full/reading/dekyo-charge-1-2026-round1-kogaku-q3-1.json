@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しい。",
+      "say": "正解は2番。完了呼を述べたビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビーのみ正しい記述です。待時式で全塞がりに遭遇する確率は待ちの発生に関わる量です。",
+      "say": "2番のビーは、呼び出しに相手が応答したかで完了を判断します。番号が間違っていても、相手が応答すれば完了呼です。エーは回線がすべて使用中なら待つ方式なのに、すぐつながらない確率を呼損率としています。呼損はつなげず失われた呼です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "着信者が応答したかどうかと、発信者が意図した相手かどうかを分けて考えます。",
+      "say": "ただ待つ場合と、つなげず呼び出しが失われる場合を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａのみ正しい",
-      "error_span": "Ａのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しい",
-      "error_span": "ＡもＢも正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＡもＢも正しくない",
-      "error_span": "ＡもＢも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -199,6 +199,31 @@
       "literal": "B",
       "meaning": "英字の名称",
       "reading": "ビー"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g08-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "呼び出しをどう数えるか",
+      "rows": [
+        [
+          "待時式で全回線が使用中",
+          "接続まで待つ。待ちが生じる確率と呼損率は別"
+        ],
+        [
+          "完了呼",
+          "着信者が応答した呼。誤ダイヤルでも応答すれば完了"
+        ],
+        [
+          "不完了呼",
+          "中継線が使用中などで着信者の応答に至らない"
+        ]
+      ],
+      "caption": "Aのみ誤り"
     }
   ]
 }

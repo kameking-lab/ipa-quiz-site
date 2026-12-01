@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。13。",
+      "say": "正解は2番。全電流は13アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "コイルとコンデンサの電流成分は逆向きなので、16から4を引き12アンペアです。この成分と抵抗の5アンペアの成分は直交します。5の二乗と12の二乗を足し、平方根を取ると13アンペアです。",
+      "say": "2番の13アンペアは、位相を考えて求めます。抵抗は5アンペア、コイルは16アンペア、コンデンサは4アンペアです。コイルとコンデンサでは、電流が増減するタイミングが反対なので差は12です。この成分の向きは、抵抗の5アンペアと直角です。直角三角形の辺と考え、5の2乗と12の2乗を足します。169の平方根は13です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "位相の異なる成分は、電流の大きさだけを足しません。",
+      "say": "交流では増減のタイミングが違う電流を、そのまま足しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１１",
-      "error_span": "１１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１５",
-      "error_span": "１５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１７",
-      "error_span": "１７",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "１９",
-      "error_span": "１９",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -242,6 +242,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g01-p2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "交流並列回路の電流",
+      "rows": [
+        [
+          "コイルとコンデンサ",
+          "16 − 4 = 12 A"
+        ],
+        [
+          "抵抗と残った成分",
+          "5 Aと12 Aは直交"
+        ],
+        [
+          "合成",
+          "√(5² + 12²) = 13 A"
+        ]
+      ],
+      "caption": "流れるタイミングの違いを矢印の向きで表す",
+      "pinned_numbers": [
+        "5 A",
+        "16 A",
+        "4 A"
+      ],
+      "progressive": true
     }
   ]
 }

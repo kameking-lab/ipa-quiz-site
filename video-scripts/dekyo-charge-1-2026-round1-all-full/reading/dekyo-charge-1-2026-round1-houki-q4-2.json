@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。信号送出時間は50ミリ秒以上でなければならない。",
+      "say": "正解は4番。押しボタンの信号を50ミリ秒以上送ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番が正しい記述です。押しボタンダイヤル信号の送出時間は50エムエス以上です。",
+      "say": "4番の押しボタンダイヤル信号では、高い側と低い側の2つの周波数を重ね、押したボタンを表します。受け取る側で認識できるよう、送出を50ミリ秒以上続けることが条件です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。周期は、信号を送り出す時間と、次の送出までの休止時間の和で考えます。",
+      "say": "2番は周期を送出時間と受信時間の和としています。周期は、送っている時間と、次までの休止時間を足したものです。",
       "transform_codes": [
         "format",
         "label",
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "周期や高群周波数、2周波電力差の条件とは別々に確認します。",
+      "say": "1回の音を出す長さと、次の音が始まるまでの間隔を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "高群周波数は、１,２００ヘルツから１,６００ヘルツまでの範囲内における特定の四つの周波数で規定されている。",
-      "error_span": "高群周波数は、１,２００ヘルツから１,６００ヘルツまでの範囲内における特定の四つの周波数で規定されている。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -204,15 +204,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "周期とは、信号送出時間と信号受信時間の和をいう。",
-      "error_span": "周期とは、信号送出時間と信号受信時間の和をいう。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "信号送出電力の許容範囲のうち２周波電力差は、１１デシベル以内であり、かつ、低群周波数の電力が高群周波数の電力を超えないものでなければならない。",
-      "error_span": "信号送出電力の許容範囲のうち２周波電力差は、１１デシベル以内であり、かつ、低群周波数の電力が高群周波数の電力を超えないものでなければならない。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -240,6 +240,27 @@
       "literal": "s",
       "meaning": "英字の名称",
       "reading": "エス"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g14-p2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "押しボタンダイヤル信号の時間",
+      "rows": [
+        [
+          "信号送出時間",
+          "50 ms以上"
+        ],
+        [
+          "周期",
+          "信号送出時間 + 休止時間"
+        ]
+      ],
+      "caption": "高群と低群から各1つの周波数を組み合わせる"
     }
   ]
 }

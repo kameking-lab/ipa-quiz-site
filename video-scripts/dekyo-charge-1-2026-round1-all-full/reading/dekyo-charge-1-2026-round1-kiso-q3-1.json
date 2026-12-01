@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。図1。三円すべての外側と、ビーの内部のうち三円の共通部分を除く領域に斜線があります。",
+      "say": "正解は1番。ビーの内側から3円が重なる所を除き、全円の外側も塗った図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最初の項はビーの内部から三円の共通部分を除いた領域です。第二項は三つの円すべての外側です。両者を合わせた領域が図1です。",
+      "say": "1番の斜線は式の2つの項に分けて考えます。はじめの項はビーの内側で、エーとシーの共通部分には入らない場所です。ビーの中では3つとも重なる場所だけを除きます。後ろの項は、どの円にも入らない場所を表します。式の足し算は、どちらかの条件を満たせば含みます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "否定が単独の記号に付くか、式全体に付くかを確かめます。",
+      "say": "否定の印が式のどこまでにかかるかを確認し、斜線を足し合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図２",
-      "error_span": "図２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図３",
-      "error_span": "図３",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "図４",
-      "error_span": "図４",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "図５",
-      "error_span": "図５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -242,6 +242,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g03-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ベン図の斜線を2つに分ける",
+      "rows": [
+        [
+          "¬(A・C)・B",
+          "Bの内側。ただし3円が重なる所を除く"
+        ],
+        [
+          "¬(A＋B＋C)",
+          "3円の外側すべて"
+        ],
+        [
+          "2つの項の和",
+          "上のどちらかに入る領域を塗った図1"
+        ]
+      ],
+      "caption": "＋は「どちらか」、・は「両方」"
     }
   ]
 }

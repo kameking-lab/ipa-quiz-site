@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ニ、シー、ニ。",
+      "say": "正解は2番。16進数ではニ、シー、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "四つの二進数は十進数にすると、207、180、169、150です。足すと706。16の二乗を2個、16を12個、1を2個足した値です。十六進数で12はシーなので、ニ、シー、ニとなります。",
+      "say": "2番を求めるため、二進数の各桁を右から1、2、4、8と2倍にして読みます。表の4つは十進数で207、180、169、150です。足すと706です。16の2乗の256を2個取ると残り194です。16を12個取ると2が残ります。16進数では12をシーと書くので、ニ、シー、ニです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "十六進数の右から一桁目は1の位、二桁目は16の位、三桁目は256の位です。",
+      "say": "足してから、256の位、16の位、1の位の数を順に求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２Ｂ８",
-      "error_span": "２Ｂ８",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "２Ｄ６",
-      "error_span": "２Ｄ６",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３Ｃ２",
-      "error_span": "３Ｃ２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "６Ｃ０",
-      "error_span": "６Ｃ０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
     }
@@ -232,6 +232,39 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g03-p2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "2進数の和を16進数で表す",
+      "rows": [
+        [
+          "10進に直して合計",
+          "207 + 180 + 169 + 150 = 706"
+        ],
+        [
+          "16の累乗の個数",
+          "706 = 2 × 256 + 12 × 16 + 2"
+        ],
+        [
+          "16進の文字に直す",
+          "12 = C → 2C2"
+        ]
+      ],
+      "caption": "16進数は10〜15をA〜Fで表す",
+      "pinned_numbers": [
+        "207",
+        "180",
+        "169",
+        "150",
+        "706"
+      ],
+      "progressive": true
     }
   ]
 }
