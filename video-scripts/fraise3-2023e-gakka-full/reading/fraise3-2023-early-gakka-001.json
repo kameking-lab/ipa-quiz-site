@@ -1,0 +1,151 @@
+{
+  "question_id": "fraise3-2023-early-gakka-001",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D09-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D09-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "中ぐり盤では、主軸と共に回転するバイトで、前もってあけられた下穴をくり広げる加工ができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。中ぐり盤。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "中ぐり盤では、主軸と共に回転するバイトで、前もってあけられた下穴をくり広げる加工ができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.reason1",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "回転するバイトで下穴を広げる、という記述でした。バイトは、金属を削る刃物です。下穴は先にあけておく穴です。中ぐり盤では主軸と一緒に刃物が回ります。穴の内側を削り、狙った大きさに広げられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "中ぐりは、すでにある穴の内側を削って仕上げる加工です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "中ぐり盤では、主軸と共に回転するバイトで、前もってあけられた下穴をくり広げる加工ができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.reason1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "中ぐり盤では、主軸と共に回転するバイトで、前もってあけられた下穴をくり広げる加工ができる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.reason1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.reason1",
+      "kind": "table",
+      "title": "中ぐり盤",
+      "rows": [
+        [
+          "下穴",
+          "先にあける穴"
+        ],
+        [
+          "バイト",
+          "金属を削る刃物"
+        ],
+        [
+          "中ぐり",
+          "穴の内側を削り広げる"
+        ]
+      ],
+      "caption": ""
+    }
+  ]
+}
