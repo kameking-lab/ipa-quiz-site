@@ -1,0 +1,227 @@
+{
+  "question_id": "db-2024a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "式A+B×Cの逆ポーランド表記法による表現として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "+×CBA"
+      },
+      {
+        "label_official": "イ",
+        "text": "×+ABC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ABC×+"
+      },
+      {
+        "label_official": "エ",
+        "text": "CBA+×"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "この式の逆ポーランド表記はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-02-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。逆ポーランド表記法。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーたすビーかけるシーの式を、逆ポーランド表記法で表したものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。たす、かける、シー、ビー、エー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-02-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。かける、たす、エー、ビー、シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-02-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、ビー、シー、かける、たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-02-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー、ビー、エー、たす、かける。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-02-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この式の逆ポーランド表記はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「エー、ビー、シー、かける、たす」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-02-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "演算の対象を先に、その演算子を後に置きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー、ビー、シー、かける、たす」という内容でした。先にビーとシーを掛けるので、その2つの後ろに掛け算の記号を書きます。その積にエーを足すので、エーと積を順に置き、最後に足し算の記号を書きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-02-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ビーとシーの積を作り、その結果とエーを足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "+×CBA",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "×+ABC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ABC×+",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-02-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "CBA+×",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-10-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-02-09-reason",
+        "am1-02-10-reason",
+        "am1-02-11-summary"
+      ],
+      "kind": "flow",
+      "title": "逆ポーランド表記法",
+      "rows": [
+        [
+          "元の式",
+          "A+B×C"
+        ],
+        [
+          "乗算をまとめる",
+          "BC×"
+        ],
+        [
+          "加算まで表す",
+          "ABC×+"
+        ]
+      ]
+    }
+  ]
+}

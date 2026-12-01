@@ -1,0 +1,234 @@
+{
+  "question_id": "db-2024a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "AIにおける教師あり学習での交差検証に関する記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "教師あり学習での交差検証はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-01-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。交差検証。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーアイにおける教師あり学習での交差検証に関する記述はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-01-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-01-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-01-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-01-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "教師あり学習での交差検証はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-01-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "評価に使うグループを順番に交代させます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-10-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す」という内容でした。例えばデータを5組に分けます。1組を評価用に取り置きし、残りの4組でモデルを学習します。評価に使う組を交代して繰り返すと、たまたま一度選んだデータだけに評価が左右されにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-01-11-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "データの分け方を変えて、未知のデータへの性能を評価します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "過学習を防ぐために、回帰モデルに複雑さを表すペナルティ項を加え、訓練データへ過剰に適合しないようにモデルを調整する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "学習の精度を高めるために、複数の異なるアルゴリズムのモデルで学習し、学習の結果は組み合わせて評価する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "学習モデルの汎化性能を高めるために、単一のモデルで関連する複数の課題を学習することによって、課題間に共通する要因を獲得する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "学習モデルの汎化性能を評価するために、データを複数のグループに分割し、一部を学習に残りを評価に使い、順にグループを入れ替えて学習と評価を繰り返す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-01-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "記号、単位または略称",
+      "reading": "エーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-01-09-reason",
+        "am1-01-10-reason",
+        "am1-01-11-summary"
+      ],
+      "kind": "comparison",
+      "title": "交差検証",
+      "rows": [
+        [
+          "正則化",
+          "過学習を抑える"
+        ],
+        [
+          "アンサンブル",
+          "複数モデルを組み合わせる"
+        ],
+        [
+          "交差検証",
+          "学習用と評価用を交代"
+        ]
+      ]
+    }
+  ]
+}

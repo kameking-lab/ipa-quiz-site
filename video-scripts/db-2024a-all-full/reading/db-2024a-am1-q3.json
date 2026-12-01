@@ -1,0 +1,282 @@
+{
+  "question_id": "db-2024a-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーxのハッシュ関数h(x)を h (x) = x mod n とすると、任意のキーaとbが衝突する条件はどれか。ここで、nはハッシュ表の大きさであり、x mod nはxをnで割った余りを表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a+bがnの倍数"
+      },
+      {
+        "label_official": "イ",
+        "text": "a-bがnの倍数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "nがa+bの倍数"
+      },
+      {
+        "label_official": "エ",
+        "text": "nがa-bの倍数"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "キーが衝突する条件はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-03-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ハッシュの衝突。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-03-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自然数をキーとするデータを、ハッシュ表を用いて管理する。キーエックスのハッシュ関数エイチのエックスをエイチのエックスイコールエックス、モッド、エヌとすると、任意のキーエーとビーが衝突する条件はどれか。ここで、エヌはハッシュ表の大きさであり、エックス、モッド、エヌはエックスをエヌで割った余りを表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-03-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーたすビーがエヌの倍数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-03-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーひくビーがエヌの倍数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-03-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エヌがエーたすビーの倍数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-03-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エヌがエーひくビーの倍数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-03-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キーが衝突する条件はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-03-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「エーひくビーがエヌの倍数」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-03-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "キーが違っても、割った余りが一致すると衝突します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-03-10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エーひくビーがエヌの倍数」という内容でした。2つの値をエヌで割って、余りが同じなら、引き算をすると余りが消えます。残るのはエヌに商の差を掛けた値です。逆に、差がエヌの倍数の場合、2つの値を割った余りが等しくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-03-11-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "差がエヌで割り切れると、2つの余りが等しくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a+bがnの倍数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-03-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a-bがnの倍数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-03-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa+bの倍数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-03-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "nがa-bの倍数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-03-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x mod n",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス、モッド、エヌ"
+    },
+    {
+      "literal": "h (x)",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチのエックス"
+    },
+    {
+      "literal": "h(x)",
+      "meaning": "記号、単位または略称",
+      "reading": "エイチのエックス"
+    },
+    {
+      "literal": "x",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "n",
+      "meaning": "記号、単位または略称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "a+b",
+      "meaning": "記号、単位または略称",
+      "reading": "エーたすビー"
+    },
+    {
+      "literal": "a-b",
+      "meaning": "記号、単位または略称",
+      "reading": "エーひくビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-03-09-reason",
+        "am1-03-10-reason",
+        "am1-03-11-summary"
+      ],
+      "kind": "calculation",
+      "title": "ハッシュの衝突",
+      "rows": [
+        [
+          "判定",
+          "a mod n = b mod n"
+        ],
+        [
+          "余りを相殺",
+          "a−bはnの倍数"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "ハッシュ表の大きさ",
+          "n"
+        ],
+        [
+          "キー",
+          "a、b"
+        ]
+      ]
+    }
+  ]
+}

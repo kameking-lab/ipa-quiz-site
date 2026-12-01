@@ -1,0 +1,256 @@
+{
+  "question_id": "db-2024a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムで利用できるパスワードの仕様を、数字16桁から、英数字記号及び空白文字(計95種の文字とする)から成る決まった長さのものに変更する。このとき、利用できるパスワードの総数を変更前よりも多くするために必要な新しいパスワードの最小桁数はどれか。ここで, log10 95 = 1.98とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "6"
+      },
+      {
+        "label_official": "イ",
+        "text": "7"
+      },
+      {
+        "label_official": "ウ",
+        "text": "8"
+      },
+      {
+        "label_official": "エ",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "変更前より総数が多くなる最小桁数はいくつですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-19-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。文字種類と必要桁数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムで利用できるパスワードの仕様を、数字16桁から、英数字記号及び空白文字、かっこ、計95種の文字とする、かっこ閉じ、から成る決まった長さのものに変更する。このとき、利用できるパスワードの総数を変更前よりも多くするために必要な新しいパスワードの最小桁数はどれか。ここで、常用対数95イコール1.98とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。6桁。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。7桁。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-19-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。8桁。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。9桁。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変更前より総数が多くなる最小桁数はいくつですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「9桁」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "各桁の候補数を桁数分だけ掛けた通り数を比べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-10-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「9桁」という内容でした。数字16桁では、10を16回掛けた通り数です。変更後は1桁ごとに95通りです。通り数の常用対数を使うと、1桁当たり約1.98を足せます。8桁では15.84で16より小さく、9桁では17.82で16より大きくなります。必要な最小桁数は9です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-11-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "8桁では足りず、変更前の総数を初めて超えるのは9桁です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-19-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-19-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-19-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "log10",
+      "meaning": "記号、単位または略称",
+      "reading": "常用対数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-19-09-reason",
+        "am2-19-10-reason",
+        "am2-19-11-summary"
+      ],
+      "kind": "calculation",
+      "title": "文字種類と必要桁数",
+      "rows": [
+        [
+          "数字16桁の対数",
+          "16"
+        ],
+        [
+          "95種類で8桁",
+          "1.98×8 = 15.84"
+        ],
+        [
+          "95種類で9桁",
+          "1.98×9 = 17.82"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "変更前",
+          "数字16桁"
+        ],
+        [
+          "変更後",
+          "各桁95通り"
+        ],
+        [
+          "常用対数",
+          "log₁₀95 ≈ 1.98"
+        ]
+      ]
+    }
+  ]
+}

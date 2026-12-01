@@ -1,0 +1,261 @@
+{
+  "question_id": "db-2024a-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "組込み機器のソフトウェア開発にプラットフォーム開発を適用する利点として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機器ごとにソフトウェアを新規に設計するので、最小のコードサイズで最大の性能を実現できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "機器ごとのハードウェアとソフトウェアの結合テストを不要にできる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ソフトウェアを複数の異なる機器に共通して利用することが可能になるので、ソフトウェア開発効率を向上できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数の機器に共通のバグが発生したとき、ソフトウェアのプラットフォーム部分をバグの原因から除外できる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "組込み機器でプラットフォーム開発をする利点はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-24-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。組込みソフトの共通基盤。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組込み機器のソフトウェア開発にプラットフォーム開発を適用する利点として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。機器ごとにソフトウェアを新規に設計するので、最小のコードサイズで最大の性能を実現できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-24-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。機器ごとのハードウェアとソフトウェアの結合テストを不要にできる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-24-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ソフトウェアを複数の異なる機器に共通して利用することが可能になるので、ソフトウェア開発効率を向上できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-24-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数の機器に共通のバグが発生したとき、ソフトウェアのプラットフォーム部分をバグの原因から除外できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-24-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組込み機器でプラットフォーム開発をする利点はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「ソフトウェアを複数の異なる機器に共通して利用することが可能になるので、ソフトウェア開発効率を向上できる」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-24-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "機器ごとに共通する部分を、複数の製品から使える形にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「機器ごとにソフトウェアを新規に設計するので、最小のコードサイズで最大の性能を実現できる」という内容でした。誤りです。機器ごとに一から作るのは個別最適化の考え方です。プラットフォーム開発では共通機能を再利用して効率化するため、各機器へ新規設計して最小コードを保証する方式ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-24-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「機器ごとのハードウェアとソフトウェアの結合テストを不要にできる」という内容でした。誤りです。共通のソフトウェアを使っても、機器ごとのハードウェアや周辺機能との組合せは異なります。統合時の問題がなくなる保証はないので、結合テストを不要にはできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-24-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ソフトウェアを複数の異なる機器に共通して利用することが可能になるので、ソフトウェア開発効率を向上できる」という内容でした。正しいです。共通の基盤ソフトウェアを複数機器で再利用することで、同じ処理を機器ごとに開発する負担を減らせます。機器固有の差分へ開発を集中できる点が、プラットフォーム化の利点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-24-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「複数の機器に共通のバグが発生したとき、ソフトウェアのプラットフォーム部分をバグの原因から除外できる」という内容でした。誤りです。複数機器で同じ不具合が出る場合、共通のプラットフォーム部分が原因である可能性もあります。共通化していることは無欠陥の証明にはならず、原因調査から除外できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-24-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "共通部分を再利用できるので、機器ごとの開発工数を減らせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機器ごとにソフトウェアを新規に設計するので、最小のコードサイズで最大の性能を実現できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "機器ごとのハードウェアとソフトウェアの結合テストを不要にできる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ソフトウェアを複数の異なる機器に共通して利用することが可能になるので、ソフトウェア開発効率を向上できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "複数の機器に共通のバグが発生したとき、ソフトウェアのプラットフォーム部分をバグの原因から除外できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-13-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-24-09-reason",
+        "am2-24-10-reason",
+        "am2-24-11-reason",
+        "am2-24-12-reason",
+        "am2-24-13-reason",
+        "am2-24-14-summary"
+      ],
+      "kind": "flow",
+      "title": "組込みソフトの共通基盤",
+      "rows": [
+        [
+          "共通部分",
+          "基盤として共有"
+        ],
+        [
+          "機器固有の部分",
+          "製品ごとに実装"
+        ]
+      ]
+    }
+  ]
+}

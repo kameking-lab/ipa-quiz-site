@@ -1,0 +1,442 @@
+{
+  "question_id": "db-2024a-am1-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "BPRによって業務を見直した場合、これまで従業員5人で年間計9,000時間掛かっていた業務が7,000時間で実現可能なことと、その7,000時間のうちの2,000時間分の業務は外部委託が可能なことが分かった。この結果を基にBPRを実施した次のシナリオaからdのうち、当該部門において、年間当たりの金額面の効果が最も高いものはどれか。なお、いずれのシナリオも年初から実施することとし、条件に記載した時間や費用以外は考慮しないものとする。",
+    "conditions": [
+      "(1) 年間計9,000時間の内訳は従業員1人当たり1,800時間とする。",
+      "(2) 従業員1人当たりの年間の人件費は600万円とする。",
+      "(3) 外部委託が可能な2,000時間分の業務を、外部委託した場合の年間費用は700万円とする。外部委託の契約は1年単位で年間費用の700万円は固定である。",
+      "(4) 従業員の空いた時間は別の付加価値業務が行えるようになり、従業員1人につき100時間当たり20万円の利益を得ることができる。",
+      "(5) 従業員4人で当該業務を行う場合は、残り1人は他部門に異動する。当該部門では、1人分の人件費の削減効果だけを考慮する。",
+      "(6) BPR実施後、当該業務に関わらない従業員の人件費は金額面の効果とみなす。",
+      "a：4人、外部委託する。b：4人、外部委託しない。c：5人、外部委託する。d：5人、外部委託しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "シナリオa"
+      },
+      {
+        "label_official": "イ",
+        "text": "シナリオb"
+      },
+      {
+        "label_official": "ウ",
+        "text": "シナリオc"
+      },
+      {
+        "label_official": "エ",
+        "text": "シナリオd"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "年間の金額効果が最も高いシナリオはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-24-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。業務見直しの金額効果。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーピーアールによって業務を見直した場合、これまで従業員5人で年間計9000時間掛かっていた業務が7000時間で実現可能なことと、その7000時間のうちの2000時間分の業務は外部委託が可能なことが分かった。この結果を基にビーピーアールを実施した次のシナリオエーからディーのうち、当該部門において、年間当たりの金額面の効果が最も高いものはどれか。なお、いずれのシナリオも年初から実施することとし、条件に記載した時間や費用以外は考慮しないものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の列は、シナリオ、当該業務を行う従業員数、外部委託です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件1。年間9000時間は、従業員1人当たり1800時間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件2。1人当たりの年間人件費は600万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "条件3。2000時間分の業務を委託すると、1年契約で、年間の固定費用は700万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-08-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "条件4。従業員は空いた時間に付加価値業務を行い、1人につき100時間当たり20万円の利益を得られます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-09-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "条件5。従業員4人で当該業務を行う場合、残る1人は他部門に異動します。当該部門では1人分の人件費の削減効果だけを考慮します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-10-condition",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "条件6。業務プロセスを見直した後、その業務に関わらない従業員の人件費は金額面の効果とみなします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-11-condition",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "シナリオは4通りです。エーは4人で委託あり。ビーは4人で委託なし。シーは5人で委託あり。ディーは5人で委託なしです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-12-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シナリオエー。4人で委託あり。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-24-13-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シナリオビー。4人で委託なし。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-14-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シナリオシー。5人で委託あり。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-24-15-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シナリオディー。5人で委託なし。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-24-16-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "年間の金額効果が最も高いシナリオはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-17-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「シナリオビー」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-18-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空き時間の利益と人件費の削減額を足し、委託費を引きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-19-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「シナリオエー」という内容でした。作業を5000時間にすると2200時間空き、利益は440万円です。人件費削減の600万円を足し、委託の700万円を引いて340万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-24-20-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「シナリオビー」という内容でした。4人の年間稼働は1800時間かける4で7200時間です。委託しないと、7000時間が本来の業務に必要で、200時間が空きます。付加価値業務の利益は200を100で割って20万円を掛け、40万円です。異動した1人の人件費600万円を足すと640万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-21-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「シナリオシー」という内容でした。9000時間から5000時間を引くと4000時間空き、利益は800万円です。委託の700万円を引いて100万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-24-22-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「シナリオディー」という内容でした。9000時間から7000時間を引くと2000時間空き、利益は400万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-24-23-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "4人で委託しないシナリオビーが640万円で最大です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "シナリオa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-24-19-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "シナリオb",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-24-20-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "シナリオc",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-24-21-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "シナリオd",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-24-22-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BPR",
+      "meaning": "記号、単位または略称",
+      "reading": "ビーピーアール"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q24.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-24-18-reason",
+        "am1-24-19-reason",
+        "am1-24-20-reason",
+        "am1-24-21-reason",
+        "am1-24-22-reason",
+        "am1-24-23-summary"
+      ],
+      "kind": "calculation",
+      "title": "業務見直しの金額効果",
+      "rows": [
+        [
+          "a 4人・委託あり",
+          "440＋600−700 = 340万円"
+        ],
+        [
+          "b 4人・委託なし",
+          "40＋600 = 640万円"
+        ],
+        [
+          "c 5人・委託あり",
+          "800−700 = 100万円"
+        ],
+        [
+          "d 5人・委託なし",
+          "400万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "従業員1人の稼働・人件費",
+          "1800時間・600万円"
+        ],
+        [
+          "内製の作業量",
+          "委託なし7000時間・あり5000時間"
+        ],
+        [
+          "委託",
+          "2000時間・700万円"
+        ],
+        [
+          "付加価値業務",
+          "100時間で20万円"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "question_id": "db-2024a-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるエンティティを関係データベース上に実装しようとしたとき、その主キーが多くの属性から構成される複合キーとなることが分かった。主キーとして扱う属性を少なくして扱いやすくしたい。この対応として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を外部キー (foreign key)にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を代替キー (alternate key)とする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "連番などを値としてとる列を新たに設けて主キーとし、複合キーの代理キー(surrogate key)とする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "連番などを値としてとる列を新たに設けて主キーとし、複合キーを外部キー(foreign key)にする。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "複合キーを持つ表の主キーを扱いやすくする方法はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-05-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。複合キーと代理キー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるエンティティを関係データベース上に実装しようとしたとき、その主キーが多くの属性から構成される複合キーとなることが分かった。主キーとして扱う属性を少なくして扱いやすくしたい。この対応として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を外部キー、かっこ、エフオーアールイーアイジーエヌケーイーワイ、かっこ閉じ、にする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を代替キー、かっこ、エーエルティーイーアールエヌエーティーイーケーイーワイ、かっこ閉じ、とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。連番などを値としてとる列を新たに設けて主キーとし、複合キーの代理キー、かっこ、エスユーアールアールオージーエーティーイーケーイーワイ、かっこ閉じ、とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。連番などを値としてとる列を新たに設けて主キーとし、複合キーを外部キー、かっこ、エフオーアールイーアイジーエヌケーイーワイ、かっこ閉じ、にする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "複合キーを持つ表の主キーを扱いやすくする方法はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「連番などを値としてとる列を新たに設けて主キーとし、複合キーの代理キー、かっこ、エスユーアールアールオージーエーティーイーケーイーワイ、かっこ閉じ」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "意味の異なる複数の列とは別に、一つの識別用の列を用意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-05-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を外部キー、かっこ、エフオーアールイーアイジーエヌケーイーワイ、かっこ閉じ、にする」という内容でした。誤りです。複合キーの一部だけでは、行を一意に識別できるとは限りません。外部キーは別表の行との対応を表す制約なので、残りを外部キーにしても元の複合キーの一意性は補えません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-05-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を代替キー、かっこ、エーエルティーイーアールエヌエーティーイーケーイーワイ、かっこ閉じ、とする」という内容でした。誤りです。エンティティをよく表すという意味的な性質だけでは、主キーに必要な一意性は保証されません。また複合キーの残りだけを代替キーにしても、一意な識別条件になるとは限りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-05-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「連番などを値としてとる列を新たに設けて主キーとし、複合キーの代理キー、かっこ、エスユーアールアールオージーエーティーイーケーイーワイ、かっこ閉じ、とする」という内容でした。元の複合キーの各列を個別に見ても、他と重複することがあります。新しく連番などの列を作り、1行を一意に指定できるようにします。元の列の組には一意性の制約を付けて業務上の重複を防げます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-05-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「連番などを値としてとる列を新たに設けて主キーとし、複合キーを外部キー、かっこ、エフオーアールイーアイジーエヌケーイーワイ、かっこ閉じ、にする」という内容でした。誤りです。連番を主キーにする方法は適切ですが、従来の複合キーを外部キーと呼ぶことにはなりません。外部キーには参照先が必要であり、元の業務キーは必要なら一意性制約として残します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-05-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "連番などの単独の列を代理キーとします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を外部キー (foreign key)にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "複合キーを構成する属性のうち、エンティティの性格を最もよく表している一つの属性を主キーとし、残りの属性を代替キー (alternate key)とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "連番などを値としてとる列を新たに設けて主キーとし、複合キーの代理キー(surrogate key)とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "連番などを値としてとる列を新たに設けて主キーとし、複合キーを外部キー(foreign key)にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-05-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "foreign",
+      "meaning": "記号、単位または略称",
+      "reading": "エフオーアールイーアイジーエヌ"
+    },
+    {
+      "literal": "key",
+      "meaning": "記号、単位または略称",
+      "reading": "ケーイーワイ"
+    },
+    {
+      "literal": "alternate",
+      "meaning": "記号、単位または略称",
+      "reading": "エーエルティーイーアールエヌエーティーイー"
+    },
+    {
+      "literal": "surrogate",
+      "meaning": "記号、単位または略称",
+      "reading": "エスユーアールアールオージーエーティーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-05-09-reason",
+        "am2-05-10-reason",
+        "am2-05-11-reason",
+        "am2-05-12-reason",
+        "am2-05-13-reason",
+        "am2-05-14-summary"
+      ],
+      "kind": "comparison",
+      "title": "複合キーと代理キー",
+      "rows": [
+        [
+          "業務上の識別",
+          "元の複合キー"
+        ],
+        [
+          "主キー",
+          "連番などの代理キー"
+        ]
+      ]
+    }
+  ]
+}

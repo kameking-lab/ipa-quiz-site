@@ -1,0 +1,345 @@
+{
+  "question_id": "db-2024a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースのテーブルにレコードを1件追加したところ、インデックスとして使う、B⁺木のリーフノードCがノードC1とC2に分割された。ノード分割後のB⁺木構造はどれか。ここで、矢印はノードへのポインタとする。また、中間ノードAには十分な空きがあるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AはB、C1、Dを指す。B、C1、C2、Dがこの順で並び、隣り合うリーフが双方向につながる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "AはB、C1、C2、Dを指す。B、C1、C2、Dがこの順で並び、隣り合うリーフが双方向につながる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "AはB、C1、D、C2を指す。B、C1、D、C2がこの順で並び、隣り合うリーフが双方向につながる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "AはB、C1、Dを指す。B、C1、Dがこの順で並び、隣り合うリーフが双方向につながる。C2はC1とのみ双方向につながる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "リーフの分割後のビープラス木はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-03-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ビープラス木の分割。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースのテーブルにレコードを1件追加したところ、インデックスとして使う、ビープラス木のリーフノードシーがノードシー1とシー2に分割された。ノード分割後のビープラス木構造はどれか。ここで、矢印はノードへのポインタとする。また、中間ノードエーには十分な空きがあるものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "分割前は中間ノードのエーから、左から順に、リーフノードのビー、シー、ディーへの矢印があります。リーフの隣同士は双方向に矢印がついています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーはビー、シー1、ディーを指す。ビー、シー1、シー2、ディーがこの順で並び、隣り合うリーフが双方向につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-06-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーはビー、シー1、シー2、ディーを指す。ビー、シー1、シー2、ディーがこの順で並び、隣り合うリーフが双方向につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エーはビー、シー1、ディー、シー2を指す。ビー、シー1、ディー、シー2がこの順で並び、隣り合うリーフが双方向につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-03-08-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エーはビー、シー1、ディーを指す。ビー、シー1、ディーがこの順で並び、隣り合うリーフが双方向につながる。シー2はシー1とのみ双方向につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リーフの分割後のビープラス木はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「エーはビー、シー1、シー2、ディーを指す」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-11-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "親からの矢印と、リーフの横の順序を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エーはビー、シー1、ディーを指す」という内容でした。エーからシー2へのポインタが欠けています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-13-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エーはビー、シー1、シー2、ディーを指す」という内容でした。中間ノードのエーには空きがあるので、分割で増えたリーフ、シー2へのポインタを追加できます。シー1とシー2は、もとのシーの範囲を分けたものです。左右のつながりは、ビー、シー1、シー2、ディーの順にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-14-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エーはビー、シー1、ディー、シー2を指す」という内容でした。分割したシーの後半をディーの後ろに置いています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-03-15-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エーはビー、シー1、ディーを指す」という内容でした。シー2へのエーからのポインタがなく、リーフの横の列にも加わっていません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-16-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "親が4つのリーフを指し、シー1の直後にシー2が並びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "AはB、C1、Dを指す。B、C1、C2、Dがこの順で並び、隣り合うリーフが双方向につながる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-12-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "AはB、C1、C2、Dを指す。B、C1、C2、Dがこの順で並び、隣り合うリーフが双方向につながる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-13-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "AはB、C1、D、C2を指す。B、C1、D、C2がこの順で並び、隣り合うリーフが双方向につながる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-14-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "AはB、C1、Dを指す。B、C1、Dがこの順で並び、隣り合うリーフが双方向につながる。C2はC1とのみ双方向につながる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B⁺木",
+      "meaning": "記号、単位または略称",
+      "reading": "ビープラス木"
+    },
+    {
+      "literal": "C1",
+      "meaning": "記号、単位または略称",
+      "reading": "シー1"
+    },
+    {
+      "literal": "C2",
+      "meaning": "記号、単位または略称",
+      "reading": "シー2"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-03-11-reason",
+        "am2-03-12-reason",
+        "am2-03-13-reason",
+        "am2-03-14-reason",
+        "am2-03-15-reason",
+        "am2-03-16-summary"
+      ],
+      "kind": "diagram",
+      "title": "ビープラス木の分割",
+      "rows": [
+        [
+          "親Aが指すリーフ",
+          "B・C1・C2・D"
+        ],
+        [
+          "リーフの横の順序",
+          "B ↔ C1 ↔ C2 ↔ D"
+        ]
+      ]
+    }
+  ]
+}

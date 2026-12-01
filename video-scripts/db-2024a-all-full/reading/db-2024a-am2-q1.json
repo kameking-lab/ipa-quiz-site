@@ -1,0 +1,275 @@
+{
+  "question_id": "db-2024a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "SQLのシーケンスに関する説明のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "現在基底値が 0→1→2→0→1→2→0... のように、周期的に繰り返すシーケンスを定義することはできない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "シーケンスの現在基底値を、最小値と最大値との間の任意の整数値に変更することはできない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "シーケンスの増分を、負の整数値にすることはできない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "トランザクション開始後のシーケンスの値の取得による現在基底値の変更は、トランザクションのロールバックでその変更を取り消すことができない。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "エスキューエルのシーケンスの適切な説明はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-01-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。シーケンスとロールバック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエルのシーケンスに関する説明のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。現在基底値が0、1、2、0、1、2、0と続くのように、周期的に繰り返すシーケンスを定義することはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-01-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シーケンスの現在基底値を、最小値と最大値との間の任意の整数値に変更することはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-01-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シーケンスの増分を、負の整数値にすることはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-01-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。トランザクション開始後のシーケンスの値の取得による現在基底値の変更は、トランザクションのロールバックでその変更を取り消すことができない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-01-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスキューエルのシーケンスの適切な説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「トランザクション開始後のシーケンスの値の取得による現在基底値の変更は、トランザクションのロールバックでその変更を取り消すことができない」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-01-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "番号を取得する操作と、取引の取消しを別々に扱う仕組みです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-01-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「現在基底値が0、1、2、0、1、2、0と続くのように、周期的に繰り返すシーケンスを定義することはできない」という内容でした。誤りです。シーケンスには上限や下限に達したときに循環させる設定があります。0、1、2を繰り返すような定義を一律に不可能とする説明が誤りで、循環の有無は定義で選択します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-01-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「シーケンスの現在基底値を、最小値と最大値との間の任意の整数値に変更することはできない」という内容でした。誤りです。シーケンスには再開値などを設定し、採番する値を調整する仕組みがあります。最小値と最大値の間でも現在の採番状態を変更できないと断定するのは不適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-01-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「シーケンスの増分を、負の整数値にすることはできない」という内容でした。誤りです。シーケンスの増分には負の値を指定し、降順に採番することもできます。増加する番号だけを作る機能ではないため、負の増分を一律に禁止する説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-01-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「トランザクション開始後のシーケンスの値の取得による現在基底値の変更は、トランザクションのロールバックでその変更を取り消すことができない」という内容でした。シーケンスは、番号を割り当てるための仕組みです。番号を取得すると、その取引を取り消しても取得した番号は戻らないため、記録に番号の空きができる場合があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-01-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "発行済みの番号はロールバックで巻き戻りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "現在基底値が 0→1→2→0→1→2→0... のように、周期的に繰り返すシーケンスを定義することはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "シーケンスの現在基底値を、最小値と最大値との間の任意の整数値に変更することはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "シーケンスの増分を、負の整数値にすることはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "トランザクション開始後のシーケンスの値の取得による現在基底値の変更は、トランザクションのロールバックでその変更を取り消すことができない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-01-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "記号、単位または略称",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "0→1→2→0→1→2→0...",
+      "meaning": "記号、単位または略称",
+      "reading": "0、1、2、0、1、2、0と続く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-01-09-reason",
+        "am2-01-10-reason",
+        "am2-01-11-reason",
+        "am2-01-12-reason",
+        "am2-01-13-reason",
+        "am2-01-14-summary"
+      ],
+      "kind": "comparison",
+      "title": "シーケンスとロールバック",
+      "rows": [
+        [
+          "設定可能",
+          "循環・負の増分"
+        ],
+        [
+          "取得後",
+          "ロールバックで番号は戻らない"
+        ]
+      ]
+    }
+  ]
+}

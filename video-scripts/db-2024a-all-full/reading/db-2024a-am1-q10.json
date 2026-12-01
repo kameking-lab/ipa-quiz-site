@@ -1,0 +1,348 @@
+{
+  "question_id": "db-2024a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。",
+    "conditions": [
+      "顧客（顧客ID、氏名、性別、生年月日）",
+      "販売代理店別日別販売（販売代理店ID、日付、商品ID、販売数量）",
+      "商品購入（顧客ID、販売代理店ID、商品ID、購入数量）"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "商品ごとの販売数量の日別差異"
+      },
+      {
+        "label_official": "イ",
+        "text": "性別ごとの売れ筋商品"
+      },
+      {
+        "label_official": "ウ",
+        "text": "販売代理店ごとの購入者数の日別差異"
+      },
+      {
+        "label_official": "エ",
+        "text": "販売代理店ごとの売れ筋商品"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "3つの表だけでは得られない情報はどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-10-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。販売データで分かること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "化粧品の製造を行っているエー社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つの表の名前と列を読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "顧客表は、顧客アイディー、氏名、性別、生年月日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "販売代理店別日別販売表は、販売代理店アイディー、日付、商品アイディー、販売数量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "商品購入表は、顧客アイディー、販売代理店アイディー、商品アイディー、購入数量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。商品ごとの販売数量の日別差異。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-10-09-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。性別ごとの売れ筋商品。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-10-10-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。販売代理店ごとの購入者数の日別差異。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-10-11-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。販売代理店ごとの売れ筋商品。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-10-12-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3つの表だけでは得られない情報はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-13-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「販売代理店ごとの購入者数の日別差異」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-10-14-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "日別の販売数量と、顧客別の購入数量を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-10-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「商品ごとの販売数量の日別差異」という内容でした。日別販売表で商品と日付別に販売数量を集計できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-10-16-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「性別ごとの売れ筋商品」という内容でした。商品購入表を顧客アイディーで顧客表とつなぎ、性別と商品ごとに購入数量を集計できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-10-17-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「販売代理店ごとの購入者数の日別差異」という内容でした。日付を持つのは販売代理店別日別販売表で、そこに顧客アイディーはありません。顧客アイディーがある商品購入表には日付がありません。商品を1日に何個売ったかは分かっても、何人が購入したかは、同じ人の購入をまとめる情報が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-10-18-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「販売代理店ごとの売れ筋商品」という内容でした。販売代理店と商品ごとに販売数量を集計できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-10-19-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "日付と購入者の対応がなく、販売代理店ごとの日別の購入者数は分かりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "商品ごとの販売数量の日別差異",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-10-15-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "性別ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-10-16-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "販売代理店ごとの購入者数の日別差異",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-10-17-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "販売代理店ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-10-18-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q10.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-10-14-reason",
+        "am1-10-15-reason",
+        "am1-10-16-reason",
+        "am1-10-17-reason",
+        "am1-10-18-reason",
+        "am1-10-19-summary"
+      ],
+      "kind": "comparison",
+      "title": "販売データで分かること",
+      "rows": [
+        [
+          "日別販売",
+          "店舗・日付・数量"
+        ],
+        [
+          "商品購入",
+          "顧客・店舗・数量"
+        ],
+        [
+          "足りない対応",
+          "購入者と日付"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "question_id": "db-2024a-am2-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "データウェアハウスのメタデータに関する記述のうち、データリネージはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "誰がどのデータを見てよいかを示す情報であり、適切なアクセス制御を目的として設定される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データが誰によって作られ管理されているかを示す情報であり、データ構造やデータ辞書を見ても意味が分からないときの問合せ先を表す。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データがどこから発生し、どのような変換及び加工を経て、現在の形になったかを示す情報であり、データの生成源の特定又は障害時の影響調査に利用できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データ構造がどのように定義されているかを示す情報であり、 Web サイトなどに公開して検索できるようにする。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "データリネージの説明はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-18-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。データリネージ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-18-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データウェアハウスのメタデータに関する記述のうち、データリネージはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-18-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。誰がどのデータを見てよいかを示す情報であり、適切なアクセス制御を目的として設定される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-18-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データが誰によって作られ管理されているかを示す情報であり、データ構造やデータ辞書を見ても意味が分からないときの問合せ先を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-18-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。データがどこから発生し、どのような変換及び加工を経て、現在の形になったかを示す情報であり、データの生成源の特定又は障害時の影響調査に利用できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-18-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データ構造がどのように定義されているかを示す情報であり、ウェブサイトなどに公開して検索できるようにする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-18-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データリネージの説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-18-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「データがどこから発生し、どのような変換及び加工を経て、現在の形になったかを示す情報であり、データの生成源の特定又は障害時の影響調査に利用できる」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-18-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "データの来歴として、生成源から加工後までをたどります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-18-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「誰がどのデータを見てよいかを示す情報であり、適切なアクセス制御を目的として設定される」という内容でした。誤りです。誰がどのデータを参照できるかは、アクセス権限に関するメタデータです。データリネージは権限ではなく、データがどこから来てどの変換を経たかという由来を示します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-18-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「データが誰によって作られ管理されているかを示す情報であり、データ構造やデータ辞書を見ても意味が分からないときの問合せ先を表す」という内容でした。誤りです。作成者や管理者、問合せ先を表すのは、データの所有者、管理責任に関する情報です。データリネージは、作成した人だけでなく生成源と加工経路の履歴を追跡する情報です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-18-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「データがどこから発生し、どのような変換及び加工を経て、現在の形になったかを示す情報であり、データの生成源の特定又は障害時の影響調査に利用できる」という内容でした。正しいです。データリネージは、元データから現在のデータに至る生成、変換、加工の経路を表します。出所を確かめたり、元のデータや処理に問題があった際の影響範囲を調べたりするために使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-18-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「データ構造がどのように定義されているかを示す情報であり、ウェブサイトなどに公開して検索できるようにする」という内容でした。誤りです。データ構造の定義は、スキーマやデータカタログに関するメタデータです。項目の構造を公開するだけでは、そのデータがどこからどのような加工を経たかというリネージを表せません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-18-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "リネージを使って、生成源や障害の影響先を追跡できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "誰がどのデータを見てよいかを示す情報であり、適切なアクセス制御を目的として設定される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-18-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "データが誰によって作られ管理されているかを示す情報であり、データ構造やデータ辞書を見ても意味が分からないときの問合せ先を表す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-18-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "データがどこから発生し、どのような変換及び加工を経て、現在の形になったかを示す情報であり、データの生成源の特定又は障害時の影響調査に利用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-18-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データ構造がどのように定義されているかを示す情報であり、 Web サイトなどに公開して検索できるようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-18-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェブ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-18-09-reason",
+        "am2-18-10-reason",
+        "am2-18-11-reason",
+        "am2-18-12-reason",
+        "am2-18-13-reason",
+        "am2-18-14-summary"
+      ],
+      "kind": "flow",
+      "title": "データリネージ",
+      "rows": [
+        [
+          "起点",
+          "生成源"
+        ],
+        [
+          "途中",
+          "変換・加工"
+        ],
+        [
+          "終点",
+          "現在のデータ"
+        ]
+      ]
+    }
+  ]
+}
