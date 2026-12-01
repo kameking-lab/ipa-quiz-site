@@ -63,6 +63,11 @@ def main():
     check(bool(manifest['created_at']) and re.fullmatch('[0-9a-f]{40}', rev), 'manifest_required')
     official_map = manifest['official_answer_labels']
     held = {entry['question_id']: entry for entry in manifest['held']}
+    released = {entry['question_id']: entry for entry in manifest.get('audit_released', [])}
+    for qid, entry in released.items():
+        text = show(entry['source_revision'], entry['data_path'])
+        current = next(q for q in json.loads(text[text.index('[\n'):text.rindex(']') + 1]) if q['id'] == qid)
+        source[qid] = current
     for qid in expected:
         per = {}
         q = source[qid]
@@ -76,7 +81,7 @@ def main():
             passed = check(ok, name, qid, detail)
             per[name] = per.get(name, True) and passed
         c(all(d.get(k) for k in ['question_id','source_revision','source','original','ask','segments','explanations']), 'required_top_level')
-        c(d['question_id'] == qid and d['source_revision'] == rev, 'id_and_revision')
+        c(d['question_id'] == qid and d['source_revision'] == released.get(qid, {}).get('source_revision', rev), 'id_and_revision')
         c(all(d['source'].get(k) for k in ['paper_url','answer_url']), 'required_source')
         original = d['original']
         c(original == {'prompt':q['question'],'conditions':[], 'choices':[
@@ -146,6 +151,13 @@ def main():
                     for key, value in doc.items() if key not in {'explanations', 'visuals', 'original_pages', 'imageUrls'}}
 
         prior = json.loads(show(REVISION_BASELINE, path.relative_to(REPO).as_posix()))
+        if qid in released:
+            prior['source_revision'] = d['source_revision']
+            prior['original']['answer_official_label'] = q['answer']
+            prior.pop('answer_discrepancy', None)
+            for segment in prior['segments']:
+                if segment['role'] == 'reveal':
+                    segment.update(choice_label=q['answer'], source_ref=f"choices[{q['answer']}]")
         if qid in held:
             c(d == prior and held[qid]['data_label'] == q['answer'] and held[qid]['official_label'] == official and q['answer'] != official, 'held_document_preserved')
         else:
