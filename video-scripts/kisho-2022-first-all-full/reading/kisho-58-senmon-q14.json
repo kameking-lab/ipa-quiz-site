@@ -1,0 +1,342 @@
+{
+  "question_id": "kisho-58-senmon-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_58_z.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_58_z.zip"
+  },
+  "original": {
+    "prompt": "図(ア)〜(ウ)は、都市域を流れる A 川流域内におけるある日の 15 時、16 時、および\n17 時の解析雨量の分布(1 時間降水量：塗りつぶし域)を示している。また、図(a)〜(c)\nは、土壌雨量指数、表面雨量指数、流域雨量指数いずれかの時系列図である。図(ア)〜\n(ウ)の降雨分布をもとに、地点 X(黒丸)における土壌雨量指数および表面雨量指数、並び\nに、そこから 10km 下流の地点 Y(黒丸)における流域雨量指数の時間変化を示す図(a)〜\n(c)の組み合わせとして適切なものを、下記の①〜⑤の中から 1 つ選べ。なお、図の範囲\n外では、その日に雨は降っていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a) / (b) / (c)"
+      },
+      {
+        "label_official": "2",
+        "text": "(a) / (c) / (b)"
+      },
+      {
+        "label_official": "3",
+        "text": "(b) / (a) / (c)"
+      },
+      {
+        "label_official": "4",
+        "text": "(b) / (c) / (a)"
+      },
+      {
+        "label_official": "5",
+        "text": "(c) / (a) / (b)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2地点の土壌・表面・流域雨量指数で、適切な組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。雨量指数の時間変化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図、アから、ウ、は、都市域を流れるエー川流域内におけるある日の 15 時、16 時、および 17 時の解析雨量の分布、1 時間降水量、塗りつぶし域、を示している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "また、図、エーからシー、は、土壌雨量指数、表面雨量指数、流域雨量指数いずれかの時系列図である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "図、アから、ウ、の降雨分布をもとに、地点エックス、黒丸、における土壌雨量指数および表面雨量指数、並びに、そこから 10キロメートル下流の地点ワイ、黒丸、における流域雨量指数の時間変化を示す図、エーから、シー、の組み合わせとして適切なものを、1番から5番の中から 1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "なお、図の範囲外では、その日に雨は降っていないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c07",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "雨は15時にエックスの南西側、16時にエックスの近く、17時にエックスの北東側にあります。曲線エーは細い山、ビーは上がったあと緩く低下、シーはエーより遅く山になります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックスの土壌はエー、エックスの表面はビー、ワイの流域はシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックスの土壌はエー、エックスの表面はシー、ワイの流域はビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックスの土壌はビー、エックスの表面はエー、ワイの流域はシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックスの土壌はビー、エックスの表面はシー、ワイの流域はエー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックスの土壌はシー、エックスの表面はエー、ワイの流域はビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2地点の土壌・表面・流域雨量指数で、適切な組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c14",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番、エックスの土壌はビー、エックスの表面はエー、ワイの流域はシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "表面雨量指数は地表の水のたまりやすさです。土壌雨量指数は地中の水、流域雨量指数は上流からの流れを反映します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。エックスの土壌はビー、エックスの表面はエー、ワイの流域はシー。表面の水は、雨が強い間に急にたまり、雨がやむと速く減ります。エックスの表面雨量指数は、上下が速いエーです。土の中には雨が残るため、土壌雨量指数は、増えたあともゆっくり減るビーです。ワイでは、上流で降った水が川を下る時間がかかります。流域雨量指数は、ピークが遅いシーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地表、土の中、下流では、水がたまり始める時刻と減り方が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a) / (b) / (c)",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q14.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a) / (c) / (b)",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q14.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(b) / (a) / (c)",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(b) / (c) / (a)",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q14.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(c) / (a) / (b)",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q14.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "1番",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "5番",
+      "reading": "5番"
+    },
+    {
+      "literal": "km",
+      "meaning": "キロメートル",
+      "reading": "キロメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "雨は15時にエックスの南西側、16時にエックスの近く、17時にエックスの北東側にあります。曲線エーは細い山、ビーは上がったあと緩く低下、シーはエーより遅く山になります。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/images/kisho/r58/senmon/p10.png"
+    }
+  ],
+  "imageUrls": [
+    "/images/kisho/r58/senmon/p10.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.c15",
+        "q14.c16"
+      ],
+      "kind": "steps",
+      "title": "雨量指数の時間変化",
+      "rows": [
+        [
+          "表面雨量指数",
+          "降雨後に急に上がって下がる"
+        ],
+        [
+          "土壌雨量指数",
+          "地中に残りゆっくり下がる"
+        ],
+        [
+          "流域雨量指数",
+          "下流への移動でピークが遅れる"
+        ]
+      ],
+      "progressive": false,
+      "caption": "表面雨量指数を確認"
+    }
+  ]
+}
