@@ -1,0 +1,216 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-zaimu-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/B1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025b.pdf"
+  },
+  "original": {
+    "prompt": "現在、Z社は新製品の投資案を検討している。初期投資額は150,000 千円であ る。減価償却は、耐用年数5年、残存価額を取得原価の10 %とする定額法で行い、 耐用年数終了時に残存価額で売却できるものとする。 この投資案の実行により生産される製品は販売価格が40 千円で、5年間にわた り毎年4,000 個販売できると予測される。製品の製造に当たり、変動費が単位当た り15 千円、現金流出を伴う業務費用が年間で40,000 千円生じる。 この新規投資案の正味現在価値として、最も適切なものを下記の解答群から選 べ。なお、法人税等の実効税率は30 %とする。また、資本コストは5%であり、 正味現在価値の計算には以下の現価係数表を使用すること。 資本コストが5%のときの現価係数表 年 複利現価係数 年金現価係数 5 0.78 4.32 〔解答群〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "-38,508 千円"
+      },
+      {
+        "label_official": "イ",
+        "text": "21,108 千円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "66,432 千円"
+      },
+      {
+        "label_official": "エ",
+        "text": "78,132 千円"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ゼット社の投資案の正味現在価値として、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問18。投資評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "現在、ゼット社は新製品の投資案を検討している。初期投資額は150000 千円である。減価償却は、耐用年数5年、残存価額を取得原価の10パーセントとする定額法で行い、耐用年数終了時に残存価額で売却できるものとする。この投資案の実行により生産される製品は販売価格が40 千円で、5年間にわたり毎年4000個販売できると予測される。製品の製造に当たり、変動費が単位当たり15 千円、現金流出を伴う業務費用が年間で40000 千円生じる。この新規投資案の正味現在価値として、最も適切なものを選択肢から選べ。なお、法人税等の実効税率は30パーセントとする。また、資本コストは5パーセントであり、正味現在価値の計算には以下の現価係数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "資本コストが5パーセントのときの現価係数表です。5年の複利現価係数は0点78、年金現価係数は4点32です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。マイナス38508 千円。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。21108 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。66432 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。78132 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゼット社の投資案の正味現在価値として、最も適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエの選択肢。78132 千円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "金額の単位は千円です。年間の売上高は160000、変動費は60000、現金支出を伴う業務費用は40000です。予定売却額15000を差し引いた135000を5年で割り、年間の減価償却費は27000です。営業利益は33000、税引後は23100です。減価償却費を足し戻すと年間のキャッシュフローは50100です。それに年金現価係数4点32を掛け、売却額15000に0点78を掛けた額を足し、初期投資150000を引きます。結果は78132千円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毎年の資金流入には年金現価係数を、最終年だけの売却収入には複利現価係数を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "-38,508 千円",
+      "error_span": "-38,508 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "21,108 千円",
+      "error_span": "21,108 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "66,432 千円",
+      "error_span": "66,432 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "78,132 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "Z",
+      "meaning": "文字または識別子",
+      "reading": "ゼット"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "-",
+      "meaning": "負符号",
+      "reading": "マイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}

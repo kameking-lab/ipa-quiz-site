@@ -1,0 +1,193 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-zaimu-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/B1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025b.pdf"
+  },
+  "original": {
+    "prompt": "損益計算書項目のうち、営業損益計算の区分に含まれるものとして、最も適切な ものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "国庫補助金受贈益"
+      },
+      {
+        "label_official": "イ",
+        "text": "支払利息"
+      },
+      {
+        "label_official": "ウ",
+        "text": "のれん償却"
+      },
+      {
+        "label_official": "エ",
+        "text": "有価証券利息"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "損益計算書項目のうち、営業損益計算の区分に含まれるものとして、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。損益計算書。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "損益計算書項目のうち、営業損益計算の区分に含まれるものとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。国庫補助金受贈益。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。支払利息。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。のれん償却。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。有価証券利息。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益計算書項目のうち、営業損益計算の区分に含まれるものとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウの選択肢。のれん償却です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "のれん償却は通常、販売費及び一般管理費として営業損益に含める。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの選択肢は、国庫補助金受贈益は通常、営業損益の区分に含まれない。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの選択肢は、支払利息は営業外費用。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの選択肢は、有価証券利息は営業外収益。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "のれんの通常の償却は、営業損益の区分に含まれます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "国庫補助金受贈益",
+      "error_span": "国庫補助金受贈益",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "支払利息",
+      "error_span": "支払利息",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "のれん償却",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "有価証券利息",
+      "error_span": "有価証券利息",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ]
+}

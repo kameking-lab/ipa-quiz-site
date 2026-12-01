@@ -1,0 +1,183 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-zaimu-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/B1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025b.pdf"
+  },
+  "original": {
+    "prompt": "以下の資料に基づき、貸倒引当金に関する当期の決算整理で計上される貸倒引当 金繰入のうち、損益計算書における販売費及び一般管理費に含まれる金額として、 最も適切なものを下記の解答群から選べ。 【資料】 ・決算整理前残高試算表の借方には、売掛金が10,000,000 円、営業活動から生 じた未収入金が4,000,000 円、短期貸付金が5,000,000 円計上されている。こ れらはいずれも当期に生じたものであり、期首にあった売掛金等は全額回収済 みである。 ・決算整理前残高試算表の貸方には、貸倒引当金が50,000 円計上されている。 これはすべて前期末に売掛金について設定された貸倒引当金の残額である。 ・売掛金の期末残高に対しては2%の貸倒れを見積もり、未収入金と短期貸付 金の期末残高に対しては20 %の貸倒れを見積もっている。 ・貸倒引当金繰入の処理にあたっては、差額補充法を採用している。 〔解答群〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200,000 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "950,000 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1,000,000 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,150,000 円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "貸倒引当金について、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問1。貸倒引当金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の資料に基づき、貸倒引当金に関する当期の決算整理で計上される貸倒引当金繰入のうち、損益計算書における販売費及び一般管理費に含まれる金額として、最も適切なものを選択肢から選べ。資料です。決算整理前残高試算表の借方には、売掛金が10000000円、営業活動から生じた未収入金が4000000円、短期貸付金が5000000円計上されている。これらはいずれも当期に生じたものであり、期首にあった売掛金等は全額回収済みである。決算整理前残高試算表の貸方には、貸倒引当金が50000円計上されている。これはすべて前期末に売掛金について設定された貸倒引当金の残額である。売掛金の期末残高に対しては2パーセントの貸倒れを見積もり、未収入金と短期貸付金の期末残高に対しては20パーセントの貸倒れを見積もっている。貸倒引当金繰入の処理にあたっては、差額補充法を採用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。200000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。950000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1000000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1150000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貸倒引当金について、最も適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイの選択肢。950000円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "まず売掛金1000万円の2パーセントは20万円、営業活動の未収入金400万円の20パーセントは80万円です。二つを足すと100万円です。差額補充法なので、既に残っている引当金5万円を差し引き、繰入額は95万円です。短期貸付金は営業活動による債権ではないので、この販売費及び一般管理費には含めません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "差額補充法では、期末に必要な引当金のうち足りない金額だけを計上します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200,000 円",
+      "error_span": "200,000 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "950,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1,000,000 円",
+      "error_span": "1,000,000 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,150,000 円",
+      "error_span": "1,150,000 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}
