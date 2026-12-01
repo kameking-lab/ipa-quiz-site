@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。車両系建設機械の耐用年数です。",
+      "say": "正解はイ。車両系建設機械の耐用年数は、この作業計画に示す項目に含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "労働安全衛生規則155条が作業計画に示す事項として挙げているものに、耐用年数は含まれません。",
+      "say": "イの耐用年数は、機械をどれだけの年数使えるかに関わる情報です。ここで問う作業計画には、現場でどの機械をどう使うかを示します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "運行経路は、接触や転倒などを防ぐため作業計画で定める事項に含まれます。",
+      "say": "ロの運行経路は、機械をどこで走行させるかです。現場の人や物との接触を避けるために示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "作業の方法は、作業計画であらかじめ定める事項に含まれます。",
+      "say": "ハの作業の方法は、機械を使ってどう作業するかという手順です。作業前に計画で定めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "機械の種類及び能力は、作業条件に合う機械を選ぶため、作業計画に示す事項です。",
+      "say": "ニの種類と能力は、現場で予定する作業に合う機械かを確かめる情報です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "作業計画には機械の種類と能力、運行経路、作業の方法を示します。",
+      "say": "作業計画に示すのは、機械の種類と能力、通る経路、作業の方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "車両系建設機械による作業の方法",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "車両系建設機械の種類及び能力",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -210,6 +210,33 @@
     {
       "claim": "労働安全衛生規則155条が作業計画に示す事項として挙げているものに、耐用年数は含まれません",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "車両系建設機械の作業計画",
+      "rows": [
+        [
+          "機械",
+          "種類・能力"
+        ],
+        [
+          "移動",
+          "運行経路"
+        ],
+        [
+          "作業",
+          "作業方法"
+        ]
+      ],
+      "caption": "労働安全衛生規則で求める事項"
     }
   ]
 }

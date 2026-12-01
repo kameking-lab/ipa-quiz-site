@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。スラブ上の水平配管の振動を防止するためには、チェーン等を利用して、配筋された鉄筋と輸送管を緊結するという選択肢です。",
+      "say": "正解はハ。水平配管を、すでに組んだ鉄筋に直接結び付ける方法は不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "配筋された鉄筋に圧送配管を緊結すると、振動や力を鉄筋へ伝えてしまいます。配管を適切に支持し、鉄筋への直接の緊結は避けます。",
+      "say": "ハは、管の振動を抑えるため、管をスラブの鉄筋に固定する話でした。コンクリートが管を通るときの振動や力が、結び付けた鉄筋に伝わります。管を支えるには適切な固定器材を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "鉛直配管には自重と圧送による力が作用するため、適切な固定器材で十分に支持する必要があります。",
+      "say": "イは、縦方向の配管をしっかり固定する話でした。配管は上下や横に振動し、重さもかかるため、支持できる器材が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "配管を運び設置する前に、通路や足場の安全を確認する手順は適切です。",
+      "say": "ロは、作業前に通路と足場を確認する話でした。重い管を運ぶ前に、安全に進めるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "墜落防止設備を勝手に外さず、現場責任者の許可と適切な作業者、安全措置の下で扱う必要があります。",
+      "say": "ニは、妨げになる手すりなどを外す際に、責任者の許可を取る話でした。墜落を防ぐ設備を扱う作業なので、勝手に外さず、安全措置の下で行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "圧送配管は専用の固定器材などで固定し、振動を配筋へ直接伝えないようにします。",
+      "say": "配管を固定するときは、管の振動や力を、鉄筋など本来支えに使わない部材へ伝えないことが大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "鉛直配管は、鉛直方向と水平方向に振動するので、座付きベント管(曲り管)、ワイヤ、アンカーチェーン、固定器材等を使用して十分に固定する。",
+      "judgement_span": "使用して十分に固定する",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -183,23 +183,23 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "配管作業を行うときは、現場内の安全通路、作業用足場等の安全確認をした上で、作業にかかる。",
+      "judgement_span": "安全通路、作業用足場等の安全確認",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "スラブ上の水平配管の振動を防止するためには、チェーン等を利用して、配筋された鉄筋と輸送管を緊結する。",
-      "error_span": "スラブ上の水平配管の振動を防止するためには、チェーン等を利用して、配筋された鉄筋と輸送管を緊結する。",
+      "judgement_span": "配筋された鉄筋と輸送管を緊結",
+      "error_span": "配筋された鉄筋と輸送管を緊結",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "配管経路上で障害となる足場の手すり等の取り外しは、現場責任者の許可を受けた上で、有資格者が行う。",
+      "judgement_span": "現場責任者の許可を受けた上で",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -220,6 +220,33 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "圧送の配管作業で確認すること",
+      "rows": [
+        [
+          "固定",
+          "適切な固定器材に力を受けさせる"
+        ],
+        [
+          "作業前",
+          "通路・足場を確認"
+        ],
+        [
+          "手すりの取外し",
+          "責任者の許可と安全措置"
+        ]
+      ],
+      "caption": "管の力と作業者の安全を考える"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。骨材の事前吸水が不十分な場合は、骨材の圧力吸水による閉塞が生じやすいという選択肢です。",
+      "say": "正解はイ。軽量骨材に事前に水を吸わせていないと、圧送中に吸水して管が詰まりやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "軽量骨材が圧送中に水を吸うと、コンクリートの流動性が低下します。事前吸水が不足すると閉塞しやすくなります。",
+      "say": "イは、軽い骨材が押されながら水を吸う話でした。水が骨材の中に移ると、まわりの材料が流れにくくなります。送り出す前の吸水が足りないと、管が詰まる原因になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "軽量コンクリートを、極めて小さい水セメント比で特徴付けるのは誤りです。高強度コンクリートとの混同です。",
+      "say": "ロは、水の量がセメントに比べ極めて少ないことを原因にしました。これは、高強度コンクリートの配合に関わる説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "単位セメント量が小さいことを軽量コンクリートの一般的な特徴とし、それだけで圧送負荷を説明する点が不適切です。",
+      "say": "ハは、決まった体積に入れるセメントが少ないことを、軽量コンクリートの一般の特徴としました。ここで注意するのは軽量骨材の吸水です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "繊維のかたまりや弁への噛み込みは、繊維を用いるコンクリートの問題であり、軽量骨材の特有の問題ではありません。",
+      "say": "ニは、繊維がからまったり弁に挟まったりする話でした。繊維を入れるコンクリートに関する問題です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "軽量骨材の事前吸水は、圧送中の水分の取り込みによる流動性の低下を抑えます。",
+      "say": "軽量骨材を使う圧送では、管の中で骨材が水を吸って流れを妨げることに注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "骨材の事前吸水が不十分な場合は、骨材の圧力吸水による閉塞が生じやすい。",
+      "judgement_span": "骨材の圧力吸水による閉塞",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -183,26 +183,48 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "水セメント比が極めて小さいので、圧送抵抗が大きくなる。",
-      "error_span": "水セメント比が極めて小さいので、圧送抵抗が大きくなる。",
+      "judgement_span": "水セメント比が極めて小さい",
+      "error_span": "水セメント比が極めて小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "単位セメント量が小さいため圧送負荷が大きく、材料分離による閉塞が生じやすい。",
-      "error_span": "単位セメント量が小さいため圧送負荷が大きく、材料分離による閉塞が生じやすい。",
+      "judgement_span": "単位セメント量が小さい",
+      "error_span": "単位セメント量が小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "繊維のかたまりによる閉塞や、弁の摺動部への材料の噛み込みが生じやすい。",
-      "error_span": "繊維のかたまりによる閉塞や、弁の摺動部への材料の噛み込みが生じやすい。",
+      "judgement_span": "繊維のかたまりによる閉塞",
+      "error_span": "繊維のかたまりによる閉塞",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "軽量骨材が圧力で水を吸うとき",
+      "rows": [
+        [
+          "圧力がかかる",
+          "骨材が水を吸う"
+        ],
+        [
+          "流動性が下がる",
+          "骨材の外側にある水が減る"
+        ],
+        [
+          "結果",
+          "管内で詰まりやすくなる"
+        ]
+      ],
+      "caption": "事前吸水が足りない場合"
     }
   ]
 }

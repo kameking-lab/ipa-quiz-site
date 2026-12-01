@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。コンクリートをなるべく横流ししないよう、数箇所に移動しながら打ち込むのがよいという選択肢です。",
+      "say": "正解はニ。横へ流さなくてすむよう、打ち込む位置を何か所かに移します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "打込み位置を移し、横流しを少なくすると材料分離を抑えられます。必要な位置へ直接供給することが基本です。",
+      "say": "ニは、必要な場所の近くにコンクリートを入れる話でした。一か所から長く横へ流すと、石と水分などが分かれて品質にむらが出ます。打込む位置を変えると、必要な場所に直接届けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "一気の高い打込みは、材料分離や型枠への過大な側圧につながります。高さに応じた計画が必要です。",
+      "say": "イは、壁や柱の高さによらず、一気に上まで入れる話でした。高さに応じて、材料の分離や型枠を押す力を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "部位の形状や締固め作業に合わせて吐出量を調整します。部位に関係なく一定にするという点が誤りです。",
+      "say": "ロは、どの場所にも同じ量を送り続けるとしました。部位の形や、材料を詰める作業に合わせて量を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "壁付きの鉄骨梁を片側から一気に打ち込むと、偏った荷重や充填不良につながります。適切な順序で施工します。",
+      "say": "ハは、鉄骨梁の片方から一気に入れる話でした。荷重が片側に偏ったり、奥まで詰まらなかったりしないよう、順序を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "打込みの位置を適宜移し、コンクリートの横流しを少なくします。",
+      "say": "横流しによる材料の分離を減らすため、打込み位置を近づけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,31 +175,31 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "壁・柱等の垂直部分は、コンクリートの打込み高さに関係なく、一気に上部まで打ち込むのがよい。",
-      "error_span": "壁・柱等の垂直部分は、コンクリートの打込み高さに関係なく、一気に上部まで打ち込むのがよい。",
+      "judgement_span": "一気に上部まで打ち込む",
+      "error_span": "一気に上部まで打ち込む",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "打込み部位に関係なく、一定の吐出量で連続的に打ち込むのがよい。",
-      "error_span": "打込み部位に関係なく、一定の吐出量で連続的に打ち込むのがよい。",
+      "judgement_span": "打込み部位に関係なく、一定の吐出量",
+      "error_span": "打込み部位に関係なく、一定の吐出量",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "鉄骨鉄筋コンクリート造の壁付きの鉄骨梁は、片方から一気に打ち込むのがよい。",
-      "error_span": "鉄骨鉄筋コンクリート造の壁付きの鉄骨梁は、片方から一気に打ち込むのがよい。",
+      "judgement_span": "片方から一気に打ち込む",
+      "error_span": "片方から一気に打ち込む",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "コンクリートをなるべく横流ししないよう、数箇所に移動しながら打ち込むのがよい。",
+      "judgement_span": "なるべく横流ししないよう",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -210,6 +210,33 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "材料分離を抑える打込み",
+      "rows": [
+        [
+          "位置",
+          "必要な場所の近くへ移動"
+        ],
+        [
+          "供給量",
+          "部位や締固めに合わせる"
+        ],
+        [
+          "結果",
+          "長い横流しを減らす"
+        ]
+      ],
+      "caption": "部位に合わせて位置と量を調整"
     }
   ]
 }

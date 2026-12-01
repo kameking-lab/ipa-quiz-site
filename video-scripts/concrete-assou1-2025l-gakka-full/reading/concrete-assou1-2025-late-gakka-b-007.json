@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。油圧シリンダでターンテーブル、旋回体、を旋回させるものは、全旋回ができるという選択肢です。",
+      "say": "正解はロ。油圧シリンダで旋回体を動かす方式には、回転できる範囲に限りがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "油圧シリンダで旋回させる方式は、シリンダのストロークなどにより旋回範囲が制限されます。これを全旋回可能とする点が誤りです。",
+      "say": "ロは、伸び縮みするシリンダで旋回体を一周回せるとしました。シリンダが動ける長さには端があり、その長さで動かす方式では、回転範囲も限られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "旋回装置には旋回範囲が制限される方式もあるため、この記述は適切です。",
+      "say": "イは、一周できないブーム旋回装置もあるという話でした。使う駆動方式によって旋回できる範囲が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "スイベルジョイントは回転部と固定部との間で油圧を伝え、全旋回に対応する構造です。",
+      "say": "ハは、回る継手を使うと一周できるという話でした。旋回継手は、固定側と回転側の間で、回りながら油圧を伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "旋回ベアリングは、固定側で荷重を支えながら旋回側を回転させる部品であり、この説明は適切です。",
+      "say": "ニは、旋回ベアリングの構造を述べています。回る側を固定側が支える軸受です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "シリンダによる旋回と、旋回継手を使った油圧伝達を区別します。",
+      "say": "回転の範囲は、旋回体をどう動かし、回る部分に油圧をどう伝えるかで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,23 +175,23 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ブーム旋回装置には、全旋回できないものがある。",
+      "judgement_span": "全旋回できないものがある",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "油圧シリンダでターンテーブル(旋回体)を旋回させるものは、全旋回ができる。",
-      "error_span": "油圧シリンダでターンテーブル(旋回体)を旋回させるものは、全旋回ができる。",
+      "judgement_span": "油圧シリンダでターンテーブル(旋回体)を旋回させるものは、全旋回",
+      "error_span": "油圧シリンダでターンテーブル(旋回体)を旋回させるものは、全旋回",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "スイベルジョイント(旋回継手)を使用した油圧伝達装置は、全旋回ができる。",
+      "judgement_span": "スイベルジョイント(旋回継手)",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -199,7 +199,7 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "旋回ベアリングには、回転する部分とそれを支える固定部分がある。",
+      "judgement_span": "回転する部分とそれを支える固定部分",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -215,6 +215,32 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "ブームの旋回装置",
+      "rows": [
+        [
+          "油圧シリンダ方式",
+          "伸縮範囲が旋回を制限"
+        ],
+        [
+          "旋回継手",
+          "回転側へ油圧を伝える"
+        ],
+        [
+          "旋回ベアリング",
+          "固定側が回転側を支える"
+        ]
+      ],
+      "caption": "部品が担う役割を区別"
     }
   ]
 }

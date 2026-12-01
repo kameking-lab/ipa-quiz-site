@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ホースガイド式で、ホース径が125エーの場合は、5メートルとするという選択肢です。",
+      "say": "正解はイ。ホースガイド式で径が125エーなら、先端ホースの最大長さは5メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ホースガイド式の125エーでは、先端ホース長さの最大値は5メートルです。径と長さの組合せが合っています。",
+      "say": "イは、ホースを案内する形式と径の区分から、最大長さを選びます。ホースガイド式125エーでは、先端ホースは最長5メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ホースガイド式100エーの最大値は7メートルであり、設問の8メートルは長過ぎます。",
+      "say": "ロは、100エーで8メートルとしました。この区分の最大は7メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ホースガイド式90エーの最大値は8メートルであり、設問の9メートルは長過ぎます。",
+      "say": "ハは、90エーで9メートルとしました。この区分の最大は8メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "先端エルボ式の最大値は4メートルです。ホースガイド式の数値と混同しないようにします。",
+      "say": "ニは、先端エルボ式を6メートルとしました。先端の曲り管で接続するこの方式では、最大4メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "先端ホースの長さの上限は、取付け方式とホース径を合わせて判断します。",
+      "say": "先端ホースの最大長さは、接続の方式と、径の区分をそろえて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "ホースガイド式で、ホース径が125Aの場合は、5mとする。",
+      "judgement_span": "125Aの場合は、5m",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -192,24 +192,24 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "ホースガイド式で、ホース径が100Aの場合は、8mとする。",
-      "error_span": "ホースガイド式で、ホース径が100Aの場合は、8mとする。",
-      "reason_mode": "brief",
+      "judgement_span": "100Aの場合は、8m",
+      "error_span": "100Aの場合は、8m",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "ホースガイド式で、ホース径が90Aの場合は、9mとする。",
-      "error_span": "ホースガイド式で、ホース径が90Aの場合は、9mとする。",
-      "reason_mode": "brief",
+      "judgement_span": "90Aの場合は、9m",
+      "error_span": "90Aの場合は、9m",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "先端エルボ式の場合は、6mとする。",
-      "error_span": "先端エルボ式の場合は、6mとする。",
+      "judgement_span": "先端エルボ式の場合は、6m",
+      "error_span": "先端エルボ式の場合は、6m",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -245,6 +245,37 @@
     {
       "claim": "ホースガイド式の125Aでは、先端ホース長さの最大値は5mです",
       "source": "https://www.jci-net.or.jp/j/publish/standard/pdf/r-004_pumuping_checklist_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "先端ホースの最大長さ",
+      "rows": [
+        [
+          "ホースガイド式125A",
+          "5 m"
+        ],
+        [
+          "ホースガイド式100A",
+          "7 m"
+        ],
+        [
+          "ホースガイド式90A",
+          "8 m"
+        ],
+        [
+          "先端エルボ式",
+          "4 m"
+        ]
+      ],
+      "caption": "方式と径の区分に対応"
     }
   ]
 }

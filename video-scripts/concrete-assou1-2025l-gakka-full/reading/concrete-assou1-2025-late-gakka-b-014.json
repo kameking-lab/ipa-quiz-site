@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。メーカーの指定する方法でボルトを交換し、トルクレンチを使って締め付けるという選択肢です。",
+      "say": "正解はニ。メーカー指定の方法でボルトを交換し、トルクレンチで締めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "メーカー指定の方法でボルトを交換し、トルクレンチで所定の締付けを管理する組合せが適切です。",
+      "say": "ニは、回転部を支えるベアリングの取付けボルトが緩んだ場合でした。指定の方法で取り替え、締める力を管理できるトルクレンチで、決められた締付けを行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ボルトの処置はメーカーの方法に従い、締付けはトルクで管理します。",
+      "say": "回転部のボルトは、交換方法と締付けの強さをメーカーの指定に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,10 +169,28 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "メーカーの指定する方法でボルトを交換し、トルクレンチを使って締め付ける。",
+      "judgement_span": "ボルトを交換し、トルクレンチ",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "旋回ベアリングの取付けボルトに緩み",
+      "rows": [
+        [
+          "交換",
+          "メーカー指定の方法"
+        ],
+        [
+          "締付け",
+          "トルクレンチで所定の強さに管理"
+        ]
+      ],
+      "caption": "締め直すだけで済ませない"
     }
   ]
 }

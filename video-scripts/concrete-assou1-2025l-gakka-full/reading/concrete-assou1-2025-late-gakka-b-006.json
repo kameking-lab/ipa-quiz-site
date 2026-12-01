@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。スクイズ式コンクリートポンプでは、ローラがポンピングチューブを絞りながらコンクリートを押し出すという選択肢です。",
+      "say": "正解はイ。スクイズ式は、ローラでチューブを絞りながらコンクリートを押し出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "スクイズ式は、弾性のあるチューブをローラで絞って中のコンクリートを送り出す方式です。",
+      "say": "イは、柔らかい管を順に押して、中の材料を前へ送る方式でした。ローラがチューブを絞り、絞った位置が進むにつれて、コンクリートも先へ押されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "吸入ガイドはコンクリートをシリンダへ導くためのものです。空気の吸込みを良くする装置ではありません。",
+      "say": "ロは、吸入ガイドが空気を吸いやすくするとしました。案内するのは、シリンダに入るコンクリートです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "吸入時はピストンがホッパから離れる側へ後退し、シリンダ内にコンクリートを取り込みます。",
+      "say": "ハは、吸い込むときにピストンが材料の入ったホッパへ進むとしました。吸い込むときは、空間を広げるため離れる向きに動きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "一般に高圧の圧送にはピストン式が適します。スクイズ式の最大吐出圧力の方が高いという比較は逆です。",
+      "say": "ニは、スクイズ式の方がより高い圧力を出せるとしました。一般に高い圧力での圧送にはピストン式が向いています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "スクイズ式は、ローラでチューブを絞りながらコンクリートを送ります。",
+      "say": "スクイズ式はローラとチューブ、ピストン式は筒の中を動くピストンで送ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "スクイズ式コンクリートポンプでは、ローラがポンピングチューブを絞りながらコンクリートを押し出す。",
+      "judgement_span": "ローラがポンピングチューブを絞りながら",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -183,26 +183,48 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "吸入ガイド付きスイングバルブは、コンクリートシリンダへの空気の吸い込みを良くしたものである。",
-      "error_span": "吸入ガイド付きスイングバルブは、コンクリートシリンダへの空気の吸い込みを良くしたものである。",
+      "judgement_span": "空気の吸い込みを良くした",
+      "error_span": "空気の吸い込みを良くした",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "ピストン式コンクリートポンプの吸入行程では、コンクリートピストンがホッパ側に進む。",
-      "error_span": "ピストン式コンクリートポンプの吸入行程では、コンクリートピストンがホッパ側に進む。",
+      "judgement_span": "コンクリートピストンがホッパ側に進む",
+      "error_span": "コンクリートピストンがホッパ側に進む",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "スクイズ式は、ピストン式と比べて最大吐出圧力が高い。",
-      "error_span": "スクイズ式は、ピストン式と比べて最大吐出圧力が高い。",
+      "judgement_span": "スクイズ式は、ピストン式と比べて最大吐出圧力が高い",
+      "error_span": "スクイズ式は、ピストン式と比べて最大吐出圧力が高い",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "コンクリートポンプの方式",
+      "rows": [
+        [
+          "スクイズ式",
+          "ローラでチューブを絞る"
+        ],
+        [
+          "ピストン式",
+          "シリンダ内のピストンで送る"
+        ]
+      ],
+      "caption": "材料を動かす部品を見る"
     }
   ]
 }
