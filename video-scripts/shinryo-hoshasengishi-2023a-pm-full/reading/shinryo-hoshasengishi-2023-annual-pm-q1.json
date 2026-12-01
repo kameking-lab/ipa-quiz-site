@@ -1,0 +1,326 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_01.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-06.html"
+    ]
+  },
+  "original": {
+    "prompt": "放射性核種の半減期で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "生物学的半減期は核種に依存しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "3 半減期後に原子数は最初の1/3 になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "半減期が長い核種ほど壊変定数が大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "有効半減期は内部被ばく防護の指標として用いられる。"
+      },
+      {
+        "label_official": "5",
+        "text": "有効半減期は物理学的半減期と生物学的半減期の和である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放射性核種の半減期で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。放射性核種の半減期。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射性核種の半減期で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。生物学的半減期は核種に依存しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3 半減期後に原子数は最初の1割る3 になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。半減期が長い核種ほど壊変定数が大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。有効半減期は内部被ばく防護の指標として用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。有効半減期は物理学的半減期と生物学的半減期の和である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性核種の半減期で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。有効半減期は内部被ばく防護の指標として用いられるという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「有効半減期は内部被ばく防護の指標として用いられる」という内容でした。半減期は、同じ種類の原子核の数が半分になるまでの時間です。体内の放射能が減少する速さを表し、内部被ばく評価に使われる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「生物学的半減期は核種に依存しない」という内容でした。体内での挙動は化学形や元素によって異なり、核種に無関係とはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「3 半減期後に原子数は最初の1割る3 になる」という内容でした。半減する操作を3回繰り返すため、残る原子数は1割る8になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「半減期が長い核種ほど壊変定数が大きい」という内容でした。壊変定数は半減期に反比例し、半減期が長いほど小さい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「有効半減期は物理学的半減期と生物学的半減期の和である」という内容でした。逆数の和をとる関係であり、半減期そのものの和ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "有効半減期は、物理的壊変と体外への排泄を合わせた体内放射能の減少を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "生物学的半減期は核種に依存しない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3 半減期後に原子数は最初の1/3 になる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "半減期が長い核種ほど壊変定数が大きい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "有効半減期は内部被ばく防護の指標として用いられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "有効半減期は物理学的半減期と生物学的半減期の和である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.11",
+        "q1.12",
+        "q1.13"
+      ],
+      "kind": "term_list",
+      "title": "放射性核種の半減期",
+      "rows": [
+        [
+          "4の判断",
+          "体内の放射能が減少する速さを表し、内部被ばく評価に使われる"
+        ],
+        [
+          "生物学的半減期は核種に依存しない",
+          "体内での挙動は化学形や元素によって異なり、核種に無関係とはいえない"
+        ],
+        [
+          "2の判断",
+          "半減する操作を3回繰り返すため、残る原子数は1/8になります"
+        ],
+        [
+          "半減期が長い核種ほど壊変定数が大きい",
+          "壊変定数は半減期に反比例し、半減期が長いほど小さい"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.11": 1,
+        "q1.12": 2,
+        "q1.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/3",
+      "meaning": "1割る3",
+      "reading": "1割る3"
+    },
+    {
+      "literal": "1/8",
+      "meaning": "1割る8",
+      "reading": "1割る8"
+    }
+  ]
+}

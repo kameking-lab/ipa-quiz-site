@@ -1,0 +1,361 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-pm-q86",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_01.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-06.html",
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_02.pdf#page=16"
+    ]
+  },
+  "original": {
+    "prompt": "胸部単純CT 像（別冊No. 12）を別に示す。\nカテーテルが挿入されている部位はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "奇静脈"
+      },
+      {
+        "label_official": "2",
+        "text": "上大静脈"
+      },
+      {
+        "label_official": "3",
+        "text": "大動脈弓"
+      },
+      {
+        "label_official": "4",
+        "text": "上行大動脈"
+      },
+      {
+        "label_official": "5",
+        "text": "右鎖骨下動脈"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "カテーテルが挿入されている部位はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q86.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。胸部シーティーとカテーテル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胸部単純シーティー 像、別冊ナンバー 12、を提示します。カテーテルが挿入されている部位はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "胸の輪切り像で、2つの肺の間に太い血管や気管が見えます。細いカテーテルは太い血管の1つの内側に写ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。奇静脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。上大静脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大動脈弓。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。上行大動脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。右鎖骨下動脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カテーテルが挿入されている部位はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。上大静脈です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q86.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「上大静脈」という内容でした。カテーテルは、血管などの体の中へ入れて使う細い管です。カテーテルは、上行大動脈の右側で縦隔内を走る静脈内に見える。画像の左右表示を確認し、上大静脈と大動脈、奇静脈を位置関係から区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q86.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「奇静脈」という内容でした。奇静脈はより後方の位置関係となり、示されたカテーテルの部位とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q86.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「大動脈弓」という内容でした。大動脈弓の位置と形は、示された静脈内のカテーテル位置と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q86.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「上行大動脈」という内容でした。上行大動脈の内腔ではなく、その右側の静脈内に位置している。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q86.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「右鎖骨下動脈」という内容でした。右鎖骨下動脈は、提示された断面のカテーテル留置部位とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q86.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "カテーテルは、上行大動脈の右側で縦隔内を走る静脈内に見える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "奇静脈",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "上大静脈",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大動脈弓",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q86.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "上行大動脈",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q86.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "右鎖骨下動脈",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q86.16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q86.12",
+        "q86.13",
+        "q86.14",
+        "q86.15"
+      ],
+      "kind": "term_list",
+      "title": "胸部CTとカテーテル",
+      "rows": [
+        [
+          "上大静脈",
+          "カテーテルは、上行大動脈の右側で縦隔内を走る静脈内に見える"
+        ],
+        [
+          "奇静脈",
+          "奇静脈はより後方の位置関係となり、示されたカテーテルの部位とは異なる"
+        ],
+        [
+          "大動脈弓",
+          "大動脈弓の位置と形は、示された静脈内のカテーテル位置と異なる"
+        ],
+        [
+          "上行大動脈",
+          "上行大動脈の内腔ではなく、その右側の静脈内に位置している"
+        ]
+      ],
+      "active": {
+        "q86.12": 0,
+        "q86.13": 1,
+        "q86.14": 2,
+        "q86.15": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/questions/shinryo-hoshasengishi/75-pm-book-12.jpg"
+      ],
+      "gist_note": "胸の輪切り像で、2つの肺の間に太い血管や気管が見えます。細いカテーテルは太い血管の1つの内側に写ります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/shinryo-hoshasengishi/75-pm-book-12.jpg"
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "No.",
+      "meaning": "ナンバー",
+      "reading": "ナンバー"
+    }
+  ]
+}

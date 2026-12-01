@@ -1,0 +1,402 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-pm-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_01.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-06.html"
+    ]
+  },
+  "original": {
+    "prompt": "99Mo‒99mTc ジェネレータをミルキングしたときの99mTc の放射能を表すのはど\nれか。",
+    "conditions": [
+      "ただし、AM を99Mo の放射能、λT を99mTc の壊変定数、λM を99Mo の壊変定数、\nt をミルキング後の経過時間とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.877 × A_M × λ_M/(λ_M−λ_T) × (e^(−λ_M t)−e^(−λ_T t))"
+      },
+      {
+        "label_official": "2",
+        "text": "0.877 × A_M × λ_M/(λ_M−λ_T) × (e^(−λ_T t)−e^(−λ_M t))"
+      },
+      {
+        "label_official": "3",
+        "text": "0.877 × A_M × λ_M/(λ_T−λ_M) × (e^(−λ_T t)−e^(−λ_M t))"
+      },
+      {
+        "label_official": "4",
+        "text": "0.877 × A_M × λ_T/(λ_T−λ_M) × (e^(−λ_M t)−e^(−λ_T t))"
+      },
+      {
+        "label_official": "5",
+        "text": "0.877 × A_M × λ_T/(λ_T−λ_M) × (e^(−λ_T t)−e^(−λ_M t))"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "99Mo‒99mTcジェネレータをミルキングしたときの99mTcの放射能を表すのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ジェネレータの放射能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モリブデン99・テクネチウム99エム ジェネレータをミルキングしたときのテクネチウム99エム の放射能を表すのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、エー添え字エムをモリブデン99の放射能、ラムダ添え字ティーをテクネチウム99エムの壊変定数、ラムダ添え字エムをモリブデン99の壊変定数、ティーをミルキング後の経過時間とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "原本には、モリブデン99とテクネチウム99エムの壊変定数を使った5つの式があります。分数と、指数関数を引く順を各選択肢で読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字エム、分母がラムダ添え字エムからラムダ添え字ティーを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字エムかけるティー乗から、イーのマイナスラムダ添え字ティーかけるティー乗を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字エム、分母がラムダ添え字エムからラムダ添え字ティーを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字ティーかけるティー乗から、イーのマイナスラムダ添え字エムかけるティー乗を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字エム、分母がラムダ添え字ティーからラムダ添え字エムを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字ティーかけるティー乗から、イーのマイナスラムダ添え字エムかけるティー乗を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字ティー、分母がラムダ添え字ティーからラムダ添え字エムを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字エムかけるティー乗から、イーのマイナスラムダ添え字ティーかけるティー乗を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字ティー、分母がラムダ添え字ティーからラムダ添え字エムを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字ティーかけるティー乗から、イーのマイナスラムダ添え字エムかけるティー乗を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モリブデン99・テクネチウム99エムジェネレータをミルキングしたときのテクネチウム99エムの放射能を表すのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。0.877かけるエー添え字エム。さらに、分子がラムダ添え字ティー、分母がラムダ添え字ティーからラムダ添え字エムを引いた値の分数と、指数関数の差をかけます。差は、イーのマイナスラムダ添え字エムかけるティー乗から、イーのマイナスラムダ添え字ティーかけるティー乗を引きです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「0.877かけるエー添え字エム」という内容でした。放射能は、一定時間あたりに原子核が壊変する数で表します。娘核種の壊変定数を分子に置き、親の減衰項から娘の減衰項を引く。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「0.877かけるエー添え字エム」という内容でした。分子が親核種の壊変定数となっており、娘核種の放射能への換算と合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「0.877かけるエー添え字エム」という内容でした。分子の壊変定数と指数関数の差の向きが、求める放射能に合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「0.877かけるエー添え字エム」という内容でした。指数関数の差が逆であり、この核種の関係では負の値になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「0.877かけるエー添え字エム」という内容でした。正の分母に対して指数関数の差が逆であり、放射能が負になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "娘核種の生成と壊変を同時に考える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.877 × A_M × λ_M/(λ_M−λ_T) × (e^(−λ_M t)−e^(−λ_T t))",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.877 × A_M × λ_M/(λ_M−λ_T) × (e^(−λ_T t)−e^(−λ_M t))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.877 × A_M × λ_M/(λ_T−λ_M) × (e^(−λ_T t)−e^(−λ_M t))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "0.877 × A_M × λ_T/(λ_T−λ_M) × (e^(−λ_M t)−e^(−λ_T t))",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0.877 × A_M × λ_T/(λ_T−λ_M) × (e^(−λ_T t)−e^(−λ_M t))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.13",
+        "q2.14",
+        "q2.15",
+        "q2.16"
+      ],
+      "kind": "term_list",
+      "title": "ジェネレータの放射能",
+      "rows": [
+        [
+          "4の判断",
+          "娘核種の壊変定数を分子に置き、親の減衰項から娘の減衰項を引く"
+        ],
+        [
+          "1の判断",
+          "分子が親核種の壊変定数となっており、娘核種の放射能への換算と合わない"
+        ],
+        [
+          "2の判断",
+          "分子の壊変定数と指数関数の差の向きが、求める放射能に合わない"
+        ],
+        [
+          "3の判断",
+          "指数関数の差が逆であり、この核種の関係では負の値になります"
+        ]
+      ],
+      "active": {
+        "q2.13": 0,
+        "q2.14": 1,
+        "q2.15": 2,
+        "q2.16": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "image_urls": [
+        "/questions/shinryo-hoshasengishi/75-pm-q002-original.png"
+      ],
+      "gist_note": "原本には、モリブデン99とテクネチウム99エムの壊変定数を使った5つの式があります。分数と、指数関数を引く順を各選択肢で読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/shinryo-hoshasengishi/75-pm-q002-original.png"
+  ],
+  "symbols": [
+    {
+      "literal": "99Mo",
+      "meaning": "モリブデン99",
+      "reading": "モリブデン99"
+    },
+    {
+      "literal": "99mTc",
+      "meaning": "テクネチウム99エム",
+      "reading": "テクネチウム99エム"
+    },
+    {
+      "literal": "AM",
+      "meaning": "エーエム",
+      "reading": "エーエム"
+    },
+    {
+      "literal": "T",
+      "meaning": "ティー",
+      "reading": "ティー"
+    },
+    {
+      "literal": "M",
+      "meaning": "エム",
+      "reading": "エム"
+    },
+    {
+      "literal": "t",
+      "meaning": "ティー",
+      "reading": "ティー"
+    },
+    {
+      "literal": "λ",
+      "meaning": "ラムダ",
+      "reading": "ラムダ"
+    }
+  ]
+}

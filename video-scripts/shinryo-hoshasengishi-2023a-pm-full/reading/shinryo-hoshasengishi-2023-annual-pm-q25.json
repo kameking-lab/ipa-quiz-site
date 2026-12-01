@@ -1,0 +1,331 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-pm-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-06.html"
+    ]
+  },
+  "original": {
+    "prompt": "PET 装置のデータ補正で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3D 収集では散乱線補正は必要ない。"
+      },
+      {
+        "label_official": "2",
+        "text": "外部線源法は近似的な減弱補正である。"
+      },
+      {
+        "label_official": "3",
+        "text": "定性測定では計数損失補正は行わない。"
+      },
+      {
+        "label_official": "4",
+        "text": "偶発同時計数補正にはシングル計数率を使用する方法がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "検出器感度補正はPET 検査前に撮影したCT データを使用する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "PET装置のデータ補正で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ペット装置のデータ補正。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ペット 装置のデータ補正で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3ディー 収集では散乱線補正は必要ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外部線源法は近似的な減弱補正である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。定性測定では計数損失補正は行わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。偶発同時計数補正にはシングル計数率を使用する方法がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。検出器感度補正はペット 検査前に撮影したシーティー データを使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ペット装置のデータ補正で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。偶発同時計数補正にはシングル計数率を使用する方法があるという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「偶発同時計数補正にはシングル計数率を使用する方法がある」という内容でした。各検出器のシングル計数率から、偶発同時計数を推定する方法があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「3ディー 収集では散乱線補正は必要ない」という内容でした。3ディー収集でも散乱した光子の影響があり、散乱線補正は必要になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「外部線源法は近似的な減弱補正である」という内容でした。外部線源による透過測定は、近似的な補正とする説明とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「定性測定では計数損失補正は行わない」という内容でした。定性画像でも計数損失は画質に影響し、補正を行わないとはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「検出器感度補正はペット 検査前に撮影したシーティー データを使用する」という内容でした。シーティーデータは主に減弱補正に使われ、検出器感度補正の説明ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偶発同時計数は、無関係な光子が同時計数時間幅に入ることで生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3D 収集では散乱線補正は必要ない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外部線源法は近似的な減弱補正である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "定性測定では計数損失補正は行わない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "偶発同時計数補正にはシングル計数率を使用する方法がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "検出器感度補正はPET 検査前に撮影したCT データを使用する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q25.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.10",
+        "q25.11",
+        "q25.12",
+        "q25.13"
+      ],
+      "kind": "term_list",
+      "title": "PET装置のデータ補正",
+      "rows": [
+        [
+          "4の判断",
+          "各検出器のシングル計数率から、偶発同時計数を推定する方法があります"
+        ],
+        [
+          "3D 収集では散乱線補正は必要ない",
+          "3D収集でも散乱した光子の影響があり、散乱線補正は必要になります"
+        ],
+        [
+          "外部線源法は近似的な減弱補正である",
+          "外部線源による透過測定は、近似的な補正とする説明とは異なる"
+        ],
+        [
+          "定性測定では計数損失補正は行わない",
+          "定性画像でも計数損失は画質に影響し、補正を行わないとはいえない"
+        ]
+      ],
+      "active": {
+        "q25.10": 0,
+        "q25.11": 1,
+        "q25.12": 2,
+        "q25.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PET",
+      "meaning": "ペット",
+      "reading": "ペット"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    }
+  ]
+}

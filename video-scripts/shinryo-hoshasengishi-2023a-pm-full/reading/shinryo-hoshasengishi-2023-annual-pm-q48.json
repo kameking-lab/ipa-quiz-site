@@ -1,0 +1,346 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-pm-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06b_01.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "reference_urls": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-06.html"
+    ]
+  },
+  "original": {
+    "prompt": "DICOM 規格について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "圧縮画像は扱えない。"
+      },
+      {
+        "label_official": "2",
+        "text": "通信プロトコルは規定されていない。"
+      },
+      {
+        "label_official": "3",
+        "text": "conformance statement（適合性宣言書）が装置に添付される。"
+      },
+      {
+        "label_official": "4",
+        "text": "DICOM 画像ファイルでは先頭から画像データが書き込まれている。"
+      },
+      {
+        "label_official": "5",
+        "text": "DICOM はdose information and communications in medicine の略である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "DICOM規格について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。ダイコム規格。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイコム 規格について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。圧縮画像は扱えない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。通信プロトコルは規定されていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コンフォーマンスステートメント、適合性宣言書、が装置に添付される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ダイコム 画像ファイルでは先頭から画像データが書き込まれている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ダイコム はドーズ インフォメーション アンド コミュニケーションズ イン メディシン の略である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイコム規格について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。コンフォーマンスステートメント、適合性宣言書、が装置に添付されるという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「コンフォーマンスステートメント、適合性宣言書、が装置に添付される」という内容でした。ダイコムは、医用画像の保存や機器どうしの交換に使う規格です。装置の対応機能などを示す適合性宣言書が添付されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「圧縮画像は扱えない」という内容でした。ダイコムでは圧縮画像も扱うため、圧縮画像を扱えないという断定は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「通信プロトコルは規定されていない」という内容でした。データ形式だけでなく通信に関する規定もあり、未規定ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ダイコム 画像ファイルでは先頭から画像データが書き込まれている」という内容でした。画像データ以外の属性情報なども持ち、先頭から画素だけを並べる形式ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ダイコム はドーズ インフォメーション アンド コミュニケーションズ イン メディシン の略である」という内容でした。先頭のディーはディーアイジーアイティーエーエルを表し、ディーオーエスイーとする名称は正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q48.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ダイコムでは、医用画像のデータ形式と通信の仕組みを扱う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "圧縮画像は扱えない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "通信プロトコルは規定されていない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q48.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "conformance statement（適合性宣言書）が装置に添付される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "DICOM 画像ファイルでは先頭から画像データが書き込まれている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "DICOM はdose information and communications in medicine の略である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q48.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.10",
+        "q48.11",
+        "q48.12",
+        "q48.13"
+      ],
+      "kind": "term_list",
+      "title": "DICOM規格",
+      "rows": [
+        [
+          "3の判断",
+          "装置の対応機能などを示す適合性宣言書が添付されます"
+        ],
+        [
+          "圧縮画像は扱えない",
+          "DICOMでは圧縮画像も扱うため、圧縮画像を扱えないという断定は誤りです"
+        ],
+        [
+          "通信プロトコルは規定されていない",
+          "データ形式だけでなく通信に関する規定もあり、未規定ではありません"
+        ],
+        [
+          "4の判断",
+          "画像データ以外の属性情報なども持ち、先頭から画素だけを並べる形式ではありません"
+        ]
+      ],
+      "active": {
+        "q48.10": 0,
+        "q48.11": 1,
+        "q48.12": 2,
+        "q48.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DICOM",
+      "meaning": "ダイコム",
+      "reading": "ダイコム"
+    },
+    {
+      "literal": "conformance statement",
+      "meaning": "コンフォーマンスステートメント",
+      "reading": "コンフォーマンスステートメント"
+    },
+    {
+      "literal": "dose information and communications in medicine",
+      "meaning": "ドーズ インフォメーション アンド コミュニケーションズ イン メディシン",
+      "reading": "ドーズ インフォメーション アンド コミュニケーションズ イン メディシン"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "Digital",
+      "meaning": "ディーアイジーアイティーエーエル",
+      "reading": "ディーアイジーアイティーエーエル"
+    },
+    {
+      "literal": "dose",
+      "meaning": "ディーオーエスイー",
+      "reading": "ディーオーエスイー"
+    }
+  ]
+}
