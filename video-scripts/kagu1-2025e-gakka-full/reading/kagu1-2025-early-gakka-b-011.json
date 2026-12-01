@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。他の乾燥速度に影響する条件が一定の場合、湿度を高くするほど乾燥が速い。",
+      "say": "正解はイです。湿度を高くするほど乾燥が速い、という記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "湿度を高くすると乾燥が速くなるという関係は誤りである。",
+      "say": "イは、他の条件をそろえて湿度を高くすると早く乾くとしています。湿度が高い空気にはすでに水分が多く含まれています。木材の水分は湿った空気より、乾いた空気の方へ逃げやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。厚い材は内部の水分が抜けるのに時間がかかる。",
+      "say": "ロは、厚い材の方が乾きにくいという記述です。内部の水分が表面まで移動する距離が長く、時間がかかります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。他の条件が同じなら、温度を高くすると乾燥は速くなる。",
+      "say": "ハは、他の条件をそろえて温度を上げると早く乾くという記述です。水分は、温度が高いほど移動し蒸発しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。一般に比重の大きい材の方が乾燥に時間がかかる。",
+      "say": "ニは、一般に比重の大きい材が乾きにくいという記述です。比重が大きい木は同じ大きさで重く、組織が緻密なものは水分が移動しにくい傾向があります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "湿度を高くすると乾燥が速くなるという関係は誤りである。",
+      "say": "周りの空気が乾いているほど木の水分は逃げやすく、厚い材は内部の水分が抜けるのに時間がかかります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,34 +165,55 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "他の乾燥速度に影響する条件が一定の場合、湿度を高くするほど乾燥が速い",
-      "error_span": "他の乾燥速度に影響する条件が一定の場合、湿度を高くするほど乾燥が速い",
+      "judgement_span": "湿度を高くするほど乾燥が速い",
+      "error_span": "湿度を高くするほど乾燥が速い",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "厚みが厚い材は、厚みが薄い材よりも乾燥が遅い",
+      "judgement_span": "厚みが薄い材よりも乾燥が遅い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "他の乾燥速度に影響する条件が一定の場合、温度を高くするほど乾燥が速い",
+      "judgement_span": "温度を高くするほど乾燥が速い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "一般に、比重の大きい材は、比重が小さい材よりも乾燥が遅い",
+      "judgement_span": "比重が小さい材よりも乾燥が遅い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "木材が乾く速さの条件",
+      "rows": [
+        [
+          "湿度が高い",
+          "水分が逃げにくい"
+        ],
+        [
+          "材が厚い",
+          "内部から水分が移動する距離が長い"
+        ],
+        [
+          "温度が高い",
+          "条件が同じなら水分が逃げやすい"
+        ]
+      ]
     }
   ]
 }

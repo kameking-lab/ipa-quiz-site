@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。長さが同じ場合、一般に、細い木ねじよりも太い木ねじの方が保持力が大きい。",
+      "say": "正解はハです。長さが同じなら、太い木ねじの方が一般に保持力が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "同じ長さなら一般に太い木ねじの方が保持力が大きい。",
+      "say": "ハは、同じ長さなら太い木ねじの方が抜けにくいという記述です。保持力は、木がねじを抜けないようにつかんでおく力です。同じ長さで太くなると、ねじが木とかみ合う範囲が大きくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。木口面の方が板目面より保持力が大きいという関係は誤りである。",
+      "say": "イは木口面の方が板目面より保持力が大きいとしています。木口は木の繊維の先が出る面で、ねじを繊維に沿って入れると、横から入れるときほど抜けにくくはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。軟らかい木材の方が保持力が大きいという関係は誤りである。",
+      "say": "ロは軟らかい木の方が保持力が大きいとしています。同じ条件では、硬い木の方がねじ山を支えやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。生材の方が乾燥材より保持力が大きいという関係は誤りである。",
+      "say": "ニは水分の多い生材の方が乾燥材より保持力が大きいとしています。一般的には乾燥材の方がねじを強く保持します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "同じ長さなら一般に太い木ねじの方が保持力が大きい。",
+      "say": "ねじの抜けにくさは、その太さと、ねじ山を木の繊維が支える状態で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,21 +167,21 @@
       "verdict": "incorrect",
       "judgement_span": "木口面は、板目面よりも保持力が大きい",
       "error_span": "木口面は、板目面よりも保持力が大きい",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "軟らかい木材は、硬い木材よりも保持力が大きい",
-      "error_span": "軟らかい木材は、硬い木材よりも保持力が大きい",
-      "reason_mode": "brief",
+      "judgement_span": "軟らかい木材は、硬い木材よりも",
+      "error_span": "軟らかい木材は、硬い木材よりも",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "長さが同じ場合、一般に、細い木ねじよりも太い木ねじの方が保持力が大きい",
+      "judgement_span": "太い木ねじの方が保持力が大きい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -189,10 +189,31 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "生材は、乾燥材よりも保持力が大きい",
-      "error_span": "生材は、乾燥材よりも保持力が大きい",
-      "reason_mode": "brief",
+      "judgement_span": "生材は、乾燥材よりも",
+      "error_span": "生材は、乾燥材よりも",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "木ねじの保持力を見る条件",
+      "rows": [
+        [
+          "ねじの太さ",
+          "同じ長さでは太い方が強く保持"
+        ],
+        [
+          "木の繊維",
+          "繊維に沿う木口より板目側が有利"
+        ],
+        [
+          "木の状態",
+          "硬さや水分も関係する"
+        ]
+      ]
     }
   ]
 }

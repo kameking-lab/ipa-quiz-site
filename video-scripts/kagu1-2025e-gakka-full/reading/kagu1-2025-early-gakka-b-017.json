@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。刃の回転速度の調整です。",
+      "say": "正解はロです。刃の回転速度を変えるという調整は、材の斜め送りの修正に適しません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "斜め送りの修正箇所として刃の回転速度を選ぶのは不適切である。",
+      "say": "ロは、刃の回転速度を変えるという方法です。一面かんな盤は、ロールで板を送り、刃で上の面を削ります。板が斜めに進むときは、板を支える位置や送り方に偏りがないかを調べます。刃が回る速さは、送りの向きを決める調整ではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。下部ローラは材の送り状態に関係する調整箇所である。",
+      "say": "イの下部ローラは板を下から支えます。支えの左右に差があると、送りにも影響します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。上部送込みローラは材の送り状態に関係する。",
+      "say": "ハの上部送込みローラは、加工前の板をつかんで刃の方へ送ります。送りの向きに関わる部品です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。上部送出しローラは材の送り状態に関係する。",
+      "say": "ニの上部送出しローラは、加工した板を出口側へ運びます。板がまっすぐ出るかに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "斜め送りの修正箇所として刃の回転速度を選ぶのは不適切である。",
+      "say": "板が斜めに進むときは、刃よりも材料を支えて送り出すローラの位置を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,34 +165,55 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "下部ローラの調整",
+      "judgement_span": "下部ローラ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "刃の回転速度の調整",
-      "error_span": "刃の回転速度の調整",
+      "judgement_span": "刃の回転速度",
+      "error_span": "刃の回転速度",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "上部送込みローラの調整",
+      "judgement_span": "上部送込みローラ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "上部送出しローラの調整",
+      "judgement_span": "上部送出しローラ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "かんな盤で材を送る部品",
+      "rows": [
+        [
+          "入口",
+          "上部送込みローラが板を送る"
+        ],
+        [
+          "下側",
+          "下部ローラが板を支える"
+        ],
+        [
+          "出口",
+          "上部送出しローラが板を送り出す"
+        ]
+      ]
     }
   ]
 }

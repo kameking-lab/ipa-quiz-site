@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。南京かんなは、曲面を削るのに使用される。",
+      "say": "正解はイです。南京かんなは、曲面を削るために使います。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "南京かんなは曲面の削りに用いる。",
+      "say": "イの南京かんなは、曲がった木の面を削る道具です。台が小さく、木の形に沿わせやすいので、丸みや曲線に沿って形を整えられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。外丸かんなを丸棒作りに使うとした用途の対応が誤りである。",
+      "say": "ロは外丸かんなを丸棒用としています。外丸かんなは台が外へ丸く出ているため、木のくぼんだ曲面を削れます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。反り台かんなは、設問のような溝作り用ではない。",
+      "say": "ハは反り台かんなを溝作り用としています。反った台は曲面に沿うための形で、溝の底や側面を一定の幅に削る用途とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。面取りかんなは角の面取りに使い、平面削り用とは区別する。",
+      "say": "ニは面取りかんなを平面用としています。面取りかんなは角を少し削り落とすための道具です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "南京かんなは曲面の削りに用いる。",
+      "say": "かんなは、台の形が加工したい面や角に合うかを見て使い分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "南京かんなは、曲面を削るのに使用される",
+      "judgement_span": "曲面を削る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -173,26 +173,51 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "外丸かんなは、丸棒を作るのに使用される",
-      "error_span": "外丸かんなは、丸棒を作るのに使用される",
-      "reason_mode": "brief",
+      "judgement_span": "丸棒を作る",
+      "error_span": "丸棒を作る",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "反り台かんなは、溝を作るのに使用される",
-      "error_span": "反り台かんなは、溝を作るのに使用される",
-      "reason_mode": "brief",
+      "judgement_span": "溝を作る",
+      "error_span": "溝を作る",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "面取りかんなは、平面を削るのに使用される",
-      "error_span": "面取りかんなは、平面を削るのに使用される",
-      "reason_mode": "brief",
+      "judgement_span": "平面を削る",
+      "error_span": "平面を削る",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "かんなと削る場所",
+      "rows": [
+        [
+          "南京かんな",
+          "曲がった木の面"
+        ],
+        [
+          "外丸かんな",
+          "くぼんだ曲面"
+        ],
+        [
+          "反り台かんな",
+          "曲面"
+        ],
+        [
+          "面取りかんな",
+          "部材の角"
+        ]
+      ]
     }
   ]
 }

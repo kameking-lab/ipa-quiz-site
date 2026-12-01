@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。天然乾燥で6か月たてば含水率10パーセントになる、という記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "天然乾燥の到達含水率は周囲の温湿度などに左右される。厚さと6か月という期間だけで10パーセントになるとはいえない。",
+      "say": "厚さ20から25ミリメートルの板が、半年ほどで含水率10パーセントになるという記述です。天然乾燥は、空気に木の水分を逃がす方法です。湿度や温度、風の通り方が変わると、乾く速さも落ち着く水分の量も変わります。厚さと期間だけでは判断できません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "厚さと6か月という期間だけで10パーセントになるとはいえない。",
+      "say": "天然乾燥では周囲の空気の状態も関わるため、乾燥後の水分は測って確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -111,17 +111,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "6か月ぐらいで含水率が10%になる",
+      "error_span": "6か月ぐらいで含水率が10%になる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
-      "error_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
+      "verdict": "correct",
+      "judgement_span": "6か月ぐらいで含水率が10%になる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -151,6 +151,27 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "天然乾燥を左右する条件",
+      "rows": [
+        [
+          "木材",
+          "板の厚さなど"
+        ],
+        [
+          "置く場所",
+          "湿度・温度・風通し"
+        ],
+        [
+          "結果",
+          "乾く速さと到達する含水率が変わる"
+        ]
+      ]
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。製図で中心線を示すのは、細い1点鎖線です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "中心線は細い一点鎖線で表す。破線との線種の違いを確認する。",
+      "say": "中心線を細い破線で描く、という記述が誤りです。中心線は、丸い穴の中心や左右対称の軸などを示します。長い線と点を交互に並べる1点鎖線を細く描きます。破線は、見えない輪郭などに使います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "破線との線種の違いを確認する。",
+      "say": "中心や対称の軸は1点鎖線、見えない輪郭は破線で見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -108,17 +108,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、中心線を表す線は、細い破線である",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "中心線を表す線は、細い破線",
+      "error_span": "中心線を表す線は、細い破線",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、中心線を表す線は、細い破線である",
-      "error_span": "日本産業規格(JIS)によれば、中心線を表す線は、細い破線である",
+      "verdict": "correct",
+      "judgement_span": "中心線を表す線は、細い破線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -138,6 +138,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "製図で線を使い分ける",
+      "rows": [
+        [
+          "細い1点鎖線",
+          "中心線"
+        ],
+        [
+          "破線",
+          "隠れた輪郭"
+        ]
+      ]
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はニ。駒止め金具を使い、木ねじ締めとする。",
+      "say": "正解はニです。天板が伸び縮みできるよう、駒止め金具で木ねじ締めにします。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "駒止め金具を用いた木ねじ締めで、甲板の伸縮に対応させる。",
+      "say": "ニは、駒止め金具を使って天板をねじで止める方法です。幕板は天板のすぐ下で脚をつなぐ板です。むく材の天板は、湿度によって特に木目を横切る方向に伸び縮みします。駒止め金具なら、天板を取り付けたまま、寸法が変わるための余裕を持たせられます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。接着で固定すると、むく甲板の伸縮を妨げる。",
+      "say": "イは、接着剤を使って幕板側からねじ止めします。接着が広く固定すると、天板が湿度で動く余地を減らします。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。接着とだぼで固定すると、甲板の伸縮への対応が難しい。",
+      "say": "ロは、接着とだぼで天板を幕板に固定します。丸い棒を差す位置が固定されるので、天板の伸び縮みに合わせにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。直接接着は甲板の伸縮を妨げるため適切でない。",
+      "say": "ハは幕板と天板を直接接着する方法です。伸びたい向きを固定すると、反りや割れにつながることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "駒止め金具を用いた木ねじ締めで、甲板の伸縮に対応させる。",
+      "say": "むく材の天板は、押さえながら横へ伸び縮みできる取り付け方を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,34 +167,51 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "接着剤を使い、幕板から木ねじ止めとする",
-      "error_span": "接着剤を使い、幕板から木ねじ止めとする",
-      "reason_mode": "brief",
+      "judgement_span": "幕板から木ねじ止め",
+      "error_span": "幕板から木ねじ止め",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "接着剤を使い、幕板にだぼ止めとする",
-      "error_span": "接着剤を使い、幕板にだぼ止めとする",
-      "reason_mode": "brief",
+      "judgement_span": "幕板にだぼ止め",
+      "error_span": "幕板にだぼ止め",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "幕板と甲板とを接着剤で直接接着する",
-      "error_span": "幕板と甲板とを接着剤で直接接着する",
-      "reason_mode": "brief",
+      "judgement_span": "接着剤で直接接着",
+      "error_span": "接着剤で直接接着",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "駒止め金具を使い、木ねじ締めとする",
+      "judgement_span": "駒止め金具を使い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "むく材の天板を取り付ける",
+      "rows": [
+        [
+          "固定する方向",
+          "天板が浮かないよう押さえる"
+        ],
+        [
+          "余裕を持たせる方向",
+          "木目を横切る伸び縮みに対応"
+        ]
+      ]
     }
   ]
 }
