@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。精密のせいです。",
+      "say": "正解は、イ。精密のせいです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "精進と書きます。芸の道で、一つのことに打ち込んで励むことです。",
+      "say": "イは「精密のせい」と同じ字です。精進では「しょう」と読みます。芸道に精進するとは、芸を身に付けるために打ち込んで励むことです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "合唱の唱には歌う意味があります。芸道に打ち込む意味の精進には、精密の精を使います。",
+      "say": "ウは「合唱のしょう」です。唱には歌う意味があるので、努力して励む意味とは違います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "精進は、学問や技芸に励むときにも使う語です。",
+      "say": "芸の道で励むことは、精密の「しょう」を使って精進と書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "精",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "唱",
       "error_span": "唱",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -201,6 +201,27 @@
       "error_span": "紹",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "term_list",
+      "title": "精の読みと意味",
+      "rows": [
+        [
+          "精密",
+          "「せい」と読む"
+        ],
+        [
+          "精進",
+          "「しょう」と読み、励むことを表す"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

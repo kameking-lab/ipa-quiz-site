@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。状況のきょうです。",
+      "say": "正解は、ウ。状況のきょうです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "戦況と書きます。戦いがどのように進んでいるかを表す語です。",
+      "say": "ウは「状況のきょう」です。戦況は、戦いがどのように進んでいるかという様子です。「詳しく報じられた」のは、その進み具合です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "国境の境は、場所などの境目を表す字です。",
+      "say": "アは「国境のきょう」です。境は、国と国などを分ける境目を表します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "況は、ものごとの様子を表す字です。",
+      "say": "戦いの様子は、状況の「きょう」を使って戦況と書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "境",
       "error_span": "境",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "況",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -213,6 +213,27 @@
       "error_span": "驚",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "戦況と国境",
+      "rows": [
+        [
+          "況",
+          "物事の様子"
+        ],
+        [
+          "境",
+          "場所などの境目"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

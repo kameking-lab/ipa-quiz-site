@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。反対または対応の意味を表す字を重ねたものです。",
+      "say": "正解は、イ。反対または対応の意味を表す字を重ねたものです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "身に着けることと脱ぐことを組み合わせた熟語です。",
+      "say": "イは「反対または対応する意味の字」です。着は身に着けること、脱は脱ぐことです。動作の向きが反対なので、対になる字を合わせた形です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "二つの動作が互いに反対の意味を持ちます。",
+      "say": "着脱は、身に着けることと脱ぐことを合わせた言葉です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "反対または対応の意味を表す字を重ねたもの（高低）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -198,6 +198,24 @@
       "error_span": "上の字が下の字の意味を打ち消しているもの（非常）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "着脱の構成",
+      "rows": [
+        [
+          "着",
+          "身に着ける"
+        ],
+        [
+          "脱",
+          "脱ぐ"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

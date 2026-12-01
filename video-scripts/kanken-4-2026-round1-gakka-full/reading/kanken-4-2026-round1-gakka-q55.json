@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。上に書く一字目が下に書く二字目の意味を打ち消しているものです。",
+      "say": "正解は、オ。上に書く一字目が下に書く二字目の意味を打ち消しているものです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "不は、後に続く「問う」の意味を打ち消しています。",
+      "say": "オは「上の字が下の字の意味を打ち消す」です。不問の問は、問いただすという意味です。不を前に付けると、問いたださないことを表します。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "不問に付す、とは、問題として問わないことです。",
+      "say": "不問は、問うという意味を不の字で打ち消しています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,8 +196,30 @@
       "verdict": "correct",
       "judgement_span": "上の字が下の字の意味を打ち消しているもの（非常）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "不問の構成",
+      "rows": [
+        [
+          "不",
+          "打ち消す"
+        ],
+        [
+          "問",
+          "問いただす"
+        ],
+        [
+          "関係",
+          "問いたださない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

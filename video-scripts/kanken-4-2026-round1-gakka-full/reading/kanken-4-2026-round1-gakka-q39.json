@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。望遠のぼうです。",
+      "say": "正解は、オ。望遠のぼうです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "待望と書きます。現れることを期待して待つ、という意味です。",
+      "say": "オは「希望のぼう」です。待望の大型新人は、現れることを期待して待っていた新人です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "多忙の忙は、用事が多くて忙しいことを表します。",
+      "say": "イは「忙しいのぼう」です。多忙なら仕事や用事が多い様子で、期待して待つ意味にはなりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "望は、先のことを期待する意味にも使います。",
+      "say": "期待して待ち望むことは、待望と書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "忙",
       "error_span": "忙",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -201,6 +201,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "待望と多忙",
+      "rows": [
+        [
+          "待望",
+          "期待して待つ"
+        ],
+        [
+          "多忙",
+          "用事が多くて忙しい"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

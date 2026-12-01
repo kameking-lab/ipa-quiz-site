@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。傍観のぼうです。",
+      "say": "正解は、エ。傍観のぼうです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "傍受と書きます。当事者以外が無線などの通信を受信することです。",
+      "say": "エは「傍らのぼう」です。傍らとはすぐ横という意味です。傍受は、やり取りをする当事者の外から、その通信を受信することです。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "望遠の望は遠くを見る意味に使います。通信を受け取ることを表す傍受とは別の語です。",
+      "say": "オは「望遠のぼう」です。望は遠くを見たり、願ったりする意味に使います。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "傍は、かたわらや、そばを表す字です。",
+      "say": "通信の当事者以外が電波を受信することを、傍受といいます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "傍",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -199,8 +199,29 @@
       "verdict": "incorrect",
       "judgement_span": "望",
       "error_span": "望",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "傍と望",
+      "rows": [
+        [
+          "傍",
+          "傍ら・そば"
+        ],
+        [
+          "望",
+          "望遠・希望など"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

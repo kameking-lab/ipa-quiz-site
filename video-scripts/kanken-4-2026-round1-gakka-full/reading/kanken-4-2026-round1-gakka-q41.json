@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。太鼓のこです。",
+      "say": "正解は、ウ。太鼓のこです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "鼓動と書きます。心臓が繰り返し脈打つ動きを指します。",
+      "say": "ウは「太鼓のこ」です。鼓には太鼓を打つように、繰り返し打つ意味があります。心臓の鼓動は、心臓が脈打つ動きです。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "呼吸の呼は、呼ぶ、息を吐く、といった意味を持つ字です。",
+      "say": "イは「呼吸のこ」です。呼吸は息をすることで、心臓の動きとは区別します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "鼓を打つような、繰り返す動きのイメージです。",
+      "say": "心臓が繰り返し打つ動きは、太鼓の「こ」を使う鼓動です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "呼",
       "error_span": "呼",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "鼓",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -201,6 +201,27 @@
       "error_span": "故",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "鼓動と呼吸",
+      "rows": [
+        [
+          "鼓動",
+          "心臓が打つ動き"
+        ],
+        [
+          "呼吸",
+          "息を吸ったり吐いたりする動き"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
