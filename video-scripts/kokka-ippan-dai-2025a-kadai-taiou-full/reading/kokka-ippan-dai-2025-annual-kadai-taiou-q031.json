@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q031",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "示された数値と式を手がかりに、表の［網掛け］に当てはまる数値を選べ。\n\n表の項目：A｜B｜A＋B｜A÷B×4\n値：空欄｜3｜9｜［網掛け］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "6"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "10"
+      },
+      {
+        "label_official": "5",
+        "text": "12"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "網掛けの欄に入る数値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。数値と等式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "示された数値と式を手がかりに、表の網掛けに当てはまる数値を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーの欄は、空欄。ビーの欄は、3。エー足すビーの欄は、9。エー割るビーかける4の欄は、網掛け。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q31.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "網掛けの欄に入る数値はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。8。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、ビーは3です。エー足すビーの値は9です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、答えが分かっている欄を使います。エー足す3は9です。この等式でエーを一つだけ残すと、エーは6です。網掛けの式に値を入れます。6割る3かける4を計算すると、8になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、8。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "まず空欄のエーを決め、その値を網掛けの欄の式に入れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q31.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q31.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "8",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q31.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q31.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q31.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.c11",
+        "q31.c12"
+      ],
+      "kind": "calc",
+      "title": "数値と等式",
+      "rows": [
+        [
+          "空欄を求める式",
+          "A＋3 = 9"
+        ],
+        [
+          "空欄の値",
+          "A = 6"
+        ],
+        [
+          "網掛けの値",
+          "6÷3×4 = 8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "B",
+          "3"
+        ],
+        [
+          "A＋B",
+          "9"
+        ]
+      ],
+      "caption": "数値と等式"
+    }
+  ]
+}

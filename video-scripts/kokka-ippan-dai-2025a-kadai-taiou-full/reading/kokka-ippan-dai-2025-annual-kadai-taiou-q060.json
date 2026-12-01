@@ -1,0 +1,344 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q060",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "見本の表と、そこから抜き出した3行×3列の表を見比べ、①と②のマスに入る文字の組合せを選べ。\n\n【見本の表】\nら　こ　れ　す　れ　さ　の　ゆ　ひ\nけ　し　は　く　な　ぬ　ち　せ　た\nう　れ　に　ほ　へ　そ　て　や　ぬ\nい　る　わ　め　あ　き　う　み　か\nは　や　ち　そ　な　に　こ　ふ　せ\nく　ひ　ま　わ　ら　お　す　て　ね\nを　し　の　む　ろ　え　て　あ　つ\nさ　へ　り　つ　め　も　ほ　ね　み\n\n【抜き出した表】\nひ　ま　わ\nし　①　む\nへ　り　②",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：あ、②：こ"
+      },
+      {
+        "label_official": "2",
+        "text": "①：あ、②：す"
+      },
+      {
+        "label_official": "3",
+        "text": "①：あ、②：つ"
+      },
+      {
+        "label_official": "4",
+        "text": "①：の、②：つ"
+      },
+      {
+        "label_official": "5",
+        "text": "①：の、②：む"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q60.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。表から抜き出した文字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "見本の表と、そこから抜き出した3行3列の表を見比べ、空欄1と空欄2のマスに入る文字の組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "見本の表です。1行目。ら、こ、れ、す、れ、さ、の、ゆ、ひ。2行目。け、し、は、く、な、ぬ、ち、せ、た。3行目。う、れ、に、ほ、へ、そ、て、や、ぬ。4行目。い、る、わ、め、あ、き、う、み、か。5行目。は、や、ち、そ、な、に、こ、ふ、せ。6行目。く、ひ、ま、わ、ら、お、す、て、ね。7行目。を、し、の、む、ろ、え、て、あ、つ。8行目。さ、へ、り、つ、め、も、ほ、ね、み。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "抜き出した表です。1行目。ひ、ま、わ。2行目。し、空欄1、む。3行目。へ、り、空欄2。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番、あ、2番、こ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1番、あ、2番、す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1番、あ、2番、つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q60.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1番、の、2番、つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1番、の、2番、む。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q60.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。1番、の、2番、つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、空欄でない文字の並びを探します。対応する場所は見本の6行目から8行目、2列目から4列目です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1番、の、2番、つ。見本の表の上から6から8行目、左から2から4列目が、抜き出された表の文字の配置と一致します。対応する位置は1番が「の」、2番が「つ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1番、あ、2番、こ。抜き出された表は見本の上から6行目、左から2列目を起点とする。1番の位置は見本の7行3列で、ここは「あ」ではなく「の」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1番、あ、2番、す。抜き出された表は見本の上から6行目、左から2列目を起点とする。1番の位置は見本の7行3列で、ここは「あ」ではなく「の」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1番、あ、2番、つ。抜き出された表は見本の上から6行目、左から2列目を起点とする。1番の位置は見本の7行3列で、ここは「あ」ではなく「の」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q60.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1番、の、2番、む。抜き出された表は見本の上から6行目、左から2列目を起点とする。2番の位置は見本の8行4列で、ここは「む」ではなく「つ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q60.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "一致する範囲から、空欄1はの、空欄2はつと分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：あ、②：こ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q60.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：あ、②：す",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q60.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①：あ、②：つ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q60.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "①：の、②：つ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q60.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①：の、②：む",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q60.c17"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "見本で一致する3行3列",
+      "rows": [
+        [
+          "6行目",
+          "ひ ま わ"
+        ],
+        [
+          "7行目",
+          "し の む"
+        ],
+        [
+          "8行目",
+          "へ り つ"
+        ]
+      ],
+      "caption": "2～4列目に着目",
+      "after_segment": [
+        "q60.c12",
+        "q60.c13",
+        "q60.c14",
+        "q60.c15",
+        "q60.c16",
+        "q60.c17"
+      ]
+    }
+  ]
+}

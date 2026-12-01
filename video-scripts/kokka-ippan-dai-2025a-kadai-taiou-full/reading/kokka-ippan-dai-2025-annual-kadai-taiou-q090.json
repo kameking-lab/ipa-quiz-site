@@ -1,0 +1,344 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q090",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=8",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "見本の表と、そこから抜き出した3行×3列の表を見比べ、①と②のマスに入る文字の組合せを選べ。\n\n【見本の表】\nソ　ネ　ワ　ヨ　ル　テ　ノ　ニ　ア\nモ　ノ　カ　ロ　ソ　コ　マ　ネ　ケ\nレ　ウ　エ　メ　ユ　ヨ　イ　ミ　ス\nホ　チ　カ　リ　フ　サ　シ　ワ　ヌ\nナ　フ　ア　イ　ミ　ヒ　ナ　ト　ラ\nク　メ　セ　ケ　モ　ユ　シ　ヒ　セ\nト　ワ　ヌ　ヤ　ハ　カ　レ　ス　コ\nサ　キ　タ　ヲ　マ　ロ　ラ　ム　ツ\n\n【抜き出した表】\nシ　ヒ　セ\n①　ス　②\nラ　ム　ツ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：カ、②：ロ"
+      },
+      {
+        "label_official": "2",
+        "text": "①：ス、②：ラ"
+      },
+      {
+        "label_official": "3",
+        "text": "①：レ、②：コ"
+      },
+      {
+        "label_official": "4",
+        "text": "①：ロ、②：ム"
+      },
+      {
+        "label_official": "5",
+        "text": "①：ワ、②：ヌ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q90.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。表から抜き出した文字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "見本の表と、そこから抜き出した3行3列の表を見比べ、空欄1と空欄2のマスに入る文字の組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "見本の表です。1行目。ソ、ネ、ワ、ヨ、ル、テ、ノ、ニ、ア。2行目。モ、ノ、カ、ロ、ソ、コ、マ、ネ、ケ。3行目。レ、ウ、エ、メ、ユ、ヨ、イ、ミ、ス。4行目。ホ、チ、カ、リ、フ、サ、シ、ワ、ヌ。5行目。ナ、フ、ア、イ、ミ、ヒ、ナ、ト、ラ。6行目。ク、メ、セ、ケ、モ、ユ、シ、ヒ、セ。7行目。ト、ワ、ヌ、ヤ、ハ、カ、レ、ス、コ。8行目。サ、キ、タ、ヲ、マ、ロ、ラ、ム、ツ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "抜き出した表です。1行目。シ、ヒ、セ。2行目。空欄1、ス、空欄2。3行目。ラ、ム、ツ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番、カ、2番、ロ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q90.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1番、ス、2番、ラ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q90.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1番、レ、2番、コ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1番、ロ、2番、ム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1番、ワ、2番、ヌ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。1番、レ、2番、コ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、空欄でない文字の並びを探します。対応する場所は見本の6行目から8行目、7列目から9列目です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1番、レ、2番、コ。見本の表の上から6から8行目、左から7から9列目が、抜き出された表の文字の配置と一致します。対応する位置は1番が「レ」、2番が「コ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1番、カ、2番、ロ。抜き出された表は見本の上から6行目、左から7列目を起点とする。1番の位置は見本の7行7列で、ここは「カ」ではなく「レ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q90.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1番、ス、2番、ラ。抜き出された表は見本の上から6行目、左から7列目を起点とする。1番の位置は見本の7行7列で、ここは「ス」ではなく「レ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q90.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1番、ロ、2番、ム。抜き出された表は見本の上から6行目、左から7列目を起点とする。1番の位置は見本の7行7列で、ここは「ロ」ではなく「レ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1番、ワ、2番、ヌ。抜き出された表は見本の上から6行目、左から7列目を起点とする。1番の位置は見本の7行7列で、ここは「ワ」ではなく「レ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "一致する範囲から、空欄1はレ、空欄2はコと分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：カ、②：ロ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q90.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：ス、②：ラ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q90.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "①：レ、②：コ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q90.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①：ロ、②：ム",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q90.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①：ワ、②：ヌ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q90.c17"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "見本で一致する3行3列",
+      "rows": [
+        [
+          "6行目",
+          "シ ヒ セ"
+        ],
+        [
+          "7行目",
+          "レ ス コ"
+        ],
+        [
+          "8行目",
+          "ラ ム ツ"
+        ]
+      ],
+      "caption": "7～9列目に着目",
+      "after_segment": [
+        "q90.c12",
+        "q90.c13",
+        "q90.c14",
+        "q90.c15",
+        "q90.c16",
+        "q90.c17"
+      ]
+    }
+  ]
+}

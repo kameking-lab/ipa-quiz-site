@@ -1,0 +1,305 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q039",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=5",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "示された数値と式を手がかりに、表の［網掛け］に当てはまる数値を選べ。\n\n表の項目：A｜B｜A＋B｜A÷B\n値：空欄｜2｜24｜［網掛け］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "11"
+      },
+      {
+        "label_official": "3",
+        "text": "12"
+      },
+      {
+        "label_official": "4",
+        "text": "13"
+      },
+      {
+        "label_official": "5",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "網掛けの欄に入る数値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。数値と等式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "示された数値と式を手がかりに、表の網掛けに当てはまる数値を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーの欄は、空欄。ビーの欄は、2。エー足すビーの欄は、24。エー割るビーの欄は、網掛け。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q39.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "網掛けの欄に入る数値はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。11。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、ビーは2です。エー足すビーの値は24です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、答えが分かっている欄を使います。エー足す2は24です。この等式でエーを一つだけ残すと、エーは22です。網掛けの式に値を入れます。22割る2を計算すると、11になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、11。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.c14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "まず空欄のエーを決め、その値を網掛けの欄の式に入れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "11",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q39.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "13",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q39.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.c11",
+        "q39.c12"
+      ],
+      "kind": "calc",
+      "title": "数値と等式",
+      "rows": [
+        [
+          "空欄を求める式",
+          "A＋2 = 24"
+        ],
+        [
+          "空欄の値",
+          "A = 22"
+        ],
+        [
+          "網掛けの値",
+          "22÷2 = 11"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "B",
+          "2"
+        ],
+        [
+          "A＋B",
+          "24"
+        ]
+      ],
+      "caption": "数値と等式"
+    }
+  ]
+}

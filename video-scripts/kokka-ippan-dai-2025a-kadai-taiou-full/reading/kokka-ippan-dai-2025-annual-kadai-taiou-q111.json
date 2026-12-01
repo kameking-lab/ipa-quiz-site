@@ -1,0 +1,371 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q111",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "見本の表と、そこから抜き出した3行×3列の表を見比べ、①と②のマスに入る文字の組合せを選べ。\n\n【見本の表】\ng　t　a　s　x　m　g　n　y\nr　f　x　p　r　h　p　z　q\nd　b　u　o　n　v　w　d　e\ng　c　v　y　q　x　k　l　i\nm　i　t　z　e　t　a　h　x\nz　w　k　n　h　r　w　c　s\np　b　c　m　v　d　u　e　y\nu　l　f　s　a　o　f　k　i\n\n【抜き出した表】\nz　②　t\nn　h　r\nm　v　①",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：a、②：u"
+      },
+      {
+        "label_official": "2",
+        "text": "①：c、②：e"
+      },
+      {
+        "label_official": "3",
+        "text": "①：d、②：e"
+      },
+      {
+        "label_official": "4",
+        "text": "①：e、②：d"
+      },
+      {
+        "label_official": "5",
+        "text": "①：q、②：r"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q111.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。表から抜き出した文字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "見本の表と、そこから抜き出した3行3列の表を見比べ、空欄1と空欄2のマスに入る文字の組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "見本の表です。1行目。ジー、ティー、エー、エス、エックス、エム、ジー、エヌ、ワイ。2行目。アール、エフ、エックス、ピー、アール、エイチ、ピー、ゼット、キュー。3行目。ディー、ビー、ユー、オー、エヌ、ブイ、ダブリュー、ディー、イー。4行目。ジー、シー、ブイ、ワイ、キュー、エックス、ケー、エル、アイ。5行目。エム、アイ、ティー、ゼット、イー、ティー、エー、エイチ、エックス。6行目。ゼット、ダブリュー、ケー、エヌ、エイチ、アール、ダブリュー、シー、エス。7行目。ピー、ビー、シー、エム、ブイ、ディー、ユー、イー、ワイ。8行目。ユー、エル、エフ、エス、エー、オー、エフ、ケー、アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "抜き出した表です。1行目。ゼット、空欄2、ティー。2行目。エヌ、エイチ、アール。3行目。エム、ブイ、空欄1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番、エー、2番、ユー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q111.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1番、シー、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q111.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1番、ディー、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q111.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1番、イー、2番、ディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q111.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1番、キュー、2番、アール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q111.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。1番、ディー、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q111.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、空欄でない文字の並びを探します。対応する場所は見本の5行目から7行目、4列目から6列目です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q111.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1番、ディー、2番、イー。見本の表の上から5から7行目、左から4から6列目が、抜き出された表の文字の配置と一致します。対応する位置は1番が「ディー」、2番が「イー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q111.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1番、エー、2番、ユー。抜き出された表は見本の上から5行目、左から4列目を起点とする。1番の位置は見本の7行6列で、ここは「エー」ではなく「ディー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q111.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1番、シー、2番、イー。抜き出された表は見本の上から5行目、左から4列目を起点とする。1番の位置は見本の7行6列で、ここは「シー」ではなく「ディー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q111.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1番、イー、2番、ディー。抜き出された表は見本の上から5行目、左から4列目を起点とする。1番の位置は見本の7行6列で、ここは「イー」ではなく「ディー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q111.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1番、キュー、2番、アール。抜き出された表は見本の上から5行目、左から4列目を起点とする。1番の位置は見本の7行6列で、ここは「キュー」ではなく「ディー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q111.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "一致する範囲から、空欄1はディー、空欄2はイーと分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：a、②：u",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q111.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：c、②：e",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q111.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "①：d、②：e",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q111.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①：e、②：d",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q111.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①：q、②：r",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q111.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    },
+    {
+      "literal": "t",
+      "meaning": "トン",
+      "reading": "トン"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒",
+      "reading": "秒"
+    },
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "h",
+      "meaning": "時間",
+      "reading": "時間"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "見本で一致する3行3列",
+      "rows": [
+        [
+          "5行目",
+          "z e t"
+        ],
+        [
+          "6行目",
+          "n h r"
+        ],
+        [
+          "7行目",
+          "m v d"
+        ]
+      ],
+      "caption": "4～6列目に着目",
+      "after_segment": [
+        "q111.c12",
+        "q111.c13",
+        "q111.c14",
+        "q111.c15",
+        "q111.c16",
+        "q111.c17"
+      ]
+    }
+  ]
+}

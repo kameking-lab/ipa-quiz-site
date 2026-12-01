@@ -1,0 +1,371 @@
+{
+  "question_id": "kokka-ippan-dai-2025-annual-kadai-taiou-q022",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016342.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000016342.pdf#page=12"
+  },
+  "original": {
+    "prompt": "見本の表と、そこから抜き出した3行×3列の表を見比べ、①と②のマスに入る文字の組合せを選べ。\n\n【見本の表】\nJ　N　W　C　R　F　S　O　Y\nQ　T　K　V　X　U　M　L　P\nA　M　E　P　N　B　Z　D　T\nF　C　B　L　G　H　R　J　U\nN　Q　T　A　W　E　Y　S　E\nS　H　Z　U　R　M　Z　B　V\nD　A　V　K　S　L　N　R　X\nC　G　J　P　Y　O　U　W　A\n\n【抜き出した表】\nW　C　R\nK　①　X\n②　P　N",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：B、②：E"
+      },
+      {
+        "label_official": "2",
+        "text": "①：B、②：M"
+      },
+      {
+        "label_official": "3",
+        "text": "①：B、②：P"
+      },
+      {
+        "label_official": "4",
+        "text": "①：V、②：E"
+      },
+      {
+        "label_official": "5",
+        "text": "①：V、②：P"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。表から抜き出した文字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "見本の表と、そこから抜き出した3行3列の表を見比べ、空欄1と空欄2のマスに入る文字の組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "見本の表です。1行目。ジェー、エヌ、ダブリュー、シー、アール、エフ、エス、オー、ワイ。2行目。キュー、ティー、ケー、ブイ、エックス、ユー、エム、エル、ピー。3行目。エー、エム、イー、ピー、エヌ、ビー、ゼット、ディー、ティー。4行目。エフ、シー、ビー、エル、ジー、エイチ、アール、ジェー、ユー。5行目。エヌ、キュー、ティー、エー、ダブリュー、イー、ワイ、エス、イー。6行目。エス、エイチ、ゼット、ユー、アール、エム、ゼット、ビー、ブイ。7行目。ディー、エー、ブイ、ケー、エス、エル、エヌ、アール、エックス。8行目。シー、ジー、ジェー、ピー、ワイ、オー、ユー、ダブリュー、エー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "抜き出した表です。1行目。ダブリュー、シー、アール。2行目。ケー、空欄1、エックス。3行目。空欄2、ピー、エヌ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番、ビー、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1番、ビー、2番、エム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1番、ビー、2番、ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1番、ブイ、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1番、ブイ、2番、ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抜き出した表の空欄1と空欄2に入る組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。1番、ブイ、2番、イー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず、空欄でない文字の並びを探します。対応する場所は見本の1行目から3行目、3列目から5列目です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1番、ブイ、2番、イー。見本の表の上から1から3行目、左から3から5列目が、抜き出された表の文字の配置と一致します。対応する位置は1番が「ブイ」、2番が「イー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1番、ビー、2番、イー。抜き出された表は見本の上から1行目、左から3列目を起点とする。1番の位置は見本の2行4列で、ここは「ビー」ではなく「ブイ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1番、ビー、2番、エム。抜き出された表は見本の上から1行目、左から3列目を起点とする。1番の位置は見本の2行4列で、ここは「ビー」ではなく「ブイ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1番、ビー、2番、ピー。抜き出された表は見本の上から1行目、左から3列目を起点とする。1番の位置は見本の2行4列で、ここは「ビー」ではなく「ブイ」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1番、ブイ、2番、ピー。抜き出された表は見本の上から1行目、左から3列目を起点とする。2番の位置は見本の3行3列で、ここは「ピー」ではなく「イー」である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "一致する範囲から、空欄1はブイ、空欄2はイーと分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：B、②：E",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：B、②：M",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①：B、②：P",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "①：V、②：E",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①：V、②：P",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "ワット",
+      "reading": "ワット"
+    },
+    {
+      "literal": "K",
+      "meaning": "ケルビン",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "V",
+      "meaning": "ボルト",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "L",
+      "meaning": "リットル",
+      "reading": "リットル"
+    },
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "見本で一致する3行3列",
+      "rows": [
+        [
+          "1行目",
+          "W C R"
+        ],
+        [
+          "2行目",
+          "K V X"
+        ],
+        [
+          "3行目",
+          "E P N"
+        ]
+      ],
+      "caption": "3～5列目に着目",
+      "after_segment": [
+        "q22.c12",
+        "q22.c13",
+        "q22.c14",
+        "q22.c15",
+        "q22.c16",
+        "q22.c17"
+      ]
+    }
+  ]
+}
