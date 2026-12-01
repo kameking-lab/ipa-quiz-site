@@ -218,7 +218,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。7308千円です。",
+      "say": "正解は2番。1年目の元金返済を反映すると、2年目の利子は7308千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2年目の利子は当初の借入額ではなく、1年目末の借入金残高に年利率を掛けて求めます。1年目の元利均等返済額から1年目の利子を引いて元本返済額を求め、その分だけ残高を減らします。",
+      "say": "敷地500平方メートル、道路幅6メートル、指定容積率300パーセントです。道路幅に0.4をかけると240パーセントなので、小さい方の240パーセントを使います。500平方メートルにかけて、延べ面積は1200平方メートルです。工事単価350千円をかけて、工事費は420000千円。その60パーセントを借りるので、借入額は252000千円です。30年の元金均等返済なので、252000を30で割り、1年目末に元金8400千円を返します。残高は243600千円。これに年3パーセントをかけると、2年目の利子は7308千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -240,7 +240,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設例の2年目の利子は7308千円です。",
+      "say": "元金均等返済では、元金を毎年同じ額だけ減らします。翌年の利子は、減った後の残高に金利をかけて求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,7 +252,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "７,０５６千円",
-      "error_span": "７,０５６千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -268,7 +268,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "７,５６０千円",
-      "error_span": "７,５６０千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -276,9 +276,42 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "７,８３０千円",
-      "error_span": "７,８３０千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "2年目の借入金利子",
+      "rows": [
+        [
+          "工事費",
+          "500×240%×350＝420,000"
+        ],
+        [
+          "借入額と年の元金返済額",
+          "420,000×60%＝252,000、252,000÷30＝8,400"
+        ],
+        [
+          "1年目末の残高",
+          "252,000−8,400＝243,600"
+        ],
+        [
+          "2年目の利子",
+          "243,600×3%＝7,308"
+        ]
+      ],
+      "caption": "金額は千円・返済方法は元金均等",
+      "pinned_numbers": [
+        "敷地 500m²",
+        "基準容積率 240%",
+        "工事単価 350千円/m²",
+        "借入割合 60%・30年・金利3%"
+      ],
+      "progressive": true
     }
   ]
 }

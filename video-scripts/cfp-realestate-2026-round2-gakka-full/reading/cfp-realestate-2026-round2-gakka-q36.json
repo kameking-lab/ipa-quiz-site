@@ -309,7 +309,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。太さん0円泰子さん10000千円です。",
+      "say": "正解は2番。太さんの課税額のもとになる利益は0円、泰子さんは10000千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -320,7 +320,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "家屋は太さんだけが所有しているため、敷地のみを持つ泰子さんの控除は、太さんの3000万円枠の残額8000千円が限度となります。",
+      "say": "条件は、太さんが建物を単独で持ち、敷地は2人で共有していることです。夫婦は生計を共にし、同じ家に住んでいました。土地と家を一緒に売るので、建物を持つ太さんから控除を使います。金額は千円単位です。控除の上限30000のうち、太さんの売却益22000を全部引けます。残る枠は30000から22000を引いて8000です。土地だけを持つ泰子さんの売却益18000から、この8000を引きます。課税対象になる売却益は、太さんが0円、泰子さんが10000千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -331,7 +331,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "太さんの22000千円は全額控除され、泰子さんは18000から8000イコール10000千円が課税対象です。",
+      "say": "家と土地を一緒に売る場合、建物の持ち主から先に3000万円特別控除を使います。土地だけの持ち主には残った枠を回します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -343,7 +343,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "太さん０円泰子さん０円",
-      "error_span": "太さん０円泰子さん０円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -359,7 +359,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "太さん５,５００千円泰子さん４,５００千円",
-      "error_span": "太さん５,５００千円泰子さん４,５００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -367,7 +367,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "太さん１０,０００千円泰子さん０円",
-      "error_span": "太さん１０,０００千円泰子さん０円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -382,6 +382,34 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "3,000万円の控除を順に使う",
+      "rows": [
+        [
+          "太さんの譲渡益",
+          "22,000−22,000＝0"
+        ],
+        [
+          "控除の残り",
+          "30,000−22,000＝8,000"
+        ],
+        [
+          "泰子さんの譲渡益",
+          "18,000−8,000＝10,000"
+        ]
+      ],
+      "caption": "金額は千円・先に建物を所有する太さんの利益から控除",
+      "pinned_numbers": [
+        "特別控除の上限 30,000千円",
+        "太さんの譲渡益 22,000千円",
+        "泰子さんの譲渡益 18,000千円"
+      ],
+      "progressive": true
     }
   ]
 }

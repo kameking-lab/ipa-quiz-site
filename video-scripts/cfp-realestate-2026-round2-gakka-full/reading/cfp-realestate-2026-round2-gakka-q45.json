@@ -451,7 +451,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ピーエム社の譲渡資産は、ピーエム社が取得した日から1年以上所有していたものでなければならない、という選択肢です。",
+      "say": "正解は3番。この買換え特例を使うには、手放す資産を10年を超えて所有している必要があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -462,7 +462,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設例の長期所有資産の買換えについて、譲渡資産の所有期間を1年以上とする3は不適切です。短期の固定資産交換などと混同せず、指定された買換え類型の長期所有要件を確認します。",
+      "say": "3番は、譲渡資産を取得してから1年以上持っていればよいとしています。設例は、長く所有した事業用資産を売って買い換える特例です。手放す資産の所有期間は10年を超えることが必要です。年数が1年という条件は、この所有期間には当てはまりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -473,7 +473,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、棚卸資産である販売用不動産は、この固定資産の買換え特例の譲渡資産には当たりません。",
+      "say": "1番は、売る不動産が販売用に在庫として持つ棚卸資産なら、この特例を使えないとしています。この特例の対象は事業に使う固定資産の買換えです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -484,7 +484,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、買換建物の用途について、所定の事業施設等に供するという条件の説明は適切です。",
+      "say": "2番は、買う建物を事務所、工場、店舗、倉庫、住宅など所定の施設として使う必要があるとしています。社員の福利厚生のための施設に当たるものは除かれ、設例のような事業用の用途を確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -495,7 +495,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、原則取得から1年以内に事業に供するか、その見込みであることが必要です。",
+      "say": "4番は、買った資産を取得から原則1年以内に事業に使うか、その見込みが必要だとしています。この1年は、新しく取得した不動産を事業に使うまでの期限です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -506,7 +506,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "買換資産の事業供用期限とは別の要件です。",
+      "say": "買換え特例では、売る資産の保有期間と、買った資産を事業に使い始める期限を別々に確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -518,7 +518,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ＰＭ社の譲渡資産が棚卸資産（販売用不動産）である場合、ＰＭ社は本特例の適用を受けることができない。",
-      "error_span": null,
+      "error_span": "ＰＭ社の譲渡資産が棚卸資産（販売用不動産）である場合、ＰＭ社は本特例の適用を受けることができない。",
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -526,15 +526,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＰＭ社の買換資産の建物は、事務所、工場、作業場、研究所、営業所、店舗、倉庫、住宅その他これらに類する施設（福利厚生施設に該当するものを除く）の用に供されるものでなければならない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ＰＭ社の買換資産の建物は、事務所、工場、作業場、研究所、営業所、店舗、倉庫、住宅その他これらに類する施設（福利厚生施設に該当するものを除く）の用に供されるものでなければならない。",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "ＰＭ社の譲渡資産は、ＰＭ社が取得した日から１年以上所有していたものでなければならない。",
-      "error_span": "ＰＭ社の譲渡資産は、ＰＭ社が取得した日から１年以上所有していたものでなければならない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -542,7 +542,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＰＭ社の買換資産は、原則として取得の日から１年以内にＰＭ社の事業の用に供したかその見込みでなければならない。",
-      "error_span": null,
+      "error_span": "ＰＭ社の買換資産は、原則として取得の日から１年以内にＰＭ社の事業の用に供したかその見込みでなければならない。",
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -560,6 +560,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "売る資産と買う資産の要件",
+      "rows": [
+        [
+          "売る資産の所有期間",
+          "10年超"
+        ],
+        [
+          "売る資産の種類",
+          "販売用の棚卸資産は対象外"
+        ],
+        [
+          "買う資産の事業利用",
+          "取得から原則1年以内に利用、または利用見込み"
+        ]
+      ],
+      "caption": "長期所有資産の買換え特例"
     }
   ]
 }

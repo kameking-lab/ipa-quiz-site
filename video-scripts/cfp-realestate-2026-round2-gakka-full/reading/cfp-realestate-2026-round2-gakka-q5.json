@@ -856,7 +856,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。27231千円です。",
+      "say": "正解は1番。2年目に実際に手元に残るお金は27231千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -867,7 +867,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "剰余金の計算では減価償却費を現金支出に含めず、借入利子と元本返済の合計を支出として控除します。2年目の賃料、空室損失、修繕費等を反映すると27231千円です。",
+      "say": "金額は千円です。2年目の貸室は年間の満室賃料54336から、空室の5パーセントを引き、丸めて51619です。駐車場は12台中10台が1年を通して利用されるので、月12千円を10台、12か月分で1440です。合わせて収入は53059です。現金の支出は、修繕2100、維持管理3600、公租公課3500、保険420、仲介500を足して10120です。そこに利子7308と年の元金返済8400を足し、支出は25828です。収入53059から支出25828を引くと、剰余金は27231千円になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -878,7 +878,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "会計上の経常損益と現金の剰余金は一致するとは限りません。",
+      "say": "剰余金では実際に入った金額から、実際に払った金額を引きます。元金の返済を入れ、減価償却費は入れません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -898,7 +898,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２７,４８３千円",
-      "error_span": "２７,４８３千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -906,7 +906,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３７,９３４千円",
-      "error_span": "３７,９３４千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -914,9 +914,42 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３８,２０４千円",
-      "error_span": "３８,２０４千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "2年目の現金の剰余金",
+      "rows": [
+        [
+          "貸室収入",
+          "54,336×95%≒51,619"
+        ],
+        [
+          "駐車場を加えた収入",
+          "51,619＋10×12×12＝53,059"
+        ],
+        [
+          "支出",
+          "10,120＋7,308＋8,400＝25,828"
+        ],
+        [
+          "剰余金",
+          "53,059−25,828＝27,231"
+        ]
+      ],
+      "caption": "金額は千円・減価償却費は現金支出から除く",
+      "pinned_numbers": [
+        "満室賃料 54,336千円/年",
+        "貸室の空室損失 5%",
+        "駐車場 10台・12千円/月",
+        "元金返済 8,400千円・利子 7,308千円"
+      ],
+      "progressive": true
     }
   ]
 }

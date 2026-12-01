@@ -944,7 +944,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。502千円です。",
+      "say": "正解は3番。取引事例を条件のそろった土地に直すと、1平方メートル当たり502千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -955,7 +955,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乙土地の更地価格を120平方メートルで割り、取引時点から評価時点までの時点修正を行います。次に不整形、方位の標準化補正と路線価320割る300による地域要因比較を適用します。",
+      "say": "乙土地は53942千円、120平方メートルです。面積で割り、1平方メートル当たり450千円に丸めます。近くの公示価格は1年で390から404千円になったので、上昇率は約3.6パーセント。1か月は0.3パーセントで、取引から評価までの8か月は2.4パーセントです。その分だけ450を上げて461千円です。次は形と方位です。12メートル四方の144平方メートルから実際の120を引き、144で割ると、欠けた部分は16.7パーセントです。形の補正0.96に西向きの1.02をかけて約97.9パーセント。461を0.979で割って標準的な土地の471千円に直します。最後に甲と乙の路線価の比、320割る300をかけ、502千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -966,7 +966,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "各段階で指定の端数処理をすると単価は502千円です。",
+      "say": "売れた土地の値段を使う場合は、売れた時期、土地の形や方位、周辺の地価の差を順に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -978,7 +978,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "４４１千円",
-      "error_span": "４４１千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -986,7 +986,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "４９１千円",
-      "error_span": "４９１千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -1002,7 +1002,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５１２千円",
-      "error_span": "５１２千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -1025,6 +1025,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "取引事例の単価を評価時点へ",
+      "rows": [
+        [
+          "乙土地の単価",
+          "53,942÷120≒450"
+        ],
+        [
+          "取引から8か月",
+          "450×1.024≒461"
+        ],
+        [
+          "形と方位を標準化",
+          "461÷0.979≒471"
+        ],
+        [
+          "地域差を反映",
+          "471×320÷300≒502"
+        ]
+      ],
+      "caption": "単価は千円/m²・計算の都度、指定の丸め方",
+      "pinned_numbers": [
+        "乙土地 53,942千円・120m²",
+        "月の上昇率 0.3%・8か月",
+        "標準化補正率 97.9%",
+        "路線価 甲320・乙300千円/m²"
+      ],
+      "progressive": true
     }
   ]
 }

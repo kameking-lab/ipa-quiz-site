@@ -435,7 +435,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1168000千円です。",
+      "say": "正解は4番。買い換えた土地と建物の引継帳簿価額は、合計1168000千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -446,7 +446,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "買換資産の取得価額は土地880000千円と建物960000千円の計1840000千円です。圧縮限度額672000千円を差し引くと、引継帳簿価額の合計は1168000千円となります。",
+      "say": "条件は、新しく取得した土地が880000千円、建物が960000千円で、圧縮限度額が672000千円です。まず土地と建物の取得価額を合計すると1840000千円です。圧縮記帳を使うと、その分だけ新しい資産の帳簿上の価額を減らします。1840000から672000を引くと、引継帳簿価額は土地と建物を合わせて1168000千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -457,7 +457,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "譲渡資産の旧帳簿価額をそのまま合計額にする計算ではありません。",
+      "say": "圧縮記帳後の帳簿には、新しい資産の取得価額から圧縮額を引いた金額を記録します。元の土地の帳簿価額をそのまま引き継ぐ計算ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -469,7 +469,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１,０６０,０００千円",
-      "error_span": "１,０６０,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -477,7 +477,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "１,１０４,０００千円",
-      "error_span": "１,１０４,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -485,7 +485,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１,１２８,０００千円",
-      "error_span": "１,１２８,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -504,6 +504,30 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "新しい資産の帳簿価額を出す",
+      "rows": [
+        [
+          "取得価額の合計",
+          "880,000＋960,000＝1,840,000"
+        ],
+        [
+          "圧縮限度額を控除",
+          "1,840,000−672,000＝1,168,000"
+        ]
+      ],
+      "caption": "金額は千円・土地と建物の合計",
+      "pinned_numbers": [
+        "土地の取得価額880,000千円",
+        "建物の取得価額960,000千円",
+        "圧縮限度額672,000千円"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -635,7 +635,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。888000千円です。",
+      "say": "正解は2番。賃貸中と売却時の収入を今の価値に直し、888000千円と見積もります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -646,7 +646,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "保有中5年間の純収益の現在価値と、保有期間末の売却による手取額の現在価値を合計します。売却時の復帰価格と売却費用は設例の条件で求めます。",
+      "say": "条件は、5年分の純収益の現在価値が219003千円、6年目の純収益が5年目と同じ51487千円です。5年後に買う人は、次の年以降の利益を見込んで価格を決めます。6年目の純収益51487を、転売時の利回り6パーセントで割ると、約858117千円です。販売経費は考えません。5年後の売却額858117に5年目の係数0.78をかけ、今の価値に直すと669331千円です。5年分の現在価値219003を足して888334千円。1000千円単位に丸めると888000千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -657,7 +657,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "合計を1000千円単位に丸めると888000千円です。",
+      "say": "投資物件の価格には、持っている間の純収益と、最後に売って受け取る金額の両方を反映します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -669,7 +669,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "８６３,０００千円",
-      "error_span": "８６３,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -685,7 +685,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１,０２２,０００千円",
-      "error_span": "１,０２２,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -693,9 +693,42 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１,０７７,０００千円",
-      "error_span": "１,０７７,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "保有中と売却時の価値を足す",
+      "rows": [
+        [
+          "5年後の売却価格",
+          "51,487÷6%≒858,117"
+        ],
+        [
+          "売却価格を今の価値に",
+          "858,117×0.78≒669,331"
+        ],
+        [
+          "収益価格",
+          "219,003＋669,331＝888,334"
+        ],
+        [
+          "1000千円単位",
+          "888,000"
+        ]
+      ],
+      "caption": "金額は千円・売却費用は考慮しない",
+      "pinned_numbers": [
+        "6年目の純収益 51,487千円",
+        "転売時還元利回り 6%",
+        "5年目の複利現価率 0.78",
+        "保有中の純収益の現在価値 219,003千円"
+      ],
+      "progressive": true
     }
   ]
 }

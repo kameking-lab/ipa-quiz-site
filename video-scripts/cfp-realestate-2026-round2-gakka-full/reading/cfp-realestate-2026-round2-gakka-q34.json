@@ -426,7 +426,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。10000千円です。",
+      "say": "正解は3番。父から住宅の購入資金をもらったときの非課税限度額は1000万円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -437,7 +437,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設例の住宅取得等資金の贈与は、省エネ等住宅として非課税限度額1000万円の対象となります。金額は10000千円です。",
+      "say": "条件は、実父から2026年3月に1200万円をもらい、購入する家が制度上の省エネ等住宅に当たることです。父や祖父母のように直接の先祖から、家を取得するためのお金をもらう場合、一定の要件のもとで贈与税の非課税枠があります。省エネ等住宅の枠は1000万円で、それ以外の住宅は500万円です。実際にもらった1200万円と制度の上限を比べます。この設問が聞いている上限は1000万円、千円単位で10000千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -448,7 +448,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "一般の住宅と区分し、贈与税の非課税枠を不動産取得税や登記の軽減税率と混同しないようにします。",
+      "say": "住宅を取得する資金の贈与には、条件を満たすと贈与税がかからない枠があります。枠の大きさは住宅の性能で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -460,7 +460,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "５,０００千円",
-      "error_span": "５,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -468,7 +468,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "８,０００千円",
-      "error_span": "８,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -484,9 +484,31 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１２,０００千円",
-      "error_span": "１２,０００千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "住宅取得資金の非課税限度額",
+      "rows": [
+        [
+          "省エネ等住宅",
+          "1,000万円"
+        ],
+        [
+          "それ以外の住宅",
+          "500万円"
+        ],
+        [
+          "設例",
+          "省エネ等住宅に該当 → 10,000千円"
+        ]
+      ],
+      "caption": "父からもらった1,200万円は贈与額"
     }
   ]
 }

@@ -944,7 +944,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。53942千円です。",
+      "say": "正解は2番。土地と建物の取引額から建物の分を除くと53942千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -955,7 +955,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "取引総額78000千円から丙建物の価格を引いて土地価格を求めます。再調達原価は240かける1.05かける100イコール25200千円。",
+      "say": "取引額は78000千円、建物は延べ100平方メートルで築1年です。新築時の工事単価240千円に、5パーセントの値上がりを反映して1.05をかけます。さらに面積100をかけると、今新築するなら25200千円です。本体は工事費の80パーセントで耐用年数25年なので、25200の80パーセントの25分の1が値下がりします。丸めて806千円です。残る設備20パーセントは15年使えるので、15分の1の336千円が値下がりします。合計1142千円を25200から引くと、建物は24058千円です。取引額78000から引いて、更地の価格は53942千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -966,7 +966,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "本体と設備を別々に減価し、指定の端数処理後の建物価格24058千円を控除すると53942千円です。",
+      "say": "土地と建物をまとめて買う取引から土地だけの値段を知るには、取引額から建物の現在の値段を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -978,7 +978,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "５２,８４６千円",
-      "error_span": "５２,８４６千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -994,7 +994,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "５４,６４６千円",
-      "error_span": "５４,６４６千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -1002,7 +1002,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５５,０８８千円",
-      "error_span": "５５,０８８千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -1025,6 +1025,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "土地と建物の価格を分ける",
+      "rows": [
+        [
+          "今、新築する場合の費用",
+          "240×1.05×100＝25,200"
+        ],
+        [
+          "築1年分の減価",
+          "本体806＋設備336＝1,142"
+        ],
+        [
+          "建物価格",
+          "25,200−1,142＝24,058"
+        ],
+        [
+          "更地価格",
+          "78,000−24,058＝53,942"
+        ]
+      ],
+      "caption": "金額は千円・本体と設備の減価を別々に計算",
+      "pinned_numbers": [
+        "取引額 78,000千円",
+        "建物 100m²・築1年",
+        "本体 80%・耐用年数25年",
+        "設備 20%・耐用年数15年"
+      ],
+      "progressive": true
     }
   ]
 }

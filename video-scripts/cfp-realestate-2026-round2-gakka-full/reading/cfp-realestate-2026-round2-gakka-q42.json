@@ -343,7 +343,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。436383千円です。",
+      "say": "正解は4番。借り手があと20年使える分を引くと、地主側の相続税評価額は436383千円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -354,7 +354,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自用地価額は700平方メートルかける800千円イコール560000千円。シー地区の底地割合55パーセント、残存期間20年の年金現価率17.169、設定期間50年の35.000を使います。",
+      "say": "土地は700平方メートルで、路線価は1平方メートル当たり800千円です。掛けると、貸していない土地としての評価は560000千円。シー地区の底地割合は55パーセントなので、差の45パーセントが設定時の借り手側の部分です。契約期間50年のうち30年経ち、残りは20年です。残り20年の年金現価率17.169を、設定した50年の35.000で割ります。この比を560000の45パーセントにかけると、残りの借地権の価値は123616.8千円です。560000から引いて、436383.2千円。千円単位に丸めて436383千円です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -365,7 +365,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "560000から560000かける45パーセントかける17.169割る35.000イコール436383.2千円なので、436383千円です。",
+      "say": "底地は、他の人に貸している土地の所有者側の権利です。自由に使える土地の価値から、残る借地権の価値を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -377,7 +377,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３６７,７０７千円",
-      "error_span": "３６７,７０７千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -385,7 +385,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３８７,０８５千円",
-      "error_span": "３８７,０８５千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -393,7 +393,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "４０８,９１３千円",
-      "error_span": "４０８,９１３千円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -449,6 +449,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "残りの借地権を引いて底地を評価",
+      "rows": [
+        [
+          "自用地の価格",
+          "700×800＝560,000"
+        ],
+        [
+          "借地権の残り期間",
+          "50−30＝20年"
+        ],
+        [
+          "残る借地権の価格",
+          "560,000×(1−55%)×17.169÷35.000＝123,616.8"
+        ],
+        [
+          "底地の評価額",
+          "560,000−123,616.8≒436,383"
+        ]
+      ],
+      "caption": "金額は千円・一般定期借地権の残存期間を使う",
+      "pinned_numbers": [
+        "面積700m²・路線価800千円/m²",
+        "C地区の底地割合55%",
+        "現価率 20年17.169・50年35.000"
+      ],
+      "progressive": true
     }
   ]
 }
