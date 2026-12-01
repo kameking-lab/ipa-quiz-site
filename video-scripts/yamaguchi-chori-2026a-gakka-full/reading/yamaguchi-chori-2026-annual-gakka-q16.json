@@ -1,0 +1,211 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=7",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "食事バランスガイドに示されている5つの区分に含まれないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "菓子・嗜好飲料"
+      },
+      {
+        "label_official": "2",
+        "text": "主食"
+      },
+      {
+        "label_official": "3",
+        "text": "副菜"
+      },
+      {
+        "label_official": "4",
+        "text": "果物"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食事バランスガイドに示されている5つの区分に含まれないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。食事バランスガイド。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食事バランスガイドに示されている5つの区分に含まれないものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、菓子、嗜好飲料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、主食。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、副菜。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、果物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食事バランスガイドに示されている5つの区分に含まれないものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。菓子と嗜好飲料は、食事バランスガイドの5区分の外です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、菓子と嗜好飲料でした。嗜好飲料は、好みで楽しむ飲み物です。五つの料理区分には入らず、適度に楽しむものとして示されます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は主食です。ごはんやパンなど、主に活動のエネルギーをとる料理が入ります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は副菜です。野菜やきのこなどを使った料理が当たり、五区分に含まれます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は果物でした。りんごなどを食べる量も、食事バランスガイドで独立した区分です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食事バランスガイドはふだんの料理の組み合わせを示し、菓子や嗜好飲料は適度に楽しむものとします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "菓子・嗜好飲料",
+      "error_span": "菓子・嗜好飲料",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "主食",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "副菜",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "果物",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "食事バランスガイドの区分",
+      "rows": [
+        [
+          "5区分",
+          "主食・副菜・主菜・牛乳と乳製品・果物"
+        ],
+        [
+          "区分の外",
+          "菓子・嗜好飲料は適度に楽しむ"
+        ]
+      ]
+    }
+  ]
+}

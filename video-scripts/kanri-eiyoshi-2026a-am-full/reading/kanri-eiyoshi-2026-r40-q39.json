@@ -1,0 +1,287 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "血液疾患に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "溶血性貧血では、尿中ウロビリノーゲンが減少する。"
+      },
+      {
+        "label_official": "2",
+        "text": "成人T 細胞白血病は、ヒト免疫不全ウイルスにより起こる。"
+      },
+      {
+        "label_official": "3",
+        "text": "喫煙者では、ヘモグロビン濃度が低下する。"
+      },
+      {
+        "label_official": "4",
+        "text": "血友病では、関節内出血がみられない。"
+      },
+      {
+        "label_official": "5",
+        "text": "急性白血病では、出血傾向がみられる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "血液疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。血液疾患。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、溶血性貧血では、尿中ウロビリノーゲンが減少する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、成人ティー細胞白血病は、ヒト免疫不全ウイルスにより起こる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、喫煙者では、ヘモグロビン濃度が低下する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、血友病では、関節内出血がみられない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、急性白血病では、出血傾向がみられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。急性白血病では、出血しやすくなることがあります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、急性白血病で出血しやすくなるという内容です。正常な血球が作られにくくなり、血を止める血小板が減ることが原因です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、溶血性貧血で尿中のウロビリノーゲンが減るとしました。赤血球が壊れてその材料が増え、尿中でも増えます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、成人ティー細胞白血病をエイチアイブイが原因としました。関係するのはヒトティー細胞白血病ウイルス1型です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、喫煙者でヘモグロビンが減るとしました。体が酸素不足を補うため赤血球を増やし、濃度が高くなることがあります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血友病で関節の中に出血しないという内容です。血を固める成分が足りないので、関節の中でも出血しやすくなります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血液の病気では、血球が作られなくなるのか、壊されるのか、血を固める成分が足りないのかを見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "溶血性貧血では、尿中ウロビリノーゲンが減少する。",
+      "error_span": "溶血性貧血では、尿中ウロビリノーゲンが減少する。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "成人T 細胞白血病は、ヒト免疫不全ウイルスにより起こる。",
+      "error_span": "成人T 細胞白血病は、ヒト免疫不全ウイルスにより起こる。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "喫煙者では、ヘモグロビン濃度が低下する。",
+      "error_span": "喫煙者では、ヘモグロビン濃度が低下する。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血友病では、関節内出血がみられない。",
+      "error_span": "血友病では、関節内出血がみられない。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "急性白血病では、出血傾向がみられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "T",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ティー"
+    },
+    {
+      "literal": "ATL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エーティーエル"
+    },
+    {
+      "literal": "HTLV",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エイチティーエルブイ"
+    },
+    {
+      "literal": "HIV",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エイチアイブイ"
+    },
+    {
+      "literal": "-",
+      "meaning": "負数",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "VIII",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ブイアイアイアイ"
+    },
+    {
+      "literal": "IX",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "アイエックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "血液疾患で見られる変化",
+      "rows": [
+        [
+          "溶血性貧血",
+          "赤血球が壊れ、尿中ウロビリノーゲンが増える"
+        ],
+        [
+          "血友病",
+          "凝固因子が足りず、関節内出血など"
+        ],
+        [
+          "急性白血病",
+          "血小板が減り出血しやすい"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=21",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "調理施設・設備に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大量調理施設衛生管理マニュアルでは、調理室内の室温は28℃以下、室内湿度は50％以下が望ましいとしている。"
+      },
+      {
+        "label_official": "2",
+        "text": "換気は、燃焼空気の供給、酸欠防止、熱・水蒸気・ＣＯ2・臭気等の除去を目的に行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "排水は、逆流による汚染防止や油脂の流出防止などのために、グリストラップ（グリス阻集器）を設備し、たまった汚物を定期的に除く。"
+      },
+      {
+        "label_official": "4",
+        "text": "厨芥 はなるべく厨房内にたまる時間を少なくし、密閉可能な容器やダスターなどで処理する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "調理施設、設備に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。調理施設と設備。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "調理施設、設備に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、大量調理施設衛生管理マニュアルでは、調理室内の室温は28度以下、室内湿度は50パーセント以下が望ましいとしている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、換気は、燃焼空気の供給、酸欠防止、熱、水蒸気、シーオー2、臭気等の除去を目的に行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、排水は、逆流による汚染防止や油脂の流出防止などのために、グリストラップ、グリス阻集器、を設備し、たまった汚物を定期的に除く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、厨芥はなるべく厨房内にたまる時間を少なくし、密閉可能な容器やダスターなどで処理する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理施設、設備に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。調理室は28度以下、湿度50パーセント以下が望ましいとする記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、28度と50パーセントを調理室の目安としています。大量調理施設衛生管理マニュアルの目安は、室温25度以下、湿度80パーセント以下です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、換気で空気を入れ替え、熱や水蒸気などを外へ出すという説明です。空気が足りなくならないよう、燃焼に必要な空気も補います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、グリストラップを設け、たまった汚れを除くという内容です。グリストラップは、排水に浮く油などを分けてためる設備です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、厨房の生ごみを密閉できる入れ物などで処理するという内容です。長く調理場に置かず、汚れや害虫が広がるのを防ぎます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調理場は温度と湿度を管理し、換気、排水、ごみの処理で汚れがたまらないようにします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "大量調理施設衛生管理マニュアルでは、調理室内の室温は28℃以下、室内湿度は50％以下が望ましいとしている。",
+      "error_span": "大量調理施設衛生管理マニュアルでは、調理室内の室温は28℃以下、室内湿度は50％以下が望ましいとしている。",
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "換気は、燃焼空気の供給、酸欠防止、熱・水蒸気・ＣＯ2・臭気等の除去を目的に行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排水は、逆流による汚染防止や油脂の流出防止などのために、グリストラップ（グリス阻集器）を設備し、たまった汚物を定期的に除く。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "厨芥 はなるべく厨房内にたまる時間を少なくし、密閉可能な容器やダスターなどで処理する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "CO2",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シーオー2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "大量調理施設の環境管理",
+      "rows": [
+        [
+          "室温・湿度",
+          "25℃以下・80％以下が望ましい"
+        ],
+        [
+          "換気",
+          "空気を補い、熱や水蒸気を外へ出す"
+        ],
+        [
+          "排水",
+          "油を分けて回収する"
+        ],
+        [
+          "生ごみ",
+          "密閉して早く搬出"
+        ]
+      ]
+    }
+  ]
+}

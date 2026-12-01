@@ -1,0 +1,248 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "医療提供施設および医療従事者に関する記述である。誤っているのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特定機能病院は、都道府県知事の承認を得た施設である。"
+      },
+      {
+        "label_official": "2",
+        "text": "介護医療院は、医療提供施設である。"
+      },
+      {
+        "label_official": "3",
+        "text": "介護老人保健施設は、医療提供施設である。"
+      },
+      {
+        "label_official": "4",
+        "text": "医師は、医療および保健指導をつかさどる者である。"
+      },
+      {
+        "label_official": "5",
+        "text": "作業療法士は、身体または精神に障害のある者に対し、社会的適応能力の回復を図るための作業を行わせる者である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "医療提供施設および医療従事者に関する記述である。誤っているのはどれか。1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。医療提供施設と医療従事者。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療提供施設および医療従事者に関する記述である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、特定機能病院は、都道府県知事の承認を得た施設である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、介護医療院は、医療提供施設である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、介護老人保健施設は、医療提供施設である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、医師は、医療および保健指導をつかさどる者である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、作業療法士は、身体または精神に障害のある者に対し、社会的適応能力の回復を図るための作業を行わせる者である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療提供施設および医療従事者に関する記述である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。特定機能病院は、都道府県知事の承認を得るという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、特定機能病院を承認するのは知事という内容です。高度な医療を担当する特定機能病院は、大臣が承認します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、医師が医療と保健指導を担当するという内容です。病気の治療や、健康を保つ助言に関わります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、作業療法士が作業を通して、社会に適応する力の回復を支えるという記述です。生活で必要な動作や活動を練習します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、介護医療院も医療提供施設という内容です。長く療養する人への医療も提供します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、介護老人保健施設も医療提供施設という内容です。家へ戻るための支援などを行い、法律で医療提供施設に含まれます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特定機能病院は、高度な医療などを担う病院で、承認するのは厚生労働大臣です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "特定機能病院は、都道府県知事の承認を得た施設である。",
+      "error_span": "特定機能病院は、都道府県知事の承認を得た施設である。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "介護医療院は、医療提供施設である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "介護老人保健施設は、医療提供施設である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医師は、医療および保健指導をつかさどる者である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "作業療法士は、身体または精神に障害のある者に対し、社会的適応能力の回復を図るための作業を行わせる者である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "病院の承認と施設区分",
+      "rows": [
+        [
+          "特定機能病院",
+          "厚生労働大臣が承認"
+        ],
+        [
+          "地域医療支援病院",
+          "都道府県知事が承認"
+        ],
+        [
+          "医療提供施設",
+          "介護医療院や介護老人保健施設も含む"
+        ]
+      ]
+    }
+  ]
+}

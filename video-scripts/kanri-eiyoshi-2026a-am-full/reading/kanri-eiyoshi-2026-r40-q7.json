@@ -1,0 +1,261 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "スクリーニング項目Ａは、あるカットオフ値以上で陽性と判定される。K 事業所では、この項目Ａを用いて早期から保健指導を行うため、カットオフ値を現状より引き下げることにした。この変更によって生じる変化に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "敏感度は低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "特異度は上昇する。"
+      },
+      {
+        "label_official": "3",
+        "text": "陽性者の割合は低下する。"
+      },
+      {
+        "label_official": "4",
+        "text": "偽陽性率は上昇する。"
+      },
+      {
+        "label_official": "5",
+        "text": "偽陰性率は上昇する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "陽性のカットオフ値を引き下げると生じる変化として、最も適当な記述を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。スクリーニングの判定値。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スクリーニング項目エーは、あるカットオフ値以上で陽性と判定される。ケー事業所では、この項目エーを用いて早期から保健指導を行うため、カットオフ値を現状より引き下げることにした。この変更によって生じる変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、敏感度は低下する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、特異度は上昇する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、陽性者の割合は低下する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、偽陽性率は上昇する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、偽陰性率は上昇する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "陽性のカットオフ値を引き下げると生じる変化として、最も適当な記述を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。病気のない人を陽性とする割合が上がります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、偽陽性率の上昇です。偽陽性は、病気がない人を陽性と判定することです。境界が下がると、今まで陰性だった人も陽性になります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、敏感度が下がるとしました。病気の人を見つける割合なので、陽性を広げれば上がります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、特異度が上がるとしました。病気のない人を陰性とする割合なので、陽性の範囲が広がると下がります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、陽性の人が減るという内容です。境界が下がると、全体でも陽性の人が増えます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、偽陰性率が上がるとしました。病気の人を陰性とする見逃しは減ります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "陽性とする境界を下げると、見逃す人は減る一方、病気がないのに陽性になる人が増えます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "敏感度は低下する。",
+      "error_span": "敏感度は低下する。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特異度は上昇する。",
+      "error_span": "特異度は上昇する。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "陽性者の割合は低下する。",
+      "error_span": "陽性者の割合は低下する。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "偽陽性率は上昇する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "偽陰性率は上昇する。",
+      "error_span": "偽陰性率は上昇する。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "K",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "陽性の基準を下げると",
+      "rows": [
+        [
+          "敏感度",
+          "上がる。病気の人を陽性としやすい"
+        ],
+        [
+          "特異度",
+          "下がる。病気のない人を陰性としにくい"
+        ],
+        [
+          "偽陽性率",
+          "上がる"
+        ],
+        [
+          "偽陰性率",
+          "下がる"
+        ]
+      ]
+    }
+  ]
+}

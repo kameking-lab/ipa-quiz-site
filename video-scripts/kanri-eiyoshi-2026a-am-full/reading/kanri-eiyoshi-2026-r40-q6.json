@@ -1,0 +1,257 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "Hill の判定基準において、原因と考えられる要因の曝露と、結果である疾病発症の因果関係を推定するうえで、必要不可欠な条件である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "曝露と結果の間に、強い関連が認められること。"
+      },
+      {
+        "label_official": "2",
+        "text": "曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。"
+      },
+      {
+        "label_official": "3",
+        "text": "曝露は、結果の発生より前に存在していること。"
+      },
+      {
+        "label_official": "4",
+        "text": "曝露量と結果の間に、量反応関係が観察されること。"
+      },
+      {
+        "label_official": "5",
+        "text": "曝露と結果の関係が、既に報告されている因果関係に類似していること。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ヒルの判定基準で因果関係の推定に必要不可欠な条件として、最も適当なものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。因果関係の判定基準。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒルの判定基準において、原因と考えられる要因の曝露と、結果である疾病発症の因果関係を推定するうえで、必要不可欠な条件である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、曝露と結果の間に、強い関連が認められること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、曝露は、結果の発生より前に存在していること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、曝露量と結果の間に、量反応関係が観察されること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、曝露と結果の関係が、既に報告されている因果関係に類似していること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒルの判定基準で因果関係の推定に必要不可欠な条件として、最も適当なものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。原因と考える要因が、病気の発生より前にあることです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、曝露が結果より前にあるという条件です。曝露とは、ある要因の影響を受けることです。病気が先に起きていたなら、その後の曝露が原因にはなりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、強い関連があることです。手がかりにはなりますが、弱い関連でも原因の場合はあります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、別の集団で同じ結果が得られることです。再現性は根拠を強めますが、それだけが必須の条件ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、曝露の量に合わせ結果が変わることです。一定量を超えたときだけ影響が出る場合もあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、すでに知られる因果関係との類似です。似た例は考える材料ですが、初めて見つかる関係もあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "因果関係を考えるとき、原因は結果より先に起きていなければなりません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の間に、強い関連が認められること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "曝露は、結果の発生より前に存在していること。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "曝露量と結果の間に、量反応関係が観察されること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "曝露と結果の関係が、既に報告されている因果関係に類似していること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hill",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ヒル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "因果関係に必要な順番",
+      "rows": [
+        [
+          "前",
+          "原因と考える要因の影響を受ける"
+        ],
+        [
+          "後",
+          "病気などの結果が起きる"
+        ]
+      ]
+    }
+  ]
+}

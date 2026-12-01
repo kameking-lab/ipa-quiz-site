@@ -1,0 +1,328 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q91",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "男子Ａと女子Ｂの身長を毎年４月に測定した記録である（表）。この記録から読み取れる第二次発育急進期（発育スパート）に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "最大の年間発育量（cm/年）の時期は、女子B より男子A の方が早い。"
+      },
+      {
+        "label_official": "2",
+        "text": "最大の年間発育量（cm/年）は、男子A より女子B の方が大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "９～14 歳における各年の発育量（cm/年）は全ての年齢区分で、女子B より男子A の方が大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "男子A の最大の年間発育量（cm/年）の時期は、11～12 歳である。"
+      },
+      {
+        "label_official": "5",
+        "text": "女子B の最大の年間発育量（cm/年）の時期は、10～11 歳である。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "身長の記録から読み取れる発育スパートについて、最も適当な記述を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。思春期の身長の変化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "男子エーと女子ビーの身長を毎年4月に測定した記録が表に示されている。この記録から読み取れる第二次発育急進期、発育スパート、に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "2人とも4月生まれです。年齢は9歳、10歳、11歳、12歳、13歳、14歳の順です。男子エーの身長はこの順に、132.0、137.0、142.5、149.0、157.5、164.0センチメートルです。女子ビーは同じ順で、133.5、138.0、145.5、150.5、154.5、156.0センチメートルです。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、最大の年間発育量、センチメートル毎年、の時期は、女子ビーより男子エーの方が早い。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、最大の年間発育量、センチメートル毎年、は、男子エーより女子ビーの方が大きい。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、9から14歳における各年の発育量、センチメートル毎年、は全ての年齢区分で、女子ビーより男子エーの方が大きい。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、男子エーの最大の年間発育量、センチメートル毎年、の時期は、11から12歳である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、女子ビーの最大の年間発育量、センチメートル毎年、の時期は、10から11歳である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身長の記録から読み取れる発育スパートについて、最も適当な記述を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。女子ビーは10歳から11歳の間に最も伸びています。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、女子ビーの最大が10歳から11歳という内容です。表では10歳が138.0センチ、11歳が145.5センチです。後の身長から前の身長を引くと7.5センチで、女子ビーの中で一番大きい差です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、男子エーの最大が早いとしました。男子エーは12歳から13歳、女子ビーは10歳から11歳で、女子ビーの方が早いです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、女子ビーの最大の伸びが大きいとしました。男子エーは12歳の149.0センチから13歳の157.5センチまで8.5センチ伸び、女子ビーの最大7.5センチを上回ります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、全ての区間で男子エーの方が伸びるという内容です。10歳から11歳では、男子エーは142.5から137.0を引いて5.5センチ。女子ビーの7.5センチの方が大きいです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、男子エーの最大が11歳から12歳という内容です。149.0から142.5を引くと6.5センチで、次の年の8.5センチを下回ります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "身長の高さを直接比べるのではなく、隣り合う年の身長を引き算して、1年間の伸びを比べます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "最大の年間発育量（cm/年）の時期は、女子B より男子A の方が早い。",
+      "error_span": "最大の年間発育量（cm/年）の時期は、女子B より男子A の方が早い。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "最大の年間発育量（cm/年）は、男子A より女子B の方が大きい。",
+      "error_span": "最大の年間発育量（cm/年）は、男子A より女子B の方が大きい。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "９～14 歳における各年の発育量（cm/年）は全ての年齢区分で、女子B より男子A の方が大きい。",
+      "error_span": "９～14 歳における各年の発育量（cm/年）は全ての年齢区分で、女子B より男子A の方が大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "男子A の最大の年間発育量（cm/年）の時期は、11～12 歳である。",
+      "error_span": "男子A の最大の年間発育量（cm/年）の時期は、11～12 歳である。",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "女子B の最大の年間発育量（cm/年）の時期は、10～11 歳である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "cm",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "各年の身長から1年間の伸びを求める",
+      "rows": [
+        [
+          "女子Bの最大（10〜11歳）",
+          "145.5 − 138.0 ＝ 7.5 cm"
+        ],
+        [
+          "男子Aの最大（12〜13歳）",
+          "157.5 − 149.0 ＝ 8.5 cm"
+        ],
+        [
+          "男子Aの11〜12歳",
+          "149.0 − 142.5 ＝ 6.5 cm"
+        ]
+      ],
+      "pinned_numbers": [
+        "女子B 10歳138.0 cm、11歳145.5 cm",
+        "男子A 10歳137.0 cm、11歳142.5 cm",
+        "男子A 12歳149.0 cm、13歳157.5 cm"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p36.webp"
+  ]
+}

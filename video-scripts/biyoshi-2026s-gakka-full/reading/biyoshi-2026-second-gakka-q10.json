@@ -1,0 +1,215 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=6",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=6"
+  },
+  "original": {
+    "prompt": "雇用保険に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "雇用保険の適用事業に雇用される者は所定労働時間の長さにかかわらず、被保険者となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "自己都合で離職し失業した場合には、一定の要件を満たせば基本手当が支給される。"
+      },
+      {
+        "label_official": "3",
+        "text": "65歳以上の被保険者が離職し失業した場合には、一定の要件を満たせば高年齢求職者給付金が支給される。"
+      },
+      {
+        "label_official": "4",
+        "text": "育児休業中は、一定の要件を満たせば育児休業給付が支給される。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "雇用保険に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。雇用保険。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "雇用保険に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、雇用保険の適用事業に雇用される者は所定労働時間の長さにかかわらず、被保険者となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、自己都合で離職し失業した場合には、一定の要件を満たせば基本手当が支給される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、65歳以上の被保険者が離職し失業した場合には、一定の要件を満たせば高年齢求職者給付金が支給される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、育児休業中は、一定の要件を満たせば育児休業給付が支給される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雇用保険に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。働く予定時間が何時間でも雇用保険に加入するという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、所定労働時間の長さは加入に関係しないとしています。所定労働時間とは、契約などで前もって決める勤務時間です。短い場合は、雇用保険に入る要件を満たさないことがあります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、自分の都合で辞めても条件を満たせば基本手当が出るという内容でした。基本手当は、求職中の生活を支える給付です。自己都合でも受けられますが、支給開始まで制限が付く場合があります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、65歳以上の加入者が離職した場合です。要件を満たすと、高年齢求職者給付金という別の名前の給付を受けられます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、育児のために仕事を休む場合でした。離職していなくても、条件に当てはまれば育児休業給付を受けられます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "雇用保険では、加入できる条件と、離職や育児で給付を受ける条件を分けます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "雇用保険の適用事業に雇用される者は所定労働時間の長さにかかわらず、被保険者となる。",
+      "error_span": "雇用保険の適用事業に雇用される者は所定労働時間の長さにかかわらず、被保険者となる。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自己都合で離職し失業した場合には、一定の要件を満たせば基本手当が支給される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "65歳以上の被保険者が離職し失業した場合には、一定の要件を満たせば高年齢求職者給付金が支給される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "育児休業中は、一定の要件を満たせば育児休業給付が支給される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "雇用保険で確認する条件",
+      "rows": [
+        [
+          "加入時",
+          "所定労働時間など"
+        ],
+        [
+          "自己都合での離職",
+          "条件を満たせば基本手当"
+        ],
+        [
+          "65歳以上の離職",
+          "条件を満たせば高年齢求職者給付金"
+        ],
+        [
+          "育児休業",
+          "条件を満たせば育児休業給付"
+        ]
+      ]
+    }
+  ]
+}

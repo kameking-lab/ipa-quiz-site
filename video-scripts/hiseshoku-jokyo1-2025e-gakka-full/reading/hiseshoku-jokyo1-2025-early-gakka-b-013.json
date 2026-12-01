@@ -1,0 +1,206 @@
+{
+  "question_id": "hiseshoku-jokyo1-2025-early-gakka-b-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B18-%E9%9D%9E%E6%8E%A5%E8%A7%A6%E9%99%A4%E5%8E%BB%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%95%B0%E5%80%A4%E5%88%B6%E5%BE%A1%E5%BD%A2%E5%BD%AB%E3%82%8A%E6%94%BE%E9%9B%BB%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B18-%E9%9D%9E%E6%8E%A5%E8%A7%A6%E9%99%A4%E5%8E%BB%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%95%B0%E5%80%A4%E5%88%B6%E5%BE%A1%E5%BD%A2%E5%BD%AB%E3%82%8A%E6%94%BE%E9%9B%BB%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる語句として、正しいものはどれか。\n消防法関係法令に定める危険物の規制によれば、独立した棟ごと(工場、試験棟等)の貯蔵又は取扱う危険物の数量が、第三石油類(非水溶性)200リットルと第四石油類1200リットルのとき、指定数量の倍数は(　)である。ただし、指定数量は、第三石油類(非水溶性)2000リットル、第四石油類6000リットルとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.3"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0.18"
+      },
+      {
+        "label_official": "ハ",
+        "text": "0.13"
+      },
+      {
+        "label_official": "ニ",
+        "text": "0.02"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "消防法関係法令で定める指定数量の倍数として、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。危険物の指定数量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句として、正しいものはどれか。消防法関係法令に定める危険物の規制によれば、工場、試験棟など独立した棟ごとに貯蔵又は取り扱う危険物の数量が、非水溶性の第三石油類200リットルと第四石油類1200リットルのとき、指定数量の倍数は空欄である。ただし、指定数量は、非水溶性の第三石油類が2000リットル、第四石油類が6000リットルとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0.3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。0.18。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。0.13。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。0.02。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法関係法令で定める指定数量の倍数として、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。この棟で扱う危険物は、指定数量の0.3倍です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの「0.3」が入ります。条件は、第3石油類が200リットルで、指定数量は2000リットルです。第4石油類は1200リットルで、指定数量は6000リットルです。種類ごとに使う量を基準で割ると、第3は0.1、第4は0.2です。この2つを足して0.3倍になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "種類が違えば指定数量も違うため、先にそれぞれ何倍かを求めてから足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "0.18",
+      "error_span": "0.18",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "0.13",
+      "error_span": "0.13",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "0.02",
+      "error_span": "0.02",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "指定数量の異なる危険物は、品名ごとの数量を指定数量で割り、その比を合計します。",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "危険物の指定数量の倍数を求める",
+      "rows": [
+        [
+          "第3石油類",
+          "200 L ÷ 2,000 L ＝ 0.1"
+        ],
+        [
+          "第4石油類",
+          "1,200 L ÷ 6,000 L ＝ 0.2"
+        ],
+        [
+          "合計",
+          "0.1 ＋ 0.2 ＝ 0.3倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "第3は200 L・基準2,000 L",
+        "第4は1,200 L・基準6,000 L"
+      ],
+      "progressive": true
+    }
+  ]
+}

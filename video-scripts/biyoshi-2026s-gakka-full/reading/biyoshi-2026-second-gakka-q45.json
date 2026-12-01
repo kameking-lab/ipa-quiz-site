@@ -1,0 +1,216 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=21",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=21"
+  },
+  "original": {
+    "prompt": "次のコームの部位のうち、毛髪を引き起こし垂直に立てて両側から支え、そろえる働きをするものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "歯先"
+      },
+      {
+        "label_official": "2",
+        "text": "歯"
+      },
+      {
+        "label_official": "3",
+        "text": "歯元"
+      },
+      {
+        "label_official": "4",
+        "text": "胴"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "毛髪を垂直に引き起こして両側から支え、そろえる働きをするコームの部位を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。コームの部位と働き。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のコームの部位のうち、毛髪を引き起こし垂直に立てて両側から支え、そろえる働きをするものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、歯先。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、歯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、歯元。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、胴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毛髪を垂直に引き起こして両側から支え、そろえる働きをするコームの部位を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。左右から毛を支えてそろえる、コームの歯です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、コームの歯でした。櫛の歯は細い突起です。歯と歯の間に入った毛を両側から支え、同じ向きにそろえます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は歯先です。先のとがった部分が、寝ている毛をすくって起こすのに役立ちます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は歯元でした。歯の付け根に来た毛を、一線にそろえる働きがあります。両側から支えるのは歯の部分です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は胴でした。胴は歯を支える本体で、歯の間に入った毛を両側から押さえる部分とは別です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コームで毛をそろえるときは、歯先で起こした毛を、並んだ歯で支えます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "歯先",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "歯",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "歯元",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "胴",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "コームの部位と役割",
+      "rows": [
+        [
+          "歯先",
+          "寝ている毛を起こす"
+        ],
+        [
+          "歯",
+          "毛を両側から支える"
+        ],
+        [
+          "歯元",
+          "毛を一線にそろえる"
+        ],
+        [
+          "胴",
+          "歯を支える本体"
+        ]
+      ]
+    }
+  ]
+}

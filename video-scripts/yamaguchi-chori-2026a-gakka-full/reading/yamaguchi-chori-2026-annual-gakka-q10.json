@@ -1,0 +1,209 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=5",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "次のうち、アレルギー表示が義務付けられている特定原材料の組合せとして、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "卵、乳、カシューナッツ、そば、落花生、えび、かに"
+      },
+      {
+        "label_official": "2",
+        "text": "卵、乳、カシューナッツ、そば、大豆、くるみ、いか"
+      },
+      {
+        "label_official": "3",
+        "text": "卵、乳、アーモンド、そば、落花生、えび、かに"
+      },
+      {
+        "label_official": "4",
+        "text": "卵、乳、アーモンド、そば、くるみ、えび、いか"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "アレルギー表示が義務付けられている特定原材料の正しい組合せを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。アレルギー表示。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、アレルギー表示が義務付けられている特定原材料の組合せとして、正しいものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、卵、乳、カシューナッツ、そば、落花生、えび、かに。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、卵、乳、カシューナッツ、そば、大豆、くるみ、いか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、卵、乳、アーモンド、そば、落花生、えび、かに。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、卵、乳、アーモンド、そば、くるみ、えび、いか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アレルギー表示が義務付けられている特定原材料の正しい組合せを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。卵、乳、カシューナッツ、そば、落花生、えび、かにです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、カシューナッツや落花生、えびなどを含む組み合わせです。どれも出題時の特定原材料で、表示義務の対象です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大豆といかを含む組み合わせです。この二つは、特定原材料に準ずる、表示を勧められる品目です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アーモンドを含みます。アーモンドは表示を勧められる品目で、義務の区分とは違います。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アーモンドといかが入っています。くるみは義務の対象ですが、残るこの二つは推奨の区分です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アレルギー表示では、表示する義務がある品目と、表示が勧められている品目を分けます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "卵、乳、カシューナッツ、そば、落花生、えび、かに",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、カシューナッツ、そば、大豆、くるみ、いか",
+      "error_span": "卵、乳、カシューナッツ、そば、大豆、くるみ、いか",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、アーモンド、そば、落花生、えび、かに",
+      "error_span": "卵、乳、アーモンド、そば、落花生、えび、かに",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、アーモンド、そば、くるみ、えび、いか",
+      "error_span": "卵、乳、アーモンド、そば、くるみ、えび、いか",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "出題時のアレルギー表示",
+      "rows": [
+        [
+          "義務の品目の例",
+          "カシューナッツ、くるみ、落花生"
+        ],
+        [
+          "推奨の品目の例",
+          "大豆、いか、アーモンド"
+        ]
+      ]
+    }
+  ]
+}

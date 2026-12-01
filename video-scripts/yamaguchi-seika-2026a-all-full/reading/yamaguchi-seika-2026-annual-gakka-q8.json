@@ -1,0 +1,224 @@
+{
+  "question_id": "yamaguchi-seika-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=5",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=27",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "次の感染症のうち、ウイルスを病原体とする感染症を一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "結核"
+      },
+      {
+        "label_official": "2",
+        "text": "トキソプラズマ症"
+      },
+      {
+        "label_official": "3",
+        "text": "麻しん"
+      },
+      {
+        "label_official": "4",
+        "text": "白癬（水虫）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次の感染症のうち、ウイルスを病原体とする感染症を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。感染症の病原体。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の感染症のうち、ウイルスを病原体とする感染症を一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。結核。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。トキソプラズマ症。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。麻しん。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。白癬、水虫。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の感染症のうち、ウイルスを病原体とする感染症を一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]"
+      ],
+      "say": "正解は3番。麻しんです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、麻しんでした。はしかとも呼ばれます。原因は麻しんウイルスで、予防接種が対策になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、結核でした。原因は結核菌で、細菌に分類されます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、トキソプラズマ症でした。原因は、原虫と呼ばれる単細胞の寄生生物です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、白癬でした。水虫などは、真菌と呼ばれるカビの仲間が原因です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "感染症の名前を覚えるときは、原因がウイルス、細菌、原虫、真菌のどれかも確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "結核",
+      "error_span": "結核",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "トキソプラズマ症",
+      "error_span": "トキソプラズマ症",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "麻しん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "白癬（水虫）",
+      "error_span": "白癬（水虫）",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "感染症と病原体の種類",
+      "rows": [
+        [
+          "麻しん",
+          "ウイルス"
+        ],
+        [
+          "結核",
+          "細菌"
+        ],
+        [
+          "トキソプラズマ症",
+          "原虫"
+        ],
+        [
+          "白癬",
+          "真菌"
+        ]
+      ]
+    }
+  ]
+}

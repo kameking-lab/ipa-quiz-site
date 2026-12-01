@@ -1,0 +1,271 @@
+{
+  "question_id": "katei-hoiku-2025-second-gakka-q72",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第50回 全国高等学校家庭科保育技術検定 筆記問題・解答",
+    "official_question_label": "2(1)（家庭看護技術 1級）"
+  },
+  "original": {
+    "prompt": "予防接種について，次の空欄に適する語を選びなさい。\n予防接種は，疾病に対する免疫の効果を得るために，予防に有効な（　）を接種することをいう。",
+    "conditions": [
+      "予防接種についての文です。予防接種は、疾病に対する免疫の効果を得るために、予防に有効な空欄1を接種することをいう。法律で定められている伝染病の予防や空欄2防止のために行われており、市町村の保健センターや医療機関で受けることができる。予防接種は、接種義務がある空欄3と、希望者が受けられる空欄4の2種類に分けられる。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "健康診査"
+      },
+      {
+        "label_official": "イ",
+        "text": "定期接種"
+      },
+      {
+        "label_official": "ウ",
+        "text": "まん延"
+      },
+      {
+        "label_official": "エ",
+        "text": "任意接種"
+      },
+      {
+        "label_official": "オ",
+        "text": "ワクチン"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "予防接種で用いるものの文の空欄1に適する語を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問72。予防接種で用いるもの。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "予防接種についての文です。予防接種は、疾病に対する免疫の効果を得るために、予防に有効な空欄1を接種することをいう。法律で定められている伝染病の予防や空欄2防止のために行われており、市町村の保健センターや医療機関で受けることができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "予防接種は、接種義務がある空欄3と、希望者が受けられる空欄4の2種類に分けられる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空欄1に適する語を一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。健康診査。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。定期接種。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。まん延。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。任意接種。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ワクチン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予防接種で用いるものの文の空欄1に適する語を一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はオ。予防のために接種するのはワクチンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "オはワクチンでした。免疫とは、体が病気のもとから身を守る働きです。ワクチンでその働きに準備をさせると、感染症で発症したり重症になったりするのを防ぐ効果が期待できます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。健康診査は、診察や検査で体の状態を確かめるものです。体に接種する物ではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "予防接種は、病気に備えて免疫の働きを促すために行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "健康診査",
+      "error_span": "健康診査",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "定期接種",
+      "error_span": "定期接種",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "まん延",
+      "error_span": "まん延",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "任意接種",
+      "error_span": "任意接種",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "ワクチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "エ",
+      "reading": "エ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "オ",
+      "reading": "オ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "予防接種では、病気に対する免疫の効果を得るためにワクチンを接種します。目的は感染症の発症や重症化を防ぐことです。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000068"
+    }
+  ]
+}

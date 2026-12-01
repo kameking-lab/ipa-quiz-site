@@ -1,0 +1,279 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "食品の化学的変化に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "油脂の酸化は、熱により抑制される。"
+      },
+      {
+        "label_official": "2",
+        "text": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。"
+      },
+      {
+        "label_official": "3",
+        "text": "トランス脂肪酸は、植物油脂への水素添加により生じる。"
+      },
+      {
+        "label_official": "4",
+        "text": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。"
+      },
+      {
+        "label_official": "5",
+        "text": "ベンゾ[a] ピレンは、魚を煮ることで生じる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。食品の化学的変化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、油脂の酸化は、熱により抑制される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、トランス脂肪酸は、植物油脂への水素添加により生じる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エヌ、ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ベンゾ、エー、ピレンは、魚を煮ることで生じる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の化学的変化に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。植物油へ部分的に水素を加えると、トランス脂肪酸が生じることがあります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、植物油に水素を加える処理です。油の性質を変えるための加工で、部分的な水素添加によって脂肪酸の結合の形が変わる場合があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、過酸化物価を遊離脂肪酸の量としました。これは酸化の初期に生じる過酸化物を調べる指標です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ニトロソアミンを亜硫酸と結びつけています。関係する亜硝酸とは、名前が似ていますが別の物質です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、魚を煮るとベンゾエーピレンができるとしました。これは物が不完全に燃えたときなどに生じ、焦げや煙に関わります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、熱で油の酸化を抑えられるとしています。熱は、光や酸素などとともに酸化を進める要因です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "油脂は、酸素による劣化だけでなく、食品に加工する過程でも脂肪酸の形が変わることがあります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "油脂の酸化は、熱により抑制される。",
+      "error_span": "油脂の酸化は、熱により抑制される。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "error_span": "油脂の過酸化物価は、油脂中の遊離脂肪酸量を示す指標である。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "トランス脂肪酸は、植物油脂への水素添加により生じる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "error_span": "N ─ニトロソアミンは、食品に含まれる第二級アミンと亜硫酸が反応することで生じる。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ベンゾ[a] ピレンは、魚を煮ることで生じる。",
+      "error_span": "ベンゾ[a] ピレンは、魚を煮ることで生じる。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エヌ"
+    },
+    {
+      "literal": " ─",
+      "meaning": "語句の区切りまたは対応",
+      "reading": "短い区切り"
+    },
+    {
+      "literal": "a",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "-",
+      "meaning": "語句の区切りまたは対応",
+      "reading": "短い区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "油脂の加工と劣化",
+      "rows": [
+        [
+          "加熱や光",
+          "酸化を進める要因"
+        ],
+        [
+          "過酸化物価",
+          "酸化の初期に生じる過酸化物を測る"
+        ],
+        [
+          "部分水素添加",
+          "トランス脂肪酸が生じる場合"
+        ]
+      ]
+    }
+  ]
+}

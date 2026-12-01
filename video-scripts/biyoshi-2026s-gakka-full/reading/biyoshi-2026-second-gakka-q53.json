@@ -1,0 +1,221 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q53",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=26",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=26"
+  },
+  "original": {
+    "prompt": "まつげエクステンションに関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カウンセリングは初回の施術でのみ行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "グルーのパッチテストは、エクステンション2~3本を実際と同様につけ、20分程度様子をみる。"
+      },
+      {
+        "label_official": "3",
+        "text": "アイメイクアップを落として施術するので、化粧品のアレルギーについてはカウンセリングで問う必要はない。"
+      },
+      {
+        "label_official": "4",
+        "text": "施術中や施術後に目や目元に違和感があれば、直ちに医療機関で診察を受けてもらう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "まつげエクステンションに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。まつげエクステンション。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "まつげエクステンションに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、カウンセリングは初回の施術でのみ行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、グルーのパッチテストは、エクステンション2から3本を実際と同様につけ、20分程度様子をみる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アイメイクアップを落として施術するので、化粧品のアレルギーについてはカウンセリングで問う必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、施術中や施術後に目や目元に違和感があれば、直ちに医療機関で診察を受けてもらう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "まつげエクステンションに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。目や目元に違和感があれば、直ちに医療機関で診察を受けてもらいます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、施術中や施術後の違和感を直ちに診てもらうという内容です。目やまぶたに刺激や炎症が起きることがあります。そのまま施術を続けず、診察を受けてもらいます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、相談や確認は最初の施術だけと言っています。前回と今回で目元の状態や希望は変わるので、毎回、施術の前に確認します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、接着剤を確かめるため少数本を付けて20分だけ様子を見るという内容です。パッチテストは、使う材料への反応を事前に確認する試みです。反応が時間をおいて出ることもあるため、20分だけでは判断できません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、メイクを落とせば化粧品へのアレルギーを聞かなくてよいとしています。過去のかぶれなどは、これから使う材料への反応を考える手がかりです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まつげの施術では、毎回状態を確かめ、目や目元に異常が出たら速やかに受診につなぎます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "カウンセリングは初回の施術でのみ行う。",
+      "error_span": "カウンセリングは初回の施術でのみ行う。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "グルーのパッチテストは、エクステンション2~3本を実際と同様につけ、20分程度様子をみる。",
+      "error_span": "グルーのパッチテストは、エクステンション2~3本を実際と同様につけ、20分程度様子をみる。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アイメイクアップを落として施術するので、化粧品のアレルギーについてはカウンセリングで問う必要はない。",
+      "error_span": "アイメイクアップを落として施術するので、化粧品のアレルギーについてはカウンセリングで問う必要はない。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "施術中や施術後に目や目元に違和感があれば、直ちに医療機関で診察を受けてもらう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "まつげ施術の前後で確かめる",
+      "rows": [
+        [
+          "施術前",
+          "毎回、状態や過去のアレルギーを確認"
+        ],
+        [
+          "材料の反応",
+          "20分だけで判断しない"
+        ],
+        [
+          "異常時",
+          "直ちに診察を受けてもらう"
+        ]
+      ]
+    }
+  ]
+}

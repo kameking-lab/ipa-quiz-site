@@ -1,0 +1,139 @@
+{
+  "question_id": "kikai-hozen3-2025-round2-gakka-026",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_kikai_mondai_2.pdf#page=4",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_kikai_kaitou_2.pdf"
+  },
+  "original": {
+    "prompt": "作動油の粘度は、低温で高くなり、高温で低くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。作動油の温度と粘度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "作動油の粘度は、低温で高くなり、高温で低くなる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。作動油は、冷えると流れにくく、温まると流れやすくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "低温で粘度が高くなり、高温で粘度が低くなる、という記述でした。粘度は、液体の流れにくさです。油圧装置を動かす作動油は、冷えると流れにくくなります。温まってさらさらになると、同じ油でも流れやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "粘度が高いという言葉は、流れにくい状態を指します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "低温で高くなり、高温で低くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "低温で高くなり、高温で低くなる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "油温と流れやすさ",
+      "rows": [
+        [
+          "低温",
+          "粘度が高く、流れにくい"
+        ],
+        [
+          "高温",
+          "粘度が低く、流れやすい"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "question_id": "kikai-hozen1-2024-round2-gakka-020",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_kikai_mondai.pdf#page=3",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_kikai_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "一般的に、高い硬度を必要とする材料に施す熱処理は、高温焼戻しより、低温焼戻しの方が適している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "鋼の焼戻し温度についての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。鋼の焼戻し温度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般的に、高い硬度を必要とする材料に施す熱処理は、高温焼戻しより、低温焼戻しの方が適している。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鋼の焼戻し温度についての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。硬さを残すには一般に低温焼戻しが適しています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "高温より低温の焼戻しが、高い硬さを残すのに向く、という記述でした。焼戻しは、焼入れ後にもう一度温め、もろさを抑える処理です。一般に温度を高くすると硬さは下がります。温度を低くすれば硬さを多く残せます。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どこまで硬さを残すかが、焼戻しの温度を選ぶ手掛かりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "一般的に、高い硬度を必要とする材料に施す熱処理は、高温焼戻しより、低温焼戻しの方が適している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "一般的に、高い硬度を必要とする材料に施す熱処理は、高温焼戻しより、低温焼戻しの方が適している。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "焼戻し温度と硬さ",
+      "rows": [
+        [
+          "低温焼戻し",
+          "硬さを残しやすい"
+        ],
+        [
+          "高温焼戻し",
+          "一般に硬さがより下がる"
+        ]
+      ]
+    }
+  ]
+}

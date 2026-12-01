@@ -1,0 +1,227 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=12",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "腸管出血性大腸菌Ｏ157に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "この菌は、100個程度の少量の菌数でも感染することがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "この菌による食中毒の予防法として、食肉を中心部まで65℃で30秒以上加熱すること、生野菜や果物は流水で十分に洗浄することなどが重要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "この菌による食中毒は、激しい腹痛と出血性大腸炎を主な症状とするが、腎臓障害を起こし、死亡することもある。"
+      },
+      {
+        "label_official": "4",
+        "text": "この菌は、低温に強く、冷蔵庫内でも生き残ることがある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "腸管出血性大腸菌オー157に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。腸管出血性大腸菌と食品衛生。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌オー157に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、この菌は、100個程度の少量の菌数でも感染することがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、この菌による食中毒の予防法として、食肉を中心部まで65度で30秒以上加熱すること、生野菜や果物は流水で十分に洗浄することなどが重要である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、この菌による食中毒は、激しい腹痛と出血性大腸炎を主な症状とするが、腎臓障害を起こし、死亡することもある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、この菌は、低温に強く、冷蔵庫内でも生き残ることがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌オー157に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。肉の中心を65度で30秒以上加熱すればよいとする記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、肉の中心を65度で30秒以上加熱するという内容でした。予防の目安は中心75度で1分以上です。生で食べる野菜などを流水で洗うことも大切です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、少量の菌でも感染するという内容です。見た目で汚れを見分けにくいため、器具や食品を清潔に扱います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、強い腹痛や血の混じる便、腎臓への障害が起こることがあるという説明です。重い症状につながる場合があります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、冷蔵庫でも生き残ることがあるという内容です。冷蔵で食品の温度を下げることと、加熱で菌を減らすことは別です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腸管出血性大腸菌は、冷蔵で除けないため、肉の中心まで十分に火を通します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "この菌は、100個程度の少量の菌数でも感染することがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "この菌による食中毒の予防法として、食肉を中心部まで65℃で30秒以上加熱すること、生野菜や果物は流水で十分に洗浄することなどが重要である。",
+      "error_span": "この菌による食中毒の予防法として、食肉を中心部まで65℃で30秒以上加熱すること、生野菜や果物は流水で十分に洗浄することなどが重要である。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "この菌による食中毒は、激しい腹痛と出血性大腸炎を主な症状とするが、腎臓障害を起こし、死亡することもある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "この菌は、低温に強く、冷蔵庫内でも生き残ることがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "O157",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "オー157"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "腸管出血性大腸菌の予防",
+      "rows": [
+        [
+          "食肉",
+          "中心75℃で1分以上が目安"
+        ],
+        [
+          "生野菜・果物",
+          "流水で十分に洗う"
+        ],
+        [
+          "冷蔵",
+          "菌を除く対策にはならない"
+        ]
+      ]
+    }
+  ]
+}

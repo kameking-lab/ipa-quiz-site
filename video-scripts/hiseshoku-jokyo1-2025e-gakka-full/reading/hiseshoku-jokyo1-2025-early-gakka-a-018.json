@@ -1,0 +1,140 @@
+{
+  "question_id": "hiseshoku-jokyo1-2025-early-gakka-a-018",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B18-%E9%9D%9E%E6%8E%A5%E8%A7%A6%E9%99%A4%E5%8E%BB%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%95%B0%E5%80%A4%E5%88%B6%E5%BE%A1%E5%BD%A2%E5%BD%AB%E3%82%8A%E6%94%BE%E9%9B%BB%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B18-%E9%9D%9E%E6%8E%A5%E8%A7%A6%E9%99%A4%E5%8E%BB%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%95%B0%E5%80%A4%E5%88%B6%E5%BE%A1%E5%BD%A2%E5%BD%AB%E3%82%8A%E6%94%BE%E9%9B%BB%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "数値制御形彫り放電加工において加工拡大代を均一にする場合、加工液は電極側面の片側からノズルで噴射する方法が効果的である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつか、一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。加工液の流れ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "数値制御形彫り放電加工において加工拡大代を均一にする場合、加工液は電極側面の片側からノズルで噴射する方法が効果的である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。加工の広がりを均一にするには、液や加工くずの分布を片寄らせないようにします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "電極の片側から加工液を吹くと、加工拡大代を均一にしやすい、という記述でした。加工拡大代は、電極の形よりどれだけ広く削れるかです。片側だけから液を送ると、くずの残り方が左右で変わり、加工の条件がそろわないことがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加工の広がりをそろえるには、電極の周囲で液の流れとくずの排出をそろえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "電極側面の片側からノズルで噴射",
+      "error_span": "電極側面の片側からノズルで噴射",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "電極側面の片側からノズルで噴射",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤り",
+      "reading": "ばつ"
+    }
+  ]
+}

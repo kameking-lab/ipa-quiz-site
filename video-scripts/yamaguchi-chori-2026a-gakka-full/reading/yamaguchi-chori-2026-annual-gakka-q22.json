@@ -1,0 +1,216 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=8",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "消化・吸収に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "摂取した食物を消化管内で吸収できる状態まで分解することを、消化という。"
+      },
+      {
+        "label_official": "2",
+        "text": "化学的消化とは、消化液に含まれる消化酵素による栄養素の加水分解をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "栄養素の吸収のほとんどは、胃で行われる。"
+      },
+      {
+        "label_official": "4",
+        "text": "中鎖脂肪酸は、リンパ管ではなく門脈に入る。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消化、吸収に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。消化と吸収。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消化、吸収に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、摂取した食物を消化管内で吸収できる状態まで分解することを、消化という。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、化学的消化とは、消化液に含まれる消化酵素による栄養素の加水分解をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、栄養素の吸収のほとんどは、胃で行われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、中鎖脂肪酸は、リンパ管ではなく門脈に入る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化、吸収に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。栄養素の多くを胃で吸収するという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、栄養素の吸収はほとんど胃で行うという内容です。胃では主に食べ物を混ぜて消化し、分解された栄養素の多くは小腸で吸収します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食物を吸収できるまで分解するのが消化という説明です。大きな成分は、小さな分子に分かれると取り込みやすくなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、消化酵素で加水分解する化学的消化です。加水分解とは、水を使って大きな成分を小さく分ける反応です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、中鎖脂肪酸が門脈へ入るという説明でした。門脈は腸から肝臓へ向かう血管で、中鎖脂肪酸は主にこの道を通ります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "消化で食物を小さく分解し、栄養素の大部分は小腸の壁から取り込みます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "摂取した食物を消化管内で吸収できる状態まで分解することを、消化という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "化学的消化とは、消化液に含まれる消化酵素による栄養素の加水分解をいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "栄養素の吸収のほとんどは、胃で行われる。",
+      "error_span": "栄養素の吸収のほとんどは、胃で行われる。",
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中鎖脂肪酸は、リンパ管ではなく門脈に入る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "消化して吸収する順番",
+      "rows": [
+        [
+          "消化",
+          "食物を小さく分解"
+        ],
+        [
+          "吸収",
+          "栄養の大部分は小腸から取り込む"
+        ],
+        [
+          "運搬",
+          "中鎖脂肪酸は主に門脈で肝臓へ"
+        ]
+      ]
+    }
+  ]
+}

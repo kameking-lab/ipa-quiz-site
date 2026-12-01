@@ -1,0 +1,203 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=23",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=23"
+  },
+  "original": {
+    "prompt": "次のうち、パーマネントウェーブ技術で直径8mmのロッドでフルウェーブを形成する場合に必要となる毛髪の長さはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "約9.4cm"
+      },
+      {
+        "label_official": "2",
+        "text": "約8.5cm"
+      },
+      {
+        "label_official": "3",
+        "text": "約7.5cm"
+      },
+      {
+        "label_official": "4",
+        "text": "約5.7cm"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "直径8ミリメートルのロッドでフルウェーブを作るために必要な毛髪の長さを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。ロッドの直径と毛髪の長さ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、パーマネントウェーブ技術で直径8ミリメートルのロッドでフルウェーブを形成する場合に必要となる毛髪の長さはどれか。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、約9.4センチメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、約8.5センチメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、約7.5センチメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、約5.7センチメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直径8ミリメートルのロッドでフルウェーブを作るために必要な毛髪の長さを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。必要な毛髪は約7.5センチメートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、約7.5センチメートルでした。条件はロッドの直径8ミリメートルで、フルウェーブは3周分です。直径に円周率3.14を掛けると、1周は25.12ミリメートルです。3倍すると75.36ミリメートルです。10で割ってセンチに直すと、約7.5センチメートルです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フルウェーブに必要な長さは、ロッドの円周を求めてから、3周分にします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約9.4cm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "約8.5cm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "約7.5cm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "約5.7cm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "calc",
+      "title": "ロッドの3周分を求める",
+      "rows": [
+        [
+          "ロッド1周",
+          "8 mm × 3.14 ＝ 25.12 mm"
+        ],
+        [
+          "ロッド3周",
+          "25.12 mm × 3 ＝ 75.36 mm"
+        ],
+        [
+          "cmへ換算",
+          "75.36 mm ÷ 10 ＝ 7.536 cm"
+        ]
+      ],
+      "pinned_numbers": [
+        "ロッド直径 8 mm",
+        "フルウェーブ 3周",
+        "円周率 約3.14"
+      ],
+      "progressive": true
+    }
+  ]
+}

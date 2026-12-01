@@ -1,0 +1,281 @@
+{
+  "question_id": "caremanager-2025-annual-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7shikenmondai#page=7",
+    "answer_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7seitoubangou1-25",
+    "law_reference_date": "2025-10-12"
+  },
+  "original": {
+    "prompt": "介護保険の第2号被保険者について正しいものはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "被保険者資格の取得には，市町村への届出が必要となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "保険給付の対象者は，特定疾病を原因として要支援・要介護状態にある者である。"
+      },
+      {
+        "label_official": "3",
+        "text": "児童福祉法に規定する医療型障害児入所施設の入所者は，被保険者となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "市町村の区域内に住所を有する者の保険料は，介護保険の保険者である当該市町村が徴収する。"
+      },
+      {
+        "label_official": "5",
+        "text": "医療保険加入者でなくなった日から，被保険者資格を喪失する。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "第2号被保険者について、正しいものを二つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。第2号被保険者。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護保険の第2号被保険者について正しいものはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。被保険者資格の取得には、市町村への届出が必要となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。保険給付の対象者は、特定疾病を原因として要支援、要介護状態にある者である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。児童福祉法に規定する医療型障害児入所施設の入所者は、被保険者となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。市町村の区域内に住所を有する者の保険料は、介護保険の保険者である当該市町村が徴収する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。医療保険加入者でなくなった日から、被保険者資格を喪失する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第2号被保険者について、正しいものを二つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]",
+        "choices[5]"
+      ],
+      "say": "正解は2番と5番。特定疾病が原因なら給付の対象になり得て、医療保険を外れた日に資格を失います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、特定疾病で介護や支援が要る状態になった人の給付です。特定疾病は、法令で指定された病気です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、医療保険から外れた当日に資格を失うという内容です。医療保険の加入が第2号の要件だからです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、加入のために市町村へ届けるとしています。年齢などの要件を満たした日に、届出なしで資格を得ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、医療型障害児入所施設の入所者も被保険者になるとしています。この施設の入所者は適用除外です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、市町村が介護保険の保険者として徴収するとしています。第2号の保険料は、加入する医療保険の保険者が医療保険料と合わせて集めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第2号被保険者は医療保険への加入が条件で、介護給付を受ける場合は原因となる病気にも条件があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "被保険者資格の取得には，市町村への届出が必要となる。",
+      "error_span": "被保険者資格の取得には，市町村への届出が必要となる。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "保険給付の対象者は，特定疾病を原因として要支援・要介護状態にある者である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "児童福祉法に規定する医療型障害児入所施設の入所者は，被保険者となる。",
+      "error_span": "児童福祉法に規定する医療型障害児入所施設の入所者は，被保険者となる。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "市町村の区域内に住所を有する者の保険料は，介護保険の保険者である当該市町村が徴収する。",
+      "error_span": "市町村の区域内に住所を有する者の保険料は，介護保険の保険者である当該市町村が徴収する。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "医療保険加入者でなくなった日から，被保険者資格を喪失する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の判断に用いた法令・公的資料",
+      "source": "https://laws.e-gov.go.jp/law/409AC0000000123"
+    },
+    {
+      "claim": "この問の判断に用いた法令・公的資料",
+      "source": "https://laws.e-gov.go.jp/law/411M50000100036"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "第2号被保険者の条件",
+      "rows": [
+        [
+          "加入",
+          "40〜64歳の医療保険加入者"
+        ],
+        [
+          "給付",
+          "特定疾病が原因で要支援・要介護"
+        ],
+        [
+          "保険料",
+          "医療保険料と合わせて徴収"
+        ],
+        [
+          "資格喪失",
+          "医療保険を外れた日"
+        ]
+      ]
+    }
+  ]
+}

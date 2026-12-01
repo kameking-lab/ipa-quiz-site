@@ -1,0 +1,376 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q66",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "表は、日本食品標準成分表2020 年版（八訂）における、ある食品の可食部100 g当たりの成分値を示したものである。エネルギー値A（kcal）を求める式として、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "B ×４＋D ×９＋F × 3. 75"
+      },
+      {
+        "label_official": "2",
+        "text": "B ×４＋D ×９＋F × 3. 75 ＋H ×２"
+      },
+      {
+        "label_official": "3",
+        "text": "C ×４＋E ×９＋G ×４"
+      },
+      {
+        "label_official": "4",
+        "text": "C ×４＋E ×９＋I ×４"
+      },
+      {
+        "label_official": "5",
+        "text": "C ×４＋E ×９＋I ×４＋H ×２"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "可食部100グラム当たりのエネルギー値エーを求める最も適当な式を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。食品成分表のエネルギー。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、日本食品標準成分表2020年版、八訂、における、ある食品の可食部100グラム当たりの成分値を示したものである。エネルギー値エー、キロカロリー、を求める式として、最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "ある食品の可食部100グラム当たりの成分値です。エーはエネルギーで、単位はキロカロリー。ここからの値はすべてグラムです。ビーはアミノ酸組成によるたんぱく質、シーはたんぱく質、ディーは脂肪酸のトリアシルグリセロール当量、イーは脂質です。エフは利用可能炭水化物の単糖当量、ジーは差引き法による利用可能炭水化物、エイチは食物繊維総量、アイは炭水化物です。利用可能炭水化物を計算に含める場合には、エフを用います。エネルギー換算係数はいずれも1グラム当たりです。ビーとシーは4キロカロリー。ディーとイーは9キロカロリー。エフは3.75キロカロリー。ジーとアイは4キロカロリー。エイチは2キロカロリーです。表は日本食品標準成分表2020年版、八訂を基に作成されています。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ビーかける4プラスディーかける9プラスエフかける3.75。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ビーかける4プラスディーかける9プラスエフかける3.75プラスエイチかける2。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、シーかける4プラスイーかける9プラスジーかける4。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、シーかける4プラスイーかける9プラスアイかける4。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、シーかける4プラスイーかける9プラスアイかける4プラスエイチかける2。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "可食部100グラム当たりのエネルギー値エーを求める最も適当な式を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビーに4、ディーに9、エフに3.75、エイチに2を掛けて足します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、四つの成分に対応する係数を掛けて足す式です。条件は可食部100グラムです。組成から求めたたんぱく質ビーに4、脂質ディーに9、単糖当量エフに3.75、食物繊維エイチに2を掛け、合計します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビー、ディー、エフまでの式です。食物繊維エイチに2を掛ける項が抜けています。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シー、イー、ジーを使う式です。組成に基づく値が示されているので、今回はビー、ディー、エフを使います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、差し引きで求めた炭水化物アイに4を掛ける式です。八訂のこの表では、単糖に換算した値を用います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、炭水化物アイと食物繊維エイチを足す式です。アイに繊維が含まれるため、この組み合わせでは重複します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品成分表の八訂では、各成分の求め方を確かめ、それぞれに対応するエネルギーの係数を掛けます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "B ×４＋D ×９＋F × 3. 75",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "B ×４＋D ×９＋F × 3. 75 ＋H ×２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C ×４＋E ×９＋G ×４",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C ×４＋E ×９＋I ×４",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C ×４＋E ×９＋I ×４＋H ×２",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "グラム"
+    },
+    {
+      "literal": "A",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "F",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エフ"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算またはイオンの電荷",
+      "reading": "プラス"
+    },
+    {
+      "literal": "H",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "C",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ジー"
+    },
+    {
+      "literal": "I",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "アイ"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "食品成分表のエネルギー換算",
+      "rows": [
+        [
+          "B・たんぱく質",
+          "B × 4"
+        ],
+        [
+          "D・脂質",
+          "D × 9"
+        ],
+        [
+          "F・利用可能炭水化物",
+          "F × 3.75"
+        ],
+        [
+          "H・食物繊維",
+          "H × 2。4項を足す"
+        ]
+      ],
+      "pinned_numbers": [
+        "可食部基準 100 g",
+        "たんぱく質 4 kcal/g",
+        "脂質 9 kcal/g",
+        "単糖当量 3.75 kcal/g",
+        "食物繊維 2 kcal/g"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p27.webp"
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "question_id": "katei-hoiku-2025-second-gakka-q69",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_mondai.pdf#page=1",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_kaito.pdf#page=1",
+    "attribution": "公益財団法人全国高等学校家庭科教育振興会 第50回 全国高等学校家庭科保育技術検定 筆記問題・解答",
+    "official_question_label": "1(1)（家庭看護技術 1級）"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\nけいれんしたときには，嘔吐することがあるので，顔を横向けにして寝かせ，様子をみる。",
+    "conditions": [
+      "1級の家庭看護技術です。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "けいれん時の体勢について、記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問69。けいれん時の体勢。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1級の家庭看護技術です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。けいれんしたときには、嘔吐することがあるので、顔を横向けにして寝かせ、様子をみる。 正しいものはまる、誤っているものはばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "けいれん時の体勢について、記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はまる。けいれんのときは、安全な場所で顔を横に向けて観察します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "吐くおそれがあるため、顔を横向きにして様子を見る、という記述でした。顔を横にすると、吐いた物がのどに入りにくくなります。口に物を入れず、呼吸やけいれんが続く時間を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "むりに押さえず、安全を確かめて呼吸と経過時間を見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "けいれんしたときには，嘔吐することがあるので，顔を横向けにして寝かせ，様子をみる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s08"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "けいれんしたときには，嘔吐することがあるので，顔を横向けにして寝かせ，様子をみる",
+      "error_span": "けいれんしたときには，嘔吐することがあるので，顔を横向けにして寝かせ，様子をみる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s08"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "，",
+      "reading": "、",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "○",
+      "reading": "まる",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "×",
+      "reading": "ばつ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "子供がけいれんしたときの観察",
+      "rows": [
+        [
+          "姿勢",
+          "安全な場所で顔を横に向ける"
+        ],
+        [
+          "観察",
+          "呼吸・けいれんが始まった時刻"
+        ],
+        [
+          "口の中",
+          "物を入れない"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

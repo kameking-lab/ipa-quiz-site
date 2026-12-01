@@ -1,0 +1,242 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=7",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=7"
+  },
+  "original": {
+    "prompt": "【公衆衛生・環境衛生】平均寿命に関する次の文章の[　]内に入る語句の組合せのうち、正しいものはどれか。\n「2020年のわが国の平均寿命は、男女とも[A]年を超えており、男女の差は[B]年以上で、[C]の方が長い。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A:80 / B:6 / C:女性"
+      },
+      {
+        "label_official": "2",
+        "text": "A:80 / B:6 / C:男性"
+      },
+      {
+        "label_official": "3",
+        "text": "A:90 / B:10 / C:女性"
+      },
+      {
+        "label_official": "4",
+        "text": "A:90 / B:10 / C:男性"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "2020年の日本の平均寿命について、空欄に入る語句の正しい組合せを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。日本の平均寿命。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均寿命に関する次の文章の空欄に入る語句の組合せのうち、正しいものはどれか。「2020年のわが国の平均寿命は、男女とも空欄エー年を超えており、男女の差は空欄ビー年以上で、空欄シーの方が長い。」",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄エーは、80。空欄ビーは、6。空欄シーは、女性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄エーは、80。空欄ビーは、6。空欄シーは、男性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄エーは、90。空欄ビーは、10。空欄シーは、女性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄エーは、90。空欄ビーは、10。空欄シーは、男性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2020年の日本の平均寿命について、空欄に入る語句の正しい組合せを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。男女とも80年を超え、差は6年以上で、女性の方が長いです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、80年、6年、女性という組み合わせでした。平均寿命とは、0歳の人が平均してあと何年生きるかを示す値です。2020年は男女とも80年を超え、女性の方が6年以上長くなりました。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、80年と6年は同じですが、男性を長い方としました。2020年の統計で長いのは女性です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、男女とも90年超えで差が10年以上という判断です。女性が長い点は合っていますが、二つの数値はどちらも大きすぎます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、男性の方が長く、男女とも90年を超えるという組み合わせです。数値に加え、どちらが長いかも実際とは逆です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2020年の日本の平均寿命は、男女とも80年を超え、女性の方が6年以上長いという関係です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A:80 / B:6 / C:女性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A:80 / B:6 / C:男性",
+      "error_span": "A:80 / B:6 / C:男性",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A:90 / B:10 / C:女性",
+      "error_span": "A:90 / B:10 / C:女性",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A:90 / B:10 / C:男性",
+      "error_span": "A:90 / B:10 / C:男性",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "[ ]",
+      "meaning": "語句を入れる空欄",
+      "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "2020年の平均寿命",
+      "rows": [
+        [
+          "男女それぞれ",
+          "80年超"
+        ],
+        [
+          "男女の差",
+          "6年以上"
+        ],
+        [
+          "長い方",
+          "女性"
+        ]
+      ]
+    }
+  ]
+}

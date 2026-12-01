@@ -1,0 +1,292 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "腎疾患に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ネフローゼ症候群の診断には、脂質異常症の存在が必須である。"
+      },
+      {
+        "label_official": "2",
+        "text": "腎性の急性腎障害（AKI）は、循環血漿量の減少による。"
+      },
+      {
+        "label_official": "3",
+        "text": "高血圧合併CKD の重症度分類では、尿アルブミン定量を用いる。"
+      },
+      {
+        "label_official": "4",
+        "text": "微量アルブミン尿は、糖尿病腎症の診断基準に含まれる。"
+      },
+      {
+        "label_official": "5",
+        "text": "腹膜透析液の浸透圧は、血漿浸透圧より低い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "腎疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。腎疾患。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "腎疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ネフローゼ症候群の診断には、脂質異常症の存在が必須である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、腎性の急性腎障害、エーケーアイ、は、循環血漿量の減少による。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、高血圧合併シーケーディーの重症度分類では、尿アルブミン定量を用いる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、微量アルブミン尿は、糖尿病腎症の診断基準に含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、腹膜透析液の浸透圧は、血漿浸透圧より低い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "腎疾患に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。尿に少量のアルブミンが出ることは、糖尿病による腎症の診断の手がかりです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、微量アルブミン尿が糖尿病腎症の基準に入るという内容です。尿に血液中のたんぱく質の一種が少し漏れ出すことが、早期の手がかりになります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ネフローゼ症候群の診断に脂質異常が必須としています。必須なのは、多い尿たんぱくと低い血中アルブミンです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、血液量の減少を腎性の急性腎障害としています。腎臓に届く血液が少ないために起こるものは、腎前性です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高血圧の慢性腎臓病で尿アルブミンを使うとしました。原因が糖尿病なら尿アルブミン、その他では通常尿たんぱくで分類します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、腹膜透析の液の浸透圧が血液より低いとしました。水分を外に除くため、血液より浸透圧を高くします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腎臓の病気では、尿へ漏れたたんぱく質や、腎臓に流れる血液の量などを確認します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ネフローゼ症候群の診断には、脂質異常症の存在が必須である。",
+      "error_span": "ネフローゼ症候群の診断には、脂質異常症の存在が必須である。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腎性の急性腎障害（AKI）は、循環血漿量の減少による。",
+      "error_span": "腎性の急性腎障害（AKI）は、循環血漿量の減少による。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧合併CKD の重症度分類では、尿アルブミン定量を用いる。",
+      "error_span": "高血圧合併CKD の重症度分類では、尿アルブミン定量を用いる。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "微量アルブミン尿は、糖尿病腎症の診断基準に含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "腹膜透析液の浸透圧は、血漿浸透圧より低い。",
+      "error_span": "腹膜透析液の浸透圧は、血漿浸透圧より低い。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AKI",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エーケーアイ"
+    },
+    {
+      "literal": "CKD",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シーケーディー"
+    },
+    {
+      "literal": "g",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "グラム"
+    },
+    {
+      "literal": "dL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "デシリットル"
+    },
+    {
+      "literal": "LDL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エルディーエル"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "腎臓の病気で見る項目",
+      "rows": [
+        [
+          "糖尿病腎症",
+          "尿アルブミンが早期の手がかり"
+        ],
+        [
+          "ネフローゼ",
+          "多量の尿たんぱくと低アルブミン血症"
+        ],
+        [
+          "腎前性の急性腎障害",
+          "腎臓に届く血液量が少ない"
+        ]
+      ]
+    }
+  ]
+}

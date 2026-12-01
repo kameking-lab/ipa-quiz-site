@@ -1,0 +1,169 @@
+{
+  "question_id": "yamaguchi-fugu-2026-annual-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/245007.pdf#page=7",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/245007.pdf#page=13",
+    "attribution": "出典：山口県 令和8年 ふぐ処理師試験学科 食品衛生学 大問1 解答欄34。解答欄別表示・テキスト整形・図の切出し・解説は過去問AI作成。",
+    "law_reference_date": "2026-06-01"
+  },
+  "original": {
+    "prompt": "次の文は、食中毒について述べたものです。黄色ブドウ球菌が産生する毒素は、加熱により容易に破壊されるので、\n 食品を加熱すれば食中毒を防ぐことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "黄色ブドウ球菌の毒素に関する記述は正しいですか、誤っているものですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問34。黄色ブドウ球菌の毒素。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文は、食中毒について述べたものです。黄色ブドウ球菌が産生する毒素は、加熱により容易に破壊されるので、 食品を加熱すれば食中毒を防ぐことができる。 正しいものはまる、誤っているものはばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "黄色ブドウ球菌の毒素に関する記述は正しいですか、誤っているものですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はばつ。黄色ブドウ球菌が残した毒素は、通常の加熱で壊れにくいものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "食品を加熱すれば、黄色ブドウ球菌の毒素も容易に壊れる、という記述でした。菌そのものと、菌が食品に作った毒素は別です。食品を温め直すだけでは、できた毒素を十分に取り除けないことがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "手洗いや温度管理で、菌を付けず、増やさないことが重要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": "○",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "reading": "まる",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "×",
+      "reading": "ばつ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "黄色ブドウ球菌のエンテロトキシンは耐熱性で通常の加熱では壊れにくい。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000083068.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "加熱で考える対象",
+      "rows": [
+        [
+          "菌そのもの",
+          "毒素とは別に考える"
+        ],
+        [
+          "食品にできた毒素",
+          "通常の加熱で壊れにくい"
+        ]
+      ]
+    }
+  ]
+}

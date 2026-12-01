@@ -1,0 +1,340 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=27",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞、＜資料３＞からⅩ社の今後の売上高、営業利益額増加への取り組みに関する記述について、最も適切なものを選択肢から選べ。",
+    "conditions": [
+      "県内に3店舗のベーカリーカフェ、売り場にカフェスペースを併設した店舗を展開するエックス社の実績を、3つの資料で比較します。",
+      "資料1は、2022年から2024年の各店の店頭販売とカフェの売上高を積み上げた棒グラフです。単位は万円、各店とも店頭販売、カフェの順で、2022年はエー店4000と800、ビー店2200と1000、シー店1500と1500、2023年はエー店3900と900、ビー店2500と1100、シー店1800と1800。2024年はエー店3800と700、ビー店2300と1700、シー店2200と2300です。",
+      "資料2は、2022年から2024年の来客数を棒と、営業利益率を折れ線で表したグラフです。来客数の単位は千人で、エー店、ビー店、シー店の順に、2022年は30、16、15、2023年は30、18、19、2024年は30、20、20です。エー店の営業利益率は20、15、15パーセント、ビー店とシー店は各年とも同じで、12、10、10パーセントです。",
+      "資料3は、エー店、ビー店、シー店の満足度のレーダーチャートで、2022年と2024年を比べています。項目は、商品の種類と味、店舗レイアウト、カフェスペース、価格、接客です。アンケートは5段階で、5は満足、4はどちらかというと満足、3は普通、2はどちらかというと不満、1は不満です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2022 年から 2024 年でカフェの売上高が増加しているＡ店、Ｃ店は、「接客」、「カフェスペース」ともに満足度が上昇しているのでカフェスペースを拡張する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "2022 年から 2024 年の売上高の増加はカフェの売上高増が要因のひとつと考えられるが、一方では、３店舗合計の来客数が減少しているので来店ポイントを増やすなどのキャンペーンを実施する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2022 年から 2024 年の全店舗で「価格」満足度が下降しているので、満足度向上策として、商品の種類やカフェスペースを減らすことでコストダウンを図り値下げをする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "2022 年から 2024 年でＣ店の営業利益額は増加しているが、利益率においてはＡ店のほうが高いので、Ａ店の原価構成をモデルにしながらＣ店はさらに利益額の増加を図る。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "売上高と営業利益額を増やす取り組みで、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。店舗の売上と利益の対策。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "document-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "県内に3店舗のベーカリーカフェ、売り場にカフェスペースを併設した店舗を展開するエックス社の実績を、3つの資料で比較します。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": [
+        "conditions[1]",
+        "document-1"
+      ],
+      "say": "資料1は、2022年から2024年の各店の店頭販売とカフェの売上高を積み上げた棒グラフです。単位は万円、各店とも店頭販売、カフェの順で、2022年はエー店4000と800、ビー店2200と1000、シー店1500と1500、2023年はエー店3900と900、ビー店2500と1100、シー店1800と1800。2024年はエー店3800と700、ビー店2300と1700、シー店2200と2300です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": [
+        "conditions[2]",
+        "document-2"
+      ],
+      "say": "資料2は、2022年から2024年の来客数を棒と、営業利益率を折れ線で表したグラフです。来客数の単位は千人で、エー店、ビー店、シー店の順に、2022年は30、16、15、2023年は30、18、19、2024年は30、20、20です。エー店の営業利益率は20、15、15パーセント、ビー店とシー店は各年とも同じで、12、10、10パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "figure_overview",
+      "source_ref": [
+        "conditions[3]",
+        "document-3"
+      ],
+      "say": "資料3は、エー店、ビー店、シー店の満足度のレーダーチャートで、2022年と2024年を比べています。項目は、商品の種類と味、店舗レイアウト、カフェスペース、価格、接客です。アンケートは5段階で、5は満足、4はどちらかというと満足、3は普通、2はどちらかというと不満、1は不満です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "売上高、営業利益率と来客数、満足度の3つの資料からエックス社の今後の売上高、営業利益額増加への取り組みに関する記述について、最も適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2022年から 2024年でカフェの売上高が増加しているエー店、シー店は、接客、カフェスペース、ともに満足度が上昇しているのでカフェスペースを拡張する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2022年から 2024年の売上高の増加はカフェの売上高増が要因のひとつと考えられるが、一方では、3店舗合計の来客数が減少しているので来店ポイントを増やすなどのキャンペーンを実施する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。2022年から 2024年の全店舗で、価格、満足度が下降しているので、満足度向上策として、商品の種類やカフェスペースを減らすことでコストダウンを図り値下げをする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2022年から 2024年でシー店の営業利益額は増加しているが、利益率においてはエー店のほうが高いので、エー店の原価構成をモデルにしながらシー店はさらに利益額の増加を図る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売上高と営業利益額を増やす取り組みで、最も適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reveal",
+      "source_ref": [
+        "choices[エ]"
+      ],
+      "say": "正解はエ。利益額が増えたシー店で、利益率の高いエー店の原価の組み立てを参考にする案です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー店とシー店のカフェ売上がどちらも増えたとしています。条件のエー店は2022年が800万円、2024年が700万円です。増えたという前提が合いません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、3店の来客数が減ったので来店ポイントを増やす案でした。条件の2022年は3万人、1万6000人、1万5000人です。足すと6万1000人です。2024年は3万人、2万人、2万人、合計7万人で増えています。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、価格の満足度が下がったので、商品やカフェの空間を減らして値下げする案です。価格への評価だけでは、商品や座る場所を減らすことが、全体の満足につながるとは判断できません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー店の利益が増えた上で、エー店の高い利益率を参考にする案でした。条件のシー店は3000万円の12パーセントで360万円。2024年は4500万円の10パーセントで450万円です。エー店は2024年が15パーセントです。仕入れなどの費用の内訳を参考にできます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利益の金額を増やすには、売上の大きさと、そこからどれだけ利益を残せるかを両方見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2022 年から 2024 年でカフェの売上高が増加しているＡ店、Ｃ店は、「接客」、「カフェスペース」ともに満足度が上昇しているのでカフェスペースを拡張する。",
+      "error_span": "2022 年から 2024 年でカフェの売上高が増加しているＡ店、Ｃ店は、「接客」、「カフェスペース」ともに満足度が上昇しているのでカフェスペースを拡張する。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2022 年から 2024 年の売上高の増加はカフェの売上高増が要因のひとつと考えられるが、一方では、３店舗合計の来客数が減少しているので来店ポイントを増やすなどのキャンペーンを実施する。",
+      "error_span": "2022 年から 2024 年の売上高の増加はカフェの売上高増が要因のひとつと考えられるが、一方では、３店舗合計の来客数が減少しているので来店ポイントを増やすなどのキャンペーンを実施する。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2022 年から 2024 年の全店舗で「価格」満足度が下降しているので、満足度向上策として、商品の種類やカフェスペースを減らすことでコストダウンを図り値下げをする。",
+      "error_span": "2022 年から 2024 年の全店舗で「価格」満足度が下降しているので、満足度向上策として、商品の種類やカフェスペースを減らすことでコストダウンを図り値下げをする。",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "2022 年から 2024 年でＣ店の営業利益額は増加しているが、利益率においてはＡ店のほうが高いので、Ａ店の原価構成をモデルにしながらＣ店はさらに利益額の増加を図る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字表記",
+      "reading": "英字の読み"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字表記",
+      "reading": "英字の読み"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字表記",
+      "reading": "英字の読み"
+    }
+  ],
+  "figures": [
+    {
+      "id": "document-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "document-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "document-3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "来客数と利益額の推移",
+      "rows": [
+        [
+          "3店の来客数",
+          "2022年 61,000人 ／ 2024年 70,000人"
+        ],
+        [
+          "2022年C店利益",
+          "3,000万円 × 12％ ＝ 360万円"
+        ],
+        [
+          "2024年C店利益",
+          "4,500万円 × 10％ ＝ 450万円"
+        ],
+        [
+          "2024年利益率",
+          "A店15％ ／ C店10％"
+        ]
+      ],
+      "pinned_numbers": [
+        "2022年C店 3,000万円・12％",
+        "2024年C店 4,500万円・10％",
+        "2024年A店 利益率15％"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jobpass/2025-late/context-24-63.webp",
+    "https://www.kakomon-ai.jp/questions/jobpass/2025-late/q35.webp"
+  ]
+}

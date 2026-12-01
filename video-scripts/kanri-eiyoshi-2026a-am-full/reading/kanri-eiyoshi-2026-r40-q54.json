@@ -1,0 +1,269 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q54",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "食品添加物に関する記述である。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一日摂取許容量（ADI）は、最小毒性量（LOAEL）に安全係数を乗じた値である。"
+      },
+      {
+        "label_official": "2",
+        "text": "既存添加物は、一般に飲食に提供されるもので、添加物として使用されるものを指す。"
+      },
+      {
+        "label_official": "3",
+        "text": "発色剤は、用途の表示が免除されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "機能性表示食品に用いられるビタミン類は、表示が免除されている。"
+      },
+      {
+        "label_official": "5",
+        "text": "キャリーオーバーでは、表示が免除されている。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "食品添加物に関する記述である。最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。食品添加物。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品添加物に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、一日摂取許容量、エーディーアイ、は、最小毒性量、エルオーエーイーエル、に安全係数を乗じた値である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、既存添加物は、一般に飲食に提供されるもので、添加物として使用されるものを指す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、発色剤は、用途の表示が免除されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、機能性表示食品に用いられるビタミン類は、表示が免除されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、キャリーオーバーでは、表示が免除されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品添加物に関する記述である。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。キャリーオーバーに当たる添加物は、表示を省けます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、キャリーオーバーの表示の免除です。原材料には使われていても、最終食品に残る量では作用しない添加物が該当します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、毒性が最初に出た量に安全係数を掛けるとしました。一日摂取許容量は通常、影響が出ない量を安全係数で割って求めます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、普通に食べる物を添加物に使う場合です。一般飲食物添加物の説明です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、発色剤の用途を書かなくてよいという内容です。発色剤は使った目的を名前と一緒に示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、機能性表示食品のビタミンは表示を省けるとしています。機能性に関わる成分などは、必要な表示を確認します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "添加物の表示では、最終食品でも役割があるか、用途や注意表示が必要かを確認します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一日摂取許容量（ADI）は、最小毒性量（LOAEL）に安全係数を乗じた値である。",
+      "error_span": "一日摂取許容量（ADI）は、最小毒性量（LOAEL）に安全係数を乗じた値である。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "既存添加物は、一般に飲食に提供されるもので、添加物として使用されるものを指す。",
+      "error_span": "既存添加物は、一般に飲食に提供されるもので、添加物として使用されるものを指す。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "発色剤は、用途の表示が免除されている。",
+      "error_span": "発色剤は、用途の表示が免除されている。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "機能性表示食品に用いられるビタミン類は、表示が免除されている。",
+      "error_span": "機能性表示食品に用いられるビタミン類は、表示が免除されている。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "キャリーオーバーでは、表示が免除されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ADI",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エーディーアイ"
+    },
+    {
+      "literal": "LOAEL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エルオーエーイーエル"
+    },
+    {
+      "literal": "NOAEL",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エヌオーエーイーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "添加物表示の考え方",
+      "rows": [
+        [
+          "キャリーオーバー",
+          "最終食品で機能しない量なら表示免除"
+        ],
+        [
+          "発色剤",
+          "用途名も表示する"
+        ],
+        [
+          "一日摂取許容量",
+          "通常、無毒性量を安全係数で割る"
+        ]
+      ]
+    }
+  ]
+}

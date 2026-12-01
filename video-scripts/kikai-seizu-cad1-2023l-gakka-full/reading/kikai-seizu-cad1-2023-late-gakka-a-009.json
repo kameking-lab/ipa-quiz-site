@@ -1,0 +1,271 @@
+{
+  "question_id": "kikai-seizu-cad1-2023-late-gakka-a-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B59%2CB60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%EF%BC%A3%EF%BC%A1%EF%BC%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す長さ2ℓのはりがP及び4Pの集中荷重を受けるとき、中央部A点に生じる曲げモーメント（M）は、M＝0である。なお、Rは支点の反力である。",
+    "conditions": [
+      "なお、Rは支点の反力である。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "はりの曲げモーメントについての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。はりの曲げモーメント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "両端と中央に荷重を受ける長さ2エルのはりがピー及び4ピーの集中荷重を受けるとき、中央部エー点に生じる曲げモーメント、エムはゼロである。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、アールは支点の反力である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "全長が2エルの水平なはりです。左端、左の支点、中央のエー点、右の支点、右端はそれぞれエルの半分ずつ離れています。両端にピー、中央に4ピーの下向きの荷重があり、両支点の反力アールは上向きです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "はりの曲げモーメントについての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。中央の曲げモーメントはゼロより大きくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "中央のエー点で曲げモーメントがゼロ、という記述でした。曲げモーメントは、力と、力が働く位置までの距離をかけた曲げの強さです。はりの全長は2エルです。両端にピーずつ、中央に4ピーが下向きにかかります。左右対称なので上向きの反力は各3ピーです。中央から左の支点まではエルの半分、左端まではエルです。支点による3ピーかけるエルの半分から、左端によるピーかけるエルを引きます。答えはピーかけるエルの半分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "はりの曲げを求めるときは、片側の力と距離を向きに注意して足し引きします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "下図に示す長さ2ℓのはりがP及び4Pの集中荷重を受けるとき、中央部A点に生じる曲げモーメント（M）は、M＝0である。なお、Rは支点の反力である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "下図に示す長さ2ℓのはりがP及び4Pの集中荷重を受けるとき、中央部A点に生じる曲げモーメント（M）は、M＝0である。なお、Rは支点の反力である。",
+      "error_span": "下図に示す長さ2ℓのはりがP及び4Pの集中荷重を受けるとき、中央部A点に生じる曲げモーメント（M）は、M＝0である。なお、Rは支点の反力である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M=0",
+      "meaning": "文脈に即した式または記号の読み",
+      "reading": "エムはゼロ"
+    },
+    {
+      "literal": "P",
+      "meaning": "識別記号または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "識別記号または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "M",
+      "meaning": "識別記号または略称",
+      "reading": "エム"
+    },
+    {
+      "literal": "R",
+      "meaning": "識別記号または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "ℓ/2",
+      "meaning": "隣り合う位置の間隔",
+      "reading": "エルの半分"
+    },
+    {
+      "literal": "4P",
+      "meaning": "中央の集中荷重",
+      "reading": "4ピー"
+    },
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に示された条件からの導出。上下方向の力のつり合いと左右対称性から、各支点の反力は3ピーです。エー点の左側で、反力3ピーにエルの半分をかけ、端の荷重ピーにエルをかけた分を引くと、曲げモーメントはピーとエルの積の半分になります。ゼロではありません。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R05-2-B59%2CB60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "中央点にかかる曲げ",
+      "rows": [
+        [
+          "支点1か所の反力",
+          "(P ＋ 4P ＋ P) ÷ 2 ＝ 3P"
+        ],
+        [
+          "支点からの曲げ",
+          "3P × ℓ/2"
+        ],
+        [
+          "端の荷重からの曲げ",
+          "P × ℓ"
+        ],
+        [
+          "中央での曲げ",
+          "3Pℓ/2 − Pℓ ＝ Pℓ/2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全長",
+          "2ℓ"
+        ],
+        [
+          "左右端の荷重",
+          "各P"
+        ],
+        [
+          "中央荷重",
+          "4P"
+        ],
+        [
+          "中央から支点",
+          "ℓ/2"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "question_id": "jobpass3-2025-late-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-3.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf#page=1",
+    "attribution": "出典：職業教育・キャリア教育財団「ビジネス能力検定 ジョブパス」2025年度 問20。",
+    "official_question_label": "問題4(5)"
+  },
+  "original": {
+    "prompt": "総務担当者が作成した社内研修の案内の空欄ａ～ｃに入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "総務部発第30号。令和8年2月2日。空欄エー。総務部研修担当。\nグループウエア研修会の開催について。情報共有によるコミュニケーションの円滑化を図るため、グループウエア研修会を次の内容で開催いたします。業務を調整の上、いずれかの日に必ず参加してください。\n空欄ビー。1、日時。3月2日、3月4日、3月6日。内容は3日間とも同じです。午後1時から4時まで。2、場所。本社第3会議室。3、対象。全社員。4、申込み締め切り。2月16日。5、研修内容。当社で導入するグループウエアＸについて。グループウエアＸの効果的な使い方。特に注意したい点など。6、問い合わせ先。総務部研修担当、山口。内線7575。\n全日程、研修会開始15分前から受付を開始します。時間厳守でご参加ください。空欄シー。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａは、社員御中。ｂは、研修詳細。ｃは、以上"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａは、社員各位。ｂは、記。ｃは、以上"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａは、社員各位。ｂは、研修詳細。ｃは、敬具"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "社内研修案内の空欄に入る語句の組み合わせとして、適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問20。社内研修の案内。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "総務部発第30号。令和8年2月2日。空欄エー。総務部研修担当。グループウエア研修会の開催について。情報共有によるコミュニケーションの円滑化を図るため、グループウエア研修会を次の内容で開催いたします。業務を調整の上、いずれかの日に必ず参加してください。空欄ビー。1、日時。3月2日、3月4日、3月6日。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "内容は3日間とも同じです。午後1時から4時まで。2、場所。本社第3会議室。3、対象。全社員。4、申込み締め切り。2月16日。5、研修内容。当社で導入するグループウエアエックスについて。グループウエアエックスの効果的な使い方。特に注意したい点など。6、問い合わせ先。総務部研修担当、山口。内線7575。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "全日程、研修会開始15分前から受付を開始します。時間厳守でご参加ください。空欄シー。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総務担当者が作成した社内研修の案内の空欄エーからシーに入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーは、社員御中。ビーは、研修詳細。シーは、以上。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーは、社員各位。ビーは、記。シーは、以上。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エーは、社員各位。ビーは、研修詳細。シーは、敬具。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社内研修案内の空欄に入る語句の組み合わせとして、適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイ。社員各位、記、以上の組合せです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "イは社員各位、記、以上でした。各位は、一人一人を丁寧に呼ぶ敬称です。研修の日付や場所を並べる前に記を置き、並べた内容の終わりに以上と書きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。社員御中という案でした。御中は会社や部署など組織に宛てるときに使います。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。列記の最後を敬具とする案でした。敬具は、拝啓などで始まる挨拶の結びに使います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "複数の社員への宛名は各位、項目の列記は記と以上で囲みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ａは、社員御中",
+      "error_span": "ａは、社員御中",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ａは、社員各位",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ａは、社員各位",
+      "error_span": "ａは、社員各位",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "reading": "エックス",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "ａ～ｃ",
+      "reading": "エーからシー",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "a",
+      "reading": "エー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "b",
+      "reading": "ビー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "c",
+      "reading": "シー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "社内研修案内の書き方",
+      "rows": [
+        [
+          "宛名",
+          "社員各位"
+        ],
+        [
+          "詳細の前",
+          "記"
+        ],
+        [
+          "列記の後",
+          "以上"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

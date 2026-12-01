@@ -1,0 +1,220 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=3",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf",
+    "law_reference_date": "2025-12-07"
+  },
+  "original": {
+    "prompt": "自動運転技術に関する記述について、下線部の語句のうち適切なものを選択肢から選べ。",
+    "conditions": [
+      "自動車を自動で運転する技術で、自動車の位置や周囲の情報を得るセンサーや通信技術、人間に代わる判断を行うＤＸの技術など、さまざまな技術から成り立っている。交通事故の防止、物流の効率化、運転手不足対策などに役立つと期待され、完全自動運転化に向けて、主に自動車メーカーやＩＴ企業などによって開発が進められている。2023年に改正道路交通法が施行され、自動運転レベル１の公道走行が解禁された。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ＤＸ"
+      },
+      {
+        "label_official": "イ",
+        "text": "物流の効率化"
+      },
+      {
+        "label_official": "ウ",
+        "text": "レベル１"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "自動運転技術に関する語句のうち、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。自動運転技術。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "自動車を自動で運転する技術で、自動車の位置や周囲の情報を得るセンサーや通信技術、人間に代わる判断を行うディーエックスの技術など、さまざまな技術から成り立っている。交通事故の防止、物流の効率化、運転手不足対策などに役立つと期待され、完全自動運転化に向けて、主に自動車メーカーやアイティー企業などによって開発が進められている。2023年に改正道路交通法が施行され、自動運転レベル1の公道走行が解禁された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動運転技術に関する記述について、選択肢に挙げた語句のうち適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエックス。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。物流の効率化。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。レベル1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動運転技術に関する語句のうち、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[イ]"
+      ],
+      "say": "正解はイ。自動運転に期待される、物流の効率化です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、車が人の代わりに判断する技術をディーエックスと呼んでいました。ディーエックスは、デジタル技術で仕事や事業の形を変えることです。車の判断には、周りの情報から進み方を決める技術が要ります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、物流の効率化でした。物流とは、荷物を目的地まで運ぶ仕組みです。運転を自動化できれば、運転手が足りない場面でも荷物を運びやすくなると期待されます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、2023年にレベル1の公道走行が解禁されたとしています。改正道路交通法で制度が整ったのは、条件を限って運転者が不要になるレベル4の運行です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "自動運転を理解するときは、車がどう判断するかと、技術で何を改善できるかを分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ＤＸ",
+      "error_span": "ＤＸ",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "物流の効率化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "レベル１",
+      "error_span": "レベル１",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DX",
+      "meaning": "設問にある略語",
+      "reading": "ディーエックス"
+    },
+    {
+      "literal": "IT",
+      "meaning": "設問にある略語",
+      "reading": "アイティー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特定自動運行の制度",
+      "source": "https://www.npa.go.jp/bureau/traffic/selfdriving/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "自動運転の用語と制度",
+      "rows": [
+        [
+          "車の判断",
+          "周囲の情報から進み方を決める"
+        ],
+        [
+          "物流の効率化",
+          "荷物を運ぶ仕事への活用"
+        ],
+        [
+          "2023年の制度",
+          "条件を限定したレベル4"
+        ]
+      ]
+    }
+  ]
+}

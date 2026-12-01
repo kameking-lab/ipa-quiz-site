@@ -1,0 +1,282 @@
+{
+  "question_id": "caremanager-2025-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7shikenmondai#page=13",
+    "answer_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7seitoubangou1-25",
+    "law_reference_date": "2025-10-12"
+  },
+  "original": {
+    "prompt": "介護予防・日常生活支援総合事業の基本チェックリストの質問項目として正しいものはどれか。3つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "友人の家を訪ねていますか"
+      },
+      {
+        "label_official": "2",
+        "text": "自宅は持ち家ですか"
+      },
+      {
+        "label_official": "3",
+        "text": "椅子に座った状態から何もつかまらずに立ち上がっていますか"
+      },
+      {
+        "label_official": "4",
+        "text": "褥瘡はありますか"
+      },
+      {
+        "label_official": "5",
+        "text": "今日が何月何日かわからない時がありますか"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "3",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "介護予防、日常生活支援総合事業の基本チェックリストの質問項目で、正しいものを三つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。基本チェックリスト。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護予防、日常生活支援総合事業の基本チェックリストの質問項目として正しいものはどれか。3つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。友人の家を訪ねていますか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自宅は持ち家ですか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。椅子に座った状態から何もつかまらずに立ち上がっていますか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。褥瘡はありますか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。今日が何月何日かわからない時がありますか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "介護予防、日常生活支援総合事業の基本チェックリストの質問項目で、正しいものを三つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[3]",
+        "choices[5]"
+      ],
+      "say": "正解は1番、3番、5番。友人の家への訪問、椅子からの立ち上がり、今日の日付が分からないことです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、友人の家を訪ねるかという質問です。自分から外へ出て人と関わる機会を確認します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、何にもつかまらずに椅子から立てるかという質問です。足の力など、運動の機能を見る項目です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、今日の日付が分からないことがあるかという質問です。時間を把握する力など、認知機能の確認です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、住まいを所有しているかという質問です。持ち家かどうかは、生活機能を確認するこの質問票には入りません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、床ずれがあるかという質問です。皮膚の状態を直接問う項目は、この質問票にはありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基本チェックリストは、体の動き、社会参加、記憶など、暮らしの機能が落ちていないかを尋ねます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "友人の家を訪ねていますか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自宅は持ち家ですか",
+      "error_span": "自宅は持ち家ですか",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "椅子に座った状態から何もつかまらずに立ち上がっていますか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "褥瘡はありますか",
+      "error_span": "褥瘡はありますか",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "今日が何月何日かわからない時がありますか",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "No",
+      "meaning": "項目番号",
+      "reading": "番号"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "設問にある略語",
+      "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "基本チェックリストの質問例",
+      "rows": [
+        [
+          "社会参加",
+          "友人の家を訪ねるか"
+        ],
+        [
+          "運動",
+          "何もつかまず椅子から立てるか"
+        ],
+        [
+          "認知機能",
+          "今日の日付が分からないことがあるか"
+        ]
+      ]
+    }
+  ]
+}

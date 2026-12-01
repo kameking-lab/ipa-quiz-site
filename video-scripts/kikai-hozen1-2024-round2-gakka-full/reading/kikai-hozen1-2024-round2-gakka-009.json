@@ -1,0 +1,171 @@
+{
+  "question_id": "kikai-hozen1-2024-round2-gakka-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_kikai_mondai.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2024/2024_1kyu_kikai_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "故障の解析の手法としてFMEAを適用する場合、下位から上位の故障モードへ解析をすすめていく。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "故障モードの解析についての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。故障モードの解析。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "故障の解析の手法としてエフエムイーエーを適用する場合、下位から上位の故障モードへ解析をすすめていく。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "故障モードの解析についての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。部品からシステム全体へ影響をたどります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エフエムイーエーは下位から上位へ調べる、という記述でした。故障モードとは、部品が動かないなどの壊れ方です。まず部品がどう壊れるかを考え、その壊れ方が機械全体にどんな影響を出すかを調べます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小さな部品の故障を出発点にして、設備全体への影響をたどります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "故障の解析の手法としてFMEAを適用する場合、下位から上位の故障モードへ解析をすすめていく。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "故障の解析の手法としてFMEAを適用する場合、下位から上位の故障モードへ解析をすすめていく。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FMEA",
+      "meaning": "略語または記号",
+      "reading": "エフエムイーエー"
+    },
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "FMEAで故障の影響を追う",
+      "rows": [
+        [
+          "出発点",
+          "部品の壊れ方"
+        ],
+        [
+          "次に見る",
+          "装置の機能への影響"
+        ],
+        [
+          "最後に見る",
+          "システム全体への影響"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

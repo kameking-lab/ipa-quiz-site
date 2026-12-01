@@ -1,0 +1,254 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=7",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "情報化社会における情報活用に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "① 全社データベースが導入されて全社員が容易に社内情報を共有できるようになったので、上司に承認を得た上で、顧客の氏名や電話番号などの機密性の高い個人情報を除いた顧客情報を抽出して売上分析に活用した。",
+      "② 販売促進の企画書を本日中に完成させる予定であったが、終業時間が近づいたので、企画書データを個人メールアドレスに送り、個人のＰＣを使って自宅で作成した。",
+      "③ 開発会議で報告された新商品の性能を聞いて、競合他社の商品よりもかなり優れていると確信できたので、売上を伸ばすために発表前から自分が使用しているＳＮＳに新商品の情報を掲載した。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "正／正／誤"
+      },
+      {
+        "label_official": "イ",
+        "text": "正／誤／誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "誤／正／正"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "情報活用について、正誤の組み合わせで適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。社内情報の活用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。全社データベースが導入されて全社員が容易に社内情報を共有できるようになったので、上司に承認を得た上で、顧客の氏名や電話番号などの機密性の高い個人情報を除いた顧客情報を抽出して売上分析に活用した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。販売促進の企画書を本日中に完成させる予定であったが、終業時間が近づいたので、企画書データを個人メールアドレスに送り、個人のピーシーを使って自宅で作成した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述3。開発会議で報告された新商品の性能を聞いて、競合他社の商品よりもかなり優れていると確信できたので、売上を伸ばすために発表前から自分が使用しているエスエヌエスに新商品の情報を掲載した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報化社会における情報活用に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。記述1は正しい。記述2は正しい。記述3は誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。記述1は正しい。記述2は誤り。記述3は誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。記述1は誤り。記述2は正しい。記述3は正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報活用について、正誤の組み合わせで適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": [
+        "choices[イ]"
+      ],
+      "say": "正解はイ。承認を得て個人情報を除く分析は正しく、私用メールへの送信と発表前の公開は誤りです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、仕事の企画書を私用メールへ送る記述を正しいとしています。管理されていないアドレスや端末に移すと、会社が情報を守れなくなります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、上司の承認を得て、名前や電話番号を除いた情報を使いました。この分析で必要なのは、売上に関係する傾向です。本人を特定する情報を外し、目的に必要な範囲で扱います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、公表前の商品情報を自分のエスエヌエスで知らせる記述を正しいとしました。未公開情報は会社が公開時期と方法を決めます。個人の判断で先に公表しません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仕事のデータは、使う目的、保存や送信の方法、公開してよい範囲をそれぞれ確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "正／正／誤",
+      "error_span": "正／正／誤",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "正／誤／誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "誤／正／正",
+      "error_span": "誤／正／正",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "PC",
+      "meaning": "設問にある略語",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "記述3"
+    },
+    {
+      "literal": "SNS",
+      "meaning": "設問にある略語",
+      "reading": "エスエヌエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "会社の情報を扱う3つの場面",
+      "rows": [
+        [
+          "分析",
+          "承認を得て必要な項目だけ使う"
+        ],
+        [
+          "持ち出し",
+          "私用メールや端末へ無断で送らない"
+        ],
+        [
+          "公開",
+          "会社が定めた時期と手順を守る"
+        ]
+      ]
+    }
+  ]
+}

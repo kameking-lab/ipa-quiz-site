@@ -1,0 +1,202 @@
+{
+  "question_id": "yamaguchi-seika-2026-annual-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=17",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247841.pdf#page=27",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "次の文は、水飴の特徴について述べたものです。（ ）に入る語句の組合せのうち、正しいものを一つ選びなさい。水飴は、糖化度の（ Ａ ）ものほど、粘度が強く、糖化度の（ Ｂ ）ものほど甘味が高い。Ａ Ｂ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高い － 高い"
+      },
+      {
+        "label_official": "2",
+        "text": "高い － 低い"
+      },
+      {
+        "label_official": "3",
+        "text": "低い － 高い"
+      },
+      {
+        "label_official": "4",
+        "text": "低い － 低い"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "水飴の特徴について、空欄の語句の組合せのうち、正しいものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。水飴の糖化度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文は、水飴の特徴について述べたものです。空欄に入る語句の組合せのうち、正しいものを一つ選びなさい。水飴は、糖化度の空欄エーものほど、粘度が強く、糖化度の空欄ビーものほど甘味が高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは高い。空欄ビーは高い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは高い。空欄ビーは低い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは低い。空欄ビーは高い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは低い。空欄ビーは低い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水飴の特徴について、空欄の語句の組合せのうち、正しいものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]"
+      ],
+      "say": "正解は3番。糖化度が低いと粘りが強く、高いと甘くなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、糖化度の低い方が粘り、高い方が甘いという組み合わせです。糖化度は、でん粉が糖へどれだけ分解されたかです。分解が進むと、粘りに関わる長い鎖が減り、甘い小さな糖が増えます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水飴は、でん粉をどこまで細かく分解したかで、とろみと甘さが変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高い － 高い",
+      "error_span": "高い － 高い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "高い － 低い",
+      "error_span": "高い － 低い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "低い － 高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低い － 低い",
+      "error_span": "低い － 低い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ Ａ ）",
+      "meaning": "空欄のラベル",
+      "reading": "くうらん"
+    },
+    {
+      "literal": "（ Ｂ ）",
+      "meaning": "空欄のラベル",
+      "reading": "くうらん"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "水飴の糖化度",
+      "rows": [
+        [
+          "低い",
+          "長い分子が多く、粘りが強い"
+        ],
+        [
+          "高い",
+          "小さな糖が増え、甘味が強い"
+        ]
+      ]
+    }
+  ]
+}

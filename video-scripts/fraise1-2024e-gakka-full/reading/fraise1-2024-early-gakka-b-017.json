@@ -1,0 +1,253 @@
+{
+  "question_id": "fraise1-2024-early-gakka-b-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "日本産業規格(JIS)の鉄鋼用語(試験)によれば、機械試験の一つに、シャルピー(　)がある。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "引張試験"
+      },
+      {
+        "label_official": "ロ",
+        "text": "衝撃試験"
+      },
+      {
+        "label_official": "ハ",
+        "text": "曲げ試験"
+      },
+      {
+        "label_official": "ニ",
+        "text": "硬さ試験"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "日本産業規格の鉄鋼用語で、シャルピーに続く試験名として適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。鉄鋼材料の機械試験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "日本産業規格、ジェイアイエス、の鉄鋼用語、試験、によれば、機械試験の一つに、シャルピー空欄がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。引張試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。衝撃試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。曲げ試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。硬さ試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格の鉄鋼用語で、シャルピーに続く試験名として適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。打撃で壊れるときのエネルギーを測る、シャルピー衝撃試験です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの「衝撃試験」が入ります。シャルピー試験は試験片を打ち、折れるまでに吸収したエネルギーを測ります。急な力で壊れにくいかを比べる試験です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「引張試験」でした。両端を引っ張り、どれだけの力や伸びに耐えるかを調べます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「曲げ試験」でした。曲げる力をかけたときの変形や割れを調べます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「硬さ試験」でした。たとえば決めた形の先端を押し当て、へこみにくさを調べます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "試験の名前と、試験片にどんな力を加えるのかを結び付けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "引張試験",
+      "error_span": "引張試験",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "衝撃試験",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "曲げ試験",
+      "error_span": "曲げ試験",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "硬さ試験",
+      "error_span": "硬さ試験",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(　)",
+      "meaning": "穴埋めの箇所",
+      "reading": "空欄"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "原文の英字表記",
+      "reading": "ジェイアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "材料に力をかける試験",
+      "rows": [
+        [
+          "シャルピー衝撃",
+          "打撃で折れるときのエネルギー"
+        ],
+        [
+          "引張り",
+          "両端を引いて強さや伸びを調べる"
+        ],
+        [
+          "曲げ",
+          "曲げたときの変形や割れを見る"
+        ],
+        [
+          "硬さ",
+          "押し込みなどへの抵抗を測る"
+        ]
+      ]
+    }
+  ]
+}

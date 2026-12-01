@@ -1,0 +1,248 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q75",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=30",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "アミノ酸代謝に関する記述である。誤っているのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フェニルアラニンは、主に肝臓で分解される。"
+      },
+      {
+        "label_official": "2",
+        "text": "バリンは、主に骨格筋で分解される。"
+      },
+      {
+        "label_official": "3",
+        "text": "骨格筋から放出されるアラニンは、肝臓で糖新生に利用される。"
+      },
+      {
+        "label_official": "4",
+        "text": "グルタミン酸は、小腸でエネルギー源として利用される。"
+      },
+      {
+        "label_official": "5",
+        "text": "グルタミンから生じたアンモニアは、腎臓で尿素に変換される。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "アミノ酸代謝に関する記述である。誤っているのはどれか。1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。アミノ酸代謝。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アミノ酸代謝に関する記述である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、フェニルアラニンは、主に肝臓で分解される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、バリンは、主に骨格筋で分解される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、骨格筋から放出されるアラニンは、肝臓で糖新生に利用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、グルタミン酸は、小腸でエネルギー源として利用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、グルタミンから生じたアンモニアは、腎臓で尿素に変換される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アミノ酸代謝に関する記述である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。腎臓で尿素に変わるという説明が誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、グルタミンからできたアンモニアが腎臓で尿素に変わるとしました。尿素を作る反応は主に肝臓で進み、腎臓ではアンモニウムイオンとして尿に出します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、フェニルアラニンが主に肝臓で分解されるという内容です。まず肝臓の酵素がチロシンへ変えます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、筋肉から出たアラニンを肝臓が糖新生に使うという内容です。糖新生とは、糖以外の材料からブドウ糖を作ることです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、バリンが主に骨格筋で分解されるとしました。バリンは枝分かれした構造を持つアミノ酸で、骨格筋の酵素が分解に関わります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、小腸がグルタミン酸をエネルギー源に使うという説明です。小腸の内側を覆う細胞が、その場で利用します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肝臓はアンモニアから尿素を作ります。腎臓はグルタミンから生じたアンモニアを、アンモニウムイオンにして尿に出します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "フェニルアラニンは、主に肝臓で分解される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "バリンは、主に骨格筋で分解される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "骨格筋から放出されるアラニンは、肝臓で糖新生に利用される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "グルタミン酸は、小腸でエネルギー源として利用される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "グルタミンから生じたアンモニアは、腎臓で尿素に変換される。",
+      "error_span": "グルタミンから生じたアンモニアは、腎臓で尿素に変換される。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "アミノ酸を使う臓器",
+      "rows": [
+        [
+          "肝臓",
+          "アラニンから糖を作る。尿素も作る"
+        ],
+        [
+          "骨格筋",
+          "バリンを分解する"
+        ],
+        [
+          "小腸",
+          "グルタミン酸をエネルギーに使う"
+        ],
+        [
+          "腎臓",
+          "アンモニウムイオンを尿に出す"
+        ]
+      ]
+    }
+  ]
+}

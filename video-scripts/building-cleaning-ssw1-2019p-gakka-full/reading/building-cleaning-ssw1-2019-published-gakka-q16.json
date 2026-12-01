@@ -1,0 +1,180 @@
+{
+  "question_id": "building-cleaning-ssw1-2019-published-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_mondai_v2.pdf#page=5",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2019/12/2019tokutei_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "お客様がトイレを使用していることがあります。清掃するためにトイレに入るときはどのようにいいますか。最も適切な対応を一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "清掃しますので、外に出てください。"
+      },
+      {
+        "label_official": "2",
+        "text": "しつれいします。"
+      },
+      {
+        "label_official": "3",
+        "text": "だれか、いますか？"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最も適切な対応を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。トイレ入室時の声掛け。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "お客様がトイレを使用していることがあります。清掃するためにトイレに入るときはどのようにいいますか。最も適切な対応を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、清掃しますので、外に出てください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、しつれいします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、だれか、いますか?",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切な対応を一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。入室する前に、しつれいします、と声をかけます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、しつれいします、という言葉でした。利用中かもしれない場所に入ることを、短い声かけで前もって知らせられます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、だれか、いますか、と尋ねる言い方でした。人を探す質問にはなりますが、これから入るという知らせは含まれません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、清掃するので外に出てください、と求める言い方でした。入室前の段階では、退出を求めるより、まず声かけで相手に配慮します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使用中かもしれない場所に入るときは、丁寧な一言で入室を知らせます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "清掃しますので、外に出てください。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "しつれいします。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "だれか、いますか？",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "入る前の声かけ",
+      "rows": [
+        [
+          "2番",
+          "丁寧に入室を知らせる"
+        ],
+        [
+          "3番",
+          "人がいるか尋ねる"
+        ],
+        [
+          "1番",
+          "退出を求める"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q82",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=32",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "栄養アセスメントに用いる血中たんぱく質を、半減期の短い順に並べた組合せである。最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アルブミン　―　トランスサイレチン　―　レチノール結合たんぱく質"
+      },
+      {
+        "label_official": "2",
+        "text": "トランスサイレチン　―　アルブミン　―　レチノール結合たんぱく質"
+      },
+      {
+        "label_official": "3",
+        "text": "トランスサイレチン　―　レチノール結合たんぱく質　―　アルブミン"
+      },
+      {
+        "label_official": "4",
+        "text": "レチノール結合たんぱく質　―　アルブミン　―　トランスサイレチン"
+      },
+      {
+        "label_official": "5",
+        "text": "レチノール結合たんぱく質　―　トランスサイレチン　―　アルブミン"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "最も適当なのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問82。血中たんぱく質の半減期。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "栄養アセスメントに用いる血中たんぱく質を、半減期の短い順に並べた組合せである。最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アルブミン、次に、トランスサイレチン、次に、レチノール結合たんぱく質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、トランスサイレチン、次に、アルブミン、次に、レチノール結合たんぱく質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、トランスサイレチン、次に、レチノール結合たんぱく質、次に、アルブミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、レチノール結合たんぱく質、次に、アルブミン、次に、トランスサイレチン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、レチノール結合たんぱく質、次に、トランスサイレチン、次に、アルブミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適当なのはどれか。1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。レチノール結合たんぱく質、トランスサイレチン、アルブミンの順です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、レチノール結合たんぱく質、トランスサイレチン、アルブミンの順です。半減期はおよそ半日、2日、2から3週間で、この順に長くなります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、最後をレチノール結合たんぱく質としました。半減期は半日ほどなので、三つのうち先頭です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、トランスサイレチンを先頭にしました。約2日かかるため、半日ほどのレチノール結合たんぱく質が先です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アルブミンを2番目としました。週の単位で残るため、日単位のトランスサイレチンより後です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アルブミンを先頭にしました。三つの中で半減期が最も長く、最後に来ます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "半減期は血液中の量が半分になるまでの時間です。短い指標は最近の変化を反映しやすくなります。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アルブミン　―　トランスサイレチン　―　レチノール結合たんぱく質",
+      "error_span": "アルブミン　―　トランスサイレチン　―　レチノール結合たんぱく質",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "トランスサイレチン　―　アルブミン　―　レチノール結合たんぱく質",
+      "error_span": "トランスサイレチン　―　アルブミン　―　レチノール結合たんぱく質",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "トランスサイレチン　―　レチノール結合たんぱく質　―　アルブミン",
+      "error_span": "トランスサイレチン　―　レチノール結合たんぱく質　―　アルブミン",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "レチノール結合たんぱく質　―　アルブミン　―　トランスサイレチン",
+      "error_span": "レチノール結合たんぱく質　―　アルブミン　―　トランスサイレチン",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "レチノール結合たんぱく質　―　トランスサイレチン　―　アルブミン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "→",
+      "meaning": "進行または順序",
+      "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "半減期が短い順",
+      "rows": [
+        [
+          "レチノール結合たんぱく質",
+          "約0.5日"
+        ],
+        [
+          "トランスサイレチン",
+          "約2日"
+        ],
+        [
+          "アルブミン",
+          "約2〜3週間"
+        ]
+      ]
+    }
+  ]
+}

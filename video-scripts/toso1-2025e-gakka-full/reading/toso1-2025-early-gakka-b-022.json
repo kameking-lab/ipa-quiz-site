@@ -1,0 +1,212 @@
+{
+  "question_id": "toso1-2025-early-gakka-b-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B87-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（ ）内に当てはまる数値として、正しいものはどれか。\n日本建築学会建築工事標準仕様書(JASS)の塗装工事によれば、金属系素地面塗装における合成樹脂調合ペイントの上塗り1回目の塗付け量は、（ ）kg/m²とされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.08"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0.14"
+      },
+      {
+        "label_official": "ハ",
+        "text": "0.20"
+      },
+      {
+        "label_official": "ニ",
+        "text": "0.32"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本建築学会建築工事標準仕様書の上塗り1回目の塗付け量で、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。金属面の上塗り塗付け量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。日本建築学会建築工事標準仕様書、ジャス、の塗装工事によれば、金属系素地面塗装における合成樹脂調合ペイントの上塗り1回目の塗付け量は、空欄平方メートル当たりキログラムとされている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。平方メートル当たり0.08キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。平方メートル当たり0.14キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。平方メートル当たり0.20キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。平方メートル当たり0.32キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本建築学会建築工事標準仕様書の上塗り1回目の塗付け量で、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1平方メートル当たり0.08キログラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの「0.08」が入ります。塗付け量は、決めた広さに使う塗料の量です。この日本建築学会の仕様では、金属系下地に合成樹脂調合ペイントを塗ります。その上塗り1回目に限った値が、1平方メートル当たり0.08キログラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "量を確かめるには、下地、塗料の種類、何回目の工程かをそろえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "0.08",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "0.14",
+      "error_span": "0.14",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "0.20",
+      "error_span": "0.20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "0.32",
+      "error_span": "0.32",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg/m²",
+      "meaning": "面積当たりの塗料の質量",
+      "reading": "平方メートル当たりキログラム"
+    },
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "JASS",
+      "meaning": "日本建築学会の建築工事標準仕様書の略号",
+      "reading": "ジャス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "上塗り1回目の塗付け量",
+      "rows": [
+        [
+          "下地",
+          "金属系素地"
+        ],
+        [
+          "塗料",
+          "合成樹脂調合ペイント"
+        ],
+        [
+          "指定量",
+          "0.08 kg/m²"
+        ]
+      ]
+    }
+  ]
+}

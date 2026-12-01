@@ -1,0 +1,238 @@
+{
+  "question_id": "henatsuki-kumitate2-2024-early-gakka-b-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B37-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%A4%89%E5%9C%A7%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B37-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%A4%89%E5%9C%A7%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "巻線に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "分路巻線とは、単巻変圧器において、一次、二次共通の巻線部分のことをいう。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "一次巻線とは、電源側に接続される巻線のことである。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "デルタ結線変圧器の相電圧は、線間電圧の1/√3である。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "一般に、外鉄形変圧器には、矩形(長方形)コイルが使用される。"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "巻線に関する記述として、誤っているものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。変圧器の巻線と結線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "巻線に関する記述として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。分路巻線とは、単巻変圧器において、一次、二次共通の巻線部分のことをいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。一次巻線とは、電源側に接続される巻線のことである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。デルタ結線変圧器の相電圧は、線間電圧のルート3分の1である。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。一般に、外鉄形変圧器には、矩形、長方形、コイルが使用される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "巻線に関する記述として、誤っているものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。デルタ結線では、巻線1組の相電圧と線間電圧は同じです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「デルタ結線の相電圧が線間電圧のルート3分の1」でした。デルタ結線は、3つの巻線を三角形につなぎます。各辺の両端はそのまま2本の電線につながるため、辺の電圧は線間電圧と同じです。",
+      "transform_codes": [
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「分路巻線は単巻変圧器の一次と二次に共通」でした。単巻変圧器では、巻線の一部を入力側と出力側が共用します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「一次巻線は電源側」でした。変圧器に電気を入れる側が一次です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「外鉄形では一般に長方形のコイルを使う」でした。外鉄形は磁気の通り道が巻線の外を囲む構造です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相電圧が線間電圧のルート3分の1になるのは、スター結線です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "分路巻線とは、単巻変圧器において、一次、二次共通の巻線部分のことをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "一次巻線とは、電源側に接続される巻線のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "相電圧は、線間電圧の1/√3",
+      "error_span": "相電圧は、線間電圧の1/√3",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "一般に、外鉄形変圧器には、矩形(長方形)コイルが使用される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/√3",
+      "meaning": "3の平方根を分母とする分数",
+      "reading": "ルート3分の1"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列する語の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "結線方式で相電圧が変わる",
+      "rows": [
+        [
+          "デルタ",
+          "相電圧 ＝ 線間電圧"
+        ],
+        [
+          "スター",
+          "相電圧 ＝ 線間電圧 ÷ √3"
+        ]
+      ]
+    }
+  ]
+}

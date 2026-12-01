@@ -1,0 +1,217 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=10",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=10"
+  },
+  "original": {
+    "prompt": "麻しんに関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2015年以降、日本国内で患者の発生報告はない。"
+      },
+      {
+        "label_official": "2",
+        "text": "症状は、高熱に加え、せきや結膜炎、発疹を特徴とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "空気感染し、感染力は非常に強い。"
+      },
+      {
+        "label_official": "4",
+        "text": "定期の予防接種の対象疾病である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "麻しんに関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。麻しん。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "麻しんに関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2015年以降、日本国内で患者の発生報告はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、症状は、高熱に加え、せきや結膜炎、発疹を特徴とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空気感染し、感染力は非常に強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、定期の予防接種の対象疾病である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "麻しんに関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。2015年以降、日本の患者報告がないという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2015年以降に日本の患者報告はないとしています。国内で感染が続く状態がなくなっても、国外から持ち込まれることがあります。2015年以降も患者の報告があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高熱、せき、結膜炎、発疹が特徴という内容です。結膜炎は、目の表面を覆う膜に炎症が起きることです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空気感染し感染力が強いという記述です。空気感染とは、空気中を漂う細かな粒子を吸い込み、うつることです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、定期の予防接種の対象という内容でした。麻しんは予防接種法に基づく定期接種の対象です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "麻しんは国内での流行の規模が小さくなっても患者が報告されるため、定期の予防接種で備えます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "2015年以降、日本国内で患者の発生報告はない。",
+      "error_span": "2015年以降、日本国内で患者の発生報告はない。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "症状は、高熱に加え、せきや結膜炎、発疹を特徴とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "空気感染し、感染力は非常に強い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "定期の予防接種の対象疾病である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "麻しんを理解する手がかり",
+      "rows": [
+        [
+          "国内報告",
+          "2015年以降も患者報告がある"
+        ],
+        [
+          "症状",
+          "高熱、せき、目の炎症、発疹"
+        ],
+        [
+          "感染経路",
+          "空気感染"
+        ],
+        [
+          "予防",
+          "定期予防接種"
+        ]
+      ]
+    }
+  ]
+}

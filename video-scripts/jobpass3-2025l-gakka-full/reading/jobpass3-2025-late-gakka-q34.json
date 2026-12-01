@@ -1,0 +1,329 @@
+{
+  "question_id": "jobpass3-2025-late-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-3.pdf#page=21",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf#page=1",
+    "attribution": "出典：職業教育・キャリア教育財団「ビジネス能力検定 ジョブパス」2025年度 問34。",
+    "official_question_label": "問題7(4)"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞から読み取れる店舗・商品カテゴリーごとの利益に関する記述について、適切なものを選択肢から選べ。",
+    "conditions": [
+      "2024年の資料1は、店舗・商品カテゴリーごとの売上高です。金額の単位は百万円。医薬品、化粧品、日用品、食品の順に、Ａ店は100、140、60、100。Ｂ店は100、100、100、100。Ｃ店は150、120、150、180。",
+      "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。Ａ店、Ｂ店、Ｃ店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "各店舗で利益がもっとも大きい商品カテゴリーは、「医薬品」である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ａ店の商品カテゴリーごとの利益を見ると、「医薬品」の利益は、                                  「日用品」と「食品」の利益の合計よりも大きい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ｂ店の「化粧品」とＣ店の「医薬品」の利益は、同額である。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "店舗と商品カテゴリーごとの利益に関する記述として、適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問34。商品カテゴリー別の利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2024年の資料1は、店舗・商品カテゴリーごとの売上高です。金額の単位は百万円。医薬品、化粧品、日用品、食品の順に、エー店は100、140、60、100。ビー店は100、100、100、100。シー店は150、120、150、180。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。エー店、ビー店、シー店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ドラッグストア3店舗の資料です。資料1は売上高を示す積み上げ棒グラフ、資料2は利益率を示す棒グラフです。確かめる項目の数値を読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料1、資料2から読み取れる店舗・商品カテゴリーごとの利益に関する記述について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。各店舗で利益がもっとも大きい商品カテゴリーは、医薬品である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー店の商品カテゴリーごとの利益を見ると、医薬品の利益は、 日用品と食品の利益の合計よりも大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー店の化粧品とシー店の医薬品の利益は、同額である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "店舗と商品カテゴリーごとの利益に関する記述として、適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイ。エー店の医薬品は、日用品と食品を合わせた利益より大きくなります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "イは、エー店の医薬品と、日用品と食品の利益の合計を比べる記述でした。売上高は医薬品100、日用品60、食品100で、単位は百万円です。利益率は順に40、25、21パーセントです。売上に率をかけると、利益は40、15、21です。日用品と食品を足すと36で、医薬品の40より小さくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。各店で医薬品の利益が最大という記述でした。エー店の化粧品は140の30パーセントで42百万円となり、医薬品を上回ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー店の化粧品とシー店の医薬品が同額という記述でした。100の30パーセントは30、150の30パーセントは45百万円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "利益率は割合なので、売上高にかけて利益の金額にしてから比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "各店舗で利益がもっとも大きい商品カテゴリーは、「医薬品」である",
+      "error_span": "各店舗で利益がもっとも大きい商品カテゴリーは、「医薬品」である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "Ａ店の商品カテゴリーごとの利益を見ると、「医薬品」の利益は、                                  「日用品」と「食品」の利益の合計よりも大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ店の「化粧品」とＣ店の「医薬品」の利益は、同額である",
+      "error_span": "Ｂ店の「化粧品」とＣ店の「医薬品」の利益は、同額である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "＜資料１＞",
+      "reading": "資料1",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "＜資料２＞",
+      "reading": "資料2",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "A店の3カテゴリーの利益",
+      "rows": [
+        [
+          "医薬品の利益",
+          "40百万円"
+        ],
+        [
+          "日用品の利益",
+          "15百万円"
+        ],
+        [
+          "食品の利益",
+          "21百万円"
+        ],
+        [
+          "比較",
+          "40 ＞ 15 ＋ 21 ＝ 36（百万円）"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "医薬品",
+          "100百万円 × 40%"
+        ],
+        [
+          "日用品",
+          "60百万円 × 25%"
+        ],
+        [
+          "食品",
+          "100百万円 × 21%"
+        ]
+      ]
+    }
+  ]
+}

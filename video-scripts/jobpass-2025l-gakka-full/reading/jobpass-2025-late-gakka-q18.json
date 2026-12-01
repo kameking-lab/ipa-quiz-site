@@ -1,0 +1,242 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=12",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の損益計算書に関する記述について、空欄①～③に入れるべき数値の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "                                   損益計算書\n                                             単位 : 万円\n                   売上高                       1,000\n\n                   売上原価                        600\n\n\n\n                   販管費及び一般管理費                  300\n\n\n\n\n                   営業外費用                        20\n                     経常利益                       90\n\n\n                   特別損失                        20\n\n                     法人税、住民税及び事業税               30\n\n\n\n\n      ",
+      "この会社の営業利益は① 万円で、本業以外の収入である営業外収益は ②万円であり、当期純利益は ③ 万円である。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "100／40／110"
+      },
+      {
+        "label_official": "イ",
+        "text": "400／40／80"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100／10／80"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "損益計算書の空欄に入れる数値の組み合わせで、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。損益計算書の利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": [
+        "conditions[0]",
+        "figure-1"
+      ],
+      "say": "損益計算書。単位は万円。売上高1000、売上原価600、次の行の項目名と金額は空欄。販管費及び一般管理費300、続く二行は項目名と金額が空欄。営業外費用20、経常利益90。次の行は項目名が空欄で、金額は40。特別損失20、次の行は項目名と金額が空欄。法人税、住民税及び事業税30、最後の行は項目名と金額が空欄。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "この会社の営業利益は空欄1万円で、本業以外の収入である営業外収益は空欄2万円であり、当期純利益は空欄3万円である。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の損益計算書に関する記述について、空欄1から空欄3に入れるべき数値の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1は100万円。空欄2は40万円。空欄3は110万円。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は400万円。空欄2は40万円。空欄3は80万円。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1は100万円。空欄2は10万円。空欄3は80万円。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益計算書の空欄に入れる数値の組み合わせで、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ウ]"
+      ],
+      "say": "正解はウ。営業利益100万円、営業外収益10万円、当期純利益80万円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、三つの空欄を100万円、10万円、80万円としています。条件は売上1000万円、原価600万円、販売費など300万円です。売上から二つの費用を引くと、本業の利益は100万円です。営業外の費用20万円を引くと80万円です。経常利益90万円との差10万円が、営業外収益です。90万円に特別利益40万円を足します。特別損失20万円と税金30万円を引くと80万円です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利益は、本業、本業以外の収支、特別な損益と税金の順にたどると計算できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "100／40／110",
+      "error_span": "100／40／110",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "400／40／80",
+      "error_span": "400／40／80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "100／10／80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "空欄ラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "③",
+      "meaning": "空欄ラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1から空欄3",
+      "meaning": "連続した空欄",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "利益を3段階で計算",
+      "rows": [
+        [
+          "営業利益",
+          "1,000 − 600 − 300 ＝ 100 万円"
+        ],
+        [
+          "営業外収益",
+          "90 − (100 − 20) ＝ 10 万円"
+        ],
+        [
+          "当期純利益",
+          "90 ＋ 40 − 20 − 30 ＝ 80 万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "売上 1,000万円",
+        "原価 600万円",
+        "販管費 300万円",
+        "営業外費用 20万円",
+        "経常利益 90万円",
+        "特別利益 40万円",
+        "特別損失 20万円",
+        "税金 30万円"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jobpass/2025-late/q18.webp"
+  ]
+}

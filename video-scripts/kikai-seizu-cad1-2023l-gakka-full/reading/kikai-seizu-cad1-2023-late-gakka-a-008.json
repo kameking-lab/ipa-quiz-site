@@ -1,0 +1,253 @@
+{
+  "question_id": "kikai-seizu-cad1-2023-late-gakka-a-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B59%2CB60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%EF%BC%A3%EF%BC%A1%EF%BC%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図のP点に60kNの荷重を加えたとき、直径20mmの部材Aに発生する圧縮応力は、約95MPaである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "斜め部材の圧縮応力についての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。斜め部材の圧縮応力。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "左右の部材が合わさるピー点に60キロニュートンの荷重を加えたとき、直径20ミリメートルの部材エーに発生する圧縮応力は、約95メガパスカルである。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左右対称に傾いた二つの部材が頂点ピーでつながり、ピーには鉛直下向きに60キロニュートンの荷重がかかります。各部材は鉛直と45度をなし、左側の部材エーの直径は20ミリメートルです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "斜め部材の圧縮応力についての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。圧縮応力は約135メガパスカルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直径20ミリの部材エーの圧縮応力が約95メガパスカル、という記述でした。荷重は鉛直下向きに60キロニュートンです。鉛直と45度をなす部材が左右に1本ずつあります。2本は上向きに30キロニュートンずつ受け持ちます。片方の部材に沿った力は、3万をコサイン45度で割り、約4万2426ニュートンです。断面は円です。半径10の二乗に円周率をかけると約314平方ミリです。力を断面積で割ると、約135メガパスカルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "斜めの部材では、鉛直方向の分担から部材に沿った力を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "下図のP点に60kNの荷重を加えたとき、直径20mmの部材Aに発生する圧縮応力は、約95MPaである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "下図のP点に60kNの荷重を加えたとき、直径20mmの部材Aに発生する圧縮応力は、約95MPaである。",
+      "error_span": "下図のP点に60kNの荷重を加えたとき、直径20mmの部材Aに発生する圧縮応力は、約95MPaである。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kN",
+      "meaning": "計量単位",
+      "reading": "キロニュートン"
+    },
+    {
+      "literal": "mm",
+      "meaning": "計量単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "計量単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "P",
+      "meaning": "識別記号または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "識別記号または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "φ 20",
+      "meaning": "部材エーの直径",
+      "reading": "直径20ミリメートル"
+    },
+    {
+      "literal": "45°",
+      "meaning": "部材と鉛直の角度",
+      "reading": "45度"
+    },
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に示された条件からの導出。左右の部材の軸力の鉛直成分を足すと、6万ニュートンです。片側の軸力は、6万を、2かけるコサイン45度で割って約4万2426ニュートンです。円の断面積は、円周率パイに20の二乗をかけて4で割り、約314.2平方ミリメートルです。軸力をその面積で割ると、圧縮応力は約135メガパスカルになります。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R05-2-B59%2CB60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "斜めの部材にかかる圧縮応力",
+      "rows": [
+        [
+          "鉛直の分担",
+          "60 ÷ 2 ＝ 30 kN"
+        ],
+        [
+          "部材に沿った力",
+          "30 ÷ cos 45° ≈ 42.4 kN"
+        ],
+        [
+          "円の面積",
+          "π × 10² ≈ 314 mm²"
+        ],
+        [
+          "圧縮応力",
+          "42,426 ÷ 314 ≈ 135 MPa"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "荷重",
+          "60 kN"
+        ],
+        [
+          "傾き",
+          "鉛直から45°"
+        ],
+        [
+          "直径",
+          "20 mm"
+        ]
+      ]
+    }
+  ]
+}

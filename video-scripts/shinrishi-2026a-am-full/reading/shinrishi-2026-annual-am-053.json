@@ -1,0 +1,212 @@
+{
+  "question_id": "shinrishi-2026-annual-am-053",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jccpp.or.jp/files/items/222/File/04_gokaku_happyo_09.pdf#page=31",
+    "answer_url": "https://www.jccpp.or.jp/files/items/222/File/03_gokaku_happyo_09.pdf"
+  },
+  "original": {
+    "prompt": "糖尿病の３大合併症に含まれないものを１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腎症"
+      },
+      {
+        "label_official": "2",
+        "text": "網膜症"
+      },
+      {
+        "label_official": "3",
+        "text": "神経障害"
+      },
+      {
+        "label_official": "4",
+        "text": "骨粗しょう症"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "糖尿病の3大合併症に含まれないものを1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。糖尿病の合併症。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "糖尿病の3大合併症に含まれないものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、腎症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、網膜症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、神経障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、骨粗しょう症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "糖尿病の3大合併症に含まれないものを1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。骨粗しょう症は、糖尿病の三大合併症には含まれません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は骨粗しょう症でした。骨が弱くなり折れやすい病気です。糖尿病と骨折の危険に関連はありますが、三大合併症は別です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は腎症です。腎臓の細い血管などが傷み、老廃物を取り除く働きが落ちます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は網膜症です。目の奥で光を感じる網膜の血管が傷み、視力が低下する場合があります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は神経障害です。手足の神経などが傷み、しびれたり、感覚が鈍くなったりします。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "糖尿病の三大合併症は、腎臓、目の網膜、神経に起きる障害です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腎症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "網膜症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "神経障害",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "骨粗しょう症",
+      "error_span": "骨粗しょう症",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "糖尿病の3大合併症",
+      "rows": [
+        [
+          "腎症",
+          "腎臓の働きが低下"
+        ],
+        [
+          "網膜症",
+          "網膜の細い血管が傷む"
+        ],
+        [
+          "神経障害",
+          "手足のしびれや感覚の低下"
+        ]
+      ]
+    }
+  ]
+}

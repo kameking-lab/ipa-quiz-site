@@ -1,0 +1,244 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=27",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "＜資料３＞から読み取れる記述として、適切なものを選択肢から選べ。",
+    "conditions": [
+      "県内に3店舗のベーカリーカフェ、売り場にカフェスペースを併設した店舗を展開するエックス社の実績を、3つの資料で比較します。",
+      "資料3は、エー店、ビー店、シー店の満足度のレーダーチャートで、2022年と2024年を比べています。項目は、商品の種類と味、店舗レイアウト、カフェスペース、価格、接客です。アンケートは5段階で、5は満足、4はどちらかというと満足、3は普通、2はどちらかというと不満、1は不満です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2024 年の「商品（種類・味）」と「価格」の満足度は 2022 年と比べて、２店舗以上で上昇している。"
+      },
+      {
+        "label_official": "イ",
+        "text": "2022 年と 2024 年を比べると「接客」の満足度は、３店舗で同等か改善となっている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "３店舗の満足度で 2022 年と比べて 2024 年に満足度が１ポイント以上上昇した項目は、Ｃ店の「店舗レイアウト」と「カフェスペース」である。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "満足度の比較から読み取れる記述で、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。店舗別の顧客満足度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "document-3",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "県内に3店舗のベーカリーカフェ、売り場にカフェスペースを併設した店舗を展開するエックス社の実績を、3つの資料で比較します。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": [
+        "conditions[1]",
+        "document-3"
+      ],
+      "say": "資料3は、エー店、ビー店、シー店の満足度のレーダーチャートで、2022年と2024年を比べています。項目は、商品の種類と味、店舗レイアウト、カフェスペース、価格、接客です。アンケートは5段階で、5は満足、4はどちらかというと満足、3は普通、2はどちらかというと不満、1は不満です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "満足度の資料から読み取れる記述として、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2024年の、商品、種類、味、と、価格、の満足度は 2022年と比べて、2店舗以上で上昇している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2022年と 2024年を比べると、接客、の満足度は、3店舗で同等か改善となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。3店舗の満足度で 2022年と比べて 2024年に満足度が1ポイント以上上昇した項目は、シー店の、店舗レイアウト、と、カフェスペース、である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "満足度の比較から読み取れる記述で、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": [
+        "choices[イ]"
+      ],
+      "say": "正解はイ。接客の満足度は、3店とも2022年より下がっていません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、商品と価格の満足度が2店以上で上がったとしています。価格の目盛りを店ごとに比べると、3店とも下がっています。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、接客の満足度が3店とも同じか改善したという記述です。エー店は同程度で、ビー店とシー店は上がっています。中心から遠いほど、満足度が高い表し方です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1ポイント以上上がったものを、シー店の店舗レイアウトとカフェスペースだけとしています。シー店の接客にも、1ポイント以上の上昇が読み取れます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "満足度の図は、同じ店の同じ項目を探してから、2つの年の値を比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2024 年の「商品（種類・味）」と「価格」の満足度は 2022 年と比べて、２店舗以上で上昇している。",
+      "error_span": "2024 年の「商品（種類・味）」と「価格」の満足度は 2022 年と比べて、２店舗以上で上昇している。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "2022 年と 2024 年を比べると「接客」の満足度は、３店舗で同等か改善となっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "３店舗の満足度で 2022 年と比べて 2024 年に満足度が１ポイント以上上昇した項目は、Ｃ店の「店舗レイアウト」と「カフェスペース」である。",
+      "error_span": "３店舗の満足度で 2022 年と比べて 2024 年に満足度が１ポイント以上上昇した項目は、Ｃ店の「店舗レイアウト」と「カフェスペース」である。",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字表記",
+      "reading": "英字の読み"
+    }
+  ],
+  "figures": [
+    {
+      "id": "document-3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "接客の満足度の変化",
+      "rows": [
+        [
+          "A店",
+          "同程度"
+        ],
+        [
+          "B店",
+          "上昇"
+        ],
+        [
+          "C店",
+          "上昇"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jobpass/2025-late/q34.webp"
+  ]
+}

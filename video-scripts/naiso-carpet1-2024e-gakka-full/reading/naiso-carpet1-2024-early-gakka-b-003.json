@@ -1,0 +1,231 @@
+{
+  "question_id": "naiso-carpet1-2024-early-gakka-b-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B70-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%AB%E3%83%BC%E3%83%9A%E3%83%83%E3%83%88%E7%B3%BB%E5%BA%8A%E4%BB%95%E4%B8%8A%E3%81%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B70-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%AB%E3%83%BC%E3%83%9A%E3%83%83%E3%83%88%E7%B3%BB%E5%BA%8A%E4%BB%95%E4%B8%8A%E3%81%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築構造に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ツーバイフォー構法は、木造の枠組壁構法である。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "鉄筋コンクリート造は、鉄骨をコンクリートで補強した構造である。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "木造の在来軸組構法は、主要構造部を柱・梁・桁・土台などで構成した構法である。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "鉄骨造は、躯体に鋼製の部材を用いた構造である。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "建築構造に関する記述として、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。建築構造の部材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築構造に関する記述として、適切でないものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ツーバイフォー構法は、木造の枠組壁構法である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。鉄筋コンクリート造は、鉄骨をコンクリートで補強した構造である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。木造の在来軸組構法は、主要構造部を柱、梁、桁、土台などで構成した構法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。鉄骨造は、躯体に鋼製の部材を用いた構造である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築構造に関する記述として、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。鉄筋コンクリート造を、鉄骨を補強した構造とする説明が不適切です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「コンクリートで鉄骨を補強する」でした。鉄筋は、コンクリートの中に入れる棒状の鋼材です。コンクリートが苦手とする引っ張りに抵抗します。太い鋼材で作る骨組は鉄骨と呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ツーバイフォーは木の枠組壁構法」でした。木で枠を組み、板を付けた壁などの面で力を受け持ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「在来軸組では柱や梁、桁、土台を使う」でした。縦の柱や横の梁を組み立て、骨組で建物を支えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「鉄骨造では躯体に鋼製部材を使う」でした。躯体とは建物を支える骨組のことです。その主な部材が鋼でできています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄筋と鉄骨は、どちらも鋼でできていますが、形と構造上の役割が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ツーバイフォー構法は、木造の枠組壁構法である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "鉄骨をコンクリートで補強",
+      "error_span": "鉄骨をコンクリートで補強",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "木造の在来軸組構法は、主要構造部を柱・梁・桁・土台などで構成した構法である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造は、躯体に鋼製の部材を用いた構造である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "並列する語の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "鉄筋と鉄骨",
+      "rows": [
+        [
+          "鉄筋",
+          "コンクリートの中に入れる棒状の鋼材"
+        ],
+        [
+          "鉄骨",
+          "骨組を作る鋼製部材"
+        ]
+      ]
+    }
+  ]
+}

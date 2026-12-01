@@ -1,0 +1,316 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q67",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "牛リブロース100 g 当たりの鉄量と調理による重量変化率を示した（表）。生肉120 g を焼いた時の鉄量（mg）として、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0. 7"
+      },
+      {
+        "label_official": "2",
+        "text": "0. 8"
+      },
+      {
+        "label_official": "3",
+        "text": "1. 0"
+      },
+      {
+        "label_official": "4",
+        "text": "1. 2"
+      },
+      {
+        "label_official": "5",
+        "text": "1. 7"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "生肉120グラムを焼いた時の鉄量として、最も適当な値を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。牛肉の調理と鉄量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "牛リブロース100グラム当たりの鉄量と調理による重量変化率を表に示した。生肉120グラムを焼いた時の鉄量、ミリグラム、として、最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "いずれも脂身つき牛リブロース100グラム当たりです。生は鉄が1.0ミリグラムで、重量変化率の記載はありません。焼いたものは鉄が1.4ミリグラムで、重量変化率は70パーセントです。調理方法の注記は、厚さ0.2センチメートルの薄切りを電気ロースターで焼く、です。出典は日本食品標準成分表2020年版、八訂です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0.7。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、0.8。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1.0。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1.2。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、1.7。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生肉120グラムを焼いた時の鉄量として、最も適当な値を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。焼いた後の鉄は、約1.2ミリグラムです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、約1.2ミリグラムでした。条件は生肉120グラム、重量変化率70パーセント、焼いた肉100グラムに鉄1.4ミリグラムです。120に0.7を掛けて84グラム。84を100で割って1.4を掛けると、約1.2です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は0.7でした。70パーセントは重さの変化を表す条件です。そのまま鉄の量にはなりません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は0.8でした。調理後の84グラムに生の成分値を使うと得られます。焼いた肉の成分値を使います。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は1.0でした。これは生肉100グラム当たりの値で、120グラムを焼いた後の量とは違います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は1.7でした。焼いた成分値を使っても、重さを焼いた後の84グラムに直さないと大きく出ます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調理後の栄養量を出すには、先に重さを調理後に直し、調理後の100グラム当たりの成分値を使います。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0. 7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0. 8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1. 0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1. 2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1. 7",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mg",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "≒",
+      "meaning": "近似記号",
+      "reading": "およそ"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "焼いた肉の鉄の量を求める",
+      "rows": [
+        [
+          "焼いた直後の重さ",
+          "120 g × 0.70 ＝ 84 g"
+        ],
+        [
+          "100g当たりの鉄量",
+          "焼いた肉は1.4 mg"
+        ],
+        [
+          "鉄の量",
+          "1.4 × 84 ÷ 100 ≈ 1.2 mg"
+        ]
+      ],
+      "pinned_numbers": [
+        "生肉 120 g",
+        "焼いた後の重量変化率 70％",
+        "焼いた肉の鉄 1.4 mg/100 g"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p28.webp"
+  ]
+}

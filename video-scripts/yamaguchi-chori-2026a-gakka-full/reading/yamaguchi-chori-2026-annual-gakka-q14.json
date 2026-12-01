@@ -1,0 +1,216 @@
+{
+  "question_id": "yamaguchi-chori-2026-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=6",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/247840.pdf#page=23",
+    "law_reference_date": "2026-08-08"
+  },
+  "original": {
+    "prompt": "食品の用途に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食品は有害・有毒物質や腐敗菌を含まず安全であることが第一であり、その上で栄養性に富むものでなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "食品の第一次機能は、栄養機能と呼ばれ、生命活動を維持するための栄養素を供給する働きである。"
+      },
+      {
+        "label_official": "3",
+        "text": "食品の第二次機能は、食物機能と呼ばれ、色・味・香り・食感・形状を通じておいしさを感じさせ、満足感を与える働きである。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品の第三次機能は、生体調節機能と呼ばれ、血糖値や血圧の調整や免疫力の向上、ホルモンの代替作用など、栄養素として以外の機能も備わっていることが知られている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の用途に関する次の記述のうち、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。食品の機能。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品の用途に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、食品は有害、有毒物質や腐敗菌を含まず安全であることが第一であり、その上で栄養性に富むものでなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、食品の第一次機能は、栄養機能と呼ばれ、生命活動を維持するための栄養素を供給する働きである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、食品の第二次機能は、食物機能と呼ばれ、色、味、香り、食感、形状を通じておいしさを感じさせ、満足感を与える働きである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食品の第三次機能は、生体調節機能と呼ばれ、血糖値や血圧の調整や免疫力の向上、ホルモンの代替作用など、栄養素として以外の機能も備わっていることが知られている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の用途に関する次の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。食べたときの色、味、香り、食感を食物機能と呼ぶ記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、おいしさや満足につながる働きを食物機能としています。味や香りなどを感じる働きは、第二次の感覚機能です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、栄養に先立って食品が安全であることが大切という内容です。健康に害を及ぼさないことが食品の基本です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、第一次機能を栄養機能としました。エネルギーや体を作る材料を食品から受け取る働きです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、第三次機能が生体調節という内容です。体の働きが適切な状態に保たれるようにする機能です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食品の三つの機能は、栄養を与える、おいしさを感じさせる、体の働きを調整することです。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食品は有害・有毒物質や腐敗菌を含まず安全であることが第一であり、その上で栄養性に富むものでなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食品の第一次機能は、栄養機能と呼ばれ、生命活動を維持するための栄養素を供給する働きである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "食品の第二次機能は、食物機能と呼ばれ、色・味・香り・食感・形状を通じておいしさを感じさせ、満足感を与える働きである。",
+      "error_span": "食品の第二次機能は、食物機能と呼ばれ、色・味・香り・食感・形状を通じておいしさを感じさせ、満足感を与える働きである。",
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品の第三次機能は、生体調節機能と呼ばれ、血糖値や血圧の調整や免疫力の向上、ホルモンの代替作用など、栄養素として以外の機能も備わっていることが知られている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "食品の3つの機能",
+      "rows": [
+        [
+          "第1次・栄養",
+          "栄養素を供給"
+        ],
+        [
+          "第2次・感覚",
+          "味や香りなどでおいしさを感じる"
+        ],
+        [
+          "第3次・生体調節",
+          "体の働きを調整する"
+        ]
+      ]
+    }
+  ]
+}

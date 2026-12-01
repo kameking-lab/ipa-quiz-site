@@ -1,0 +1,351 @@
+{
+  "question_id": "jobpass3-2025-late-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-3.pdf#page=21",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf#page=1",
+    "attribution": "出典：職業教育・キャリア教育財団「ビジネス能力検定 ジョブパス」2025年度 問35。",
+    "official_question_label": "問題7(5)"
+  },
+  "original": {
+    "prompt": "＜資料１＞、＜資料２＞から読み取れる店舗間の利益の違いに関する記述について、   選択肢に挙げる語句のうち適切なものを選択肢から選べ。   Ａ店はＣ店と比べて売上高は小さく、利益はＣ店をやや下回っている。Ａ店とＣ店の商品カテゴリー毎の利益差を比べると、Ｃ店の「食品」と「日用品」は、売上高、利益ともにＡ店よりも大きい。その一方で、Ａ店の「化粧品」についてみると、売上高、利益ともにＣ店を上回っており、Ａ店とＣ店の商品カテゴリーごとの利益差を比較すると「化粧品」 の利益差はもっとも大きく 1,800 万円となっている。",
+    "conditions": [
+      "2024年の資料1は、店舗・商品カテゴリーごとの売上高です。金額の単位は百万円。医薬品、化粧品、日用品、食品の順に、Ａ店は100、140、60、100。Ｂ店は100、100、100、100。Ｃ店は150、120、150、180。",
+      "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。Ａ店、Ｂ店、Ｃ店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "下回って"
+      },
+      {
+        "label_official": "イ",
+        "text": "食品"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1,800 万円"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "店舗間の利益の違いに関する記述の語句として、適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問35。店舗間の利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2024年の資料1は、店舗・商品カテゴリーごとの売上高です。金額の単位は百万円。医薬品、化粧品、日用品、食品の順に、エー店は100、140、60、100。ビー店は100、100、100、100。シー店は150、120、150、180。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。エー店、ビー店、シー店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ドラッグストア3店舗の資料です。資料1は売上高を示す積み上げ棒グラフ、資料2は利益率を示す棒グラフです。確かめる項目の数値を読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料1、資料2から読み取れる店舗間の利益の違いに関する記述について、 選択肢に挙げる語句のうち適切なものを選択肢から選べ。 エー店はシー店と比べて売上高は小さく、利益はシー店をやや下回っている。エー店とシー店の商品カテゴリー毎の利益差を比べると、シー店の食品と日用品は、売上高、利益ともにエー店よりも大きい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "その一方で、エー店の化粧品についてみると、売上高、利益ともにシー店を上回っており、エー店とシー店の商品カテゴリーごとの利益差を比較すると化粧品の利益差はもっとも大きく 1800 万円となっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。下回って。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。食品。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1800 万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "店舗間の利益の違いに関する記述の語句として、適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はウ。化粧品の利益差が1800万円という箇所です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ウは1800万円でした。化粧品の売上高はエー店が140百万円、シー店が120百万円です。利益率は順に30パーセント、20パーセントです。かけると、利益はエー店が42、シー店が24百万円です。差の18百万円は1800万円です。他の商品の差は医薬品5、日用品15、食品3百万円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー店の利益はシー店より少ないという箇所でした。各商品の利益を足すと、エー店は118、シー店は117百万円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。シー店の食品は売上も利益も大きいという箇所でした。シー店は180の10パーセントで18、エー店は100の21パーセントで21百万円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "同じ商品の利益を出して店の間の差を求め、ほかの商品の差と比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s18",
+      "role": "cta",
+      "source_ref": null,
+      "say": "同じ資格を過去問エーアイで解き直せます。リンクは概要欄です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "下回って",
+      "error_span": "下回って",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "食品",
+      "error_span": "食品",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s16"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1,800 万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "＜資料１＞",
+      "reading": "資料1",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "＜資料２＞",
+      "reading": "資料2",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "AI",
+      "reading": "エーアイ",
+      "meaning": "英字のラベルまたは略語"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "A店とC店の化粧品の利益差",
+      "rows": [
+        [
+          "Aの利益",
+          "42百万円"
+        ],
+        [
+          "Cの利益",
+          "24百万円"
+        ],
+        [
+          "利益差",
+          "42 − 24 ＝ 18百万円 ＝ 1,800万円"
+        ],
+        [
+          "他の利益差",
+          "医薬品5・日用品15・食品3百万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "Aの化粧品",
+          "140百万円 × 30%"
+        ],
+        [
+          "Cの化粧品",
+          "120百万円 × 20%"
+        ]
+      ]
+    }
+  ]
+}

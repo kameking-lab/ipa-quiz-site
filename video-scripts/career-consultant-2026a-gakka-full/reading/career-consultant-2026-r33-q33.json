@@ -1,0 +1,242 @@
+{
+  "question_id": "career-consultant-2026-r33-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.career-shiken.org/wordpress/wp-content/uploads/33_gakka_mondai_20261101838345453.pdf",
+    "answer_url": "https://www.career-shiken.org/wordpress/wp-content/uploads/33_gakka_seito_20261101364523237382.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ひとり親世帯に関する次の記述のうち、不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」（厚生労働省調査、こども家庭庁管轄）によれば、ひとり親世帯になった理由として最も多かったのは、離婚などの「生別」である。"
+      },
+      {
+        "label_official": "2",
+        "text": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」によると、母子世帯の平均年間収入は、国民生活基礎調査による児童のいる世帯の平均所得の半分以下となっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」によると、母子世帯の就業中の母親の雇用状況については、「正規の職員・従業員」の比率が70％程度であった。"
+      },
+      {
+        "label_official": "4",
+        "text": "こども家庭庁では、福祉事務所等に母子・父子自立支援プログラム策定員を配置し、個々のケースに応じた自立支援プログラムを策定、実施している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ひとり親世帯について、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ひとり親世帯。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ひとり親世帯に関する次の記述のうち、不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。令和3年度全国ひとり親世帯等調査結果の概要、厚生労働省調査、こども家庭庁管轄、によれば、ひとり親世帯になった理由として最も多かったのは、離婚などの、生別、である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。令和3年度全国ひとり親世帯等調査結果の概要、によると、母子世帯の平均年間収入は、国民生活基礎調査による児童のいる世帯の平均所得の半分以下となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和3年度全国ひとり親世帯等調査結果の概要、によると、母子世帯の就業中の母親の雇用状況については、正規の職員、従業員、の比率が70パーセント程度であった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。こども家庭庁では、福祉事務所等に母子、父子自立支援プログラム策定員を配置し、個々のケースに応じた自立支援プログラムを策定、実施している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ひとり親世帯について、不適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]"
+      ],
+      "say": "正解は3番。就業中の母子世帯の母親で、正規雇用が約70パーセントという記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、就業する母親の正規雇用が約70パーセントとしています。実際は48.8パーセントです。約70パーセントは、父子世帯で働く父親の割合に近い値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、離婚などの生別が最も多いという記述です。生別とは、相手の死による別れ以外の別れです。調査では、母子世帯と父子世帯の両方で多く見られました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、母子世帯の平均年間収入が、子どものいる世帯の平均所得の半分以下という比較です。資料では平均所得を100としたとき45.9です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、福祉事務所などで、事情に合った自立支援を行うという内容です。担当者が面接で状況を確かめ、個別の計画を作って支えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ調査でも、母子世帯と父子世帯で対象が違うので、割合を取り違えないようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」（厚生労働省調査、こども家庭庁管轄）によれば、ひとり親世帯になった理由として最も多かったのは、離婚などの「生別」である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」によると、母子世帯の平均年間収入は、国民生活基礎調査による児童のいる世帯の平均所得の半分以下となっている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」によると、母子世帯の就業中の母親の雇用状況については、「正規の職員・従業員」の比率が70％程度であった。",
+      "error_span": "「令和3 年度 全国ひとり親世帯等調査 結果の概要」によると、母子世帯の就業中の母親の雇用状況については、「正規の職員・従業員」の比率が70％程度であった。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "こども家庭庁では、福祉事務所等に母子・父子自立支援プログラム策定員を配置し、個々のケースに応じた自立支援プログラムを策定、実施している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題が参照する公的調査・指針",
+      "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/f1dc19f2-79dc-49bf-a774-21607026a21d/9ff012a5/20230725_councils_shingikai_hinkon_hitorioya_6TseCaln_05.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "令和3年度のひとり親世帯調査",
+      "rows": [
+        [
+          "母子世帯・母の正規雇用",
+          "48.8％"
+        ],
+        [
+          "父子世帯・父の正規雇用",
+          "69.9％"
+        ],
+        [
+          "母子世帯の平均年間収入",
+          "373万円。比較指標の半分以下"
+        ]
+      ]
+    }
+  ]
+}

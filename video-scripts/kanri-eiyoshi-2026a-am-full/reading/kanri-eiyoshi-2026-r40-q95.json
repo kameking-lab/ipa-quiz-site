@@ -1,0 +1,320 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q95",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "60 歳、女性。体重50 kg、BMI 22. 0 kg/m2、除脂肪体重36 kg。この女性が行った一連の身体活動（表）によるエネルギー消費量（kcal）として、最も適当なのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "99"
+      },
+      {
+        "label_official": "2",
+        "text": "162"
+      },
+      {
+        "label_official": "3",
+        "text": "200"
+      },
+      {
+        "label_official": "4",
+        "text": "225"
+      },
+      {
+        "label_official": "5",
+        "text": "270"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この女性の一連の身体活動によるエネルギー消費量として、最も適当な値を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。身体活動のエネルギー消費量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "60歳、女性。体重50キログラム、ビーエムアイ22.0キログラム毎平方メートル、除脂肪体重36キログラム。この女性が行った一連の身体活動は表に示されている。この活動によるエネルギー消費量、キロカロリー、として、最も適当なのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "女性は4つの活動を順に行いました。ウォーミングアップのゆっくりとした歩行は2.0メッツで10分。速歩は4.0メッツで30分。ランニングは8.0メッツで15分。クールダウンのゆっくりとした歩行は2.0メッツで5分です。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、99。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、162。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、200。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、225。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、270。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この女性の一連の身体活動によるエネルギー消費量として、最も適当な値を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。活動中のエネルギー消費量は225キロカロリーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は225です。分を60で割って時間に直します。最初の歩行は2メッツで10分、速歩は4メッツで30分、ランニングは8メッツで15分、最後の歩行は2メッツで5分です。二つの歩行を足すと0.5メッツ時で、速歩とランニングはいずれも2メッツ時です。合計4.5に体重50キログラムを掛け、225キロカロリーです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は99です。合計4.5にビーエムアイの22を掛けた値です。この計算で使うのは体重です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は162です。合計4.5に脂肪を除いた体重の36キログラムを掛けた値です。脂肪も含めた体重50キログラムを使います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は200です。速歩とランニングだけの合計4メッツ時に体重を掛けています。前後のゆっくりした歩行も加えます。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は270です。合計4.5に年齢の60を掛けた値です。年齢はこの式に入れません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "活動の強さを表すメッツに時間を掛け、活動ごとに足したあと、体重を掛けます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "99",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "162",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "225",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "270",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg/m2",
+      "meaning": "体格指数の単位",
+      "reading": "キログラム毎平方メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビーエムアイ"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算またはイオンの電荷",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "4つの活動を足して体重を掛ける",
+      "rows": [
+        [
+          "前後の歩行",
+          "2 ×（10 ＋ 5）÷ 60 ＝ 0.5 MET・時"
+        ],
+        [
+          "速歩",
+          "4 × 30 ÷ 60 ＝ 2 MET・時"
+        ],
+        [
+          "ランニング",
+          "8 × 15 ÷ 60 ＝ 2 MET・時"
+        ],
+        [
+          "消費量",
+          "（0.5 ＋ 2 ＋ 2）× 50 ＝ 225 kcal"
+        ]
+      ],
+      "pinned_numbers": [
+        "体重 50 kg",
+        "最初の歩行 2 MET・10分",
+        "速歩 4 MET・30分",
+        "ランニング 8 MET・15分",
+        "最後の歩行 2 MET・5分"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p37.webp"
+  ]
+}

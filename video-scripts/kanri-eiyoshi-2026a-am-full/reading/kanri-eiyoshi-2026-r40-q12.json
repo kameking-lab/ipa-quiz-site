@@ -1,0 +1,223 @@
+{
+  "question_id": "kanri-eiyoshi-2026-r40-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/10900000/001663681.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/content/10900000/001683038.pdf"
+  },
+  "original": {
+    "prompt": "精神保健及び精神障害者福祉に関する法律（精神保健福祉法）と、この法律に基づく精神疾患に関する記述である。誤っているのはどれか。１つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "精神保健福祉法の目的として、精神障害者に対する社会復帰の援助がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "薬物依存症の者は、精神障害者に含まれない。"
+      },
+      {
+        "label_official": "3",
+        "text": "アルコール依存症の者は、精神障害者に含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "直近３回の患者調査によると、総患者数（傷病小分類別）は、「気分[ 感情]障害（躁うつ病を含む）」で最も多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "直近３回の患者調査によると、総患者数（傷病小分類別）は、「アルツハイマー病」の方が「血管性および詳細不明の認知症」より多い。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "精神保健及び精神障害者福祉に関する法律と、それに基づく精神疾患で誤っている記述を1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。精神保健福祉法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "精神保健及び精神障害者福祉に関する法律、精神保健福祉法、と、この法律に基づく精神疾患に関する記述である。誤っているのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、精神保健福祉法の目的として、精神障害者に対する社会復帰の援助がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、薬物依存症の者は、精神障害者に含まれない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アルコール依存症の者は、精神障害者に含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、直近3回の患者調査によると、総患者数、傷病小分類別、は「気分、感情、障害、躁うつ病を含む」で最も多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、直近3回の患者調査によると、総患者数、傷病小分類別、は「アルツハイマー病」の方が「血管性および詳細不明の認知症」より多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "精神保健及び精神障害者福祉に関する法律と、それに基づく精神疾患で誤っている記述を1つ選べ。",
+      "transform_codes": []
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。薬物依存症の人は、法律上の精神障害者に含まれないという記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、薬物への依存症を法の対象から外しています。精神に作用する薬物への依存は、法でいう精神障害に含まれます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、社会復帰を助けることが法の目的という内容です。社会生活を送り、自立するための援助も定めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、アルコール依存症も対象という説明です。アルコールも精神に作用する物質です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、患者調査で気分の障害が最も多いという内容です。直近の調査で、精神疾患の集計ではこの分類が多くなっています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、アルツハイマー病が血管性などの認知症より多いという内容です。出題範囲の患者調査ではこの順です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "精神保健福祉法は、依存症などのある人も含め、社会で生活し自立するための支援を定めています。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "精神保健福祉法の目的として、精神障害者に対する社会復帰の援助がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "薬物依存症の者は、精神障害者に含まれない。",
+      "error_span": "薬物依存症の者は、精神障害者に含まれない。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アルコール依存症の者は、精神障害者に含まれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "直近３回の患者調査によると、総患者数（傷病小分類別）は、「気分[ 感情]障害（躁うつ病を含む）」で最も多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "直近３回の患者調査によると、総患者数（傷病小分類別）は、「アルツハイマー病」の方が「血管性および詳細不明の認知症」より多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

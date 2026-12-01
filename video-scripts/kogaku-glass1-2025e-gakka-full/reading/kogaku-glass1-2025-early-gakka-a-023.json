@@ -1,0 +1,146 @@
+{
+  "question_id": "kogaku-glass1-2025-early-gakka-a-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B47-%E5%85%89%E5%AD%A6%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%EF%BC%88%E5%85%89%E5%AD%A6%E3%82%AC%E3%83%A9%E3%82%B9%E7%A0%94%E7%A3%A8%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B47-%E5%85%89%E5%AD%A6%E6%A9%9F%E5%99%A8%E8%A3%BD%E9%80%A0%EF%BC%88%E5%85%89%E5%AD%A6%E3%82%AC%E3%83%A9%E3%82%B9%E7%A0%94%E7%A3%A8%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "プレスでつくるレンズ素材の外径取り代は、同一素材であれば、一般に、Z値の大きいレンズほど少なくなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "レンズ素材の取り代についての記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。レンズ素材の取り代。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プレスでつくるレンズ素材の外径取り代は、同一素材であれば、一般に、ゼット値の大きいレンズほど少なくなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レンズ素材の取り代についての記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。同じ素材なら、ゼット値が大きいほど外径取り代は少なくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じ素材でゼット値が大きいレンズほど取り代が少ない、という記述でした。取り代はプレスした素材をあとで削るため、仕上がりより大きく作った分です。ゼット値が大きい形状では心取りで中心がそろいやすく、余分な削り幅を小さくできます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プレス素材の外径取り代は、仕上がりの径と心取りに必要な削り幅を考えて決めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "プレスでつくるレンズ素材の外径取り代は、同一素材であれば、一般に、Z値の大きいレンズほど少なくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "プレスでつくるレンズ素材の外径取り代は、同一素材であれば、一般に、Z値の大きいレンズほど少なくなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Z",
+      "meaning": "識別記号または略称",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "○",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正答表の真偽ラベル",
+      "reading": "ばつ"
+    }
+  ]
+}

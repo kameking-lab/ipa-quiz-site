@@ -1,0 +1,205 @@
+{
+  "question_id": "block-kenchiku1-2025-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B65-%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%BB%BA%E7%AF%89%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B65-%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%BB%BA%E7%AF%89%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、適切なものはどれか。\n日本建築学会補強コンクリートブロック造設計規準によれば、補強コンクリートブロック造の壁体の空洞部に充填するコンクリートの設計基準強度は(　)N/mm²以上とするとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "15"
+      },
+      {
+        "label_official": "ロ",
+        "text": "18"
+      },
+      {
+        "label_official": "ハ",
+        "text": "21"
+      },
+      {
+        "label_official": "ニ",
+        "text": "24"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "日本建築学会補強コンクリートブロック造設計規準の強度として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。充填コンクリートの強度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、適切なものはどれか。日本建築学会補強コンクリートブロック造設計規準によれば、補強コンクリートブロック造の壁体の空洞部に充填するコンクリートの設計基準強度は空欄平方ミリメートル当たりニュートン以上とするとされている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。15平方ミリメートル当たりニュートン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。18平方ミリメートル当たりニュートン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。21平方ミリメートル当たりニュートン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。24平方ミリメートル当たりニュートン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本建築学会補強コンクリートブロック造設計規準の強度として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。充填するコンクリートの設計基準強度は、1平方ミリメートル当たり18ニュートン以上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの「18」が入ります。充填とは、ブロックの空洞を材料で満たすことです。設計基準強度は、設計で想定するコンクリートの強さです。この空洞に入れる材料は、1平方ミリメートル当たり18ニュートン以上とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "問われている強度は、ブロック自体ではなく、中に詰めるコンクリートの値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": "15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "21",
+      "error_span": "21",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "24",
+      "error_span": "24",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(　)",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "N/mm²",
+      "meaning": "面積当たりの力",
+      "reading": "平方ミリメートル当たりニュートン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "空洞に充填するコンクリートの強度",
+      "rows": [
+        [
+          "対象",
+          "壁体の空洞に入れるコンクリート"
+        ],
+        [
+          "設計基準強度",
+          "18 N/mm²以上"
+        ]
+      ]
+    }
+  ]
+}

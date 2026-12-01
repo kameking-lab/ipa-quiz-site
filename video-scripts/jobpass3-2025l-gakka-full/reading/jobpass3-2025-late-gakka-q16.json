@@ -1,0 +1,242 @@
+{
+  "question_id": "jobpass3-2025-late-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-3.pdf#page=7",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf#page=1",
+    "attribution": "出典：職業教育・キャリア教育財団「ビジネス能力検定 ジョブパス」2025年度 問16。",
+    "official_question_label": "問題4(1)"
+  },
+  "original": {
+    "prompt": "上司と自分が、お客さまと座席配置を説明したタクシーに同乗して案内するさいの席次について、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "お客さまは3番、上司は1番、自分は2番"
+      },
+      {
+        "label_official": "イ",
+        "text": "お客さまは2番、上司は3番、自分は1番"
+      },
+      {
+        "label_official": "ウ",
+        "text": "お客さまは3番、上司は2番、自分は1番"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "お客さまと上司と自分が乗るタクシーの席次として適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問16。タクシーの席次。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "タクシーの座席配置図です。1番は運転手の隣、2番は1番の後ろ、3番は運転手の後ろです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "上司と自分が、お客さまと座席配置を説明したタクシーに同乗して案内するさいの席次について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。お客さまは3番、上司は1番、自分は2番。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。お客さまは2番、上司は3番、自分は1番。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。お客さまは3番、上司は2番、自分は1番。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "お客さまと上司と自分が乗るタクシーの席次として適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はウ。お客さまは3番、上司は2番、自分は1番です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ウは、お客さまが運転手の後ろ、上司が反対側の後ろ、自分が助手席という配置でした。このタクシーで最も上位の席は、運転手の後ろです。案内する自分が助手席に座れば、運転手とも話しやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。上司が助手席で自分が後席でした。ここでは上司に後席を譲ります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。お客さまは2番、上司は3番でした。より上位の3番はお客さまに案内します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "お客さまを後ろの上座に案内し、担当者は助手席に座ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "お客さまは3番、上司は1番、自分は2番",
+      "error_span": "お客さまは3番、上司は1番、自分は2番",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "お客さまは2番、上司は3番、自分は1番",
+      "error_span": "お客さまは2番、上司は3番、自分は1番",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "お客さまは3番、上司は2番、自分は1番",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "タクシーに同乗するときの席",
+      "rows": [
+        [
+          "3番・運転手の後ろ",
+          "お客さま"
+        ],
+        [
+          "2番・助手席の後ろ",
+          "上司"
+        ],
+        [
+          "1番・助手席",
+          "案内する自分"
+        ]
+      ]
+    }
+  ]
+}
