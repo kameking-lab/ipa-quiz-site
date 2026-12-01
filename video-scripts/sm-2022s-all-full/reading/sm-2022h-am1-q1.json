@@ -61,7 +61,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア。0110011。",
+      "say": "ア。ゼロ、イチ、イチ、ゼロ、ゼロ、イチ、イチ。",
       "transform_codes": [
         "label",
         "format",
@@ -73,7 +73,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。1010011。",
+      "say": "イ。イチ、ゼロ、イチ、ゼロ、ゼロ、イチ、イチ。",
       "transform_codes": [
         "label",
         "format",
@@ -85,7 +85,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ。1100011。",
+      "say": "ウ。イチ、イチ、ゼロ、ゼロ、ゼロ、イチ、イチ。",
       "transform_codes": [
         "label",
         "format",
@@ -97,7 +97,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ。1110111。",
+      "say": "エ。イチ、イチ、イチ、ゼロ、イチ、イチ、イチ。",
       "transform_codes": [
         "label",
         "format",
@@ -119,10 +119,11 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。0110011です。",
+      "say": "正解はア。ゼロ、イチ、イチ、ゼロ、ゼロ、イチ、イチです。",
       "transform_codes": [
         "label",
-        "oral_syntax"
+        "oral_syntax",
+        "number_unit"
       ],
       "choice_label": "ア"
     },
@@ -130,7 +131,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「0110011」という内容でした。条件は、1ビット、4ビット、3ビットです。排他的論理和は、2つの値が異なるときに1となる演算です。先頭のX1を0にすると、三つの検査式はいずれも排他的論理和が0になります。X1は全ての検査に含まれるため、三式とも不一致という症状に対応します。",
+      "say": "アは、ゼロ、イチ、イチ、ゼロ、ゼロ、イチ、イチでした。受信したのは、イチ、イチ、イチ、ゼロ、ゼロ、イチ、イチです。3つの式は、式に入る1の数が偶数なら合格です。受信したままだと、各式に1が3個あって不合格です。先頭のデータは3つの式の全部に入ります。先頭を0に直すと、各式の1が2個になり、全部が合格します。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +157,7 @@
       "judgement_span": "0110011",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
@@ -194,14 +195,18 @@
     {
       "after_segment": "s09",
       "kind": "calc",
-      "title": "計算の条件と答え",
+      "title": "3つの検査式が共通に使うビット",
       "rows": [
         [
-          "条件",
-          "1 ビット、4 ビット、3 ビット"
+          "受信 1110011",
+          "各検査式の1の数は3個"
         ],
         [
-          "答え",
+          "先頭を0に変更",
+          "各検査式の1の数は2個"
+        ],
+        [
+          "訂正後",
           "0110011"
         ]
       ],
