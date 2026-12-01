@@ -1,0 +1,211 @@
+{
+  "question_id": "dekyo-charge-2-2024-round2-dekyo-analog-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおいて、LAPDによる非確認形情報転送モードでは、［エ］は行っていない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "転送エラーが検出されたときのエラーフレームの廃棄"
+      },
+      {
+        "label_official": "2",
+        "text": "輻輳したときのフロー制御"
+      },
+      {
+        "label_official": "3",
+        "text": "非番号制(U)フレームによる制御情報の転送"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "非確認形情報転送モードで行っていないものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。非確認形の情報転送。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "31.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおいて、エルエーピーディーによる非確認形情報転送モードでは、空欄エは行っていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "31.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。転送エラーが検出されたときのエラーフレームの廃棄。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "31.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。輻輳したときのフロー制御。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "31.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。非番号制、ユー、フレームによる制御情報の転送。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "31.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "非確認形情報転送モードで行っていないものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "31.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「輻輳したときのフロー制御」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "31.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「輻輳したときのフロー制御」という内容でした。確認形なら、相手が受け取れるかを応答などで確かめて、送信を止めたり再開したりできます。非確認形では、その応答を前提にしません。混雑した相手に合わせて送信を調整するフロー制御は行いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "31.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "相手からの確認を使う制御は、非確認形では行いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "転送エラーが検出されたときのエラーフレームの廃棄",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "31.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "輻輳したときのフロー制御",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "31.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "非番号制(U)フレームによる制御情報の転送",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "31.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "31.08",
+        "31.09"
+      ],
+      "kind": "compare",
+      "title": "非確認形の情報転送",
+      "rows": [
+        [
+          "確認形",
+          "応答に基づく送信の調整が可能"
+        ],
+        [
+          "非確認形",
+          "ふくそう時のフロー制御なし"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "LAPD",
+      "meaning": "記号、単位または略称",
+      "reading": "エルエーピーディー"
+    },
+    {
+      "literal": "U",
+      "meaning": "記号、単位または略称",
+      "reading": "ユー"
+    }
+  ]
+}
