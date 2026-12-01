@@ -1,0 +1,258 @@
+{
+  "question_id": "kogai-01-2026-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_01_1.pdf#page=10",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ダイオキシン類に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダイオキシン類対策特別措置法では，ポリ塩化ジベンゾ-パラ-ジオキシン（PCDD），ポリ塩化ジベンゾフラン（PCDF）及びコプラナーポリ塩化ビフェニル（コプラナーPCB）の三つが定義されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は，PCDD ＞PCDF ＞コプラナーPCB の順である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ダイオキシン類の異性体のうち毒性等価係数が定められているのは29 種類であり，最も毒性が強いものに2,3,7,8-TeCDD（テトラクロロジベンゾ-パラ-ジオキシン）がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "2,3,7,8-TeCDD は脂溶性であり，20 ℃ではほとんど気化しない。"
+      },
+      {
+        "label_official": "5",
+        "text": "2,3,7,8-TeCDD は750 ～800 ℃の加熱や紫外線で分解する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ダイオキシン類について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。ダイオキシン類。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダイオキシン類対策特別措置法では、ポリ塩化ジベンゾ・パラ・ジオキシン、ピーシーディーディー、ポリ塩化ジベンゾフラン、ピーシーディーエフ、及びコプラナーポリ塩化ビフェニル、コプラナーピーシービー、の三つが定義されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は、ピーシーディーディー大なりピーシーディーエフ大なりコプラナーピーシービーの順である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダイオキシン類の異性体のうち毒性等価係数が定められているのは29種類であり、最も毒性が強いものに2、3、7、8、ティーイーシーディーディー、テトラクロロジベンゾ・パラ・ジオキシン、がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2、3、7、8、ティーイーシーディーディーは脂溶性であり、20度ではほとんど気化しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2、3、7、8、ティーイーシーディーディーは750から800度の加熱や紫外線で分解する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。異性体の数がピーシーディーディー、ピーシーディーエフ、コプラナーピーシービーの順に多いとした記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ピーシーディーエフは135種、ピーシーディーディーは75種である。選択肢の大小関係は逆である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類は化合物の種類と異性体の数を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ダイオキシン類対策特別措置法では，ポリ塩化ジベンゾ-パラ-ジオキシン（PCDD），ポリ塩化ジベンゾフラン（PCDF）及びコプラナーポリ塩化ビフェニル（コプラナーPCB）の三つが定義されている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は，PCDD ＞PCDF ＞コプラナーPCB の順である。",
+      "error_span": "酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は，PCDD ＞PCDF ＞コプラナーPCB の順である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ダイオキシン類の異性体のうち毒性等価係数が定められているのは29 種類であり，最も毒性が強いものに2,3,7,8-TeCDD（テトラクロロジベンゾ-パラ-ジオキシン）がある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2,3,7,8-TeCDD は脂溶性であり，20 ℃ではほとんど気化しない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2,3,7,8-TeCDD は750 ～800 ℃の加熱や紫外線で分解する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PCDD",
+      "meaning": "英字の読み",
+      "reading": "ピーシーディーディー"
+    },
+    {
+      "literal": "PCDF",
+      "meaning": "英字の読み",
+      "reading": "ピーシーディーエフ"
+    },
+    {
+      "literal": "PCB",
+      "meaning": "英字の読み",
+      "reading": "ピーシービー"
+    },
+    {
+      "literal": " >",
+      "meaning": "大なり",
+      "reading": "大なり"
+    },
+    {
+      "literal": "TeCDD",
+      "meaning": "ティーイーシーディーディー",
+      "reading": "ティーイーシーディーディー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": " ~",
+      "meaning": "数値範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ダイオキシン類の種類と異性体数",
+      "source": "https://www.env.go.jp/chemi/dioxin.html"
+    }
+  ]
+}

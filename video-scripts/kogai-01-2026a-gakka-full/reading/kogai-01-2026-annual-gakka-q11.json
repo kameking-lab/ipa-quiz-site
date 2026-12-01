@@ -1,0 +1,227 @@
+{
+  "question_id": "kogai-01-2026-annual-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_01_1.pdf#page=9",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "土壌汚染及び地盤沈下の現状に関する記述として，誤っているものはどれか。ただし、農用地の土壌汚染は除く。（環境省：令和7 年版環境白書・循環型社会白書・生物多様性白書による）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土壌汚染が判明した事例では，ふっ素，鉛，ひ素等による汚染が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "土壌汚染の超過事例件数は，この10 年間（2014 ～2023）で半減している。"
+      },
+      {
+        "label_official": "3",
+        "text": "2023（令和5 ）年度までに地盤沈下が認められている地域は，39 都道府県64地域となっている。"
+      },
+      {
+        "label_official": "4",
+        "text": "東京都区部，大阪市，名古屋市等では，長期的には地盤沈下は沈静化の傾向をたどっている。"
+      },
+      {
+        "label_official": "5",
+        "text": "消融雪地下水採取地，水溶性天然ガス溶存地下水採取地など，一部地域では依然として地盤沈下が発生している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "農用地の土壌汚染を除き、土壌汚染及び地盤沈下について誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。土壌汚染と地盤沈下。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土壌汚染及び地盤沈下の現状に関する記述として、誤っているものはどれか。ただし、農用地の土壌汚染は除く。環境省、令和7年版環境白書・循環型社会白書・生物多様性白書による。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土壌汚染が判明した事例では、ふっ素、鉛、ひ素等による汚染が多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。土壌汚染の超過事例件数は、この10年間、2014から2023、で半減している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2023、令和5、年度までに地盤沈下が認められている地域は、39都道府県64地域となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。東京都区部、大阪市、名古屋市等では、長期的には地盤沈下は沈静化の傾向をたどっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。消融雪地下水採取地、水溶性天然ガス溶存地下水採取地など、一部地域では依然として地盤沈下が発生している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "農用地の土壌汚染を除き、土壌汚染及び地盤沈下について誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。土壌汚染の超過事例件数は、この10年間、2014から2023、で半減しているです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "令和7年版環境白書の土壌汚染の推移は、2014年度から2023年度に半減したという記述と合わない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全国的な傾向と、沈下が続く一部の地域の状況を合わせて押さえます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "土壌汚染が判明した事例では，ふっ素，鉛，ひ素等による汚染が多い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "土壌汚染の超過事例件数は，この10 年間（2014 ～2023）で半減している。",
+      "error_span": "土壌汚染の超過事例件数は，この10 年間（2014 ～2023）で半減している。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2023（令和5 ）年度までに地盤沈下が認められている地域は，39 都道府県64地域となっている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "東京都区部，大阪市，名古屋市等では，長期的には地盤沈下は沈静化の傾向をたどっている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "消融雪地下水採取地，水溶性天然ガス溶存地下水採取地など，一部地域では依然として地盤沈下が発生している。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ~",
+      "meaning": "数値範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の解説の根拠資料",
+      "source": "https://www.env.go.jp/policy/hakusyo/r07/index.html"
+    }
+  ]
+}

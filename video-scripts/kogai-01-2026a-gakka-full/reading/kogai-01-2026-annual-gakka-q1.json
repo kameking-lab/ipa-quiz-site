@@ -1,0 +1,233 @@
+{
+  "question_id": "kogai-01-2026-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_01_1.pdf#page=3",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "環境基本法第4 条に規定する環境の保全に関する記述中，下線を付した箇所のうち，誤っているものはどれか。環境の保全は，社会経済活動その他の活動による環境への負荷をできる限り低減することその他の環境の保全に関する行動が官民の公平な役割分担の下に自主的かつ積極的に行われるようになることによって，健全で恵み豊かな環境を維持しつつ，環境への負荷の少ない健全な経済の発展を図りながら持続的に発展することができる社会が構築されることを旨とし，及び科学的知見の充実の下に環境の保全上の支障が未然に防がれることを旨として，行われなければならない。",
+    "conditions": [
+      "関係法令及び JIS に関しては、特に断りがない限り、令和8年4月1日現在施行されているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "社会経済活動その他の活動"
+      },
+      {
+        "label_official": "2",
+        "text": "官民の公平な役割分担"
+      },
+      {
+        "label_official": "3",
+        "text": "自主的かつ積極的に"
+      },
+      {
+        "label_official": "4",
+        "text": "健全な経済の発展"
+      },
+      {
+        "label_official": "5",
+        "text": "未然に防がれること"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "環境基本法第4条の環境保全について、誤っている箇所を一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。環境保全の基本理念。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "関係法令及びジスに関しては、特に断りがない限り、令和8年4月1日現在施行されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境基本法第4条に規定する環境の保全に関する記述中、番号の付いた箇所のうち、誤っているものはどれか。環境の保全は、社会経済活動その他の活動による環境への負荷をできる限り低減することその他の環境の保全に関する行動が官民の公平な役割分担の下に自主的かつ積極的に行われるようになることによって、健全で恵み豊かな環境を維持しつつ、環境への負荷の少ない健全な経済の発展を図りながら持続的に発展することができる社会が構築されることを旨とし、及び科学的知見の充実の下に環境の保全上の支障が未然に防がれることを旨として、行われなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。社会経済活動その他の活動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。官民の公平な役割分担。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自主的かつ積極的に。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。健全な経済の発展。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。未然に防がれること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境基本法第4条の環境保全について、誤っている箇所を一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。官民の公平な役割分担という箇所です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "環境基本法第4条は、社会経済活動などによる環境への負荷をできる限り低減するために、すべての者が公平に役割を分担することを掲げています。役割分担の主体を官民とした2番が法文と異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "環境保全は、すべての者の公平な役割分担の下で進めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "社会経済活動その他の活動",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "官民の公平な役割分担",
+      "error_span": "官民の公平な役割分担",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "自主的かつ積極的に",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "健全な経済の発展",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "未然に防がれること",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "ジス",
+      "reading": "ジス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の解説の根拠資料",
+      "source": "https://laws.e-gov.go.jp/law/405AC0000000091"
+    }
+  ]
+}
