@@ -1,0 +1,359 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q250",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915530.pdf#page=6",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この患者の治療における薬剤師の対応として、誤っているのはどれか。1つ選べ。",
+    "conditions": [
+      "問250−251　64 歳女性。8 年前に朝の手指のこわばり、多関節痛が出現し、近医にて関節リウマチと診断された。メトトレキサート（6 mg/週）でコントロールされていたが、1ヶ月前より関節症状が悪化したため入院した。入院時検査では、腫脹関節10ヶ所、圧痛関節6ヶ所、赤血球沈降速度112 mm/h、CRP 8.5 mg/dL であったことから疾患活動性が高いと判断され、インフリキシマブ（3 mg/kg）を併用することになった。なお、体温37.2 ℃、血圧94/58 mmHg、脈拍数80拍/分、ALT 80 IU/L、AST 88 IU/L であった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "入院時検査で軽度肝機能障害が認められるので、ホリナートカルシウム錠の投与を医師に提案した。"
+      },
+      {
+        "label_official": "2",
+        "text": "この患者のB 型肝炎ウイルス感染の有無を確認した。"
+      },
+      {
+        "label_official": "3",
+        "text": "この患者の結核の既往の有無を確認した。"
+      },
+      {
+        "label_official": "4",
+        "text": "インフリキシマブ投与によりinfusion reaction が認められた場合は、メトトレキサートの増量が必要と医師に情報提供した。"
+      },
+      {
+        "label_official": "5",
+        "text": "咳や喉の痛み等風邪の症状が出た場合は、すぐに医師、看護師、薬剤師等に連絡するように患者に伝えた。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "治療について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q250.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問250。治療。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q250.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問250、マイナス、251 64 歳女性。8 年前に朝の手指のこわばり、多関節痛が出現し、近医にて関節リウマチと診断された。メトトレキサート、丸括弧開き、6 ミリグラム、スラッシュ、週、丸括弧閉じ、でコントロールされていたが、1ヶ月前より関節症状が悪化したため入院した。入院時検査では、腫脹関節10ヶ所、圧痛関節6ヶ所、赤血球沈降速度112 ミリメートル毎時間、シー アール ピー 8.5 ミリグラム毎デシリットルであったことから疾患活動性が高いと判断され、インフリキシマブ、丸括弧開き、3 ミリグラム毎キログラム、丸括弧閉じ、を併用することになった。なお、体温37.2 摂氏度、血圧58分の94 mmHg、脈拍数80拍、スラッシュ、分、エー エル ティー 80 アイ ユー、スラッシュ、エル、エー エス ティー 88 アイ ユー、スラッシュ、エル であった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q250.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者の治療における薬剤師の対応として、誤っているのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q250.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。入院時検査で軽度肝機能障害が認められるので、ホリナートカルシウム錠の投与を医師に提案した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q250.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。この患者のビー 型肝炎ウイルス感染の有無を確認した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q250.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。この患者の結核の既往の有無を確認した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q250.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。インフリキシマブ投与によりinfusion reaction が認められた場合は、メトトレキサートの増量が必要と医師に情報提供した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q250.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。咳や喉の痛み等風邪の症状が出た場合は、すぐに医師、看護師、薬剤師等に連絡するように患者に伝えた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q250.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "治療について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q250.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、インフリキシマブ投与によりinfusion reaction が認められた場合は、メトトレキサートの増量が必要と医師に情報提供したです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q250.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、インフリキシマブ投与によりinfusion reaction が認められた場合は、メトトレキサートの増量が必要と医師に情報提供した。投与中の反応には投与中断や症状に応じた対応が必要で、メトトレキサート増量は反応への処置にならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q250.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、入院時検査で軽度肝機能障害が認められるので、ホリナートカルシウム錠の投与を医師に提案した。メトトレキサート使用下で肝機能異常が出ており、葉酸作用を補う薬剤の適否を主治医と検討する提案は成り立つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q250.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、この患者のビー 型肝炎ウイルス感染の有無を確認した。ティー エヌ エフ阻害治療ではビー型肝炎再活性化に備え、治療前に感染歴を確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q250.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、この患者の結核の既往の有無を確認した。結核の再活性化に注意するため、既往や事前検査を確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q250.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、咳や喉の痛み等風邪の症状が出た場合は、すぐに医師、看護師、薬剤師等に連絡するように患者に伝えた。免疫抑制下では感染の初期症状にも注意し、咳や咽頭痛を医療者へ早めに伝えるよう説明します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q250.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インフリキシマブの投与時反応が疑われたら、点滴を中断して反応の程度を確認します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "入院時検査で軽度肝機能障害が認められるので、ホリナートカルシウム錠の投与を医師に提案した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "この患者のB 型肝炎ウイルス感染の有無を確認した",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "この患者の結核の既往の有無を確認した",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "インフリキシマブ投与によりinfusion reaction が認められた場合は、メトトレキサートの増量が必要と医師に情報提供した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "咳や喉の痛み等風邪の症状が出た場合は、すぐに医師、看護師、薬剤師等に連絡するように患者に伝えた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q250.c11",
+        "q250.c12",
+        "q250.c13"
+      ],
+      "kind": "compare",
+      "title": "治療",
+      "rows": [
+        [
+          "4番 インフリキシマブ投与によりinfusion",
+          "投与中の反応には投与中断や症状に応じた対応が必要で、メトトレキサート増量は反応への処置にならない"
+        ],
+        [
+          "1番 入院時検査で軽度肝機能障害が認められるので",
+          "メトトレキサート使用下で肝機能異常が出ており、葉酸作用を補う薬剤の適否を主治医と検討する提案は成り立つ"
+        ],
+        [
+          "2番 この患者のB 型肝炎ウイルス感染の有無を確",
+          "TNF阻害治療ではB型肝炎再活性化に備え、治療前に感染歴を確認する"
+        ]
+      ],
+      "active": {
+        "q250.c11": 0,
+        "q250.c12": 1,
+        "q250.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "mm/h",
+      "meaning": "単位",
+      "reading": "ミリメートル毎時間"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mg/kg",
+      "meaning": "単位",
+      "reading": "ミリグラム毎キログラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "94/58",
+      "meaning": "分数",
+      "reading": "58分の94"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    }
+  ]
+}

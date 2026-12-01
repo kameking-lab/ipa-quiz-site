@@ -1,0 +1,374 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q231",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915529.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "問231（衛生）\nこの男性に対して行われた特定健康診査における階層化として、正しいのはどれか。1つ選べ。",
+    "conditions": [
+      "問230−231　43 歳男性。身長170 cm、体重85 kg、喫煙歴なし。運動不足であり、食事\nについては特に気にせず、油ものを好んでいた。今回、妻と一緒に近隣で開催の健\n康フェアに行き、健康相談コーナーで薬剤師に今後必要な生活習慣について相談し\nた。その際、勤務先で実施した特定健康診査結果を持参していた。なお、これまで\nに健診で生活習慣の改善を指摘されていたが受診歴はなく、現在も服用薬はない。\n\n（検査結果）\n腹囲95 cm、血圧142/87 mmHg、HDL–C 38 mg/dL、\n中性脂肪160 mg/dL、空腹時血糖93 mg/dL、HbA1c 5.2％（NGSP 値）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腹囲 基準値以上 → 1つ該当 → 積極的支援"
+      },
+      {
+        "label_official": "2",
+        "text": "腹囲 基準値以下、BMI ≥ 25 kg/m² → 3つ該当 → 積極的支援"
+      },
+      {
+        "label_official": "3",
+        "text": "腹囲 基準値以上 → 2つ該当 → 積極的支援"
+      },
+      {
+        "label_official": "4",
+        "text": "腹囲 基準値以下、BMI ≥ 25 kg/m² → 2つ該当 → 動機付け支援"
+      },
+      {
+        "label_official": "5",
+        "text": "腹囲 基準値以上 → 2つ該当 → 動機付け支援"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "衛生について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q231.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問231。衛生。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q231.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問230、マイナス、231 43 歳男性。身長170 センチメートル、体重85 キログラム、喫煙歴なし。運動不足であり、食事については特に気にせず、油ものを好んでいた。今回、妻と一緒に近隣で開催の健康フェアに行き、健康相談コーナーで薬剤師に今後必要な生活習慣について相談した。その際、勤務先で実施した特定健康診査結果を持参していた。なお、これまでに健診で生活習慣の改善を指摘されていたが受診歴はなく、現在も服用薬はない。丸括弧開き、検査結果、丸括弧閉じ、腹囲95 センチメートル、血圧87分の142 mmHg、エイチ ディー エルからシー 38 ミリグラム毎デシリットル、中性脂肪160 ミリグラム毎デシリットル、空腹時血糖93 ミリグラム毎デシリットル、HbA1c 5.2、パーセント、丸括弧開き、エヌ ジー エス ピー 値、丸括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q231.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問231、衛生、この男性に対して行われた特定健康診査における階層化として、正しいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q231.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腹囲 基準値以上、から、へ、1つ該当、から、へ、積極的支援。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q231.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腹囲 基準値以下、ビー エム アイ、以上、25 キログラム毎平方メートル、から、へ、3つ該当、から、へ、積極的支援。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q231.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。腹囲 基準値以上、から、へ、2つ該当、から、へ、積極的支援。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q231.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。腹囲 基準値以下、ビー エム アイ、以上、25 キログラム毎平方メートル、から、へ、2つ該当、から、へ、動機付け支援。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q231.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。腹囲 基準値以上、から、へ、2つ該当、から、へ、動機付け支援。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q231.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "衛生について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q231.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、腹囲 基準値以上、から、へ、2つ該当、から、へ、積極的支援です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q231.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、腹囲 基準値以上、から、へ、2つ該当、から、へ、積極的支援。腹囲が基準値以上で追加リスクが2つあり、年齢を踏まえると積極的支援になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q231.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、腹囲 基準値以上、から、へ、1つ該当、から、へ、積極的支援。血圧と脂質の2項目が該当するので、追加リスクは1つではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q231.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、腹囲 基準値以下、ビー エム アイ、以上、25 キログラム毎平方メートル、から、へ、3つ該当、から、へ、積極的支援。腹囲は基準値を超えており、ビー エム アイから分ける枝には入らない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q231.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、腹囲 基準値以下、ビー エム アイ、以上、25 キログラム毎平方メートル、から、へ、2つ該当、から、へ、動機付け支援。腹囲は基準値以上であり、この枝分かれには当てはまらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q231.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、腹囲 基準値以上、から、へ、2つ該当、から、へ、動機付け支援。この症例では追加リスク2つが積極的支援に当たります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q231.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腹囲95 センチメートルは男性の基準値以上。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲 基準値以上 → 1つ該当 → 積極的支援",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲 基準値以下、BMI ≥ 25 kg/m² → 3つ該当 → 積極的支援",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "腹囲 基準値以上 → 2つ該当 → 積極的支援",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲 基準値以下、BMI ≥ 25 kg/m² → 2つ該当 → 動機付け支援",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲 基準値以上 → 2つ該当 → 動機付け支援",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q231.c11",
+        "q231.c12",
+        "q231.c13"
+      ],
+      "kind": "compare",
+      "title": "衛生",
+      "rows": [
+        [
+          "3番 腹囲 基準値以上 → 2つ該当 → 積極的",
+          "腹囲が基準値以上で追加リスクが2つあり、年齢を踏まえると積極的支援になる"
+        ],
+        [
+          "1番 腹囲 基準値以上 → 1つ該当 → 積極的",
+          "血圧と脂質の2項目が該当するので、追加リスクは1つではない"
+        ],
+        [
+          "2番 腹囲 基準値以下",
+          "腹囲は基準値を超えており、BMIから分ける枝には入らない"
+        ]
+      ],
+      "active": {
+        "q231.c11": 0,
+        "q231.c12": 1,
+        "q231.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "142/87",
+      "meaning": "分数",
+      "reading": "87分の142"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・表記の記号",
+      "reading": "から、へ"
+    },
+    {
+      "literal": "kg/m²",
+      "meaning": "単位",
+      "reading": "キログラム毎平方メートル"
+    },
+    {
+      "literal": "≥",
+      "meaning": "演算・表記の記号",
+      "reading": "以上"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/000915529.pdf#page=36"
+    },
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/10900000/001081570.pdf"
+    }
+  ]
+}

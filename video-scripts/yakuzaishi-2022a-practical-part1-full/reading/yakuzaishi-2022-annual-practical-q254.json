@@ -1,0 +1,344 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q254",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915530.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "薬剤師のこの患者への説明として、適切なのはどれか。2つ選べ。",
+    "conditions": [
+      "問254−255　45 歳男性。体重45 kg。10 年前に全結腸型潰瘍性大腸炎と診断され、寛解・再燃を繰り返した後、メサラジン1,500 mg/日、アザチオプリン50 mg/日で寛解維持されていた。2ヶ月前より大腸炎が再燃し、上の処方で効果不十分であったため、以下の処方にて寛解導入することになった。\n（処方1 ）\nタクロリムスカプセル1 mg　1回1 カプセル（1日2 カプセル）1日2回　朝夕食後　3日分\n（処方2 ）\nアダリムマブ（遺伝子組換え）皮下注80 mg ペン0.8 mL　1回160 mg2本（1回分）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "処方1 の薬剤は血中濃度を測定しながら服用カプセル数を調節します。"
+      },
+      {
+        "label_official": "2",
+        "text": "処方1 の薬剤は腎障害が起こりやすいので、尿量の減少などがあれば薬剤師に相談してください。"
+      },
+      {
+        "label_official": "3",
+        "text": "処方1 の薬剤は低血糖になりやすいので、異常な空腹感や冷や汗、動悸があるときはすぐに糖分を摂取してください。"
+      },
+      {
+        "label_official": "4",
+        "text": "処方2 の薬剤は今回のみの使用で終了します。"
+      },
+      {
+        "label_official": "5",
+        "text": "処方2 の薬剤の使用直後に、まれにふらつきや息苦しさを感じることがありますが、しばらく安静にすると自然に治まります。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "2"
+    ]
+  },
+  "ask": {
+    "text": "実務について、適切なものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q254.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問254。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q254.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問254、マイナス、255 45 歳男性。体重45 キログラム。10 年前に全結腸型潰瘍性大腸炎と診断され、寛解・再燃を繰り返した後、メサラジン1500 ミリグラム、スラッシュ、日、アザチオプリン50 ミリグラム、スラッシュ、日で寛解維持されていた。2ヶ月前より大腸炎が再燃し、上の処方で効果不十分であったため、以下の処方にて寛解導入することになった。丸括弧開き、処方1、丸括弧閉じ、タクロリムスカプセル1 ミリグラム 1回1 カプセル、丸括弧開き、1日2 カプセル、丸括弧閉じ、1日2回 朝夕食後 3日分、丸括弧開き、処方2、丸括弧閉じ、アダリムマブ、丸括弧開き、遺伝子組換え、丸括弧閉じ、皮下注80 ミリグラム ペン0.8 ミリリットル 1回160 ミリグラム 2本、丸括弧開き、1回分、丸括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q254.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師のこの患者への説明として、適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q254.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。処方1 の薬剤は血中濃度を測定しながら服用カプセル数を調節します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q254.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。処方1 の薬剤は腎障害が起こりやすいので、尿量の減少などがあれば薬剤師に相談してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q254.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。処方1 の薬剤は低血糖になりやすいので、異常な空腹感や冷や汗、動悸があるときはすぐに糖分を摂取してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q254.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。処方2 の薬剤は今回のみの使用で終了します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q254.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。処方2 の薬剤の使用直後に、まれにふらつきや息苦しさを感じることがありますが、しばらく安静にすると自然に治まります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q254.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実務について、適切なものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q254.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、処方1 の薬剤は血中濃度を測定しながら服用カプセル数を調節します。2番、処方1 の薬剤は腎障害が起こりやすいので、尿量の減少などがあれば薬剤師に相談してくださいです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q254.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、処方1 の薬剤は血中濃度を測定しながら服用カプセル数を調節します。タクロリムスは血中濃度を測り、効果と副作用の両方を見ながら用量を調節します。腎障害にも注意し、尿量の減少など腎機能悪化の手掛かりがあれば相談するよう伝える。寛解導入に用いるタクロリムスは治療薬物モニタリングの対象になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q254.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、処方1 の薬剤は腎障害が起こりやすいので、尿量の減少などがあれば薬剤師に相談してください。尿量減少は腎障害の手掛かりとなり、相談を促す説明は適切。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q254.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、処方1 の薬剤は低血糖になりやすいので、異常な空腹感や冷や汗、動悸があるときはすぐに糖分を摂取してください。この問題で優先するのは腎障害。タクロリムスの糖代謝への影響としては高血糖にも注意します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q254.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、処方2 の薬剤は今回のみの使用で終了します。アダリムマブの寛解導入は初回だけで終わる投与法ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q254.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、処方2 の薬剤の使用直後に、まれにふらつきや息苦しさを感じることがありますが、しばらく安静にすると自然に治まります。投与直後の呼吸困難やふらつきは重い過敏反応の可能性があり、安静だけで済ませる説明は危険。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q254.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腎障害にも注意し、尿量の減少など腎機能悪化の手掛かりがあれば相談するよう伝える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "処方1 の薬剤は血中濃度を測定しながら服用カプセル数を調節します",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "処方1 の薬剤は腎障害が起こりやすいので、尿量の減少などがあれば薬剤師に相談してください",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "処方1 の薬剤は低血糖になりやすいので、異常な空腹感や冷や汗、動悸があるときはすぐに糖分を摂取してください",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "処方2 の薬剤は今回のみの使用で終了します",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "処方2 の薬剤の使用直後に、まれにふらつきや息苦しさを感じることがありますが、しばらく安静にすると自然に治まります",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q254.c11",
+        "q254.c12"
+      ],
+      "kind": "table",
+      "title": "実務",
+      "rows": [
+        [
+          "1番",
+          "タクロリムスは血中濃度を測り、効果と副作用の両方を見ながら用量を調節する"
+        ],
+        [
+          "2番",
+          "尿量減少は腎障害の手掛かりとなり、相談を促す説明は適切"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/000915530.pdf#page=10"
+    }
+  ]
+}

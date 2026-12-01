@@ -1,0 +1,394 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q267",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915530.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この患者に対して、第1週目（1 コース目）のメトトレキサートを6時間単独静脈内投与することになった。医療チーム内で薬剤師が確認する事項として、適切でないのはどれか。1つ選べ。",
+    "conditions": [
+      "問266−267　17 歳男性。病的骨折を起こして精査の中で左脛骨骨肉腫と診断された。左膝関節離断術の後、翌月からメトトレキサート12 g/m²/日、ドキソルビシン30 mg/m²/日、シスプラチン120 mg/m²/日による術後化学療法が開始された（全投与期間16週間、9 コースから成るMAP 法）。入院時の検査値、持参した一般用医薬品は以下のとおりであった。\n（入院時の検査値）\n白血球数5,300/µL、好中球数3,000/µL、Hb 12.1 g/dL、血小板数251×10³/µL、AST 21 IU/L、ALT 22 IU/L、血清クレアチニン値0.82 mg/dL、eGFR 107 mL/min/1.73 m²\n（入院時に持参した一般用医薬品）\nファモチジン錠、ロキソプロフェン錠、ポビドンヨードうがい薬、酸化マグネシウム錠"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "メトトレキサート初回投与翌日より葉酸錠の内服を開始すること"
+      },
+      {
+        "label_official": "2",
+        "text": "メトトレキサート初回投与終了後よりホリナートカルシウム注を静注すること"
+      },
+      {
+        "label_official": "3",
+        "text": "メトトレキサート投与前日よりアセタゾラミド錠を内服していること"
+      },
+      {
+        "label_official": "4",
+        "text": "メトトレキサート投与翌日より24時間おきに3日間治療薬物モニタリング（TDM）を実施すること"
+      },
+      {
+        "label_official": "5",
+        "text": "メトトレキサート投与前日より持参したロキソプロフェン錠を使用中止すること"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "日による術後化学療法について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q267.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問267。日による術後化学療法。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問266、マイナス、267 17 歳男性。病的骨折を起こして精査の中で左脛骨骨肉腫と診断された。左膝関節離断術の後、翌月からメトトレキサート12 グラム毎平方メートル、スラッシュ、日、ドキソルビシン30 ミリグラム毎平方メートル、スラッシュ、日、シスプラチン120 ミリグラム毎平方メートル、スラッシュ、日による術後化学療法が開始された、丸括弧開き、全投与期間16週間、9 コースから成るエム エー ピー 法、丸括弧閉じ。入院時の検査値、持参した一般用医薬品は以下のとおりであった。丸括弧開き、入院時の検査値、丸括弧閉じ、白血球数5300、スラッシュ、ミュー、エル、好中球数3000、スラッシュ、ミュー、エル、Hb 12.1 グラム毎デシリットル、血小板数251、かける、10の3乗、スラッシュ、ミュー、エル、エー エス ティー 21 アイ ユー、スラッシュ、エル、エー エル ティー 22 アイ ユー、スラッシュ、エル、血清クレアチニン値0.82 ミリグラム毎デシリットル、eGFR 107 ミリリットル毎分、スラッシュ、1.73 平方メートル、丸括弧開き、入院時に持参した一般用医薬品、丸括弧閉じ、ファモチジン錠、ロキソプロフェン錠、ポビドンヨードうがい薬、酸化マグネシウム錠。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者に対して、第1週目、1 コース目、のメトトレキサートを6時間単独静脈内投与することになった。医療チーム内で薬剤師が確認する事項として、適切でないのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。メトトレキサート初回投与翌日より葉酸錠の内服を開始すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q267.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。メトトレキサート初回投与終了後よりホリナートカルシウム注を静注すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q267.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。メトトレキサート投与前日よりアセタゾラミド錠を内服していること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q267.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。メトトレキサート投与翌日より24時間おきに3日間治療薬物モニタリング、ティー ディー エム、を実施すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q267.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。メトトレキサート投与前日より持参したロキソプロフェン錠を使用中止すること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q267.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日による術後化学療法について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、メトトレキサート初回投与翌日より葉酸錠の内服を開始することです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q267.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "酸化とは、物質が電子を失う変化です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "還元とは、物質が電子を受け取る変化です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q267.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、メトトレキサート初回投与翌日より葉酸錠の内服を開始すること。大量メトトレキサート療法の救援には還元型葉酸のホリナートを使います。普通の葉酸錠では阻害された葉酸代謝を同じように迂回できません。実際の救援開始時刻はレジメンで確認します。葉酸錠をホリナート救援の代わりに開始するのは適切でない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q267.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、メトトレキサート初回投与終了後よりホリナートカルシウム注を静注すること。投与後にホリナートによる救援を行います。開始時刻は投与終了時刻とレジメンの指定を区別して確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q267.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、メトトレキサート投与前日よりアセタゾラミド錠を内服していること。アセタゾラミドによる尿のアルカリ化は、酸性尿での薬物の析出による腎障害を防ぐ目的。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q267.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、メトトレキサート投与翌日より24時間おきに3日間治療薬物モニタリング、ティー ディー エム、を実施すること。高用量投与後は血中メトトレキサート濃度を経時的に確認し、排泄遅延や救援の必要性を評価します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q267.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、メトトレキサート投与前日より持参したロキソプロフェン錠を使用中止すること。ロキソプロフェンはメトトレキサートの排泄を妨げうるため、開始前の休薬を確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q267.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "普通の葉酸錠では阻害された葉酸代謝を同じように迂回できません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "メトトレキサート初回投与翌日より葉酸錠の内服を開始すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "メトトレキサート初回投与終了後よりホリナートカルシウム注を静注すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "メトトレキサート投与前日よりアセタゾラミド錠を内服していること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "メトトレキサート投与翌日より24時間おきに3日間治療薬物モニタリング（TDM）を実施すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "メトトレキサート投与前日より持参したロキソプロフェン錠を使用中止すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q267.c11",
+        "q267.c12"
+      ],
+      "kind": "term_list",
+      "title": "日による術後化学療法",
+      "rows": [
+        [
+          "酸化",
+          "物質が電子を失う変化"
+        ],
+        [
+          "還元",
+          "物質が電子を受け取る変化"
+        ]
+      ],
+      "active": {
+        "q267.c11": 0,
+        "q267.c12": 1
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g/m²",
+      "meaning": "単位",
+      "reading": "グラム毎平方メートル"
+    },
+    {
+      "literal": "mg/m²",
+      "meaning": "単位",
+      "reading": "ミリグラム毎平方メートル"
+    },
+    {
+      "literal": "g/dL",
+      "meaning": "単位",
+      "reading": "グラム毎デシリットル"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mL/min",
+      "meaning": "単位",
+      "reading": "ミリリットル毎分"
+    },
+    {
+      "literal": "m²",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "³",
+      "meaning": "上付き文字",
+      "reading": "3"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "μ",
+      "meaning": "演算・表記の記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・表記の記号",
+      "reading": "かける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/000915530.pdf#page=22"
+    }
+  ]
+}

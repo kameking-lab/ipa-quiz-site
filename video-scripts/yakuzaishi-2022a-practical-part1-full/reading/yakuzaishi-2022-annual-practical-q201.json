@@ -1,0 +1,385 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q201",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915529.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "問201（物理・化学・生物）\n前問の抗菌剤投与により、症状が改善し、SpO₂ が94％から97％になった。このSpO₂ の測定には、パルスオキシメータが用いられている。パルスオキシメータによるSpO₂ の測定及びその値に関する記述のうち、誤っているのはどれか。1つ選べ。",
+    "conditions": [
+      "問200−201　68 歳女性。痰を伴う咳、発熱、悪寒、息苦しさ、倦怠感を訴え、かかりつ\nけ医を受診した。\n\n（身体所見）\n体温38.5 ℃、経皮的動脈血酸素飽和度（SpO₂）94％、心音 異常なし、\n呼吸音 左肺前胸部に水泡音、胸部X 線 肺浸潤影あり\n\n（検査所見）\n白血球数16,000/μL、CRP 4.8 mg/dL\n\n副作用歴 ペニシリン系抗生物質により発疹\n\n以上の情報から、市中肺炎と診断された。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "パルスオキシメータによるSpO₂ の測定には赤色光と赤外光が用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "酸素と結合したヘモグロビン（HbO₂）と、酸素と結合していないヘモグロビン（Hb）の濃度は、どちらも測定時に用いられる2 つの波長における吸光度より求められる。"
+      },
+      {
+        "label_official": "3",
+        "text": "SpO₂（％）は、［HbO₂］／（［Hb］＋［HbO₂］）× 100で定義される。"
+      },
+      {
+        "label_official": "4",
+        "text": "原理的に親指、人差し指、小指で測定したSpO₂ 値に違いはない。"
+      },
+      {
+        "label_official": "5",
+        "text": "この患者の動脈血酸素分圧（PaO₂）は、抗菌剤投与によって1.03 倍（= 97/94）になった。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "物理・化学・生物について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q201.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問201。物理・化学・生物。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q201.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問200、マイナス、201 68 歳女性。痰を伴う咳、発熱、悪寒、息苦しさ、倦怠感を訴え、かかりつけ医を受診した。丸括弧開き、身体所見、丸括弧閉じ、体温38.5 摂氏度、経皮的動脈血酸素飽和度、丸括弧開き、SpO下付き2、丸括弧閉じ、94、パーセント、心音 異常なし、呼吸音 左肺前胸部に水泡音、胸部エックス 線 肺浸潤影あり。丸括弧開き、検査所見、丸括弧閉じ、白血球数16000、スラッシュ、ミュー、エル、シー アール ピー 4.8 ミリグラム毎デシリットル。副作用歴 ペニシリン系抗生物質により発疹。以上の情報から、市中肺炎と診断された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q201.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問201、丸括弧開き、物理・化学・生物、丸括弧閉じ、前問の抗菌剤投与により、症状が改善し、SpO下付き2 が94、パーセント、から97、パーセント、になった。このSpO下付き2 の測定には、パルスオキシメータが用いられている。パルスオキシメータによるSpO下付き2 の測定及びその値に関する記述のうち、誤っているのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q201.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。パルスオキシメータによるSpO下付き2 の測定には赤色光と赤外光が用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q201.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。酸素と結合したヘモグロビン、丸括弧開き、HbO下付き2、丸括弧閉じ、と、酸素と結合していないヘモグロビン、丸括弧開き、Hb、丸括弧閉じ、の濃度は、どちらも測定時に用いられる2 つの波長における吸光度より求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q201.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。SpO下付き2、丸括弧開き、パーセント、丸括弧閉じ、は、角括弧開き、HbO下付き2、角括弧閉じ、スラッシュ、丸括弧開き、角括弧開き、Hb、角括弧閉じ、プラス、角括弧開き、HbO下付き2、角括弧閉じ、丸括弧閉じ、かける、100で定義される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q201.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原理的に親指、人差し指、小指で測定したSpO下付き2 値に違いはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q201.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。この患者の動脈血酸素分圧、丸括弧開き、PaO下付き2、丸括弧閉じ、は、抗菌剤投与によって1.03 倍、丸括弧開き、イコール、94分の97、丸括弧閉じ、になった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q201.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "物理・化学・生物について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q201.c10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番、この患者の動脈血酸素分圧、丸括弧開き、PaO下付き2、丸括弧閉じ、は、抗菌剤投与によって1.03 倍、丸括弧開き、イコール、94分の97、丸括弧閉じ、になったです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q201.c11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、この患者の動脈血酸素分圧、丸括弧開き、PaO下付き2、丸括弧閉じ、は、抗菌剤投与によって1.03 倍、丸括弧開き、イコール、94分の97、丸括弧閉じ、になった。SpO下付き2は酸素と結合しているヘモグロビンの割合で、PaO下付き2は血中に溶けた酸素の分圧です。両者の関係は酸素解離曲線で表され、飽和度の比をそのまま分圧の比にはできません。97、割る、94で求まるのは飽和度同士の比で、PaO下付き2の増加比ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q201.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、パルスオキシメータによるSpO下付き2 の測定には赤色光と赤外光が用いられる。赤色光と赤外光で、酸素化・脱酸素化ヘモグロビンの吸光の違いを利用します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q201.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、酸素と結合したヘモグロビン、丸括弧開き、HbO下付き2、丸括弧閉じ、と、酸素と結合していないヘモグロビン、丸括弧開き、Hb、丸括弧閉じ、の濃度は、どちらも測定時に用いられる2 つの波長における吸光度より求められる。2波長での吸光の差から、両形態の寄与を見分ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q201.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、SpO下付き2、丸括弧開き、パーセント、丸括弧閉じ、は、角括弧開き、HbO下付き2、角括弧閉じ、スラッシュ、丸括弧開き、角括弧開き、Hb、角括弧閉じ、プラス、角括弧開き、HbO下付き2、角括弧閉じ、丸括弧閉じ、かける、100で定義される。分子が酸素化ヘモグロビン、分母が2形態のヘモグロビンの合計になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q201.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、原理的に親指、人差し指、小指で測定したSpO下付き2 値に違いはない。同じ動脈血の飽和度を推定する原理なので、指によって別の指標になるわけではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q201.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両者の関係は酸素解離曲線で表され、飽和度の比をそのまま分圧の比にはできません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "パルスオキシメータによるSpO₂ の測定には赤色光と赤外光が用いられる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "酸素と結合したヘモグロビン（HbO₂）と、酸素と結合していないヘモグロビン（Hb）の濃度は、どちらも測定時に用いられる2 つの波長における吸光度より求められる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "SpO₂（％）は、［HbO₂］／（［Hb］＋［HbO₂］）× 100で定義される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "原理的に親指、人差し指、小指で測定したSpO₂ 値に違いはない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "この患者の動脈血酸素分圧（PaO₂）は、抗菌剤投与によって1.03 倍（= 97/94）になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q201.c11",
+        "q201.c12",
+        "q201.c13"
+      ],
+      "kind": "compare",
+      "title": "物理・化学・生物",
+      "rows": [
+        [
+          "5番 この患者の動脈血酸素分圧(PaO₂)は",
+          "SpO₂は酸素と結合しているヘモグロビンの割合で、PaO₂は血中に溶けた酸素の分圧である"
+        ],
+        [
+          "1番 パルスオキシメータによるSpO₂ の測定に",
+          "赤色光と赤外光で、酸素化・脱酸素化ヘモグロビンの吸光の違いを利用する"
+        ],
+        [
+          "2番 酸素と結合したヘモグロビン(HbO₂)と",
+          "2波長での吸光の差から、両形態の寄与を見分ける"
+        ]
+      ],
+      "active": {
+        "q201.c11": 0,
+        "q201.c12": 1,
+        "q201.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "₂",
+      "meaning": "下付き文字",
+      "reading": "2"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "μ",
+      "meaning": "演算・表記の記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・表記の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "97/94",
+      "meaning": "分数",
+      "reading": "94分の97"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・表記の記号",
+      "reading": "割る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.mhlw.go.jp/content/000915529.pdf#page=6"
+    }
+  ]
+}

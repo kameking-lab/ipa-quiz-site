@@ -1,0 +1,319 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q309",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915531.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この女性は当該医薬品の購入を希望した。販売時の薬剤師の対応として、正しいのはどれか。2つ選べ。",
+    "conditions": [
+      "問308–309の共通症例\n\n30 歳女性。「この季節になると、くしゃみが出て、鼻が詰まってつらい」との訴えがあり、仕事や家事などで忙しいため、市販薬で対処したいと、薬局に相談に来た。そこで、薬剤師は要指導医薬品のフルチカゾンプロピオン酸エステル点鼻薬を勧めた。\n\n問309（法規・制度・倫理）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "女性に情報提供及び指導を行い、その内容を理解したこと、質問がないことを確認した。"
+      },
+      {
+        "label_official": "2",
+        "text": "母親も同様の症状があるが、仕事で忙しく来局できないとのことだったため、母親の分も販売した。"
+      },
+      {
+        "label_official": "3",
+        "text": "この医薬品は、インターネットでも購入可能であると説明した。"
+      },
+      {
+        "label_official": "4",
+        "text": "仕事が忙しく何回も購入することが面倒とのことだったので、10 箱をまとめて販売した。"
+      },
+      {
+        "label_official": "5",
+        "text": "販売した薬剤師の氏名、薬局の名称、連絡先を女性に伝えた。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "購入について、正しいものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q309.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問309。購入。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q309.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問308から309の共通症例。30 歳女性。この季節になると、くしゃみが出て、鼻が詰まってつらいとの訴えがあり、仕事や家事などで忙しいため、市販薬で対処したいと、薬局に相談に来た。そこで、薬剤師は要指導医薬品のフルチカゾンプロピオン酸エステル点鼻薬を勧めた。問309、法規・制度・倫理。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q309.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この女性は当該医薬品の購入を希望した。販売時の薬剤師の対応として、正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q309.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。女性に情報提供及び指導を行い、その内容を理解したこと、質問がないことを確認した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q309.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。母親も同様の症状があるが、仕事で忙しく来局できないとのことだったため、母親の分も販売した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q309.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。この医薬品は、インターネットでも購入可能であると説明した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q309.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仕事が忙しく何回も購入することが面倒とのことだったので、10 箱をまとめて販売した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q309.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。販売した薬剤師の氏名、薬局の名称、連絡先を女性に伝えた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q309.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "購入について、正しいものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q309.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、女性に情報提供及び指導を行い、その内容を理解したこと、質問がないことを確認した。5番、販売した薬剤師の氏名、薬局の名称、連絡先を女性に伝えたです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q309.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "要指導医薬品とは、買うときに薬剤師の説明や指導が必要な種類の薬です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q309.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、女性に情報提供及び指導を行い、その内容を理解したこと、質問がないことを確認した。出題時の要指導医薬品の取扱いを問う。情報提供と指導を行い、理解の確認と問い合わせ先の伝達まで行います。情報提供と指導の後、本人の理解と質問の有無を確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q309.c13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、販売した薬剤師の氏名、薬局の名称、連絡先を女性に伝えた。販売した薬剤師の氏名、薬局名、連絡先を伝える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q309.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、母親も同様の症状があるが、仕事で忙しく来局できないとのことだったため、母親の分も販売した。使用者本人への情報提供と確認が前提であり、母親の分まで販売する例は適切でない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q309.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、この医薬品は、インターネットでも購入可能であると説明した。出題時の制度では、要指導医薬品のインターネット販売は認められていなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q309.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、仕事が忙しく何回も購入することが面倒とのことだったので、10 箱をまとめて販売した。適正な使用に必要な数量を確認して販売します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q309.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "情報提供と指導を行い、理解の確認と問い合わせ先の伝達まで行います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "女性に情報提供及び指導を行い、その内容を理解したこと、質問がないことを確認した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "母親も同様の症状があるが、仕事で忙しく来局できないとのことだったため、母親の分も販売した",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "この医薬品は、インターネットでも購入可能であると説明した",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仕事が忙しく何回も購入することが面倒とのことだったので、10 箱をまとめて販売した",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "販売した薬剤師の氏名、薬局の名称、連絡先を女性に伝えた",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q309.c11"
+      ],
+      "kind": "term_list",
+      "title": "購入",
+      "rows": [
+        [
+          "要指導医薬品",
+          "買うときに薬剤師の説明や指導が必要な種類の薬"
+        ]
+      ],
+      "active": {
+        "q309.c11": 0
+      }
+    }
+  ]
+}
