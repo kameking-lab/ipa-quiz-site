@@ -1,0 +1,2401 @@
+{
+  "unitId": "mankan-2025a-gakka-full",
+  "checked_at": "2026-12-01T06:47:38.666399+00:00",
+  "scope": "script_json_only",
+  "status": "pass",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source_blob_sha256": "e1535ec52ec28192e749cc761c5acc3be541fdb12192052cc62746f17d08dd69",
+  "checker_sha256": "ad84831213a02f00da46947ec8f558c6be6272b0ccad3baf1a35ceeb813536fc",
+  "manifest_sha256": "8fea54c7ce6e1d2f29c0f5d5a5f62453c21cf8149f0038891e23a02b0c5bc6dc",
+  "command": "python video-scripts/mankan-2025a-gakka-full/check.py --source-git /tmp/mankan-review-fqwqziq7/git",
+  "question_count": 50,
+  "pass_count": 50,
+  "failure_count": 0,
+  "manifest_errors": [],
+  "checks": [
+    "必須項目と型（非該当のconditions・error_span・choice_labelは空を許容）",
+    "原文・全選択肢・正答をsource_revisionのdata/questionsと照合",
+    "source_ref網羅と実際の原文断片・発話の完全性",
+    "生記号と未変換英字",
+    "公式番号とデータラベルの対応・発表番号・verdict",
+    "title形式・20字以内・禁止語・中立な名詞句一覧との照合",
+    "ask本文・発話60字以内・極性と可否義務語の原文照合・法令名・選択数",
+    "役割順序・画面依存語・図の案内・3秒の台本文言なし"
+  ],
+  "negative_controls": {
+    "missing_required": true,
+    "missing_source_ref": true,
+    "missing_spoken_words": true,
+    "raw_symbol": true,
+    "wrong_answer": true,
+    "invalid_title_format": true,
+    "long_title": true,
+    "forbidden_title": true,
+    "long_ask_text": true,
+    "long_ask_say": true,
+    "reversed_polarity": true,
+    "dropped_ask_obligation_text": true,
+    "dropped_ask_obligation_say": true,
+    "dropped_ask_obligation_both": true
+  },
+  "limitations": [
+    "文字列検査は音声合成後の読み違い・無音・BGM・画面を検証しない。",
+    "中立性はあらかじめ選定した話題名と禁止語で検査する。意味や法的妥当性を自動で証明するものではない。",
+    "別モデルによるR5 F-1〜F-3査読、VOICEVOX query照合及び合成後の検査はこの台本作成タスクには含めていない。"
+  ],
+  "questions": [
+    {
+      "question_id": "mankan-2025-annual-gakka-q1",
+      "status": "pass",
+      "errors": [],
+      "sha256": "39cf8c73dcd9da664d9eafa59ac299f6b076e0049bed2ac0dd415eb99757bd41",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問1。規約共用部分。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 36,
+        "say_length": 36,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "規約によって定められる共用部分（この問いにおいて「規約共用部分」という。）に関する次の記述のうち、区分所有法及び不動産登記法（平成16年法律第123号）の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q2",
+      "status": "pass",
+      "errors": [],
+      "sha256": "2ccd21490978e4dfada1c774e16d661f447f0ac69acca4af3769901660decd56",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問2。管理者の解任請求。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 26,
+        "say_length": 26,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ｘ、Ａ、Ｂ、Ｃ及びＤはいずれも甲マンションの区分所有者であり、Ｘが管理者に選任されている。Ｘ以外の区分所有者からＸに対する管理者の解任を求める訴えに関する次の記述のうち、区分所有法の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q3",
+      "status": "pass",
+      "errors": [],
+      "sha256": "53f3021da2bbcfddc1efe1776932156cdec0ef3721a1a048d3f65864683ba1fb",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問3。一部共用部分。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 28,
+        "say_length": 28,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "一部共用部分に関する次の記述のうち、区分所有法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q4",
+      "status": "pass",
+      "errors": [],
+      "sha256": "dffb0daf3b6fdd03362b050c2ba920fbfaa68d3e03f04328cb99c7323c7ec2f7",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問4。階段室の手すり設置。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 26,
+        "say_length": 26,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンションにおいては、建物の一部の階段室に手すりを設置することを議案とする集会を開催することとなった。この場合に関する次の記述のうち、区分所有法の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q5",
+      "status": "pass",
+      "errors": [],
+      "sha256": "86d6046fe578c0961f40f82265f98b46b13c9820c1c17dcc26ed3311ba8c5f9a",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問5。集会の決議。",
+        "format_ok": true,
+        "topic_length": 5,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 35,
+        "say_length": 35,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンションは、同一床面積の11の専有部分からなり、Ａが5戸、Ｂが3戸、Ｃ、Ｄ、Ｅがそれぞれ1戸を所有している。甲マンションの規約では、一の専有部分は一の議決権を有するものとされ、また、すべての専有部分を専ら住宅として使用するものとされており、集会の決議については他に区分所有法と異なる特段の定めがない。甲マンションにおいて次のような集会の決議がされた場合に、区分所有法の規定によれば、有効に成立しないものの組合せはどれか。",
+          "source_terms": [
+            "有効に成立しない"
+          ],
+          "text_terms": [
+            "有効に成立しない"
+          ],
+          "say_terms": [
+            "有効に成立しない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q6",
+      "status": "pass",
+      "errors": [],
+      "sha256": "bb061b605c18ea88655eff0dbb4125cb05a69bd6f14b97ade72c45f882845e3e",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問6。集会の運営。",
+        "format_ok": true,
+        "topic_length": 5,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 26,
+        "say_length": 26,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "集会に関する次の記述のうち、区分所有法の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q7",
+      "status": "pass",
+      "errors": [],
+      "sha256": "ce6d744be74ea4be6a2d4abc4a67750ed7e1d3ccaafb80384c19965d336c097b",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問7。賃借人と管理組合。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 30,
+        "say_length": 30,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａが、甲マンションの一室を所有するＢとの間で賃貸借契約を締結して占有している場合に関する次の記述のうち、区分所有法及び民法（明治29年法律第89号）の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q8",
+      "status": "pass",
+      "errors": [],
+      "sha256": "f108cbd2cc56df70f38400b710868cf02f1e6f2942c1c20154d2eb3c77c79ec7",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問8。管理組合法人。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 26,
+        "say_length": 26,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "管理組合法人に関する次の記述のうち、区分所有法の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q9",
+      "status": "pass",
+      "errors": [],
+      "sha256": "059cf3ca9eff97e4b3eb1631a0224c2c1af63f14815444f522df5f3faedde40c",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問9。建替え決議の事項。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 53,
+        "say_length": 53,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "建替え決議において定めなければならない事項として、区分所有法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "なければならない",
+            "誤っている"
+          ],
+          "text_terms": [
+            "なければならない",
+            "誤っている"
+          ],
+          "say_terms": [
+            "なければならない",
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q10",
+      "status": "pass",
+      "errors": [],
+      "sha256": "e0cca0dd19cb4295d96c20cc54999cca11513e4172ac965d491a9b665d763f64",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問10。団地内建物の一括建替え。",
+        "format_ok": true,
+        "topic_length": 11,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 28,
+        "say_length": 28,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "一団地内に専有部分のあるＡ棟及びＢ棟の2棟の建物がある。区分所有法第70条に基づき、この団地内の建物の一括建替え決議を行う場合に関する次の記述のうち、区分所有法の規定によれば、誤っているものはどれか。ただし、Ａ棟及びＢ棟が所在する団地内建物の敷地は、団地建物所有者の共有に属するものとする。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q11",
+      "status": "pass",
+      "errors": [],
+      "sha256": "4a4ec35befb00333ff6ce6020f086f2aeb04b9d5255f7a033ae5174070e20bee",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問11。被災建物の取壊し。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 30,
+        "say_length": 30,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "大規模な火災、震災その他の災害で政令で定めるものにより、その一部が滅失（区分所有法第61条第1項本文に規定する場合（小規模滅失）を除く。）した区分所有建物を取り壊す旨の区分所有者集会における決議（この問いにおいて「建物取壊し決議」という。）に関する次の記述のうち、被災区分所有法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q12",
+      "status": "pass",
+      "errors": [],
+      "sha256": "51c5d51ad39c11ca383267e8b02930407d2925e5de2fef7c9e525f9a6b12ba1b",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問12。不動産の物権変動。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａは、甲マンションの302号室を所有している。この場合に関する次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q13",
+      "status": "pass",
+      "errors": [],
+      "sha256": "87c5418384e5488824484cef362613de78acd16304369dc31bbd9e0a8e94ab3a",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問13。抵当権。",
+        "format_ok": true,
+        "topic_length": 3,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａは、銀行Ｂから購入資金を借り受けて甲マンションの501号室を購入し、現在所有しているが、同室には、ＢのＡに対する貸金返還請求権を担保するために、Ｂの抵当権が設定され、その旨の登記がされている。この場合に関する次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q14",
+      "status": "pass",
+      "errors": [],
+      "sha256": "578c38c572837be905feedcbe8b2b876cf94ba2cfbc41f51b35ee4bf169924a1",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問14。賃料債権の譲渡。",
+        "format_ok": true,
+        "topic_length": 7,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 30,
+        "say_length": 30,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンション304号室を所有するＡが、Ｂとの間で、同室を賃料月額12万円でＢに賃貸する旨の契約（以下「本件契約」という。）を締結し、同室をＢに引き渡した。Ａが本件契約に基づく賃料債権を譲渡する場合に関する次の記述のうち、民法の規定及び判例によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q15",
+      "status": "pass",
+      "errors": [],
+      "sha256": "15f2b4d98a5c6e1a5fc7f5876b59c70c644ac522776915ce3b5dc750e80f1ca3",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問15。住戸に関する契約。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａが所有する甲マンションの101号室について契約を締結する場合に関する次の記述のうち、民法及び借地借家法（平成3年法律第90号）の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q16",
+      "status": "pass",
+      "errors": [],
+      "sha256": "5dc8ed7405910d2d1e2eca5019dadcbac187954ce038b59ccde3ca3a95014ea0",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問16。リフォームの請負契約。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 25,
+        "say_length": 25,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンション202号室を所有するＡが、Ｂとの間で、報酬を支払って同室をリフォームしてもらう旨の請負契約を締結した場合に関する次の記述のうち、民法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q17",
+      "status": "pass",
+      "errors": [],
+      "sha256": "ce08c5cc87de883c1fb1d3cbeb858bc534513de5c3594aad3328ee3d88fda5f9",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問17。借賃の増額請求。",
+        "format_ok": true,
+        "topic_length": 7,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 35,
+        "say_length": 35,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンションの301号室を所有するＡが、令和3年3月1日、Ｂに対して期間を3年間、賃料を月額10万円として同室を貸し渡し、賃貸の2年後にＡがＢに対して賃料が不相当となったとして同12万円に増額する旨通知した場合に関する次の記述のうち、借地借家法の規定及び判例によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q18",
+      "status": "pass",
+      "errors": [],
+      "sha256": "0d2900b26ee0aa2aa04f9287df5d6769617db5e7a2aaf5e03b56c76416828ee8",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問18。区分建物の登記。",
+        "format_ok": true,
+        "topic_length": 7,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 36,
+        "say_length": 36,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "区分建物の登記に関する次の記述のうち、不動産登記法及び区分所有法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q19",
+      "status": "pass",
+      "errors": [],
+      "sha256": "fe63a3dced0b93d0452351ebbd49aa62633fe3140aa34b2ac330f54ed86e6a2e",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問19。マンション建替事業。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 41,
+        "say_length": 41,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンション建替事業に関する次の記述のうち、マンションの建替え等の円滑化に関する法律（平成14年法律第78号）の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q20",
+      "status": "pass",
+      "errors": [],
+      "sha256": "92d1bafcf2d0b9c5d21ef9339ecd2b73cf8070491b5fa609c3cb485f42f21b4b",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問20。都市計画。",
+        "format_ok": true,
+        "topic_length": 4,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 26,
+        "say_length": 26,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "都市計画法（昭和43年法律第100号）に関する次の記述のうち、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q21",
+      "status": "pass",
+      "errors": [],
+      "sha256": "5e85ccf1e0d5c8949e71adc5e89fa598a149e916e169210a3107d2f0097a7c0c",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問21。共同住宅の建築基準。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 28,
+        "say_length": 28,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "建築基準法（昭和25年法律第201号）に関する次の記述のうち、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q22",
+      "status": "pass",
+      "errors": [],
+      "sha256": "c5e9a3fa32127ef1f9901ebb6877d03514c77cfb0881155a573ce84be9185ce9",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問22。簡易専用水道。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 24,
+        "say_length": 24,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "簡易専用水道に関する次の記述のうち、水道法（昭和32年法律第177号）の規定によれば、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q23",
+      "status": "pass",
+      "errors": [],
+      "sha256": "9e60f786ca17c9b8f2689a64932ae7c0fd2cc42cf43bdf35c0da9cb626c77c49",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問23。共同住宅の消防計画。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 36,
+        "say_length": 36,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "100人が居住する共同住宅の防火管理者が定める消防計画の内容として、消防法（昭和23年法律第186号）に規定されていないものはどれか。",
+          "source_terms": [
+            "規定されていない"
+          ],
+          "text_terms": [
+            "規定されていない"
+          ],
+          "say_terms": [
+            "規定されていない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q24",
+      "status": "pass",
+      "errors": [],
+      "sha256": "42af4873f950cfd36cc3b5ba152e14f0ff4227427ef82e65b72adfa7d25b0942",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問24。共同住宅の防犯設計。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 36,
+        "say_length": 36,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "「共同住宅に係る防犯上の留意事項及び防犯に配慮した共同住宅に係る設計指針について」（最終改正 平成18年4月20日 国住生第19号）によれば、新築住宅建設に係る設計指針に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q25",
+      "status": "pass",
+      "errors": [],
+      "sha256": "a44e6dad7d2bd38ff43f3655ef574bec07dd4e24fa177e0b9e3f9e33d459f9fe",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問25。専有部分の占有者。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 36,
+        "say_length": 36,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "専有部分の占有者に関する次の記述のうち、区分所有法の規定及び標準管理規約によれば、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q26",
+      "status": "pass",
+      "errors": [],
+      "sha256": "ad6826db2a1570d87df1ba0e219082bd018cefc6d24674f1b0015dee5bda618e",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問26。住戸天井からの漏水。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 29,
+        "say_length": 29,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａが所有している住戸において天井部分から漏水が生じた場合に関する次の記述のうち、標準管理規約によれば、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q27",
+      "status": "pass",
+      "errors": [],
+      "sha256": "895edb1ac232948cb4c6d3ad2bd360713e4d2095e4b74fda3b7d276ab3be3736",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問27。大規模マンションの理事会。",
+        "format_ok": true,
+        "topic_length": 12,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 27,
+        "say_length": 27,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "200戸を超え、役員数が20名を超えるような大規模なマンション（単棟型）の理事会の組織や運営に関する次の記述のうち、標準管理規約によれば、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q28",
+      "status": "pass",
+      "errors": [],
+      "sha256": "bc83fa170f6c0a8f04d1e5319438499051848ffb00e337cffa91c9db07b52ed3",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問28。理事長と理事会の権限。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 29,
+        "say_length": 29,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "理事長及び理事会の権限に関する次の記述のうち、標準管理規約によれば、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q29",
+      "status": "pass",
+      "errors": [],
+      "sha256": "c96d6bc4aa6b6f6b3a5755ff192291a593d96b67e62013e8d603c828819393bb",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問29。総会の招集。",
+        "format_ok": true,
+        "topic_length": 5,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 27,
+        "say_length": 27,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "総会の招集に関する次の記述のうち、標準管理規約によれば、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q30",
+      "status": "pass",
+      "errors": [],
+      "sha256": "4ded1b3585fe2e9366bb4b5119bd4497ab20ce5bc812db5fc95aa679be088bb5",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問30。賃貸住戸の取扱い。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 29,
+        "say_length": 29,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "組合員Ａが所有する住戸をＢに賃貸し、自身はそのマンション外に居住している場合の取扱いに関する次の記述のうち、標準管理規約によれば、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q31",
+      "status": "pass",
+      "errors": [],
+      "sha256": "332e73cd8f66c913270855fd8925e0485c3c9f1aeac6c8bd3d4a0dbab544723c",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問31。委任状と議決権行使書。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 39,
+        "say_length": 39,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "管理組合の総会における委任状と議決権行使書の取扱いに関する次の記述のうち、区分所有法及び民法の規定並びに標準管理規約によれば、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q32",
+      "status": "pass",
+      "errors": [],
+      "sha256": "8a5ea0282e7615643840a066a8b662ad6e8419241302982f3298cb8fb03a2fd2",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問32。団地管理組合の運営。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 50,
+        "say_length": 50,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "Ａ棟、Ｂ棟、Ｃ棟及びＤ棟の4棟で構成されている団地管理組合の運営に関する次のマンション管理士の発言のうち、区分所有法の規定並びにマンション標準管理規約（団地型）及びマンション標準管理規約（団地型）コメント（最終改正 令和6年6月7日 国住参マ第80−2号）によれば、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q33",
+      "status": "pass",
+      "errors": [],
+      "sha256": "229588d7f51a5f10257317bb2acb672c8532e93d67156c3b67825f965879baa0",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問33。複合用途型マンション。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 45,
+        "say_length": 45,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "複合用途型マンションに関する次の記述のうち、マンション標準管理規約（複合用途型）及びマンション標準管理規約（複合用途型）コメント（最終改正 令和6年6月7日 国住参マ第80−2号）によれば、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q34",
+      "status": "pass",
+      "errors": [],
+      "sha256": "7f668c8622f97941008f5eb1873c72f6cdb37906d991b1bfa291e33ee11c7048",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問34。管理組合の決算仕訳。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンション管理組合の令和6年度決算（令和6年4月1日から令和7年3月31日まで）に関して、会計担当理事が行った次の仕訳のうち、適切なものはどれか。ただし、会計処理は発生主義の原則によるものとする。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q35",
+      "status": "pass",
+      "errors": [],
+      "sha256": "e65c135adb8cc63cded5cc17092810f3dbb4a777640e29a0f0da210cde64b2d2",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問35。管理組合の正味財産。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 30,
+        "say_length": 30,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "甲マンション管理組合の令和6年度決算（令和6年4月1日から令和7年3月31日まで）に関する次の記述のうち、適切なものはどれか。ただし、会計処理は発生主義の原則によるものとする。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q36",
+      "status": "pass",
+      "errors": [],
+      "sha256": "db092eb6a9f96944934d04311b6e9404c8e1e0923d3f930a0cc38a385b9acc8f",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問36。コンクリート。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 29,
+        "say_length": 29,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "コンクリートに関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q37",
+      "status": "pass",
+      "errors": [],
+      "sha256": "57e6c4d60ba1f00ceccd207bb15d7dabc7f86595ab88b313b8aea8f6fd4aaa1c",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問37。屋上防水。",
+        "format_ok": true,
+        "topic_length": 4,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 27,
+        "say_length": 27,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "屋上防水に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q38",
+      "status": "pass",
+      "errors": [],
+      "sha256": "e7cec5638513b24eec0eab7b8a8a09c9641bce4e9ff462d0ee03cb33505c80cf",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問38。長期修繕計画。",
+        "format_ok": true,
+        "topic_length": 6,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 29,
+        "say_length": 29,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "長期修繕計画に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q39",
+      "status": "pass",
+      "errors": [],
+      "sha256": "0269a5a30e4cb8c396babcbe626d500c1a98eae8487178b29331868dad7edcc7",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問39。鉄筋コンクリートの劣化。",
+        "format_ok": true,
+        "topic_length": 11,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 34,
+        "say_length": 34,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "鉄筋コンクリートの劣化現象に関する次の記述のうち、適切なものはどれか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q40",
+      "status": "pass",
+      "errors": [],
+      "sha256": "40ed4b1ee09ede1a39ee750af48153b3bd4a329cc60b4c27d9e1acc2ca03b2ea",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問40。マンションの避難計画。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 33,
+        "say_length": 33,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの避難計画に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q41",
+      "status": "pass",
+      "errors": [],
+      "sha256": "f22f6705397b517fd58cba43a028cf778117c3954db5909788f447acc9eafb47",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問41。マンションの構造。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 31,
+        "say_length": 31,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの構造に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q42",
+      "status": "pass",
+      "errors": [],
+      "sha256": "88a64ce53faa3ef802ffbf97f9614a896339da9319f4970843e290f9154a28b3",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問42。マンションの室内環境。",
+        "format_ok": true,
+        "topic_length": 10,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 33,
+        "say_length": 33,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの室内環境に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q43",
+      "status": "pass",
+      "errors": [],
+      "sha256": "9b045d1c98a2695cb4b034e9c4f471e35db423abe5e58b48c6db61ed5b71cd1a",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問43。給排水設備。",
+        "format_ok": true,
+        "topic_length": 5,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの給排水設備に関する次の記述のうち、適切でないものの組合せはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "イ",
+        "official_label": "2",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q44",
+      "status": "pass",
+      "errors": [],
+      "sha256": "a81c8d5aabdc6e349e1a2bd1c559bad99c891bd5495ef11f05db7c4f9ed45f23",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問44。設備の保守と点検。",
+        "format_ok": true,
+        "topic_length": 8,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 38,
+        "say_length": 38,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの設備の保守・点検・清掃に関する次の記述のうち、適切でないものの組合せはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q45",
+      "status": "pass",
+      "errors": [],
+      "sha256": "120b9c4d3935fe58c103fa7f772953e8edf98c411a0b21047c592126826fc5b0",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問45。給湯設備とガス設備。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 33,
+        "say_length": 33,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンションの給湯設備及びガス設備に関する次の記述のうち、適切でないものはどれか。",
+          "source_terms": [
+            "適切でない"
+          ],
+          "text_terms": [
+            "適切でない"
+          ],
+          "say_terms": [
+            "適切でない"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ア",
+        "official_label": "1",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q46",
+      "status": "pass",
+      "errors": [],
+      "sha256": "4c80c23d6927687d69530bea82a3cd4df80efada63b38cdabfae724ba0e10280",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問46。マンション管理の基本方針。",
+        "format_ok": true,
+        "topic_length": 12,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "「マンションの管理の適正化の推進を図るための基本的な方針」（令和3年9月28日 国土交通省告示第1286号）に関する次の記述のうち、適切なものはいくつあるか。",
+          "source_terms": [
+            "適切な"
+          ],
+          "text_terms": [
+            "適切な"
+          ],
+          "say_terms": [
+            "適切な"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "エ",
+        "official_label": "4",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q47",
+      "status": "pass",
+      "errors": [],
+      "sha256": "a002dc8c7bc118180b47faea3e815653331b86f56bad6ee04e37199e3c237b62",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問47。マンション管理適正化法。",
+        "format_ok": true,
+        "topic_length": 11,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 32,
+        "say_length": 32,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンション管理適正化法に関する次の記述のうち、正しいものはどれか。",
+          "source_terms": [
+            "正しい"
+          ],
+          "text_terms": [
+            "正しい"
+          ],
+          "say_terms": [
+            "正しい"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q48",
+      "status": "pass",
+      "errors": [],
+      "sha256": "27efa00bc37445ea2fbb15be6b999af4c894639c1db5d8558943c69e0c9613f3",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問48。管理計画の認定基準。",
+        "format_ok": true,
+        "topic_length": 9,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 45,
+        "say_length": 45,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンション管理適正化法第5条の4に基づく管理計画の認定基準に関する次の記述のうち、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q49",
+      "status": "pass",
+      "errors": [],
+      "sha256": "e40548b64d963ca1ed4bad9b1307a86be2cbe942f5659246feff514723ce9d56",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問49。マンション管理士の登録。",
+        "format_ok": true,
+        "topic_length": 11,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 34,
+        "say_length": 34,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンション管理士の登録等に関する次の記述のうち、マンション管理適正化法の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    },
+    {
+      "question_id": "mankan-2025-annual-gakka-q50",
+      "status": "pass",
+      "errors": [],
+      "sha256": "6c4ed3bb681265a4e3daa844d37dcdc63fd764df6ff429c20864baf18af5bcb0",
+      "source_ref_coverage": {
+        "prompt": true,
+        "choices": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "title": {
+        "say": "問50。マンション管理業者の業務。",
+        "format_ok": true,
+        "topic_length": 12,
+        "max20_ok": true,
+        "forbidden_ok": true,
+        "approved_neutral_noun_phrase": true
+      },
+      "ask": {
+        "text_length": 34,
+        "say_length": 34,
+        "max60_ok": true,
+        "protected_terms": {
+          "source_question": "マンション管理業者の業務に関する次の記述のうち、マンション管理適正化法（この問いにおいて「法」という。）の規定によれば、誤っているものはどれか。",
+          "source_terms": [
+            "誤っている"
+          ],
+          "text_terms": [
+            "誤っている"
+          ],
+          "say_terms": [
+            "誤っている"
+          ],
+          "text_matches_source": true,
+          "say_matches_source": true
+        }
+      },
+      "answer": {
+        "data_label": "ウ",
+        "official_label": "3",
+        "matches_source": true
+      }
+    }
+  ]
+}
