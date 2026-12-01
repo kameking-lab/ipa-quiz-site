@@ -231,7 +231,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄アの正解は六番。四エルです。",
+      "say": "空欄アの正解は六番。ビーの自己インダクタンスは四エルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄イの正解は七番。一です。",
+      "say": "空欄イの正解は七番。結合係数は一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "空欄ウの正解は三番。二エルです。",
+      "say": "空欄ウの正解は三番。二つのコイルの相互インダクタンスは二エルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄エの正解は九番。同じです。",
+      "say": "空欄エの正解は九番。二つの磁束は同じ向きです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄オの正解は十番。九エルです。",
+      "say": "空欄オの正解は十番。つないだコイルの合成値は九エルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。自己インダクタンスは巻数の二乗に比例するので、ビーは四エルです。イ。漏れ磁束がない完全結合では結合係数は一です。ウ。相互インダクタンスはエルと四エルの積の平方根で二エルです。エ。巻線の向きとビーとシーの接続から、磁束は同じ向きです。オ。エルと四エルに相互インダクタンスの二倍を足し、九エルになります。",
+      "say": "アの四エルから見ます。自己インダクタンスは、自分の電流が変わるのを妨げるコイルの性質です。同じ鉄心では巻数の二乗に比例します。ビーの巻数はエーの二倍なので、値はエルの四倍です。イの結合係数一は、片方がつくる磁気の流れが漏れずにもう片方を通ることを表します。ウの二エルは、二つの自己インダクタンスの積の平方根です。エの同じ向きは、ビー端子とシー端子をつないだときの巻線の向きから分かります。互いの磁気の流れを強めます。オの九エルは、エルと四エルに互いの影響を二回分、つまり二エルの二倍を足した値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -296,7 +296,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列接続では、磁束の向きによって相互インダクタンスの項の符号が決まります。",
+      "say": "コイルを直列につないだときは、磁束が助け合う向きかを調べてから合成します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -308,7 +308,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5L",
-      "error_span": "5L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -316,7 +316,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -332,7 +332,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "逆の",
-      "error_span": "逆の",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -340,7 +340,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8L",
-      "error_span": "8L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -364,7 +364,7 @@
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "√2L",
-      "error_span": "√2L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -452,6 +452,38 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "鉄心を共有する2つのコイル",
+      "caption": "磁束が同方向なので相互の項を足す",
+      "pinned_numbers": [
+        "Aの自己インダクタンス L H",
+        "Bの巻数はAの2倍",
+        "磁束漏れなし"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "ア・イ",
+          "自己インダクタンスは4L H、結合係数は1"
+        ],
+        [
+          "ウ",
+          "√(L × 4L) ＝ 2L H"
+        ],
+        [
+          "エ",
+          "磁束は同じ向き"
+        ],
+        [
+          "オ",
+          "L ＋ 4L ＋ 2 × 2L ＝ 9L H"
+        ]
+      ]
     }
   ]
 }

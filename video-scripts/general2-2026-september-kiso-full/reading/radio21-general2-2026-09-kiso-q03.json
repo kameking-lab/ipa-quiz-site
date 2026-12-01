@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。五分の八掛けるシーです。",
+      "say": "正解は四番。静電容量は、空気だけの場合の五分の八になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空気部分は厚さが半分なので二シー、誘電体部分はさらに比誘電率が四倍なので八シーです。電界方向に二層が重なるため、逆数を足してから逆数を取ると五分の八シーになります。",
+      "say": "四番は、元の容量シーの五分の八倍です。条件は、板の間隔がディー、層はどちらもその半分。空気の比誘電率は一、材料の値は四です。比誘電率は、同じ形でためられる電気の量を比べる目安です。空気の層は厚さが半分なので、容量は二シー。材料の層はさらに四倍で八シーです。層を縦に重ねると同じ量の電気をためるのに必要な電圧が足し合わされます。そこで容量の逆数を足します。二シーの逆数と八シーの逆数を足し、もう一度逆数を取ると五分の八シーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "電極間に厚さ方向で重なる層は、静電容量の直列接続として扱います。",
+      "say": "板の間に材料が厚さ方向に重なるときは、それぞれの層の容量を直列として合成します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "C",
-      "error_span": "C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(6/5)C",
-      "error_span": "(6/5)C",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -233,6 +233,34 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "厚さ方向に重なる2つの層",
+      "caption": "2つの容量は直列として計算",
+      "pinned_numbers": [
+        "もとの容量 C F",
+        "各層の厚さ d/2 m",
+        "比誘電率 1と4"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "空気層",
+          "2C F"
+        ],
+        [
+          "誘電体層",
+          "4 × 2C ＝ 8C F"
+        ],
+        [
+          "直列合成",
+          "1 ÷ (1/(2C) ＋ 1/(8C)) ＝ 8C/5 F"
+        ]
+      ]
     }
   ]
 }

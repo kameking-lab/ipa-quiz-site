@@ -231,7 +231,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄アの正解は六番。アイ一足すアイ三です。",
+      "say": "空欄アの正解は六番。アイ二はアイ一とアイ三の和です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄イの正解は二番。二アイ一足す三アイ二です。",
+      "say": "空欄イの正解は二番。左側は二アイ一と三アイ二の和です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄ウの正解は八番。三アイ二足す二アイ三です。",
+      "say": "空欄ウの正解は八番。右側は三アイ二と二アイ三の和です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "空欄エの正解は九番。五です。",
+      "say": "空欄エの正解は九番。アイ一は五アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄オの正解は五番。三です。",
+      "say": "空欄オの正解は五番。アイ二は三アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。点エーに流入するアイ一とアイ三を足すと、流出するアイ二になります。イとウ。各閉回路の電源電圧の和、十九ボルトと五ボルトを、それぞれ抵抗での電圧降下の和に等しいと置きます。エとオ。この三つの式を解くと、アイ一は五アンペア、アイ二は三アンペアです。",
+      "say": "アの式は、点エーから出るアイ二が、入るアイ一とアイ三の合計になるという内容です。分かれ目に電荷はたまりません。条件は、左右が二オームずつ、中央が三オームです。左の一周で電池の電圧が十九ボルト、右は五ボルトです。イは、左の抵抗で減る電圧が二アイ一足す三アイ二。ウは、右側で三アイ二足す二アイ三です。両方の式を足すと二十四ボルト。アの式を使うと右辺は八アイ二になり、オは三アンペアです。左の式に戻すと十九から九を引いて十。二で割ると、エの五アンペアが出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -296,7 +296,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず電流の正方向を決めてから、節点と閉回路の式を作ります。",
+      "say": "回路の電流は、分かれ目での出入りと、ひと回りした電圧のつり合いを式にすると求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -356,7 +356,7 @@
       "choice_label": "7",
       "verdict": "incorrect",
       "judgement_span": "2I₁+3I₃",
-      "error_span": "2I₁+3I₃",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -380,7 +380,7 @@
       "choice_label": "10",
       "verdict": "incorrect",
       "judgement_span": "−6",
-      "error_span": "−6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -452,6 +452,39 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "3本の枝を流れる電流",
+      "caption": "各閉回路で電源電圧と抵抗での電圧降下が等しい",
+      "pinned_numbers": [
+        "左右 2 Ω",
+        "中央 3 Ω",
+        "左回路 19 V",
+        "右回路 5 V"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "点A",
+          "I₂ ＝ I₁ ＋ I₃"
+        ],
+        [
+          "左と右",
+          "19 ＝ 2I₁ ＋ 3I₂、5 ＝ 3I₂ ＋ 2I₃"
+        ],
+        [
+          "左右を足す",
+          "24 ＝ 8I₂、I₂ ＝ 3 A"
+        ],
+        [
+          "左の式に戻す",
+          "I₁ ＝ (19 − 9) ÷ 2 ＝ 5 A"
+        ]
+      ]
     }
   ]
 }

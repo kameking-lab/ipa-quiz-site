@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。五十です。",
+      "say": "正解は一番。並列共振回路のせん鋭度は五十です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "共振時のコイル電流を抵抗電流で割ると、アールをオメガ掛けるエルで割った値です。四万オームを、四掛ける十の六乗と〇点〇〇〇二ヘンリーの積、八百オームで割ると五十です。",
+      "say": "一番の五十は、共振しているときの電流の比です。条件は、角周波数が毎秒四百万ラジアン。コイルは〇点二ミリヘンリー、抵抗は四十キロオームです。せん鋭度キューは、共振がどれほど狭い周波数の範囲で強く起こるかの目安です。ここではコイルと抵抗にかかる電圧が同じなので、抵抗の値をコイルの電流の通りにくさで割ります。〇点二ミリヘンリーは〇点〇〇〇二ヘンリーです。四百万を掛けると八百オーム。四万オームを八百で割って五十です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "並列共振の計算では、角周波数とインダクタンスの積の単位はオームです。",
+      "say": "並列共振のせん鋭度は、抵抗を、角周波数とコイルの自己インダクタンスの積で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "120",
-      "error_span": "120",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "150",
-      "error_span": "150",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,34 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "並列共振のせん鋭度Q",
+      "caption": "抵抗値をコイルのリアクタンスで割る",
+      "pinned_numbers": [
+        "角周波数 4 × 10⁶ rad/s",
+        "L 0.2 mH",
+        "R 40 kΩ"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "Lの換算",
+          "0.2 mH ＝ 0.0002 H"
+        ],
+        [
+          "コイルのリアクタンス",
+          "4 × 10⁶ × 0.0002 ＝ 800 Ω"
+        ],
+        [
+          "せん鋭度Q",
+          "40,000 ÷ 800 ＝ 50"
+        ]
+      ]
     }
   ]
 }

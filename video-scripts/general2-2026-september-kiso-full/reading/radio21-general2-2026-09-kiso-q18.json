@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。一点六八ボルトです。",
+      "say": "正解は三番。電圧計をつないだために生じる誤差は一点六八ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電圧計をつなぐ前の分圧は五十二掛ける二十を百四で割り、十ボルトです。つないだ後は二十と八十キロオームの並列で十六キロオームになり、測定値は五十二掛ける十六を百で割った八点三二ボルトです。その差は一点六八ボルトです。",
+      "say": "三番の一点六八ボルトは、計器をつなぐ前と後の差です。条件は、電源が五十二ボルト、直列の抵抗が八十四と二十キロオームです。電圧計の内部抵抗は八十キロオームです。測る前は、合計百四のうち二十の割合が対象にかかるので十ボルトです。つないだ後は、二十と八十が並列になり、合成抵抗は十六キロオームです。合計は百になり、五十二に十六を掛けて百で割ると八点三二ボルトです。十から八点三二を引いて、一点六八ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "電圧計の内部抵抗が有限だと、測定対象の分圧そのものが変化します。",
+      "say": "電圧計の中にも電流が流れるので、計器をつないだ前後で測定対象の電圧が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2.92 V",
-      "error_span": "2.92 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2.68 V",
-      "error_span": "2.68 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1.11 V",
-      "error_span": "1.11 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,39 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "電圧計をつないだ前後の差",
+      "caption": "計器の内部抵抗が測定対象に並列につながる",
+      "pinned_numbers": [
+        "電源 52 V",
+        "R₀ 84 kΩ",
+        "測定対象 20 kΩ",
+        "電圧計 80 kΩ"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "つなぐ前",
+          "52 × 20 ÷ 104 ＝ 10 V"
+        ],
+        [
+          "つないだ後の並列部分",
+          "20 × 80 ÷ (20 ＋ 80) ＝ 16 kΩ"
+        ],
+        [
+          "計器の表示",
+          "52 × 16 ÷ 100 ＝ 8.32 V"
+        ],
+        [
+          "誤差",
+          "10 − 8.32 ＝ 1.68 V"
+        ]
+      ]
     }
   ]
 }

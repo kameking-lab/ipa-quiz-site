@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。二掛ける十の平方根です。",
+      "say": "正解は二番。二に十の平方根を掛けたボルト数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "実部の差は二、虚部の差はマイナス六です。二の二乗とマイナス六の二乗を足して平方根をとると、四十の平方根、つまり二掛ける十の平方根ボルトです。",
+      "say": "二番の二掛ける十の平方根ボルトを求めます。条件は、ブイ一が横に八ボルト、縦にゼロ。ブイ二が横に六ボルト、縦に六ボルトです。横は八から六を引いて二、縦はゼロから六を引いてマイナス六です。直角三角形の斜めの辺の長さを求める要領で、二の二乗と六の二乗を足します。四十の平方根なので、二掛ける十の平方根です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "交流電圧のベクトルは成分ごとに引き、その差の長さを求めます。",
+      "say": "交流のベクトルを引くときは、横と縦をそれぞれ引き、最後に差の長さを求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3√10",
-      "error_span": "3√10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3√5",
-      "error_span": "3√5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2√5",
-      "error_span": "2√5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,33 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "2つの交流電圧のベクトル差",
+      "caption": "成分を引いてから長さを求める",
+      "pinned_numbers": [
+        "V₁の成分 (8, 0) V",
+        "V₂の成分 (6, 6) V"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "横",
+          "8 − 6 ＝ 2 V"
+        ],
+        [
+          "縦",
+          "0 − 6 ＝ −6 V"
+        ],
+        [
+          "ベクトルの長さ",
+          "√(2² ＋ (−6)²) ＝ 2√10 V"
+        ]
+      ]
     }
   ]
 }

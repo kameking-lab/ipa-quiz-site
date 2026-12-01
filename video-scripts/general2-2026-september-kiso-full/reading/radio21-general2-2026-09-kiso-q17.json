@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。エーは電流計エー二、ビーは十、シーは二十です。",
+      "say": "正解は一番。エー二が先に上限に達し、そのときエー一は十ミリアンペア、全体は二十ミリアンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内部抵抗が同じなので、枝電流は等しくなります。最大目盛の小さいエー二が十ミリアンペアに達したとき、エー一も十ミリアンペアを示します。合計二十ミリアンペアが測定上限です。",
+      "say": "一番は、エー二、十、二十の組合せです。条件は、エー一の上限が十五ミリアンペア、エー二が十ミリアンペアです。両方の内部抵抗は四オームです。並列の二本の枝には同じ電圧がかかり、抵抗も同じなので、電流は半分ずつ流れます。上限の小さいエー二が十に達したとき、エー一にも同じ十が流れています。十と十を足すと、回路全体では二十ミリアンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "並列接続では両計器の内部抵抗と最大目盛を別々に確認します。",
+      "say": "並列つなぎで測れる上限は、どちらかの計器が先に最大目盛に達した時点の合計です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,16 +174,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A₂　15　25",
-      "error_span": "A₂　15　25",
+      "judgement_span": "15　25",
+      "error_span": "15　25",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A₁　10　20",
-      "error_span": "A₁　10　20",
+      "judgement_span": "A₁",
+      "error_span": "A₁",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -238,6 +238,34 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "電流計2台で測れる上限",
+      "caption": "内部抵抗が同じなので電流は半分ずつ",
+      "pinned_numbers": [
+        "A₁の上限 15 mA",
+        "A₂の上限 10 mA",
+        "内部抵抗は各4 Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "先に上限へ",
+          "A₂が10 mA"
+        ],
+        [
+          "同時点のA₁",
+          "10 mA"
+        ],
+        [
+          "全電流の上限",
+          "10 ＋ 10 ＝ 20 mA"
+        ]
+      ]
     }
   ]
 }

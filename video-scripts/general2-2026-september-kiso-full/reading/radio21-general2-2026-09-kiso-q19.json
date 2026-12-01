@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。二対一です。",
+      "say": "正解は二番。水平方向と垂直方向の周波数は二対一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "上下に一つずつ輪ができる縦向きの八の字は、垂直方向が一周期の間に、水平方向が二周期進むと再現できます。水平と垂直の周波数比は二対一です。",
+      "say": "二番は、水平方向が垂直方向の二倍の周波数という答えです。周波数は、同じ動きが一秒間に何回繰り返されるかです。図形には上下に輪が一つずつあります。点が上の輪をたどる間に左右へ一往復し、下の輪でも左右へ一往復します。上下を通して縦には一往復、横には二往復なので、比は二対一です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "八の字がどちらの軸に沿って並ぶかを確認します。",
+      "say": "上下に輪が並ぶ八の字では、一周する間に横向きの往復が縦向きの往復の二倍になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2：3",
-      "error_span": "2：3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3：4",
-      "error_span": "3：4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,33 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "縦向きの8の字が示す周波数比",
+      "caption": "輪の並ぶ向きと往復の向きを確認",
+      "pinned_numbers": [
+        "垂直方向 1往復",
+        "上下に輪が各1個"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "上の輪",
+          "左右に1往復"
+        ],
+        [
+          "下の輪",
+          "左右に1往復"
+        ],
+        [
+          "周波数比",
+          "水平2往復：垂直1往復 ＝ 2：1"
+        ]
+      ]
     }
   ]
 }

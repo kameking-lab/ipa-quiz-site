@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。アールエックスは、アールエー分のアールビー掛けるアールエス。シーエックスは、アールビー分のアールエー掛けるシーエス。",
+      "say": "正解は三番。抵抗はアールビーをアールエーで割ってアールエスを掛け、容量は逆の比にシーエスを掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平衡時には上の二辺のインピーダンスの比が下の抵抗の比に等しくなります。実部からアールエス掛けるアールビーがアールエックス掛けるアールエーに等しく、虚部からアールエス掛けるシーエスがアールエックス掛けるシーエックスに等しくなります。これをアールエックスとシーエックスについて解くと三番です。",
+      "say": "三番の式は、抵抗と容量で掛ける比が逆です。平衡とは、中央の計器に電流が流れなくなる状態です。条件は、上の枝が左右とも抵抗とコンデンサの並列で、下の枝は左がアールエー、右がアールビーです。平衡では、上の左右の電流の通りにくさの比が、この下の左右の抵抗の比と等しくなります。その逆数は電流の通りやすさです。抵抗の通りやすさは抵抗の逆数、コンデンサの通りやすさは同じ周波数なら容量に比例します。よって、未知の抵抗はアールビー対アールエーの比を掛け、未知の容量はアールエー対アールビーの比を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "抵抗値と静電容量の二つの関係を、平衡条件から求めます。",
+      "say": "交流ブリッジが平衡のとき、未知の抵抗と容量は同じ基準抵抗の比を、抵抗と容量で逆にして求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,8 +166,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Rₓ = (Rᵦ/Rₛ)Rₐ〔Ω〕　Cₓ = (Rₐ/Rᵦ)Cₛ〔F〕",
-      "error_span": "Rₓ = (Rᵦ/Rₛ)Rₐ〔Ω〕　Cₓ = (Rₐ/Rᵦ)Cₛ〔F〕",
+      "judgement_span": "(Rᵦ/Rₛ)Rₐ",
+      "error_span": "(Rᵦ/Rₛ)Rₐ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -190,8 +190,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Rₓ = (Rᵦ/Rₐ)Rₛ〔Ω〕　Cₓ = (Rᵦ/Rₐ)Cₛ〔F〕",
-      "error_span": "Rₓ = (Rᵦ/Rₐ)Rₛ〔Ω〕　Cₓ = (Rᵦ/Rₐ)Cₛ〔F〕",
+      "judgement_span": "(Rᵦ/Rₐ)Cₛ",
+      "error_span": "(Rᵦ/Rₐ)Cₛ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,33 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "交流ブリッジの2つの式",
+      "caption": "抵抗に掛ける比と容量に掛ける比は逆",
+      "pinned_numbers": [
+        "下側の基準抵抗 RₐとRᵦ Ω",
+        "上側の既知量 Rₛ Ω・Cₛ F"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "平衡条件",
+          "上側のインピーダンス比 ＝ Rₐ/Rᵦ"
+        ],
+        [
+          "未知の抵抗",
+          "Rₓ ＝ (Rᵦ/Rₐ)Rₛ Ω"
+        ],
+        [
+          "未知の静電容量",
+          "Cₓ ＝ (Rₐ/Rᵦ)Cₛ F"
+        ]
+      ]
     }
   ]
 }

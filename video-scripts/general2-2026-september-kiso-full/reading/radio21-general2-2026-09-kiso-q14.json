@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。エーはゼロ、ビーはベータ分の一です。",
+      "say": "正解は三番。帰還回路の位相差はゼロ、増幅度の大きさは約ベータの逆数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "増幅回路がパイラジアン反転する条件では、本問の負帰還に対応する帰還回路の位相差はゼロです。増幅回路の利得の大きさと帰還率の積が十分大きいと、閉ループ増幅度の大きさはほぼ帰還率の逆数です。",
+      "say": "三番は、位相差がゼロ、増幅度がベータの逆数という組合せです。位相差は、波の山と谷のタイミングのずれです。増幅器の位相はパイラジアン、つまり波が半周ずれています。帰還回路は出力の一部を位相を変えずに戻すので、位相差はゼロです。公式図では、戻ってきた電圧から外部の入力電圧を引き、増幅器に入れます。増幅器が位相を反転するので、信号が一周すると元の変化を打ち消す向きになります。帰還率ベータは、出力のうち入力側に戻す割合です。増幅器の利得が十分大きいと、戻る電圧の大きさが外部入力に近づきます。よって全体の増幅度は、およそ一をベータで割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "帰還の位相と、増幅度を近似する条件を分けて判断します。",
+      "say": "負帰還が十分強いと、全体の増幅度は増幅器そのものより帰還回路の比で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,8 +174,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "π　1/β",
-      "error_span": "π　1/β",
+      "judgement_span": "π",
+      "error_span": "π",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -190,8 +190,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "0（零）　β/√2",
-      "error_span": "0（零）　β/√2",
+      "judgement_span": "β/√2",
+      "error_span": "β/√2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -238,6 +238,28 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "帰還の位相差と全体の増幅度",
+      "caption": "十分大きい増幅度で帰還率の逆数に近づく",
+      "rows": [
+        [
+          "増幅器",
+          "π radの位相差"
+        ],
+        [
+          "帰還回路",
+          "0 radの位相差"
+        ],
+        [
+          "閉ループ増幅度の大きさ",
+          "約1/β"
+        ]
+      ]
     }
   ]
 }

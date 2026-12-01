@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄エー、二パイアール分のアイ、空欄ビー、ゼロです。",
+      "say": "正解は一番。エックスだけならアイを二パイアールで割った値で、二本を合わせるとゼロです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アンペールの法則により、一本の導線の磁界は、電流アイを二パイアールで割った値です。右ねじの法則を使うと、点ピーでエックスによる磁界は手前向き、ワイによる磁界は奥向きです。大きさが等しいので相殺します。",
+      "say": "一番は、エックスだけの磁界と、二本分を足した磁界の組合せです。電流はどちらもアイアンペアで、ピーまでの距離は両方アールメートルです。導線を中心に半径アールの円を考えると、磁界の強さは電流を円周の長さ、二パイアールで割った値です。次に向きを見ます。右手の親指を電流の向きに向けると、握る指が磁界の向きです。右向きのエックスではピーで手前向き。上向きのワイではピーで奥向き。等しい強さで反対向きなので、差し引きゼロです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "磁界を合成するときは大きさと向きの両方を確認します。",
+      "say": "同じ強さの磁界でも、反対向きに重なれば打ち消し合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,16 +174,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：I/(2πr)　B：I²/(πr)",
-      "error_span": "A：I/(2πr)　B：I²/(πr)",
+      "judgement_span": "I²/(πr)",
+      "error_span": "I²/(πr)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：I/(4πr)　B：0（零）",
-      "error_span": "A：I/(4πr)　B：0（零）",
+      "judgement_span": "I/(4πr)",
+      "error_span": "I/(4πr)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -238,6 +238,33 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "直交導線の磁界を合成",
+      "caption": "点Pでは2つの磁界が逆向き",
+      "pinned_numbers": [
+        "各導線の電流 I A",
+        "各導線からPまで r m"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "1本の強さ",
+          "I ÷ (2πr) A/m"
+        ],
+        [
+          "向き",
+          "Xは手前、Yは奥"
+        ],
+        [
+          "合成する",
+          "等しい強さなので0 A/m"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「ツェナーダイオードは、一般に順方向電圧を加えて使用する」です。",
+      "say": "正解は二番。「ツェナーダイオードを順方向で使う」とした記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ツェナーダイオードの定電圧作用は、逆方向の降伏領域で利用します。バラクタダイオードも、逆方向の電圧を変えて静電容量を調整します。",
+      "say": "二番は、ツェナーダイオードに順方向の電圧を加えるという文でした。電圧を一定に保つ用途では、電流をふだん流す向きとは逆向きに電圧をかけます。ある値を超えると電流が流れ始め、電流が変わっても電圧は大きく変わりません。これが一番の安定化電源に使える理由です。三番は、バラクタで容量を変えて周波数を調整するという文でした。容量は電気をためる力の目安です。四番の逆向きの電圧を変えると、電気を運ぶ粒子の少ない層の幅が変わり、容量も変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "両者とも逆方向電圧を使いますが、利用するのは定電圧作用と可変容量で異なります。",
+      "say": "ツェナーは電圧を一定に保ち、バラクタは電圧で容量を変える用途に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,33 +146,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ツェナーダイオードは、定電圧素子として安定化電源回路等に用いられる",
+      "judgement_span": "定電圧素子として安定化電源回路等に用いられる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ツェナーダイオードは、一般に順方向電圧を加えて使用する",
-      "error_span": null,
+      "judgement_span": "順方向電圧",
+      "error_span": "順方向電圧",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "バラクタダイオードは、可変静電容量素子として、同調器や共振器等に用いられる",
+      "judgement_span": "可変静電容量素子として、同調器や共振器等に用いられる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "バラクタダイオードは、一般に逆方向電圧を加えて使用する",
+      "judgement_span": "逆方向電圧",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -206,6 +206,24 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "2種類のダイオードの使い方",
+      "caption": "使うのはどちらも逆方向の電圧",
+      "rows": [
+        [
+          "ツェナー",
+          "電圧を一定に保つ"
+        ],
+        [
+          "バラクタ",
+          "電圧で静電容量を変える"
+        ]
+      ]
     }
   ]
 }

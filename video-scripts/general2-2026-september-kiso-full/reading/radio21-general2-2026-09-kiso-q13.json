@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。七十五です。",
+      "say": "正解は四番。出力の振幅は入力の七十五倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "交流に対する負荷は、五キロオームが二つ並列なので二点五キロオームです。相互コンダクタンス〇点〇三ジーメンスを掛けると、増幅度の大きさは七十五です。ソース接地による位相反転も含めた符号付きの比はマイナス七十五です。",
+      "say": "四番の七十五は、電圧増幅度の大きさです。条件は、五キロオームの抵抗が二本、相互コンダクタンスは三十ミリジーメンスです。これは、入力電圧を一ボルト変えたときに電流がどれだけ変わるかの値です。交流から見ると二本の抵抗は並列なので、合成値は半分の二点五キロオームです。〇点〇三ジーメンスに二千五百オームを掛けると、七十五になります。出力が入力と逆向きに振れるので、位相まで表す符号付きの比はマイナス七十五です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "交流負荷には、ドレイン抵抗と出力側の負荷の並列値を使います。",
+      "say": "増幅度の大きさは、電圧で電流がどれだけ変わるかと、交流から見た負荷抵抗で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "25",
-      "error_span": "25",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -233,6 +233,33 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "交流負荷と電圧増幅度",
+      "caption": "選択肢は増幅度の大きさ",
+      "pinned_numbers": [
+        "相互コンダクタンス 30 mS",
+        "R₁とRₗ 各5 kΩ"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "並列した抵抗",
+          "5 kΩ ÷ 2 ＝ 2.5 kΩ"
+        ],
+        [
+          "増幅度の大きさ",
+          "0.030 S × 2,500 Ω ＝ 75"
+        ],
+        [
+          "位相",
+          "出力は入力と逆向き"
+        ]
+      ]
     }
   ]
 }

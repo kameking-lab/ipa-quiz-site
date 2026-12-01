@@ -231,7 +231,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "空欄アの正解は六番。自己、セルフです。",
+      "say": "空欄アの正解は六番。回路一はセルフ、つまり自己バイアス回路です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "空欄イの正解は二番。ブイから、アールシー掛けるアイシーと、アールシー掛けるアイビーと、ブイビーイーを引き、その全体をアールビー一で割った値です。",
+      "say": "空欄イの正解は二番。電源電圧からアールシーの電圧降下とベース、エミッタ間の電圧を引き、アールビー一で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄ウの正解は八番。固定です。",
+      "say": "空欄ウの正解は八番。回路二は固定バイアス回路です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄エの正解は四番。ブイからブイビーイーを引き、アールビー二で割った値です。",
+      "say": "空欄エの正解は四番。電源電圧とベース、エミッタ間の電圧の差を、アールビー二で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[10]",
-      "say": "空欄オの正解は十番。良いです。",
+      "say": "空欄オの正解は十番。回路一のほうが温度変化に対する安定度は良いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アとイ。回路一は自己バイアスで、アールシーにはコレクタ電流とベース電流の両方が流れます。電源電圧からその抵抗の電圧降下とベース、エミッタ間電圧を引いて、アールビー一で割ります。ウとエ。回路二は固定バイアスで、電源電圧からベース、エミッタ間電圧を引いてアールビー二で割ります。オ。回路一ではコレクタの電流が増えるとベースの電流が減る向きに働くため、温度変化に対して安定です。",
+      "say": "アは自己、ウは固定バイアスです。バイアスとは、信号がないときの電流を決めるために加える電圧です。イの式は、コレクタにつながるアールビー一を流れるベース電流です。アールシーはコレクタ電流とベース電流の合計を流します。その分の電圧とベース、エミッタ間の電圧を電源から引き、アールビー一で割ります。エの式では、アールビー二が電源につながり、アールシーの電圧降下は通りません。オは自己バイアスのほうが安定という内容です。コレクタ電流が増えるとコレクタの電圧が下がり、ベース電流も下がって元の増加を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -296,7 +296,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベースに電流を供給する抵抗が、電源とコレクタのどちらにつながるかを確認します。",
+      "say": "自己バイアス回路では、コレクタ側の電圧が変わると、ベース電流が元の変化を抑える向きに変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -356,7 +356,7 @@
       "choice_label": "7",
       "verdict": "incorrect",
       "judgement_span": "V/Rᵦ₁",
-      "error_span": "V/Rᵦ₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -372,7 +372,7 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "V/Rᵦ₂",
-      "error_span": "V/Rᵦ₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -452,6 +452,38 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "自己バイアスと固定バイアス",
+      "caption": "ベース抵抗の電源側がどこにつながるかを見る",
+      "pinned_numbers": [
+        "電源 V V",
+        "接合電圧 Vᵦₑ V",
+        "ベース抵抗 Rᵦ₁、Rᵦ₂ Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "回路1・自己",
+          "R꜀にI꜀とIᵦが流れる"
+        ],
+        [
+          "回路1・ベース電流",
+          "(V − R꜀I꜀ − R꜀Iᵦ − Vᵦₑ) ÷ Rᵦ₁"
+        ],
+        [
+          "回路2・固定",
+          "(V − Vᵦₑ) ÷ Rᵦ₂"
+        ],
+        [
+          "温度変化",
+          "回路1は電流の変化を抑える"
+        ]
+      ]
     }
   ]
 }

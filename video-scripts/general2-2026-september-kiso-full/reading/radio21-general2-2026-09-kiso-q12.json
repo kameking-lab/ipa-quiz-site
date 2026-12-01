@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。エーはイ、ビーはシーに負、イーに正です。",
+      "say": "正解は一番。構造はイで、コレクタに負、エミッタに正の電圧を加えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エミッタの矢印がベースへ向くので、ピーエヌピー形です。図二では、ピー形、エヌ形、ピー形の順のイに当たります。通常の動作でコレクタの電位はエミッタより低くなります。",
+      "say": "一番は、構造がイで、電圧はシーに負、イーに正の組合せです。エミッタは電流を運ぶ粒子を送り出す側です。その矢印が中央のベースに向く記号は、ピーエヌピー形を表します。ピー形、エヌ形、ピー形の順に並ぶのでイです。通常の動作では、送り出すエミッタの電位を、受け取るコレクタより高くします。エミッタを正、コレクタを負とする組合せになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エミッタの矢印と半導体の並びの両方から構造が分かります。",
+      "say": "ピーエヌピー形では、エミッタの矢印はベースへ向き、エミッタの電位はコレクタより高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,16 +174,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "エーはイ、ビーはシーに正、イーに負",
-      "error_span": "エーはイ、ビーはシーに正、イーに負",
+      "judgement_span": "シーに正、イーに負",
+      "error_span": "シーに正、イーに負",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "エーはア、ビーはシーに負、イーに正",
-      "error_span": "エーはア、ビーはシーに負、イーに正",
+      "judgement_span": "エーはア",
+      "error_span": "エーはア",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -238,6 +238,28 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "記号からPNP形を見分ける",
+      "caption": "エミッタの電位をコレクタより高くする",
+      "rows": [
+        [
+          "矢印",
+          "エミッタからベースへ向く"
+        ],
+        [
+          "構造イ",
+          "P形 → N形 → P形"
+        ],
+        [
+          "動作時の電圧",
+          "コレクタ側が負、エミッタ側が正"
+        ]
+      ]
     }
   ]
 }

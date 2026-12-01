@@ -211,7 +211,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "空欄アの正解は一番。オシロスコープです。",
+      "say": "空欄アの正解は一番。交流の波形を見るオシロスコープです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "空欄イの正解は七番。ボロメータブリッジです。",
+      "say": "空欄イの正解は七番。マイクロ波の電力を測るボロメータブリッジです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[8]",
-      "say": "空欄ウの正解は八番。キューメータです。",
+      "say": "空欄ウの正解は八番。コイルなどの特性を測るキューメータです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -244,7 +244,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "空欄エの正解は四番。コールラウシュブリッジです。",
+      "say": "空欄エの正解は四番。抵抗を交流で測るコールラウシュブリッジです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "id": "reveal-5",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "空欄オの正解は五番。回路計、テスタです。",
+      "say": "空欄オの正解は五番。持ち運べる回路計、つまりテスタです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。交流波形を時間に沿って見るオシロスコープです。イ。ボロメータブリッジは吸収した電力による抵抗変化を利用します。ウ。キューメータは共振を利用してコイルのインダクタンスや分布容量を求めます。エ。コールラウシュブリッジは交流による抵抗測定に使います。オ。携帯用で電圧、電流、抵抗を測れるのは回路計です。",
+      "say": "アは波の形を見るオシロスコープです。電圧が時間とともにどう変わるかを表示します。イはマイクロ波の電力を測るボロメータブリッジです。波を吸収すると部品が温まり、抵抗が変化します。その変化から電力が分かります。ウはコイルの性質を測るキューメータです。回路が特定の周波数で強く振動する共振を利用します。エは電解液や接地の抵抗を測るコールラウシュブリッジです。向きが交互に変わる交流を使い、抵抗の値を比べます。オは電圧、電流、抵抗を切り替えて測れる携帯用の回路計です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -276,7 +276,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測りたい量に加え、波形の観測、共振、交流による抵抗測定などの測定方法を確認します。",
+      "say": "測定器は何を測るかに加えて、時間変化を見るのか、変化を別の量に置き換えて測るのかで選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -296,7 +296,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガウスメータ",
-      "error_span": "ガウスメータ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -304,7 +304,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "直流電位差計",
-      "error_span": "直流電位差計",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -352,7 +352,7 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "ケルビンダブルブリッジ",
-      "error_span": "ケルビンダブルブリッジ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -425,6 +425,44 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "測りたい量と測定器",
+      "caption": "波形、電力、抵抗は測り方が違う",
+      "rows": [
+        [
+          "交流の波形",
+          "オシロスコープ"
+        ],
+        [
+          "マイクロ波の電力",
+          "ボロメータブリッジ"
+        ],
+        [
+          "コイルの特性",
+          "Qメータ"
+        ],
+        [
+          "電解液・接地抵抗",
+          "コールラウシュブリッジ"
+        ]
+      ]
+    },
+    {
+      "after_segment": "summary-1",
+      "kind": "term_list",
+      "title": "携帯用の回路計",
+      "caption": "1台で電圧、電流、抵抗を測る",
+      "rows": [
+        [
+          "テスタ",
+          "測る量を切り替えて使う"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。エーは六百、ビーは三百六十、シーは六十です。",
+      "say": "正解は四番。皮相電力は六百ボルトアンペア、有効電力は三百六十ワット、力率は六十パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "皮相電力は二百掛ける三で六百ボルトアンペアです。有効電力は抵抗で消費するので、三の二乗掛ける四十で三百六十ワットです。三百六十を六百で割ると力率は六十パーセントです。",
+      "say": "四番は、六百、三百六十、六十という組合せです。条件は、電圧二百ボルト、電流三アンペア、抵抗四十オームです。皮相電力は電圧と電流の単純な積で、二百掛ける三の六百ボルトアンペアです。実際に熱を出すのは抵抗なので、有効電力は電流の二乗に抵抗を掛けます。三の二乗掛ける四十で三百六十ワットです。この三百六十を六百で割って百を掛けると、力率は六十パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "力率は、皮相電力に占める有効電力の割合です。",
+      "say": "交流の力率は、電圧と電流の積のうち、実際に熱などに変わる電力の割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "846　360　80",
-      "error_span": "846　360　80",
+      "error_span": "846",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "600　600　80",
-      "error_span": "600　600　80",
+      "error_span": "600　80",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -238,6 +238,34 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "皮相電力・有効電力・力率",
+      "caption": "消費するのは抵抗の分",
+      "pinned_numbers": [
+        "電圧 200 V",
+        "電流 3 A",
+        "抵抗 40 Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "皮相電力",
+          "200 × 3 ＝ 600 VA"
+        ],
+        [
+          "有効電力",
+          "3² × 40 ＝ 360 W"
+        ],
+        [
+          "力率",
+          "360 ÷ 600 × 100 ＝ 60%"
+        ]
+      ]
     }
   ]
 }

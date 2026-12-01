@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。十六分のエフです。",
+      "say": "正解は二番。移動後の静電力は十六分のエフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "距離はアールから四アールになります。静電力は距離の二乗に反比例するので、元の力を十六で割ります。",
+      "say": "二番は、力が元の十六分の一になるという答えです。移動前の距離はアールメートル。電荷をそこからさらに三アールメートル離すので、移動後の距離は四アールです。電荷は同じなので、電気の量で決まる部分は変わりません。静電力は距離の二乗に反比例します。距離が四倍なら、四を二乗した十六で元のエフを割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "距離が四倍になると、静電力の大きさは十六分の一になります。",
+      "say": "点電荷の間の力は、二点間の距離を求めてから、その距離の二乗で比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "F/25",
-      "error_span": "F/25",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -183,7 +183,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "F/9",
-      "error_span": "F/9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -191,7 +191,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "F/3",
-      "error_span": "F/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -233,6 +233,34 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kiso-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "点電荷の距離と静電力",
+      "caption": "元の距離に移動分を足す",
+      "pinned_numbers": [
+        "初めの距離 r m",
+        "移動距離 3r m",
+        "初めの力 F N"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "移動後の距離",
+          "r ＋ 3r ＝ 4r"
+        ],
+        [
+          "距離の2乗の比",
+          "4² ＝ 16"
+        ],
+        [
+          "移動後の静電力",
+          "F ÷ 16"
+        ]
+      ]
     }
   ]
 }
