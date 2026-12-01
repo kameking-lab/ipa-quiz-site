@@ -1,0 +1,248 @@
+{
+  "question_id": "ip-2022cbt-am-q77",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクション処理のACID 特性に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "索引を用意することによって、データの検索時の検索速度を高めることができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データの更新時に、一連の処理が全て実行されるか、全く実行されないように制御することによって、原子性を保証することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データベースの複製を複数のサーバに分散配置することによって、可用性を高めることができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "テーブルを正規化することによって、データに矛盾や重複が生じるのを防ぐことができる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "トランザクション処理のACID 特性について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q77.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。トランザクション処理のACID 特性。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクション処理のACID 特性に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q77.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、索引を用意することによって、データの検索時の検索速度を高めることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、データの更新時に、一連の処理が全て実行されるか、全く実行されないように制御することによって、原子性を保証することができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、データベースの複製を複数のサーバに分散配置することによって、可用性を高めることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、テーブルを正規化することによって、データに矛盾や重複が生じるのを防ぐことができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トランザクション処理のACID 特性について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q77.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。原子性を保証することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、原子性を保証することができる、という内容でした。例えば振込で、片方の残高だけを更新した状態を残さないようにします。一連の処理を全部まとめて確定し、失敗時は取り消す性質が原子性です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q77.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、索引を用意することによって、データの検索時の検索速度を高めることができる、という内容でした。索引を使うとデータを効率よく探せます。索引は検索を速くする仕組みで、複数の更新を一まとまりとして確定する性質とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q77.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、データベースの複製を複数のサーバに分散配置することによって、可用性を高めることができる、という内容でした。複製を別のサーバで使えるようにする構成は、障害時に利用を続けるためのものです。ACIDのエーは可用性ではなく、更新結果の原子性です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q77.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、テーブルを正規化することによって、データに矛盾や重複が生じるのを防ぐことができる、という内容でした。正規化は、重複や更新時の矛盾を抑えるよう表の構造を整理します。ACIDが扱うのは、トランザクションを実行するときなどに成り立つ性質です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q77.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "これにより、一連の処理が途中で中断しても、データに矛盾が生じないように制御されます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "索引を用意することによって、データの検索時の検索速度を高めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "原子性を保証することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "データベースの複製を複数のサーバに分散配置することによって、可用性を高めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "テーブルを正規化することによって、データに矛盾や重複が生じるのを防ぐことができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q77.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q77.09",
+        "q77.10",
+        "q77.11",
+        "q77.12"
+      ],
+      "kind": "compare",
+      "title": "トランザクション処理のACID 特性",
+      "rows": [
+        [
+          "イ",
+          "例えば振込で、片方の残高だけを更新した状態を残さないようにします"
+        ],
+        [
+          "ア",
+          "索引を使うとデータを効率よく探せます"
+        ],
+        [
+          "ウ",
+          "複製を別のサーバで使えるようにする構成は、障害時に利用を続けるためのものです"
+        ],
+        [
+          "エ",
+          "正規化は、重複や更新時の矛盾を抑えるよう表の構造を整理します"
+        ]
+      ],
+      "active": {
+        "q77.09": 0,
+        "q77.10": 1,
+        "q77.11": 2,
+        "q77.12": 3
+      }
+    }
+  ]
+}

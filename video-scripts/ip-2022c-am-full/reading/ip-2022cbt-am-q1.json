@@ -1,0 +1,312 @@
+{
+  "question_id": "ip-2022cbt-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "著作権及び特許権に関する記述a~cのうち、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 偶然二つの同じようなものが生み出された場合、発明に伴う特許権は両方に認められるが、著作権は一方の著作者にだけ認められる。",
+      "b ソフトウェアの場合、特許権も著作権もソースプログラムリストに対して認められる。",
+      "c 特許権の取得には出願と登録が必要だが、著作権は出願や登録の必要はない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "著作権及び特許権について。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。著作権及び特許権。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "著作権及び特許権に関する記述aからcのうち、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、偶然二つの同じようなものが生み出された場合、発明に伴う特許権は両方に認められるが、著作権は一方の著作者にだけ認められる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、ソフトウェアの場合、特許権も著作権もソースプログラムリストに対して認められる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、特許権の取得には出願と登録が必要だが、著作権は出願や登録の必要はない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "著作権及び特許権について。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。シー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー、という内容でした。特許権は、出願し審査を経て設定登録されると発生します。著作物を創作したときに生じる著作権は、その発生に申請や登録を要しません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aは、特許権と著作権の扱いを取り違えています。同じ発明なら原則として先願が優先され、他人の作品に依拠せず独立して創作した表現はそれぞれ保護され得ます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ビー、という内容でした。ソースコードは表現として著作権の対象になり得ます。特許が保護するのは、所定の要件を満たして登録された発明であり、ソースの記述そのものとは異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。cは合っています。bのうち、ソースの表現は著作権の対象になり得ますが、特許権が対象とするのはプログラムに関係する発明です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.16",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "したがって、cの記述が適切です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.12",
+        "q1.13",
+        "q1.14",
+        "q1.15"
+      ],
+      "kind": "compare",
+      "title": "著作権及び特許権",
+      "rows": [
+        [
+          "エ",
+          "特許権は、出願し審査を経て設定登録されると発生します"
+        ],
+        [
+          "ア",
+          "aは、特許権と著作権の扱いを取り違えています"
+        ],
+        [
+          "イ",
+          "ソースコードは表現として著作権の対象になり得ます"
+        ],
+        [
+          "ウ",
+          "cは合っています"
+        ]
+      ],
+      "active": {
+        "q1.12": 0,
+        "q1.13": 1,
+        "q1.14": 2,
+        "q1.15": 3
+      }
+    }
+  ]
+}

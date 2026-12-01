@@ -1,0 +1,251 @@
+{
+  "question_id": "ip-2022cbt-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムによる内部統制を目的として、幾つかの機能を実装した。次の処理は、どの機能の実現例として適切か。",
+    "conditions": [
+      "ログイン画面を表示して利用者 IDとパスワードを入力する。利用者 IDとパスワードの組合せがあらかじめ登録されている内容と一致する場合は業務メニュー画面に遷移する。一致しない場合は遷移せずにエラーメッセージを表示する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "システム障害の検知"
+      },
+      {
+        "label_official": "イ",
+        "text": "システムによるアクセス制御"
+      },
+      {
+        "label_official": "ウ",
+        "text": "利用者に対するアクセス権の付与"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者のパスワード設定の妥当性の確認"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "システムによる内部統制を目的について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。システムによる内部統制を目的。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムによる内部統制を目的として、幾つかの機能を実装した。次の処理は、どの機能の実現例として適切か。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ログイン画面を表示して利用者 IDとパスワードを入力する。利用者 IDとパスワードの組合せがあらかじめ登録されている内容と一致する場合は業務メニュー画面に遷移する。一致しない場合は遷移せずにエラーメッセージを表示する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、システム障害の検知。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q37.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、システムによるアクセス制御。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、利用者に対するアクセス権の付与。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q37.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、利用者のパスワード設定の妥当性の確認。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q37.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システムによる内部統制を目的について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。システムによるアクセス制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、システムによるアクセス制御、という内容でした。登録済みの識別情報との照合に成功した利用者だけを業務メニューに通しています。本人確認を基にシステムの利用を制限する仕組みです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q37.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、システム障害の検知、という内容でした。障害の検知では、装置やソフトウェアの異常を監視します。入力内容が登録と一致せずログインできないことは、認証の判定結果です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q37.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、利用者に対するアクセス権の付与、という内容でした。アクセス権の付与は、誰にどの機能を使わせるかを新たに設定することです。ここでは既に登録されている情報で利用可否を判定しています。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q37.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者のパスワード設定の妥当性の確認、という内容でした。パスワードの長さや文字種などが設定ルールを満たすかを調べてはいません。登録済みの情報と一致するかを判定して、ログインを制御します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q37.14",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "利用者IDとパスワードの組合せによる認証は、システムへのアクセスを許可された正規の利用者のみに限定するための機能です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "システム障害の検知",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "システムによるアクセス制御",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者に対するアクセス権の付与",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者のパスワード設定の妥当性の確認",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q37.10",
+        "q37.11",
+        "q37.12",
+        "q37.13"
+      ],
+      "kind": "compare",
+      "title": "システムによる内部統制を目的",
+      "rows": [
+        [
+          "イ",
+          "登録済みの識別情報との照合に成功した利用者だけを業務メニューに通しています"
+        ],
+        [
+          "ア",
+          "障害の検知では、装置やソフトウェアの異常を監視します"
+        ],
+        [
+          "ウ",
+          "アクセス権の付与は、誰にどの機能を使わせるかを新たに設定することです"
+        ],
+        [
+          "エ",
+          "パスワードの長さや文字種などが設定ルールを満たすかを調べてはいません"
+        ]
+      ],
+      "active": {
+        "q37.10": 0,
+        "q37.11": 1,
+        "q37.12": 2,
+        "q37.13": 3
+      }
+    }
+  ]
+}

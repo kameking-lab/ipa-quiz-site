@@ -1,0 +1,241 @@
+{
+  "question_id": "ip-2022cbt-am-q95",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "攻撃対象とは別の Web サイトから盗み出すなどによって、不正に取得した大量の認証情報を流用し、標的とする Web サイトに不正に侵入を試みるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DoS 攻撃"
+      },
+      {
+        "label_official": "イ",
+        "text": "SQLインジェクション"
+      },
+      {
+        "label_official": "ウ",
+        "text": "パスワードリスト攻撃"
+      },
+      {
+        "label_official": "エ",
+        "text": "フィッシング"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "攻撃対象について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q95.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。攻撃対象。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "攻撃対象とは別のウェブサイトから盗み出すなどによって、不正に取得した大量の認証情報を流用し、標的とするウェブサイトに不正に侵入を試みるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q95.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、DoS 攻撃。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、SQLインジェクション。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q95.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、パスワードリスト攻撃。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q95.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、フィッシング。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q95.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "攻撃対象について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q95.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。パスワードリスト攻撃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q95.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、パスワードリスト攻撃、という内容でした。別のサービスで漏えいした認証情報が使い回されることによる不正ログインです。サービスごとに異なるパスワードを使うと被害を抑えられます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q95.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、DoS 攻撃、という内容でした。DoSは、サービスの処理を妨げ、利用できない状態にする攻撃を指します。設問は別のサイトから漏れた認証情報の流用を問うています。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q95.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、SQLインジェクション、という内容でした。SQLインジェクションは、データベースとのやり取りに関わる脆弱性を狙います。既に漏えいした認証情報の流用を特徴とする手口とは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q95.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、フィッシング、という内容でした。フィッシングは、正規の通知などを装って、利用者から認証情報などをだまし取る行為です。設問の着眼点は取得後の情報の流用です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q95.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "これは多くのユーザーが複数のサービスで同じパスワードを使い回す傾向があることを突いたものです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DoS 攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SQLインジェクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "パスワードリスト攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フィッシング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q95.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q95.09",
+        "q95.10",
+        "q95.11"
+      ],
+      "kind": "compare",
+      "title": "攻撃対象",
+      "rows": [
+        [
+          "ウ",
+          "別のサービスで漏えいした認証情報が使い回されることによる不正ログインです"
+        ],
+        [
+          "ア",
+          "DoSは、サービスの処理を妨げ、利用できない状態にする攻撃を指します"
+        ],
+        [
+          "イ",
+          "SQLインジェクションは、データベースとのやり取りに関わる脆弱性を狙います"
+        ]
+      ],
+      "active": {
+        "q95.09": 0,
+        "q95.10": 1,
+        "q95.11": 2
+      }
+    }
+  ]
+}

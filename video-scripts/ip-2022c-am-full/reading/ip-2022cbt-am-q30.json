@@ -1,0 +1,233 @@
+{
+  "question_id": "ip-2022cbt-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "営業利益を求める計算式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(売上高)-(売上原価)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(売上総利益)- (販売費及び一般管理費)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(経常利益)+(特別利益)-(特別損失)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(税引前当期純利益)-(法人税,住民税及び事業税)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "営業利益を求める計算式はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "営業利益を求める計算式はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、売上高、-、売上原価。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、売上総利益、- 、販売費及び一般管理費。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、経常利益、+、特別利益、-、特別損失。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、税引前当期純利益、-、法人税,住民税及び事業税。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "営業利益を求める計算式はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q30.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。、売上総利益、- 、販売費及び一般管理費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、売上総利益、- 、販売費及び一般管理費、という内容でした。本業で得た売上総利益から、販売や事業の管理にかかった販売費及び一般管理費を引くと、営業活動の利益が分かります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、売上高、-、売上原価、という内容でした。売上高から商品の仕入れや製造にかかった売上原価を引くと、売上総利益になります。営業利益を求めるには、そこから販管費も引きます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、経常利益、+、特別利益、-、特別損失、という内容でした。経常利益に特別な収益と損失を反映して、税引前当期純利益を求める計算です。営業利益はそれらを含める前の段階で求めます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、税引前当期純利益、-、法人税,住民税及び事業税、という内容でした。税引前当期純利益から法人税などを引くのは、税引後の利益を求める段階です。営業利益は、売上総利益から販管費を引いて求めます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q30.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "その他の選択肢は異なる利益段階や税務上の計算式です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(売上高)-(売上原価)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(売上総利益)- (販売費及び一般管理費)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(経常利益)+(特別利益)-(特別損失)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(税引前当期純利益)-(法人税,住民税及び事業税)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.10",
+        "q30.11",
+        "q30.12"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "ア",
+          "売上高から商品の仕入れや製造にかかった売上原価を引くと、売上総利益になります"
+        ],
+        [
+          "ウ",
+          "経常利益に特別な収益と損失を反映して、税引前当期純利益を求める計算です"
+        ],
+        [
+          "エ",
+          "税引前当期純利益から法人税などを引くのは、税引後の利益を求める段階です"
+        ]
+      ],
+      "active": {
+        "q30.10": 0,
+        "q30.11": 1,
+        "q30.12": 2
+      }
+    }
+  ]
+}

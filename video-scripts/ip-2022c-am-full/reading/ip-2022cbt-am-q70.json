@@ -1,0 +1,306 @@
+{
+  "question_id": "ip-2022cbt-am-q70",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メールにデジタル署名を付与することによって得られる効果だけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 可用性が向上する。",
+      "b 完全性が向上する。",
+      "c 機密性が向上する。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q70.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールにデジタル署名を付与することによって得られる効果だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、可用性が向上する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、完全性が向上する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、機密性が向上する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q70.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q70.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q70.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q70.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q70.11",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q70.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー、という内容でした。受信側が署名を検証すれば、本文が途中で改変された場合に検知できます。内容の正しさを確認する完全性に対応する効果です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q70.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。bの完全性は、改ざんの有無を確認できるため向上します。aの可用性は利用できる状態を保つ性質で、メールの署名では停止を防げません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q70.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, シー、という内容でした。aの可用性を高めるには障害などへの備えが必要です。また、cの機密性を守るには、署名とは別に内容の暗号化などが必要です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q70.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, シー、という内容でした。bの完全性には効果がありますが、署名で本文が見えなくなるわけではありません。内容が第三者に読まれないようにするには暗号化などが必要です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q70.16",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "これにより、データの正当性と信頼性が向上します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q70.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q70.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q70.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q70.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q70.12",
+        "q70.13",
+        "q70.14",
+        "q70.15"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "受信側が署名を検証すれば、本文が途中で改変された場合に検知できます"
+        ],
+        [
+          "ア",
+          "bの完全性は、改ざんの有無を確認できるため向上します"
+        ],
+        [
+          "イ",
+          "aの可用性を高めるには障害などへの備えが必要です"
+        ],
+        [
+          "エ",
+          "bの完全性には効果がありますが、署名で本文が見えなくなるわけではありません"
+        ]
+      ],
+      "active": {
+        "q70.12": 0,
+        "q70.13": 1,
+        "q70.14": 2,
+        "q70.15": 3
+      }
+    }
+  ]
+}

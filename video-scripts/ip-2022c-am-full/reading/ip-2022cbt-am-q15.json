@@ -1,0 +1,292 @@
+{
+  "question_id": "ip-2022cbt-am-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "業務プロセスを、例示する UML のアクティビティ図を使ってモデリングしたとき,表現できるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "業務で必要となるコスト"
+      },
+      {
+        "label_official": "イ",
+        "text": "業務で必要となる時間"
+      },
+      {
+        "label_official": "ウ",
+        "text": "業務で必要となる成果物の品質指標"
+      },
+      {
+        "label_official": "エ",
+        "text": "業務で必要となる人の役割"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "業務の流れを表す図について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。業務の流れを表す図。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "業務プロセスを、例示するユーエムエルのアクティビティ図を使ってモデリングしたとき,表現できるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "図は横方向を業務群エーとビー、縦方向を担当XとYに分けています。開始後にXの業務a、Yの業務bと進みます。判定がノーならaへ戻り、イエスならXの業務cへ進んで終わります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、業務で必要となるコスト。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、業務で必要となる時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、業務で必要となる成果物の品質指標。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、業務で必要となる人の役割。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業務の流れを表す図について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。業務で必要となる人の役割。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、業務で必要となる人の役割、という内容でした。原本ではXの区画に業務aとc、Yの区画に業務bが置かれています。このように業務を区画で分けることで、担当する人の役割を表せます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、業務で必要となるコスト、という内容でした。図には、作業の実行順序や条件に応じた流れが描かれています。各作業にかかる金額や必要な費用の内訳を示すものではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、業務で必要となる時間、という内容でした。矢印が示すのは、どの作業の後にどの作業を行うかです。図に時間を表す目盛はなく、それぞれの所要時間は読み取れません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、業務で必要となる成果物の品質指標、という内容でした。分岐の条件や次の作業は分かりますが、成果物をどの指標で評価するかは図に示されていません。図の区画は作業の分担を表します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "品質指標は、テスト計画や品質管理プロセスにおいて定義、測定されるものです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "業務で必要となるコスト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "業務で必要となる時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "業務で必要となる成果物の品質指標",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "業務で必要となる人の役割",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UML",
+      "meaning": "原文の表記「UML」",
+      "reading": "ユーエムエル"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の表記「B」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://www.itpassportsiken.com/kakomon/04_haru/img/15.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.itpassportsiken.com/kakomon/04_haru/img/15.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.11",
+        "q15.12",
+        "q15.13"
+      ],
+      "kind": "compare",
+      "title": "業務の流れを表す図",
+      "rows": [
+        [
+          "エ",
+          "原本ではXの区画に業務aとc、Yの区画に業務bが置かれています"
+        ],
+        [
+          "ア",
+          "図には、作業の実行順序や条件に応じた流れが描かれています"
+        ],
+        [
+          "イ",
+          "矢印が示すのは、どの作業の後にどの作業を行うかです"
+        ]
+      ],
+      "active": {
+        "q15.11": 0,
+        "q15.12": 1,
+        "q15.13": 2
+      }
+    }
+  ]
+}

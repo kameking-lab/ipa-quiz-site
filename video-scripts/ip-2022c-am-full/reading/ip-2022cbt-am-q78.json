@@ -1,0 +1,514 @@
+{
+  "question_id": "ip-2022cbt-am-q78",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関数 checkDigitは、10進9桁の整数の各桁の数字が上位の桁から順に格納された整数型の配列 originalDigit を引数として、次の手順で計算したチェックデジットを戻り値とする。プログラム中の a に入れる字句として、適切なものはどれか。ここで、配列の要素番号は1から始まる。",
+    "conditions": [
+      "[手順]",
+      "(1) 配列 originalDigit の要素番号1~9の要素の値を合計する。",
+      "(2) 合計した値が9より大きい場合は、合計した値を 10 進の整数で表現したときの各桁の数字を合計する。この操作を、合計した値が9以下になるまで繰り返す。",
+      "(3) (2) で得られた値をチェックデジットとする。",
+      "[プログラム]",
+      "○整数型:checkDigit(整数型の配列: originalDigit)",
+      "整数型:i,j,k",
+      "j ← 0",
+      "for (iを1から originalDigitの要素数まで1ずつ増やす)",
+      "j ← j + originalDigit[i]",
+      "endfor",
+      "while (jが 9 より大きい)",
+      "k ← j ÷ 10の商 /* 10進9桁の数の場合、jが2桁を超えることはない */",
+      "a",
+      "endwhile",
+      "return j"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "j ← j - 10 × k"
+      },
+      {
+        "label_official": "イ",
+        "text": "j ← k + (j - 10 × k)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "j ← k + (j - 10) × k"
+      },
+      {
+        "label_official": "エ",
+        "text": "j ← k + j"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "プログラム中の a に入れる字句として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q78.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。関数 checkDigit。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数 checkDigitは、10進9桁の整数の各桁の数字が上位の桁から順に格納された整数型の配列 originalDigit を引数として、次の手順で計算したチェックデジットを戻り値とする。プログラム中のエーに入れる字句として、適切なものはどれか。ここで、配列の要素番号は1から始まる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "手順。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、 配列 originalDigit の要素番号1から9の要素の値を合計する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、 合計した値が9より大きい場合は、合計した値を 10進の整数で表現したときの各桁の数字を合計する。この操作を、合計した値が9以下になるまで繰り返す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3、 、2、 で得られた値をチェックデジットとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "プログラム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "まる整数型、checkDigit、整数型の配列、 originalDigit。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "整数型、アイ,ジェイ,ケー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ジェイ、へ 0。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "for 、iを1から originalDigitの要素数まで1ずつ増やす。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.12",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "ジェイ、へジェイ + originalDigit、アイ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.13",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "endfor。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.14",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "while 、jが 9より大きい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.15",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ケー、へジェイ割る 10の商、または、* 10進9桁の数の場合、jが2桁を超えることはない *、または。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.16",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "エー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.17",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "endwhile。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.18",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "return ジェイ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.19",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ジェイへジェイ - 10掛けるケー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q78.20",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ジェイへケー + 、ジェイ - 10掛けるケー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.21",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ジェイへケー + 、ジェイ - 10、 掛けるケー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q78.22",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ジェイへケー + ジェイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q78.23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラム中のエーに入れる字句として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q78.24",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ジェイへケー + 、ジェイ - 10掛けるケー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.25",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ジェイへケー + 、ジェイ - 10掛けるケー、という内容でした。jを10で割った商kが10の位です。jから10掛けるkを引いた値は1の位なので、二つを足すと各桁の合計を得られます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q78.26",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ジェイへジェイ - 10掛けるケー、という内容でした。jマイナス10掛けるkで得られるのは1の位だけです。例えばjが26のときは6になり、10の位の2が合計に入っていません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q78.27",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ジェイへケー + 、ジェイ - 10、 掛けるケー、という内容でした。jから固定値10を引いてkを掛けても、1の位にはなりません。例えばjイコール26、ケーイコール2では34となり、各桁の和8と一致しません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q78.28",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ジェイへケー + ジェイ、という内容でした。jにkを足すと、jが26なら28になります。求めるのは26と2の合計ではなく、二つの桁の値である2と6の合計です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q78.29",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "このプログラムの手順、2、では、合計値`ジェイ`が9より大きい場合に、`ジェイ`の各桁の数字を合計する操作を繰り返します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "j ← j - 10 × k",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.26"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "j ← k + (j - 10 × k)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.25"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "j ← k + (j - 10) × k",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.27"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "j ← k + j",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q78.28"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "原文の表記「○」",
+      "reading": "まる"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の表記「:」",
+      "reading": "、"
+    },
+    {
+      "literal": "i",
+      "meaning": "原文の表記「i」",
+      "reading": "アイ"
+    },
+    {
+      "literal": "j",
+      "meaning": "原文の表記「j」",
+      "reading": "ジェイ"
+    },
+    {
+      "literal": "k",
+      "meaning": "原文の表記「k」",
+      "reading": "ケー"
+    },
+    {
+      "literal": "←",
+      "meaning": "原文の表記「←」",
+      "reading": "へ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": " /",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の値",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q78.25",
+        "q78.26",
+        "q78.27",
+        "q78.28"
+      ],
+      "kind": "compare",
+      "title": "関数 checkDigit",
+      "rows": [
+        [
+          "イ",
+          "jを10で割った商kが10の位です"
+        ],
+        [
+          "ア",
+          "j－10×kで得られるのは1の位だけです"
+        ],
+        [
+          "ウ",
+          "jから固定値10を引いてkを掛けても、1の位にはなりません"
+        ],
+        [
+          "エ",
+          "jにkを足すと、jが26なら28になります"
+        ]
+      ],
+      "active": {
+        "q78.25": 0,
+        "q78.26": 1,
+        "q78.27": 2,
+        "q78.28": 3
+      }
+    }
+  ]
+}

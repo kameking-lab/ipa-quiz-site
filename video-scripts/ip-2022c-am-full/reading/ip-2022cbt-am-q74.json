@@ -1,0 +1,227 @@
+{
+  "question_id": "ip-2022cbt-am-q74",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "サーバ室など、セキュリティで保護された区画への入退室管理において、一人の認証で他者も一緒に入室する共連れの防止対策として、利用されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アンチパスバック"
+      },
+      {
+        "label_official": "イ",
+        "text": "コールバック"
+      },
+      {
+        "label_official": "ウ",
+        "text": "シングルサインオン"
+      },
+      {
+        "label_official": "エ",
+        "text": "バックドア"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q74.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問74。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q74.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サーバ室など、セキュリティで保護された区画への入退室管理において、一人の認証で他者も一緒に入室する共連れの防止対策として、利用されるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q74.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、アンチパスバック。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、コールバック。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、シングルサインオン。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、バックドア。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q74.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アンチパスバック。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アンチパスバック、という内容でした。ある認証情報で入室すると、対応する退室が記録されるまで同じ情報で再度入室できなくします。入退室の状態を用いて認証情報の使い回しを抑えます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q74.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、コールバック、という内容でした。コールバック認証では、接続要求の後に登録済みの連絡先へ掛け直すなどして確認します。入室と退室を対応させて制御する方式ではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q74.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、シングルサインオン、という内容でした。一回の認証で複数のサービスを利用する仕組みがシングルサインオンです。物理的な区画の入退室の回数や順序を制限するものではありません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q74.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、バックドア、という内容でした。バックドアは正規とは別の不正なアクセス経路などを指します。入退室時に同じ認証情報が使い回されることへの対策ではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q74.13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "入室した記録の後に対応する退室が記録されるまで、同じ認証情報での再入室を認めず、複数人で認証情報を使い回すことを抑えます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アンチパスバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "コールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "シングルサインオン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "バックドア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q74.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q74.11",
+        "q74.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "1回の認証で複数のサービスを利用する仕組みがシングルサインオンです"
+        ],
+        [
+          "エ",
+          "バックドアは正規とは別の不正なアクセス経路などを指します"
+        ]
+      ],
+      "active": {
+        "q74.11": 0,
+        "q74.12": 1
+      }
+    }
+  ]
+}

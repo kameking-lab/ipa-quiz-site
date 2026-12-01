@@ -1,0 +1,230 @@
+{
+  "question_id": "ip-2022cbt-am-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "社内に設置された無線 LAN ネットワークに接続している業務用のPCで、インターネット上のある Web サイトを閲覧した直後, Web ブラウザが突然終了したり、見知らぬファイルが作成されたりするなど、マルウェアに感染した可能性が考えられる事象が発生した。このPCの利用者が最初に取るべき行動として適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Web ブラウザを再インストールする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "マルウェア対策ソフトのマルウェア定義ファイルを最新にする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "無線LANとの通信を切断し、PCをネットワークから隔離する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "無線通信の暗号化方式を変更する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "このPCの利用者が最初に取るべき行動として適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q100.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社内に設置された無線エルエーエヌネットワークに接続している業務用のピーシーで、インターネット上のあるウェブサイトを閲覧した直後, ウェブブラウザが突然終了したり、見知らぬファイルが作成されたりするなど、マルウェアに感染した可能性が考えられる事象が発生した。このピーシーの利用者が最初に取るべき行動として適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ウェブブラウザを再インストールする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q100.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、マルウェア対策ソフトのマルウェア定義ファイルを最新にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q100.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、無線LANとの通信を切断し、ピーシーをネットワークから隔離する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q100.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、無線通信の暗号化方式を変更する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このピーシーの利用者が最初に取るべき行動として適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q100.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。無線LANとの通信を切断し、ピーシーをネットワークから隔離する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q100.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、無線LANとの通信を切断し、ピーシーをネットワークから隔離する、という内容でした。感染を疑う端末をネットワークから切り離せば、他の機器への感染や外部への情報送信を抑えられます。調査や対処を進める前の初動です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q100.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ウェブブラウザを再インストールする、という内容でした。ブラウザを再インストールしても、端末上のマルウェアを取り除けるとは限りません。初動では、他の機器や外部への通信を防ぐため、端末を隔離します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q100.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、マルウェア対策ソフトのマルウェア定義ファイルを最新にする、という内容でした。定義ファイルの更新は調査や検知に役立つ場合がありますが、その間も通信で被害が広がる可能性があります。先にネットワークから切り離します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q100.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、無線通信の暗号化方式を変更する、という内容でした。通信の暗号化方式を変えても、感染した可能性がある端末の通信を止めることはできません。先に端末を隔離する必要があります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q100.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "これにより、他のシステムへの影響を最小限に抑えることができます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Web ブラウザを再インストールする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "マルウェア対策ソフトのマルウェア定義ファイルを最新にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "無線LANとの通信を切断し、PCをネットワークから隔離する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "無線通信の暗号化方式を変更する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q100.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "原文の表記「PC」",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "原文の表記「LAN」",
+      "reading": "エルエーエヌ"
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "question_id": "ip-2022cbt-am-q64",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2022r04_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "a~d のうち、ファイアウォールの設置によって実現できる事項として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 外部に公開する Web サーバやメールサーバを設置するためのDMZ の構築",
+      "b 外部のネットワークから組織内部のネットワークへの不正アクセスの防止",
+      "c サーバルームの入り口に設置することによるアクセスを承認された人だけの入室",
+      "d 不特定多数のクライアントからの大量の要求を複数のサーバに動的に振り分けることによるサーバ負荷の分散"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q64.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからディーのうち、ファイアウォールの設置によって実現できる事項として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、外部に公開するウェブサーバやメールサーバを設置するためのDMZ の構築。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、外部のネットワークから組織内部のネットワークへの不正アクセスの防止。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、サーバルームの入り口に設置することによるアクセスを承認された人だけの入室。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、不特定多数のクライアントからの大量の要求を複数のサーバに動的に振り分けることによるサーバ負荷の分散。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q64.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q64.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q64.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q64.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q64.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q64.12",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q64.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。公開用サーバを内部から分離した領域に置き、領域の間で許可した通信だけを通せます。外部から内部への不正な通信も制限できます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q64.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー, ディー、という内容でした。aとbはファイアウォールで通信を分離、制御する例です。dのようにサーバへの要求を分散する役割は、通常ロードバランサが担います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q64.15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。bは外部から内部への通信を制御するので該当します。cのサーバ室の入室許可は、認証カードなどを使う物理的な入退室管理です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q64.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。cは部屋への入退室管理、dはサーバの負荷分散です。ファイアウォールが行うのは、ネットワーク間の通信の許可や拒否です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q64.17",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "DMZは外部に公開するサーバを設置するための隔離領域であり、ファイアウォールはその境界に設置され通信を制御します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q64.13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q64.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q64.15"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q64.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q64.13",
+        "q64.14",
+        "q64.15",
+        "q64.16"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "公開用サーバを内部から分離した領域に置き、領域の間で許可した通信だけを通せます"
+        ],
+        [
+          "イ",
+          "aとbはファイアウォールで通信を分離・制御する例です"
+        ],
+        [
+          "ウ",
+          "bは外部から内部への通信を制御するので該当します"
+        ],
+        [
+          "エ",
+          "cは部屋への入退室管理、dはサーバの負荷分散です"
+        ]
+      ],
+      "active": {
+        "q64.13": 0,
+        "q64.14": 1,
+        "q64.15": 2,
+        "q64.16": 3
+      }
+    }
+  ]
+}
