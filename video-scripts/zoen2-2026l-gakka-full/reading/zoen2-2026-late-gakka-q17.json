@@ -1,0 +1,198 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土工に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "盛土材料として，締固め後のせん断強度が高く，圧縮性が小さい土を使用した。"
+      },
+      {
+        "label_official": "2",
+        "text": "切土法面の法肩の施工に当たり，崩壊防止と景観上の配慮のため，ラウンディングを行った。"
+      },
+      {
+        "label_official": "3",
+        "text": "タイヤローラを用いた盛土の締固めに当たり，粘性土であったため，タイヤの接地圧を低くした。"
+      },
+      {
+        "label_official": "4",
+        "text": "盛土の施工において，雨水による浸食を防ぐため，盛土上面は勾配を付けずに水平になるように施工した。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "土工に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。切土と盛土。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土工に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。盛土材料として、締固め後のせん断強度が高く、圧縮性が小さい土を使用した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。切土法面の法肩の施工に当たり、崩壊防止と景観上の配慮のため、ラウンディングを行った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。タイヤローラを用いた盛土の締固めに当たり、粘性土であったため、タイヤの接地圧を低くした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。盛土の施工において、雨水による浸食を防ぐため、盛土上面は勾配を付けずに水平になるように施工した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土工に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。盛土の施工において、雨水による浸食を防ぐため、盛土上面は勾配を付けずに水平になるように施工したです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "盛土上面には排水できる勾配を設けます。上面を水平にすると、降雨時に水がたまりやすくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。締固め後の強度が高く、圧縮しにくい材料は盛土に適します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ラウンディングは法肩の角を丸めて、崩れや景観に配慮する施工です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。粘性土に対して負担を調整しながらタイヤローラを使う記述です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "表面に長く水がとどまると、盛土の含水状態にも影響します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "盛土材料として，締固め後のせん断強度が高く，圧縮性が小さい土を使用した。",
+      "error_span": "盛土材料として，締固め後のせん断強度が高く，圧縮性が小さい土を使用した。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "切土法面の法肩の施工に当たり，崩壊防止と景観上の配慮のため，ラウンディングを行った。",
+      "error_span": "切土法面の法肩の施工に当たり，崩壊防止と景観上の配慮のため，ラウンディングを行った。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤローラを用いた盛土の締固めに当たり，粘性土であったため，タイヤの接地圧を低くした。",
+      "error_span": "タイヤローラを用いた盛土の締固めに当たり，粘性土であったため，タイヤの接地圧を低くした。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "盛土の施工において，雨水による浸食を防ぐため，盛土上面は勾配を付けずに水平になるように施工した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    }
+  ]
+}

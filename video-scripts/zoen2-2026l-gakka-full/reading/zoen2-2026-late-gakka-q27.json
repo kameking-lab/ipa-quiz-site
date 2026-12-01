@@ -1,0 +1,250 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す工程表（バーチャート）から読み取ることのできる内容として，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工種Ｃを1 日短縮すると，必ず全体工期が1 日短縮される。"
+      },
+      {
+        "label_official": "2",
+        "text": "工種Ｄが1 日遅れると，必ず全体工期が1 日延びる。"
+      },
+      {
+        "label_official": "3",
+        "text": "工種Ｅは，工種Ｂ，Ｃ，Ｄが完了していなくても着手できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "全体工期は 14 日間である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工程表の作業期間から読み取ることのできる適当な内容を一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。バーチャート工程表。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-2",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "バーチャート工程表。横軸は日数で、起点から何日経過したかを示します。工種エー、準備は起点から2日目の境まで。ビー、掘取りは2日目の境から9日目の境まで。シー、運搬は3日目の境から10日目の境まで。ディー、植え穴掘りは2日目の境から12日目の境まで。イー、植付けは4日目の境から14日目の境まで。エフ、跡片付けは14日目の境から17日目の境までです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示された工程表、バーチャート、から読み取ることのできる内容として、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。工種シーを1、日短縮すると、必ず全体工期が1、日短縮される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工種ディーが1、日遅れると、必ず全体工期が1、日延びる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工種イーは、工種ビー、シー、ディーが完了していなくても着手できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。全体工期は、14、日間である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程表の作業期間から読み取ることのできる適当な内容を一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。工種イーは、工種ビー、シー、ディーが完了していなくても着手できるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "バーが重なる期間を見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。バーの長さから、シーを短縮すると工事全体も必ず短縮するとは判断できません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ディーが1日遅れたときの全体への影響を、この図だけから確定することはできません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。全体の工事は14日目より後も続き、工種エフのバーは17日目まであります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "工種イーのバーは、工種ビー、シー、ディーのバーがいずれも終わっていない時点で始まっています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "工種Ｃを1 日短縮すると，必ず全体工期が1 日短縮される。",
+      "error_span": "工種Ｃを1 日短縮すると，必ず全体工期が1 日短縮される。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "工種Ｄが1 日遅れると，必ず全体工期が1 日延びる。",
+      "error_span": "工種Ｄが1 日遅れると，必ず全体工期が1 日延びる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "工種Ｅは，工種Ｂ，Ｃ，Ｄが完了していなくても着手できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "全体工期は 14 日間である。",
+      "error_span": "全体工期は 14 日間である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・式・略語の読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エフ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "バーチャート工程表。横軸は日数で、起点から何日経過したかを示します。工種エー、準備は起点から2日目の境まで。ビー、掘取りは2日目の境から9日目の境まで。シー、運搬は3日目の境から10日目の境まで。ディー、植え穴掘りは2日目の境から12日目の境まで。イー、植付けは4日目の境から14日目の境まで。エフ、跡片付けは14日目の境から17日目の境までです。"
+    }
+  ]
+}

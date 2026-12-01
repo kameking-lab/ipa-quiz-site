@@ -1,0 +1,231 @@
+{
+  "question_id": "zoen2-2026-late-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "車いす使用者に配慮した公園の園路（通路）について，次の記述の（Ａ），（Ｂ）に当てはまる数値の組合せとして，適当なものはどれか。\n\nただし，地方公共団体が条例で都市公園移動等円滑化基準を定める際に参酌する国土交通省令の基準による。園路（通路）について，やむを得ない場合を除き，縦断勾配は（Ａ）％ 以下，横断勾配は（Ｂ）％ 以下とする。\n\n（Ａ） （Ｂ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5 1"
+      },
+      {
+        "label_official": "2",
+        "text": "5 3"
+      },
+      {
+        "label_official": "3",
+        "text": "9 1"
+      },
+      {
+        "label_official": "4",
+        "text": "9 3"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "国土交通省令の都市公園移動等円滑化基準で、園路の縦断と横断の勾配の適当な組合せを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。車いすと公園園路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "車いす使用者に配慮した公園の園路、通路、について、次の記述の空欄エー、空欄ビーに当てはまる数値の組合せとして、適当なものはどれか。ただし、地方公共団体が条例で都市公園移動等円滑化基準を定める際に参酌する国土交通省令の基準による。園路、通路、について、やむを得ない場合を除き、縦断勾配は空欄エーパーセント、以下、横断勾配は空欄ビーパーセント、以下とする。選択肢は、空欄エー、空欄ビーの順です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは5パーセント、空欄ビーは1パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは5パーセント、空欄ビーは3パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは9パーセント、空欄ビーは1パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは9パーセント、空欄ビーは3パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国土交通省令の都市公園移動等円滑化基準で、園路の縦断と横断の勾配の適当な組合せを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空欄エーは5パーセント、空欄ビーは1パーセントです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "特定公園施設の設置基準第3条で、通路の通常時の上限は縦断5パーセント、横断1パーセントです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。縦断は合っていますが、横断3パーセントは通常の上限を超えます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。横断は合っていますが、縦断9パーセントは通常の上限を超えます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。縦断、横断の両方が通常の上限を超えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "縦断は進行方向、横断は進行方向と直角の傾きです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "5 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5 3",
+      "error_span": "5 3",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9 1",
+      "error_span": "9 1",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9 3",
+      "error_span": "9 3",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "記号の読み",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特定公園施設の設置基準第3条で、通路の通常時の上限は縦断5パーセント、横断1パーセントです。",
+      "source": [
+        "https://www.mlit.go.jp/common/001461609.pdf"
+      ]
+    }
+  ]
+}
