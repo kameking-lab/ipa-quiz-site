@@ -578,7 +578,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "r・x+(1 - r)・y"
     },
     "answer": "イ",
-    "explanation": "システムの平均アクセス時間は、キャッシュヒット率とそのアクセス時間、およびキャッシュミス率と主記憶アクセス時間を考慮して計算されます。ミス率がrであるため、ヒット率は(1-r)となり、平均アクセス時間は(1-r)・x + r・yで表されます。",
+    "explanation": "キャッシュは、命令などをすぐに読み出すために使う速い記憶装置です。設問ではキャッシュに命令がある場合の読み出し時間をx、ない場合の主記憶での読み出し時間をyとします。ない確率はrなので、ある確率は1−rです。それぞれの時間に起きる割合を掛けて足すと、平均は(1−r)×x＋r×yです。容量aとbの比は、既に与えられた確率には掛けません。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",

@@ -239,7 +239,7 @@ export const SC_QUESTIONS_2021_SPRING_AM1: Question[] = [
       "エ": "a|~m"
     },
     "answer": "ウ",
-    "explanation": "IPv4アドレスからホストアドレスを求めるには、IPアドレスとサブネットマスクのビット反転の論理積を計算する。サブネットマスクのビットを反転させることで、ホスト部がすべて1のマスクとなり、IPアドレスとの論理積でホストアドレス部分が抽出できる。",
+    "explanation": "IPv4アドレスは、ネットワークを示す部分と、その中の機器を示すホスト部に分かれます。マスクmの1はネットワーク側です。例えば最後の8ビットでaが10110101、mが11110000なら、mを反転した~mは00001111です。同じ場所が両方1のときだけ1にする論理積を取ると、10110101 & 00001111＝00000101。元のホスト部0101だけが残ります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2021h03_1/2021h03h_sc_am1_qs.pdf",
     "license": "IPA-public"

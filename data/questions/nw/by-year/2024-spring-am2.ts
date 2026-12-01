@@ -273,7 +273,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "a | ~m"
     },
     "answer": "ウ",
-    "explanation": "IPアドレスaからネットワークアドレス部分を除いたものがホストアドレスです。サブネットマスクmのビットを反転させたもの（~m）は、ホストアドレス部分が1、ネットワークアドレス部分が0のマスクとなります。このマスクとIPアドレスaを論理積（a & ~m）で計算すると、ホストアドレスが得られます。",
+    "explanation": "IPv4アドレスは、ネットワークを示す部分と、その中の機器を示すホスト部に分かれます。マスクmの1はネットワーク側です。例えば最後の8ビットでaが10110101、mが11110000なら、mを反転した~mは00001111です。同じ場所が両方1のときだけ1にする論理積を取ると、10110101 & 00001111＝00000101。元のホスト部0101だけが残ります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
