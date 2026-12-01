@@ -1,0 +1,296 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2025-annual-gakka-q87",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757176_misc.pdf#page=21",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757174_misc.pdf"
+  },
+  "original": {
+    "prompt": "眼科用薬の配合成分とその目的とする作用の関係について、正しい組み合わせを下から一つ選びなさい。",
+    "conditions": [
+      "配合成分　目的とする作用",
+      "ア プラノプロフェン　－ 目の炎症を改善する",
+      "イ パンテノール　－ 目の調節機能の回復を促す",
+      "ウ スルファメトキサゾール － 角膜の乾燥を防ぐ",
+      "エ アラントイン　－ 結膜を通っている血管を収縮させて目の充血を除去する"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、エ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "眼科用薬の成分と目的について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。眼科用薬の成分と目的。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "眼科用薬の配合成分とその目的とする作用の関係について、正しい組み合わせを下から一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "配合成分、目的とする作用。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ア。プラノプロフェン、の、目の炎症を改善する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "イ。パンテノール、の、目の調節機能の回復を促す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ウ。スルファメトキサゾール、の、角膜の乾燥を防ぐ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エ。アラントイン、の、結膜を通っている血管を収縮させて目の充血を除去する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "眼科用薬の成分と目的について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アのプラノプロフェンとイのパンテノールは、配合目的と合っています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "アのプラノプロフェンは目の炎症を抑えます。イのパンテノールは、目の組織の代謝を助けたり、ピント調節の働きの回復を促したりします。ウのスルファメトキサゾールは細菌の増殖を抑えます。エのアラントインは目の組織の修復を助けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アは正しいです。エのアラントインは組織の修復を助ける目的で配合します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "イは正しいです。ウの成分は角膜の保湿ではなく、細菌の増殖を抑える目的で使います。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ウは細菌の増殖を抑え、エは目の組織の修復を助けます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "炎症を抑える成分、調節機能に関わる成分、細菌の増殖を抑える成分を区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア、イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ、エ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-17"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ア プラノプロフェンは非ステロイド性抗炎症成分で、目の炎症を抑える目的で配合される。 イ パンテノールは組織代謝や目の調節機能の回復を促す目的で配合される。 ウ スルファメトキサゾールは細菌の増殖を抑えるサルファ剤である。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "エは該当しません。アラントインは組織修復成分であり、血管収縮作用で充血を除くのはアドレナリン作動成分である。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "ウは該当しません。スルファメトキサゾールは細菌の増殖を抑えるサルファ剤である。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "ウは該当しません。スルファメトキサゾールは細菌の増殖を抑えるサルファ剤である。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "目薬に含まれる成分と配合目的",
+      "rows": [
+        [
+          "プラノプロフェン",
+          "抗炎症"
+        ],
+        [
+          "パンテノール",
+          "目の調節機能の回復を助ける"
+        ],
+        [
+          "スルファメトキサゾール",
+          "細菌の増殖を抑える"
+        ],
+        [
+          "アラントイン",
+          "組織の修復を助ける"
+        ]
+      ],
+      "caption": "目薬に含まれる成分と配合目的"
+    }
+  ]
+}

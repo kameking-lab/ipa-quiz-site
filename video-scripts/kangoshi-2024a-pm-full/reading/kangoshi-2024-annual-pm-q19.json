@@ -1,0 +1,270 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "長期臥床している患者の仰臥位時のポジショニングを図に示す。\nA の位置にクッションを挿入する目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "褥瘡の予防"
+      },
+      {
+        "label_official": "2",
+        "text": "尖足の予防"
+      },
+      {
+        "label_official": "3",
+        "text": "腓骨神経麻痺の予防"
+      },
+      {
+        "label_official": "4",
+        "text": "深部静脈血栓症\ndeep vein thrombosis の予防"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "仰向けの患者のエーの位置にクッションを挿入する目的はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。長期臥床時の体位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-position",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長期臥床している患者の仰臥位時のポジショニングを図に示す。エーの位置にクッションを挿入する目的はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-position",
+      "say": "仰向けで横になった患者の体位を示す図です。エーの位置は、両足の足裏に接するクッションです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。褥瘡の予防。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。尖足の予防。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。腓骨神経麻痺の予防。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。深部静脈血栓症の予防。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仰向けの患者のエーの位置にクッションを挿入する目的はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、二番の尖足の予防です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "図のエーのクッションは、足の裏に当たる位置です。長く仰向けだと足先が下に向いた状態になりやすく、そのまま足首が硬くなると尖足になります。足裏を支えてこの姿勢が続くのを防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番の褥瘡の予防では、かかとや仙骨など、圧力がかかりやすい場所を保護します。図の位置では足首を支えるのが主な目的です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番の腓骨神経麻痺では、膝の外側の骨の出っ張りにかかる圧力に注意します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番の深部静脈血栓症は、脚の深い静脈に血のかたまりができる病気です。予防では脚の運動や、状態に応じた早期離床などを検討します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "この図では、クッションの位置が足裏なので、足首の向きを保つ目的だと分かります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "褥瘡の予防",
+      "error_span": "褥瘡の予防",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "尖足の予防",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "腓骨神経麻痺の予防",
+      "error_span": "腓骨神経麻痺の予防",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "深部静脈血栓症\ndeep vein thrombosis の予防",
+      "error_span": "深部静脈血栓症\ndeep vein thrombosis の予防",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-position",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "クッションの位置と目的",
+      "rows": [
+        [
+          "A",
+          "足裏を支える"
+        ],
+        [
+          "目的",
+          "足首が足裏側に曲がった状態が続くのを防ぐ"
+        ]
+      ]
+    }
+  ]
+}

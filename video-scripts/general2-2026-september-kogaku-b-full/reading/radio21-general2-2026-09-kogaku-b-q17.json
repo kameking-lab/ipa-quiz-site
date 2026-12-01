@@ -1,0 +1,254 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、ASDE(空港面探知レーダー)用アンテナについて述べたものである。 空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "(1) 方位分解能を良くするため、 A 内のビーム幅を狭くしている。",
+      "(2) 空港の地面上にある物標からの反射波(エコー)の強度が、アンテナからの B 値となるようにしている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 水平面、B 距離に関係しない一定の"
+      },
+      {
+        "label_official": "2",
+        "text": "A 水平面、B 距離レンジに応じた"
+      },
+      {
+        "label_official": "3",
+        "text": "A 垂直面、B 距離に関係しない一定の"
+      },
+      {
+        "label_official": "4",
+        "text": "A 垂直面、B 距離レンジに応じた"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空港面探知レーダーのビームと反射波について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A17。空港面探知レーダー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、エーエスディーイー、空港面探知レーダー、用アンテナについて述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。方位分解能を良くするため、空欄エー内のビーム幅を狭くしている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。空港の地面上にある物標からの反射波、エコー、の強度が、アンテナからの空欄ビー値となるようにしている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは水平面。ビーは距離に関係しない一定の。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは水平面。ビーは距離レンジに応じた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは垂直面。ビーは距離に関係しない一定の。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは垂直面。ビーは距離レンジに応じた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空港面探知レーダーのビームと反射波について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。水平面のビームを狭くし、反射波の強度が距離によらず一定になるようにします。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水平面と、距離に関係しない一定の値、の組合せでした。方位分解能は、横に近づいた2つのものを区別する能力です。水平のビームが細いと、別々に見分けやすくなります。また、遠くでは反射が弱くなるため、上下の放射の強さを距離による差が小さくなるように調整します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "横の分解能には水平のビーム幅、距離による反射の差には垂直面の放射の形が関係します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A 水平面、B 距離に関係しない一定の",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 水平面、B 距離レンジに応じた",
+      "error_span": "A 水平面、B 距離レンジに応じた",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 垂直面、B 距離に関係しない一定の",
+      "error_span": "A 垂直面、B 距離に関係しない一定の",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 垂直面、B 距離レンジに応じた",
+      "error_span": "A 垂直面、B 距離レンジに応じた",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ASDE",
+      "meaning": "略語または規格の記号",
+      "reading": "エーエスディーイー"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号の文字",
+      "reading": "ビー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "空港面を見分ける2方向のビーム",
+      "rows": [
+        [
+          "水平面",
+          "細いビームで近い方位を区別"
+        ],
+        [
+          "垂直面",
+          "遠近による地上物標の反射強度の差を補う"
+        ]
+      ],
+      "caption": "水平と垂直の役割を区別"
+    }
+  ]
+}

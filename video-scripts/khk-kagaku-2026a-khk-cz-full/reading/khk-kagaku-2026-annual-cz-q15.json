@@ -1,0 +1,358 @@
+{
+  "question_id": "khk-kagaku-2026-annual-cz-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8CZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "プロパンが完全燃焼したときの燃焼反応式は、以下のとおりである。プロパン 3.0 kg を完全燃焼させるために必要な最少の空気量(理論空気量)は、標準状態でおよそ何 m3 か。ただし、気体はすべて理想気体とし、空気中の酸素含有濃度は21 vol% とする。C3H8 + 5 O2 → 3 CO2 + 4 H2O",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "7.3 m3"
+      },
+      {
+        "label_official": "2",
+        "text": "7.6 m3"
+      },
+      {
+        "label_official": "3",
+        "text": "15 m3"
+      },
+      {
+        "label_official": "4",
+        "text": "27 m3"
+      },
+      {
+        "label_official": "5",
+        "text": "36 m3"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "プロパン3.0キログラムの完全燃焼に必要な標準状態の理論空気量はおよそいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。プロパンの理論空気量。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロパンが完全燃焼したときの燃焼反応式は、以下のとおりである。プロパン3点ゼロキログラムを完全燃焼させるために必要な最少の空気量、理論空気量、は、標準状態でおよそ何立方メートルか。ただし、気体はすべて理想気体とし、空気中の酸素含有濃度は21体積パーセントとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー添字3、エイチ添字8に、係数5のオー添字2を加えると、係数3のシー、オー添字2と、係数4のエイチ添字2、オーが生成する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。7点さん立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。7点ろく立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。15立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。27立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。36立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロパン3点ゼロキログラムの完全燃焼に必要な標準状態の理論空気量はおよそいくらですか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。完全燃焼に必要な理論空気量は、標準状態で約36立方メートルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、約36立方メートルという値でした。条件はプロパン3点0キログラムで、空気の体積の21パーセントが酸素です。理論空気量は、反応式から計算する最少の空気量です。プロパン1キロモルは約44キログラムなので、3点0を44で割ると約0点0682キロモルです。式ではプロパン1モルに酸素5モルを使うので、酸素は約0点341キロモルです。標準状態の1キロモルの体積、22点4を掛けると、酸素は約7点64立方メートルです。空気の体積はこの値を0点21で割った、約36立方メートルです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の約7点6立方メートルは、含まれる酸素の量です。空気全体ではそのうちの21パーセントに当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "反応式から酸素の必要量を求め、その量を空気中の酸素の割合で割ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "7.3 m3",
+      "error_span": "7.3 m3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "7.6 m3",
+      "error_span": "7.6 m3",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10.reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15 m3",
+      "error_span": "15 m3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "27 m3",
+      "error_span": "27 m3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "36 m3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "vol%",
+      "meaning": "体積パーセント",
+      "reading": "体積パーセント"
+    },
+    {
+      "literal": "kg",
+      "meaning": "キログラム",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "m3",
+      "meaning": "立方メートル",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": ".0",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロ"
+    },
+    {
+      "literal": ".3",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さん"
+    },
+    {
+      "literal": ".6",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろく"
+    },
+    {
+      "literal": ".4",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よん"
+    },
+    {
+      "literal": ".21",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点にいち"
+    },
+    {
+      "literal": ".36",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さんろく"
+    },
+    {
+      "literal": "C3H8",
+      "meaning": "プロパン",
+      "reading": "シー添字3、エイチ添字8"
+    },
+    {
+      "literal": "O2",
+      "meaning": "酸素",
+      "reading": "オー添字2"
+    },
+    {
+      "literal": "CO2",
+      "meaning": "二酸化炭素",
+      "reading": "シー、オー添字2"
+    },
+    {
+      "literal": "H2O",
+      "meaning": "水",
+      "reading": "エイチ添字2、オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "プロパンの理論空気量",
+      "rows": [
+        [
+          "プロパン",
+          "3.0 ÷ 44 ≈ 0.0682 kmol"
+        ],
+        [
+          "必要な酸素",
+          "0.0682 × 5 ≈ 0.341 kmol"
+        ],
+        [
+          "酸素の体積",
+          "0.341 × 22.4 ≈ 7.64 m³"
+        ],
+        [
+          "空気の体積",
+          "7.64 ÷ 0.21 ≈ 36 m³"
+        ]
+      ],
+      "caption": "反応式の酸素と空気全体の体積を区別",
+      "pinned_numbers": [
+        [
+          "プロパンの質量",
+          "3.0 kg"
+        ],
+        [
+          "プロパンのモル質量",
+          "44 kg/kmol"
+        ],
+        [
+          "反応式で比べる酸素とプロパン",
+          "5：1（モル比）"
+        ],
+        [
+          "空気中の酸素",
+          "21 vol％"
+        ],
+        [
+          "標準状態のモル体積",
+          "約22.4 m³/kmol"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

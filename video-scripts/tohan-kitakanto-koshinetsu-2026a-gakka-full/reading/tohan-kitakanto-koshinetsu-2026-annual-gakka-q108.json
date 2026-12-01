@@ -1,0 +1,296 @@
+{
+  "question_id": "tohan-kitakanto-koshinetsu-2026-annual-gakka-q108",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/712492.pdf#page=26",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/712493.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の製品表示に関する次の記述の正誤について、正しい組合せはどれか。",
+    "conditions": [
+      "ａ 使用期限の表示は、適切な保存条件の下で製造後２年を超えて性状及び品質が安定であることが確認されている医薬品において法的な表示義務がない。",
+      "ｂ 包装中に封入されている医薬品（内袋を含む）だけが取り出され、添付文書が読まれないといったことのないように、添付文書の必読に関する事項が記載されている。",
+      "ｃ １回服用量中0.1 mLを超えるアルコールを含有する内服液剤（滋養強壮を目的とするもの）については、アルコールを含有する旨及びその分量が記載されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ正　ｂ正　ｃ誤"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ正　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ誤　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ誤　ｂ正　ｃ正"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ誤　ｂ誤　ｃ誤"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医薬品の製品表示について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問108。医薬品の製品表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の製品表示に関する次の記述の正誤について、正しい組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。使用期限の表示は、適切な保存条件の下で製造後2年を超えて性状及び品質が安定であることが確認されている医薬品において法的な表示義務がない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。包装中に封入されている医薬品、内袋を含む、だけが取り出され、添付文書が読まれないといったことのないように、添付文書の必読に関する事項が記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。1回服用量中0.1ミリリットルを超えるアルコールを含有する内服液剤、滋養強壮を目的とするもの、については、アルコールを含有する旨及びその分量が記載されている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは正しい、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは正しい、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは誤り、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは誤り、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは誤り、ビーは誤り、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の製品表示について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。添付文書を読む表示のビーと、アルコール量を記載するシーが正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エーの使用期限を表示しなくてよい例外は、正しく保存して製造後3年を超えて安定する薬です。ビーの外箱の必読表示は、製品だけ取り出して注意を読まずに使うのを防ぎます。シーの滋養強壮用の液剤は、1回量にアルコールが0点1ミリリットルを超えて含まれるとき、その量を表示します。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "外箱には、開封前でも注意に気付けるよう、使用期限や添付文書を読む案内などがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ誤　ｃ正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ａ誤　ｂ正　ｃ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位・略語・記号",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 使用期限の法定表示の例外の目安は適切に保存した場合に製造後3年を超えて品質が安定することである。\nｂ 医薬品の内袋だけを取り出して使用する場合にも注意を読めるよう、外箱に添付文書の必読表示がある。\nｃ 対象となる内服液剤に1回量当たり0.1mLを超えるアルコールが含まれる場合はその旨と分量を表示する。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "医薬品の外箱の表示",
+      "rows": [
+        [
+          "使用期限の表示義務の例外",
+          "製造後3年を超えて安定と確認"
+        ],
+        [
+          "添付文書",
+          "必ず読むよう外箱に表示"
+        ],
+        [
+          "滋養強壮用内服液剤",
+          "1回分でアルコールが0.1 mL超なら表示"
+        ]
+      ],
+      "caption": "医薬品の外箱の表示"
+    }
+  ]
+}

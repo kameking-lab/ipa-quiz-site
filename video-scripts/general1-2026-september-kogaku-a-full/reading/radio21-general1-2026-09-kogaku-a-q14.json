@@ -1,0 +1,368 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、オシロスコープの立ち上がり時間について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "ただし、logₑ(1/0.9)=0.1及びlogₑ(1/0.1)=2.3とする。また、eは自然対数の底とする。",
+      "(1) オシロスコープの垂直増幅器の高域の減衰特性が6〔dB/oct〕のとき、この特性の等価回路は図1に示す一次の A で近似でき、そのステップ応答波形は図2で表される。ただし、v/Vは、ステップ入力の振幅がV〔V〕、出力の振幅がv〔V〕のときの振幅比であり、次式で表される。v/V＝{1−e^(−t/(CR))} … ①。",
+      "(2) 立ち上がり時間 Tr〔s〕は、v/Vがその最終値1.0の10〔%〕から90〔%〕になるまでの時間で定義されるので、まず、0〔%〕から10〔%〕になる時間t′を求めると、次のようになる。0.1＝1−e^(−t′/(CR))、t′＝B〔s〕 … ②。同様に0〔%〕から90〔%〕になる時間t″は次のようになる。t″＝2.3CR〔s〕 … ③。垂直増幅器の高域しゃ断周波数f_CはC〔Hz〕に等しく、これと式②及び式③より立ち上がり時間Trを求めると、Trはf_Cと近似的に次式の関係がある。Tr＝t″−t′≒0.35/f_C〔s〕。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)"
+      },
+      {
+        "label_official": "2",
+        "text": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR"
+      },
+      {
+        "label_official": "3",
+        "text": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR"
+      },
+      {
+        "label_official": "4",
+        "text": "A 低域フィルタ(LPF)、B 0.1CR、C 1/(2πCR)"
+      },
+      {
+        "label_official": "5",
+        "text": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "等価回路、立ち上がりの途中時刻、遮断周波数の正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A14。立ち上がり時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、オシロスコープの立ち上がり時間について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、0.9分の1の自然対数は0.1、0.1分の1の自然対数は2.3とする。また、イーは自然対数の底とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述1。オシロスコープの垂直増幅器の高域の減衰特性が6デシベル毎オクターブのとき、抵抗とコンデンサから成る等価回路は一次の空欄エーで近似でき、ステップ応答波形は時間に対する振幅比のグラフで表される。ただし、大文字ブイ分の小文字ブイは、ステップ入力の振幅が大文字ブイ、出力の振幅が小文字ブイのときの振幅比であり、振幅の単位はボルトとする。式1、振幅比は、1からイーの、マイナスティーをシーとアールの積で割った指数の累乗を引いた値である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述2。立ち上がり時間ティーアール、単位は秒は、振幅比がその最終値1.0の10パーセントから90パーセントになるまでの時間で定義される。まず0パーセントから10パーセントになる時間、ティーダッシュを求める。0.1は、1からイーの、マイナスティーダッシュをシーとアールの積で割った指数の累乗を引いた値。式2、ティーダッシュは空欄ビー秒。同様に0パーセントから90パーセントになる時間は、式3、ティーダブルダッシュは2.3とシーとアールの積、単位は秒。垂直増幅器の高域しゃ断周波数エフシーは空欄シーヘルツに等しく、これと式2及び式3から求める立ち上がり時間ティーアールは、ティーダブルダッシュからティーダッシュを引いた値で、近似的に0.35をエフシーで割った秒数である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力から抵抗アールを直列につなぎ、出力端からコンデンサ、静電容量シーを並列につなぐ回路です。応答のグラフは、縦軸が振幅比、横軸が秒で、0から最終値1.0に近づきます。立ち上がり時間は、0.1から0.9までの時間差です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは高域フィルタ、エイチピーエフ。ビーは0.01とシーとアールの積。シーは2パイとシーとアールの積を分母とする逆数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは高域フィルタ、エイチピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは低域フィルタ、エルピーエフ。ビーは0.01とシーとアールの積。シーは2パイとシーとアールの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは低域フィルタ、エルピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積を分母とする逆数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは低域フィルタ、エルピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等価回路、立ち上がりの途中時刻、遮断周波数の正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。一次の低域フィルタ、0点1かけるシーアール、2パイかけるシーアールの逆数です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、低域フィルタと、応答が10パーセントに達する時刻、遮断周波数の組合せでした。高い周波数ほど減衰する条件なので、低域フィルタを選びます。式に振幅比0点1を入れると、指数の項は1から0点1を引いた0点9です。自然対数を使うと、問題で与えた0点1が時定数シーアールに掛かります。遮断周波数は、1を2パイと時定数の積で割ります。90パーセントまでの時刻から10パーセントまでの時刻を引けば、立ち上がり時間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "立ち上がり時間は、最終値の10パーセントと90パーセントに到達する時刻の差です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)",
+      "error_span": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR",
+      "error_span": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR",
+      "error_span": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "A 低域フィルタ(LPF)、B 0.1CR、C 1/(2πCR)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR",
+      "error_span": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ただし、logₑ(1/0.9)=0.1及びlogₑ(1/0.1)=2.3とする。また、eは自然対数の底とする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、0.9分の1の自然対数は0.1、0.1分の1の自然対数は2.3とする。また、イーは自然対数の底とする。"
+    },
+    {
+      "literal": "(1) オシロスコープの垂直増幅器の高域の減衰特性が6〔dB/oct〕のとき、この特性の等価回路は図1に示す一次の A で近似でき、そのステップ応答波形は図2で表される。ただし、v/Vは、ステップ入力の振幅がV〔V〕、出力の振幅がv〔V〕のときの振幅比であり、次式で表される。v/V＝{1−e^(−t/(CR))} … ①。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述1。オシロスコープの垂直増幅器の高域の減衰特性が6デシベル毎オクターブのとき、抵抗とコンデンサから成る等価回路は一次の空欄エーで近似でき、ステップ応答波形は時間に対する振幅比のグラフで表される。ただし、大文字ブイ分の小文字ブイは、ステップ入力の振幅が大文字ブイ、出力の振幅が小文字ブイのときの振幅比であり、振幅の単位はボルトとする。式1、振幅比は、1からイーの、マイナスティーをシーとアールの積で割った指数の累乗を引いた値である。"
+    },
+    {
+      "literal": "(2) 立ち上がり時間 Tr〔s〕は、v/Vがその最終値1.0の10〔%〕から90〔%〕になるまでの時間で定義されるので、まず、0〔%〕から10〔%〕になる時間t′を求めると、次のようになる。0.1＝1−e^(−t′/(CR))、t′＝B〔s〕 … ②。同様に0〔%〕から90〔%〕になる時間t″は次のようになる。t″＝2.3CR〔s〕 … ③。垂直増幅器の高域しゃ断周波数f_CはC〔Hz〕に等しく、これと式②及び式③より立ち上がり時間Trを求めると、Trはf_Cと近似的に次式の関係がある。Tr＝t″−t′≒0.35/f_C〔s〕。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述2。立ち上がり時間ティーアール、単位は秒は、振幅比がその最終値1.0の10パーセントから90パーセントになるまでの時間で定義される。まず0パーセントから10パーセントになる時間、ティーダッシュを求める。0.1は、1からイーの、マイナスティーダッシュをシーとアールの積で割った指数の累乗を引いた値。式2、ティーダッシュは空欄ビー秒。同様に0パーセントから90パーセントになる時間は、式3、ティーダブルダッシュは2.3とシーとアールの積、単位は秒。垂直増幅器の高域しゃ断周波数エフシーは空欄シーヘルツに等しく、これと式2及び式3から求める立ち上がり時間ティーアールは、ティーダブルダッシュからティーダッシュを引いた値で、近似的に0.35をエフシーで割った秒数である。"
+    },
+    {
+      "literal": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは高域フィルタ、エイチピーエフ。ビーは0.01とシーとアールの積。シーは2パイとシーとアールの積を分母とする逆数。"
+    },
+    {
+      "literal": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは高域フィルタ、エイチピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積。"
+    },
+    {
+      "literal": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは低域フィルタ、エルピーエフ。ビーは0.01とシーとアールの積。シーは2パイとシーとアールの積。"
+    },
+    {
+      "literal": "A 低域フィルタ(LPF)、B 0.1CR、C 1/(2πCR)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは低域フィルタ、エルピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積を分母とする逆数。"
+    },
+    {
+      "literal": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは低域フィルタ、エルピーエフ。ビーは0.1とシーとアールの積。シーは2パイとシーとアールの積。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q14-source-p04.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "一次低域フィルタの立ち上がり",
+      "rows": [
+        [
+          "10％に達する時刻",
+          "0.1 CR"
+        ],
+        [
+          "90％に達する時刻",
+          "2.3 CR"
+        ],
+        [
+          "立ち上がり時間",
+          "2.3 CR − 0.1 CR ＝ 2.2 CR"
+        ],
+        [
+          "遮断周波数",
+          "1/(2πCR) Hz"
+        ]
+      ],
+      "caption": "時間と遮断周波数は時定数CRで決まる",
+      "pinned_numbers": [
+        [
+          "応答の範囲",
+          "10％から90％"
+        ],
+        [
+          "問題で与えた自然対数",
+          "0.1、2.3"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

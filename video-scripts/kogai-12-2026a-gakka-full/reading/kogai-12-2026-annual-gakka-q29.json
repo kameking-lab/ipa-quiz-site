@@ -1,0 +1,278 @@
+{
+  "question_id": "kogai-12-2026-annual-gakka-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_12.pdf#page=17",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ある機械の弾性支持対策の前後で地盤上における鉛直振動を測定したところ， 下表の結果を得た。この表をもとに推定される記述として，正しいものはどれか。 オクターブバンド中心周波数（Hz） 1 2 4 8 16 31.5 63 オクターブバンド 対策前 30 35 45 50 55 75 65 振動加速度レベル（dB） 対策後 30 35 45 45 45 60 50",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "対策前の振動レベルは，約66 dB である。"
+      },
+      {
+        "label_official": "2",
+        "text": "対策前の振動加速度レベルと振動レベルとの差は，約15 dB である。"
+      },
+      {
+        "label_official": "3",
+        "text": "対策による振動加速度レベルの低減量は，約10 dB である。"
+      },
+      {
+        "label_official": "4",
+        "text": "対策による振動レベルの低減量は，約12 dB である。"
+      },
+      {
+        "label_official": "5",
+        "text": "弾性支持の固有振動数は，31.5 Hz である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "弾性支持対策の前後の振動測定から推定できる記述で、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。弾性支持の振動低減。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある機械の弾性支持対策の前後で地盤上における鉛直振動を測定したところ、 測定値をまとめた結果を得た。この表をもとに推定される記述として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "table-vibration",
+      "say": "オクターブバンドの中心周波数ごとに、対策前、対策後の順で振動加速度レベルをデシベルで読みます。1ヘルツは30と30。2ヘルツは35と35。4ヘルツは45と45。8ヘルツは50と45。16ヘルツは55と45。31点5ヘルツは75と60。63ヘルツは65と50。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。対策前の振動レベルは、約66デシベルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。対策前の振動加速度レベルと振動レベルとの差は、約15デシベルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。対策による振動加速度レベルの低減量は、約10デシベルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。対策による振動レベルの低減量は、約12デシベルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。弾性支持の固有振動数は、31点5ヘルツである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "弾性支持対策の前後の振動測定から推定できる記述で、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。振動レベルは、対策後におよそ12デシベル下がります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "4番の12デシベルは、周波数ごとの測定値を補正してから、対策の前後で比べた差です。条件です。1ヘルツから63ヘルツの7帯域です。例えば31点5ヘルツの加速度レベルは、対策前75、対策後60デシベルです。振動レベルを計算するには、各帯域に鉛直振動の周波数補正を加えます。ただの足し算では、デシベルを重ねられません。各帯域の値を10で割って10の指数に入れ、足し合わせます。その合計をデシベルに戻すと、対策前は約63点5、対策後は約51点2です。差を取ると約12デシベルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "振動レベルを比べるには、帯域ごとの補正を加え、エネルギーとして合成してから差を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "対策前の振動レベルは，約66 dB である。",
+      "error_span": "対策前の振動レベルは，約66 dB である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "対策前の振動加速度レベルと振動レベルとの差は，約15 dB である。",
+      "error_span": "対策前の振動加速度レベルと振動レベルとの差は，約15 dB である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "対策による振動加速度レベルの低減量は，約10 dB である。",
+      "error_span": "対策による振動加速度レベルの低減量は，約10 dB である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "対策による振動レベルの低減量は，約12 dB である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "弾性支持の固有振動数は，31.5 Hz である。",
+      "error_span": "弾性支持の固有振動数は，31.5 Hz である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "レベルの単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "周波数",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-vibration",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "周波数補正後の振動レベルの差",
+      "rows": [
+        [
+          "帯域ごとに補正",
+          "鉛直方向の周波数補正を加える"
+        ],
+        [
+          "前後を個別に合成",
+          "線形値に換算して合計し、dBに戻す"
+        ],
+        [
+          "差を求める",
+          "約63.5 − 51.2 ≒ 12 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "対象帯域",
+          "1・2・4・8・16・31.5・63 Hz"
+        ],
+        [
+          "31.5 Hzでの測定値",
+          "対策前75 dB・対策後60 dB"
+        ]
+      ]
+    }
+  ]
+}

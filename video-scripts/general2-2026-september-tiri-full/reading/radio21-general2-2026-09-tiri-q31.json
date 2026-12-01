@@ -1,0 +1,237 @@
+{
+  "question_id": "radio21-general2-2026-09-tiri-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の国の首都名を選べ。[31] Brunei Darussalam",
+    "conditions": [
+      "次表のＡ群のそれぞれの国の首都名をＢ群の都市から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Dhaka"
+      },
+      {
+        "label_official": "2",
+        "text": "Port Moresby"
+      },
+      {
+        "label_official": "3",
+        "text": "Bandar Seri Begawan"
+      },
+      {
+        "label_official": "4",
+        "text": "Kuala Lumpur"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ブルネイ、ダルサラーム国の首都名を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。ブルネイの首都。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国名はブルネイ、ダルサラーム国です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー群の国の首都名を、ビー群の都市から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダッカ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ポートモレスビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バンダルスリブガワン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クアラルンプール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブルネイ、ダルサラーム国の首都名を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ブルネイの首都は、バンダルスリブガワンです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はバンダルスリブガワンでした。ブルネイは、ボルネオ島の北部にある国です。首都も島の北部にあります。クアラルンプールは近隣国のマレーシアの都市で、ボルネオ島側ではなくマレー半島側にあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ボルネオ島北部のブルネイには、バンダルスリブガワンがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Dhaka",
+      "error_span": "Dhaka",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Port Moresby",
+      "error_span": "Port Moresby",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Bandar Seri Begawan",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Kuala Lumpur",
+      "error_span": "Kuala Lumpur",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Dhaka",
+      "meaning": "地名・局名の読み",
+      "reading": "ダッカ"
+    },
+    {
+      "literal": "Port Moresby",
+      "meaning": "地名・局名の読み",
+      "reading": "ポートモレスビー"
+    },
+    {
+      "literal": "Bandar Seri Begawan",
+      "meaning": "地名・局名の読み",
+      "reading": "バンダルスリブガワン"
+    },
+    {
+      "literal": "Kuala Lumpur",
+      "meaning": "地名・局名の読み",
+      "reading": "クアラルンプール"
+    },
+    {
+      "literal": "Brunei Darussalam",
+      "meaning": "地名・局名の読み",
+      "reading": "ブルネイ、ダルサラーム国"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf#page=4"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q31"
+    }
+  ]
+}

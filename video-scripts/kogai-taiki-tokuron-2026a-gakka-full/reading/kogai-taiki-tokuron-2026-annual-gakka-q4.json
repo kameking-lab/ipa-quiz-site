@@ -1,0 +1,268 @@
+{
+  "question_id": "kogai-taiki-tokuron-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_03.pdf#page=4",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "アンモニアを完全燃焼させる燃焼装置で，乾き燃焼ガス中の酸素濃度が1.0 ％となるように制御した。このときの空気比は，おおよそいくらか。ただし，NOxの生成は無視できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.05"
+      },
+      {
+        "label_official": "2",
+        "text": "1.10"
+      },
+      {
+        "label_official": "3",
+        "text": "1.15"
+      },
+      {
+        "label_official": "4",
+        "text": "1.20"
+      },
+      {
+        "label_official": "5",
+        "text": "1.25"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "乾き燃焼ガス中の酸素濃度が1点0パーセントのとき、空気比はいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。アンモニア燃焼の空気比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アンモニアを完全燃焼させる燃焼装置で、乾き燃焼ガス中の酸素濃度が1点0パーセントとなるように制御した。このときの空気比は、おおよそいくらか。ただし、エヌオーエックスの生成は無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1点05。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1点10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1点15。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1点20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1点25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "乾き燃焼ガス中の酸素濃度が1点0パーセントのとき、空気比はいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。必要な空気の量の、およそ1点05倍です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "1番の空気比1点05は、完全燃焼に必要な量より空気を約5パーセント多く入れるという意味です。条件は、水蒸気を除いたガスの酸素が1点0パーセントで、窒素酸化物は無視します。アンモニア4モルを燃やすと、酸素3モルを使い、窒素2モルと水6モルができます。モルとは、分子の個数をまとめて数える単位です。空気比をエムとすると、酸素を3エムだけ入れるので、残る酸素は3エム引く3です。空気から来る窒素は、3エムに21分の79を掛けた量です。これに燃料からできた窒素2モルを足します。水は乾きガスに含めません。残った酸素を、酸素と窒素の合計で割って100分の1となるように解くと、エムは約1点0465です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "アンモニアの燃焼では、空気から入る窒素と燃料からできる窒素の両方を数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "1.05",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.10",
+      "error_span": "1.10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.15",
+      "error_span": "1.15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.20",
+      "error_span": "1.20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.25",
+      "error_span": "1.25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4NH3＋3O2→2N2＋6H2O",
+      "meaning": "アンモニアの完全燃焼の反応式",
+      "reading": "アンモニア4モルと酸素3モルから、窒素2モルと水6モル"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "乾きガスの酸素が1.0%になる空気比",
+      "rows": [
+        [
+          "燃焼で使う酸素",
+          "アンモニア4 molに対し3 mol"
+        ],
+        [
+          "残る酸素",
+          "3m − 3 mol"
+        ],
+        [
+          "窒素の合計",
+          "2 ＋ 3m × 79/21 mol"
+        ],
+        [
+          "残る酸素の割合",
+          "(3m − 3) ÷ (3m − 3 ＋ 2 ＋ 3m × 79/21) ＝ 0.01、m ≒ 1.05"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "乾きガスの酸素濃度",
+          "1.0%"
+        ],
+        [
+          "計算に使うアンモニア",
+          "4 mol"
+        ],
+        [
+          "空気の酸素と窒素の比",
+          "21:79"
+        ]
+      ]
+    }
+  ]
+}

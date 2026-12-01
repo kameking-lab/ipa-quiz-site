@@ -1,0 +1,240 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "胃癌のVirchow\ngastric cancer\n〈ウィルヒョウ〉転移が生じる部位はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肺"
+      },
+      {
+        "label_official": "2",
+        "text": "肝\n臓"
+      },
+      {
+        "label_official": "3",
+        "text": "ダグラス窩"
+      },
+      {
+        "label_official": "4",
+        "text": "左鎖骨上窩"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "胃癌のウィルヒョウ転移が生じる部位はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。胃癌のリンパ節転移。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胃癌のウィルヒョウ転移が生じる部位はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肺。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肝臓。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダグラス窩。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左鎖骨上窩。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胃癌のウィルヒョウ転移が生じる部位はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、四番の左鎖骨上窩です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "鎖骨上窩は、鎖骨の上にあるくぼみです。胃癌の細胞がリンパの通り道を通って左側の鎖骨の上にあるリンパ節に移ることを、ウィルヒョウ転移と呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番の肺にも血液の流れを通じて転移することがありますが、ウィルヒョウ転移で指す場所はリンパ節です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番の肝臓には、胃からの血液が流れ込む門脈を通じて転移することがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番のダグラス窩への転移は、お腹の中にがん細胞が散らばる腹膜播種で起こります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ウィルヒョウという名前は、リンパの経路と左鎖骨上のリンパ節に結び付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肺",
+      "error_span": "肺",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肝\n臓",
+      "error_span": "肝\n臓",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ダグラス窩",
+      "error_span": "ダグラス窩",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "左鎖骨上窩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "胃癌の転移の経路",
+      "rows": [
+        [
+          "左鎖骨上窩",
+          "リンパ行性・ウィルヒョウ転移"
+        ],
+        [
+          "肺・肝臓",
+          "血行性転移"
+        ],
+        [
+          "ダグラス窩",
+          "腹膜播種"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "question_id": "lckohyo-LC20262117-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/10/LC20262117.pdf#page=18",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/10/LC20262117.pdf#page=18"
+  },
+  "original": {
+    "prompt": "電離箱式サーベイメータを用い、積算１cm線量当量のレンジ(フルスケールは10µSv)を使用して、ある場所で、実効エネルギーが250keVのエックス線を測定したところ、フルスケールまで指針が振れるのに50秒かかった。このときの１cm線量当量率の値に最も近いものは、次のうちどれか。\nただし、このサーベイメータの校正定数は、エックス線のエネルギーが150keVのときには0.83、400keVのときには0.98であり、このエネルギー範囲では、直線的に変化するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "590 µSv/h"
+      },
+      {
+        "label_official": "2",
+        "text": "640 µSv/h"
+      },
+      {
+        "label_official": "3",
+        "text": "690 µSv/h"
+      },
+      {
+        "label_official": "4",
+        "text": "740 µSv/h"
+      },
+      {
+        "label_official": "5",
+        "text": "790 µSv/h"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "線量率と校正定数について、条件に合う選択肢を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問30。線量率と校正定数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電離箱式サーベイメータを用い、積算1センチメートル線量当量のレンジ、フルスケールは10マイクロシーベルトを使用して、ある場所で、実効エネルギーが250キロ電子ボルトのエックス線を測定したところ、フルスケールまで指針が振れるのに50秒かかった。このときの1センチメートル線量当量率の値に最も近いものは、次のうちどれか。ただし、このサーベイメータの校正定数は、エックス線のエネルギーが150キロ電子ボルトのときには0点83、400キロ電子ボルトのときには0点98であり、このエネルギー範囲では、直線的に変化するものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。590マイクロシーベルト毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。640マイクロシーベルト毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。690マイクロシーベルト毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。740マイクロシーベルト毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。790マイクロシーベルト毎時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "線量率と校正定数について、条件に合う選択肢を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。補正した線量当量率は、毎時およそ640マイクロシーベルトです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の640は、計器の読みを時間当たりに直し、校正定数を掛けた値です。条件です。250キロ電子ボルトの線を測ると、50秒で10マイクロシーベルトでした。150キロ電子ボルトで定数0点83、400で0点98です。その間を直線で結ぶと、250は範囲を100だけ進んだ場所です。両端の定数の差0点15に、250分の100を掛けて0点83に足すと0点89です。10を50で割って3600を掛けると、毎時720になります。これに0点89を掛けると、毎時640点8マイクロシーベルトです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一定時間にたまった線量は、時間当たりに直し、測った線のエネルギーに合う校正定数で補正します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "590 µSv/h",
+      "error_span": "590 µSv/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "640 µSv/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "690 µSv/h",
+      "error_span": "690 µSv/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "740 µSv/h",
+      "error_span": "740 µSv/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "790 µSv/h",
+      "error_span": "790 µSv/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "μSv",
+      "meaning": "単位",
+      "reading": "マイクロシーベルト"
+    },
+    {
+      "literal": "keV",
+      "meaning": "単位",
+      "reading": "キロ電子ボルト"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "μSv/h",
+      "meaning": "単位",
+      "reading": "マイクロシーベルト毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "積算線量から校正後の線量率を求める",
+      "rows": [
+        [
+          "250 keVの校正定数",
+          "0.83 ＋ (0.98 − 0.83) × 100/250 ＝ 0.89"
+        ],
+        [
+          "時間当たりの指示値",
+          "10 ÷ 50 × 3,600 ＝ 720 μSv/h"
+        ],
+        [
+          "校正後",
+          "720 × 0.89 ＝ 640.8 μSv/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "計器の指示",
+          "10 μSv/50秒"
+        ],
+        [
+          "測定した線",
+          "250 keV"
+        ],
+        [
+          "校正定数",
+          "150 keVで0.83、400 keVで0.98"
+        ]
+      ]
+    }
+  ]
+}

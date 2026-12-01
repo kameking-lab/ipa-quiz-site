@@ -1,0 +1,276 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q53",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/0/_/%E3%80%90%E5%8D%88%E5%89%8D%E3%80%91.pdf#page=26",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "禁煙補助剤に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+    "conditions": [
+      "ａ うつ病と診断されたことのある人は、禁煙時の離脱症状により、うつ症状を悪化させることがあるため、禁煙補助剤の使用を避ける必要がある。",
+      "ｂ パッチ製剤は、１日１回皮膚に貼付することにより、ニコチンが皮膚を透過して血中に移行する。",
+      "ｃ 口腔内が酸性になるとニコチンの吸収が上昇するため、コーヒー等の口腔内を酸性にする食品を摂取した後、しばらくは咀嚼剤の使用を避けることとされている。",
+      "ｄ 母乳を与えている女性は、禁煙することが推奨されるので、禁煙補助剤を使用することが望ましい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "禁煙補助剤について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。禁煙補助剤。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "禁煙補助剤に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。うつ病と診断されたことのある人は、禁煙時の離脱症状により、うつ症状を悪化させることがあるため、禁煙補助剤の使用を避ける必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。パッチ製剤は、1日1回皮膚に貼付することにより、ニコチンが皮膚を透過して血中に移行する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。口腔内が酸性になるとニコチンの吸収が上昇するため、コーヒー等の口腔内を酸性にする食品を摂取した後、しばらくは咀嚼剤の使用を避けることとされている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。母乳を与えている女性は、禁煙することが推奨されるので、禁煙補助剤を使用することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "禁煙補助剤について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。うつ病の診断歴を述べたエーと、皮膚に貼る製品を述べたビーが正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーは、禁煙で現れる離脱症状がうつ症状を悪化させるおそれについてです。この診断歴があれば使用を避けます。ビーの貼り薬では皮膚からニコチンが血液へ入ります。シーは口の中が酸性だと吸収が増えるとしますが、吸収されにくくなります。ディーの授乳中は、成分が母乳へ移ることがあるため補助剤の使用を避けます。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "禁煙補助剤は形によって吸収される場所が違い、病気や授乳に関する使用制限があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ うつ病の診断歴がある人は、禁煙の離脱症状によりうつ症状が悪化するおそれがあるため使用を避ける。\nｂ パッチ製剤を1日1回皮膚に貼ると、ニコチンが皮膚を通って血中へ移る。\nｃ 口腔内が酸性になるとニコチンが吸収されにくくなるため、コーヒー等の摂取直後は使用を避ける。\nｄ ニコチンは乳汁へ移行して乳児に影響するおそれがあるため、授乳中は使用を避ける。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "禁煙補助剤の注意点",
+      "rows": [
+        [
+          "うつ病の診断歴・授乳中",
+          "使用を避ける"
+        ],
+        [
+          "貼り薬",
+          "ニコチンは皮膚から血液へ"
+        ],
+        [
+          "かんで使う製剤",
+          "口の中が酸性だと吸収は低下"
+        ]
+      ],
+      "caption": "禁煙補助剤の注意点"
+    }
+  ]
+}

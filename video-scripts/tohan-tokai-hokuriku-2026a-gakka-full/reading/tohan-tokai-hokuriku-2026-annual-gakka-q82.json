@@ -1,0 +1,199 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q82",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=13",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "一般用医薬品及び要指導医薬品に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般用医薬品及び要指導医薬品は、「薬剤師その他の医薬関係者から提供された情報に基づく需要者の選択により使用されることが目的とされているもの」である。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般用医薬品及び要指導医薬品は、あらかじめ定められた用量に基づき、適正使用することによって効果を期待するものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "一般用医薬品及び要指導医薬品の効能効果は、診断疾患名（例えば、胃炎、胃・十二指腸潰瘍等）で示されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "人体に直接使用されない検査薬であっても、検体の採取に身体への直接のリスクを伴うもの（例えば、血液を検体とするもの）は、要指導医薬品としては認められていない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "一般用医薬品及び要指導医薬品について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問82。一般用医薬品及び要指導医薬品。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般用医薬品及び要指導医薬品に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般用医薬品及び要指導医薬品は、薬剤師その他の医薬関係者から提供された情報に基づく需要者の選択により使用されることが目的とされているもの、である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般用医薬品及び要指導医薬品は、あらかじめ定められた用量に基づき、適正使用することによって効果を期待するものである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一般用医薬品及び要指導医薬品の効能効果は、診断疾患名、例えば、胃炎、胃・十二指腸潰瘍等、で示されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。人体に直接使用されない検査薬であっても、検体の採取に身体への直接のリスクを伴うもの、例えば、血液を検体とするもの、は、要指導医薬品としては認められていない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一般用医薬品及び要指導医薬品について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。一般用医薬品及び要指導医薬品の効能効果は、診断疾患名、例えば、胃炎、胃・十二指腸潰瘍等、で示されている、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "効能効果は通常、生活者が判断しやすい症状で表示する。1番医薬関係者の情報に基づき需要者が選んで使用する医薬品である。2番あらかじめ定められた用量で適正に使用することで効果が期待できる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "4番採血など検体採取で直接身体にリスクが及ぶ検査薬は要指導医薬品としても認められていない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般用医薬品及び要指導医薬品は、「薬剤師その他の医薬関係者から提供された情報に基づく需要者の選択により使用されることが目的とされているもの」である",
+      "error_span": "一般用医薬品及び要指導医薬品は、「薬剤師その他の医薬関係者から提供された情報に基づく需要者の選択により使用されることが目的とされているもの」である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般用医薬品及び要指導医薬品は、あらかじめ定められた用量に基づき、適正使用することによって効果を期待するものである",
+      "error_span": "一般用医薬品及び要指導医薬品は、あらかじめ定められた用量に基づき、適正使用することによって効果を期待するものである",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "一般用医薬品及び要指導医薬品の効能効果は、診断疾患名（例えば、胃炎、胃・十二指腸潰瘍等）で示されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "人体に直接使用されない検査薬であっても、検体の採取に身体への直接のリスクを伴うもの（例えば、血液を検体とするもの）は、要指導医薬品としては認められていない",
+      "error_span": "人体に直接使用されない検査薬であっても、検体の採取に身体への直接のリスクを伴うもの（例えば、血液を検体とするもの）は、要指導医薬品としては認められていない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "効能効果は通常、生活者が判断しやすい症状で表示する。 （1）医薬関係者の情報に基づき需要者が選んで使用する医薬品である。 （2）あらかじめ定められた用量で適正に使用することで効果が期待できる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

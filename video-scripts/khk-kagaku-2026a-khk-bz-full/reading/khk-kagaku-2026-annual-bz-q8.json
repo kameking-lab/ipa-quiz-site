@@ -1,0 +1,268 @@
+{
+  "question_id": "khk-kagaku-2026-annual-bz-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8BZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "プロパンの標準生成エンタルピーはいくらか。ただし、プロパンの総発熱量は 2219 kJ/mol、二酸化炭素および水(l)の標準生成エンタルピーは、それぞれ -394 kJ/mol および -286 kJ/mol とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "-214 kJ/mol"
+      },
+      {
+        "label_official": "2",
+        "text": "-107 kJ/mol"
+      },
+      {
+        "label_official": "3",
+        "text": "1539 kJ/mol"
+      },
+      {
+        "label_official": "4",
+        "text": "2654 kJ/mol"
+      },
+      {
+        "label_official": "5",
+        "text": "4545 kJ/mol"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "プロパンの標準生成エンタルピーはいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。標準生成エンタルピー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロパンの標準生成エンタルピーはいくらか。ただし、プロパンの総発熱量は2219キロジュール毎モル、二酸化炭素および液体の水の標準生成エンタルピーは、それぞれマイナス394キロジュール毎モルおよびマイナス286キロジュール毎モルとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス214キロジュール毎モル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス107キロジュール毎モル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1539キロジュール毎モル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2654キロジュール毎モル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4545キロジュール毎モル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロパンの標準生成エンタルピーはいくらですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。プロパンの標準生成エンタルピーは、1モル当たりマイナス107キロジュールです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1モル当たりマイナス107キロジュールでした。標準生成エンタルピーは、基準の状態の元素から物質を1モル作るときの熱の出入りです。条件は、プロパン1モルの総発熱量が2219キロジュールです。二酸化炭素と液体の水の生成エンタルピーは、1モル当たり、マイナス394とマイナス286です。プロパンが燃えると、二酸化炭素3モルと水4モルができます。生成物の値を足すと、マイナス2326です。燃焼では熱が出るので、反応の変化はマイナス2219です。この変化は、生成物から反応物の値を引いた数です。マイナス2326からマイナス2219を引くと、マイナス107になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "燃焼の熱をマイナスで扱い、燃焼後と燃焼前のエンタルピーの差から逆算します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "-214 kJ/mol",
+      "error_span": "-214 kJ/mol",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "-107 kJ/mol",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1539 kJ/mol",
+      "error_span": "1539 kJ/mol",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2654 kJ/mol",
+      "error_span": "2654 kJ/mol",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4545 kJ/mol",
+      "error_span": "4545 kJ/mol",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kJ/mol",
+      "meaning": "キロジュール毎モル",
+      "reading": "キロジュール毎モル"
+    },
+    {
+      "literal": "-",
+      "meaning": "マイナス",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "プロパンの標準生成エンタルピー",
+      "rows": [
+        [
+          "生成物の合計",
+          "3 × (−394) ＋ 4 × (−286) ＝ −2,326 kJ/mol"
+        ],
+        [
+          "燃焼の変化量",
+          "−2,219 kJ/mol"
+        ],
+        [
+          "プロパンの値",
+          "−2,326 − (−2,219) ＝ −107 kJ/mol"
+        ]
+      ],
+      "caption": "放出した熱は反応の変化量で負になる",
+      "pinned_numbers": [
+        [
+          "総発熱量",
+          "2,219 kJ/mol"
+        ],
+        [
+          "CO₂の標準生成エンタルピー",
+          "−394 kJ/mol"
+        ],
+        [
+          "液体の水の標準生成エンタルピー",
+          "−286 kJ/mol"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

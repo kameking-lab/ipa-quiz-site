@@ -1,0 +1,237 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "同軸給電線とアンテナの接続部において、通過型高周波電力計で測定した進行波電力が 4〔W〕、反射波電力が 0.25〔W〕であるとき、給電線における電圧定在波比(VSWR)の値として、最も近いものを下の番号から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16.0"
+      },
+      {
+        "label_official": "2",
+        "text": "2.5"
+      },
+      {
+        "label_official": "3",
+        "text": "1.7"
+      },
+      {
+        "label_official": "4",
+        "text": "0.6"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "給電線の電圧定在波比として、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A12。進行波と反射波の電力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同軸給電線とアンテナの接続部において、通過型高周波電力計で測定した進行波電力が4ワット、反射波電力が0.25ワットであるとき、給電線における電圧定在波比、ブイエスダブリューアール、の値として、最も近いものを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。16.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給電線の電圧定在波比として、最も近いものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。電圧定在波比は、約1点7です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は約1点7でした。条件は進む波の電力が4ワット、戻る波が0点25ワットです。まず電力の比は、0点25を4で割った0点0625です。電力は電圧の2乗に比例するため、平方根を取ると電圧の反射係数は0点25です。定在波比は、1に0点25を足した数を、1から0点25を引いた数で割ります。1点25を0点75で割って、約1点67です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電力の比から平方根で電圧の比へ直し、その値で定在波の最大と最小の比を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16.0",
+      "error_span": "16.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.5",
+      "error_span": "2.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.6",
+      "error_span": "0.6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "VSWR",
+      "meaning": "略語または規格の記号",
+      "reading": "ブイエスダブリューアール"
+    },
+    {
+      "literal": "〔W〕",
+      "meaning": "単位",
+      "reading": "ワット"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "進む波と戻る波から定在波比を計算",
+      "rows": [
+        [
+          "電力の比",
+          "0.25 ÷ 4 ＝ 0.0625"
+        ],
+        [
+          "電圧反射係数の大きさ",
+          "√0.0625 ＝ 0.25"
+        ],
+        [
+          "定在波比",
+          "(1 ＋ 0.25) ÷ (1 − 0.25) ≈ 1.7"
+        ]
+      ],
+      "caption": "電力の比と電圧の比を区別",
+      "pinned_numbers": [
+        [
+          "進行波電力",
+          "4 W"
+        ],
+        [
+          "反射波電力",
+          "0.25 W"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

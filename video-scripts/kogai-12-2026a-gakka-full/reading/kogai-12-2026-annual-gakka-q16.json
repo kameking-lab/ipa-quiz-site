@@ -1,0 +1,281 @@
+{
+  "question_id": "kogai-12-2026-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_12.pdf#page=11",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ある工場建屋内の残響を評価するために，レベルレコーダを使用して，下図の 残響音のレベル記録を得た。記録からレベル差L ＝40（dB），時間t ＝3.0（s）と読 み取ったとき，残響時間T（s）はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.75"
+      },
+      {
+        "label_official": "2",
+        "text": "2.3"
+      },
+      {
+        "label_official": "3",
+        "text": "3.0"
+      },
+      {
+        "label_official": "4",
+        "text": "4.5"
+      },
+      {
+        "label_official": "5",
+        "text": "6.0"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "40デシベルの低下に3点0秒かかったとき、残響時間はいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。残響時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-decay",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある工場建屋内の残響を評価するために、レベルレコーダを使用して、 残響音のレベル記録を得た。記録からレベル差エルが40デシベル、時間ティーが3点0秒と読み取ったとき、大文字のティーで示す残響時間は何秒か。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-decay",
+      "say": "横軸を時間、縦軸を音圧レベルとした記録です。ほぼ一定だった音圧レベルが途中から下がり、その傾きの区間でレベル差エルと小文字のティーで示す時間を測っています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0点75。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2点3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3点0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6点0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "40デシベルの低下に3点0秒かかったとき、残響時間はいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。残響時間は4点5秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "4番の4点5秒は、音が60デシベル下がるまでの時間です。条件は、レベルが40デシベル下がるのに3点0秒かかったことです。同じ速さで減り続けるとすると、60は40の1点5倍です。時間も1点5倍なので、3点0秒に掛けると4点5秒になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "残響時間は、記録した時間を、60デシベル分の低下に換算した値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.75",
+      "error_span": "0.75",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.3",
+      "error_span": "2.3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.0",
+      "error_span": "3.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6.0",
+      "error_span": "6.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-decay",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "残響時間に換算",
+      "rows": [
+        [
+          "観測",
+          "40 dB下がるのに3.0秒"
+        ],
+        [
+          "60 dBまでの倍率",
+          "60 ÷ 40 ＝ 1.5"
+        ],
+        [
+          "残響時間",
+          "3.0 × 1.5 ＝ 4.5秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "測った低下量",
+          "40 dB"
+        ],
+        [
+          "測った時間",
+          "3.0秒"
+        ],
+        [
+          "残響時間の基準",
+          "60 dB"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-unei-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/D1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+  },
+  "original": {
+    "prompt": "ある工場では、金属部品を切削加工して、Ａ社に受注単価900 円で納入してい\n る。月に最大1,000 個を切削加工できる。切削加工の際に発生する費用は次のとお\n りである。\n\n\n   ・１個当たりの材料費は200 円である。\n   ・電力代など１個当たりの変動加工費は100 円である。\n   ・月当たりの直接労務費は月給20 万円である。\n   ・使用する設備など、月当たりの減価償却費は20 万円である。\n\n\n 　今月、Ａ社からの注文量は800 個で、そこにＢ社から同じ金属部品100 個のス\n ポット注文がきた。工場の切削加工の能力には余裕がある。このスポット注文を受\n ける場合、工場の今月の利益を減らさないための部品の受注単価の最小値として、\n 最も適切なものはどれか（単位：円）。ただし、費用については上に挙げたもののみ\n を考慮する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200"
+      },
+      {
+        "label_official": "イ",
+        "text": "300"
+      },
+      {
+        "label_official": "ウ",
+        "text": "500"
+      },
+      {
+        "label_official": "エ",
+        "text": "700"
+      },
+      {
+        "label_official": "オ",
+        "text": "900"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "追加の注文を受ける最低単価として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。追加受注と原価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある工場では、金属部品を切削加工して、エー社に受注単価900円で納入している。月に最大1000個を切削加工できる。切削加工の際に発生する費用は次のとおりである。1個当たりの材料費は200円である。電力代など1個当たりの変動加工費は100円である。月当たりの直接労務費は月給20万円である。使用する設備など、月当たりの減価償却費は20万円である。 今月、エー社からの注文量は800個で、そこにビー社から同じ金属部品100個のスポット注文がきた。工場の切削加工の能力には余裕がある。このスポット注文を受ける場合、工場の今月の利益を減らさないための部品の受注単価の最小値として、 最も適切なものはどれか、単位、円。ただし、費用については上に挙げたもののみを考慮する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。200。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。300。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。500。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。700。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "選択肢オ。900。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "追加の注文を受ける最低単価として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、イの三百円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "月に千個まで作れる工場で、八百個に百個を足して九百個です。設備も人員もそのままで対応するため、月給二十万円と減価償却費二十万円は変わりません。追加の一個で増えるのは、材料費二百円と変動加工費百円です。二つを足して三百円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの二百円では、材料費しかまかなえません。加工費の百円が不足します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの五百円では一個当たり二百円の利益増になります。利益を減らさずに受けられる最低額はさらに低くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの七百円では、追加で必要な三百円を四百円上回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オの九百円は既存のエー社の単価です。空きがあるので、追加注文の最低単価は追加の費用で決まります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "空いている生産能力を使う場合は、注文を受けたときに増える費用を一個当たりで考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "300",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": "500",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "700",
+      "error_span": "700",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "900",
+      "error_span": "900",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語または識別記号",
+      "reading": "ビー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "追加注文の最低単価",
+      "rows": [
+        [
+          "受注後の数量",
+          "800＋100＝900個"
+        ],
+        [
+          "材料費",
+          "200円／個"
+        ],
+        [
+          "変動加工費",
+          "100円／個"
+        ],
+        [
+          "最低単価",
+          "200＋100＝300円／個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "月の生産上限",
+          "1,000個"
+        ],
+        [
+          "月給",
+          "20万円"
+        ],
+        [
+          "減価償却費",
+          "20万円"
+        ]
+      ]
+    }
+  ]
+}

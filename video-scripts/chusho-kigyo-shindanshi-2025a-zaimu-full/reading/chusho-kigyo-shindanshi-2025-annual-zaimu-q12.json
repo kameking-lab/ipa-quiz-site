@@ -1,0 +1,266 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-zaimu-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/B1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025b.pdf"
+  },
+  "original": {
+    "prompt": "以下の資料に基づき、平均法による完成品原価として、最も適切なものを下記の 解答群から選べ。なお、計算の結果が割り切れない場合は、小数第1位を四捨五入 すること。 【資料】 (a) 生産データ 月初仕掛品 50 個(40 %) (注)カッコ内は加工進捗度である。 当月投入 150 個 合計 200 個 正常仕損 10 個 月末仕掛品 30 個(40 %) 完成品 160 個 (b) 原価データ 直接材料費 加工費 月初仕掛品 98,000 円 52,000 円 当月投入 302,000 円 403,000 円 (c) その他 ・材料は工程の始点ですべて投入されており、正常仕損は工程の終点で発生し ている。 ・正常仕損の処理は度外視法を採用しており、その負担関係は進捗度による。 〔解答群〕",
+    "conditions": [
+      "材料は工程の始点ですべて投入されており、正常仕損は工程の終点で発生している。",
+      "正常仕損の処理は度外視法を採用しており、その負担関係は進捗度による。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "720,000 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "726,750 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "757,894 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "765,000 円"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "総合原価計算について、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。総合原価計算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の資料に基づき、平均法による完成品原価として、最も適切なものを下記の解答群から選べ。なお、計算の結果が割り切れない場合は、小数第1位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "材料は工程の始点ですべて投入されており、正常仕損は工程の終点で発生している。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "正常仕損の処理は度外視法を採用しており、その負担関係は進捗度による。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "production-data",
+      "say": "生産データ。かっこ内の値は加工進捗度です。月初仕掛品は50個、加工進捗度40パーセント。当月投入は150個、合計200個。正常仕損は10個。月末仕掛品は30個、加工進捗度40パーセント。完成品は160個です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "cost-data",
+      "say": "原価データ。月初仕掛品の直接材料費は98000円、加工費は52000円です。当月投入の直接材料費は302000円、加工費は403000円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。720000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。726750円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。757894円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。765000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "総合原価計算について、最も適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。完成品の原価は76万5000円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの76万5000円は、完成した品に加え、最後の工程で出た通常の不良品の費用を負担した額です。条件です。材料費の合計は40万円、加工費の合計は45万5000円です。完成品160個、通常の不良品10個、月末に加工途中の品30個があり、月末の進み具合は40パーセントです。材料は最初に全部入るので、200個で割って1個2000円です。加工は月末の30個を12個分と数え、160と10を足した182個分で割ると1個2500円です。月末に残る品の費用は、材料の6万円と加工の3万円で9万円です。最後まで進んでいない品には通常の不良品の費用を負担させません。合計85万5000円から9万円を引いて、76万5000円です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最後の工程で起きた正常な不良の費用は、その工程を終えた完成品に負担させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "720,000 円",
+      "error_span": "720,000 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "726,750 円",
+      "error_span": "726,750 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "757,894 円",
+      "error_span": "757,894 円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "765,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "figures": [
+    {
+      "id": "production-data",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "cost-data",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "月末仕掛品を除いて完成品原価を求める",
+      "rows": [
+        [
+          "材料の単価",
+          "400,000 ÷ (160 ＋ 10 ＋ 30) ＝ 2,000円"
+        ],
+        [
+          "加工の単価",
+          "455,000 ÷ (160 ＋ 10 ＋ 30×40%) ＝ 2,500円"
+        ],
+        [
+          "月末仕掛品",
+          "30×2,000 ＋ 12×2,500 ＝ 90,000円"
+        ],
+        [
+          "完成品",
+          "855,000 − 90,000 ＝ 765,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "個数",
+          "完成160・正常仕損10・月末仕掛30"
+        ],
+        [
+          "月末の加工進捗",
+          "40%"
+        ],
+        [
+          "材料費と加工費",
+          "400,000円・455,000円"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=6",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "次のうち、食品表示基準に基づく表示が義務付けられている栄養成分として適切でないものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脂質"
+      },
+      {
+        "label_official": "2",
+        "text": "カルシウム"
+      },
+      {
+        "label_official": "3",
+        "text": "たんぱく質"
+      },
+      {
+        "label_official": "4",
+        "text": "炭水化物"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品表示基準で表示が義務付けられている栄養成分として、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。栄養成分表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、食品表示基準に基づく表示が義務付けられている栄養成分として適切でないものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。脂質。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。カルシウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。たんぱく質。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。炭水化物。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品表示基準で表示が義務付けられている栄養成分として、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。カルシウムは、一般の義務表示の栄養成分に含まれません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のカルシウムは、表示できる成分ですが、全ての対象食品で書くことが義務ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番の脂質は、栄養成分の義務表示に入ります。"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のたんぱく質は義務表示で、体をつくる材料などになります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の炭水化物は、栄養成分表示に必要な項目です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "義務表示の基本は、熱量、たんぱく質、脂質、炭水化物、食塩相当量です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脂質",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "カルシウム",
+      "error_span": "カルシウム",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "たんぱく質",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "炭水化物",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "食品表示基準の栄養成分表示。",
+      "source": "https://laws.e-gov.go.jp/law/427M60000002010"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "栄養成分表示の基本",
+      "rows": [
+        [
+          "義務表示",
+          "熱量・たんぱく質・脂質・炭水化物・食塩相当量"
+        ],
+        [
+          "任意表示の例",
+          "カルシウム"
+        ]
+      ],
+      "caption": "書ける成分と必ず書く成分を区別"
+    }
+  ]
+}

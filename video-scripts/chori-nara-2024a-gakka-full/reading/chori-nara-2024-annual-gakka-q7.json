@@ -1,0 +1,224 @@
+{
+  "question_id": "chori-nara-2024-annual-gakka-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nara.jp/secure/313671/R6cyori.pdf#page=4",
+    "answer_url": "https://www.pref.nara.jp/secure/313671/R6cyorikai.pdf#page=1",
+    "law_reference_date": "2024-07-14"
+  },
+  "original": {
+    "prompt": "日本の衛生統計に関する記述について、正しいものの組合せを一つ選べ。\nア） 平均寿命は、満 18 歳の平均余命である。\nイ） 出生率は、人口 1,000 人に対する年間の出生数である。\nウ） 有訴者率は、国民生活基礎調査により把握されている。\nエ） 人口動態統計は、特定の一時点における人口集団の特性を把握する統計である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、エ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "日本の衛生統計に関する記述について、正しいものの組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。日本の衛生統計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の衛生統計に関する記述について、正しいものの組合せを一つ選べ。記述ア。平均寿命は、満 18 歳の平均余命である。記述イ。出生率は、人口 1000人に対する年間の出生数である。記述ウ。有訴者率は、国民生活基礎調査により把握されている。記述エ。人口動態統計は、特定の一時点における人口集団の特性を把握する統計である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述アと記述イ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述アと記述エ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イと記述ウ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述ウと記述エ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の衛生統計に関する記述について、正しいものの組合せを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。出生率のイと、有訴者率のウです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のイは、1年間の出生数を人口1000人当たりで表しています。ウの有訴者率は、体の不調などを訴える人の割合で、国民生活基礎調査で把握します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のアは、平均寿命を18歳からの平均余命としています。平均寿命は、0歳から平均してあと何年生きるかです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、平均寿命の起点に加え、エの人口動態統計の意味も違います。人口動態では出生や死亡などの変化を調べます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のエは、ある時点だけの人口の特徴を扱う説明です。それを調べるのは人口静態統計です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人口統計には、一定期間に起きた変化と、ある時点の人口の状態を示すものがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア、イ",
+      "error_span": "ア、イ",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、エ",
+      "error_span": "ア、エ",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "イ、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウ、エ",
+      "error_span": "ウ、エ",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "衛生統計に出る指標",
+      "rows": [
+        [
+          "平均寿命",
+          "0歳の平均余命"
+        ],
+        [
+          "粗出生率",
+          "年間の出生数を人口1,000人当たりで表示"
+        ],
+        [
+          "有訴者率",
+          "国民生活基礎調査で把握"
+        ],
+        [
+          "人口動態",
+          "出生、死亡など期間内の変化"
+        ]
+      ]
+    }
+  ]
+}

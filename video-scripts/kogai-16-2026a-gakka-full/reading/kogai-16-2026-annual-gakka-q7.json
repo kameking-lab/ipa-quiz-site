@@ -1,0 +1,264 @@
+{
+  "question_id": "kogai-16-2026-annual-gakka-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_16.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "2023（令和5）年における主要な温室効果ガスの世界平均濃度について、各気体を1750年当時と比較した存在比（％）の大きい順に並べたとき、正しいものはどれか（WMO温室効果ガス年報第20号による）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CO₂ ＞ CH₄ ＞ N₂O"
+      },
+      {
+        "label_official": "2",
+        "text": "CO₂ ＞ N₂O ＞ CH₄"
+      },
+      {
+        "label_official": "3",
+        "text": "CH₄ ＞ CO₂ ＞ N₂O"
+      },
+      {
+        "label_official": "4",
+        "text": "CH₄ ＞ N₂O ＞ CO₂"
+      },
+      {
+        "label_official": "5",
+        "text": "N₂O ＞ CO₂ ＞ CH₄"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2023年の濃度を1750年当時と比べた存在比を大きい順に並べ、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。温室効果ガスの濃度比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2023、令和5、年における主要な温室効果ガスの世界平均濃度について、各気体を1750年当時と比較した存在比、パーセント、の大きい順に並べたとき、正しいものはどれか、ダブリューエムオー温室効果ガス年報第20号による。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。二酸化炭素、メタン、一酸化二窒素の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二酸化炭素、一酸化二窒素、メタンの順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。メタン、二酸化炭素、一酸化二窒素の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。メタン、一酸化二窒素、二酸化炭素の順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。一酸化二窒素、二酸化炭素、メタンの順。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2023年の濃度を1750年当時と比べた存在比を大きい順に並べ、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。メタン、二酸化炭素、一酸化二窒素の順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "3番は、メタンを最初、二酸化炭素を次に置いています。ここで比べるのは、気体の量そのものではなく、各気体の濃度が昔の何倍になったかです。1750年ごろを100パーセントとすると、いま比べる年のメタンは265パーセント、二酸化炭素は151パーセント、一酸化二窒素は125パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "気体ごとに1750年の値を基準に置いてから、2023年の割合を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CO₂ ＞ CH₄ ＞ N₂O",
+      "error_span": "CO₂ ＞ CH₄ ＞ N₂O",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CO₂ ＞ N₂O ＞ CH₄",
+      "error_span": "CO₂ ＞ N₂O ＞ CH₄",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "CH₄ ＞ CO₂ ＞ N₂O",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "CH₄ ＞ N₂O ＞ CO₂",
+      "error_span": "CH₄ ＞ N₂O ＞ CO₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "N₂O ＞ CO₂ ＞ CH₄",
+      "error_span": "N₂O ＞ CO₂ ＞ CH₄",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CO₂",
+      "meaning": "二酸化炭素",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "CH₄",
+      "meaning": "メタン",
+      "reading": "メタン"
+    },
+    {
+      "literal": "N₂O",
+      "meaning": "一酸化二窒素",
+      "reading": "一酸化二窒素"
+    },
+    {
+      "literal": "＞",
+      "meaning": "濃度比の大小",
+      "reading": "大きい順"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "WMO",
+      "meaning": "略語または識別記号",
+      "reading": "ダブリューエムオー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の法令・公表資料",
+      "source": "https://wmo.int/news/media-centre/greenhouse-gas-concentrations-surge-again-new-record-2023"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "1750年ごろを100%とした濃度",
+      "rows": [
+        [
+          "メタン",
+          "265%"
+        ],
+        [
+          "二酸化炭素",
+          "151%"
+        ],
+        [
+          "一酸化二窒素",
+          "125%"
+        ]
+      ]
+    }
+  ]
+}

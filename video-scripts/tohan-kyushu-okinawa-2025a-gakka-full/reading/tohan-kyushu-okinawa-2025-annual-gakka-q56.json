@@ -1,0 +1,317 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2025-annual-gakka-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757175_misc.pdf#page=43",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757174_misc.pdf"
+  },
+  "original": {
+    "prompt": "イブプロフェンを含有する一般用医薬品の添付文書の「してはいけないこと」の項目に関する以下の記述について、（   ）の中に入れるべき字句の正しい組み合わせを下から一つ選びなさい。",
+    "conditions": [
+      "イブプロフェンは、妊娠期間の（  ア  ）、胎児の動脈管の収縮・早期閉鎖、子宮収縮の（  イ  ）、分娩時出血の増加のおそれがあるため、出産予定日（  ウ  ）週以内の妊婦に対して、使用（服用）しないこととしている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：延長　イ：抑制　ウ：１２"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：延長　イ：促進　ウ：２４"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：短縮　イ：抑制　ウ：１２"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：短縮　イ：促進　ウ：１２"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：短縮　イ：抑制　ウ：２４"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "妊娠後期とイブプロフェンについて、空欄に入る語句の正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。妊娠後期とイブプロフェン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イブプロフェンを含有する一般用医薬品の添付文書の、してはいけないこと、の項目に関する以下の記述について、空欄の中に入れるべき字句の正しい組み合わせを下から一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "イブプロフェンは、妊娠期間の空欄ア、胎児の動脈管の収縮・早期閉鎖、子宮収縮の空欄イ、分娩時出血の増加のおそれがあるため、出産予定日空欄ウ週以内の妊婦に対して、使用、服用、しないこととしている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは、延長、イは、抑制、ウは、12。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは、延長、イは、促進、ウは、24。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは、短縮、イは、抑制、ウは、12。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アは、短縮、イは、促進、ウは、12。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アは、短縮、イは、抑制、ウは、24。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠後期とイブプロフェンについて、空欄に入る語句の正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アは延長、イは抑制で、出産予定日まで12週以内の妊婦は服用しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "イブプロフェンは妊娠後期に胎児や出産に影響するおそれがあります。アは妊娠期間が延びること、イは子宮が縮む働きが弱まることです。このため、ウの出産予定日まで12週以内は、使用しないよう表示されます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アは合っています。イは子宮収縮の抑制で、ウは予定日まで12週以内です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "イとウは合っています。アは妊娠期間が延びるおそれです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ウの12週以内は合っています。アは延長、イは抑制です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "イの子宮収縮の抑制は合っています。アは延長で、ウは12週以内です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-16",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "出産予定日が近い人には、イブプロフェンを含む市販薬の使用制限があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア：延長　イ：抑制　ウ：１２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：延長　イ：促進　ウ：２４",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：短縮　イ：抑制　ウ：１２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：短縮　イ：促進　ウ：１２",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：短縮　イ：抑制　ウ：２４",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(   )",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "(  ア  )",
+      "meaning": "空欄または記述ラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(  イ  )",
+      "meaning": "空欄または記述ラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "(  ウ  )",
+      "meaning": "空欄または記述ラベル",
+      "reading": "空欄ウ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ア イブプロフェンは妊娠期間を延長するおそれがある。 イ イブプロフェンは子宮収縮を抑えるおそれがある。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "イには「抑制」が入ります、ウには「１２」が入ります。イブプロフェンは子宮収縮を抑えるおそれがある。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "アには「延長」が入ります。イブプロフェンは妊娠期間を延長するおそれがある。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "アには「延長」が入ります、イには「抑制」が入ります。イブプロフェンは妊娠期間を延長するおそれがある。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "アには「延長」が入ります、ウには「１２」が入ります。イブプロフェンは妊娠期間を延長するおそれがある。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "妊娠後期のイブプロフェン",
+      "rows": [
+        [
+          "妊娠期間",
+          "延長のおそれ"
+        ],
+        [
+          "子宮収縮",
+          "抑制のおそれ"
+        ],
+        [
+          "使用しない期間",
+          "出産予定日まで12週以内"
+        ]
+      ],
+      "caption": "妊娠後期のイブプロフェン"
+    }
+  ]
+}

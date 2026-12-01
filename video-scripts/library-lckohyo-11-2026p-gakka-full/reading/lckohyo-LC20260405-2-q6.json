@@ -1,0 +1,306 @@
+{
+  "question_id": "lckohyo-LC20260405-2-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/05/LC20260405-2.pdf#page=4",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/05/LC20260405-2.pdf#page=4"
+  },
+  "original": {
+    "prompt": "溶接で製造するボイラーのＡからＤまでの部位について、溶接を避けなければならない部位を全てあげた組合せは、(１)～(５)のうちどれか。",
+    "conditions": [
+      "Ａ 著しく高温にさらされる、炉筒上部の長手継手部分",
+      "Ｂ 応力集中が起きる、厚さが異なる板の突合せ部分",
+      "Ｃ 圧縮応力だけを受ける部分",
+      "Ｄ 著しく曲げ応力を受ける、皿形鏡板のすみの丸みがある部分"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ，Ｂ，Ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ，Ｂ，Ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ，Ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｂ，Ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｃ，Ｄ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "溶接を避けなければならないボイラーの部位を全て挙げた組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ボイラーの溶接部位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "溶接で製造するボイラーのエーからディーまでの部位について、溶接を避けなければならない部位を全てあげた組合せは、1番から5番のうちどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。著しく高温にさらされる、炉筒上部の長手継手部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。応力集中が起きる、厚さが異なる板の突合せ部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。圧縮応力だけを受ける部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。著しく曲げ応力を受ける、皿形鏡板のすみの丸みがある部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "溶接を避けなければならないボイラーの部位を全て挙げた組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。溶接を避けるのは、高温のエー、力が集中するビー、大きな曲げのディーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はエー、ビー、ディーです。エーは炉筒の上部で、特に熱くなる所です。ビーは厚さの違う板が突き合わさり、形が急に変わるため、そこに力が集まりやすい所です。ディーは胴の端をふさぐ皿形の板の曲がり角で、大きく曲げられる力を受けます。溶接で金属の性質が変わる部分と、こうした厳しい条件が重ならないようにします。シーの押し縮める力だけを受けるという条件は、避ける理由にはなりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "溶接位置を選ぶ際は、温度が高すぎる所や、力が集中して大きく曲がる所を避けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ａ，Ｂ，Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ，Ｄ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "~",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "変数・略語・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "溶接を避ける位置の手がかり",
+      "rows": [
+        [
+          "A｜炉筒上部",
+          "著しく高温"
+        ],
+        [
+          "B｜板の厚さが変わる所",
+          "応力が集中"
+        ],
+        [
+          "D｜皿形鏡板の曲がり部",
+          "大きな曲げ応力"
+        ]
+      ],
+      "caption": "熱や力の負担が重なる所に注意"
+    }
+  ]
+}

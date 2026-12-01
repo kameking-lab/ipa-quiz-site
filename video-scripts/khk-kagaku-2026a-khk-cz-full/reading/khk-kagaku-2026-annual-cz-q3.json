@@ -1,0 +1,402 @@
+{
+  "question_id": "khk-kagaku-2026-annual-cz-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8CZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "単位などに関する次の記述のうち、正しいものはどれか。\n\nイ.熱力学温度 100 K とセルシウス温度 100 °C では、セルシウス温度 100 °C のほうが高温である。\n\nロ.仕事の単位は、国際単位系(SI)ではニュートン(N)で表される。\n\nハ.絶対圧力とゲージ圧力との間には、絶対圧力=ゲージ圧力+大気圧の関係がある。\n\nニ.0.1 MPa は、10 kPa と表すことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ、ハ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ、ニ"
+      },
+      {
+        "label_official": "3",
+        "text": "ロ、ニ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ、ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "ロ、ハ、ニ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "単位などについて、正しいものの組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。温度と圧力の単位。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単位などに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述イ。熱力学温度100ケルビンとセルシウス温度100度では、セルシウス温度100度のほうが高温である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述ロ。仕事の単位は、国際単位系、エスアイ、ではニュートン、エヌ、で表される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述ハ。絶対圧力とゲージ圧力との間には、絶対圧力イコールゲージ圧力プラス大気圧の関係がある。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述ニ。0点いちメガパスカルは、10キロパスカルと表すことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述イ、記述ハ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述イ、記述ニ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述ロ、記述ニ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イ、記述ロ、記述ハ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ロ、記述ハ、記述ニ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単位などについて、正しいものの組合せを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。摂氏とケルビンのイ、絶対圧力のハの組合せです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "イは、摂氏100度のほうが100ケルビンより高いという記述です。摂氏に273点15を足すとケルビンになり、摂氏100度は373点15ケルビンです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ロは、仕事を力の単位だけで表しました。1ニュートンの力で、その向きに1メートル動かす仕事が1ジュールです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ハは、絶対圧力とゲージ圧力の関係です。ゲージ圧力は周りの大気との差なので、大気圧を足すと真空を基準にした圧力になります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ニは、メガパスカルとキロパスカルの換算です。1メガパスカルは1000キロパスカルなので、0点1メガパスカルは100キロパスカルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "温度や圧力を比べるときは、どこをゼロとするかと、単位の大きさをそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "イ、ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14",
+        "s16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s16",
+        "s17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ニ",
+      "error_span": "ロ、ニ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s14",
+        "s15",
+        "s17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ.",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "°C",
+      "meaning": "度",
+      "reading": "度"
+    },
+    {
+      "literal": " K",
+      "meaning": "ケルビン",
+      "reading": "ケルビン"
+    },
+    {
+      "literal": "ロ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ。"
+    },
+    {
+      "literal": "SI",
+      "meaning": "英字の読み",
+      "reading": "エスアイ"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字の読み",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "ハ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ。"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "プラス",
+      "reading": "プラス"
+    },
+    {
+      "literal": "ニ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ。"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "メガパスカル",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "キロパスカル",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": ".1",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いち"
+    },
+    {
+      "literal": ".15",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いちご"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "温度・仕事・圧力の単位",
+      "rows": [
+        [
+          "温度",
+          "100 ℃ ＝ 373.15 K"
+        ],
+        [
+          "仕事",
+          "1 J ＝ 1 N·m"
+        ],
+        [
+          "絶対圧力",
+          "ゲージ圧力 ＋ 大気圧"
+        ],
+        [
+          "圧力の単位",
+          "0.1 MPa ＝ 100 kPa"
+        ]
+      ],
+      "caption": "基準点と単位の倍率を分ける"
+    }
+  ]
+}

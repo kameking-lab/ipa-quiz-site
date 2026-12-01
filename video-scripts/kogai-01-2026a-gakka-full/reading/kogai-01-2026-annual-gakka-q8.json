@@ -1,0 +1,287 @@
+{
+  "question_id": "kogai-01-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_01_1.pdf#page=7",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "大気中の粒子状物質に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "浮遊粒子状物質（SPM）は，粒径10 μm 以下の粒子と定義される。"
+      },
+      {
+        "label_official": "2",
+        "text": "PM2.5 と呼ばれる微小粒子状物質は，2009（平成21）年に環境基準が設定された。"
+      },
+      {
+        "label_official": "3",
+        "text": "2023（令和5 ）年度の一般環境大気測定局における測定結果によると，PM2.5の年平均値は，SPM の年平均値の50 ％以上である。"
+      },
+      {
+        "label_official": "4",
+        "text": "2023（令和5 ）年度の一般環境大気測定局における浮遊粒子状物質の環境基準達成率は100 ％であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "2023（令和5 ）年度の自動車排出ガス測定局における微小粒子状物質の環境基準達成率は90 ％を下回った。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "大気中の粒子状物質について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。大気中の粒子状物質。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大気中の粒子状物質に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。浮遊粒子状物質、エスピーエム、は、粒径10マイクロメートル以下の粒子と定義される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーエム2点ごと呼ばれる微小粒子状物質は、2009、平成21、年に環境基準が設定された。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2023、令和5、年度の一般環境大気測定局における測定結果によると、ピーエム2点ごの年平均値は、エスピーエムの年平均値の50パーセント以上である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2023、令和5、年度の一般環境大気測定局における浮遊粒子状物質の環境基準達成率は100パーセントであった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2023、令和5、年度の自動車排出ガス測定局における微小粒子状物質の環境基準達成率は90パーセントを下回った。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大気中の粒子状物質について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。自動車排出ガス測定局の微小粒子状物質の達成率が90パーセントを下回った、という記述です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、自動車排出ガス測定局でのピーエム2点5の達成率が90パーセント未満としました。ピーエム2点5は、空気に浮かぶ特に小さな粒です。達成率は、有効な測定を行った地点のうち、基準を満たした地点の割合です。2023年度の測定結果では、自動車排出ガス測定局の達成率は90パーセントを下回っていません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は浮遊粒子状物質の大きさの定義で、粒径10マイクロメートル以下です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はピーエム2点5の環境基準を定めた年で、日本では2009年に設定されました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は一般の測定局で濃度の年平均を比較しており、達成した地点の割合とは別の数字です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は一般環境大気測定局で、浮遊粒子状物質の達成率が100パーセントだったという内容です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "測定結果を読むときは、粒子の種類と測定局の種類を確認してから達成率を比べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "浮遊粒子状物質（SPM）は，粒径10 μm 以下の粒子と定義される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "PM2.5 と呼ばれる微小粒子状物質は，2009（平成21）年に環境基準が設定された。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2023（令和5 ）年度の一般環境大気測定局における測定結果によると，PM2.5の年平均値は，SPM の年平均値の50 ％以上である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2023（令和5 ）年度の一般環境大気測定局における浮遊粒子状物質の環境基準達成率は100 ％であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "90 ％を下回った",
+      "error_span": "90 ％を下回った",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SPM",
+      "meaning": "エスピーエム",
+      "reading": "エスピーエム"
+    },
+    {
+      "literal": "μm",
+      "meaning": "マイクロメートル",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "PM2.5",
+      "meaning": "ピーエム2点ご",
+      "reading": "ピーエム2点ご"
+    },
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の解説の根拠資料",
+      "source": "https://www.env.go.jp/air/osen/index.html"
+    }
+  ]
+}

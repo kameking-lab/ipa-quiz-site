@@ -1,0 +1,503 @@
+{
+  "question_id": "tohan-chugoku-shikoku-2026-annual-gakka-q105",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/688603.pdf#page=23",
+    "answer_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/688604.pdf",
+    "attribution": "出典：広島県 令和8年度登録販売者試験（午後）問45。ルビ・改行・表組みを整理。解説は本サイト作成。"
+  },
+  "original": {
+    "prompt": "次の表は、ある乗物酔い防止薬に含まれている成分の一覧である。この乗物酔い防止薬を使用できない、又は「服用前に医師、薬剤師又は登録販売者に相談してください」とされる人に関する記述の正誤について、正しい組み合わせはどれか。",
+    "conditions": [
+      "１錠中",
+      "| 成分 | 分量 |",
+      "| ジフェンヒドラミンサリチル酸塩 | 40mg |",
+      "| ジプロフィリン | 26mg |",
+      "（添加物）タルク、トウモロコシデンプン、乳糖、カルメロースＣａ、硬化油酸化チタン、ステアリン酸Ｃａ、セルロース、ヒプロメロースマクロゴール、無水ケイ酸",
+      "ａ 糖尿病の診断を受けた人",
+      "ｂ 緑内障の診断を受けた人",
+      "ｃ 甲状腺機能障害の診断を受けた人",
+      "ｄ てんかんの診断を受けた人"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ正　ｂ誤　ｃ誤　ｄ正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ誤　ｂ正　ｃ正　ｄ正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ誤　ｂ誤　ｃ正　ｄ誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ正　ｂ正　ｃ正　ｄ正"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ正　ｂ正　ｃ誤　ｄ誤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この薬を使用できないか、服用前に医師、薬剤師又は登録販売者に相談が必要な人は、どの組み合わせか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。乗物酔い防止薬の使用前相談。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "table-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある乗物酔い防止薬に含まれている成分の一覧である。この乗物酔い防止薬を使用できない、又は、服用前に医師、薬剤師又は登録販売者に相談してください、とされる人に関する記述の正誤について、正しい組み合わせはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "table-1",
+      "say": "成分と分量を示す表です。成分ごとに分量を読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1錠中。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "成分、分量。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ジフェンヒドラミンサリチル酸塩、40ミリグラム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ジプロフィリン、26ミリグラム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "添加物、タルク、トウモロコシデンプン、乳糖、カルメロースシーエー、硬化油酸化チタン、ステアリン酸シーエー、セルロース、ヒプロメロースマクロゴール、無水ケイ酸。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エー。糖尿病の診断を受けた人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "ビー。緑内障の診断を受けた人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "シー。甲状腺機能障害の診断を受けた人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ディー。てんかんの診断を受けた人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、正しい、ビー、誤っている、シー、誤っている、ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、誤っている、ビー、正しい、シー、正しい、ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、誤っている、ビー、誤っている、シー、正しい、ディー、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、正しい、ビー、正しい、シー、正しい、ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、正しい、ビー、正しい、シー、誤っている、ディー、誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-19",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この薬を使用できないか、服用前に医師、薬剤師又は登録販売者に相談が必要な人は、どの組み合わせか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-20",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビーの緑内障、シーの甲状腺機能障害、ディーのてんかんが該当します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エーの糖尿病は、この設問の成分で示す対象には入りません。ビーの緑内障は、ジフェンヒドラミンが目の中の圧力を上げる場合があるためです。シーの甲状腺機能障害と、ディーのてんかんでは、神経を刺激するジプロフィリンで症状が悪化するおそれがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酔い止めでも成分によって注意する病気が違います。製品の使用上の注意を照らし合わせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-21"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-21"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-21"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-21"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-21"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "|",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "Ca",
+      "meaning": "文字の読み",
+      "reading": "シーエー"
+    },
+    {
+      "literal": "(",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "a ",
+      "meaning": "記述のラベル",
+      "reading": "エー。"
+    },
+    {
+      "literal": "b ",
+      "meaning": "記述のラベル",
+      "reading": "ビー。"
+    },
+    {
+      "literal": "c ",
+      "meaning": "記述のラベル",
+      "reading": "シー。"
+    },
+    {
+      "literal": "d ",
+      "meaning": "記述のラベル",
+      "reading": "ディー。"
+    },
+    {
+      "literal": "ａ正",
+      "meaning": "ａ、正しい、",
+      "reading": "ａ、正しい、"
+    },
+    {
+      "literal": "ｂ誤",
+      "meaning": "ｂ、誤っている、",
+      "reading": "ｂ、誤っている、"
+    },
+    {
+      "literal": "ｃ誤",
+      "meaning": "ｃ、誤っている、",
+      "reading": "ｃ、誤っている、"
+    },
+    {
+      "literal": "ｄ正",
+      "meaning": "ｄ、正しい、",
+      "reading": "ｄ、正しい、"
+    },
+    {
+      "literal": "。",
+      "meaning": "文の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "a",
+      "meaning": "文字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "文字の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "文字の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "ａ誤",
+      "meaning": "ａ、誤っている、",
+      "reading": "ａ、誤っている、"
+    },
+    {
+      "literal": "ｂ正",
+      "meaning": "ｂ、正しい、",
+      "reading": "ｂ、正しい、"
+    },
+    {
+      "literal": "ｃ正",
+      "meaning": "ｃ、正しい、",
+      "reading": "ｃ、正しい、"
+    },
+    {
+      "literal": "ｄ誤",
+      "meaning": "ｄ、誤っている、",
+      "reading": "ｄ、誤っている、"
+    },
+    {
+      "literal": "。\n\n",
+      "meaning": "文の区切り",
+      "reading": "。"
+    },
+    {
+      "literal": "。\n",
+      "meaning": "文の区切り",
+      "reading": "。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この設問の解説の判断材料",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-21",
+      "kind": "table",
+      "title": "表の酔い止めと注意する診断",
+      "rows": [
+        [
+          "ジフェンヒドラミン",
+          "緑内障に注意"
+        ],
+        [
+          "ジプロフィリン",
+          "甲状腺機能障害・てんかんに注意"
+        ]
+      ],
+      "caption": "表の酔い止めと注意する診断"
+    }
+  ]
+}

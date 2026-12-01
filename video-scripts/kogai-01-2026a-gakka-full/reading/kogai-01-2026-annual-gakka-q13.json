@@ -1,0 +1,264 @@
+{
+  "question_id": "kogai-01-2026-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_01_1.pdf#page=10",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "次の産業廃棄物の2022（令和4 ）年度における再生利用率（再生利用量／排出量）を低い順に並べたとき，正しいものはどれか（環境省：産業廃棄物の排出・処理状況等（令和4 年度実績）による）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "汚泥　　　　＜　廃油　　　　＜　廃アルカリ"
+      },
+      {
+        "label_official": "2",
+        "text": "廃油　　　　＜　汚泥　　　　＜　廃アルカリ"
+      },
+      {
+        "label_official": "3",
+        "text": "汚泥　　　　＜　廃アルカリ　＜　廃油"
+      },
+      {
+        "label_official": "4",
+        "text": "廃アルカリ　＜　汚泥　　　　＜　廃油"
+      },
+      {
+        "label_official": "5",
+        "text": "廃アルカリ　＜　廃油　　　　＜　汚泥"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "令和4年度の産業廃棄物の再生利用率を低い順に並べたものとして、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。産業廃棄物の再生利用率。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の産業廃棄物の2022年度、令和4年度における再生利用率、つまり再生利用量を排出量で割った値を低い順に並べたとき、正しいものはどれか。出典は、環境省の産業廃棄物の排出・処理状況等、令和4年度実績です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。低い方から、汚泥、次いで、廃油、次いで、廃アルカリ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。低い方から、廃油、次いで、汚泥、次いで、廃アルカリ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低い方から、汚泥、次いで、廃アルカリ、次いで、廃油。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。低い方から、廃アルカリ、次いで、汚泥、次いで、廃油。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。低い方から、廃アルカリ、次いで、廃油、次いで、汚泥。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和4年度の産業廃棄物の再生利用率を低い順に並べたものとして、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。再生利用率が低い順に、汚泥、廃アルカリ、廃油です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、汚泥、廃アルカリ、廃油の順でした。再生利用率は、出た廃棄物のうち、資源として利用された量の割合です。2022年度、汚泥は7点1パーセント、廃アルカリは18点7パーセントでした。廃油は44点8パーセントで、挙がった3種類のうち最も高くなります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "再生利用率は、再利用した量そのものより、排出量に対する割合を比べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "汚泥　　　　＜　廃油　　　　＜　廃アルカリ",
+      "error_span": "汚泥　　　　＜　廃油　　　　＜　廃アルカリ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "廃油　　　　＜　汚泥　　　　＜　廃アルカリ",
+      "error_span": "廃油　　　　＜　汚泥　　　　＜　廃アルカリ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "汚泥　　　　＜　廃アルカリ　＜　廃油",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "廃アルカリ　＜　汚泥　　　　＜　廃油",
+      "error_span": "廃アルカリ　＜　汚泥　　　　＜　廃油",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "廃アルカリ　＜　廃油　　　　＜　汚泥",
+      "error_span": "廃アルカリ　＜　廃油　　　　＜　汚泥",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".1",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点いち"
+    },
+    {
+      "literal": ".7",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点なな"
+    },
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の解説の根拠資料",
+      "source": "https://www.env.go.jp/content/000397757.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "2022年度の再生利用率",
+      "rows": [
+        [
+          "汚泥",
+          "7.1％"
+        ],
+        [
+          "廃アルカリ",
+          "18.7％"
+        ],
+        [
+          "廃油",
+          "44.8％"
+        ]
+      ],
+      "caption": "再生利用量を排出量で割った割合"
+    }
+  ]
+}

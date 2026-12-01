@@ -1,0 +1,243 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（81歳、男性）は、大腸内視鏡検査を受けることになった。\n検査前にA さんへ看護師が確認する項目で最も優先されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "義歯の使用"
+      },
+      {
+        "label_official": "2",
+        "text": "白内障の有無"
+      },
+      {
+        "label_official": "3",
+        "text": "保持できない姿勢"
+      },
+      {
+        "label_official": "4",
+        "text": "前立腺肥大症の有無"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大腸内視鏡検査の前に看護師が確認する項目で、最も優先されるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。高齢者の大腸内視鏡。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、81歳、男性、は、大腸内視鏡検査を受けることになった。検査前にエーさんへ看護師が確認する項目で最も優先されるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。義歯の使用。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。白内障の有無。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。保持できない姿勢。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。前立腺肥大症の有無。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大腸内視鏡検査の前に看護師が確認する項目で、最も優先されるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、四番の前立腺肥大症の有無です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "大腸内視鏡では、腸の動きを抑える薬を使うことがあります。前立腺が大きくなって尿が出にくい人では、一部の薬で排尿障害が悪化するおそれがあるため、先に確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番の義歯は、鎮静などの準備で確認することがあります。この設問では、薬を使用できるかに直接関わる病歴を優先します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番の白内障では、目のレンズに当たる部分が濁ります。薬を使う際に注意する閉塞隅角緑内障は、これとは別の病気です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番の取れない姿勢も安全な検査の準備に関わります。この問いでは、薬で排尿障害を悪化させないための確認を先にします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "検査前には、使う可能性のある薬を安全に投与できるか考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "義歯の使用",
+      "error_span": "義歯の使用",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "白内障の有無",
+      "error_span": "白内障の有無",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "保持できない姿勢",
+      "error_span": "保持できない姿勢",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "前立腺肥大症の有無",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高齢者の大腸内視鏡の解説の根拠",
+      "source": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/780069_1242401A1315_2_03"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "大腸内視鏡前に優先する確認",
+      "rows": [
+        [
+          "確認項目",
+          "前立腺肥大症の有無"
+        ],
+        [
+          "理由",
+          "腸の動きを抑える薬が排尿に影響することがある"
+        ]
+      ]
+    }
+  ]
+}

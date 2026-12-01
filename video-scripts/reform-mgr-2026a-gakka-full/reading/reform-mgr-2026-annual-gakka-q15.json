@@ -1,0 +1,256 @@
+{
+  "question_id": "reform-mgr-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E6%AD%A3%E7%AD%94.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "規約（管理規約）及び使用細則に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管理規約の内容が区分所有法と矛盾している場合でも、管理規約が優先適用される。"
+      },
+      {
+        "label_official": "2",
+        "text": "区分所有法では、管理規約は原則として管理者が保管し、利害関係人から閲覧請求があった場合には、正当な理由がなければ拒むことができないとされている。"
+      },
+      {
+        "label_official": "3",
+        "text": "管理規約の保管場所は、区分所有法上、建物内の見やすい場所に掲示しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "使用細則には、共用部分の使用方法だけでなく、専有部分のリフォームに関する届出手続きなどが定められている場合がある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "規約、管理規約、及び使用細則に関する最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。規約管理規約及び使用細則。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "規約、管理規約、及び使用細則に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管理規約の内容が区分所有法と矛盾している場合でも、管理規約が優先適用される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。区分所有法では、管理規約は原則として管理者が保管し、利害関係人から閲覧請求があった場合には、正当な理由がなければ拒むことができないとされている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管理規約の保管場所は、区分所有法上、建物内の見やすい場所に掲示しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。使用細則には、共用部分の使用方法だけでなく、専有部分のリフォームに関する届出手続きなどが定められている場合がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "規約、管理規約、及び使用細則に関する最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。法律と矛盾していても管理規約が優先するとした記述が、不適当です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、管理組合が作った規約が法律より常に優先するという内容です。区分所有法のうち変更できない決まりに反する条項は、規約で決めても優先しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、管理者が規約を保管し、関係する人の閲覧を、正当な理由なく拒まないという手順です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、規約がどこにあるかを、建物の中の見やすい場所に掲示する決まりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の使用細則は、共用部の使い方や、専有部分の工事の申請など、日常の細かい手続を定めることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "管理規約や使用細則は暮らしと管理の手順を決めますが、法律が変更を認めない規定は守ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "管理規約が優先適用される",
+      "error_span": "管理規約が優先適用される",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "区分所有法では、管理規約は原則として管理者が保管し、利害関係人から閲覧請求があった場合には、正当な理由がなければ拒むことができないとされている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "管理規約の保管場所は、区分所有法上、建物内の見やすい場所に掲示しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "使用細則には、共用部分の使用方法だけでなく、専有部分のリフォームに関する届出手続きなどが定められている場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "規約・使用細則の扱い",
+      "rows": [
+        [
+          "管理規約",
+          "法律が変更を認めない規定には反せない"
+        ],
+        [
+          "保管と閲覧",
+          "原則として管理者が保管し、保管場所を掲示"
+        ],
+        [
+          "使用細則",
+          "使用方法や工事の届出手続などを具体化"
+        ]
+      ],
+      "caption": "ルールの内容と保管・閲覧の手順を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建物の区分所有等に関する法律の規約とその保管。",
+      "source": "https://laws.e-gov.go.jp/law/337AC0000000069"
+    }
+  ]
+}

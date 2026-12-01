@@ -1,0 +1,245 @@
+{
+  "question_id": "tohan-chugoku-shikoku-2026-annual-gakka-q96",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/688603.pdf#page=18",
+    "answer_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/688604.pdf",
+    "attribution": "出典：広島県 令和8年度登録販売者試験（午後）問36。ルビ・改行・表組みを整理。解説は本サイト作成。"
+  },
+  "original": {
+    "prompt": "漢方処方製剤に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "現代中国で利用されている中医学に基づく薬剤は、漢方薬ではなく、中薬と呼ばれ、漢方薬とは明らかに別物である。"
+      },
+      {
+        "label_official": "2",
+        "text": "漢方薬を使用する場合、漢方独自の病態認識である「証」に基づいて用いることが、有効性及び安全性を確保するために重要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "漢方処方製剤において、間質性肺炎や肝機能障害のような重篤な副作用が起きることはない。"
+      },
+      {
+        "label_official": "4",
+        "text": "漢方処方製剤は、症状の原因となる体質の改善を主眼としているものが多く、比較的長期間（１ヶ月位）継続して服用されることがある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "漢方処方製剤に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。漢方処方製剤。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "漢方処方製剤に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。現代中国で利用されている中医学に基づく薬剤は、漢方薬ではなく、中薬と呼ばれ、漢方薬とは明らかに別物である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。漢方薬を使用する場合、漢方独自の病態認識である、証、に基づいて用いることが、有効性及び安全性を確保するために重要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。漢方処方製剤において、間質性肺炎や肝機能障害のような重篤な副作用が起きることはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。漢方処方製剤は、症状の原因となる体質の改善を主眼としているものが多く、比較的長期間、1ヶ月位、継続して服用されることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "漢方処方製剤に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。漢方処方なら重大な副作用は起きない、という記述が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は漢方処方製剤で肺や肝臓に重い副作用が起きることを否定します。漢方でも、肺を支える組織の炎症や、肝臓の働きの異常が出る場合があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、日本の漢方と現代中国の中薬を分けています。処方の考え方などが異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の証は、体質や症状から体の状態を捉える漢方の考え方で、処方を選ぶ手掛かりにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は体質の改善を主な目的にする処方です。約1か月続けて用いる場合もあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "漢方でも体質に合うかを確かめ、副作用や異変に注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "現代中国で利用されている中医学に基づく薬剤は、漢方薬ではなく、中薬と呼ばれ、漢方薬とは明らかに別物である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "漢方薬を使用する場合、漢方独自の病態認識である「証」に基づいて用いることが、有効性及び安全性を確保するために重要である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "重篤な副作用が起きることはない",
+      "error_span": "重篤な副作用が起きることはない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "漢方処方製剤は、症状の原因となる体質の改善を主眼としているものが多く、比較的長期間（１ヶ月位）継続して服用されることがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "括弧内の項目記号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この設問の解説の判断材料",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

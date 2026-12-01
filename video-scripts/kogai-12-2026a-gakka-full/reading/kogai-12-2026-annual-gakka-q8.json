@@ -1,0 +1,269 @@
+{
+  "question_id": "kogai-12-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_12.pdf#page=7",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ある工場建屋に3 m × 10 m の壁面がある。この壁の音響透過損失は40 dB で あるが，これに3 m2 の窓を2 つ設置したい。窓の音響透過損失が16 dB であると き，設置後の壁全体の総合音響透過損失は約何dB となるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "23"
+      },
+      {
+        "label_official": "2",
+        "text": "25"
+      },
+      {
+        "label_official": "3",
+        "text": "27"
+      },
+      {
+        "label_official": "4",
+        "text": "29"
+      },
+      {
+        "label_official": "5",
+        "text": "31"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "窓を設置した後の総合音響透過損失は、約何デシベルか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。窓のある壁の透過損失。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある工場建屋に3メートルかける10メートルの壁面がある。この壁の音響透過損失は40デシベルであるが、これに3平方メートルの窓を2つ設置したい。窓の音響透過損失が16デシベルであるとき、設置後の壁全体の総合音響透過損失は約何デシベルとなるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。23。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。27。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。29。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。31。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "窓を設置した後の総合音響透過損失は、約何デシベルか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。窓を付けた壁全体の透過損失は約23デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "1番の23デシベルは、窓と壁を通り抜けた音を合わせて求めます。条件です。壁全体は縦3メートル、横10メートルです。窓は1枚3平方メートルが2枚です。壁の損失は40デシベル、窓は16デシベルです。窓は計6平方メートル、残りの壁は24平方メートルです。音が通る割合に直すと、壁は10のマイナス4乗、窓は10のマイナス1点6乗です。それぞれの面積を掛けて足し、全体の30で割ると約0点0051です。この割合を、マイナス10を掛ける常用対数でデシベルに戻すと約23です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "遮音が弱い窓を付けたときは、音が通る割合に直して面積を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "23",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": "25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "27",
+      "error_span": "27",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "29",
+      "error_span": "29",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "31",
+      "error_span": "31",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "面積",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "dB",
+      "meaning": "レベルの単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さ",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "窓を付けた壁全体の透過損失",
+      "rows": [
+        [
+          "面積",
+          "壁24 m²・窓6 m²・全体30 m²"
+        ],
+        [
+          "全体の透過率",
+          "(24 × 10⁻⁴ ＋ 6 × 10⁻¹·⁶) ÷ 30 ≒ 0.0051"
+        ],
+        [
+          "透過損失",
+          "−10 log₁₀(0.0051) ≒ 23 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全体の壁面",
+          "3 m × 10 m"
+        ],
+        [
+          "窓",
+          "3 m²が2枚"
+        ],
+        [
+          "損失",
+          "壁40 dB・窓16 dB"
+        ]
+      ]
+    }
+  ]
+}

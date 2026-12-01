@@ -1,0 +1,320 @@
+{
+  "question_id": "kyoin-okinawa-2026-annual-am-14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/040/383/r8am.pdf",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/040/383/r8-2syuuseiseitouhaiten.pdf",
+    "attribution": "出典：沖縄県教育委員会 2026年度実施 第1次 一般教養・教職教養（午前の部） 解答番号14。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "面積120の正六角形ABCDEFの辺AB、BC、CD、DE、EF、FAの中点をそれぞれG、H、I、J、K、Lとする。六角形GHIJKLの面積を選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "80"
+      },
+      {
+        "label_official": "2",
+        "text": "85"
+      },
+      {
+        "label_official": "3",
+        "text": "90"
+      },
+      {
+        "label_official": "4",
+        "text": "95"
+      },
+      {
+        "label_official": "5",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "六角形ジーエイチアイジェイケーエルの面積を選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。算数数学。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "面積120の正六角形エービーシーディーイーエフの辺エービー、ビーシー、シーディー、ディーイー、イーエフ、エフエーの中点をそれぞれジー、エイチ、アイ、ジェイ、ケー、エルとする。六角形ジーエイチアイジェイケーエルの面積を選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。80。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。85。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。90。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。95。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "六角形ジーエイチアイジェイケーエルの面積を選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。辺の中点をつないだ六角形の面積は90です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の90を求めます。元の面積は120で、内側の六角形は辺の中点をつなぎます。まず元の中心と頂点を結ぶと、正三角形6つに分かれ、1つの面積は20です。角で切れる三角形は、両側の辺が元の半分です。間の角は120度で、底辺からの高さは60度の場合と同じです。底辺も高さも正三角形の半分なので、面積は4分の1で5です。6つで30を引くと、90です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "外側の角で切り取られる三角形6つを、正六角形の面積から引きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "85",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "90",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "95",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABCDEF",
+      "meaning": "文字の読み",
+      "reading": "エービーシーディーイーエフ"
+    },
+    {
+      "literal": "AB",
+      "meaning": "文字の読み",
+      "reading": "エービー"
+    },
+    {
+      "literal": "BC",
+      "meaning": "文字の読み",
+      "reading": "ビーシー"
+    },
+    {
+      "literal": "CD",
+      "meaning": "文字の読み",
+      "reading": "シーディー"
+    },
+    {
+      "literal": "DE",
+      "meaning": "文字の読み",
+      "reading": "ディーイー"
+    },
+    {
+      "literal": "EF",
+      "meaning": "文字の読み",
+      "reading": "イーエフ"
+    },
+    {
+      "literal": "FA",
+      "meaning": "文字の読み",
+      "reading": "エフエー"
+    },
+    {
+      "literal": "G",
+      "meaning": "文字の読み",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "文字の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "I",
+      "meaning": "文字の読み",
+      "reading": "アイ"
+    },
+    {
+      "literal": "J",
+      "meaning": "文字の読み",
+      "reading": "ジェイ"
+    },
+    {
+      "literal": "K",
+      "meaning": "文字の読み",
+      "reading": "ケー"
+    },
+    {
+      "literal": "L",
+      "meaning": "文字の読み",
+      "reading": "エル"
+    },
+    {
+      "literal": "GHIJKL",
+      "meaning": "文字の読み",
+      "reading": "ジーエイチアイジェイケーエル"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "マイナス",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "辺の中点をつないだ六角形の面積",
+      "rows": [
+        [
+          "中心で6等分",
+          "120 ÷ 6 ＝ 20"
+        ],
+        [
+          "角の三角形1つ",
+          "20 × 1/2 × 1/2 ＝ 5"
+        ],
+        [
+          "内側の六角形",
+          "120 − 6 × 5 ＝ 90"
+        ]
+      ],
+      "caption": "外側に残る6つの三角形を引く",
+      "progressive": true,
+      "pinned_numbers": [
+        "元の面積 120",
+        "頂点 6個",
+        "中点までの長さ 1/2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "question_id": "khk-kagaku-2026-annual-bz-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8BZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "分子量 44 の気体 A と分子量 28 の気体 B の混合気体があり、気体 A の分圧が 40.0 kPa、気体 B の分圧が 60.0 kPaであった。混合気体中の気体 A の質量が 17.6 gのとき、気体 B の質量はおよそいくらか。ただし、気体は理想気体として取り扱えるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12.2 g"
+      },
+      {
+        "label_official": "2",
+        "text": "13.4 g"
+      },
+      {
+        "label_official": "3",
+        "text": "14.8 g"
+      },
+      {
+        "label_official": "4",
+        "text": "15.5 g"
+      },
+      {
+        "label_official": "5",
+        "text": "16.8 g"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "混合気体の分圧から求める気体ビーの質量はおよそいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。混合気体の分圧。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子量44の気体エーと分子量28の気体ビーの混合気体があり、気体エーの分圧が40点ゼロキロパスカル、気体ビーの分圧が60点ゼロキロパスカルであった。混合気体中の気体エーの質量が17点ろくグラムのとき、気体ビーの質量はおよそいくらか。ただし、気体は理想気体として取り扱えるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12点にグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。13点よんグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。14点はちグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。15点ごグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。16点はちグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合気体の分圧から求める気体ビーの質量はおよそいくらですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。気体ビーの質量は、16点8グラムです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、気体ビーが16点8グラムという答えでした。気体エーは1モルが44グラムで、入っている量は17点6グラムです。ビーは1モルが28グラムです。分圧は、混合気体の全圧のうち、各気体が分担する圧力です。エーの40に対してビーは60キロパスカルなので、ビーのモル数はエーの1点5倍です。エーの17点6を44で割ると0点4モルです。1点5倍してビーは0点6モルです。28を掛けると16点8グラムです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分圧の比は質量の比ではなく、物質量の比として使い、最後にグラムに直します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12.2 g",
+      "error_span": "12.2 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "13.4 g",
+      "error_span": "13.4 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "14.8 g",
+      "error_span": "14.8 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "15.5 g",
+      "error_span": "15.5 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "16.8 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kPa",
+      "meaning": "キロパスカル",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": " g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    },
+    {
+      "literal": ".0",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロ"
+    },
+    {
+      "literal": ".6",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろく"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": ".2",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点に"
+    },
+    {
+      "literal": ".4",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よん"
+    },
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    },
+    {
+      "literal": ".5",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ご"
+    },
+    {
+      "literal": ".400",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よんゼロゼロ"
+    },
+    {
+      "literal": ".600",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろくゼロゼロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "分圧の比から気体Bの質量を求める",
+      "rows": [
+        [
+          "Aのモル数",
+          "17.6 ÷ 44 ＝ 0.400 mol"
+        ],
+        [
+          "Bのモル数",
+          "0.400 × (60.0 ÷ 40.0) ＝ 0.600 mol"
+        ],
+        [
+          "Bの質量",
+          "0.600 × 28 ＝ 16.8 g"
+        ]
+      ],
+      "caption": "分圧はモル数に比例",
+      "pinned_numbers": [
+        [
+          "Aの質量",
+          "17.6 g"
+        ],
+        [
+          "A・Bのモル質量",
+          "44 g/mol・28 g/mol"
+        ],
+        [
+          "A・Bの分圧",
+          "40.0 kPa・60.0 kPa"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

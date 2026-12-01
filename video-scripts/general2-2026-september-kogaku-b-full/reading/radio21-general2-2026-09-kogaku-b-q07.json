@@ -1,0 +1,277 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、給電線の特性インピーダンスについて述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "(1) 平行二線式給電線の特性インピーダンスは、導線の外径が同じであれば、導線間の間隔が A ほど大きい。",
+      "(2) 同軸給電線の特性インピーダンスは、外部導体の内径及び内部導体の外径が一定であれば、内部の誘電体の比誘電率が大きいほど B 。",
+      "(3) 無損失給電線の特性インピーダンスの値は、単位長当たりのインダクタンスをL〔H/m〕、静電容量をC〔F/m〕とすれば、空欄C〔Ω〕となる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 広い、B 大きい、C √(C/L)"
+      },
+      {
+        "label_official": "2",
+        "text": "A 広い、B 小さい、C √(L/C)"
+      },
+      {
+        "label_official": "3",
+        "text": "A 狭い、B 大きい、C √(L/C)"
+      },
+      {
+        "label_official": "4",
+        "text": "A 狭い、B 小さい、C √(C/L)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "給電線の特性インピーダンスについて、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A7。給電線の特性インピーダンス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、給電線の特性インピーダンスについて述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。平行二線式給電線の特性インピーダンスは、導線の外径が同じであれば、導線間の間隔が空欄エーほど大きい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。同軸給電線の特性インピーダンスは、外部導体の内径及び内部導体の外径が一定であれば、内部の誘電体の比誘電率が大きいほど空欄ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述3。無損失給電線の特性インピーダンスの値は、単位長当たりのインダクタンスをエル、単位はヘンリー毎メートル、静電容量をシー、単位はファラド毎メートルとすれば、空欄シーのオーム値となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは広い。ビーは大きい。シーは、エル分のシーの平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは広い。ビーは小さい。シーは、シー分のエルの平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは狭い。ビーは大きい。シーは、シー分のエルの平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは狭い。ビーは小さい。シーは、エル分のシーの平方根。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給電線の特性インピーダンスについて、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーは間隔が広い、ビーは小さい、シーはエルをシーで割って平方根を取ります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、広い、小さい、インダクタンスを静電容量で割った値の平方根でした。平行な2本の導線は、離すほど電気をためる能力の静電容量が小さくなります。すると、特性インピーダンスは大きくなります。同軸では、比誘電率が大きい材料を入れると静電容量が大きくなり、特性インピーダンスは小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "無損失線路の特性インピーダンスは、インダクタンスを静電容量で割って平方根を取ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 広い、B 大きい、C √(C/L)",
+      "error_span": "A 広い、B 大きい、C √(C/L)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A 広い、B 小さい、C √(L/C)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 狭い、B 大きい、C √(L/C)",
+      "error_span": "A 狭い、B 大きい、C √(L/C)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 狭い、B 小さい、C √(C/L)",
+      "error_span": "A 狭い、B 小さい、C √(C/L)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(3) 無損失給電線の特性インピーダンスの値は、単位長当たりのインダクタンスをL〔H/m〕、静電容量をC〔F/m〕とすれば、空欄C〔Ω〕となる。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述3。無損失給電線の特性インピーダンスの値は、単位長当たりのインダクタンスをエル、単位はヘンリー毎メートル、静電容量をシー、単位はファラド毎メートルとすれば、空欄シーのオーム値となる。"
+    },
+    {
+      "literal": "A 広い、B 大きい、C √(C/L)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは広い。ビーは大きい。シーは、エル分のシーの平方根。"
+    },
+    {
+      "literal": "A 広い、B 小さい、C √(L/C)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは広い。ビーは小さい。シーは、シー分のエルの平方根。"
+    },
+    {
+      "literal": "A 狭い、B 大きい、C √(L/C)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは狭い。ビーは大きい。シーは、シー分のエルの平方根。"
+    },
+    {
+      "literal": "A 狭い、B 小さい、C √(C/L)",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは狭い。ビーは小さい。シーは、エル分のシーの平方根。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "給電線でインピーダンスが変わる条件",
+      "rows": [
+        [
+          "平行二線の間隔を広げる",
+          "容量が減り、特性インピーダンスが増える"
+        ],
+        [
+          "同軸の比誘電率を上げる",
+          "容量が増え、特性インピーダンスが減る"
+        ]
+      ],
+      "caption": "静電容量の変化を考える"
+    }
+  ]
+}

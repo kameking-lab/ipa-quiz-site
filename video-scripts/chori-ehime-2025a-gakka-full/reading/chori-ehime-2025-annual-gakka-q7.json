@@ -1,0 +1,240 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=4",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "人口動態統計に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "毎年実施されている国民生活基礎調査により把握されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "出生率とは、人口 10,000 人に対する年間の出生数のことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "15～20 歳の女性の年齢別出生率を合計したものを合計特殊出生率という。"
+      },
+      {
+        "label_official": "4",
+        "text": "妊娠満 22 週以後の死産と生後7日未満の早期新生児死亡を加えたものを周産期死亡という。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "人口動態統計について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。人口動態統計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "人口動態統計に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。毎年実施されている国民生活基礎調査により把握されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出生率とは、人口、10000、人に対する年間の出生数のことである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。15から20、歳の女性の年齢別出生率を合計したものを合計特殊出生率という。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。妊娠満、22、週以後の死産と生後7日未満の早期新生児死亡を加えたものを周産期死亡という。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人口動態統計について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。周産期死亡とは、妊娠満22週以後の死産と生後7日未満の死亡を合わせたものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の周産期は、出産の前後の時期です。統計では、妊娠22週に達した後の死産と、生まれてから7日に満たない早期新生児死亡を合わせます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番の国民生活基礎調査は世帯の暮らしなどを調べます。人口動態統計では出生や死亡などの届出をもとに集計します。"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は出生率を人口1万人当たりとしていますが、通常は人口1000人当たりです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は合計特殊出生率で足す年齢を15歳から20歳に限っています。15歳から49歳までの年齢ごとの出生率を足す指標です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "人口動態統計では、人数当たりの指標か、特定の年齢や時期に当てはまる件数かを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "毎年実施されている国民生活基礎調査により把握されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "人口 10,000 人",
+      "error_span": "人口 10,000 人",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15～20 歳",
+      "error_span": "15～20 歳",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "妊娠満 22 週以後の死産と生後7日未満の早期新生児死亡を加えたものを周産期死亡という。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "人口動態統計の指標",
+      "rows": [
+        [
+          "出生率",
+          "人口1,000人当たりの年間出生数"
+        ],
+        [
+          "合計特殊出生率",
+          "15〜49歳の年齢別出生率を合計"
+        ],
+        [
+          "周産期死亡",
+          "妊娠満22週以後の死産＋生後7日未満の死亡"
+        ]
+      ],
+      "caption": "指標ごとに集計の範囲が異なる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省の人口動態統計。",
+      "source": "https://www.mhlw.go.jp/toukei/list/81-1.html"
+    }
+  ]
+}

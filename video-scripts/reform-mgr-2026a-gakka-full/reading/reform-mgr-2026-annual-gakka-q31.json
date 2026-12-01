@@ -1,0 +1,209 @@
+{
+  "question_id": "reform-mgr-2026-annual-gakka-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E6%AD%A3%E7%AD%94.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "リフォームの工事内容と施工上の問題点に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "専有部分のリフォームは、一般に工事規模が小さいものの、関係する職種は大きな工事と大差なく、多岐にわたる。"
+      },
+      {
+        "label_official": "2",
+        "text": "工事中に居住者が一時転居し、家財が残されている場合には、工事期間中の住戸および家財の管理は、実質的に施工者が担うこととなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "リフォーム工事は、既存の建物の中でおこなわれるため、新築工事と比較して建物の寸法誤差による影響を受けにくい。"
+      },
+      {
+        "label_official": "4",
+        "text": "発注者の意向による設計変更であっても、それに伴う工期の変更や工事費の増加などが発生することについて、あらかじめ発注者の承諾を得ておく必要がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "リフォームの工事内容と施工上の問題点に関する最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。リフォームの工事内容と施工上の問題点。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リフォームの工事内容と施工上の問題点に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。専有部分のリフォームは、一般に工事規模が小さいものの、関係する職種は大きな工事と大差なく、多岐にわたる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工事中に居住者が一時転居し、家財が残されている場合には、工事期間中の住戸および家財の管理は、実質的に施工者が担うこととなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リフォーム工事は、既存の建物の中でおこなわれるため、新築工事と比較して建物の寸法誤差による影響を受けにくい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。発注者の意向による設計変更であっても、それに伴う工期の変更や工事費の増加などが発生することについて、あらかじめ発注者の承諾を得ておく必要がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リフォームの工事内容と施工上の問題点に関する最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。リフォームは既存建物の寸法誤差の影響を受けにくい、という記述が不適当です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は新築より影響が小さいとしますが、既存の壁や床の寸法が図面と違うと、作り直す部品や設備が入らないことがあります。室内の現状を測って寸法を合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は工事が小さくても、解体、木工、電気など、作業する職種は多いという説明です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、住む人が一時的に移り、家財が残るので、施工者が実質的に住戸と家財を管理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は発注者の変更希望であっても、金額や工事期間が変われば先に説明し、承諾を得ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "既存の建物の中で工事するため、寸法を現地で確かめ、費用や期間の変更は事前に合意します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "専有部分のリフォームは、一般に工事規模が小さいものの、関係する職種は大きな工事と大差なく、多岐にわたる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "工事中に居住者が一時転居し、家財が残されている場合には、工事期間中の住戸および家財の管理は、実質的に施工者が担うこととなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "寸法誤差による影響を受けにくい",
+      "error_span": "寸法誤差による影響を受けにくい",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "発注者の意向による設計変更であっても、それに伴う工期の変更や工事費の増加などが発生することについて、あらかじめ発注者の承諾を得ておく必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "reform-mgr-2026-annual-gakka-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E6%AD%A3%E7%AD%94.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "マンションリフォームの施工管理に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "適正な利益を確保して健全な経営をおこなうためには、少額工事においても原価管理をおこなうことが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "品質管理は、「工程内品質管理」と「施工検査」を組み合わせることが基本である。"
+      },
+      {
+        "label_official": "3",
+        "text": "請負金額と工事原価の差が、「純利益額」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "作業順序や因果関係を明確に示すネットワーク工程表は、大規模な工事の工程管理に有効である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "マンションリフォームの施工管理に関する最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。マンションリフォームの施工管理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションリフォームの施工管理に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。適正な利益を確保して健全な経営をおこなうためには、少額工事においても原価管理をおこなうことが望ましい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。品質管理は、工程内品質管理、と、施工検査、を組み合わせることが基本である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。請負金額と工事原価の差が、純利益額、である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業順序や因果関係を明確に示すネットワーク工程表は、大規模な工事の工程管理に有効である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンションリフォームの施工管理に関する最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。請負金額から工事原価を引いた額を、純利益とした記述が不適当です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、工事を受けて得る金額から工事原価を引いた段階を、純利益と呼んでいます。この差は粗利益に当たります。さらに会社の一般管理費などを考えるので、そのまま純利益にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工事が小さくても材料や人にかかった費用を調べ、利益が出るかを管理することです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は工事を進めながら質を確かめ、区切りで検査する方法です。完成すると隠れる部分も見ておきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のネットワーク工程表は、作業の前後関係を結んで示します。一つが遅れたときの影響が分かります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "請負金額から工事原価を引いた時点では粗利益で、純利益には会社全体の費用なども関わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "適正な利益を確保して健全な経営をおこなうためには、少額工事においても原価管理をおこなうことが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "品質管理は、「工程内品質管理」と「施工検査」を組み合わせることが基本である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "「純利益額」である",
+      "error_span": "「純利益額」である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "作業順序や因果関係を明確に示すネットワーク工程表は、大規模な工事の工程管理に有効である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "工事費と利益の関係",
+      "rows": [
+        [
+          "請負金額 − 工事原価",
+          "粗利益に相当"
+        ],
+        [
+          "純利益",
+          "一般管理費など、ほかの費用の影響も反映"
+        ]
+      ],
+      "caption": "工事単位の差額と最終的な利益を区別"
+    }
+  ]
+}

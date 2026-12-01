@@ -1,0 +1,320 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、衛星通信回線の総合の搬送波電力対雑音電力比(C/N)について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "(1) 衛星通信回線における雑音が、アップリンク熱雑音電力 N₁〔W〕、ダウンリンク熱雑音電力 N₂〔W〕、システム間干渉雑音電力 N₃〔W〕、システム内干渉雑音電力 N₄〔W〕の4種類としたとき、総合の搬送波電力対雑音電力比 C/N の値(真数)は、搬送波電力 C〔W〕と各雑音電力を用いて次式で表される。C/N = A。",
+      "(2) 搬送波電力と各雑音との電力比 C/N₁、C/N₂、C/N₃及びC/N₄の値(真数)がそれぞれ100のとき、C/Nの値(真数)は、Bである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 14"
+      },
+      {
+        "label_official": "2",
+        "text": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 20"
+      },
+      {
+        "label_official": "3",
+        "text": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 25"
+      },
+      {
+        "label_official": "4",
+        "text": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 25"
+      },
+      {
+        "label_official": "5",
+        "text": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 20"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "総合の搬送波電力対雑音電力比の式と値について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A7。衛星回線の雑音電力比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、衛星通信回線の総合の搬送波電力対雑音電力比、シー対エヌ、について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。衛星通信回線における雑音が、アップリンク熱雑音電力エヌ1、ダウンリンク熱雑音電力エヌ2、システム間干渉雑音電力エヌ3、システム内干渉雑音電力エヌ4の4種類としたとき、各電力の単位はワットとする。総合の搬送波電力対雑音電力比、エヌ分のシーの値、真数は、ワットで表した搬送波電力シーと各雑音電力を用いて、エヌ分のシー、イコール、空欄エーと表される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。搬送波電力と各雑音との電力比、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー及びエヌ4分のシーの値、真数がそれぞれ100のとき、エヌ分のシーの値、真数は、空欄ビーである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー、エヌ4分のシーを足した和を分母、1を分子とする分数。ビーは25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー、エヌ4分のシーを足した和を分母、1を分子とする分数。ビーは20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "総合の搬送波電力対雑音電力比の式と値について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。総合の比は個々の電力比の逆数を足して逆数に戻し、値は25です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、逆数同士を足す式と25を選ぶ組合せです。条件は4つの雑音があり、搬送波電力はそれぞれの雑音の100倍です。全体の雑音は4つの電力を足します。それぞれの雑音は搬送波の100分の1なので、全体では100分の4です。求めるのは逆に、搬送波が全体の雑音の何倍かです。100分の4の逆数は25です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "雑音の電力を先に足し、その総量と搬送波の電力を比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 14",
+      "error_span": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 14",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 20",
+      "error_span": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 25",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 25",
+      "error_span": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 20",
+      "error_span": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C/N",
+      "meaning": "単位または比",
+      "reading": "シー対エヌ"
+    },
+    {
+      "literal": "(1) 衛星通信回線における雑音が、アップリンク熱雑音電力 N₁〔W〕、ダウンリンク熱雑音電力 N₂〔W〕、システム間干渉雑音電力 N₃〔W〕、システム内干渉雑音電力 N₄〔W〕の4種類としたとき、総合の搬送波電力対雑音電力比 C/N の値(真数)は、搬送波電力 C〔W〕と各雑音電力を用いて次式で表される。C/N = A。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述1。衛星通信回線における雑音が、アップリンク熱雑音電力エヌ1、ダウンリンク熱雑音電力エヌ2、システム間干渉雑音電力エヌ3、システム内干渉雑音電力エヌ4の4種類としたとき、各電力の単位はワットとする。総合の搬送波電力対雑音電力比、エヌ分のシーの値、真数は、ワットで表した搬送波電力シーと各雑音電力を用いて、エヌ分のシー、イコール、空欄エーと表される。"
+    },
+    {
+      "literal": "(2) 搬送波電力と各雑音との電力比 C/N₁、C/N₂、C/N₃及びC/N₄の値(真数)がそれぞれ100のとき、C/Nの値(真数)は、Bである。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述2。搬送波電力と各雑音との電力比、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー及びエヌ4分のシーの値、真数がそれぞれ100のとき、エヌ分のシーの値、真数は、空欄ビーである。"
+    },
+    {
+      "literal": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 14",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは14。"
+    },
+    {
+      "literal": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 20",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは20。"
+    },
+    {
+      "literal": "A 1/(N₁/C+N₂/C+N₃/C+N₄/C)、B 25",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは、シー分のエヌ1、シー分のエヌ2、シー分のエヌ3、シー分のエヌ4を足した和を分母、1を分子とする分数。ビーは25。"
+    },
+    {
+      "literal": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 25",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー、エヌ4分のシーを足した和を分母、1を分子とする分数。ビーは25。"
+    },
+    {
+      "literal": "A 1/(C/N₁+C/N₂+C/N₃+C/N₄)、B 20",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは、エヌ1分のシー、エヌ2分のシー、エヌ3分のシー、エヌ4分のシーを足した和を分母、1を分子とする分数。ビーは20。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "衛星回線全体の搬送波対雑音比",
+      "rows": [
+        [
+          "雑音1つの割合",
+          "1/100"
+        ],
+        [
+          "4種類の雑音の合計",
+          "4/100"
+        ],
+        [
+          "搬送波対雑音電力比",
+          "100 ÷ 4 ＝ 25"
+        ]
+      ],
+      "caption": "加算するのは各雑音の電力",
+      "pinned_numbers": [
+        [
+          "雑音の種類",
+          "4種類"
+        ],
+        [
+          "個々の搬送波対雑音比",
+          "100"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

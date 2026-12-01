@@ -1,0 +1,351 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示すQPSK変調器の原理的な構成例について述べたものである。空欄に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "(1) 分配器で分配された搬送波は、BPSK変調器1には直接、BPSK変調器2にはπ/2移相器を通して入力される。BPSK変調器1の出力の位相は、符号 a_i に対応して変化し、搬送波の位相に対して A〔rad〕の値をとる。また、BPSK変調器2の出力の位相は、符号 b_i に対応して変化し、搬送波の位相に対して B〔rad〕の値をとるので、それぞれの出力を合成(加算)することにより、QPSK波を得る。",
+      "(2) このように、QPSKは、搬送波のπ/2〔rad〕おきの位相を用いて、1シンボルで C ビットの情報を送る変調方式である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 0又はπ/4、B π/2又は3π/2、C 4"
+      },
+      {
+        "label_official": "2",
+        "text": "A 0又はπ/4、B π/4又は3π/4、C 2"
+      },
+      {
+        "label_official": "3",
+        "text": "A 0又はπ、B π/2又は3π/2、C 2"
+      },
+      {
+        "label_official": "4",
+        "text": "A 0又はπ、B π/4又は3π/4、C 4"
+      },
+      {
+        "label_official": "5",
+        "text": "A 0又はπ、B π/4又は3π/4、C 2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "変調器の二つの出力位相と情報量について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A3。四相位相変調。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、キューピーエスケー変調器の原理的な構成例について述べたものである。空欄に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。分配器で分配された搬送波は、ビーピーエスケー変調器1には直接、ビーピーエスケー変調器2には2分のパイ移相器を通して入力される。変調器1の出力の位相は、符号エー添字アイに対応して変化し、搬送波の位相に対して空欄エーのラジアンの値をとる。また、変調器2の出力の位相は、符号ビー添字アイに対応して変化し、搬送波の位相に対して空欄ビーのラジアンの値をとるので、それぞれの出力を加算して合成することにより、キューピーエスケー波を得る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。このように、キューピーエスケーは、搬送波の2分のパイラジアンおきの位相を用いて、1シンボルで空欄シーのビット数の情報を送る変調方式である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "搬送波は分配器で二つの枝に分かれます。第一の枝と第二の枝で、符号を別々に変調し、二つの出力を加算します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは0又は4分のパイ。ビーは2分のパイ又は2分の3パイ。シーは4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは0又は4分のパイ。ビーは4分のパイ又は4分の3パイ。シーは2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは0又はパイ。ビーは2分のパイ又は2分の3パイ。シーは2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは0又はパイ。ビーは4分のパイ又は4分の3パイ。シーは4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは0又はパイ。ビーは4分のパイ又は4分の3パイ。シーは2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変調器の二つの出力位相と情報量について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーは0またはパイ、ビーは2分のパイまたは2分の3パイで、シーは2ビットです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、変調器1と2で異なる2組の角度を使い、1回で2ビットを伝える組合せです。変調器1は、元の波と同じ0度か、反対の180度です。変調器2には、もとの波を90度ずらして入れます。したがって出力は90度か270度です。それぞれ2通りあるので、合わせると2かける2で4通りです。4通りは、2ビットの組合せに対応します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2つの変調器で1ビットずつ選び、合成した4通りの位相に対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 0又はπ/4、B π/2又は3π/2、C 4",
+      "error_span": "A 0又はπ/4、B π/2又は3π/2、C 4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 0又はπ/4、B π/4又は3π/4、C 2",
+      "error_span": "A 0又はπ/4、B π/4又は3π/4、C 2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A 0又はπ、B π/2又は3π/2、C 2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 0又はπ、B π/4又は3π/4、C 4",
+      "error_span": "A 0又はπ、B π/4又は3π/4、C 4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A 0又はπ、B π/4又は3π/4、C 2",
+      "error_span": "A 0又はπ、B π/4又は3π/4、C 2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "QPSK",
+      "meaning": "略語または規格の記号",
+      "reading": "キューピーエスケー"
+    },
+    {
+      "literal": "(1) 分配器で分配された搬送波は、BPSK変調器1には直接、BPSK変調器2にはπ/2移相器を通して入力される。BPSK変調器1の出力の位相は、符号 a_i に対応して変化し、搬送波の位相に対して A〔rad〕の値をとる。また、BPSK変調器2の出力の位相は、符号 b_i に対応して変化し、搬送波の位相に対して B〔rad〕の値をとるので、それぞれの出力を合成(加算)することにより、QPSK波を得る。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述1。分配器で分配された搬送波は、ビーピーエスケー変調器1には直接、ビーピーエスケー変調器2には2分のパイ移相器を通して入力される。変調器1の出力の位相は、符号エー添字アイに対応して変化し、搬送波の位相に対して空欄エーのラジアンの値をとる。また、変調器2の出力の位相は、符号ビー添字アイに対応して変化し、搬送波の位相に対して空欄ビーのラジアンの値をとるので、それぞれの出力を加算して合成することにより、キューピーエスケー波を得る。"
+    },
+    {
+      "literal": "(2) このように、QPSKは、搬送波のπ/2〔rad〕おきの位相を用いて、1シンボルで C ビットの情報を送る変調方式である。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述2。このように、キューピーエスケーは、搬送波の2分のパイラジアンおきの位相を用いて、1シンボルで空欄シーのビット数の情報を送る変調方式である。"
+    },
+    {
+      "literal": "A 0又はπ/4、B π/2又は3π/2、C 4",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは0又は4分のパイ。ビーは2分のパイ又は2分の3パイ。シーは4。"
+    },
+    {
+      "literal": "A 0又はπ/4、B π/4又は3π/4、C 2",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは0又は4分のパイ。ビーは4分のパイ又は4分の3パイ。シーは2。"
+    },
+    {
+      "literal": "A 0又はπ、B π/2又は3π/2、C 2",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは0又はパイ。ビーは2分のパイ又は2分の3パイ。シーは2。"
+    },
+    {
+      "literal": "A 0又はπ、B π/4又は3π/4、C 4",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは0又はパイ。ビーは4分のパイ又は4分の3パイ。シーは4。"
+    },
+    {
+      "literal": "A 0又はπ、B π/4又は3π/4、C 2",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは0又はパイ。ビーは4分のパイ又は4分の3パイ。シーは2。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q03"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q03-source-p01.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "四相位相変調の4通り",
+      "rows": [
+        [
+          "変調器1",
+          "0度または180度"
+        ],
+        [
+          "変調器2",
+          "90度または270度"
+        ],
+        [
+          "状態の数",
+          "2 × 2 ＝ 4 ＝ 2²"
+        ]
+      ],
+      "caption": "位相を90度ずらした2つの枝を使う",
+      "pinned_numbers": [
+        [
+          "変調器ごとの位相の数",
+          "2通り"
+        ],
+        [
+          "変調器間の位相差",
+          "90度"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

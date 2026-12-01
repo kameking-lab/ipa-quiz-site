@@ -1,0 +1,263 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=8",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "炭水化物に関する次の記述のうち、適切でないものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ペクチン、セルロースなどの難消化性炭水化物（食物繊維）は、腸のぜん動運動を促進して便秘を予防する。"
+      },
+      {
+        "label_official": "2",
+        "text": "グリコーゲンは、肝臓や筋肉中に存在する。"
+      },
+      {
+        "label_official": "3",
+        "text": "1g で4kcal（キロカロリー）のエネルギーをもつ。"
+      },
+      {
+        "label_official": "4",
+        "text": "日本人の食事摂取基準（2025 年版）では、1歳以上の全ての年齢において、総エネルギーの 30～40％を炭水化物として摂取することを目標量としている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "炭水化物について、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。炭水化物。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "炭水化物に関する次の記述のうち、適切でないものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ペクチン、セルロースなどの難消化性炭水化物、食物繊維、は、腸のぜん動運動を促進して便秘を予防する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。グリコーゲンは、肝臓や筋肉中に存在する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1グラム、で4キロカロリー、キロカロリー、のエネルギーをもつ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。日本人の食事摂取基準、2025、年版、では、1歳以上の全ての年齢において、総エネルギーの、30から40パーセントを炭水化物として摂取することを目標量としている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炭水化物について、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。炭水化物の目標量を総エネルギーの30から40パーセントとした記述が、適切ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は総エネルギーのうち、炭水化物に由来する割合を30から40パーセントとしています。日本人の食事摂取基準の2025年版では、1歳以上の目標量は50から65パーセントです。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の食物繊維は、腸で消化されにくい炭水化物などで、便の量を増やすなどして排便を助けます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のグリコーゲンは、ブドウ糖をつないだもので、肝臓や筋肉に貯められます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、消化されて利用される糖質などが、1グラム当たりおおむね4キロカロリーになるという基本を示します。"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "炭水化物の目標量は、グラム数ではなく、全体のエネルギーに占める割合で表します。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ペクチン、セルロースなどの難消化性炭水化物（食物繊維）は、腸のぜん動運動を促進して便秘を予防する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "グリコーゲンは、肝臓や筋肉中に存在する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1g で4kcal（キロカロリー）のエネルギーをもつ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "30～40％",
+      "error_span": "30～40％",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ジー"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "単位・略語・記号",
+      "reading": "キロカロリー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位・演算・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "単位・演算・記号",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "炭水化物の性質と目標量",
+      "rows": [
+        [
+          "1歳以上の目標量",
+          "総エネルギーの50〜65%"
+        ],
+        [
+          "糖質のエネルギー",
+          "おおむね4 kcal/g"
+        ],
+        [
+          "グリコーゲン",
+          "肝臓や筋肉に貯蔵"
+        ]
+      ],
+      "caption": "エネルギーの割合と1 g当たりの値を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "日本人の食事摂取基準（2025年版）の炭水化物。",
+      "source": "https://www.mhlw.go.jp/stf/newpage_44138.html"
+    }
+  ]
+}

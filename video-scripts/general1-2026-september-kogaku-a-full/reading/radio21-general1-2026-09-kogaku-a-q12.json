@@ -1,0 +1,345 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す原理的構成例の測定器について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "(1) この測定器の名称は、Aである。",
+      "(2) この測定器に一定の周波数を持つ方形波を入力すると、Bが観測できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A オシロスコープ、B 方形波に含まれる各スペクトルの振幅及び周波数"
+      },
+      {
+        "label_official": "2",
+        "text": "A オシロスコープ、B 方形波の振幅及び繰り返し周期"
+      },
+      {
+        "label_official": "3",
+        "text": "A スペクトルアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数"
+      },
+      {
+        "label_official": "4",
+        "text": "A スペクトルアナライザ、B 方形波の振幅及び繰り返し周期"
+      },
+      {
+        "label_official": "5",
+        "text": "A FFTアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "測定器の名称と方形波で観測できる量の、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A12。測定器の回路構成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、原理的構成例の測定器について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。測定器の名称は、空欄エーである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。測定器に一定の周波数を持つ方形波を入力すると、空欄ビーが観測できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "方形波は入力結合回路と減衰器を通り、垂直増幅器を経て表示器に入ります。トリガ回路と掃引信号発生回路が時間軸を作り、その信号が水平増幅器を経て表示器に入ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーオシロスコープ、ビー方形波に含まれる各スペクトルの振幅及び周波数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーオシロスコープ、ビー方形波の振幅及び繰り返し周期。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エースペクトルアナライザ、ビー方形波に含まれる各スペクトルの振幅及び周波数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エースペクトルアナライザ、ビー方形波の振幅及び繰り返し周期。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーエフエフティーアナライザ、ビー方形波に含まれる各スペクトルの振幅及び周波数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定器の名称と方形波で観測できる量の、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。方形波の振幅と周期を測る、オシロスコープです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、オシロスコープで方形波の振幅と繰り返し周期を見るという内容です。縦の軸に電圧、横の軸に時間を取ります。波の高さを測れば振幅、同じ形が次に現れるまでを測れば周期です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "スペクトルアナライザは、時間の形とは別に、どの周波数がどれだけ強いかを調べる計器です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "エフエフティーアナライザは、時間に沿って記録した信号を計算で分け、各周波数の成分を取り出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "音や電圧が時間とともにどう変わるかを見るのが、オシロスコープです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A オシロスコープ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "error_span": "A オシロスコープ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A オシロスコープ、B 方形波の振幅及び繰り返し周期",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A スペクトルアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "error_span": "A スペクトルアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A スペクトルアナライザ、B 方形波の振幅及び繰り返し周期",
+      "error_span": "A スペクトルアナライザ、B 方形波の振幅及び繰り返し周期",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A FFTアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "error_span": "A FFTアナライザ、B 方形波に含まれる各スペクトルの振幅及び周波数",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-3"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1) この測定器の名称は、Aである。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述1。測定器の名称は、空欄エーである。"
+    },
+    {
+      "literal": "(2) この測定器に一定の周波数を持つ方形波を入力すると、Bが観測できる。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述2。測定器に一定の周波数を持つ方形波を入力すると、空欄ビーが観測できる。"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号の文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "FFT",
+      "meaning": "略語または規格の記号",
+      "reading": "エフエフティー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q12"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q12-source-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "測定器で横軸に取る量",
+      "rows": [
+        [
+          "オシロスコープ",
+          "時間、電圧の変化を観測"
+        ],
+        [
+          "スペクトルアナライザ",
+          "周波数、成分の強さを観測"
+        ]
+      ],
+      "caption": "波形を見たいか成分を分けたいか"
+    }
+  ]
+}

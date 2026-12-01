@@ -1,0 +1,275 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "日本の令和3年（2021年）の人口動態統計に基づく、65 歳以上85 歳未満における\n不慮の事故による死亡状況をグラフに示す。\nD はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "窒\n息"
+      },
+      {
+        "label_official": "2",
+        "text": "交通事故"
+      },
+      {
+        "label_official": "3",
+        "text": "溺死及び溺水"
+      },
+      {
+        "label_official": "4",
+        "text": "転倒、転落、墜落"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "65歳以上85歳未満の不慮の事故死のグラフで、ディーに当たるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。高齢者の不慮の事故死。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-accidents",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の令和3年、2021年、の人口動態統計に基づく、65歳以上85歳未満における不慮の事故による死亡状況をグラフに示す。ディーはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-accidents",
+      "say": "65歳から69歳、70歳から74歳、75歳から79歳、80歳から84歳の四つの年齢群の棒グラフです。各群にエー、ビー、シー、ディーの死亡数が人で示され、ディーはどの群でも最も高い棒です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。窒息。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。交通事故。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。溺死及び溺水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。転倒、転落、墜落。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "65歳以上85歳未満の不慮の事故死のグラフで、ディーに当たるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、三番の溺死及び溺水です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "人口動態統計の二千二十一年の図です。六十五歳から八十四歳までに限って比べます。ディーの棒は、この範囲で年齢が上がるにつれて高くなり、溺死及び溺水の系列に当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番の窒息も高齢者に見られる事故死です。この年齢範囲の図で、ディーは窒息とは別の系列です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番の交通事故は、ディーが示す年齢階級ごとの死亡数の並びとは一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番の転倒、転落、墜落は八十五歳以上も含めて考えると大きな死因です。この図は八十四歳までの集計です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "事故による死亡数を読むときは、何年の統計かと、何歳までを比べているかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "窒\n息",
+      "error_span": "窒\n息",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "交通事故",
+      "error_span": "交通事故",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "溺死及び溺水",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "転倒、転落、墜落",
+      "error_span": "転倒、転落、墜落",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "略語または識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-accidents",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高齢者の不慮の事故死の解説の根拠",
+      "source": "https://www.caa.go.jp/policies/policy/consumer_safety/caution/caution_067/assets/consumer_safety_cms205_221227_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "2021年の不慮の事故死",
+      "rows": [
+        [
+          "対象年齢",
+          "65歳以上85歳未満"
+        ],
+        [
+          "D",
+          "溺死及び溺水"
+        ]
+      ]
+    }
+  ]
+}

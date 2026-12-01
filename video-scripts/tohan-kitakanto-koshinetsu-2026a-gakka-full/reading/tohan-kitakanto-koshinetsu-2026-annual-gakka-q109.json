@@ -1,0 +1,276 @@
+{
+  "question_id": "tohan-kitakanto-koshinetsu-2026-annual-gakka-q109",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/712492.pdf#page=27",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/712493.pdf"
+  },
+  "original": {
+    "prompt": "安全性速報に関する次の記述の正誤について、正しい組合せはどれか。",
+    "conditions": [
+      "ａ Ａ４サイズの黄色地の印刷物で、イエローレターとも呼ばれる。",
+      "ｂ 一般的な使用上の注意の改訂情報よりも緊急性の低い情報提供を目的として作成される。",
+      "ｃ 厚生労働省からの命令や指示、または製造販売業者の自主決定等に基づいて作成され、（独）医薬品医療機器総合機構による医薬品医療機器情報配信サービスによる配信（ＰＭＤＡメディナビ）や医療機関・薬局等への直接配布などにより、情報伝達されるものである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ正　ｂ正　ｃ正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ誤　ｂ正　ｃ誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ誤　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ正　ｂ誤　ｃ誤"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "安全性速報について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問109。安全性速報。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "安全性速報に関する次の記述の正誤について、正しい組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。エー4サイズの黄色地の印刷物で、イエローレターとも呼ばれる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。一般的な使用上の注意の改訂情報よりも緊急性の低い情報提供を目的として作成される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。厚生労働省からの命令や指示、または製造販売業者の自主決定等に基づいて作成され、独、医薬品医療機器総合機構による医薬品医療機器情報配信サービスによる配信、ピーエムディーエーメディナビ、や医療機関・薬局等への直接配布などにより、情報伝達されるものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは正しい、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは誤り、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは誤り、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは正しい、ビーは誤り、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "安全性速報について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。作成のきっかけや伝え方を述べたシーが正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エーの黄色いイエローレターは緊急安全性情報です。安全性速報は青い書面です。ビーの安全性速報は、通常の注意の改訂より早い対応が必要なときに作ります。シーのように国の指示や業者の自主決定などで作られ、医薬品医療機器総合機構のサービスや、薬局などへの直接配布で伝えます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "青い安全性速報は、普段の添付文書の改訂を待たず、速やかに注意を伝えるものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "A",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "PMDA",
+      "meaning": "単位・略語・記号",
+      "reading": "ピーエムディーエー"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 安全性速報は青色地のブルーレターで、黄色のイエローレターは緊急安全性情報である。\nｂ 安全性速報は通常の注意事項の改訂より迅速な注意喚起が必要な場合に作成される。\nｃ 厚生労働省の命令等や企業の自主決定に基づき作成され、PMDAメディナビや医療機関への直接配布などで伝達される。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "安全性速報の色と伝え方",
+      "rows": [
+        [
+          "安全性速報",
+          "青色のブルーレター"
+        ],
+        [
+          "黄色の書面",
+          "緊急安全性情報"
+        ],
+        [
+          "伝え方",
+          "PMDAメディナビ・医療機関や薬局への直接配布"
+        ]
+      ],
+      "caption": "安全性速報の色と伝え方"
+    }
+  ]
+}

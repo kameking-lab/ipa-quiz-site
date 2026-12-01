@@ -1,0 +1,348 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す常時インバータ給電方式の無停電電源装置(UPS)の一般的な動作について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。なお、同じ記号の空欄内には、同じ字句が入るものとする。",
+    "conditions": [
+      "(1) UPSの機器に故障が発生した場合には、バイパスに切り替えることで A 電力が負荷に供給される。",
+      "(2) 商用電源が瞬時停電など短時間停電したときは、蓄電池に蓄えられていた B 電力がインバータ(DC-ACコンバータ)により A 電力に変換され負荷に供給される。",
+      "(3) 商用電源が長時間停電したときは、UPSに接続されているエンジン発電機からの C 電力が負荷に供給される。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 交流、B 直流、C 交流"
+      },
+      {
+        "label_official": "2",
+        "text": "A 交流、B 直流、C 直流"
+      },
+      {
+        "label_official": "3",
+        "text": "A 交流、B 交流、C 直流"
+      },
+      {
+        "label_official": "4",
+        "text": "A 直流、B 直流、C 交流"
+      },
+      {
+        "label_official": "5",
+        "text": "A 直流、B 交流、C 直流"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "無停電電源装置が供給する電力について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A11。常時インバータ給電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、常時インバータ給電方式の無停電電源装置、ユーピーエス、の一般的な動作について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。なお、同じ記号の空欄内には、同じ字句が入るものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。ユーピーエスの機器に故障が発生した場合には、バイパスに切り替えることで空欄エーの電力が負荷に供給される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。商用電源が瞬時停電など短時間停電したときは、蓄電池に蓄えられていた空欄ビーの電力がインバータ、ディーシーからエーシーへのコンバータにより、空欄エーの電力に変換され、負荷に供給される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述3。商用電源が長時間停電したときは、ユーピーエスに接続されているエンジン発電機からの空欄シーの電力が負荷に供給される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "商用電源とエンジン発電機が入力切替につながります。通常の経路には整流装置とインバータがあり、その間に蓄電池が接続されます。別にバイパス経路があり、出力のスイッチで負荷への経路を切り替えます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー交流、ビー直流、シー交流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー交流、ビー直流、シー直流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー交流、ビー交流、シー直流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー直流、ビー直流、シー交流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー直流、ビー交流、シー直流。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無停電電源装置が供給する電力について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。バイパスが交流、蓄電池が直流、発電機が交流です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、交流、直流、交流の順でした。故障したときのバイパスは、商用電源の交流を迂回路でそのまま負荷に送ります。短い停電では、蓄電池から出る直流を、インバータで交流に変えます。停電が長びけば、発電機が作る交流を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "蓄電池が出す直流と、商用電源や発電機が出す交流を、経路ごとに確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A 交流、B 直流、C 交流",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 交流、B 直流、C 直流",
+      "error_span": "A 交流、B 直流、C 直流",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 交流、B 交流、C 直流",
+      "error_span": "A 交流、B 交流、C 直流",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 直流、B 直流、C 交流",
+      "error_span": "A 直流、B 直流、C 交流",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A 直流、B 交流、C 直流",
+      "error_span": "A 直流、B 交流、C 直流",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UPS",
+      "meaning": "略語または規格の記号",
+      "reading": "ユーピーエス"
+    },
+    {
+      "literal": "(1) UPSの機器に故障が発生した場合には、バイパスに切り替えることで A 電力が負荷に供給される。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述1。ユーピーエスの機器に故障が発生した場合には、バイパスに切り替えることで空欄エーの電力が負荷に供給される。"
+    },
+    {
+      "literal": "(2) 商用電源が瞬時停電など短時間停電したときは、蓄電池に蓄えられていた B 電力がインバータ(DC-ACコンバータ)により A 電力に変換され負荷に供給される。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述2。商用電源が瞬時停電など短時間停電したときは、蓄電池に蓄えられていた空欄ビーの電力がインバータ、ディーシーからエーシーへのコンバータにより、空欄エーの電力に変換され、負荷に供給される。"
+    },
+    {
+      "literal": "(3) 商用電源が長時間停電したときは、UPSに接続されているエンジン発電機からの C 電力が負荷に供給される。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "記述3。商用電源が長時間停電したときは、ユーピーエスに接続されているエンジン発電機からの空欄シーの電力が負荷に供給される。"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号の文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号の文字",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q11-source-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "電源を切り替える条件",
+      "rows": [
+        [
+          "バイパス",
+          "商用電源の交流"
+        ],
+        [
+          "短時間の停電",
+          "蓄電池の直流を交流に変換"
+        ],
+        [
+          "長時間の停電",
+          "発電機で交流を供給"
+        ]
+      ],
+      "caption": "電源そのものが出す電流の種類"
+    }
+  ]
+}

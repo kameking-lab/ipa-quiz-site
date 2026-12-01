@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q59",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=19",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "次のうち、消費者庁の食品ロス削減関係参考資料に基づく日本における 2022年度の1年間の食品ロス量（推計）として、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "38万トン"
+      },
+      {
+        "label_official": "2",
+        "text": "236万トン"
+      },
+      {
+        "label_official": "3",
+        "text": "472万トン"
+      },
+      {
+        "label_official": "4",
+        "text": "812万トン"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2022年度の日本の年間食品ロス量の推計として、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問59。日本の食品ロス量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、消費者庁の食品ロス削減関係参考資料に基づく日本における、2022年度の1年間の食品ロス量、推計、として、最も適切なものを1つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。38万トン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。236万トン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。472万トン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。812万トン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2022年度の日本の年間食品ロス量の推計として、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2022年度の国内の食品ロスの推計は、472万トンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の472万トンは、2022年度に国内でまだ食べられるのに捨てられた食品の推計です。家庭からと事業からのロスがそれぞれ236万トンで、足すと472万トンです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の38万トンは、家庭と事業を足したこの年度の推計より小さくなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の236万トンは、家庭系か事業系の片方に当たる量です。"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の812万トンは、この年度の推計を上回ります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "2022年度の食品ロスは、家庭系と事業系の236万トンを足した472万トンです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "38万トン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "236万トン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "472万トン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "812万トン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "消費者庁の食品ロス削減関係参考資料。",
+      "source": "https://www.caa.go.jp/policies/policy/consumer_policy/information/food_loss/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "2022年度の食品ロス",
+      "rows": [
+        [
+          "家庭系",
+          "236万 t"
+        ],
+        [
+          "事業系",
+          "236万 t"
+        ],
+        [
+          "合計",
+          "236 ＋ 236 ＝ 472万 t"
+        ]
+      ],
+      "caption": "全国の合計は家庭と事業の両方を数える",
+      "progressive": true,
+      "pinned_numbers": [
+        "2022年度",
+        "家庭系236万 t",
+        "事業系236万 t"
+      ]
+    }
+  ]
+}

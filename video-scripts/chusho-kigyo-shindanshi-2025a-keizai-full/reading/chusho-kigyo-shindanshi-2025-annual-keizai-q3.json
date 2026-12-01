@@ -1,0 +1,290 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-keizai-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/A1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025a.pdf"
+  },
+  "original": {
+    "prompt": "下図は、2023 年末時点における日本への対内直接投資残高について、その業種\n別の内訳を示したものである。図中のＡ～Ｃに該当する業種の組み合わせとして、\n最も適切なものを下記の解答群から選べ。\n出所：日本銀行ホームページ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ：卸売・小売業　　Ｂ：通信業　　　　　Ｃ：金融・保険業"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ａ：化学・医薬　　　Ｂ：輸送機械器具　　Ｃ：電気機械器具"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ａ：金融・保険業　　Ｂ：化学・医薬　　　Ｃ：輸送機械器具"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ａ：電気機械器具　　Ｂ：卸売・小売業　　Ｃ：通信業"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "対内直接投資について、最も適切な組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。対内直接投資。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図は、2023年末時点における日本への対内直接投資残高について、その業種別の内訳を示したものである。図の中のエーからシーに該当する業種の組み合わせとして、最も適切なものを選択肢から選べ。出所、日本銀行ホームページ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "業種別の割合を示す円グラフです。エーは36点3パーセント、ビーは10点1パーセント、シーは10点0パーセント、その他が43点6パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エーは、卸売・小売業、ビーは、通信業、シーは、金融・保険業。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーは、化学・医薬、ビーは、輸送機械器具、シーは、電気機械器具。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エーは、金融・保険業、ビーは、化学・医薬、シーは、輸送機械器具。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エーは、電気機械器具、ビーは、卸売・小売業、シーは、通信業。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対内直接投資について、最も適切な組合せを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。エーが金融・保険業、ビーが化学・医薬、シーが輸送機械器具です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、36点3パーセントのエーを金融・保険業とし、10点1パーセントのビーを化学・医薬、10パーセントのシーを輸送機械器具としています。対内直接投資は、外国から国内の企業へ、経営に関わる目的で行う投資です。残高は、その時点に残る投資の額を指します。ウの並びが、2023年末の業種別の内訳と合います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、最大のエーを卸売・小売業としています。エーに当たるのは金融・保険業です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イはエーを化学・医薬としています。化学・医薬は約10パーセントのビーに当たります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シーを通信業としています。10パーセントのシーは輸送機械器具です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "投資残高の図は、何年のどの時点の内訳かを確認し、近い割合の業種は順まで照合します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：卸売・小売業　　Ｂ：通信業　　　　　Ｃ：金融・保険業",
+      "error_span": "Ａ：卸売・小売業　　Ｂ：通信業　　　　　Ｃ：金融・保険業",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：化学・医薬　　　Ｂ：輸送機械器具　　Ｃ：電気機械器具",
+      "error_span": "Ａ：化学・医薬　　　Ｂ：輸送機械器具　　Ｃ：電気機械器具",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "Ａ：金融・保険業　　Ｂ：化学・医薬　　　Ｃ：輸送機械器具",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：電気機械器具　　Ｂ：卸売・小売業　　Ｃ：通信業",
+      "error_span": "Ａ：電気機械器具　　Ｂ：卸売・小売業　　Ｃ：通信業",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "文字または識別子",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字または識別子",
+      "reading": "シー"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字または識別子",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "2023年末の業種別投資残高の構成",
+      "rows": [
+        [
+          "A 金融・保険業",
+          "36.3%"
+        ],
+        [
+          "B 化学・医薬",
+          "10.1%"
+        ],
+        [
+          "C 輸送機械器具",
+          "10.0%"
+        ]
+      ]
+    }
+  ]
+}

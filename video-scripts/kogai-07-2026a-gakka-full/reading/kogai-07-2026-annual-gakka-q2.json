@@ -1,0 +1,271 @@
+{
+  "question_id": "kogai-07-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_07.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "水質汚濁防止法に規定する指定物質に該当しないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "塩化水素"
+      },
+      {
+        "label_official": "2",
+        "text": "水酸化ナトリウム"
+      },
+      {
+        "label_official": "3",
+        "text": "カドミウム及びその化合物"
+      },
+      {
+        "label_official": "4",
+        "text": "次亜塩素酸ナトリウム"
+      },
+      {
+        "label_official": "5",
+        "text": "ペルフルオロ（オクタン-1-スルホン酸）（別名PFOS）及びその塩"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "水質汚濁防止法の指定物質に該当しないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。水質汚濁防止法の指定物質。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水質汚濁防止法に規定する指定物質に該当しないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。塩化水素。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水酸化ナトリウム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。カドミウム及びその化合物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。次亜塩素酸ナトリウム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ペルフルオロオクタン1スルホン酸、別名ピーエフオーエス、及びその塩。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水質汚濁防止法の指定物質に該当しないものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。指定物質に該当しないのは、カドミウムとその化合物です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、カドミウムとその化合物でした。事故で汚れた水が漏れた場合の措置は、いくつかの物質の区分を対象にします。カドミウムとその化合物は、水質汚濁防止法の有害物質です。指定物質は、有害物質などとは別に、事故時に水質への影響を防ぐため政令で掲げた物質です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の塩化水素は、水に溶けると塩酸になる物質で、指定物質に挙げられています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の水酸化ナトリウムは、強いアルカリ性を示す物質で、指定物質に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の次亜塩素酸ナトリウムは、漂白や消毒にも使われる指定物質です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のピーフォスとその塩も、政令の指定物質に挙げられています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事故時の措置の対象には複数の区分があり、カドミウムは有害物質に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "塩化水素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水酸化ナトリウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "カドミウム及びその化合物",
+      "error_span": "カドミウム及びその化合物",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "次亜塩素酸ナトリウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ペルフルオロ（オクタン-1-スルホン酸）（別名PFOS）及びその塩",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s09.reason-5"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "有害物質と指定物質の区分",
+      "source": "https://laws.e-gov.go.jp/law/346CO0000000188"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "水質汚濁防止法の物質区分",
+      "rows": [
+        [
+          "有害物質の例",
+          "カドミウムとその化合物"
+        ],
+        [
+          "指定物質の例",
+          "塩化水素、PFOSとその塩"
+        ]
+      ],
+      "caption": "事故時の措置には複数の区分がある"
+    }
+  ]
+}

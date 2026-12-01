@@ -1,0 +1,300 @@
+{
+  "question_id": "radio21-general2-2026-09-tiri-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "[19] 9の島名",
+    "conditions": [
+      "下図により、下表の左欄の事項のそれぞれに該当するものの名称を右欄の語群から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Geojedo(巨済島)"
+      },
+      {
+        "label_official": "2",
+        "text": "Jeju-do(済州島)"
+      },
+      {
+        "label_official": "3",
+        "text": "Uido(牛耳島)"
+      },
+      {
+        "label_official": "4",
+        "text": "Ulleungdo(鬱陵島)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "9番の島の名称に該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。東アジアの島。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地図で指定された9番の島名。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "地図で指定された事項の名称を、語群から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "東アジアの地図です。番号9は、朝鮮半島の南方に離れた島です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。コジェド、コジェ島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。チェジュド、チェジュ島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ウイド、ウイ島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウルルンド、ウルルン島。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "9番の島の名称に該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。朝鮮半島の南方にある、済州島です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、チェジュ島でした。朝鮮半島から南へ離れた海上にある大きな島が済州島です。ウルルン島は半島から東へ離れた日本海にあります。島を探す出発点を半島にして、南か東かを比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "朝鮮半島の南に済州島、東の日本海に鬱陵島があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Geojedo(巨済島)",
+      "error_span": "Geojedo(巨済島)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Jeju-do(済州島)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Uido(牛耳島)",
+      "error_span": "Uido(牛耳島)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ulleungdo(鬱陵島)",
+      "error_span": "Ulleungdo(鬱陵島)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Geojedo",
+      "meaning": "地名・局名の読み",
+      "reading": "コジェド"
+    },
+    {
+      "literal": "巨済島",
+      "meaning": "地名・局名の読み",
+      "reading": "コジェ島"
+    },
+    {
+      "literal": "Jeju-do",
+      "meaning": "地名・局名の読み",
+      "reading": "チェジュド"
+    },
+    {
+      "literal": "済州島",
+      "meaning": "地名・局名の読み",
+      "reading": "チェジュ島"
+    },
+    {
+      "literal": "Uido",
+      "meaning": "地名・局名の読み",
+      "reading": "ウイド"
+    },
+    {
+      "literal": "牛耳島",
+      "meaning": "地名・局名の読み",
+      "reading": "ウイ島"
+    },
+    {
+      "literal": "Ulleungdo",
+      "meaning": "地名・局名の読み",
+      "reading": "ウルルンド"
+    },
+    {
+      "literal": "鬱陵島",
+      "meaning": "地名・局名の読み",
+      "reading": "ウルルン島"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-tiri.pdf#page=2"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-tiri-q19"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "朝鮮半島の沖にある島",
+      "rows": [
+        [
+          "南",
+          "済州島"
+        ],
+        [
+          "東",
+          "鬱陵島、日本海"
+        ]
+      ],
+      "caption": "半島から見た方向を確認"
+    }
+  ]
+}

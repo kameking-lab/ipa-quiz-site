@@ -1,0 +1,319 @@
+{
+  "question_id": "kogai-07-2026-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_07.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "水質汚濁に係る環境基準の達成期間等に関する記述中，下線を付した箇所のうち，誤っているものはどれか。\n\n（一）現に著しい人口集中，大規模な工業開発等が進行している地域に係る水域で著しい水質汚濁が生じているものまたは生じつつあるものについては，10年以内に達成することを目途とする。ただし，これらの水域のうち，水質汚濁が極めて著しいため，水質の改善のための施策を総合的に講じても，この期間内における達成が困難と考えられる水域については，当面，暫定的な改善目標値を適宜設定することにより，段階的に当該水域の水質の改善を図りつつ，極力環境基準の速やかな達成を期することとする。\n\n（二）水質汚濁防止を図る必要のある公共用水域のうち，（一）の水域以外の水域については，設定後直ちに達成され，維持されるよう水質汚濁の防止に努めることとする。",
+    "conditions": [
+      "この試験の関係法令及び JIS は、特に断りがない限り、令和8年4月1日現在施行されているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "著しい人口集中，大規模な工業開発等"
+      },
+      {
+        "label_official": "2",
+        "text": "10年以内に達成することを目途"
+      },
+      {
+        "label_official": "3",
+        "text": "極力"
+      },
+      {
+        "label_official": "4",
+        "text": "速やかな達成を期する"
+      },
+      {
+        "label_official": "5",
+        "text": "直ちに達成され，維持される"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "水質汚濁に係る環境基準の達成期間等について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。水質環境基準の達成期間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "この試験の関係法令及びジスは、特に断りがない限り、令和8年4月1日現在施行されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水質汚濁に係る環境基準の達成期間等に関する記述中、番号の付いた箇所のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第一の水域。現に著しい人口集中、大規模な工業開発等が進行している地域に係る水域で著しい水質汚濁が生じているものまたは生じつつあるものについては、10年以内に達成することを目途とする。ただし、これらの水域のうち、水質汚濁が極めて著しいため、水質の改善のための施策を総合的に講じても、この期間内における達成が困難と考えられる水域については、当面、暫定的な改善目標値を適宜設定することにより、段階的に当該水域の水質の改善を図りつつ、極力環境基準の速やかな達成を期することとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "第二の水域。水質汚濁防止を図る必要のある公共用水域のうち、第一の水域以外の水域については、設定後直ちに達成され、維持されるよう水質汚濁の防止に努めることとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。著しい人口集中、大規模な工業開発等。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10年以内に達成することを目途。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。極力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。速やかな達成を期する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。直ちに達成され、維持される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水質汚濁に係る環境基準の達成期間等について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。とくに汚れている水域の達成目途を、10年以内とする箇所です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、水質の汚れが著しい水域で、10年以内の達成を目指すという箇所でした。環境基準は、どの程度まで水質をよくするかを示す目標です。この種類の水域について、環境省の告示は5年以内を目途としています。汚れが極めてひどく間に合わない場合は、途中の目標を置き、段階的に改善します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、人口が急に集中する地域や大規模に工業開発が進む地域で、著しい汚れが起きている場合を指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の極力は、暫定目標を設けても、できる限り早く最終の基準を達成するという意味です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は速やかな達成を目指すという箇所で、途中の目標は段階的な改善のために使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は別の区分の水域の扱いです。基準を設定したら水質が直ちに基準を満たし、その水質を保つよう努めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "著しい汚濁がある水域では5年以内を目指し、それ以外の対象水域では設定後すぐの達成と維持に努めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "著しい人口集中，大規模な工業開発等",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12.reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10年以内",
+      "error_span": "10年以内",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "極力",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12.reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "速やかな達成を期する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12.reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "直ちに達成され，維持される",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12.reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "ジス",
+      "reading": "ジス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "達成期間を5年以内とする水域の区分",
+      "source": "https://www.env.go.jp/kijun/mizu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "水域に応じた環境基準の達成目途",
+      "rows": [
+        [
+          "著しい水質汚濁",
+          "5年以内を目指す"
+        ],
+        [
+          "期間内の達成が困難",
+          "暫定目標を設定する"
+        ],
+        [
+          "その他の対象水域",
+          "設定後すぐに達成し、維持する"
+        ]
+      ],
+      "caption": "水域の区分によって時期が変わる"
+    }
+  ]
+}

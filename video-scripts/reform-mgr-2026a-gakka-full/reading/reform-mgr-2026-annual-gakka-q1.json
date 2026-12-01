@@ -1,0 +1,281 @@
+{
+  "question_id": "reform-mgr-2026-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.chord.or.jp/course/pdf/%E7%AC%AC35%E5%9B%9E2026%E5%B9%B4%E5%BA%A6%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93_%E6%AD%A3%E7%AD%94.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "マンションの供給戸数やストックの現状に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2024 年時点のマンションストック総数は、700 万戸を超えている。"
+      },
+      {
+        "label_official": "2",
+        "text": "2020 年の国勢調査を基に推計すると、国民の３割がマンションに居住している。"
+      },
+      {
+        "label_official": "3",
+        "text": "2023 年の住宅・土地統計調査によると、居住世帯のある住宅の建て方別割合で、共同住宅は過去最高となり、44.9％となっている。"
+      },
+      {
+        "label_official": "4",
+        "text": "2008 年以降、新規のマンション供給戸数は景気低迷の影響もあり減少し、その後は、ピーク時の半分程度のレベルで推移している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "マンションの供給戸数やストックの現状に関する最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "opening_note-01",
+      "role": "opening_note",
+      "source_ref": "source.law_reference_date",
+      "say": "マンションリフォームマネジャー、令和8年度の学科、未公開、です。過去問エーアイからお届けします。法令は2026年4月1日現在です。長く考えたいときは一時停止してください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "title-02",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。マンションの供給戸数やストックの現状。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの供給戸数やストックの現状に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2024年時点のマンションストック総数は、700万戸を超えている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2020年の国勢調査を基に推計すると、国民の3割がマンションに居住している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2023年の住宅、土地統計調査によると、居住世帯のある住宅の建て方別割合で、共同住宅は過去最高となり、44点9パーセントとなっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2008年以降、新規のマンション供給戸数は景気低迷の影響もあり減少し、その後は、ピーク時の半分程度のレベルで推移している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンションの供給戸数やストックの現状に関する最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。国民の3割がマンションに住むとした記述が、不適当です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、国民の3割がマンションに住むとしています。この推計で見る分譲マンションの居住者は人口の1割強です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のマンションストックは、これまで建てられ、現在ある分譲マンションの戸数です。2024年末には700万戸を超えています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の共同住宅は、分譲マンションより広い区分で、賃貸の集合住宅なども含みます。居住世帯のある住宅では44点9パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の新規供給は、その年などに新しく供給する戸数です。2000年代のピークから減り、おおむね半分の水準で推移しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分譲マンションに住む人の割合と、住宅全体に占める共同住宅の割合は、数えている範囲が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2024 年時点のマンションストック総数は、700 万戸を超えている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "国民の３割",
+      "error_span": "国民の３割",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2023 年の住宅・土地統計調査によると、居住世帯のある住宅の建て方別割合で、共同住宅は過去最高となり、44.9％となっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2008 年以降、新規のマンション供給戸数は景気低迷の影響もあり減少し、その後は、ピーク時の半分程度のレベルで推移している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "文字の読み",
+      "reading": "エーアイ"
+    },
+    {
+      "literal": "(",
+      "meaning": "挿入の始まり",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "挿入の終わり",
+      "reading": "、"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "住宅統計の数字が示すもの",
+      "rows": [
+        [
+          "分譲マンションのストック",
+          "2024年末で700万戸超"
+        ],
+        [
+          "マンション居住の推計",
+          "人口の1割強"
+        ],
+        [
+          "共同住宅の割合",
+          "居住世帯のある住宅の44.9%"
+        ]
+      ],
+      "caption": "人の割合と住宅の割合を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国土交通省の分譲マンションストック数等。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk5_000058.html"
+    }
+  ]
+}

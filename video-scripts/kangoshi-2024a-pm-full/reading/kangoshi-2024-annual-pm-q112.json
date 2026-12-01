@@ -1,0 +1,243 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q112",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=50",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（21歳、女性、大学生）は、1人で暮らしている。友人関係のトラブルでう\nつ状態になり、3か月前から精神科クリニックへの通院を開始した。頓用の抗不安薬\nを処方され不安が高まったときに服用していたが、徐々に酩酊や陶酔感を得るために\n服用するようになった。最近は指示された抗不安薬の量では酩酊や陶酔感が得られな\nくなってきたため、数日分の薬を溜めて一度に大量に服用するようになった。抗不安\n薬を大量に使用した翌日は大学を休むことが続いていた。\n\nA さんの現在の状態はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "急性中毒の状態である。"
+      },
+      {
+        "label_official": "2",
+        "text": "拘禁反応が出現している。"
+      },
+      {
+        "label_official": "3",
+        "text": "有害な使用〈乱用〉である。"
+      },
+      {
+        "label_official": "4",
+        "text": "フラッシュバックが出現している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "処方された抗不安薬を大量に服用するようになったエーさんの現在の状態はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問112。抗不安薬の使用状況。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、21歳、女性、大学生、は、1人で暮らしている。友人関係のトラブルでうつ状態になり、3か月前から精神科クリニックへの通院を開始した。頓用の抗不安薬を処方され不安が高まったときに服用していたが、徐々に酩酊や陶酔感を得るために服用するようになった。最近は指示された抗不安薬の量では酩酊や陶酔感が得られなくなってきたため、数日分の薬を溜めて一度に大量に服用するようになった。抗不安薬を大量に使用した翌日は大学を休むことが続いていた。エーさんの現在の状態はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。急性中毒の状態である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。拘禁反応が出現している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。有害な使用、乱用、である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フラッシュバックが出現している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "処方された抗不安薬を大量に服用するようになったエーさんの現在の状態はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、三番の有害な使用です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "エーさんは治療の目的から外れて薬を繰り返し使い、大学を休むなど生活にも支障が出ています。こうした、害を伴う使い方を、この設問では有害な使用と呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番の急性中毒は、薬を取った直後に体や意識などに出る一時的な症状です。この問いは、一回の服用直後よりも、これまでの使用の経過を見ています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番の拘禁反応は、自由に外へ出られない環境などの強いストレスで起こる反応です。この人の問題の中心は薬の使用です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番のフラッシュバックは、過去の強い体験などが、今起きているかのようによみがえることです。そのような経過は示されていません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "薬を何のために使っていたかと、繰り返し使用して何に支障が出たかが判断の手がかりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "急性中毒の状態である。",
+      "error_span": "急性中毒の状態である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "拘禁反応が出現している。",
+      "error_span": "拘禁反応が出現している。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "有害な使用〈乱用〉である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フラッシュバックが出現している。",
+      "error_span": "フラッシュバックが出現している。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "抗不安薬の有害な使用",
+      "rows": [
+        [
+          "使い方",
+          "治療目的を外れて繰り返し服用"
+        ],
+        [
+          "生活への影響",
+          "大学を休むなどの支障"
+        ]
+      ]
+    }
+  ]
+}

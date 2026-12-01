@@ -1,0 +1,212 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-zaimu-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/B1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/2025b.pdf"
+  },
+  "original": {
+    "prompt": "以下の材料に関する資料に基づき、当月の原価差異として、最も適切なものを下 記の解答群から選べ。なお、日付は省略している。 【資料】 ・材料の予定消費価格は@1,100 円であり、実際消費額の計算は先入先出法を用 いている。 ・材料の前月繰越高は200,000 千円(200 千個、@1,000 円)である。 ・材料の当月購入高は960,000 千円(800 千個、@1,200 円)である。 ・材料の当月消費数量は850 千個であり、そのうち800 千個は直接材料であり、 残り50 千個は間接材料である。 ・棚卸減耗は発生していない。 〔解答群〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "15,000 千円"
+      },
+      {
+        "label_official": "イ",
+        "text": "45,000 千円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "55,000 千円"
+      },
+      {
+        "label_official": "エ",
+        "text": "60,000 千円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "原価差異について、最も適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。原価差異。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の材料に関する資料に基づき、当月の原価差異として、最も適切なものを下記の解答群から選べ。なお、日付は省略している。資料です。材料の予定消費価格は1個当たり1100円であり、実際消費額の計算は先入先出法を用いている。材料の前月繰越高は200000 千円、200 千個、単価1000円である。材料の当月購入高は960000 千円、800 千個、単価1200円である。材料の当月消費数量は850 千個であり、そのうち800 千個は直接材料であり、残り50 千個は間接材料である。棚卸減耗は発生していない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。15000 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。45000 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。55000 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。60000 千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原価差異について、最も適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。原価差異は4万5000千円の不利差異です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、予定と実際の材料費の差です。条件です。予定は1個1100円で、使ったのは計85万個です。前月からある20万個は1個1000円、当月の購入分は1個1200円です。先入先出法は、古いものから使ったとみなします。実際額は、20万個を1000円、残り65万個を1200円で計算し、合計9億8000万円です。予定額は85万個に1100円を掛けた9億3500万円です。予定より4500万円高くなったので、不利差異です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ消費数量に、予定の単価と、先に買った分から割り当てた実際の単価を当てて比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "15,000 千円",
+      "error_span": "15,000 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "45,000 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "55,000 千円",
+      "error_span": "55,000 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "60,000 千円",
+      "error_span": "60,000 千円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "材料の実際額と予定額の差",
+      "rows": [
+        [
+          "実際額",
+          "200千個 × 1,000円 ＋ 650千個 × 1,200円 ＝ 980,000千円"
+        ],
+        [
+          "予定額",
+          "850千個 × 1,100円 ＝ 935,000千円"
+        ],
+        [
+          "不利差異",
+          "980,000 − 935,000 ＝ 45,000千円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "予定単価",
+          "1,100円/個"
+        ],
+        [
+          "当月の消費",
+          "850千個"
+        ],
+        [
+          "月初の材料",
+          "200千個・1,000円/個"
+        ],
+        [
+          "当月購入の単価",
+          "1,200円/個"
+        ]
+      ]
+    }
+  ]
+}

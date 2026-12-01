@@ -1,0 +1,234 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=9",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "栄養素の吸収に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フィチン酸やポリフェノール、食物繊維は、鉄やカルシウムの吸収を阻害する。"
+      },
+      {
+        "label_official": "2",
+        "text": "脂溶性ビタミンは、脂質とともに吸収されないため、膵液の分泌低下などで脂肪の吸収が低下していても、脂溶性ビタミンの吸収に影響はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "日本人の食事摂取基準（2025 年版）では、アルコール1g 当たりのエネルギーを 9.1kcal（キロカロリー）としている。"
+      },
+      {
+        "label_official": "4",
+        "text": "麦芽糖は、スクラーゼによって、ブドウ糖と果糖になる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "栄養素の吸収について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。栄養素の吸収。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "栄養素の吸収に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。フィチン酸やポリフェノール、食物繊維は、鉄やカルシウムの吸収を阻害する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。脂溶性ビタミンは、脂質とともに吸収されないため、膵液の分泌低下などで脂肪の吸収が低下していても、脂溶性ビタミンの吸収に影響はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。日本人の食事摂取基準、2025、年版、では、アルコール1グラム、当たりのエネルギーを、9.1キロカロリー、キロカロリー、としている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。麦芽糖は、スクラーゼによって、ブドウ糖と果糖になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "栄養素の吸収について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。フィチン酸などが鉄やカルシウムの吸収を妨げることがある、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のフィチン酸や一部のポリフェノールなどは、鉄やカルシウムと結び付くなどして、腸から吸収されにくくすることがあります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は脂溶性ビタミンの吸収が脂質と無関係としています。油に溶けるビタミンは脂質とともに吸収されるため、脂質が吸収されにくいと影響を受けます。"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では酒に含まれるアルコールが1グラムで9点1キロカロリーとしています。おおむね7キロカロリーです。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の麦芽糖は、マルターゼという酵素により、ブドウ糖二つに分かれます。ブドウ糖と果糖に分かれるのはショ糖です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "栄養素は、ほかの成分が吸収にどう関わるかと、どの酵素で分解されるかを分けて考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "フィチン酸やポリフェノール、食物繊維は、鉄やカルシウムの吸収を阻害する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "脂溶性ビタミンは、脂質とともに吸収されないため、膵液の分泌低下などで脂肪の吸収が低下していても、脂溶性ビタミンの吸収に影響はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "日本人の食事摂取基準（2025 年版）では、アルコール1g 当たりのエネルギーを 9.1kcal（キロカロリー）としている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "麦芽糖は、スクラーゼによって、ブドウ糖と果糖になる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "kcal",
+      "meaning": "単位・略語・記号",
+      "reading": "キロカロリー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "吸収と分解の違い",
+      "rows": [
+        [
+          "鉄・カルシウム",
+          "食品中の成分に吸収を妨げられることがある"
+        ],
+        [
+          "脂溶性ビタミン",
+          "脂質とともに吸収"
+        ],
+        [
+          "麦芽糖",
+          "マルターゼでブドウ糖2個に分解"
+        ],
+        [
+          "ショ糖",
+          "ブドウ糖と果糖に分解"
+        ]
+      ],
+      "caption": "成分と酵素の対応を確かめる"
+    }
+  ]
+}

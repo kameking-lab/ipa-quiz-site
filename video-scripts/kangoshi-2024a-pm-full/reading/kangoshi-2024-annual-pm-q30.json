@@ -1,0 +1,248 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "難病の患者に対する医療等に関する法律〈難病法〉に規定されているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "市町村が難病相談支援センターを設置する。"
+      },
+      {
+        "label_official": "2",
+        "text": "指定難病の医療費は全額を公費で負担する。"
+      },
+      {
+        "label_official": "3",
+        "text": "令和4年度（2022年度）の指定難病数は56 疾病である。"
+      },
+      {
+        "label_official": "4",
+        "text": "特定医療費（指定難病）の支給認定は居住地の都道府県・指定都市が行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "難病の患者に対する医療等に関する法律に規定されているのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。難病医療の制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "難病の患者に対する医療等に関する法律、難病法、に規定されているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。市町村が難病相談支援センターを設置する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。指定難病の医療費は全額を公費で負担する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和4年度、2022年度、の指定難病数は56疾病である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特定医療費、指定難病、の支給認定は居住地の都道府県、指定都市が行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "難病の患者に対する医療等に関する法律に規定されているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、四番の、居住地の都道府県や指定都市が支給認定を行う、です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "特定医療費は、指定難病の治療にかかる費用の負担を軽くする制度です。申請を受けて、対象として認めるかどうかを、住んでいる場所を所管する都道府県または指定都市が決めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は市町村が難病相談支援センターを設置するとしています。難病法は都道府県による設置を定めています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は医療費をすべて公費で負担するとしています。所得などに応じて本人の負担があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は二千二十二年度に五十六疾病としています。その年度の厚生労働省の資料では三百三十八疾病です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "医療費の支給を認定する自治体と、相談を受ける窓口の役割を分けて押さえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "市町村が難病相談支援センターを設置する。",
+      "error_span": "市町村が難病相談支援センターを設置する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "指定難病の医療費は全額を公費で負担する。",
+      "error_span": "指定難病の医療費は全額を公費で負担する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "令和4年度（2022年度）の指定難病数は56 疾病である。",
+      "error_span": "令和4年度（2022年度）の指定難病数は56 疾病である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "特定医療費（指定難病）の支給認定は居住地の都道府県・指定都市が行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "難病医療の制度の解説の根拠",
+      "source": "https://www.mhlw.go.jp/content/10905000/000969148.pdf"
+    },
+    {
+      "claim": "難病医療の制度の解説の根拠",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=80ab4067&dataType=0&pageNo=1"
+    },
+    {
+      "claim": "難病医療の制度の法令上の根拠",
+      "source": "https://laws.e-gov.go.jp/law/426AC0000000050"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "難病法の医療費助成",
+      "rows": [
+        [
+          "認定する自治体",
+          "居住地の都道府県・指定都市"
+        ],
+        [
+          "費用負担",
+          "所得などに応じて自己負担あり"
+        ],
+        [
+          "2022年度の指定難病数",
+          "338疾病"
+        ]
+      ]
+    }
+  ]
+}

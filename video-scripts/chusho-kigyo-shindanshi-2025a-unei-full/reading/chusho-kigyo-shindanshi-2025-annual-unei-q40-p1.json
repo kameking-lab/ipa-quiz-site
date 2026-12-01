@@ -1,0 +1,309 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2025-annual-unei-q40-p1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2025/D1JI2025.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+  },
+  "original": {
+    "prompt": "あるスーパーマーケットで、POS データからクロスセルの対象商品を見つける\n 目的でアソシエーション分析を行う。対象とした３つの商品Ａ、Ｂ、Ｃについて、\n 対象期間の発行レシート枚数を整理したところ、次の表のような結果となった。こ\n の結果を用いて、下記の設問に答えよ。\n\n\n      レシートで確認された対象商品 該当するレシートの枚数\n      Ａのみ                                           400\n      Ｂのみ                                           200\n      Ｃのみ                                           600\n      Ａ、Ｂのみ                                      1200\n      Ａ、Ｃのみ                                       800\n      Ｂ、Ｃのみ                                      1000\n      Ａ、Ｂ、Ｃすべて                                 600\n      Ａ、Ｂ、Ｃのいずれも購入無し                    1200\n      合計                                            6000\n\n\n\n（設問１）\n  　商品Ａからみた商品Ｂの信頼度（コンフィデンス）として、最も適切なものはど\n  れか。\n\n\n                   ア　1　9\n\n                   イ　1　6",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1/9"
+      },
+      {
+        "label_official": "イ",
+        "text": "1/6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "7/15"
+      },
+      {
+        "label_official": "エ",
+        "text": "8/15"
+      },
+      {
+        "label_official": "オ",
+        "text": "3/5"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "商品エーからみた商品ビーの信頼度として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。購買パターンの信頼度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問1。あるスーパーマーケットで、ピーオーエスデータからクロスセルの対象商品を見つける目的でアソシエーション分析を行う。対象とした三つの商品エー、ビー、シーについて、対象期間の発行レシート枚数をまとめた結果を用いて答えよ。商品エーからみた商品ビーの信頼度、コンフィデンスとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "table-receipts",
+      "say": "レシート枚数は、商品エーのみ400枚、ビーのみ200枚、シーのみ600枚、エーとビーのみ1200枚、エーとシーのみ800枚、ビーとシーのみ1000枚、エーとビーとシーすべて600枚、いずれも購入無し1200枚、合計6000枚です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。9分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。6分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。15分の7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。15分の8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "選択肢オ。5分の3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商品エーからみた商品ビーの信頼度として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、オの五分の三です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "エーを買ったレシートは、四百枚、千二百枚、八百枚、六百枚を足して三千枚です。その中でビーも買っているのは、千二百枚と六百枚で千八百枚です。千八百を三千で割ると、五分の三になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "エーを買った人のうち、何割がビーも買ったかを表すのが、この向きでの信頼度です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1/9",
+      "error_span": "1/9",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1/6",
+      "error_span": "1/6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "7/15",
+      "error_span": "7/15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "8/15",
+      "error_span": "8/15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "3/5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "POS",
+      "meaning": "略語または識別記号",
+      "reading": "ピーオーエス"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語または識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語または識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "1/9",
+      "meaning": "分数",
+      "reading": "9分の1"
+    },
+    {
+      "literal": "1/6",
+      "meaning": "分数",
+      "reading": "6分の1"
+    },
+    {
+      "literal": "7/15",
+      "meaning": "分数",
+      "reading": "15分の7"
+    },
+    {
+      "literal": "8/15",
+      "meaning": "分数",
+      "reading": "15分の8"
+    },
+    {
+      "literal": "3/5",
+      "meaning": "分数",
+      "reading": "5分の3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-receipts",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "Aから見たBの信頼度",
+      "rows": [
+        [
+          "Aを含む",
+          "400＋1,200＋800＋600＝3,000枚"
+        ],
+        [
+          "AとBを含む",
+          "1,200＋600＝1,800枚"
+        ],
+        [
+          "信頼度",
+          "1,800÷3,000＝3/5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "Aを含む",
+          "3,000枚"
+        ],
+        [
+          "AとBを含む",
+          "1,800枚"
+        ]
+      ]
+    }
+  ]
+}

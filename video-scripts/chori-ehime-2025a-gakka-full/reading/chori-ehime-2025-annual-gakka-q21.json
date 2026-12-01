@@ -1,0 +1,236 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=8",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "ホルモンに関する次の記述のうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "甲状腺ホルモンは、脳下垂体前葉から分泌され、カルシウムとリンの代謝に関係して骨端と軟骨を成長させる働きがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである。"
+      },
+      {
+        "label_official": "3",
+        "text": "副腎皮質からは、アドレナリンとノルアドレナリンを分泌している。"
+      },
+      {
+        "label_official": "4",
+        "text": "ガストリンは、十二指腸のＳ細胞から分泌され、ペプシノーゲンの分泌を抑制する働きがある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ホルモンについて、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ホルモン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホルモンに関する次の記述のうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。甲状腺ホルモンは、脳下垂体前葉から分泌され、カルシウムとリンの代謝に関係して骨端と軟骨を成長させる働きがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。副腎皮質からは、アドレナリンとノルアドレナリンを分泌している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ガストリンは、十二指腸のエス細胞から分泌され、ペプシノーゲンの分泌を抑制する働きがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホルモンについて、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。膵臓のランゲルハンス島から、ペプチドホルモンが出るという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のランゲルハンス島は、膵臓の中の小さな細胞の集まりです。血糖を下げるインスリン、上げる方向に働くグルカゴンなどを作ります。これらはアミノ酸がつながったペプチドホルモンです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は甲状腺ホルモンを脳下垂体前葉が出すとしていますが、出すのは甲状腺です。"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のアドレナリンとノルアドレナリンを出すのは、副腎の外側の皮質ではなく、内側の髄質です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のガストリンは、主に胃のジー細胞から出て、胃酸を出すよう働きかけます。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ホルモンは、どの器官のどの細胞から出て、体で何を変えるかを組み合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脳下垂体前葉から分泌され",
+      "error_span": "脳下垂体前葉から分泌され",
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "膵臓ホルモンは、膵臓のランゲルハンス島の各細胞から分泌されるペプチドホルモンである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "副腎皮質",
+      "error_span": "副腎皮質",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "十二指腸のＳ細胞",
+      "error_span": "十二指腸のＳ細胞",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "G",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "ホルモンが出る場所",
+      "rows": [
+        [
+          "膵臓のランゲルハンス島",
+          "インスリン・グルカゴンなど"
+        ],
+        [
+          "甲状腺",
+          "甲状腺ホルモン"
+        ],
+        [
+          "副腎髄質",
+          "アドレナリン・ノルアドレナリン"
+        ],
+        [
+          "主に胃のG細胞",
+          "ガストリン"
+        ]
+      ],
+      "caption": "器官の名前だけでなく出る部位も確認"
+    }
+  ]
+}

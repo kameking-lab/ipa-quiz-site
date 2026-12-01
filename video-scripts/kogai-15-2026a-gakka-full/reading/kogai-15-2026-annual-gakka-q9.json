@@ -1,0 +1,299 @@
+{
+  "question_id": "kogai-15-2026-annual-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_15.pdf#page=6",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "製鋼用電気炉に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炉内のガス組成や温度は，操業進行に伴い大きく変動する。"
+      },
+      {
+        "label_official": "2",
+        "text": "排ガス流量は1000 ～1500 m³N・t⁻¹・h⁻¹ 程度である。"
+      },
+      {
+        "label_official": "3",
+        "text": "排ガスの処理系統には直引建屋単独方式と直引建屋合流方式があり，一般的 に前者のほうが，ろ過後の排ガス中ダイオキシン類濃度が低い傾向にある。"
+      },
+      {
+        "label_official": "4",
+        "text": "排ガスは高濃度にダストを含有し，CO 濃度も比較的高い。"
+      },
+      {
+        "label_official": "5",
+        "text": "集じんダストの粒度分布は0.1 ～10 μm 程度であり，Cu やCl を含む。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "製鋼用電気炉について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。製鋼用電気炉の排ガス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製鋼用電気炉に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炉内のガス組成や温度は、操業進行に伴い大きく変動する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。排ガス流量は、1トン当たり、毎時1000から1500標準立方メートル程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排ガスの処理系統には直引建屋単独方式と直引建屋合流方式があり、一般的に前者のほうが、ろ過後の排ガス中ダイオキシン類濃度が低い傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排ガスは高濃度にダストを含有し、シーオー濃度も比較的高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。集じんダストの粒度分布は0点1から10マイクロメートル程度であり、銅や塩素を含む。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製鋼用電気炉について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。単独方式の方が、ろ過後のダイオキシン類濃度が低いとする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "3番は、電気炉の排ガスを別系統で処理する方式の方が、合流方式より処理後の濃度が低いとしています。単独式と合流式は、炉から直接取るガスと、建屋側で集めるガスの扱い方の違いです。この設問の比較では、単独方式を低い方に置くのが誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、作業の段階が進むにつれて、炉の排ガスの中身と温度が大きく変わるという説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、排ガスの量を、生産1トン、1時間当たりの量で示しています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、排ガスには粒が多く、一酸化炭素の濃度が比較的高いという説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、集めたダストは細かな粒で、銅や塩素も含むという説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "電気炉の排ガスを比べるときは、採ったガスの経路と、処理前か処理後かを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炉内のガス組成や温度は，操業進行に伴い大きく変動する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "排ガス流量は1000 ～1500 m³N・t⁻¹・h⁻¹ 程度である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "排ガスの処理系統には直引建屋単独方式と直引建屋合流方式があり，一般的 に前者のほうが，ろ過後の排ガス中ダイオキシン類濃度が低い傾向にある。",
+      "error_span": "排ガスの処理系統には直引建屋単独方式と直引建屋合流方式があり，一般的 に前者のほうが，ろ過後の排ガス中ダイオキシン類濃度が低い傾向にある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排ガスは高濃度にダストを含有し，CO 濃度も比較的高い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "集じんダストの粒度分布は0.1 ～10 μm 程度であり，Cu やCl を含む。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³N・t⁻¹・h⁻¹",
+      "meaning": "標準状態・質量と時間当たりの流量",
+      "reading": "1トン当たり、毎時の標準立方メートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "μm",
+      "meaning": "長さ",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "CO",
+      "meaning": "略語または識別記号",
+      "reading": "シーオー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "電気炉の排ガスを集める経路",
+      "rows": [
+        [
+          "単独方式",
+          "炉から直接集める系統と建屋の系統を分ける"
+        ],
+        [
+          "合流方式",
+          "集めたガスを合流させる"
+        ]
+      ]
+    }
+  ]
+}

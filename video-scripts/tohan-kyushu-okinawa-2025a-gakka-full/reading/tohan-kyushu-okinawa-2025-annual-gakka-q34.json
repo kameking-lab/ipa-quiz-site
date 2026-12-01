@@ -1,0 +1,283 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2025-annual-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757175_misc.pdf#page=29",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757174_misc.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の剤形に関する以下の記述のうち、正しいものの組み合わせを下から一つ選びなさい。",
+    "conditions": [
+      "ア 顆粒剤は、錠剤を飲み込むことが困難な人にとっても服用しやすく、噛み砕いて服用しても良い。",
+      "イ 軟膏剤は、油性基剤に水分を加えたもので、皮膚への刺激が強い。",
+      "ウ 経口液剤は錠剤（内服）と比較して、服用後、有効成分の血中濃度が上昇しやすい。",
+      "エ 貼付剤は、皮膚に貼り付けて用いる剤形であり、パップ剤が分類される。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア、イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア、ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、エ"
+      },
+      {
+        "label_official": "4",
+        "text": "ウ、エ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医薬品の剤形について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。医薬品の剤形。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の剤形に関する以下の記述のうち、正しいものの組み合わせを下から一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。顆粒剤は、錠剤を飲み込むことが困難な人にとっても服用しやすく、噛み砕いて服用しても良い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。軟膏剤は、油性基剤に水分を加えたもので、皮膚への刺激が強い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。経口液剤は錠剤、内服、と比較して、服用後、有効成分の血中濃度が上昇しやすい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。貼付剤は、皮膚に貼り付けて用いる剤形であり、パップ剤が分類される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウ、エ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の剤形について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ウの経口液剤と、エの貼付剤の説明が正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "アの顆粒剤は飲み込みやすい場合がありますが、噛むと粒の加工が壊れ、溶け方が変わる場合があります。イは水分を加えた剤形を軟膏としています。油と水を混ぜてなじませたものはクリーム剤です。ウの経口液剤では成分が液体に含まれ、錠剤より早く吸収されやすくなります。エのパップ剤は皮膚に貼る剤形です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "アは顆粒剤を噛んでよいという点、イは軟膏をクリーム剤と取り違えた点が誤りです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ウの経口液剤は正しいです。アの加工した粒は、噛むと溶け方が変わるものがあります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エのパップ剤は貼付剤です。イは水分を加えてなじませるクリーム剤の説明です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "薬の形には飲みやすさだけでなく、成分を出す速さや塗り心地にも違いがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア、イ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア、ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ウ、エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ア 顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。 イ 油性基剤を用いる軟膏は一般に刺激が弱く、油性基剤に水分を加えて乳化したものはクリームである。 ウ 経口液剤は成分が液体中にあるため、錠剤より服用後の血中濃度が上がりやすい。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "アは該当しません。顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "アは該当しません。顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    },
+    {
+      "claim": "イは該当しません。油性基剤を用いる軟膏は一般に刺激が弱く、油性基剤に水分を加えて乳化したものはクリームである。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "剤形と使い方",
+      "rows": [
+        [
+          "顆粒剤",
+          "説明書を確認して服用"
+        ],
+        [
+          "経口液剤",
+          "錠剤に比べて吸収が速い傾向"
+        ],
+        [
+          "パップ剤",
+          "皮膚に貼る"
+        ]
+      ],
+      "caption": "剤形と使い方"
+    }
+  ]
+}

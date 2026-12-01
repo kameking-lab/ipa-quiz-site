@@ -1,0 +1,298 @@
+{
+  "question_id": "kogai-13-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_13.pdf#page=3",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "フードに関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "囲い形フードは，ばいじんや粉じんの発生源を全面的に覆っている。"
+      },
+      {
+        "label_official": "2",
+        "text": "外付け形フードは，構造上または作業上，発生源を全く覆うことができない場合に採用される。"
+      },
+      {
+        "label_official": "3",
+        "text": "ブース形フードは，作業上必要な一面を開口にしている。"
+      },
+      {
+        "label_official": "4",
+        "text": "プッシュプル式フードは，片方を吹き出し用，一方を吸い込み用としている。"
+      },
+      {
+        "label_official": "5",
+        "text": "エアカーテン式フードの吹き出し速度は，1 ～2 m/s としている。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "フードについて、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。フードの種類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フードに関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。囲い形フードは、ばいじんや粉じんの発生源を全面的に覆っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外付け形フードは、構造上または作業上、発生源を全く覆うことができない場合に採用される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ブース形フードは、作業上必要な一面を開口にしている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プッシュプル式フードは、片方を吹き出し用、一方を吸い込み用としている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エアカーテン式フードの吹き出し速度は、1から2 メートル毎秒としている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フードについて、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。エアカーテン式の吹き出しを毎秒1から2メートルとする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "5番は、吹き出す空気の速さを毎秒1から2メートルとしています。エアカーテンは、空気を吹き出して幕を作る装置です。粉じんが幕を横切って外に逃げるのを防ぎます。設問の速さでは、幕を作る吹き出しとして不十分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、囲い形が発生源の全体を覆うという説明です。発生した粉じんを中に閉じ込め、吸い出せる形です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、外付け形が発生源を覆えないときに使われるという説明です。発生源の外側から、飛び出した粉じんを吸います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ブース形では作業する1面だけを開けるという説明です。作業に必要な入口を残し、ほかの面を囲います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、プッシュプル式の片側が吹き出し、反対側が吸い込みという説明です。空気を一方向に送り、粉じんを吸い込み口へ運びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "フードの形式は、発生源をどこまで囲えるかと、どの方向に空気を運ぶかで見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "囲い形フードは，ばいじんや粉じんの発生源を全面的に覆っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "外付け形フードは，構造上または作業上，発生源を全く覆うことができない場合に採用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ブース形フードは，作業上必要な一面を開口にしている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "プッシュプル式フードは，片方を吹き出し用，一方を吸い込み用としている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "吹き出し速度は，1 ～2 m/s としている",
+      "error_span": "吹き出し速度は，1 ～2 m/s としている",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "比または単位",
+      "reading": "メートル毎秒"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "term_list",
+      "title": "発生源の周囲に作る気流",
+      "rows": [
+        [
+          "囲い形・ブース形",
+          "発生源を覆って吸う"
+        ],
+        [
+          "外付け形",
+          "発生源の外側から吸う"
+        ],
+        [
+          "プッシュプル式",
+          "吹き出し側から吸い込み側へ送る"
+        ],
+        [
+          "エアカーテン式",
+          "空気の幕で広がりを抑える"
+        ]
+      ]
+    }
+  ]
+}

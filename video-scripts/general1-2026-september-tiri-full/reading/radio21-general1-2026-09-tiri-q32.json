@@ -1,0 +1,273 @@
+{
+  "question_id": "radio21-general1-2026-09-tiri-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri-kaito.pdf"
+  },
+  "original": {
+    "prompt": "[32] 我が国の船舶の寄港地である次の都市の所属国名を選べ。\nKlang（Port Klang）",
+    "conditions": [
+      "次表のＡ群のそれぞれの都市は、我が国の船舶の寄港地であるが、それぞれの所属国名をＢ群から一つ選び、その番号で答えよ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Malaysia"
+      },
+      {
+        "label_official": "2",
+        "text": "Republic of Indonesia"
+      },
+      {
+        "label_official": "3",
+        "text": "Socialist Republic of Viet Nam"
+      },
+      {
+        "label_official": "4",
+        "text": "People’s Republic of Bangladesh"
+      },
+      {
+        "label_official": "5",
+        "text": "The Democratic Republic of Timor-Leste"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "クラン、ポートクランの所属国名を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。クランの所属国。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市名はクラン、ポートクランです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー群の都市は、我が国の船舶の寄港地です。所属国名をビー群から一つ選び、番号で答えてください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マレーシア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。インドネシア共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ベトナム社会主義共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。バングラデシュ人民共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。東ティモール民主共和国。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クラン、ポートクランの所属国名を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。クラン港がある国は、マレーシアです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はマレーシアでした。マレー半島の西岸は、スマトラ島との間のマラッカ海峡に面しています。その半島側にある港がポートクランです。半島の反対側や、スマトラ島側の港と取り違えないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クランはマラッカ海峡に面するマレー半島側の港です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Malaysia",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Republic of Indonesia",
+      "error_span": "Republic of Indonesia",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Socialist Republic of Viet Nam",
+      "error_span": "Socialist Republic of Viet Nam",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "People’s Republic of Bangladesh",
+      "error_span": "People’s Republic of Bangladesh",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "The Democratic Republic of Timor-Leste",
+      "error_span": "The Democratic Republic of Timor-Leste",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Malaysia",
+      "meaning": "地名・局名の読み",
+      "reading": "マレーシア"
+    },
+    {
+      "literal": "Republic of Indonesia",
+      "meaning": "地名・局名の読み",
+      "reading": "インドネシア共和国"
+    },
+    {
+      "literal": "Socialist Republic of Viet Nam",
+      "meaning": "地名・局名の読み",
+      "reading": "ベトナム社会主義共和国"
+    },
+    {
+      "literal": "People’s Republic of Bangladesh",
+      "meaning": "地名・局名の読み",
+      "reading": "バングラデシュ人民共和国"
+    },
+    {
+      "literal": "The Democratic Republic of Timor-Leste",
+      "meaning": "地名・局名の読み",
+      "reading": "東ティモール民主共和国"
+    },
+    {
+      "literal": "Klang",
+      "meaning": "地名・局名の読み",
+      "reading": "クラン"
+    },
+    {
+      "literal": "Port Klang",
+      "meaning": "地名・局名の読み",
+      "reading": "ポートクラン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "地理上の位置と設問の照合",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-tiri.pdf#page=4"
+    },
+    {
+      "claim": "各候補が指す位置",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q32"
+    }
+  ]
+}
