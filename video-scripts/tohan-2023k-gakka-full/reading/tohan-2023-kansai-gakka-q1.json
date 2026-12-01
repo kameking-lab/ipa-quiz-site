@@ -1,0 +1,314 @@
+{
+  "question_id": "tohan-2023-kansai-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5touhanmondaimae.pdf#page=3",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5touhanseitou.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の本質に関する記述の正誤について、正しい組合せを一つ選べ。\na 法では、健康被害の発生の可能性の有無にかかわらず、異物等の混入、変質等がある医薬品を販売してはならない旨を定めている。\nb 一般用医薬品には、添付文書や製品表示に必要な情報が記載されているので、販売時に専門家は専門用語を分かりやすい表現で伝えるなどの情報提供を行う必要はない。\nc 医薬品は、効能効果、用法用量、副作用等の必要な情報が適切に伝達されることを通じて、購入者等が適切に使用することにより、初めてその役割を十分に発揮するものである。\nd 医薬品は、人の疾病の診断、治療若しくは予防に使用されるなど、その有用性が認められたものであり、使用に際して保健衛生上のリスクは伴わない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a:誤、b:正、c:正、d:誤"
+      },
+      {
+        "label_official": "2",
+        "text": "a:正、b:正、c:誤、d:正"
+      },
+      {
+        "label_official": "3",
+        "text": "a:正、b:誤、c:正、d:誤"
+      },
+      {
+        "label_official": "4",
+        "text": "a:誤、b:正、c:誤、d:正"
+      },
+      {
+        "label_official": "5",
+        "text": "a:正、b:誤、c:正、d:正"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医薬品の本質に関する記述の正誤について、正しい組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。医薬品の本質に関する記述の正誤。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の本質に関する記述の正誤について、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エー。法では、健康被害の発生の可能性の有無にかかわらず、異物等の混入、変質等がある医薬品を販売してはならない旨を定めている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビー。一般用医薬品には、添付文書や製品表示に必要な情報が記載されているので、販売時に専門家は専門用語を分かりやすい表現で伝えるなどの情報提供を行う必要はない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "シー。医薬品は、効能効果、用法用量、副作用等の必要な情報が適切に伝達されることを通じて、購入者等が適切に使用することにより、初めてその役割を十分に発揮するものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ディー。医薬品は、人の疾病の診断、治療若しくは予防に使用されるなど、その有用性が認められたものであり、使用に際して保健衛生上のリスクは伴わない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは正しい、ビーは正しい、シーは誤り、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは正しい、ビーは誤り、シーは正しい、ディーは誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは誤り、ビーは正しい、シーは誤り、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の本質に関する記述の正誤について、正しい組合せを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「エーは正しい、ビーは誤り、シーは正しい、ディーは誤り」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーは正しい、ビーは誤り、シーは正しい、ディーは誤り」という内容でした。エーは「法では、健康被害の発生の可能性の有無にかかわらず、異物等の混入、変質等がある医薬品を販売してはならない旨を定めている」という記述です。この記述は正しいです。ビーは「一般用医薬品には、販売時に専門家は専門用語を分かりやすい表現で伝えるなどの情報提供を行う必要はない」という記述です。この記述には誤りがあります。シーは「医薬品は、初めてその役割を十分に発揮するものである」という記述です。この記述は正しいです。ディーは「医薬品は、使用に際して保健衛生上のリスクは伴わない」という記述です。この記述には誤りがあります。異物混入や変質のある医薬品は販売できません。医薬品にはリスクがあるため、表示に加えて使用する人に必要な情報を分かりやすく伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "異物混入や変質のある医薬品は販売できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a:誤、b:正、c:正、d:誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "a:正、b:正、c:誤、d:正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "a:正、b:誤、c:正、d:誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "a:誤、b:正、c:誤、d:正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "a:正、b:誤、c:正、d:正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医薬品の本質に関する記述の正誤の判断根拠",
+      "source": "https://www.kouiki-kansai.jp/koikirengo/jisijimu/shikakumenkyo/touroku/7607.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.14"
+      ],
+      "kind": "compare",
+      "title": "医薬品の本質に関する記述の正誤",
+      "rows": [
+        [
+          "A・正",
+          "法では、変質等がある医薬品を販売してはならない旨を定めている"
+        ],
+        [
+          "B・誤",
+          "一般用医薬品には、添付文書や製品表示に必要な情報が記載されているので、販売時に専門家は専"
+        ],
+        [
+          "C・正",
+          "医薬品は、初めてその役割を十分に発揮するものである"
+        ],
+        [
+          "D・誤",
+          "医薬品は、使用に際して保健衛生上のリスクは伴わない"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
