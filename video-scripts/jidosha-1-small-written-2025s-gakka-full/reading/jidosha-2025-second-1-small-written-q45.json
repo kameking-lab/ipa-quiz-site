@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。イは誤っている、ロは正しい、ハは正しいです。",
+      "say": "正解は3番です。イは誤りで、ロとハは正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イは誤っている、ロは正しい、ハ、正で原文の正誤に一致する。",
+      "say": "イの「ペーハー4以上が酸性雨、5.6は強い酸性雨」は違います。ペーハーは小さいほど酸性が強く、酸性雨は一般に5.6以下が目安です。ロの「窒素酸化物や粒子などの大気汚染を減らす」は妥当です。光化学オキシダントは、排気などに含まれる物質が日光で反応して生じます。ハの「燃費の改善やフロンの放出を抑える」も妥当です。温暖化につながるガスを減らす対策です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イ、が誤りであるため、全て正とはならない。",
+      "say": "1番の「すべて正しい」は違います。酸性雨はペーハー4以上を指すものではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ、が誤り、ロ、は正しいため該当しない。",
+      "say": "2番の「ロが誤り」は違います。排気中の粒子を減らすことなどは、大気の汚れや健康被害の対策になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イ、は誤りでハ、は正しいため該当しない。",
+      "say": "4番の「ハが誤り」は違います。燃費の向上、冷媒の回収や変更も温暖化対策に入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イ。誤、ロ、正、ハ、正で原文の正誤に一致する。",
+      "say": "酸性雨ではペーハーの大小を確認し、大気汚染対策と温暖化対策を分けます。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（イ）正、（ロ）正、（ハ）正",
+      "judgement_span": "（イ）正",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -196,7 +196,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）正、（ロ）誤、（ハ）正",
+      "judgement_span": "（ロ）誤",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -216,7 +216,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ）正、（ロ）正、（ハ）誤",
+      "judgement_span": "（ハ）誤",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -284,6 +284,28 @@
       "literal": "（ロ）",
       "meaning": "記述のラベル",
       "reading": "ロ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "自動車と環境対策",
+      "rows": [
+        [
+          "酸性雨",
+          "一般にpH 5.6以下が目安"
+        ],
+        [
+          "大気汚染",
+          "排出ガスや粉じんを減らす"
+        ],
+        [
+          "温暖化",
+          "燃費の改善、冷媒を回収"
+        ]
+      ],
+      "caption": "pHは小さいほど酸性が強い"
     }
   ]
 }

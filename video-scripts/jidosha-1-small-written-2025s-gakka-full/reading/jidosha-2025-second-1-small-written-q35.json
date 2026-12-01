@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。端子2番、の電圧波形が12ボルト一定の場合、信号線の短絡、地絡、は考えられないが、アイエスシーブイの電源線の断線、アース線の断線は考えられるという選択肢です。",
+      "say": "正解は2番です。端子2が12ボルトで一定なら、弁の電源線の断線とは合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "12ボルト固定はアイエスシーブイ側に給電があることを示すため、アイエスシーブイ電源線の断線は原因として挙げられない。",
+      "say": "2番の「端子2が12ボルトでも電源線の断線が考えられる」は誤りです。端子2まで12ボルトが届くには、弁の側から電源がつながっている必要があります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、12ボルト固定でもイーシーユーが信号を引き下げられない接触抵抗増大やイーシーユー不良は候補となる。",
+      "say": "1番の「12ボルトのままならコネクタの抵抗増大や制御装置を疑う」は妥当です。制御装置が電圧を下げようとしても、その経路が十分に働きません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イーシーユーを切り離しても0ボルトならアイエスシーブイ側の電源、内部又は信号線の地絡を調べる。",
+      "say": "3番の「制御装置を外してもゼロのまま」は、弁側に原因が残ると考えられます。給電の断線、配線の地絡、弁内部が候補です。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イーシーユーを切り離すと12ボルトに戻るならアイエスシーブイ側の地絡はなく、イーシーユーが引き下げ続けている可能性がある。",
+      "say": "4番の「外したら12ボルトに戻る」なら、つないだ制御装置の側が端子を低く引いていたと考えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "12ボルト固定はアイエスシーブイ側に給電があることを示すため、アイエスシーブイ電源線の断線は原因として挙げられない。",
+      "say": "コネクタを外す前後で電圧を比べ、電源が来る側と電圧を下げる側を区別します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,9 +195,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "端子②の電圧波形が12V一定の場合、信号線の断線は考えられないが、コネクタⒶの端子①と端子②間の接触抵抗の増大、エンジンECUの不良は考えられる。",
+      "judgement_span": "端子①と端子②間の接触抵抗の増大",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -205,8 +205,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "端子②の電圧波形が12V一定の場合、信号線の短絡（地絡）は考えられないが、ISCVの電源線の断線、アース線の断線は考えられる。",
-      "error_span": "端子②の電圧波形が12V一定の場合、信号線の短絡（地絡）は考えられないが、ISCVの電源線の断線、アース線の断線は考えられる。",
+      "judgement_span": "ISCVの電源線の断線",
+      "error_span": "ISCVの電源線の断線",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -215,7 +215,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "端子②の電圧波形が0V一定で、コネクタⒶを外しても0V一定で変化がない場合、ISCVの電源線の断線、信号線の短絡（地絡）、ISCVの不良が考えられる。",
+      "judgement_span": "コネクタⒶを外しても0V一定",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -225,9 +225,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "端子②の電圧波形が0V一定で、コネクタⒶを外すと12V一定に変化した場合、信号線の短絡（地絡）、ISCVの不良は考えられないが、エンジンECUの不良は考えられる。",
+      "judgement_span": "コネクタⒶを外すと12V一定に変化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -282,5 +282,44 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "ISCVの端子2の読み方",
+      "rows": [
+        [
+          "12 Vで固定",
+          "弁側から給電されている"
+        ],
+        [
+          "切離し後も0 V",
+          "弁・電源・信号線を確認"
+        ],
+        [
+          "切離し後12 V",
+          "ECU側の引き下げを疑う"
+        ]
+      ],
+      "caption": "切り離しによる変化で原因を分ける"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q35.png"
+  ],
+  "figure_regions": [
+    [
+      0.125,
+      0.005,
+      0.9,
+      0.47
+    ],
+    [
+      0.005,
+      0.5,
+      0.997,
+      0.997
+    ]
   ]
 }

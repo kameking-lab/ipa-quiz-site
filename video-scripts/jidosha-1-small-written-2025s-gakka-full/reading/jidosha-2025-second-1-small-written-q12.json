@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。イ、最小、ロ、開き、ハ、外、ニ、広げです。",
+      "say": "正解は1番です。最小径から動き始め、弁を開き、燃料室を広げます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カム最小径から外側へ動いて容積が増えるため、エスシーブイを開いて吸入する。",
+      "say": "1番の「最小、開き、外、広げ」が合います。インナカムは内側の曲面でピストンの位置を決める部品です。最小の半径から外へ移動すると、ポンプ室の容積が増えます。吸入の弁が開いていれば、増えた容積に燃料が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、内側へ移動して室が縮むなら燃料を吸入できない。",
+      "say": "2番の「内側に動いて縮める」は吸入に合いません。注射器を引くと中が広がって液が入るのと同じです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エスシーブイが閉じていては吸入経路が閉ざされる。カム最大径を吸入開始点とする点も違う。",
+      "say": "3番の「最大径から始まり、弁が閉じる」は違います。吸入は最小径から始まり、弁で入口を開きます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、プランジャ内側移動で室が縮むのは圧送側であり、エスシーブイ閉も吸入に反する。",
+      "say": "4番の「内へ動き、室を縮める」は、燃料を送り出す動きです。吸入時は室が広がります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カム最小径から外側へ動いて容積が増えるため、エスシーブイを開いて吸入する。",
+      "say": "吸入するには、燃料の通り道を開け、ポンプ室を広げます。",
       "transform_codes": [
         "label"
       ],
@@ -174,8 +174,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）最小、（ロ）開き、（ハ）内、（ニ）縮め",
-      "error_span": "（イ）最小、（ロ）開き、（ハ）内、（ニ）縮め",
+      "judgement_span": "（ハ）内、（ニ）縮め",
+      "error_span": "（ハ）内、（ニ）縮め",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -184,9 +184,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ）最大、（ロ）閉じ、（ハ）外、（ニ）広げ",
-      "error_span": "（イ）最大、（ロ）閉じ、（ハ）外、（ニ）広げ",
-      "reason_mode": "detailed",
+      "judgement_span": "（イ）最大、（ロ）閉じ",
+      "error_span": "（イ）最大、（ロ）閉じ",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -194,8 +194,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ）最大、（ロ）閉じ、（ハ）内、（ニ）縮め",
-      "error_span": "（イ）最大、（ロ）閉じ、（ハ）内、（ニ）縮め",
+      "judgement_span": "（ハ）内、（ニ）縮め",
+      "error_span": "（ハ）内、（ニ）縮め",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -227,6 +227,32 @@
       "literal": "（イ）",
       "meaning": "記述のラベル",
       "reading": "イ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "ポンプが燃料を吸う順序",
+      "rows": [
+        [
+          "開始",
+          "カムの最小径の位置"
+        ],
+        [
+          "吸入弁",
+          "ECUの信号で開く"
+        ],
+        [
+          "プランジャ",
+          "外側へ動いて容積を広げる"
+        ],
+        [
+          "結果",
+          "燃料が入る"
+        ]
+      ],
+      "caption": "閉じた室には吸入できない"
     }
   ]
 }

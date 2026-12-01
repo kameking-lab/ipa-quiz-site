@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ブイ、添字5、とブイ、添字6、に電圧が発生しない場合、イーピーエス、イーシーユー本体の異常及び駆動アンプの異常は考えられるが、ユープラス信号線の短絡、地絡、は考えられないという選択肢です。",
+      "say": "正解は3番です。ユープラス信号線の地絡でも、ブイ5とブイ6はゼロになることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ユープラス信号線の地絡も無電圧を生む。除外する判断が誤り。",
+      "say": "3番の「ブイ5もブイ6も電圧が出ないなら、ユープラス信号線の地絡は考えられない」は誤りです。地絡で信号線が車体とつながれば、その線の両端とも低い電圧に引かれます。",
       "transform_codes": [
         "formula",
         "label"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ブイ、添字1、ブイ、添字2、に線路電圧降下がなくても、モータや駆動部、制御部の異常は残る。",
+      "say": "1番の「ブイ1とブイ2に差がなくても、モータや駆動装置などが故障し得る」は妥当です。2点間の線に差がないことは、機器全体の正常を示しません。",
       "transform_codes": [
         "format",
         "formula",
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブイ、添字3、とブイ、添字4、はユー相駆動線の両端の対地電圧である。地絡なら両端が0ボルトとなって差が出ないことがある。一方、断線では駆動アンプ側とモータ側の電位が分かれるため、設問のように差がない状態の原因としては考えられない。",
+      "say": "2番の「ブイ3とブイ4に差がなくてもユー相の駆動線の地絡はあり得る」は妥当です。線の両端が同じ低い電圧になることがあります。",
       "transform_codes": [
         "formula",
         "label",
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ブイ、添字7、ブイ、添字8、間の電位差はユープラス線の断線、高抵抗を示すが、アース線の断線とは位置が異なる。",
+      "say": "4番の「ブイ7とブイ8に差が出れば信号線の断線や抵抗を疑う」は妥当です。この2点はユープラス信号線の両端にあります。",
       "transform_codes": [
         "format",
         "formula",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ユープラス信号線の地絡も無電圧を生む。",
+      "say": "両端が同じ低い電圧なら、共通の地絡がないかも見ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "V₁とV₂の電圧に差が発生していないにも関わらず、モータの動作が不良の場合、モータの異常、駆動アンプの異常及びEPS・ECU本体の異常が考えられる。",
+      "judgement_span": "V₁とV₂の電圧に差が発生していない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -210,9 +210,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "V₃とV₄の電圧に差が発生していないにも関わらず、モータの動作が不良の場合、U相駆動線の短絡（地絡）は考えられるが、U相駆動線の断線は考えられない。",
+      "judgement_span": "U相駆動線の短絡（地絡）は考えられる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -220,8 +220,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "V₅とV₆に電圧が発生しない場合、EPS・ECU本体の異常及び駆動アンプの異常は考えられるが、U＋信号線の短絡（地絡）は考えられない。",
-      "error_span": "V₅とV₆に電圧が発生しない場合、EPS・ECU本体の異常及び駆動アンプの異常は考えられるが、U＋信号線の短絡（地絡）は考えられない。",
+      "judgement_span": "U＋信号線の短絡（地絡）は考えられない",
+      "error_span": "U＋信号線の短絡（地絡）は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -230,9 +230,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "V₇とV₈の電圧に差が発生している場合、U＋信号線の断線及びU＋信号線の抵抗の増大は考えられるが、信号アース線の断線は考えられない。",
+      "judgement_span": "U＋信号線の抵抗の増大",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -357,5 +357,40 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "無電圧になり得る原因",
+      "rows": [
+        [
+          "発生側",
+          "ECUや駆動アンプの異常"
+        ],
+        [
+          "通り道",
+          "U＋信号線が地絡"
+        ]
+      ],
+      "caption": "2点とも無電圧でも線の異常は残る"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q28.png"
+  ],
+  "figure_regions": [
+    [
+      0.006,
+      0.01,
+      0.57,
+      0.99
+    ],
+    [
+      0.47,
+      0.01,
+      0.996,
+      0.99
+    ]
   ]
 }

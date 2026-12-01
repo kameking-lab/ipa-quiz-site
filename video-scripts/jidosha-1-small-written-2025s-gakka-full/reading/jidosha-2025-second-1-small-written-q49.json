@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。シャシ各部の給油脂状態です。",
+      "say": "正解は3番です。シャシ各部の給油脂状態は6か月ごとの点検です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シャシ各部の給油脂状態が6月ごとの項目。",
+      "say": "3番の「シャシ各部の給油脂状態」が6か月ごとの欄にあります。シャシは車体を支えたり走らせたりする部分です。摩擦の出る場所で油やグリースの状態を確かめます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、別表第5の、かじ取り装置―ハンドル―操作具合、は、12月ごと、の欄に記載されている。6月ごとの欄にはないため、本問の答えではない。",
+      "say": "1番の「ハンドルの操作具合」は、同じ表の12か月ごとの項目です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、別表第5の、制動装置―リザーバ、タンク―液量、は、12月ごと、の欄に記載されている。日常点検にも関係することだけでは、本問の定期点検時期の説明にならない。",
+      "say": "2番の「ブレーキ液を貯める容器の液量」は、同じ表で12か月ごとに当たります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、別表第5の、原動機―燃料装置―燃料漏れ、は、12月ごと、の欄に記載されている。6月ごとの項目ではない。",
+      "say": "4番の「燃料装置の漏れ」も、この定期点検の表では12か月ごとの項目です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シャシ各部の給油脂状態が6月ごとの項目。",
+      "say": "この問題では日常の確認とは別に、定期点検表の6か月の欄を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,9 +163,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "かじ取り装置のハンドルの操作具合",
-      "error_span": "かじ取り装置のハンドルの操作具合",
-      "reason_mode": "detailed",
+      "judgement_span": "ハンドルの操作具合",
+      "error_span": "ハンドルの操作具合",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -173,9 +173,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "制動装置のリザーバ・タンクの液量",
-      "error_span": "制動装置のリザーバ・タンクの液量",
-      "reason_mode": "detailed",
+      "judgement_span": "リザーバ・タンクの液量",
+      "error_span": "リザーバ・タンクの液量",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -193,9 +193,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "原動機の燃料装置の燃料漏れ",
-      "error_span": "原動機の燃料装置の燃料漏れ",
-      "reason_mode": "detailed",
+      "judgement_span": "燃料装置の燃料漏れ",
+      "error_span": "燃料装置の燃料漏れ",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -212,6 +212,24 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "別表第5の点検間隔",
+      "rows": [
+        [
+          "6か月",
+          "シャシ各部の給油脂状態"
+        ],
+        [
+          "12か月",
+          "ハンドル操作・ブレーキ液量・燃料漏れ"
+        ]
+      ],
+      "caption": "整備の項目と時期を組にする"
     }
   ]
 }

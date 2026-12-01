@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ステアリング、ホイールをシーシーダブリュー方向一杯に転舵してロックさせたときに、ブイ4の信号電圧波形が図3のコイルビーと異なる場合、コイルエー側駆動線の断線は考えられないが、コイルビー側駆動線の断線は考えられるという選択肢です。",
+      "say": "正解は3番です。ブイ4の波形が違うだけでは、コイルエー側の断線を除けません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "差動トランスの出力は両コイルの励磁状態に依存する。ブイ4の不一致のみではコイルエー側異常を除外できない。",
+      "say": "3番の「ブイ4が規定と違ってもコイルエー側の駆動線は断線していない」は誤りです。差動トランスは、ハンドルを回す力を二つのコイルの出力から読みます。測定点の波形が一つ合わないだけで、もう一方のコイルの駆動が正常とは決まりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、センサ側ブイ3で規定波形があればその側の駆動は働いており、イーシーユー側ブイ4との差は間の信号線を疑う。",
+      "say": "1番の「ブイ3は規定の波形でブイ4が違えば信号線を疑う」は妥当です。センサ側で信号が出ていて、制御装置の側に届いていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、センサ側、イーシーユー側とも規定波形を失う場合、出力回路や信号短絡などが候補になる。",
+      "say": "2番の「中立のとき両方で規定の波形が出ない」なら、制御装置や信号線の地絡が候補です。地絡は信号線が車体側とつながってしまうことです。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、センサ側ブイ1とイーシーユー側ブイ2で波形が異なれば、励磁線や出力信号線の異常を切り分ける。",
+      "say": "4番の「中立でブイ1とブイ2の波形が違う」は、コイルエー側の駆動線や信号線を確認する根拠になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブイ4の不一致のみではコイルエー側異常を除外できない。",
+      "say": "同じ波形を期待する2点を比べ、駆動する線と信号を運ぶ線を分けて見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,9 +200,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ステアリング・ホイールをCCW方向一杯に転舵してロックさせたときに、V3の信号電圧波形が図3のコイルbと同じ信号電圧波形の場合、コイルb側駆動線の断線は考えられないが、V4の信号電圧波形が図3のコイルbと異なる場合は信号線の断線が考えられる。",
+      "judgement_span": "V4の信号電圧波形が図3のコイルbと異なる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -210,7 +210,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ステアリング・ホイールが直進・中立（反力なし）のときに、V3とV4ともに図4のコイルbの信号電圧波形と同じ信号電圧波形が発生しない場合、EPS・ECU本体の異常、信号線の短絡（地絡）が考えられる。",
+      "judgement_span": "V3とV4ともに図4のコイルbの信号電圧波形と同じ信号電圧波形が発生しない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -220,8 +220,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ステアリング・ホイールをCCW方向一杯に転舵してロックさせたときに、V4の信号電圧波形が図3のコイルbと異なる場合、コイルa側駆動線の断線は考えられないが、コイルb側駆動線の断線は考えられる。",
-      "error_span": "ステアリング・ホイールをCCW方向一杯に転舵してロックさせたときに、V4の信号電圧波形が図3のコイルbと異なる場合、コイルa側駆動線の断線は考えられないが、コイルb側駆動線の断線は考えられる。",
+      "judgement_span": "コイルa側駆動線の断線は考えられない",
+      "error_span": "コイルa側駆動線の断線は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -230,9 +230,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ステアリング・ホイールが直進・中立（反力なし）のときに、V1とV2の信号電圧波形が異なる場合、コイルa側駆動線の異常（断線又は抵抗の増大）、信号線の異常（断線又は抵抗の増大）が考えられる。",
+      "judgement_span": "V1とV2の信号電圧波形が異なる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -297,5 +297,35 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q24.png"
+  ],
+  "figure_regions": [
+    [
+      0.003,
+      0.225,
+      0.444,
+      0.505
+    ],
+    [
+      0.48,
+      0.004,
+      0.998,
+      0.505
+    ],
+    [
+      0.004,
+      0.535,
+      0.45,
+      0.997
+    ],
+    [
+      0.478,
+      0.535,
+      0.997,
+      0.997
+    ]
   ]
 }

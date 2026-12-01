@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。オート、エアコンイーシーユー本体の異常は考えられないという選択肢です。",
+      "say": "正解は4番です。フレッシュ側の2点がともにゼロでも、制御装置の不良は候補に残ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "フレッシュ線の両端が0ボルトなら地絡だけでなく、イーシーユーが信号を正しく出していない可能性もある。",
+      "say": "4番の「内気循環位置でブイ1とブイ2がともにゼロなら、制御装置の異常は考えられない」は誤りです。線が車体に短絡して低くなる場合も、制御装置が電圧を出せない場合も同じ値になります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イーシーユー側ブイ1が12ボルトのままならイーシーユー側の切替駆動を疑い、信号線の断線なら測定点間に差が出る。",
+      "say": "1番の「外気モードに切り替えてもブイ1が12ボルトのまま」は、指令を切り替える制御装置を疑う根拠になります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同じ信号線の両端が等しいのに期待電位と違えば、アクチュエータ内部接点の異常が候補になる。",
+      "say": "2番の「外気の停止位置でブイ1とブイ2がともに12ボルト」は、内部の接点が期待どおりでない可能性があります。ブイ3とブイ4がともにゼロの場合も、アクチュエータ本体を疑います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、レック線のイーシーユー側とアクチュエータ側で電位差があれば、間の線の断線を疑う。",
+      "say": "3番の「ブイ4は12ボルト、ブイ3はゼロ」は、内気側の信号線の両端に差がある状態です。この間の断線を疑います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フレッシュ線の両端が0ボルトなら地絡だけでなく、イーシーユーが信号を正しく出していない可能性もある。",
+      "say": "線の両端の差を見て、線そのものと、線につながる装置を切り分けます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -202,9 +202,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "スリットがRECモードの駆動停止位置にあるときに、V1には12Vの電圧が発生し、FRESHモードに切り替えたとき、V1が12Vのまま電圧が変化しない場合は、オート・エアコンECU本体の異常が考えられるが、FRESH駆動信号線の断線は考えられない。",
+      "judgement_span": "V1が12Vのまま電圧が変化しない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -212,9 +212,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "スリットがFRESHモードの駆動停止位置にあるときに、V1とV2の両方に12Vの電圧が発生する場合、アクチュエータの異常が考えられ、V3とV4の両方に電圧が発生しない場合も、アクチュエータの異常が考えられる。",
+      "judgement_span": "V1とV2の両方に12V",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -222,7 +222,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "スリットがFRESHモードの駆動停止位置にあるときに、V4に12Vの電圧が発生し、V3には電圧が発生しない場合、REC駆動信号線の断線が考えられるが、オート・エアコンECU本体、アクチュエータの異常は考えられない。",
+      "judgement_span": "V4に12Vの電圧が発生し、V3には電圧が発生しない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -232,8 +232,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "スリットがRECモードの駆動停止位置にあるときに、V3とV4の両方に12Vの電圧が発生する場合、アクチュエータの異常が考えられ、V1とV2の両方に電圧が発生しない場合は、FRESH駆動信号線の短絡（地絡）が考えられるが、オート・エアコンECU本体の異常は考えられない。",
-      "error_span": "スリットがRECモードの駆動停止位置にあるときに、V3とV4の両方に12Vの電圧が発生する場合、アクチュエータの異常が考えられ、V1とV2の両方に電圧が発生しない場合は、FRESH駆動信号線の短絡（地絡）が考えられるが、オート・エアコンECU本体の異常は考えられない。",
+      "judgement_span": "オート・エアコンECU本体の異常は考えられない",
+      "error_span": "オート・エアコンECU本体の異常は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -294,5 +294,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "内気循環の停止位置で両端が0 V",
+      "rows": [
+        [
+          "FRESH信号線",
+          "車体への短絡で0 Vになり得る"
+        ],
+        [
+          "制御装置",
+          "信号を出せず0 Vになり得る"
+        ]
+      ],
+      "caption": "同じ測定値に複数の原因"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q25.png"
   ]
 }

@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。0ボルト付近で一定、ロ、ヘ、ト。1ボルト付近で一定、イ、ハ、ニ、ホ、チです。",
+      "say": "正解は2番です。0ボルト付近は薄い混合気、1ボルト付近は濃い混合気に当たります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "信号線接触抵抗増大、燃圧低下、ポンプフィルタ詰まりは希薄側。他の5原因は濃厚側で、両群が一致する。",
+      "say": "2番の「ゼロボルト側はロ、ヘ、ト」が合います。酸素センサでは、燃料が薄いと排気に酸素が残り、低い電圧になります。ロは空気量を伝える信号が小さくなる異常です。ヘとトは燃圧の低下や供給不足で燃料を減らします。「1ボルト側はイ、ハ、ニ、ホ、チ」です。空気量や水温を実際より増量する側に読み取るか、燃料が余分に入る異常です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、水温センサのハイずれは低温判定で増量側、インジェクタの閉じ不良も濃厚側となるため0ボルト群に置けない。",
+      "say": "1番の「ゼロ側にハ、ニ、チ」は逆です。ハとニでは冷たいと誤って読み、燃料を増やします。チは噴射弁が閉じきらず燃料が漏れます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、水温センサのアース抵抗増大は電圧が高く読まれ低温判定となり、増量するため1ボルト側。",
+      "say": "3番の「ゼロ側にニ」も逆です。水温センサのアース線に抵抗が増えると、低水温と判断して燃料を増やします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、水温センサハイずれは低温判定で増量するため1ボルト側であり、0ボルト側ではない。",
+      "say": "4番の「ゼロ側にハ」は違います。水温センサが高い電圧へずれると、冷えていると読んで燃料を増やします。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "他の5原因は濃厚側で、両群が一致する。",
+      "say": "故障で燃料が増えるか減るかを考え、酸素センサの電圧に結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,9 +188,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "0V付近で一定：（ハ）（ニ）（チ）／1V付近で一定：（イ）（ロ）（ホ）（ヘ）（ト）",
-      "error_span": "0V付近で一定：（ハ）（ニ）（チ）／1V付近で一定：（イ）（ロ）（ホ）（ヘ）（ト）",
-      "reason_mode": "detailed",
+      "judgement_span": "0V付近で一定：（ハ）（ニ）（チ）",
+      "error_span": "0V付近で一定：（ハ）（ニ）（チ）",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -198,7 +198,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "0V付近で一定：（ロ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ニ）（ホ）（チ）",
+      "judgement_span": "0V付近で一定：（ロ）（ヘ）（ト）",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -208,9 +208,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ホ）（チ）",
-      "error_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ホ）（チ）",
-      "reason_mode": "detailed",
+      "judgement_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）",
+      "error_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -218,8 +218,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）／1V付近で一定：（イ）（ニ）（ホ）（チ）",
-      "error_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）／1V付近で一定：（イ）（ニ）（ホ）（チ）",
+      "judgement_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）",
+      "error_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -270,5 +270,46 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "酸素センサの電圧が固定",
+      "rows": [
+        [
+          "0 V付近・薄い",
+          "ロ・ヘ・ト"
+        ],
+        [
+          "1 V付近・濃い",
+          "イ・ハ・ニ・ホ・チ"
+        ]
+      ],
+      "caption": "燃料の不足と増加を分類"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q31.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.005,
+      0.995,
+      0.499
+    ],
+    [
+      0.005,
+      0.554,
+      0.565,
+      0.996
+    ]
+  ],
+  "figure_focus": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1
+  }
 }

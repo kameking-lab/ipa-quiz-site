@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。8番、燃料噴射量信号、、9番、燃料噴射時期信号です。",
+      "say": "正解は2番です。運転モードと合わないのは、信号8の噴射量と信号9の噴射時期です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アクセル開度とエンジン回転速度が変化しています。ところが8番の燃料噴射量と9番の噴射時期は、加速時の増量と減速時の減量を行う運転に対応した変化を示していません。",
+      "say": "2番の「燃料噴射量」と「噴射時期」が合いません。コモンレールは、高い圧力で燃料を蓄える共通の管です。この運転モードでは、加速で燃料を増やし、減速で減らします。信号8と9は、その運転に対応した変化になっていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、7番、は加速時に上がり減速時に下がるため、異常な組合せにはならない。8番、は減速でもほぼ一定で不整合。",
+      "say": "1番の「燃料圧力」は、加速で上がり、減速で下がります。噴射量の信号8には問題がありますが、圧力の信号7は運転と合います。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、8番、は不整合だが、10番、の目標電流は加速、減速に合わせて変化している。",
+      "say": "3番の「ポンプ電流目標値」は、燃料圧力を調整するポンプへの指令です。加速と減速に対応して変わっているので、外れた信号には入りません。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、9番、は不整合だが、10番、は負荷変化に対応している。",
+      "say": "4番の「噴射時期とポンプ電流目標値」では、噴射時期だけが外れています。ポンプの指令は負荷の変化に沿っています。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "8番、は加速、減速に対応せず、9番、も噴射時期がほぼ一定で不整合。",
+      "say": "アクセルを動かした時間に合わせ、噴射と圧力の変化を別々に追います。",
       "transform_codes": [
         "format",
         "label"
@@ -184,9 +184,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "「⑦燃料圧力信号」、「⑧燃料噴射量信号」",
+      "judgement_span": "「⑦燃料圧力信号」",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -204,7 +204,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "「⑧燃料噴射量信号」、「⑩ポンプ電流目標値信号」",
+      "judgement_span": "「⑩ポンプ電流目標値信号」",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -266,5 +266,48 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "診断機の信号と運転モード",
+      "rows": [
+        [
+          "7 燃料圧力",
+          "加減速に対応"
+        ],
+        [
+          "8 燃料噴射量",
+          "加減速の補正に合わない"
+        ],
+        [
+          "9 燃料噴射時期",
+          "運転モードに合わない"
+        ],
+        [
+          "10 ポンプ電流目標値",
+          "負荷の変化に対応"
+        ]
+      ],
+      "caption": "合わないのは8と9"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q01.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.005,
+      0.99,
+      0.498
+    ],
+    [
+      0.005,
+      0.485,
+      0.99,
+      0.995
+    ]
   ]
 }

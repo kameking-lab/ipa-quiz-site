@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。イ、第二種座席ベルト割るロ、三点式です。",
+      "say": "正解は4番です。第二種座席ベルトで、三点式などが該当します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第二種と三点式の組み合わせが両方の空欄に合う。",
+      "say": "4番の「第二種、三点式」が合います。第二種は腰を押さえ、上半身が前に倒れるのも防ぎます。三点式は腹の横だけでなく、肩側にもベルトが通ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、第一種は腰部拘束を基本とし、上半身の前倒れ防止の定義に合わない。",
+      "say": "1番の「第一種」は腰を押さえるものです。設問の上半身まで押さえる区分は第二種です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、二点式では上半身が前方に倒れるのを防げない。",
+      "say": "2番の「二点式」は腰の左右を支えます。肩の部分も支える三点式とは違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、三点式は上半身も拘束するが、その区分は第二種である。",
+      "say": "3番の「第一種で三点式」は組が違います。三点式は、上半身の動きも抑える第二種に当たります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第二種と三点式の組み合わせが両方の空欄に合う。",
+      "say": "腰だけを押さえるか、腰と上半身の両方を押さえるかで種類を判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,8 +170,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（イ）第一種座席ベルト／（ロ）二点式",
-      "error_span": "（イ）第一種座席ベルト／（ロ）二点式",
+      "judgement_span": "第一種座席ベルト",
+      "error_span": "第一種座席ベルト",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -180,8 +180,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）第二種座席ベルト／（ロ）二点式",
-      "error_span": "（イ）第二種座席ベルト／（ロ）二点式",
+      "judgement_span": "二点式",
+      "error_span": "二点式",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -190,8 +190,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ）第一種座席ベルト／（ロ）三点式",
-      "error_span": "（イ）第一種座席ベルト／（ロ）三点式",
+      "judgement_span": "第一種座席ベルト",
+      "error_span": "第一種座席ベルト",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -223,6 +223,28 @@
       "literal": "（イ）",
       "meaning": "記述のラベル",
       "reading": "イ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "座席ベルトの区分",
+      "rows": [
+        [
+          "第一種",
+          "腰を拘束"
+        ],
+        [
+          "第二種",
+          "腰を拘束し、上半身の前倒れも防ぐ"
+        ],
+        [
+          "三点式",
+          "腰と肩を支える第二種の例"
+        ]
+      ],
+      "caption": "対象は設問に示す前向きの座席"
     }
   ]
 }

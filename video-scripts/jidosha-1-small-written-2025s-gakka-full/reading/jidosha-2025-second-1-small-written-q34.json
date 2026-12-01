@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。吸気温センサの不良及び信号線の不良かっこ、断線、短絡、地絡、かっこ閉じは考えられないという選択肢です。",
+      "say": "正解は3番です。140度に固定された状態を、アース線の断線で説明するのは誤りです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アース線の断線なら電圧が高くなりマイナス40度側になる。140度固定の原因にアース線断線を含めるのが誤り。",
+      "say": "3番の「140度のままならアース線の断線が候補」は誤りです。アース線が切れると信号電圧は高い側へ動き、診断機は低温のマイナス40度を示す方向です。140度は、反対に信号が低い側を示します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、センサ側短絡で変化せずイーシーユー側短絡で140度になるなら、その間の信号線又はアース線の断線が候補となる。",
+      "say": "1番の「センサ側では変わらず、制御装置側で140度に変わる」は、その間の配線を疑う根拠です。制御装置は、入力の変化に反応しています。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イーシーユー側の端子5番、7番、短絡にも反応しないためセンサ単体不良では説明できず、イーシーユー側を疑う。",
+      "say": "2番の「制御装置側で入力を変えても表示が変わらない」なら、遠くのセンサだけでは説明できません。制御装置の側を疑います。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、コネクタエーを外してマイナス40度に戻るならセンサ内短絡が候補。エー内の端子2番、4番、短絡なら外しても短絡が残るため候補ではない。",
+      "say": "4番の「コネクタを外してマイナス40度になる」なら、外した側のセンサ内部を疑います。残った側の短絡なら、表示が高温のままです。",
       "transform_codes": [
         "format",
         "formula",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "140度固定の原因にアース線断線を含めるのが誤り。",
+      "say": "表示が極端な高温か低温かを、入力電圧の高低に置き換えて切り分けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -199,9 +199,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させたときに表示が「140℃」に変化した場合、信号線の断線及びアース線の断線が考えられるが、エンジンECUの不良は考えられない。",
+      "judgement_span": "端子⑤と端子⑦を短絡させたときに表示が「140℃」に変化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -209,9 +209,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させても表示が変化しない場合、エンジンECUの不良は考えられるが、吸気温センサの不良は考えられない。",
+      "judgement_span": "端子⑤と端子⑦を短絡させても表示が変化しない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -219,8 +219,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が変化せず、コネクタⒷを外しても表示が変化しない場合、エンジンECUの不良及びアース線の不良（断線・短絡（地絡））が考えられるが、吸気温センサの不良及び信号線の不良（断線・短絡（地絡））は考えられない。",
-      "error_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が変化せず、コネクタⒷを外しても表示が変化しない場合、エンジンECUの不良及びアース線の不良（断線・短絡（地絡））が考えられるが、吸気温センサの不良及び信号線の不良（断線・短絡（地絡））は考えられない。",
+      "judgement_span": "アース線の不良（断線・短絡（地絡））",
+      "error_span": "アース線の不良（断線・短絡（地絡））",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -229,9 +229,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が「−40℃」に変化した場合、吸気温センサの内部短絡は考えられるが、コネクタⒶ内における端子②と端子④間の短絡は考えられない。",
+      "judgement_span": "コネクタⒶを外したときに表示が「−40℃」に変化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -296,5 +296,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "吸気温センサの異常表示",
+      "rows": [
+        [
+          "−40 ℃側",
+          "信号電圧が高い、開いた回路など"
+        ],
+        [
+          "140 ℃側",
+          "信号電圧が低い、短絡など"
+        ]
+      ],
+      "caption": "アース線の断線は低温側"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q34.png"
   ]
 }

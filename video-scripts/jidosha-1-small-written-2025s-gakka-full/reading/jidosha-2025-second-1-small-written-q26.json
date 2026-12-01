@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ブイ、添字5、に電圧が発生し、ブイ、添字6、に電圧が発生しない場合、信号アース線の断線が考えられ、ブイ、添字5、とブイ、添字6、に電圧が発生し、かつ、等しい場合は、信号アース線の抵抗の増大は考えられないという選択肢です。",
+      "say": "正解は3番です。信号アース線は両端の電圧を比べて判定します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図のアース線両端の電位差から、断線と抵抗増大の判定を正しく述べている。",
+      "say": "3番の「ブイ5に電圧があり、ブイ6にないならアース線の断線」は妥当です。信号の基準につながる線の両端に段差ができています。両端が同じ値なら、設問の運転条件ではその線の抵抗増大による電圧の段差は見えません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ブイ、添字1、とブイ、添字2、の差だけでセンサ自体の異常を含めて断定できず、アース線の抵抗増大も候補になる。",
+      "say": "1番の「ブイ1とブイ2が違ってもアース線の抵抗増大は考えられない」は誤りです。アース線に抵抗が増えると、測定の基準がずれることがあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブイ、添字3、とブイ、添字4、は信号線の両端を同じボデー、アース基準で測った電圧である。差があれば信号線の断線や接触抵抗の増大を疑う。信号線が地絡しただけなら両端ともほぼ0ボルトとなるので、電圧差の説明にはならない。",
+      "say": "2番の「ブイ3とブイ4の差は信号線の地絡」は違います。信号線が車体に短絡するだけなら、両端が同じ低い電圧になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、センサ、アース線断線でもセンサ出力が失われ得るため、候補から除外できない。",
+      "say": "4番の「ブイ1が出なければアース線の断線は考えられない」は誤りです。戻り道が切れても、センサの信号が出なくなります。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図のアース線両端の電位差から、断線と抵抗増大の判定を正しく述べている。",
+      "say": "センサの信号線と信号の基準となる線を分けて、両端の電圧を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,9 +191,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "V₁とV₂の電圧値が異なる場合、信号線の断線、信号アース線の断線及びセンサの異常が考えられるが、信号アース線の抵抗の増大は考えられない。",
-      "error_span": "V₁とV₂の電圧値が異なる場合、信号線の断線、信号アース線の断線及びセンサの異常が考えられるが、信号アース線の抵抗の増大は考えられない。",
-      "reason_mode": "detailed",
+      "judgement_span": "信号アース線の抵抗の増大は考えられない",
+      "error_span": "信号アース線の抵抗の増大は考えられない",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -201,9 +201,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "V₃とV₄の電圧値が異なる場合、信号線の短絡（地絡）が考えられるが、センサの異常は考えられない。",
-      "error_span": "V₃とV₄の電圧値が異なる場合、信号線の短絡（地絡）が考えられるが、センサの異常は考えられない。",
-      "reason_mode": "detailed",
+      "judgement_span": "信号線の短絡（地絡）が考えられる",
+      "error_span": "信号線の短絡（地絡）が考えられる",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -211,7 +211,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "V₅に電圧が発生し、V₆に電圧が発生しない場合、信号アース線の断線が考えられ、V₅とV₆に電圧が発生し、かつ、等しい場合は、信号アース線の抵抗の増大は考えられない。",
+      "judgement_span": "V₅に電圧が発生し、V₆に電圧が発生しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -221,8 +221,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "V₁に信号電圧が発生しない場合、ABS・ECU本体の異常、センサの異常及び信号線の短絡（地絡）が考えられるが、センサ・アース線の断線は考えられない。",
-      "error_span": "V₁に信号電圧が発生しない場合、ABS・ECU本体の異常、センサの異常及び信号線の短絡（地絡）が考えられるが、センサ・アース線の断線は考えられない。",
+      "judgement_span": "センサ・アース線の断線は考えられない",
+      "error_span": "センサ・アース線の断線は考えられない",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -318,5 +318,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "信号アース線の両端を測る",
+      "rows": [
+        [
+          "V5あり・V6なし",
+          "アース線の断線を疑う"
+        ],
+        [
+          "V5とV6が同電圧",
+          "測定条件では抵抗増大による電圧差なし"
+        ]
+      ],
+      "caption": "同じ基準で両端を比較"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q26.png"
   ]
 }

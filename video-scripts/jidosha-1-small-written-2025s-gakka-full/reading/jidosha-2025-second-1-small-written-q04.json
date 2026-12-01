@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。信号アース線の断線は考えられないという選択肢です。",
+      "say": "正解は4番です。信号アース線の断線でも、ブイ1の波形は失われます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "信号アース線の断線も光学式センサ出力の基準電位を失わせ、ブイ1に規定の波形が出ない原因になり得る。除外した部分が誤り。",
+      "say": "4番の「ブイ1に信号がなければアース線の断線は考えられない」は誤りです。信号アースは、センサの信号の基準となる線です。切れるとセンサは正常な信号を作れなくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ブイ1とイーシーユー側ブイ2を比較すれば信号線やアース線の断線を切り分けられ、電源断線なら両方の出力そのものが失われる。",
+      "say": "1番の「ブイ1とブイ2に差があれば信号線や信号アース線を疑う」は妥当です。電源の線が切れた場合は、センサの発生させる信号そのものを失います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブイ3とブイ4の比較は信号線区間の電位差を見る。信号線の接地側短絡は両測定点を同じ電位へ引くため、差が生じる原因にはならない。",
+      "say": "2番の「ブイ3とブイ4に差がある場合、線間短絡は考えにくい」は妥当です。短絡すると、信号線側の両方の点が同じ低い電圧に引かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ブイ5とブイ6の差は両端間のアース線の異常を示す。イーシーユー入力回路への別経路の断線だけではこの差を生じない。",
+      "say": "3番の「ブイ5とブイ6の差はアース線の断線や抵抗の増大」は妥当です。比べるのは、センサ信号の基準となる線の両端です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "信号アース線の断線も光学式センサ出力の基準電位を失わせ、ブイ1に規定の波形が出ない原因になり得る。",
+      "say": "まず測定点の間にある線をたどり、どの経路が切れたり短絡したりすると電圧が変わるかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ロータを回転させたとき、V1とV2に規定の信号電圧が発生し、かつ、等しければ、信号線と信号アース線は正常だと考えられる。V1とV2の電圧値が異なる場合、信号線の断線、信号アース線の断線が考えられるが、電源線の断線は考えられない。",
+      "judgement_span": "V1とV2の電圧値が異なる場合",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -202,9 +202,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ロータを回転させたとき、V3とV4に規定の信号電圧が発生し、かつ、等しければ、信号線は正常だと考えられる。V3とV4の電圧値が異なる場合、信号線の断線が考えられるが、信号線と信号アース線との線間短絡は考えられない。",
+      "judgement_span": "信号線と信号アース線との線間短絡は考えられない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -212,9 +212,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ロータを回転させたとき、V5とV6の電圧値が異なる場合、信号アース線の断線、信号アース線の抵抗の増大が考えられるが、V6からエンジンECU内の入力回路までの断線は考えられない。",
+      "judgement_span": "信号アース線の抵抗の増大",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -222,8 +222,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロータを回転させたとき、V1に規定の信号電圧が発生しない場合、光学素子式センサの異常、電源線の断線、電源線の短絡（地絡）、信号線の短絡（地絡）、エンジンECU本体の異常が考えられるが、信号アース線の断線は考えられない。",
-      "error_span": "ロータを回転させたとき、V1に規定の信号電圧が発生しない場合、光学素子式センサの異常、電源線の断線、電源線の短絡（地絡）、信号線の短絡（地絡）、エンジンECU本体の異常が考えられるが、信号アース線の断線は考えられない。",
+      "judgement_span": "信号アース線の断線は考えられない",
+      "error_span": "信号アース線の断線は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -274,5 +274,44 @@
       "meaning": "略号",
       "reading": "ブイ6"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "光学式センサの信号を調べる",
+      "rows": [
+        [
+          "信号線",
+          "信号をECUへ送る"
+        ],
+        [
+          "信号アース",
+          "信号の基準を保つ"
+        ],
+        [
+          "アース線が断線",
+          "V1にも規定の波形が出ないことがある"
+        ]
+      ],
+      "caption": "信号だけでなく戻り道も確認"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q04.png"
+  ],
+  "figure_regions": [
+    [
+      0.004,
+      0.2,
+      0.3,
+      0.99
+    ],
+    [
+      0.335,
+      0.005,
+      0.998,
+      0.995
+    ]
   ]
 }

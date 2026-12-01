@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。ブイ、添字2、とブイ、添字6、間のハーネスの短絡、地絡、は考えられないという選択肢です。",
+      "say": "正解は4番です。ブイ2がゼロなら、ブイ2とブイ6の間の信号線の地絡も候補です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブイ、添字2、の低電圧はイーシーユー出力不良のほか、信号ハーネス地絡でも生じる。地絡を除外できない。",
+      "say": "4番の「ブイ2に電圧がなければ信号線の地絡は考えられない」は誤りです。モータを動かす指令の線が車体につながると、電圧を下げます。制御装置が信号を出せない場合と、同じ測定結果になることがあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ブイ、添字6、を外しても作動するならパワーティーアール内部等で接地経路が成立している。単純なアース線断線では作動しない。",
+      "say": "1番の「ブイ6を外しても回るなら電流を制御するユニットを疑う」は妥当です。アース線が切れるだけなら、電流の戻り道がなくなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブイ、添字1、はイーシーユーへの接続端子、ブイ、添字5、はパワーティーアールユニットのモータ電流側端子である。この2端子を外してもモータが回るなら、切り離されたユニット内部ではなく、モータ側に残るブイ、添字1、ブイ、添字4、ブイ、添字5、間のハーネスの地絡によって接地経路ができていると考えられる。",
+      "say": "2番の「ブイ1とブイ5を外しても回り続ける」は、残ったモータ側の地絡を疑う根拠です。切り離したユニットを経由しなくても電流が流れています。",
       "transform_codes": [
         "format",
         "formula",
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ブイ、添字3、に給電、ブイ、添字4、に出力がないならモータ開放が候補。ブイ、添字4、側が地絡なら電流が流れモータは作動し得る。",
+      "say": "3番の「ブイ3に給電がありブイ4にないのに回らない」は、モータ内部で回路が切れている可能性があります。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブイ、添字2、の低電圧はイーシーユー出力不良のほか、信号ハーネス地絡でも生じる。",
+      "say": "信号の側と、モータを動かす電流の側を分けて調べます。",
       "transform_codes": [
         "formula",
         "label"
@@ -204,9 +204,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "イグニション・スイッチONで、ブロア・モータ駆動停止条件時にも関わらず、V₆の端子を外してもブロア・モータが作動する場合は、パワーTrユニットの不良が考えられるが、パワーTrユニットのアース線の断線は考えられない。",
+      "judgement_span": "V₆の端子を外してもブロア・モータが作動",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -214,9 +214,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "イグニション・スイッチONで、ブロア・モータ駆動停止条件時にも関わらずブロア・モータが作動するときに、V₁とV₅の端子を外してもブロア・モータが停止しない場合は、V₁、V₄、V₅の端子間での短絡（地絡）が考えられるが、パワーTrユニット内の短絡（地絡）は考えられない。",
+      "judgement_span": "V₁とV₅の端子を外してもブロア・モータが停止しない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -224,9 +224,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "イグニション・スイッチONで、ブロア・モータ駆動条件時にも関わらずブロア・モータが作動しないときに、V₃に電圧がありV₄に電圧がない場合は、ブロア・モータの不良が考えられるが、V₁、V₄、V₅の端子間での短絡（地絡）は考えられない。",
+      "judgement_span": "V₃に電圧がありV₄に電圧がない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -234,8 +234,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イグニション・スイッチONで、ブロア・モータ駆動条件時にも関わらずブロア・モータが作動しないときに、V₁、V₄、V₅に電圧がありV₂に電圧がない場合は、オート・エアコンECUの不良が考えられるが、V₂とV₆間のハーネスの短絡（地絡）は考えられない。",
-      "error_span": "イグニション・スイッチONで、ブロア・モータ駆動条件時にも関わらずブロア・モータが作動しないときに、V₁、V₄、V₅に電圧がありV₂に電圧がない場合は、オート・エアコンECUの不良が考えられるが、V₂とV₆間のハーネスの短絡（地絡）は考えられない。",
+      "judgement_span": "V₂とV₆間のハーネスの短絡（地絡）は考えられない",
+      "error_span": "V₂とV₆間のハーネスの短絡（地絡）は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -336,5 +336,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "ブロアが動かずV2が0 V",
+      "rows": [
+        [
+          "信号の発生側",
+          "空調ECUの不良"
+        ],
+        [
+          "信号の経路",
+          "V2〜V6間の配線の地絡"
+        ]
+      ],
+      "caption": "片方を電圧だけで除外できない"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q40.png"
   ]
 }

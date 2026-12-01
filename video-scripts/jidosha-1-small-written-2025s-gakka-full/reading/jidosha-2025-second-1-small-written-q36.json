@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。車輪速センサ診断では、リヤの最速車輪が10キロメートル毎時以上のとき、他の車輪速センサ信号がない場合に故障検出を行うです。",
+      "say": "正解は1番です。後輪の最速が毎時10キロ以上で、ほかの車輪の信号がなければ故障を検出します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最速車輪10キロメートル毎時以上で他のセンサ信号がないという条件は走行中の信号欠落を検出できる。",
+      "say": "1番の「後輪の速いほうが毎時10キロ以上で、他の車輪速信号がない」が妥当です。車が動いているのに回転を示す信号が届かないことを調べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、フェイルセーフ、リレーの診断はオン時だけでなくオフ時の電圧も確認して異常を判断する。",
+      "say": "2番の「リレーはオンの出力時だけ診断」は違います。保護用のリレーが切れている状態の電圧も確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、モータ、ロックはモータ作動時の状態を監視するので、アイジー オンと同時に検出開始するものではない。",
+      "say": "3番の「スイッチを入れるのと同時にモータのロックを検出」は違います。動かしたときに、回るかどうかを監視します。",
       "transform_codes": [
         "format",
         "label",
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、パルサ診断は回転に伴うパルス異常をみる。線路断線は車輪速センサ回路の診断対象。",
+      "say": "4番の「パルサ診断は線の断線を検出」は違います。パルサ診断は、回転で出るパルスの間隔などを見ます。断線は回路の診断です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最速車輪10キロメートル割るエイチ以上で他のセンサ信号がないという条件は走行中の信号欠落を検出できる。",
+      "say": "信号が来ない、パルスの並びがおかしい、モータが回らないという違いを見ます。",
       "transform_codes": [
         "formula",
         "label",
@@ -172,7 +172,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "車輪速センサ診断では、リヤの最速車輪が10km/h以上のとき、他の車輪速センサ信号がない場合に故障検出を行う。",
+      "judgement_span": "リヤの最速車輪が10km/h以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -182,9 +182,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "フェイルセーフ・リレー診断では、フェイルセーフ・リレーのON出力時のみに、全モジュレータ・バルブ端子電圧の値によって異常の有無を判断する。",
-      "error_span": "フェイルセーフ・リレー診断では、フェイルセーフ・リレーのON出力時のみに、全モジュレータ・バルブ端子電圧の値によって異常の有無を判断する。",
-      "reason_mode": "detailed",
+      "judgement_span": "ON出力時のみに",
+      "error_span": "ON出力時のみに",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -192,9 +192,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "モータ・ロック診断では、イグニション・スイッチをONにすると同時に故障検出を開始する。",
-      "error_span": "モータ・ロック診断では、イグニション・スイッチをONにすると同時に故障検出を開始する。",
-      "reason_mode": "detailed",
+      "judgement_span": "ONにすると同時に故障検出を開始",
+      "error_span": "ONにすると同時に故障検出を開始",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -202,8 +202,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "パルサ診断では、車輪速センサ・ラインの断線について故障検出を行う。",
-      "error_span": "パルサ診断では、車輪速センサ・ラインの断線について故障検出を行う。",
+      "judgement_span": "車輪速センサ・ラインの断線",
+      "error_span": "車輪速センサ・ラインの断線",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -251,5 +251,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

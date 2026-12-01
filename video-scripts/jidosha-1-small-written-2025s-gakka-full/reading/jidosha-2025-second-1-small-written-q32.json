@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。クランキング時の端子4番、とボデー間の電圧が0ボルト一定の場合、点火確認信号線の短絡、地絡、は考えられるが、エンジンイーシーユーの不良は考えられないという選択肢です。",
+      "say": "正解は1番です。端子4がゼロに固定されても、制御装置の不良を除けません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "端子4番、の0ボルト固定にはイーシーユー側プルアップ回路などの不良もあり得る。イーシーユー不良は考えられない、との断定が誤り。",
+      "say": "1番の「端子4がゼロ一定なら制御装置の不良は考えられない」は誤りです。信号線が車体につながる地絡のほかに、制御装置内で電圧を上げる回路の不良も考えられます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、端子7番、の5ボルト固定はティーアール2による点火確認信号の接地が起きていない状態で、電源不良またはイグナイタ、コイルの不良が候補となる。",
+      "say": "2番の「端子7が5ボルト一定なら点火側の電源や機器を疑う」は妥当です。点火を確認するたびに下がるはずの電圧が、下がっていません。",
       "transform_codes": [
         "format",
         "label",
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、コネクタビーを外して5ボルトに戻るならイーシーユーから端子7番、までの地絡はなく、イグナイタ側の影響と分かる。",
+      "say": "3番の「コネクタを外すとゼロから5ボルトへ戻る」は、制御装置側の信号線が地絡していない根拠です。地絡が残っていれば、電圧は低く引かれ続けます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、コネクタビーを外して5ボルトに戻ればイーシーユーの5ボルトプルアップは機能し、イグナイタ、コイル側を疑う。",
+      "say": "4番の「切り離すと5ボルトに戻ったので点火側の不良を疑う」も妥当です。制御装置側の、電圧を高く保つ機能は残っています。",
       "transform_codes": [
         "format",
         "label",
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーシーユー不良は考えられない、との断定が誤り。",
+      "say": "回路を分けたとき、どちらに異常な電圧が残るかで原因の側を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -200,8 +200,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "クランキング時の端子④とボデー間の電圧が0V一定の場合、点火確認信号線の短絡（地絡）は考えられるが、エンジンECUの不良は考えられない。",
-      "error_span": "クランキング時の端子④とボデー間の電圧が0V一定の場合、点火確認信号線の短絡（地絡）は考えられるが、エンジンECUの不良は考えられない。",
+      "judgement_span": "エンジンECUの不良は考えられない",
+      "error_span": "エンジンECUの不良は考えられない",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -210,9 +210,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "クランキング時の端子⑦とボデー間の電圧が5V一定の場合は、イグナイタ及びイグニション・コイルの12V電源不良及びイグナイタ及びイグニション・コイルの不良が考えられる。",
+      "judgement_span": "端子⑦とボデー間の電圧が5V一定",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -220,9 +220,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "イグニション・スイッチON時にコネクタⒷを外したとき、端子⑦とボデー間の電圧が0Vから5Vに変化した場合は、点火確認信号線の短絡（地絡）は考えられない。",
+      "judgement_span": "電圧が0Vから5Vに変化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -230,9 +230,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "イグニション・スイッチON時にコネクタⒷを外したとき、端子⑦とボデー間の電圧が0Vから5Vに変化した場合は、イグナイタ及びイグニション・コイルの不良が考えられるが、エンジンECUの不良は考えられない。",
+      "judgement_span": "イグナイタ及びイグニション・コイルの不良",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -292,5 +292,40 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "点火確認信号の低い電圧",
+      "rows": [
+        [
+          "配線の可能性",
+          "信号線の地絡"
+        ],
+        [
+          "ECUの可能性",
+          "電圧を上げる回路の不良"
+        ]
+      ],
+      "caption": "端子4が0 Vだけでは決められない"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q32.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.075,
+      0.58,
+      0.97
+    ],
+    [
+      0.43,
+      0.01,
+      0.995,
+      0.99
+    ]
   ]
 }

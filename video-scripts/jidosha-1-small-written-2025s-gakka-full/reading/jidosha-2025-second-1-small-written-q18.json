@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。固有振動数は、変化しないという選択肢です。",
+      "say": "正解は1番です。固有振動数は変わりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "平方根かっこ、1.25割る1.25、かっこ閉じイコール1なので元の周波数と同じ。",
+      "say": "1番の「固有振動数は変わらない」を確かめます。固有振動数は、一度揺らした後に自然に振動する速さです。重りの質量は4分の5、つまり1.25倍です。ばねの硬さも1.25倍です。振動数は、硬さを質量で割った値の平方根に比例します。分子と分母の倍率が同じなので、変わりません。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ばね定数だけ1.25倍なら周波数は平方根1.25倍。質量も同倍率なので1.25倍にはならない。",
+      "say": "2番の「1.25倍」は違います。ばねの硬さだけで決まらず、同じ倍率で重くなります。",
       "transform_codes": [
         "formula"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、0.8は質量倍率1.25の逆数であり、固有振動数の倍率そのものではない。仮に質量だけが1.25倍なら周波数は平方根かっこ、1割る1.25、かっこ閉じおよそイコール0.894倍だが、本問ではばね定数も1.25倍なので、周波数比は平方根かっこ、1.25割る1.25、かっこ閉じイコール1となる。",
+      "say": "3番の「0.8倍」は、質量の倍率だけを逆にした値です。硬さの変化と平方根が入っていません。",
       "transform_codes": [
         "formula"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、両方の変更後もケー割るエム比は一定で、半分にはならない。",
+      "say": "4番の「0.5倍」は違います。硬さと重さの比は元のままなので、振動数は半分に下がりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平方根かっこ、1.25割る1.25、かっこ閉じイコール1なので元の周波数と同じ。",
+      "say": "ばねと重りを両方変えたときは、ばねの硬さと重さの比を先に見ます。",
       "transform_codes": [
         "formula"
       ],
@@ -185,7 +185,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "固有振動数は、変化しない。",
+      "judgement_span": "変化しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -195,9 +195,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "固有振動数は、変更前の固有振動数の1.25倍になる。",
-      "error_span": "固有振動数は、変更前の固有振動数の1.25倍になる。",
-      "reason_mode": "detailed",
+      "judgement_span": "1.25倍になる",
+      "error_span": "1.25倍になる",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -205,9 +205,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "固有振動数は、変更前の固有振動数の0.8倍になる。",
-      "error_span": "固有振動数は、変更前の固有振動数の0.8倍になる。",
-      "reason_mode": "detailed",
+      "judgement_span": "0.8倍になる",
+      "error_span": "0.8倍になる",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -215,8 +215,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "固有振動数は、変更前の固有振動数の0.5倍になる。",
-      "error_span": "固有振動数は、変更前の固有振動数の0.5倍になる。",
+      "judgement_span": "0.5倍になる",
+      "error_span": "0.5倍になる",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -272,5 +272,35 @@
       "meaning": "式・表記の記号",
       "reading": "およそイコール"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "重りとばねの固有振動数",
+      "rows": [
+        [
+          "硬さの倍率",
+          "1.25"
+        ],
+        [
+          "質量の倍率",
+          "5/4 = 1.25"
+        ],
+        [
+          "振動数の比",
+          "√(1.25 ÷ 1.25) = 1"
+        ]
+      ],
+      "caption": "硬さと質量が同じ倍率で増える",
+      "progressive": true,
+      "pinned_numbers": [
+        "質量は5/4倍",
+        "ばね定数は1.25倍"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q18.png"
   ]
 }

@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。左前輪だけに制動力を加え、車体を左向きに回すモーメントが生じるです。",
+      "say": "正解は1番です。右旋回の外側にある左前輪を止める方向に力をかけます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "外側前輪を制動して過大な右回頭に逆らうモーメントを作る。",
+      "say": "1番の「旋回外側の前輪を制動」が妥当です。オーバステアでは、車の向きが右に回り込みすぎます。右旋回で外側にある左前輪に後ろ向きの力をかけます。車の中心から離れているので、右回りを打ち消す左向きの回転を作れます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、制動輪は同様でも矢印のモーメントが過大回頭を助長する向き。",
+      "say": "2番の「外側前輪を制動して逆向きの回転を作る」は違います。設問の向きでは右へ回りすぎるのを助長します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、制動力を複数輪へ与え、矢印の向きも抑制と逆。",
+      "say": "3番の「図2と同じ向き」も違います。必要なのは、右への回転に逆らう向きです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抑制向きの矢印でも複数輪の制動表現が図、1、の作動と異なる。",
+      "say": "4番の「複数輪に制動力を与える」は、対象の作動を表す図とは違います。設問の作動では外側前輪を制動します。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外側前輪を制動して過大な右回頭に逆らうモーメントを作る。",
+      "say": "右へ回りすぎたときは、外側前輪の制動で逆向きに回す力を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "図(1)：旋回外側の前輪を制動し、車体に図示のオーバステア抑制モーメントを与える。",
+      "judgement_span": "旋回外側の前輪を制動",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "図(2)：旋回外側の前輪を制動し、図(1)と逆向きのモーメントを与える。",
-      "error_span": "図(2)：旋回外側の前輪を制動し、図(1)と逆向きのモーメントを与える。",
+      "judgement_span": "図(1)と逆向きのモーメント",
+      "error_span": "図(1)と逆向きのモーメント",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "図(3)：複数輪に制動力を与え、図(2)と同じ向きのモーメントを与える。",
-      "error_span": "図(3)：複数輪に制動力を与え、図(2)と同じ向きのモーメントを与える。",
+      "judgement_span": "図(2)と同じ向きのモーメント",
+      "error_span": "図(2)と同じ向きのモーメント",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -206,8 +206,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "図(4)：複数輪に制動力を与え、図(1)と同じ向きのモーメントを与える。",
-      "error_span": "図(4)：複数輪に制動力を与え、図(1)と同じ向きのモーメントを与える。",
+      "judgement_span": "複数輪に制動力を与え",
+      "error_span": "複数輪に制動力を与え",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -238,5 +238,50 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "右旋回のオーバステアを抑える",
+      "rows": [
+        [
+          "起きていること",
+          "車の向きが右へ回りすぎる"
+        ],
+        [
+          "ブレーキをかける車輪",
+          "旋回外側の左前輪"
+        ],
+        [
+          "車体に加える回転",
+          "左向き"
+        ]
+      ],
+      "caption": "過大な右回転を打ち消す"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q23.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.005,
+      0.995,
+      0.483
+    ],
+    [
+      0.005,
+      0.535,
+      0.995,
+      0.998
+    ]
+  ],
+  "figure_focus": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1
+  }
 }

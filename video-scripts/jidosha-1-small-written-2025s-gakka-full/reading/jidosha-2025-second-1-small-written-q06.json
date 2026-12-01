@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。リニアディーシーブラシレス、モータの駆動速度は、ホール素子などのフィードバックセンサを用いて、イーシーユーがユー相、ブイ相、ダブリュー相の各相の電流を検出して算定するという選択肢です。",
+      "say": "正解は1番です。ホール素子が拾うのは回転位置などで、各相の電流とは別です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "フィードバックセンサが検出するのは磁極位置や回転のフィードバックである。相電流の検出はシャント抵抗など別の回路で行う。",
+      "say": "1番の「ホール素子などで各相の電流を検出し駆動速度を算定」は誤りです。ここでのフィードバックセンサは、回転する磁石の位置などを読みます。相電流は、シャント抵抗など別の回路で測ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、相の励磁順を逆転すると回転方向が逆になる。",
+      "say": "2番の「逆回転ではユーからダブリュー、ダブリューからブイ、ブイからユー」は妥当です。通電する順番を逆にすると、回転する磁界の向きも逆になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ロック時の過電流はシャント抵抗の電圧として監視され、閾値を超えると異常とする。",
+      "say": "3番の「ロック時にシャント抵抗で診断」も妥当です。電流を小さな抵抗で電圧に変えます。大きな電流でその値が境目を超えると異常とします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、インバータで直流から三相交流の駆動波形を作り、方向と駆動力を制御する。",
+      "say": "4番の「インバータで直流から三相交流に変える」も妥当です。電気を流す相や強さを変えて、モータの向きや力を調整します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相電流の検出はシャント抵抗など別の回路で行う。",
+      "say": "回転位置を知るセンサと、電流を測る診断回路の役割を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "リニアDCブラシレス・モータの駆動速度は、ホール素子などのF/Bセンサを用いて、ECUがU相、V相、W相の各相の電流を検出して算定する。",
-      "error_span": "リニアDCブラシレス・モータの駆動速度は、ホール素子などのF/Bセンサを用いて、ECUがU相、V相、W相の各相の電流を検出して算定する。",
+      "judgement_span": "各相の電流を検出して算定する",
+      "error_span": "各相の電流を検出して算定する",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -191,7 +191,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "リニアDCブラシレス・モータのCW駆動時は、U相→V相、V相→W相、W相→U相の周期で電流が流れ、CCW駆動時はU相→W相、W相→V相、V相→U相の周期に電流が流れる。",
+      "judgement_span": "U相→W相、W相→V相、V相→U相",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "アクチュエータのモータがロックしているときは、シャント抵抗による診断回路により、マイコンは、閾値をアップ・エッジする診断信号電圧を検出して異常検知を行う。",
+      "judgement_span": "シャント抵抗による診断回路",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,7 +211,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ECUは、駆動回路内のインバータで直流を三相交流に変換している。また、マイコンの信号電圧に基づき、駆動回路でブラシレス・モータの回転方向と駆動力を制御している。",
+      "judgement_span": "直流を三相交流に変換",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -288,5 +288,44 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "ブラシレスモータの検出と制御",
+      "rows": [
+        [
+          "ホール素子など",
+          "回転位置を検出"
+        ],
+        [
+          "シャント抵抗",
+          "電流を電圧にして検出"
+        ],
+        [
+          "インバータ",
+          "通電の順番や強さを制御"
+        ]
+      ],
+      "caption": "位置と電流の信号は別"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q06.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.28,
+      0.405,
+      0.998
+    ],
+    [
+      0.44,
+      0.005,
+      0.995,
+      0.89
+    ]
   ]
 }

@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。図のようなロータの位置のとき、ユー相ポール先端をエヌ極、ブイ相ポール先端をエス極、ダブリュー相のポール先端をエヌ極にすると、ロータには右回転方向のトルクが発生するという選択肢です。",
+      "say": "正解は2番です。設問の磁極の並べ方では、右回りのトルクになりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図の極配置で力の方向を追うと右回転方向のトルクにはならない。極性とロータ磁極の位置関係が誤り。",
+      "say": "2番の「ユーをエヌ極、ブイをエス極、ダブリューをエヌ極にすると右回転」は誤りです。違う極は引き合い、同じ極は押し合います。ロータの磁極にかかる力を合わせると、右回りとは逆です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電流の大きさがトルクに、交流の周波数が同期速度に関係する。",
+      "say": "1番の「電流の大きさはトルク、周波数は回転速度」に関わる説明は妥当です。周波数で磁界の回る速さが変わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、三相電流による回転磁界とロータ磁極の相互作用がトルクを生む。",
+      "say": "3番の「三相電流で回転磁界ができる」は妥当です。電磁石の強さが順に変わって、磁界の向きが回ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、駆動輪と機械的に連結され、制動時には回生発電する構成を説明している。",
+      "say": "4番の「減速時に発電してエネルギーを回収」も妥当です。タイヤからモータが回され、運動の一部が電気になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "極性とロータ磁極の位置関係が誤り。",
+      "say": "回転の向きは、ロータの磁極ごとに引き合う力と押し合う力を追って決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ロータに発生するトルクは、電流の大きさにほぼ比例し、ロータの回転速度は、交流電流の周波数で制御する。",
+      "judgement_span": "交流電流の周波数で制御",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "図のようなロータの位置のとき、U相ポール先端をN極、V相ポール先端をS極、W相のポール先端をN極にすると、ロータには右回転方向のトルクが発生する。",
-      "error_span": "図のようなロータの位置のとき、U相ポール先端をN極、V相ポール先端をS極、W相のポール先端をN極にすると、ロータには右回転方向のトルクが発生する。",
+      "judgement_span": "右回転方向のトルクが発生する",
+      "error_span": "右回転方向のトルクが発生する",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -197,7 +197,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ステータ・コイルに、図のように三相に交流電流を流すと、モータ内に回転磁界が発生し、この回転磁界をロータの回転位置、速度に合わせて制御することにより、ロータに配置された永久磁石が回転磁界の作用を受け、トルクが発生する。",
+      "judgement_span": "回転磁界が発生",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -207,7 +207,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "モータは、減速機を介して前輪（駆動輪）に直結されているため、常に前輪と比例して回転しており、低速時にはクリープ現象を発生させる。また、減速及び制動時には発電機として働くことで、エネルギを回収している。",
+      "judgement_span": "発電機として働くことで、エネルギを回収",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -259,5 +259,30 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "モータの回転方向を読む",
+      "rows": [
+        [
+          "磁極",
+          "異なる極は引き合う"
+        ],
+        [
+          "力",
+          "同じ極は押し合う"
+        ],
+        [
+          "回転方向",
+          "ロータにかかる両方の力を合わせる"
+        ]
+      ],
+      "caption": "極の名前だけで回転方向は決まらない"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q08.png"
   ]
 }

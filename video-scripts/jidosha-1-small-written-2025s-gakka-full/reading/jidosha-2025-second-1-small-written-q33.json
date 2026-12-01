@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。電気負荷信号系統の点検です。",
+      "say": "正解は2番です。電気負荷信号を先に点検するという判断が不適当です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電気負荷補正で回転を上げるならアイエスシーブイ指令に現れるはずだが実測デューティは0パーセント。先に点検する対象として不適切。",
+      "say": "2番の「電気負荷信号系統を点検」が不適当です。アイエスシーブイは、アイドリング中に空気の量を調整する弁です。水温80度で回転は毎分1253ですが、弁への指令はゼロパーセントです。電気負荷の補正で回転を上げているなら、その指令に現れるはずです。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、スロットルが閉じ切らないとアイエスシーブイ指令0パーセントでも吸気量が多くなり、高アイドルが続くため適切。",
+      "say": "1番の「スロットルバルブを点検」は妥当です。弁が閉じきらないと、必要以上に空気が入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アイエスシーブイが0パーセント指令でも機械的に開いたままなら回転速度が高いので点検対象。",
+      "say": "3番の「アイエスシーブイを点検」も妥当です。指令はゼロでも、実際の弁が開いたままの可能性があります。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、二次空気の吸い込みなど余分な吸気があれば、アイエスシーブイを絞っても高回転となるので適切。",
+      "say": "4番の「吸気系統を点検」も妥当です。すき間などから別の空気が入り、回転が上がっている可能性があります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先に点検する対象として不適切。",
+      "say": "空気を減らす指令が出ているのに回転が高いなら、実際に空気が入る経路を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,9 +188,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "スロットル・バルブ系統の点検",
+      "judgement_span": "スロットル・バルブ系統",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "吸気系統の点検",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -290,5 +290,48 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "暖機後の高いアイドル回転",
+      "rows": [
+        [
+          "比較条件",
+          "水温80 ℃"
+        ],
+        [
+          "正常",
+          "771 min⁻¹・ISCV 39.4%"
+        ],
+        [
+          "実測",
+          "1253 min⁻¹・ISCV 0%"
+        ],
+        [
+          "着目",
+          "指令が0%でも空気が入る経路"
+        ]
+      ],
+      "caption": "弁の指令と実際の状態を分ける"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-1-small-written-2025s-gakka-full/figures/q33.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.005,
+      0.995,
+      0.45
+    ],
+    [
+      0.005,
+      0.5,
+      0.57,
+      0.998
+    ]
   ]
 }

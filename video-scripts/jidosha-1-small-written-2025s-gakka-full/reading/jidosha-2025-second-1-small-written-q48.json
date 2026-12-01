@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。反射部の上縁の高さは地上1.5メートル以下、下縁の高さは地上0.25メートル以上、反射部の最外縁は自動車の最外側から400ミリメートル以内となるように取り付けられていることという選択肢です。",
+      "say": "正解は4番です。後部反射器は、高さと車体の外端からの距離に基準があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高さと車幅端からの取り付け寸法が基準に合う。",
+      "say": "4番の「上は1.5メートル以下、下は0.25メートル以上」は基準に合います。「最外縁は車体最外側から400ミリ以内」も合います。反射器は、後ろからの光を返して車の位置を伝えます。3番の「黄や赤の縞模様」は、この四輪の小型車の後部反射器の条件ではありません。反射光は赤色です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、確認条件は、昼間、ではなく、夜間、である。夜間、後方150メートルから走行用前照灯で照射し、反射光を照射位置から確認できることが基準。150メートル、走行用前照灯、は正しい。",
+      "say": "1番の「昼間に150メートル離れて確認」は違います。距離や走行用前照灯は合っていますが、確認は夜間です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、三角形の反射器は被けん引自動車用で、四輪小型車の後部反射器は非三角形。",
+      "say": "2番の「三角形」は、けん引される車の後部反射器の形です。設問の四輪の小型車では違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さと車幅端からの取り付け寸法が基準に合う。",
+      "say": "後部反射器の高さは上下の縁を、横の位置は車体の外端との距離を測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,9 +152,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "昼間にその後方150mの距離から走行用前照灯で照射した場合にその反射光を照射位置から確認できるものであること。",
-      "error_span": "昼間にその後方150mの距離から走行用前照灯で照射した場合にその反射光を照射位置から確認できるものであること。",
-      "reason_mode": "detailed",
+      "judgement_span": "昼間にその後方150m",
+      "error_span": "昼間にその後方150m",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -162,8 +162,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "反射部は三角形の形状であり、反射器が損傷し、又は反射面が著しく汚損しているものでないこと。",
-      "error_span": "反射部は三角形の形状であり、反射器が損傷し、又は反射面が著しく汚損しているものでないこと。",
+      "judgement_span": "反射部は三角形の形状",
+      "error_span": "反射部は三角形の形状",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -172,9 +172,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "反射光の色は、黄色の反射部及び赤色の反射部又は蛍光部からなる縞模様であること。",
-      "error_span": "反射光の色は、黄色の反射部及び赤色の反射部又は蛍光部からなる縞模様であること。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "縞模様",
+      "error_span": "縞模様",
+      "reason_mode": "brief",
       "covered_by": [
         "s09"
       ]
@@ -182,7 +182,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "反射部の上縁の高さは地上1.5m以下、下縁の高さは地上0.25m以上、反射部の最外縁は自動車の最外側から400mm以内となるように取り付けられていること。",
+      "judgement_span": "上縁の高さは地上1.5m以下、下縁の高さは地上0.25m以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -200,6 +200,28 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "四輪小型車の後部反射器",
+      "rows": [
+        [
+          "反射部の上縁",
+          "地上1.5 m以下"
+        ],
+        [
+          "反射部の下縁",
+          "地上0.25 m以上"
+        ],
+        [
+          "反射部の最外縁",
+          "車体の最外側から400 mm以内"
+        ]
+      ],
+      "caption": "反射光の確認は夜間に後方150 mから"
     }
   ]
 }

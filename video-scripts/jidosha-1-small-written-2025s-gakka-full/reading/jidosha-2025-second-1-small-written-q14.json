@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。イは誤っている、ロは誤っている、ハは誤っているです。",
+      "say": "正解は1番です。イ、ロ、ハはいずれも誤りです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "三つとも誤り。キャンマイナスエイチ割るキャンマイナスエルの線間電圧を使うのは差動方式、受信経路はトランシーバのアールエックスディーからキャンコントローラを経る。ハ、の、0、自体は正しいが、ドミナントの線間電圧を1.5ボルトとする説明が不適切である。",
+      "say": "イの「信号線どうしの電圧差をシングルエンド」は逆です。線どうしの差を読む方式は差動です。ロの「トランシーバの受信口からコントローラを介する関係」は、説明の順が逆です。受信した信号はトランシーバのアールエックスディーからコントローラへ進みます。ハの「ドミナントは1.5ボルト」は、線どうしの差の説明として不適切です。ドミナントがゼロという点は合います。",
       "transform_codes": [
         "format",
         "formula",
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ、を正としているが、線間差を使うのは差動方式である。",
+      "say": "2番の「イが正」は違います。シングルエンドは信号線と基準線の差を読みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ロ、を正としているが、受信信号はトランシーバのアールエックスディーからキャンコントローラを通ってマイコンへ届く。",
+      "say": "3番の「ロが正」は違います。受信回路から出る信号を、コントローラが受けて処理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ハ、の、0、が誤りなのではなく、ドミナント時の線間電圧を1.5ボルトとする説明が不適切。エヌエックスピーの5ボルト低速フォールトトレラントキャン例では、キャンマイナスエイチマイナスキャンマイナスエルイコール3.6の1.4イコール約2.2ボルトである。キャンマイナスエルの対地電圧約1.4ボルトと線間差を混同しない。",
+      "say": "4番の「ハが正」は違います。線の対地電圧と、2本の線の間の電圧差は別の量です。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ハ。の、0、自体は正しいが、ドミナントの線間電圧を1.5ボルトとする説明が不適切である。",
+      "say": "キャン通信では、どの2点で電圧を比べるかと、信号が進む順を確認します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -184,7 +184,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）正、（ロ）誤、（ハ）誤",
+      "judgement_span": "（イ）正",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -194,9 +194,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ）誤、（ロ）正、（ハ）誤",
+      "judgement_span": "（ロ）正",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -204,9 +204,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ）誤、（ロ）誤、（ハ）正",
+      "judgement_span": "（ハ）正",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -215,6 +215,10 @@
   "evidence": [
     {
       "claim": "車載通信システムの解説に関係する規定・資料",
+      "source": "https://www.nxp.com/docs/en/application-note/AH0801.pdf"
+    },
+    {
+      "claim": "低速フォールトトレラントCANの電圧例では、CAN-HとCAN-Lの線間差と各線の対地電圧を区別する",
       "source": "https://www.nxp.com/docs/en/application-note/AH0801.pdf"
     }
   ],
@@ -288,6 +292,28 @@
       "literal": "（ハ）",
       "meaning": "記述のラベル",
       "reading": "ハ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "CAN通信の判断",
+      "rows": [
+        [
+          "イ",
+          "線間の差は差動"
+        ],
+        [
+          "ロ",
+          "トランシーバのRxD → CANコントローラ"
+        ],
+        [
+          "ハ",
+          "ドミナントは0、1.5 Vを線間差とするのは誤り"
+        ]
+      ],
+      "caption": "片方の対地電圧と線間差を区別"
     }
   ]
 }

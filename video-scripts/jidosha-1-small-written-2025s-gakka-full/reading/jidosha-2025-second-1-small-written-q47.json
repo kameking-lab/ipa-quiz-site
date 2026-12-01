@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。普通自動車特定整備事業とは、普通自動車及び四輪の小型自動車を対象とする自動車特定整備事業であるという選択肢です。",
+      "say": "正解は2番です。普通自動車特定整備事業の対象には大型特殊自動車も入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "法第77条第1号の対象は普通自動車、四輪の小型自動車、大型特殊自動車の3区分。本肢は大型特殊自動車を挙げていないため不適切。",
+      "say": "2番の「普通自動車と四輪の小型自動車が対象」だけでは足りません。普通自動車特定整備事業には、大型特殊自動車も含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、小型自動車と検査対象軽自動車を対象とする区分である。",
+      "say": "1番の「小型自動車と検査対象軽自動車」は、小型自動車特定整備事業の区分に合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、事業の種類と事業場ごとに地方運輸局長の認証が必要。",
+      "say": "3番の「事業の種類と事業場ごとに地方運輸局長の認証を取る」も正しいです。事業場とは、整備を行う工場などの場所です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、検査対象軽自動車を対象とする区分である。",
+      "say": "4番の「軽自動車特定整備事業は検査対象軽自動車が対象」も合っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本肢は大型特殊自動車を挙げていないため不適切。",
+      "say": "事業の名前と対象車種は一対一とは限りません。普通の区分は3種類を含みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "小型自動車特定整備事業とは、小型自動車及び検査対象軽自動車を対象とする自動車特定整備事業である。",
+      "judgement_span": "小型自動車及び検査対象軽自動車",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -168,8 +168,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "普通自動車特定整備事業とは、普通自動車及び四輪の小型自動車を対象とする自動車特定整備事業である。",
-      "error_span": "普通自動車特定整備事業とは、普通自動車及び四輪の小型自動車を対象とする自動車特定整備事業である。",
+      "judgement_span": "普通自動車及び四輪の小型自動車を対象",
+      "error_span": "普通自動車及び四輪の小型自動車を対象",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -178,7 +178,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "自動車特定整備事業を経営しようとする者は、自動車特定整備事業の種類及び特定整備を行う事業場ごとに、地方運輸局長の認証を受けなければならない。",
+      "judgement_span": "種類及び特定整備を行う事業場ごと",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -188,7 +188,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "軽自動車特定整備事業とは、検査対象軽自動車を対象とする自動車特定整備事業である。",
+      "judgement_span": "検査対象軽自動車を対象",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -207,6 +207,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "特定整備事業と対象車種",
+      "rows": [
+        [
+          "普通",
+          "普通・四輪小型・大型特殊"
+        ],
+        [
+          "小型",
+          "小型・検査対象軽"
+        ],
+        [
+          "軽",
+          "検査対象軽"
+        ]
+      ],
+      "caption": "種類と事業場ごとに認証"
     }
   ]
 }
