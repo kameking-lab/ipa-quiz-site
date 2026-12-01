@@ -1,0 +1,230 @@
+{
+  "question_id": "junkango-kansai-2024-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=11",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5kaitou.pdf"
+  },
+  "original": {
+    "prompt": "橙色のバイオハザードマークが表示された容器に入れるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血液や体液"
+      },
+      {
+        "label_official": "2",
+        "text": "血液が付着したガーゼ"
+      },
+      {
+        "label_official": "3",
+        "text": "使用済みのアンプル"
+      },
+      {
+        "label_official": "4",
+        "text": "注射針"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "橙色のバイオハザードマークが表示された容器に入れるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。感染性廃棄物の分別。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "橙色のバイオハザードマークが表示された容器に入れるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。血液や体液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。血液が付着したガーゼ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。使用済みのアンプル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。注射針。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q37.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "橙色のバイオハザードマークが表示された容器に入れるものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q37.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。血液が付着したガーゼ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「血液が付着したガーゼ」という内容でした。血液が付着したガーゼは固形状の感染性廃棄物で、橙色の表示に該当します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「血液や体液」という内容でした。液状または泥状の感染性廃棄物は赤色のバイオハザード表示が区分の目安です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「使用済みのアンプル」という内容でした。使用済みアンプルは鋭利なガラス廃棄物として黄色の区分で扱う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「注射針」という内容でした。注射針は鋭利物として黄色で表示された耐貫通性の容器に入れる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q37.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血液が付着したガーゼは固形状の感染性廃棄物で、橙色の表示に該当します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血液や体液",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "血液が付着したガーゼ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q37.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "使用済みのアンプル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "注射針",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q37.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q37.c09",
+        "q37.c10",
+        "q37.c11",
+        "q37.c12"
+      ],
+      "kind": "compare",
+      "title": "感染性廃棄物の分別",
+      "rows": [
+        [
+          "1番",
+          "血液や体液"
+        ],
+        [
+          "2番",
+          "血液が付着したガーゼ"
+        ],
+        [
+          "3番",
+          "使用済みのアンプル"
+        ],
+        [
+          "4番",
+          "注射針"
+        ]
+      ],
+      "active": {
+        "q37.c09": 1,
+        "q37.c10": 0,
+        "q37.c11": 2,
+        "q37.c12": 3
+      }
+    }
+  ]
+}

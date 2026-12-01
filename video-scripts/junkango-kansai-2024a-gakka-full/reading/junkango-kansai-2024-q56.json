@@ -1,0 +1,243 @@
+{
+  "question_id": "junkango-kansai-2024-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=15",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5kaitou.pdf"
+  },
+  "original": {
+    "prompt": "500 L の酸素ボンベ(14.7 MPa 充填)の圧力計が 6 MPa を示している。3 L/分の酸素投与を行う場合、使用可能時間は何分か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "約6分"
+      },
+      {
+        "label_official": "2",
+        "text": "約 68 分"
+      },
+      {
+        "label_official": "3",
+        "text": "約 204 分"
+      },
+      {
+        "label_official": "4",
+        "text": "約 680 分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この酸素ボンベの使用可能時間を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q56.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。酸素ボンベの使用時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "500リットルの酸素ボンベ、14点ななエム、ピー記述エー、充填、の圧力計が6メガパスカルを示している。3リットル毎分の酸素投与を行う場合、使用可能時間は何分か。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。約6分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。約68分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。約204分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。約680分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この酸素ボンベの使用可能時間を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q56.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。約68分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「約68分」という内容でした。条件は満充填で五百リットル、圧力は十四点七メガパスカルです。今の圧力は六メガパスカル、流量は一分当たり三リットルです。問題の計算では、残る量を圧力に比例すると考えます。五百に六を掛けて十四点七で割ると、約二百四リットルです。これを毎分三リットルで割り、約六十八分です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これを毎分三リットルで割り、約六十八分です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約6分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q56.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "約 68 分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q56.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "約 204 分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q56.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "約 680 分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q56.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/分",
+      "meaning": "リットル毎分",
+      "reading": "リットル毎分"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "メガパスカル",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "MP",
+      "meaning": "MP",
+      "reading": "エム、ピー"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q56.c09",
+        "q56.c10"
+      ],
+      "kind": "calc",
+      "title": "酸素ボンベの使用時間",
+      "rows": [
+        [
+          "残量",
+          "500 × 6 ÷ 14.7 ≈ 204 L"
+        ],
+        [
+          "時間",
+          "204 ÷ 3 ≈ 68分"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "満充填",
+          "500 L・14.7 MPa"
+        ],
+        [
+          "現在の圧力",
+          "6 MPa"
+        ],
+        [
+          "流量",
+          "3 L/分"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題に記載された条件と途中式",
+      "source": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=15"
+    }
+  ]
+}
