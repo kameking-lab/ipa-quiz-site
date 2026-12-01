@@ -1,0 +1,285 @@
+{
+  "question_id": "chintai-2022-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.chintaikanrishi.jp/assets/common/else/past_question_2022.pdf#page=7",
+    "answer_url": "https://www.chintaikanrishi.jp/assets/common/else/past_answer_2022.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "「原状回復をめぐるトラブルとガイドライン（再改定版）」（国土交通省住宅局平成 23 年８月。以下、各問において「原状回復ガイドライン」という。）に関する次の記述のうち、適切なものはいくつあるか。\nア 借主の負担は、建物、設備等の経過年数を考慮して決定するものとし、経過年数による減価割合は、償却年数経過後の残存価値が 10％となるようにして算定する。\nイ 中古物件の賃貸借契約であって、入居直前に設備等の交換を行っていない場合、入居時点の設備等の価値は、貸主又は管理業者が決定する。\nウ 借主が通常の住まい方をしていても発生する損耗であっても、その後の借主の管理が悪く、損耗が拡大したと考えられるものは、借主が原状回復費用を全額負担する。\nエ 経過年数を超えた設備等であっても、継続して賃貸住宅の設備等として使用可能なものを借主が故意又は過失により破損した場合、借主は新品に交換する費用を負担する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "なし"
+      },
+      {
+        "label_official": "2",
+        "text": "１つ"
+      },
+      {
+        "label_official": "3",
+        "text": "２つ"
+      },
+      {
+        "label_official": "4",
+        "text": "３つ"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "10"
+  },
+  "ask": {
+    "text": "原状回復と経過年数について、適切なものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。原状回復と経過年数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原状回復をめぐるトラブルとガイドライン、再改定版、国土交通省住宅局平成23年8月。以下、各問において、原状回復ガイドライン、という、に関する次の記述のうち、適切なものはいくつあるか。記述ア。借主の負担は、建物、設備等の経過年数を考慮して決定するものとし、経過年数による減価割合は、償却年数経過後の残存価値が10パーセントとなるようにして算定する。記述イ。中古物件の賃貸借契約であって、入居直前に設備等の交換を行っていない場合、入居時点の設備等の価値は、貸主又は管理業者が決定する。記述ウ。借主が通常の住まい方をしていても発生する損耗であっても、その後の借主の管理が悪く、損耗が拡大したと考えられるものは、借主が原状回復費用を全額負担する。記述エ。経過年数を超えた設備等であっても、継続して賃貸住宅の設備等として使用可能なものを借主が故意又は過失により破損した場合、借主は新品に交換する費用を負担する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。なし。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原状回復と経過年数について、適切なものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。なし。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、なし、という内容でした。該当する記述はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述アは、経過年数による減価割合は、償却年数経過後の残存価値が10パーセントとなるようにして算定する、という内容でした。記述アは誤りです。再改定版では、基本となる残存価値を耐用年数経過後1円として考えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述イは、中古物件の賃貸借契約であって、入居直前に設備等の交換を行っていない場合、入居時点の設備等の価値は、貸主又は管理業者が決定する、という内容でした。記述イは誤りです。入居時点の価値を貸主側だけで決める取扱いではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述ウは、損耗が拡大したと考えられるものは、借主が原状回復費用を全額負担する、という内容でした。記述ウは誤りです。管理が悪く損耗が広がった分を考慮し、経過年数等に応じて負担を判断します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述エは、継続して賃貸住宅の設備等として使用可能なものを借主が故意又は過失により破損した場合、借主は新品に交換する費用を負担する、という内容でした。記述エは誤りです。経過年数を過ぎても修補の費用等を負担することはあるが、新品への交換費用を当然に負担するわけではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "経過年数を加味する設備等の残存価値は原則として耐用年数の経過で1円を目安とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "なし",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "１つ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "２つ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "３つ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問10。原状回復と経過年数。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "原状回復と経過年数",
+      "rows": [
+        [
+          "記述ア",
+          "再改定版では、基本となる残存価値を耐用年数経過後1円として考える"
+        ],
+        [
+          "記述イ",
+          "入居時点の価値を貸主側だけで決める取扱いではない"
+        ],
+        [
+          "記述ウ",
+          "管理が悪く損耗が広がった分を考慮し、経過年数等に応じて負担を判断する"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      },
+      "caption": "原状回復と経過年数"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    }
+  ]
+}
