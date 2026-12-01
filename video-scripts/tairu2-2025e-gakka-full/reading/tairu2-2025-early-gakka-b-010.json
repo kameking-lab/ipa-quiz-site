@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。塩酸で洗った後の水洗いの不足です。",
+      "say": "正解はイ。酸で洗った後の水洗いの不足です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この設問では白華の原因として適切でないものに当たります。清掃後の酸分の残留と白華の原因を区別します。",
+      "say": "イは「塩酸で洗った後に十分水洗いしない」でした。水洗いが足りないと酸が残る問題はあります。白華は、水が内部の成分を表面まで運び、乾いた場所にその成分が白く残る現象です。この設問では、酸を残す清掃上の問題をその原因とはしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろは、水の浸入は白華に関係する原因です。",
+      "say": "ロは「下地や裏面に水が入る」でした。中の成分が水に溶けて運ばれるきっかけになります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はは、ひびや目地の不良は水の浸入経路になり、白華に関係します。",
+      "say": "ハは「割れや目地詰めの不良」でした。すき間があると、水が入りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "には、裏面の空隙は白華に関係する条件として挙げられます。",
+      "say": "ニは「タイルの裏とモルタルの間の空隙」でした。空隙というすき間に、水が入って残ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エフロレッセンスの原因の記述で、誤りに当たるのはいです。",
+      "say": "白華の原因を考えるときは、水がどこから入り、どこを通って表面へ出るかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,6 +206,33 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "白華で白い跡が残るまで",
+      "rows": [
+        [
+          "水が入る",
+          "ひび、目地の不良、裏側のすき間など"
+        ],
+        [
+          "移動",
+          "溶けた成分が表面に出る"
+        ],
+        [
+          "乾燥",
+          "白い成分が表面に残る"
+        ]
+      ],
+      "caption": "内部の成分を水が運ぶ"
     }
   ]
 }

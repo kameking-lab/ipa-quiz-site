@@ -85,7 +85,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。濃い色のタイルは、約百七十八枚と見込みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "1枚の目地込み面積は0.15かける0.15イコール0.0225平方メートルです。8平方メートルでは全体で約356枚、半数を濃色にするなら約178枚となり、約120枚では不足します。",
+      "say": "「八平方メートルの壁の濃い色は約百二十枚」でした。条件は、目地を含めて一辺が百五十ミリメートルで、濃い色と淡い色が交互です。一辺はゼロ点一五メートルなので、一枚はゼロ点ゼロ二二五平方メートルです。八を一枚分で割ると、全体で約三百五十六枚です。濃い色はその半分なので、約百七十八枚です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,7 +106,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この記述の判定はばつです。",
+      "say": "まず壁全体に必要な枚数を求め、市松模様の一色分はそのおよそ半分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "面積8m²の壁を150mm角（目地共）の濃淡カラータイルで市松模様にする場合、濃色タイルは、約120枚見込めばよい。",
+      "judgement_span": "約120枚見込めばよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-7"
@@ -151,6 +151,34 @@
       "literal": "＝",
       "meaning": "演算・範囲・行の区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "calc",
+      "title": "市松模様の濃色タイルの枚数",
+      "rows": [
+        [
+          "1枚の面積",
+          "0.15 × 0.15 → 0.0225 m²"
+        ],
+        [
+          "全枚数",
+          "8 ÷ 0.0225 → 約356枚"
+        ],
+        [
+          "濃色",
+          "356 ÷ 2 → 約178枚"
+        ]
+      ],
+      "caption": "濃色と淡色はおよそ半分ずつ",
+      "pinned_numbers": [
+        "壁8 m²",
+        "目地込み150 mm角",
+        "濃淡を交互に張る"
+      ],
+      "progressive": true
     }
   ]
 }
