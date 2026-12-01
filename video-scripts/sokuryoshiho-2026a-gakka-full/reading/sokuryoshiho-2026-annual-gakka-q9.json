@@ -1,0 +1,310 @@
+{
+  "question_id": "sokuryoshiho-2026-annual-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278974.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278975.pdf"
+  },
+  "original": {
+    "prompt": "公共測量においてGNSS測量機を用いた基準点測量を行い，基線解析により基準点Aから基準点B及び基準点Cから基準点Bまでの基線ベクトルを得た。\n表9は，地心直交座標系（令和7年国土交通省告示第518号）におけるX軸，Y軸，Z軸方向について，それぞれの基線ベクトル成分（ΔX，ΔY，ΔZ）を示したものである。基準点Aから基準点Cまでの斜距離は幾らか。最も近いものを次の 1 ～ 5 の中から選べ。\nなお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+    "conditions": [
+      "表9（区間：ΔX，ΔY，ΔZ）\nA→B：＋300.000 m，＋100.000 m，−100.000 m\nC→B：＋200.000 m，＋300.000 m，＋400.000 m"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "316.228 m"
+      },
+      {
+        "label_official": "2",
+        "text": "447.214 m"
+      },
+      {
+        "label_official": "3",
+        "text": "547.723 m"
+      },
+      {
+        "label_official": "4",
+        "text": "632.456 m"
+      },
+      {
+        "label_official": "5",
+        "text": "707.107 m"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "地心直交座標系で、エーとシーの斜距離に最も近いものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。基線ベクトル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共測量においてジーエヌエスエス測量機を用いた基準点測量を行い、基線解析により基準点エーから基準点ビー及び基準点シーから基準点ビーまでの基線ベクトルを得た。読み上げる表は、地心直交座標系、令和七年国土交通省告示第五百十八号、におけるエックス軸、ワイ軸、ゼット軸方向について、それぞれの基線ベクトル成分、デルタエックス、デルタワイ、デルタゼット、を示したものである。基準点エーから基準点シーまでの斜距離は幾らか。最も近いものを次の 一 から 五 の中から選べ。なお、関数の値が必要な場合は、国土地理院の試験問題に収録されている巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "区間ごとに、デルタエックス、デルタワイ、デルタゼットの順に読みます。エーからビー、プラス三百点〇〇〇メートル、プラス百点〇〇〇メートル、マイナス百点〇〇〇メートル。シーからビー、プラス二百点〇〇〇メートル、プラス三百点〇〇〇メートル、プラス四百点〇〇〇メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。三百十六点二二八メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。四百四十七点二一四メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。五百四十七点七二三メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。六百三十二点四五六メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。七百七点一〇七メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地心直交座標系で、エーとシーの斜距離に最も近いものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。五百四十七点七二三メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エーからシーへのベクトルは、エーからビーへの成分から、シーからビーへの成分を引いたものです。エックス、ワイ、ゼット方向は順に、百、マイナス二百、マイナス五百メートルです。それぞれを二乗して足すと三十万になります。その平方根は約五百四十七点七二三メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "斜距離は、三方向の成分を二乗して足し、その平方根を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "316.228 m",
+      "error_span": "316.228 m",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "447.214 m",
+      "error_span": "447.214 m",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "547.723 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "632.456 m",
+      "error_span": "632.456 m",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "707.107 m",
+      "error_span": "707.107 m",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ΔX",
+      "meaning": "エックス方向の成分",
+      "reading": "デルタエックス"
+    },
+    {
+      "literal": "ΔY",
+      "meaning": "ワイ方向の成分",
+      "reading": "デルタワイ"
+    },
+    {
+      "literal": "ΔZ",
+      "meaning": "ゼット方向の成分",
+      "reading": "デルタゼット"
+    },
+    {
+      "literal": "GNSS",
+      "meaning": "用語の略号または記号",
+      "reading": "ジーエヌエスエス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字の記号または略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字の記号または略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "英字の記号または略号",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

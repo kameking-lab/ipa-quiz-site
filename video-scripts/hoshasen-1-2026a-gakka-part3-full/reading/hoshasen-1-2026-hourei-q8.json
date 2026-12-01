@@ -1,0 +1,292 @@
+{
+  "question_id": "hoshasen-1-2026-hourei-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "次のうち、許可使用者の許可証に記載される事項として、放射性同位元素等規制法上定められているものの組合せはどれか。\nA 許可の年月日及び許可の番号\nB 貯蔵施設の貯蔵能力\nC 使用の方法\nD 放射性同位元素の種類、密封の有無及び数量又は放射線発生装置の種類、台数及び性能",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "放射性同位元素等規制法上、許可証に記載される事項の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。許可証の記載事項。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、許可使用者の許可証に記載される事項として、放射性同位元素等規制法上定められているものの組合せはどれか。記述エー。許可の年月日及び許可の番号。記述ビー。貯蔵施設の貯蔵能力。記述シー。使用の方法。記述ディー。放射性同位元素の種類、密封の有無及び数量又は放射線発生装置の種類、台数及び性能。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エー、ビー、シーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。エー、ビー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。エー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ビー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。エー、ビー、シー、ディーのすべて。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性同位元素等規制法上、許可証に記載される事項の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。エー、ビー、ディーの組合せのみです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "許可証には許可年月日と番号、貯蔵施設の貯蔵能力、許可対象の線源や装置の種類や数量などが記載されます。使用の方法は、許可証の記載事項ではなく申請事項です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "許可申請書と許可証では、記載事項の範囲が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": "ABCのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ABDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": "ACDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BCDのみ",
+      "error_span": "BCDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ABCDすべて",
+      "error_span": "ABCDすべて",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "ABD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーディー"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "ACD",
+      "meaning": "英字の記号または略号",
+      "reading": "エーシーディー"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "BCD",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーシーディー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "ABCD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシーディー"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験の法令基準日における設問の規定。",
+      "source": "https://laws.e-gov.go.jp/law/332AC0000000167"
+    },
+    {
+      "claim": "使用、施設、測定、届出などの規則の細目。",
+      "source": "https://laws.e-gov.go.jp/law/335M50000002056"
+    }
+  ]
+}

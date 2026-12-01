@@ -1,0 +1,312 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "Aさんの学級では、振り子が1往復する時間は何によって変わるかを調べることにした。Aさんはおもりの重さによって変わると考え、Bさんは振れ幅によって変わると考えた。AさんとBさんはそれぞれどの組合せで実験を行えばよいか。",
+    "conditions": [
+      "| 条件 | ア | イ | ウ | エ | オ |\n| --- | --- | --- | --- | --- | --- |\n| おもりの重さ | 10g | 20g | 30g | 30g | 20g |\n| 振り子の長さ | 30cm | 30cm | 30cm | 30cm | 30cm |\n| 振れ幅 | 30° | 15° | 30° | 15° | 30° |"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "A アとイ／B エとオ"
+      },
+      {
+        "label_official": "②",
+        "text": "A アとウ／B ウとエ"
+      },
+      {
+        "label_official": "③",
+        "text": "A アとエ／B アとウ"
+      },
+      {
+        "label_official": "④",
+        "text": "A アとオ／B イとウ"
+      },
+      {
+        "label_official": "⑤",
+        "text": "A イとウ／B イとエ"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "重さと振れ幅の影響をそれぞれ調べる実験の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。振り子の実験条件。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんの学級では、振り子が一往復する時間は何によって変わるかを調べることにした。エーさんはおもりの重さによって変わると考え、ビーさんは振れ幅によって変わると考えた。エーさんとビーさんはそれぞれどの組合せで実験を行えばよいか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "五つの実験で振り子の長さはすべて三十センチメートルです。おもりの重さと振れ幅の順に読みます。アは十グラムで三十度。イは二十グラムで十五度。ウは三十グラムで三十度。エは三十グラムで十五度。オは二十グラムで三十度です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。エー アとイ、ビー エとオ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。エー アとウ、ビー ウとエ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。エー アとエ、ビー アとウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。エー アとオ、ビー イとウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。エー イとウ、ビー イとエ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "重さと振れ幅の影響をそれぞれ調べる実験の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は二番。エー アとウ、ビー ウとエです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "エーさんは、振れ幅と長さが同じアとウを使い、重さだけを変えます。ビーさんは重さと長さが同じウとエを使い、振れ幅だけを変えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "アとイ、エとオはいずれも重さと振れ幅の両方が異なり、違いの原因を一つに絞れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "アとエでは重さと振れ幅が変わる。アとウでは振れ幅が同じなので、ビーさんの実験にならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "14",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "アとオは重さだけを変えるのでエーさんには適切だが、イとウは重さも振れ幅も異なるのでビーさんには適切でない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "15",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "イとウは重さと振れ幅が異なります。イとエでは振れ幅が同じなので、振れ幅の影響を調べられない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "16",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "どの条件が影響するか調べるとき、変えるのはその条件だけです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "A アとイ／B エとオ",
+      "error_span": "A アとイ／B エとオ",
+      "reason_mode": "brief",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "A アとウ／B ウとエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "A アとエ／B アとウ",
+      "error_span": "A アとエ／B アとウ",
+      "reason_mode": "detailed",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "A アとオ／B イとウ",
+      "error_span": "A アとオ／B イとウ",
+      "reason_mode": "detailed",
+      "covered_by": "14"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "A イとウ／B イとエ",
+      "error_span": "A イとウ／B イとエ",
+      "reason_mode": "detailed",
+      "covered_by": "15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

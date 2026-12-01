@@ -1,0 +1,267 @@
+{
+  "question_id": "hoshasen-1-2026-hourei-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "測定に関する次の記述のうち、放射性同位元素等規制法上正しいものの組合せはどれか。\nA 作業室における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、1月を超えない期間ごとに1回行うこと。\nB 管理区域の境界における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、6月を超えない期間ごとに1回行うこと。\nC 排気設備の排気口における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、排気する都度（連続して排気する場合は、連続して）行うこと。\nD 排水設備の排水口における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、6月を超えない期間ごとに1回行うこと。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AとB"
+      },
+      {
+        "label_official": "2",
+        "text": "AとC"
+      },
+      {
+        "label_official": "3",
+        "text": "BとC"
+      },
+      {
+        "label_official": "4",
+        "text": "BとD"
+      },
+      {
+        "label_official": "5",
+        "text": "CとD"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "放射性同位元素等規制法上、汚染測定について正しい記述の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。汚染の状況の測定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定に関する次の記述のうち、放射性同位元素等規制法上正しいものの組合せはどれか。記述エー。作業室における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、一月を超えない期間ごとに一回行うこと。記述ビー。管理区域の境界における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、六月を超えない期間ごとに一回行うこと。記述シー。排気設備の排気口における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、排気する都度、連続して排気する場合は、連続して、行うこと。記述ディー。排水設備の排水口における放射性同位元素による汚染の状況の測定は、作業を開始した後にあっては、六月を超えない期間ごとに一回行うこと。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エーとビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。シーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性同位元素等規制法上、汚染測定について正しい記述の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。エーとシーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "作業室の汚染は、一月を超えない期間ごとに一回測定します。排気口では排気の都度、連続排気なら連続で測定します。管理区域の境界と排水口を一律に六月ごととする規定はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "測る場所や、排気や排水を行う時点に応じて測定頻度が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "AとB",
+      "error_span": "AとB",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "AとC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "BとC",
+      "error_span": "BとC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BとD",
+      "error_span": "BとD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CとD",
+      "error_span": "CとD",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験の法令基準日における設問の規定。",
+      "source": "https://laws.e-gov.go.jp/law/332AC0000000167"
+    },
+    {
+      "claim": "使用、施設、測定、届出などの規則の細目。",
+      "source": "https://laws.e-gov.go.jp/law/335M50000002056"
+    }
+  ]
+}

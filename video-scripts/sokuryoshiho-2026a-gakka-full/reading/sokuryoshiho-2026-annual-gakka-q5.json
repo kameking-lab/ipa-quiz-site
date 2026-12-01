@@ -1,0 +1,246 @@
+{
+  "question_id": "sokuryoshiho-2026-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278974.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278975.pdf"
+  },
+  "original": {
+    "prompt": "次の 1 ～ 5 の文は，トータルステーション（以下「TS」という。）を用いた水平角観測において生じる誤差について述べたものである。明らかに間違っているものはどれか。次の 1 ～ 5 の中から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "視準軸誤差は，望遠鏡の視準線に対し，視準軸が一致しないために観測角に生じる誤差である。"
+      },
+      {
+        "label_official": "2",
+        "text": "鉛直軸誤差は，TSの鉛直軸に対し，TSの水平軸が直交しないために水平角に生じる誤差である。"
+      },
+      {
+        "label_official": "3",
+        "text": "偏心誤差は，TSの鉛直軸がTSの水平目盛盤の中心を通っていないために生じる誤差である。"
+      },
+      {
+        "label_official": "4",
+        "text": "外心誤差は，望遠鏡の視準線がTSの鉛直軸と交わらない場合に生じる誤差である。"
+      },
+      {
+        "label_official": "5",
+        "text": "目盛誤差は，目盛盤の目盛間隔が均等でないために生じる誤差である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "水平角観測の誤差について、明らかに間違っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。水平角観測の誤差。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の 一 から 五 の文は、トータルステーション、以下ティーエスという、を用いた水平角観測において生じる誤差について述べたものである。明らかに間違っているものはどれか。次の 一 から 五 の中から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。視準軸誤差は、望遠鏡の視準線に対し、視準軸が一致しないために観測角に生じる誤差である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。鉛直軸誤差は、ティーエスの鉛直軸に対し、ティーエスの水平軸が直交しないために水平角に生じる誤差である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。偏心誤差は、ティーエスの鉛直軸がティーエスの水平目盛盤の中心を通っていないために生じる誤差である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。外心誤差は、望遠鏡の視準線がティーエスの鉛直軸と交わらない場合に生じる誤差である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。目盛誤差は、目盛盤の目盛間隔が均等でないために生じる誤差である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水平角観測の誤差について、明らかに間違っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。鉛直軸誤差は、ティーエスの鉛直軸に対し、ティーエスの水平軸が直交しないために水平角に生じる誤差であるという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "明らかに間違っているのは二。ティーエスの器械誤差は原因となる軸の関係で区別する。鉛直軸と水平軸が直交しないのは水平軸誤差、鉛直軸が鉛直線から傾いているのが鉛直軸誤差です。視準軸誤差、水平軸誤差、偏心誤差、外心誤差は正反観測の平均で消去できるが、鉛直軸誤差は消去できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "水平軸誤差と鉛直軸誤差は、どの軸が何に対して傾くかで見分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "視準軸誤差は，望遠鏡の視準線に対し，視準軸が一致しないために観測角に生じる誤差である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "鉛直軸誤差は，TSの鉛直軸に対し，TSの水平軸が直交しないために水平角に生じる誤差である。",
+      "error_span": "鉛直軸誤差は，TSの鉛直軸に対し，TSの水平軸が直交しないために水平角に生じる誤差である。",
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "偏心誤差は，TSの鉛直軸がTSの水平目盛盤の中心を通っていないために生じる誤差である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "外心誤差は，望遠鏡の視準線がTSの鉛直軸と交わらない場合に生じる誤差である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "目盛誤差は，目盛盤の目盛間隔が均等でないために生じる誤差である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TS",
+      "meaning": "トータルステーションの略号",
+      "reading": "ティーエス"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

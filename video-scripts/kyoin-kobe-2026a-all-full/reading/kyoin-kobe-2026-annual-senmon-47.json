@@ -1,0 +1,289 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文は、月が見えた時の方角についてまとめたものである。（ア）～（ウ）にあてはまる語句の適切な組合せを選べ。\n・日の入りの頃、満月を見た。このときの月の方位は（ア）である。\n・日の出の頃、下弦の月を見た。このときの月の方位は（イ）である。\n・深夜の0時から1時頃、上弦の月を見た。このときの月の方位は（ウ）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "西／東／南"
+      },
+      {
+        "label_official": "②",
+        "text": "東／南／西"
+      },
+      {
+        "label_official": "③",
+        "text": "東／南／東"
+      },
+      {
+        "label_official": "④",
+        "text": "東／西／南"
+      },
+      {
+        "label_official": "⑤",
+        "text": "西／南／東"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "空欄アから空欄ウにあてはまる語句の適切な組合せを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。月が見える方角。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文は、月が見えた時の方角についてまとめたものである。空欄アから空欄ウにあてはまる語句の適切な組合せを選べ。日の入りの頃、満月を見た。このときの月の方位は空欄アである。日の出の頃、下弦の月を見た。このときの月の方位は空欄イである。深夜の〇時から一時頃、上弦の月を見た。このときの月の方位は空欄ウである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。西、東、南。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。東、南、西。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。東、南、東。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。東、西、南。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。西、南、東。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄アから空欄ウにあてはまる語句の適切な組合せを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は二番。東、南、西です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "満月は太陽の反対方向にあるため日没時には東から昇る。日の出ごろ下弦の月は南にあり、深夜の上弦の月は西へ沈む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "日の入りごろには満月は東から昇る。日の出の下弦は南、深夜に沈む上弦は西に見える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "満月の東と下弦の南は合っているが、上弦の月は深夜に西へ沈む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "下弦の南は合うが、日没時に昇る満月は東に、深夜に沈む上弦の月は西に見える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "14",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "日の出ごろ下弦の月は南にあり、深夜の上弦の月は西へ沈む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "西／東／南",
+      "error_span": "西／東／南",
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "東／南／西",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "東／南／東",
+      "error_span": "東／南／東",
+      "reason_mode": "brief",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "東／西／南",
+      "error_span": "東／西／南",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "西／南／東",
+      "error_span": "西／南／東",
+      "reason_mode": "brief",
+      "covered_by": "13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ア）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "（ウ）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "（イ）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

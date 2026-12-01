@@ -1,0 +1,321 @@
+{
+  "question_id": "hoshasen-1-2026-hourei-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_1seitou.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "次の標識のうち、放射性同位元素等規制法上定められているものの組合せはどれか。ただし、この場合、放射能標識は産業標準化法の日本産業規格によるものとし、その大きさは放射性同位元素等規制法上で定めるものとする。\nA 排気設備／放射能標識／許可なくして立入りを禁ず\nB 排水設備／放射能標識／許可なくして立入りを禁ず\nC 排気設備／放射能標識／許可なくして触れることを禁ず\nD 排水設備／放射能標識／許可なくして触れることを禁ず",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放射性同位元素等規制法上定められている標識の組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。放射能標識。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "四つの設備標識の図です。どの標識にも共通の放射能標識が中央にあり、その上が設備名、その下が禁止事項です。エーからディーの順に文言を読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の標識のうち、放射性同位元素等規制法上定められているものの組合せはどれか。ただし、この場合、放射能標識は産業標準化法の日本産業規格によるものとし、その大きさは放射性同位元素等規制法上で定めるものとする。記述エー。排気設備。中央は放射能標識。下の文言は、許可なくして立入りを禁ず。記述ビー。排水設備。中央は放射能標識。下の文言は、許可なくして立入りを禁ず。記述シー。排気設備。中央は放射能標識。下の文言は、許可なくして触れることを禁ず。記述ディー。排水設備。中央は放射能標識。下の文言は、許可なくして触れることを禁ず。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。エー、ビー、シーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。エー、ビー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。エー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。ビー、シー、ディーの組合せのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。エー、ビー、シー、ディーのすべて。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性同位元素等規制法上定められている標識の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。ビー、シー、ディーの組合せのみです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "所定の標識では、排水設備には立入りを禁ずる表示があり、排気設備と排水設備のいずれにも接触を禁ずる表示があります。エーのように、排気設備に立入りを禁ずる文言を組み合わせた標識は、ここでは該当しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "設備の種類と、立入り禁止か接触禁止かを照合します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": "ABCのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ABDのみ",
+      "error_span": "ABDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": "ACDのみ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "BCDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ABCDすべて",
+      "error_span": "ABCDすべて",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "ABC",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシー"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "ABD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーディー"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "ACD",
+      "meaning": "英字の記号または略号",
+      "reading": "エーシーディー"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "BCD",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーシーディー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "ABCD",
+      "meaning": "英字の記号または略号",
+      "reading": "エービーシーディー"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験の法令基準日における設問の規定。",
+      "source": "https://laws.e-gov.go.jp/law/332AC0000000167"
+    },
+    {
+      "claim": "使用、施設、測定、届出などの規則の細目。",
+      "source": "https://laws.e-gov.go.jp/law/335M50000002056"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の表は、それぞれの気温に対する飽和水蒸気量を示したものである。この表をもとに、（ア）～（イ）にあてはまる数値の適切な組合せを選べ。\n\n気温30℃で、湿度が70.0％の空気1m³を25℃まで冷やした。この冷やした空気の湿度は約（ア）％である。さらに、この空気を10℃まで冷やすと含みきれない水蒸気が水滴となって出てきた。このとき、出てきた水滴の質量は約（イ）gである。",
+    "conditions": [
+      "| 気温（℃） | −5 | 0 | 5 | 10 | 15 | 20 | 25 | 30 | 35 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 飽和水蒸気量（g/m³） | 3.4 | 4.8 | 6.8 | 9.4 | 12.8 | 17.3 | 23.1 | 30.4 | 39.6 |"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "73／9.4"
+      },
+      {
+        "label_official": "②",
+        "text": "73／13.7"
+      },
+      {
+        "label_official": "③",
+        "text": "92／9.4"
+      },
+      {
+        "label_official": "④",
+        "text": "92／11.9"
+      },
+      {
+        "label_official": "⑤",
+        "text": "92／21.0"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "空気を冷やしたときの湿度と水滴の質量の適切な組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。水蒸気量と湿度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読み上げる表は、それぞれの気温に対する飽和水蒸気量を示したものである。この表をもとに、空欄アから空欄イにあてはまる数値の適切な組合せを選べ。気温三十度で、湿度が七十点〇パーセントの空気一立方メートルを二十五度まで冷やした。この冷やした空気の湿度は約空欄アパーセントである。さらに、この空気を十度まで冷やすと含みきれない水蒸気が水滴となって出てきた。このとき、出てきた水滴の質量は約空欄イジーである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "気温と飽和水蒸気量を読みます。単位は、気温が摂氏の度、水蒸気量は一立方メートル当たりのグラムです。マイナス五度で三点四、〇度で四点八、五度で六点八、十度で九点四、十五度で十二点八、二十度で十七点三、二十五度で二十三点一、三十度で三十点四、三十五度で三十九点六です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。七十三、九点四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。七十三、十三点七。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。九十二、九点四。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。九十二、十一点九。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。九十二、二十一点〇。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気を冷やしたときの湿度と水滴の質量の適切な組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。九十二、十一点九です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "初めの水蒸気は、三十度の飽和水蒸気量三十点四に〇点七を掛けて二十一点二八グラムです。二十五度での湿度は、二十一点二八を二十三点一で割り百を掛けて約九十二パーセントです。十度では九点四グラムしか含めないので、差の約十一点九グラムが水滴になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "12",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "冷やした空気が含みきれなくなった水蒸気が、水滴になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "73／9.4",
+      "error_span": "73／9.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "73／13.7",
+      "error_span": "73／13.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "92／9.4",
+      "error_span": "92／9.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "92／11.9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "92／21.0",
+      "error_span": "92／21.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ア）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "（イ）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "℃",
+      "meaning": "測定値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算子、量または記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "m³",
+      "meaning": "測定値の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字の記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

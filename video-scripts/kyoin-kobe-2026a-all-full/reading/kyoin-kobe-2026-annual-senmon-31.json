@@ -1,0 +1,251 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "Aさんは3日ごと、Bさんは4日ごと、Cさんは6日ごとに同じ図書館に通っている。6月15日（月曜日）に3人全員が同じ図書館に行ったとき、次に3人全員が同じ日に、かつ、月曜日に同じ図書館に行く日を選べ。\n注：3日ごとに行くとは、例えば、6月15日の次に行く日が6月18日であることを意味する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "7月20日"
+      },
+      {
+        "label_official": "②",
+        "text": "8月2日"
+      },
+      {
+        "label_official": "③",
+        "text": "9月7日"
+      },
+      {
+        "label_official": "④",
+        "text": "10月25日"
+      },
+      {
+        "label_official": "⑤",
+        "text": "11月30日"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "三人が次にそろって月曜日に図書館へ行く日を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。図書館に行く間隔。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは三日ごと、ビーさんは四日ごと、シーさんは六日ごとに同じ図書館に通っている。六月十五日、月曜日、に三人全員が同じ図書館に行ったとき、次に三人全員が同じ日に、かつ、月曜日に同じ図書館に行く日を選べ。注、三日ごとに行くとは、例えば、六月十五日の次に行く日が六月十八日であることを意味する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。七月二十日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。八月二日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。九月七日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。十月二十五日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。十一月三十日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三人が次にそろって月曜日に図書館へ行く日を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は三番。九月七日です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "三日、四日、六日の最小公倍数は十二日です。さらに月曜日になるには、七日の倍数である必要があります。十二と七の最小公倍数は八十四日で、六月十五日の八十四日後は九月七日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "十二と七の最小公倍数は八十四日で、六月十五日の八十四日後は九月七日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "7月20日",
+      "error_span": "7月20日",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "8月2日",
+      "error_span": "8月2日",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "9月7日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "10月25日",
+      "error_span": "10月25日",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "11月30日",
+      "error_span": "11月30日",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

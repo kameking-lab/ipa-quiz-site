@@ -1,0 +1,252 @@
+{
+  "question_id": "hoshasen-2-2026-seibutsu-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_2_butsurikagakuseibutsu.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_2seitou.pdf"
+  },
+  "original": {
+    "prompt": "γ線のヒトの全身急性被ばくによる死亡を引き起こすとされる線量が低い順に並んでいるものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腸死（腸管死）＜中枢神経死＜骨髄死"
+      },
+      {
+        "label_official": "2",
+        "text": "腸死（腸管死）＜骨髄死＜中枢神経死"
+      },
+      {
+        "label_official": "3",
+        "text": "骨髄死＜中枢神経死＜腸死（腸管死）"
+      },
+      {
+        "label_official": "4",
+        "text": "骨髄死＜腸死（腸管死）＜中枢神経死"
+      },
+      {
+        "label_official": "5",
+        "text": "中枢神経死＜腸死（腸管死）＜骨髄死"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "全身の急性被ばくで死亡を引き起こす線量が低い順に並ぶものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。全身急性被ばくの影響。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガンマ線のヒトの全身急性被ばくによる死亡を引き起こすとされる線量が低い順に並んでいるものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。腸死（腸管死）、次に中枢神経死、次に骨髄死。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。腸死（腸管死）、次に骨髄死、次に中枢神経死。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。骨髄死、次に中枢神経死、次に腸死（腸管死）。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。骨髄死、次に腸死（腸管死）、次に中枢神経死。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。中枢神経死、次に腸死（腸管死）、次に骨髄死。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全身の急性被ばくで死亡を引き起こす線量が低い順に並ぶものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。骨髄死、次に腸死（腸管死）、次に中枢神経死です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "全身急性被ばくによる代表的な致死障害では、骨髄に障害が起こる範囲から、より高い側での腸管、中枢神経の障害へと順に分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "障害が主に現れる組織の違いを、線量の低い側から押さえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腸死（腸管死）＜中枢神経死＜骨髄死",
+      "error_span": "腸死（腸管死）＜中枢神経死＜骨髄死",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "腸死（腸管死）＜骨髄死＜中枢神経死",
+      "error_span": "腸死（腸管死）＜骨髄死＜中枢神経死",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "骨髄死＜中枢神経死＜腸死（腸管死）",
+      "error_span": "骨髄死＜中枢神経死＜腸死（腸管死）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "骨髄死＜腸死（腸管死）＜中枢神経死",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "中枢神経死＜腸死（腸管死）＜骨髄死",
+      "error_span": "中枢神経死＜腸死（腸管死）＜骨髄死",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "γ",
+      "meaning": "演算子、量または記号",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "＜",
+      "meaning": "小なりの順序関係",
+      "reading": "より低い"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説中の用語、数値または測定法。",
+      "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_09-02-04-08.html"
+    }
+  ]
+}

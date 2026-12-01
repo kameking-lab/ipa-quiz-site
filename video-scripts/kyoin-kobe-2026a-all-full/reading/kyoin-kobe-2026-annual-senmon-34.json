@@ -1,0 +1,345 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "図のような直方体ABCD-EFGHがあり、AB＝3cm、AD＝6cm、AE＝5cmである。辺BF上のP、辺CG上のQをとり、折れ線APQHの長さ AP＋PQ＋QH が最小となるとき、PQの長さとして適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "√70/2 cm"
+      },
+      {
+        "label_official": "②",
+        "text": "13/2 cm"
+      },
+      {
+        "label_official": "③",
+        "text": "7√2 cm"
+      },
+      {
+        "label_official": "④",
+        "text": "10 cm"
+      },
+      {
+        "label_official": "⑤",
+        "text": "13 cm"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "折れ線が最短のときの線分ピーキューの長さとして、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。直方体上の線分の長さ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "直方体の上面はエービーシーディー、下面はイーエフジーエイチです。エーから、縦の辺ビーエフ上のピー、縦の辺シージー上のキューを通り、エイチに至る折れ線があります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した直方体上面エービーシーディー、下面イーエフジーエイチがあり、エービーイコール三センチメートル、エーディーイコール六センチメートル、エーイーイコール五センチメートルである。辺ビーエフ上のピー、辺シージー上のキューをとり、折れ線エーピーキューエイチの長さ エーピーとピーキューとキューエイチの長さの和 が最小となるとき、ピーキューの長さとして適切なものを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。ルート二分の七十センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。二分の十三センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。七ルート二センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。十センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "9",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。十三センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "折れ線が最短のときの線分ピーキューの長さとして、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は二番。二分の十三センチメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "側面を広げると、最短の経路は全体で十三センチメートルの直線です。全体の横の長さ十二センチメートルのうち、ピーとキューの間の横の長さは六センチメートルです。全体の半分なので、ピーキューの長さも十三の半分、二分の十三センチメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "展開図上で横の長さが半分なら、同じ傾きの線分の長さも半分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "√70/2 cm",
+      "error_span": "√70/2 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "13/2 cm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "7√2 cm",
+      "error_span": "7√2 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "10 cm",
+      "error_span": "10 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "13 cm",
+      "error_span": "13 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABCD-EFGH",
+      "meaning": "直方体の頂点名",
+      "reading": "上面エービーシーディー、下面イーエフジーエイチ"
+    },
+    {
+      "literal": "AP＋PQ＋QH",
+      "meaning": "折れ線の全長",
+      "reading": "エーピーとピーキューとキューエイチの長さの和"
+    },
+    {
+      "literal": "cm",
+      "meaning": "測定値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "AB",
+      "meaning": "英字の記号または略号",
+      "reading": "エービー"
+    },
+    {
+      "literal": "AD",
+      "meaning": "英字の記号または略号",
+      "reading": "エーディー"
+    },
+    {
+      "literal": "AE",
+      "meaning": "英字の記号または略号",
+      "reading": "エーイー"
+    },
+    {
+      "literal": "BF",
+      "meaning": "英字の記号または略号",
+      "reading": "ビーエフ"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の記号または略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "CG",
+      "meaning": "英字の記号または略号",
+      "reading": "シージー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の記号または略号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "APQH",
+      "meaning": "英字の記号または略号",
+      "reading": "エーピーキューエイチ"
+    },
+    {
+      "literal": "PQ",
+      "meaning": "英字の記号または略号",
+      "reading": "ピーキュー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算子、量または記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "70/2",
+      "meaning": "分数",
+      "reading": "二分の七十"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "13/2",
+      "meaning": "分数",
+      "reading": "二分の十三"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}

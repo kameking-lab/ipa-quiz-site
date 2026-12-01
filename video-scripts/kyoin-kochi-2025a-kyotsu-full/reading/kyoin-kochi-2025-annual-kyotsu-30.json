@@ -1,0 +1,262 @@
+{
+  "question_id": "kyoin-kochi-2025-annual-kyotsu-30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kochi.lg.jp/doc/2019112600143/file_contents/file_2025112631592_1.pdf",
+    "answer_url": "https://www.pref.kochi.lg.jp/doc/2019112600143/file_contents/file_2025112631592_2.pdf"
+  },
+  "original": {
+    "prompt": "気象庁の「南海トラフ地震臨時情報」について、キーワードと発表条件の組合せを選びなさい。\n①：想定震源域内のプレート境界でモーメントマグニチュード③の地震が発生したと評価。\n②：監視領域内でモーメントマグニチュード④の地震が発生したと評価（①を除く）、又は想定震源域内のプレート境界面で通常と異なるゆっくりすべりが発生したと評価。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.0以上"
+      },
+      {
+        "label_official": "2",
+        "text": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.5以上"
+      },
+      {
+        "label_official": "3",
+        "text": "①巨大地震注意、②巨大地震警戒、③7.5以上、④7.0以上"
+      },
+      {
+        "label_official": "4",
+        "text": "①巨大地震注意、②巨大地震警戒、③8.0以上、④7.5以上"
+      },
+      {
+        "label_official": "5",
+        "text": "①巨大地震警戒、②巨大地震注意、③7.5以上、④7.0以上"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "南海トラフ地震臨時情報のキーワードと発表条件の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。南海トラフ地震臨時情報。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象庁の南海トラフ地震臨時情報について、キーワードと発表条件の組合せを選びなさい。空欄一。想定震源域内のプレート境界でモーメントマグニチュード空欄三の地震が発生したと評価。空欄二。監視領域内でモーメントマグニチュード空欄四の地震が発生したと評価、空欄一の場合を除く、または想定震源域内のプレート境界面で通常と異なるゆっくりすべりが発生したと評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。空欄一、巨大地震警戒、空欄二、巨大地震注意、空欄三、八点〇以上、空欄四、七点〇以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。空欄一、巨大地震警戒、空欄二、巨大地震注意、空欄三、八点〇以上、空欄四、七点五以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。空欄一、巨大地震注意、空欄二、巨大地震警戒、空欄三、七点五以上、空欄四、七点〇以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。空欄一、巨大地震注意、空欄二、巨大地震警戒、空欄三、八点〇以上、空欄四、七点五以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。空欄一、巨大地震警戒、空欄二、巨大地震注意、空欄三、七点五以上、空欄四、七点〇以上。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "南海トラフ地震臨時情報のキーワードと発表条件の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。空欄一、巨大地震警戒、空欄二、巨大地震注意、空欄三、八点〇以上、空欄四、七点〇以上です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "巨大地震警戒は、想定震源域のプレート境界でモーメントマグニチュード八点〇以上の地震が起きたと評価した場合です。巨大地震注意は、これに当たる場合を除き、監視領域で七点〇以上の地震が起きたと評価した場合、または通常と異なるゆっくりすべりが起きたと評価した場合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "警戒と注意では、評価する地震の範囲と規模が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.0以上",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.5以上",
+      "error_span": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.5以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①巨大地震注意、②巨大地震警戒、③7.5以上、④7.0以上",
+      "error_span": "①巨大地震注意、②巨大地震警戒、③7.5以上、④7.0以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①巨大地震注意、②巨大地震警戒、③8.0以上、④7.5以上",
+      "error_span": "①巨大地震注意、②巨大地震警戒、③8.0以上、④7.5以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①巨大地震警戒、②巨大地震注意、③7.5以上、④7.0以上",
+      "error_span": "①巨大地震警戒、②巨大地震注意、③7.5以上、④7.0以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号の記号",
+      "reading": "一"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号の記号",
+      "reading": "三"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号の記号",
+      "reading": "二"
+    },
+    {
+      "literal": "④",
+      "meaning": "番号の記号",
+      "reading": "四"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いた指導要領、計画、指針または統計。",
+      "source": "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/info_criterion.html"
+    }
+  ]
+}

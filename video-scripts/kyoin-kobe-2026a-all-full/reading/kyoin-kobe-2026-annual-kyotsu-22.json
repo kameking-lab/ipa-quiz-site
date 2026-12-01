@@ -1,0 +1,207 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-kyotsu-22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/01_kyoushoku.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/01kyoshoku_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文のうち、敬語の使い方として適切なものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "お茶を熱いうちにいただいてください。"
+      },
+      {
+        "label_official": "②",
+        "text": "父が先生によろしくとおっしゃっていました。"
+      },
+      {
+        "label_official": "③",
+        "text": "こちらの写真を拝見してください。"
+      },
+      {
+        "label_official": "④",
+        "text": "高校の先生から学校のお話をうかがって、良い学校だと思いました。"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "次の文のうち、敬語の使い方として適切なものを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。敬語の使い方。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文のうち、敬語の使い方として適切なものを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。お茶を熱いうちにいただいてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。父が先生によろしくとおっしゃっていました。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。こちらの写真を拝見してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。高校の先生から学校のお話をうかがって、良い学校だと思いました。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の文のうち、敬語の使い方として適切なものを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "8",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。高校の先生から学校のお話をうかがって、良い学校だと思いましたという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "9",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "自分が見ることをへりくだって言うときは、拝見するを使います。相手に見るよう勧めるなら、見ることを尊敬語で表現します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "10",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "相手に見るよう勧めるなら、見ることを尊敬語で表現します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "お茶を熱いうちにいただいてください。",
+      "error_span": "お茶を熱いうちにいただいてください。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "父が先生によろしくとおっしゃっていました。",
+      "error_span": "父が先生によろしくとおっしゃっていました。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "こちらの写真を拝見してください。",
+      "error_span": "こちらの写真を拝見してください。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "高校の先生から学校のお話をうかがって、良い学校だと思いました。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    }
+  ]
+}

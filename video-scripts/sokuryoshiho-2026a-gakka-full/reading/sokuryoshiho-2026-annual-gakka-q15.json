@@ -1,0 +1,247 @@
+{
+  "question_id": "sokuryoshiho-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278974.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278975.pdf",
+    "law_reference_date": "2026-05-17"
+  },
+  "original": {
+    "prompt": "次の 1 ～ 5 の文は，公共測量における地形測量のうち，等高線による地形の表現方法について述べたものである。明らかに間違っているものはどれか。次の 1 ～ 5 の中から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1本の等高線は，途中で2本以上に分岐することはない。"
+      },
+      {
+        "label_official": "2",
+        "text": "傾斜の急な箇所は，傾斜の緩やかな箇所に比べて，地形図上における等高線の間隔が相対的に狭くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "閉合する等高線の内部には必ず山頂がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "補助曲線は，主曲線だけでは適切に表せない緩やかな地形などを表現するために用いられる。"
+      },
+      {
+        "label_official": "5",
+        "text": "計曲線とは，0 mの主曲線及びこれより起算して5本目ごとの主曲線をいう。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "等高線による地形の表現で、明らかに間違っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。等高線による地形表現。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の 一 から 五 の文は、公共測量における地形測量のうち、等高線による地形の表現方法について述べたものである。明らかに間違っているものはどれか。次の 一 から 五 の中から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。一本の等高線は、途中で二本以上に分岐することはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。傾斜の急な箇所は、傾斜の緩やかな箇所に比べて、地形図上における等高線の間隔が相対的に狭くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。閉合する等高線の内部には必ず山頂がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。補助曲線は、主曲線だけでは適切に表せない緩やかな地形などを表現するために用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。計曲線とは、〇メートルの主曲線及びこれより起算して五本目ごとの主曲線をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等高線による地形の表現で、明らかに間違っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。閉合する等高線の内部には必ず山頂があるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "明らかに間違っているのは三。閉合する等高線は山頂だけでなく凹地、すり鉢状の窪地、を囲む場合もある。等高線は同一標高を結ぶ閉曲線で分岐せず、間隔が狭いほど急傾斜を表します。計曲線は〇メートルから数えて五本目ごとの主曲線、補助曲線は主曲線で表せない緩やかな地形を表すために用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "閉じた等高線は、山頂だけでなくくぼ地を囲む場合もあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1本の等高線は，途中で2本以上に分岐することはない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "傾斜の急な箇所は，傾斜の緩やかな箇所に比べて，地形図上における等高線の間隔が相対的に狭くなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "閉合する等高線の内部には必ず山頂がある。",
+      "error_span": "閉合する等高線の内部には必ず山頂がある。",
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "補助曲線は，主曲線だけでは適切に表せない緩やかな地形などを表現するために用いられる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "計曲線とは，0 mの主曲線及びこれより起算して5本目ごとの主曲線をいう。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "m",
+      "meaning": "測定値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}
