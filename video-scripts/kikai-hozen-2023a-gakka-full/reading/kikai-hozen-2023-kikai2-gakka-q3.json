@@ -1,0 +1,192 @@
+{
+  "question_id": "kikai-hozen-2023-kikai2-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf",
+    "attribution": "出典：JIPM 機械保全技能検定 2023年度 第2回 2級 機械系保全作業 学科 No.3。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "三相誘導電動機のスターデルタ始動では、始動トルクは直入れ始動時の1/3となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（〇）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。電動機。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三相誘導電動機のスターデルタ始動では、始動トルクは直入れ始動時の1割る3となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「三相誘導電動機のスターデルタ始動では、始動トルクは直入れ始動時の1割る3となる」としていました。条件の値は、スター時の巻線電圧1割るルート3、直入れ時を1です。始動トルクは、回り始めに軸を回す力の働きです。スター結線では、コイルにかかる電圧が直入れのルート3分の1です。トルクは電圧の2乗に比例するので、ルート3分の1を2乗した3分の1になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "トルクは電圧の2乗に比例するので、ルート3分の1を2乗した3分の1になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "三相誘導電動機のスターデルタ始動では、始動トルクは直入れ始動時の1/3となる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "三相誘導電動機のスターデルタ始動では、始動トルクは直入れ始動時の1/3となる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "除算・比・組合せ",
+      "reading": "割る"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "ルート"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電動機",
+      "rows": [
+        [
+          "巻線電圧",
+          "直入れ時の1/√3"
+        ],
+        [
+          "始動トルク比",
+          "(1/√3)² ＝ 1/3"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "スター時の巻線電圧1/√3",
+        "直入れ時を1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf"
+    },
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.mitsubishielectric.co.jp/fa/ssl/learn/el/eln/course/fa_0236/cha_3/03010002.html"
+    }
+  ]
+}

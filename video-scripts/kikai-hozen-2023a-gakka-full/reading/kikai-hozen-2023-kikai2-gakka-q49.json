@@ -1,0 +1,303 @@
+{
+  "question_id": "kikai-hozen-2023-kikai2-gakka-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf",
+    "attribution": "出典：JIPM 機械保全技能検定 2023年度 第2回 2級 機械系保全作業 学科 No.49。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "下図はキリ穴の加工位置を示した図面である。図中の（　　）内に当てはまる数値として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1,300"
+      },
+      {
+        "label_official": "イ",
+        "text": "1,380"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1,460"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,540"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "機械系保全法について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。機械系保全法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の内容はキリ穴の加工位置を示した図面である。図中の空欄内に当てはまる数値として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "16個の直径18のキリ穴を等間隔で配置した板。隣り合う穴中心間は80、両端面から最寄りの穴中心までは各50で、板の全長が空欄。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1300。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1380。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1460。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1540。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "機械系保全法について、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。1300です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは「1300」でした。条件の値は、16個、直径18ミリメートル、穴の間隔80ミリメートル、端から50ミリメートルずつです。16個の穴の間には、15区間あります。1区間80ミリメートルなので、最初の穴から最後の穴までは1200ミリメートルです。両端に50ミリメートルずつ足して、板の全長は1300ミリメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは「1380」でした。1380は50足す80掛ける16足す50で求めた値だが、16個の穴の間にある区間は15個です。穴の個数と区間数を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは「1460」でした。図の全長は、両端の50ずつと、15区間の80を合計する。1460は図の穴数と間隔から求められる長さではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは「1540」でした。穴を16個並べるために必要な穴間は15区間です。80を余分に加算せず、50足す80掛ける15足す50で求めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "両端に50ミリメートルずつ足して、板の全長は1300ミリメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1,300",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1,380",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1,460",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,540",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen/2023-q49.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "機械系保全法",
+      "rows": [
+        [
+          "穴の間の区間",
+          "16 − 1 ＝ 15"
+        ],
+        [
+          "穴の間の長さ",
+          "80 × 15 ＝ 1,200 mm"
+        ],
+        [
+          "板の長さ",
+          "50 ＋ 1,200 ＋ 50 ＝ 1,300 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "16個",
+        "直径18 mm",
+        "穴の間隔80 mm",
+        "端から50 mmずつ"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の法令上の判断",
+      "source": "https://www.kikaihozenshi.jp/pdf/2023/2023_2kyu_kikai_kaitou.pdf"
+    }
+  ]
+}
