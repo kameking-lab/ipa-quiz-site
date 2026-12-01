@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ハです。",
+      "say": "正解は2番。輸入検査の基準に合うと認められてから動かせるという、ハだけが正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ハ。正しい。輸入検査を受ける場合は、高圧ガスと容器の基準適合が認められた後に移動する。検査を受けただけでは足りない。記述イ。誤り。新しい販売所の設置は事業開始後の軽微変更届では扱わない。法第20条の4に基づく事前の届出が必要です。記述ロ。誤り。販売方法の変更だけでなく、販売事業の廃止についても届出が必要です。廃止時の届出を省くことはできません。",
+      "say": "ハは「ガスと容器が輸入検査の基準に適合してから移動できる」でした。適合とは、条件を満たすという意味です。検査を受けることと、合格が確認できることを分けて考えます。イの「新しい販売所は事業開始後に届ける」は、時期が違います。新設なら事前に手続をします。ロの「販売事業をやめても届けなくてよい」も誤りで、廃止も届出の対象です。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事業の開始、変更、廃止と、輸入後の移動には別々の手続きがあります。",
+      "say": "販売所の新設は開始前に届け、廃止も届け、輸入品は検査の適合確認後に動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -179,14 +179,14 @@
       "verdict": "correct",
       "judgement_span": "ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -284,6 +284,28 @@
     {
       "claim": "記述ハ。正しい。輸入検査を受ける場合は、高圧ガスと容器の基準適合が認められた後に移動する。検査を受けただけでは足りない。記述イ。誤り。新しい販売所の設置は事業開始後の軽微変更届では扱わない。法第20条の4に基づく事前の届出が必要です。記述ロ。誤り。販売方法の変更だけでなく、販売事業の廃止についても届出が必要です。廃止時の届出を省くことはできません。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400052_20251001_507M60000400065"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "手続が必要になる時点",
+      "rows": [
+        [
+          "販売所の新設",
+          "事業開始前に届出"
+        ],
+        [
+          "販売事業の廃止",
+          "廃止の届出"
+        ],
+        [
+          "輸入品の移動",
+          "基準への適合確認後"
+        ]
+      ],
+      "caption": "申請や検査の時点と、開始できる時点を区別"
     }
   ]
 }

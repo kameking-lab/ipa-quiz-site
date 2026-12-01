@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述ハ、記述ニです。",
+      "say": "正解は3番。ハの発火点の定義と、ニの同じ体積で発熱量を比べた記述が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。正しい。発火点は空気との混合物が着火源なしで発火する最低温度をいう。火を近づける引火点と区別する。記述ニ。正しい。質量基準の発熱量は両者で近いが、同温、同圧の同体積で比較するとブタンの方が発熱量が大きいです。記述イ。誤り。プロパンの爆発下限界はブタンより高い。下限界の大小関係が逆に記載されています。記述ロ。誤り。ブタンの完全燃焼には1体積当たり6点ゴ体積の酸素が必要であり、理論空気量は6点ゴをゼロ点ニイチで割った値ほぼ等しい31体積です。24体積では不足する。",
+      "say": "ハは「空気との混合物が火種なしで燃え始める最低温度」でした。これは発火点です。ニは「同じ温度と圧力で同じ体積なら、ブタンの発熱量が大きい」でした。重さ当たりの比較と区別します。イは「プロパンの爆発下限界はブタンより低い」でした。ガスの濃さがどこから燃え広がり得るかを表す下限は、プロパンの方が高いです。ロは「ブタン1体積に空気24体積」でした。必要な酸素は6点ゴ体積です。空気の酸素の割合は約ゼロ点ニイチなので、6点ゴをそれで割り、空気は約31体積です。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発火点と引火点、質量当たりと体積当たりの発熱量を区別します。",
+      "say": "燃焼の記述では、温度、ガスの濃さ、必要な空気の量を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "ハ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -345,6 +345,29 @@
     {
       "claim": "記述ハ。正しい。発火点は空気との混合物が着火源なしで発火する最低温度をいう。火を近づける引火点と区別する。記述ニ。正しい。質量基準の発熱量は両者で近いが、同温・同圧の同体積で比較するとブタンの方が発熱量が大きいです。記述イ。誤り。プロパンの爆発下限界はブタンより高い。下限界の大小関係が逆に記載されています。記述ロ。誤り。ブタンの完全燃焼には1体積当たり6.5体積の酸素が必要であり、理論空気量は6.5/0.21≒31体積です。24体積では不足する。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "ブタンの理論空気量",
+      "rows": [
+        [
+          "必要な酸素",
+          "ブタン1体積につき酸素6.5体積"
+        ],
+        [
+          "必要な空気",
+          "6.5 ÷ 0.21 ≈ 31体積"
+        ]
+      ],
+      "caption": "空気のうち酸素は約21%",
+      "pinned_numbers": [
+        "ブタン1体積",
+        "酸素6.5体積",
+        "空気中の酸素 約21%"
+      ]
     }
   ]
 }

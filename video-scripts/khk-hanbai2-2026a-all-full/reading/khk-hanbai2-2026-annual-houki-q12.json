@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ロ、記述ハです。",
+      "say": "正解は4番。ロの保安業務の記帳と、ハの緊急時の保安業務が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述ロ。正しい。委託を受けた保安機関は、販売事業者ごとに保安業務の所定事項を記帳し、定められた期間保存する。記述ハ。正しい。消費者から災害のおそれの通知と措置の要求を受けたときには、速やかに緊急時対応の保安業務を行う。記述イ。誤り。複数都道府県に販売所を置く場合の登録先は、管轄区域に応じた産業保安監督部長又は経済産業大臣であり、各知事へ別々に登録する方式ではありません。",
+      "say": "ロは「委託を受けた保安機関は販売事業者ごとに帳簿を備える」でした。委託とは、仕事を別の機関に任せることです。相手ごとに実施記録を残します。ハは「災害のおそれを知らせ、対応を求められたら速やかに措置を取る」でした。自ら保安業務をする販売事業者が緊急時の対応をします。イの「2つの都道府県の知事にそれぞれ登録」は誤りです。販売所を置く区域に応じて、産業保安監督部長か経済産業大臣が登録先になります。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "販売所が複数の都道府県にあるときは、所管区域に応じて登録先を確認します。",
+      "say": "帳簿は委託元ごとに整理し、複数の都道府県にまたがる販売所の登録は管轄で判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,14 +195,14 @@
       "verdict": "correct",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }

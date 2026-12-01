@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ロ、記述ハです。",
+      "say": "正解は4番。ロの耐圧試験の刻印と、ハの質量を求める式が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述ロ。正しい。ティーピーは耐圧試験の圧力で、その単位はメガパスカルです。刻印に付すエムはこの圧力の単位を示します。記述ハ。正しい。エルピーガスの充塡可能質量はジーはブイをシーで割った値に等しいで求めます。内容積ブイはエル、質量ジーはキログラムで、シーは容器保安規則の定数です。記述イ。誤り。ティーダブリューは最大充塡質量を意味しない。容器の質量に附属品等の質量を加えた質量に用いられる記号と混同している。",
+      "say": "ロは「耐圧試験の圧力をティーピーで示し、エムも刻む」でした。耐圧試験では容器が圧力に耐えられるかを調べます。ハは「質量ジーは内容積ブイを定数シーで割る」でした。内容積は容器の中の広さをリットルで表します。イの「ティーダブリューは最大充塡質量」は別の量を指しています。ティーダブリューは容器本体や附属品などの質量を表す記号です。",
       "transform_codes": [
         "formula",
         "label",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "容器の質量と、耐圧試験の圧力は、刻印で別々に示されます。",
+      "say": "耐圧試験の圧力、容器など自体の質量、入れられるガスの質量を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -198,14 +198,14 @@
       "verdict": "correct",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -362,6 +362,28 @@
     {
       "claim": "記述ロ。正しい。TPは耐圧試験の圧力で、その単位はMPaです。刻印に付すMはこの圧力の単位を示します。記述ハ。正しい。LPガスの充塡可能質量はG=V/Cで求めます。内容積VはL、質量Gはkgで、Cは容器保安規則の定数です。記述イ。誤り。TWは最大充塡質量を意味しない。容器の質量に附属品等の質量を加えた質量に用いられる記号と混同している。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400052_20251001_507M60000400065"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "容器の記号と式",
+      "rows": [
+        [
+          "TPとM",
+          "耐圧試験の圧力と単位の表示"
+        ],
+        [
+          "TW",
+          "容器本体と附属品などの質量"
+        ],
+        [
+          "G",
+          "内容積V ÷ 規則が定める定数C"
+        ]
+      ],
+      "caption": "容器本体などと、中に入れるガスを区別"
     }
   ]
 }

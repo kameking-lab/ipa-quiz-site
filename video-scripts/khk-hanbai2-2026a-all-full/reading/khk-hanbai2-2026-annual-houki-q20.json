@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述ロです。",
+      "say": "正解は1番。密閉式のふろがまの給排気を妨げない位置に端末を置くという、ロだけが正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述ロ。正しい。密閉式ふろがまの給排気端末は、障害物や外気の流れにより給排気が妨げられない位置にする。記述イ。誤り。自然排気式ふろがまの排気筒は、排気部接続部より有効断面積を小さくしてはなりません。排気を妨げる縮小は認められない。記述ハ。誤り。生活用の燃焼器入口で保つ圧力は2点ゼロから3点サンキロパスカルです。3点ゴキロパスカルは調整器の閉そく圧力の上限と混同している。",
+      "say": "ロは「給排気の端末を障害物や外気の流れで妨げられない所に置く」でした。給排気とは燃焼用の空気を入れ、燃えた後のガスを出すことです。イの「自然排気式の排気筒を接続部より狭くできる」は誤りです。通り道が狭いと排気が妨げられます。ハの「生活用燃焼器の入口で上限3点ゴキロパスカル」は、調整器の閉そく圧力との混同です。燃焼器入口の範囲は2点ゼロから3点サンキロパスカルです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "燃焼器の給排気を妨げない設置と、入口圧力の管理を確認します。",
+      "say": "ふろがまは給排気を妨げないようにし、燃焼器の入口圧力は調整器の上限値と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,14 +173,14 @@
       "verdict": "correct",
       "judgement_span": "ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -316,6 +316,28 @@
     {
       "claim": "記述ロ。正しい。密閉式ふろがまの給排気端末は、障害物や外気の流れにより給排気が妨げられない位置にする。記述イ。誤り。自然排気式ふろがまの排気筒は、排気部接続部より有効断面積を小さくしてはなりません。排気を妨げる縮小は認められない。記述ハ。誤り。生活用の燃焼器入口で保つ圧力は2.0〜3.3 kPaです。3.5 kPaは調整器の閉そく圧力の上限と混同している。",
       "source": "https://laws.e-gov.go.jp/law/409M50000400011_20251225_507M60000400006"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "燃焼器の給排気と入口圧力",
+      "rows": [
+        [
+          "給排気端末",
+          "障害物などで妨げられない位置"
+        ],
+        [
+          "自然排気式の排気筒",
+          "接続部より狭くしない"
+        ],
+        [
+          "生活用燃焼器の入口",
+          "2.0〜3.3 kPa"
+        ]
+      ],
+      "caption": "測る場所と上限を取り違えない"
     }
   ]
 }

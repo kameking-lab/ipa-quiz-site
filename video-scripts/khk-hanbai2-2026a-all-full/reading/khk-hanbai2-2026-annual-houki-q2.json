@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述イ、記述ロです。",
+      "say": "正解は3番。イの帳簿の保存と、ロの車両積載容器の記述が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イ。正しい。第二種貯蔵所の異常の年月日と措置は帳簿に記載し、その記載の日から10年間保存する。記述ロ。正しい。車両に積載した容器による貯蔵は、特に認められた場合を除いて禁じられている。記述ハ。誤り。エルピーガスが漏えいしたときに滞留しないよう、通風の良い場所で貯蔵する必要があります。通風を避ける説明が誤り。",
+      "say": "イは「異常の日付と対応を書き、記載の日から10年保存する」でした。後から、どんな異常に何をしたか確認できるようにします。ロは「車に載せた容器での貯蔵は、特に定めた場合を除き禁止」でした。運ぶために積むことと、載せたまま保管することは別です。ハは「風通しのよい所で貯蔵してはならない」でした。漏れたガスがたまらないよう、通風のよい所を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貯蔵では、記録の保存と、漏えいしてもガスがたまらない措置が必要です。",
+      "say": "貯蔵では、記録の保存、車両での貯蔵制限、漏れたガスの滞留防止を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -187,14 +187,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -294,6 +294,28 @@
     {
       "claim": "記述イ。正しい。第二種貯蔵所の異常の年月日と措置は帳簿に記載し、その記載の日から10年間保存する。記述ロ。正しい。車両に積載した容器による貯蔵は、特に認められた場合を除いて禁じられている。記述ハ。誤り。LPガスが漏えいしたときに滞留しないよう、通風の良い場所で貯蔵する必要があります。通風を避ける説明が誤り。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400052_20251001_507M60000400065"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "高圧ガスの貯蔵",
+      "rows": [
+        [
+          "イ",
+          "異常の記録は記載日から10年保存"
+        ],
+        [
+          "ロ",
+          "車両に積んだままの貯蔵は原則禁止"
+        ],
+        [
+          "ハ",
+          "通風のよい場所で貯蔵"
+        ]
+      ],
+      "caption": "漏れたガスをためない"
     }
   ]
 }

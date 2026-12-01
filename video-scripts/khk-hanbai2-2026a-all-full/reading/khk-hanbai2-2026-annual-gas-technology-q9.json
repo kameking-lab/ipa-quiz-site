@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述イ、記述ニです。",
+      "say": "正解は2番。イの湯沸器への接続材料と、ニの高圧部の配管材料が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述イ。正しい。金属フレキシブルホースは、瞬間湯沸器と可とう管ガス栓の接続に用いることができます。記述ニ。正しい。圧力配管用炭素鋼鋼管エスティーピージーは、集団供給設備の高圧配管に使用される材料です。記述ロ。誤り。ポリエチレン管は耐食性があっても露出部へそのまま使えるわけではありません。使用場所に適した施工条件が必要です。記述ハ。誤り。ステンレス製フレキ管も埋設部では所定のさや管等による保護が必要です。材質だけで保護を省略できません。",
+      "say": "イは「瞬間湯沸器とガス栓を金属フレキシブルホースでつなぐ」でした。フレキシブルとは曲げられるという意味です。ニは「集団供給設備の高圧部に圧力配管用の炭素鋼鋼管を使う」でした。高圧で使うための鋼管です。ロの「ポリエチレン管は屋外に露出してもそのままでよい」は誤りで、腐食に強いことと露出できることは別です。ハは「ステンレスのフレキ管なら地中でさや管が不要」でした。さや管は配管を外から守る管で、材質だけでは保護を省けません。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管の材質だけでなく、露出か埋設かも施工方法を決める条件です。",
+      "say": "管の材質だけで判断せず、かかる圧力と管を通す場所を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -179,14 +179,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -317,6 +317,28 @@
     {
       "claim": "記述イ。正しい。金属フレキシブルホースは、瞬間湯沸器と可とう管ガス栓の接続に用いることができます。記述ニ。正しい。圧力配管用炭素鋼鋼管STPGは、集団供給設備の高圧配管に使用される材料です。記述ロ。誤り。ポリエチレン管は耐食性があっても露出部へそのまま使えるわけではありません。使用場所に適した施工条件が必要です。記述ハ。誤り。ステンレス製フレキ管も埋設部では所定のさや管等による保護が必要です。材質だけで保護を省略できません。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "配管材料と使う場所",
+      "rows": [
+        [
+          "湯沸器の接続",
+          "金属フレキシブルホース"
+        ],
+        [
+          "集団供給設備の高圧部",
+          "圧力配管用炭素鋼鋼管"
+        ],
+        [
+          "埋設部のフレキ管",
+          "所定の保護が必要"
+        ]
+      ],
+      "caption": "材質の長所だけで保護を省かない"
     }
   ]
 }

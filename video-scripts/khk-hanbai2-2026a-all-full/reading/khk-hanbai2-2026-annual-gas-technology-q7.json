@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述イ、記述ロです。",
+      "say": "正解は1番。イの調整器の出口圧力と、ロの圧力上昇に備える安全装置が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。正しい。入口圧力と通過量が調整器の使用範囲内なら、消費量の変化に対して出口圧力をほぼ一定に保つ。記述ロ。正しい。低圧側の異常な圧力上昇時にガスを一部放出して圧力を抑える安全装置が内蔵されています。記述ハ。誤り。切替え後は予備側だけが供給する構造とは限らず、使用側に残るガスも供給される。使用側容器が空になったとは判断できません。記述ニ。誤り。最大閉そく圧力は安全装置の吹始め圧力の下限より低く設定する。通常の閉そくで安全装置が作動しないようにする。",
+      "say": "イは「入口圧力と通過量が使用範囲内なら出口圧力をほぼ一定に保つ」でした。これが圧力調整器の役目です。ロの「低圧側で異常に圧力が上がると安全装置がガスを放出する」は、圧力の上がりすぎを抑えるためです。ハの「切替後は予備側だけが供給する」は誤りです。使用側にもガスが残り、供給に加わることがあります。ニは「最大閉そく圧力は安全装置の作動開始圧力の下限より高い」でした。通常の閉そくで安全装置が働かないよう、最大閉そく圧力を作動開始圧力の下限より低くします。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の圧力調整と、異常時の圧力上昇を抑える機能は役割が異なります。",
+      "say": "圧力調整器がふだん働く範囲と、安全装置が働き始める圧力を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,14 +171,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -312,6 +312,24 @@
     {
       "claim": "記述イ。正しい。入口圧力と通過量が調整器の使用範囲内なら、消費量の変化に対して出口圧力をほぼ一定に保つ。記述ロ。正しい。低圧側の異常な圧力上昇時にガスを一部放出して圧力を抑える安全装置が内蔵されています。記述ハ。誤り。切替え後は予備側だけが供給する構造とは限らず、使用側に残るガスも供給される。使用側容器が空になったとは判断できません。記述ニ。誤り。最大閉そく圧力は安全装置の吹始め圧力の下限より低く設定する。通常の閉そくで安全装置が作動しないようにする。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "圧力調整器の通常時と異常時",
+      "rows": [
+        [
+          "通常",
+          "出口圧力をほぼ一定に保つ"
+        ],
+        [
+          "異常な圧力上昇",
+          "安全装置が作動"
+        ]
+      ],
+      "caption": "通常の閉そくで安全装置が働かないようにする"
     }
   ]
 }

@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述ハ、記述ニです。",
+      "say": "正解は3番。ハのプロパンの蒸気圧と、ニの液状プロパンの体積の記述が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。正しい。同じ20度では、プロパンの飽和蒸気圧はブタンより高い。低温でも気化しやすい性質につながる。記述ニ。正しい。液状プロパンは温度上昇で膨張し、設問の15度から60度では体積がおよそ1点ニ倍になります。記述イ。誤り。プロピレンは二重結合を持つアルケンです。飽和炭化水素のアルカンとは区別する。記述ロ。誤り。プロパン蒸気の比重は空気を1とすると約1点ゴで、空気より重い。液密度の比重約ゼロ点ゴと混同している。",
+      "say": "ハは「20度ではプロパンの飽和蒸気圧がブタンより高い」でした。飽和蒸気圧は、液体と気体が釣り合ったときの圧力です。ニの「液状プロパンは15度から60度で約1点ニ倍になる」は、温めると液体が膨らむ例です。イは「プロピレンはアルカン」でした。炭素同士の二重結合があるのでアルケンです。ロは「プロパン蒸気の比重はゼロ点ゴ」でした。空気を1とすると約1点ゴで、空気より重いです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "液体と蒸気では、比重を比較する基準も性質も異なります。",
+      "say": "プロパンの重さや体積を比べるときは、気体か液体か、温度はいくつかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,14 +189,14 @@
       "verdict": "correct",
       "judgement_span": "ハ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -334,6 +334,28 @@
     {
       "claim": "記述ハ。正しい。同じ20 ℃では、プロパンの飽和蒸気圧はブタンより高い。低温でも気化しやすい性質につながる。記述ニ。正しい。液状プロパンは温度上昇で膨張し、設問の15 ℃から60 ℃では体積がおよそ1.2倍になります。記述イ。誤り。プロピレンは二重結合を持つアルケンです。飽和炭化水素のアルカンとは区別する。記述ロ。誤り。プロパン蒸気の比重は空気を1とすると約1.5で、空気より重い。液密度の比重約0.5と混同している。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "プロパンとブタンを比較する条件",
+      "rows": [
+        [
+          "蒸気圧・20℃",
+          "プロパンの方が高い"
+        ],
+        [
+          "液状プロパン・15〜60℃",
+          "体積が約1.2倍"
+        ],
+        [
+          "プロパン蒸気",
+          "空気を1とした比重は約1.5"
+        ]
+      ],
+      "caption": "液体と気体の性質を区別する"
     }
   ]
 }

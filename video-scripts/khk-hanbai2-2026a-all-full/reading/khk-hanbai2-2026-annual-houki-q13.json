@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述イ、記述ハです。",
+      "say": "正解は4番。イの保安物件までの距離と、ハの特定供給設備の条件が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。正しい。所定の障壁等による措置がない貯蔵施設は、第一種保安物件から第一種施設距離以上を確保する。記述ハ。正しい。容器を用いる供給設備でも、貯蔵能力3000キログラム以上には特定供給設備の技術基準が適用される。記述ロ。誤り。充てん設備ごとの許可権者は都道府県知事です。経済産業大臣の許可とする説明が誤りです。",
+      "say": "イは「所定の障壁などがなければ、施設の外面から第1種施設距離以上離す」でした。障壁は、危険が周囲へ及ぶのを抑えるための壁です。ハは「容器による供給でも貯蔵能力が3000キログラム以上なら特定供給設備の基準が適用」でした。容器を使うだけで対象外にはなりません。ロの「充てん設備ごとに大臣の許可」は、許可する人が違います。都道府県知事の許可が必要です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貯蔵能力と設備の種類に応じて、距離の基準や必要な許可が変わります。",
+      "say": "距離と設備基準は施設の条件で、充てん設備を許可する人は規定で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -187,7 +187,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -196,14 +196,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -295,6 +295,28 @@
     {
       "claim": "記述イ。正しい。所定の障壁等による措置がない貯蔵施設は、第一種保安物件から第一種施設距離以上を確保する。記述ハ。正しい。容器を用いる供給設備でも、貯蔵能力3000 kg以上には特定供給設備の技術基準が適用される。記述ロ。誤り。充てん設備ごとの許可権者は都道府県知事です。経済産業大臣の許可とする説明が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/409M50000400011_20251225_507M60000400006"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "貯蔵施設と充てん設備の条件",
+      "rows": [
+        [
+          "障壁などがない",
+          "第1種施設距離以上"
+        ],
+        [
+          "容器の貯蔵能力3000 kg以上",
+          "特定供給設備の基準"
+        ],
+        [
+          "充てん設備の許可",
+          "都道府県知事"
+        ]
+      ],
+      "caption": "距離・技術基準・許可は別の規定"
     }
   ]
 }

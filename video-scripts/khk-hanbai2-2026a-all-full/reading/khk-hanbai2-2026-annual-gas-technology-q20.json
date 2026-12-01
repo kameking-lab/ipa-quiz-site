@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述イ、記述ニです。",
+      "say": "正解は2番。イの容器の固定と後方の距離、ニの革手袋の携行が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述イ。正しい。設問の容器を荷台前方に寄せて確実に固定し、容器と後バンパ後面の水平距離を30センチメートル確保する積載方法は適切です。記述ニ。正しい。エルピーガス移動時の応急措置等に備える携行工具、資材には革手袋も含まれます。記述ロ。誤り。移動時の応急用資材として携行するロープは、長さ15メートル以上のものを2本以上とする。設問は本数を満たすが、1本当たり10メートルでは長さが足りない。記述ハ。誤り。エルピーガス容器は、10キログラム以下の容器を除いて1段積みとする。設問は20キログラム型容器を含むため、10キログラム型容器を上に載せて固縛しても、この条件を満たさない。",
+      "say": "イは「容器を荷台の前方に寄せて固定し、後ろのバンパまで30センチメートル確保する」でした。後方にすき間があると、容器への衝撃を避けやすくなります。ニの「革手袋を持っていく」は、応急措置に備える資材の1つです。ロは「10メートルのロープを2本」でした。本数だけでなく、15メートル以上という長さも必要です。ハの「20キログラム型容器に10キログラム型を載せる」は誤りです。2段にできる例外の条件を満たしません。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "移動の保安では、積載、固定の方法と応急用資材を確認します。",
+      "say": "容器の輸送では固定と積み方、後ろの余裕、携行品をそれぞれ確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -339,6 +339,32 @@
     {
       "claim": "記述イ。正しい。設問の容器を荷台前方に寄せて確実に固定し、容器と後バンパ後面の水平距離を30 cm確保する積載方法は適切です。記述ニ。正しい。LPガス移動時の応急措置等に備える携行工具・資材には革手袋も含まれます。記述ロ。誤り。移動時の応急用資材として携行するロープは、長さ15 m以上のものを2本以上とする。設問は本数を満たすが、1本当たり10 mでは長さが足りない。記述ハ。誤り。LPガス容器は、10 kg以下の容器を除いて1段積みとする。設問は20 kg型容器を含むため、10 kg型容器を上に載せて固縛しても、この条件を満たさない。",
       "source": "https://www.pref.ibaraki.jp/seikatsukankyo/shobo/sangyo/info/sangyohoan/hanbaitebiki/documents/zentai.pdf#page=37"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "LPガス容器の輸送",
+      "rows": [
+        [
+          "積載",
+          "前方に寄せて固定、後バンパまで30 cm確保"
+        ],
+        [
+          "ロープ",
+          "15 m以上を2本以上"
+        ],
+        [
+          "20 kg型容器を含む",
+          "設問の2段積みは不可"
+        ],
+        [
+          "応急用資材",
+          "革手袋を携行"
+        ]
+      ],
+      "caption": "積み方と携行品は別に確認"
     }
   ]
 }

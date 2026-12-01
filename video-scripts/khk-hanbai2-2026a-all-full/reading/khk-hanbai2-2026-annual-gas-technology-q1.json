@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ロ、記述ハです。",
+      "say": "正解は2番。ロの絶対温度の換算と、ハの圧力の換算が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。正しい。セルシウス温度は熱力学温度から273点イチゴを引くので、0ケルビンは約ひく273度です。記述ハ。正しい。1メガパスカルイコール1000キロパスカルなので、ゼロ点イチメガパスカルは100キロパスカルに換算される。記述イ。誤り。一定圧力で一定量の理想気体の体積は、熱力学温度に比例する。反比例とした関係が逆です。記述ニ。誤り。ブタンの分子式はシー4エイチ10で、水素原子は10個です。8個とする記述はブタンの分子式ではありません。",
+      "say": "ロは「0ケルビンは約マイナス273度」でした。ケルビンは絶対温度の単位で、摂氏に直すには273点イチゴを引きます。ハは「ゼロ点イチメガパスカルは100キロパスカル」でした。メガからキロへは1000倍します。イは「圧力を一定にすると体積は絶対温度に反比例」でした。同じ量の気体なら、温めるほど体積が増えるので比例です。ニは「ブタンには水素原子が8個」でした。ブタンの分子式では、水素原子は10個です。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ圧力のもとで体積の変化を考えるときは、熱力学温度を使います。",
+      "say": "温度や圧力は単位をそろえ、体積の関係にはケルビンで表した温度を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -183,14 +183,14 @@
       "verdict": "correct",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -198,7 +198,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -206,7 +206,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -356,6 +356,30 @@
     {
       "claim": "記述ロ。正しい。セルシウス温度は熱力学温度から273.15を引くので、0 Kは約−273 ℃です。記述ハ。正しい。1 MPa=1000 kPaなので、0.1 MPaは100 kPaに換算される。記述イ。誤り。一定圧力で一定量の理想気体の体積は、熱力学温度に比例する。反比例とした関係が逆です。記述ニ。誤り。ブタンの分子式はC₄H₁₀で、水素原子は10個です。8個とする記述はブタンの分子式ではありません。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "温度と圧力の単位換算",
+      "rows": [
+        [
+          "絶対温度から摂氏",
+          "0 − 273.15 ＝ −273.15℃"
+        ],
+        [
+          "MPaからkPa",
+          "0.1 × 1000 ＝ 100 kPa"
+        ]
+      ],
+      "caption": "温度は引き算、圧力は1000倍",
+      "pinned_numbers": [
+        "0 K",
+        "273.15",
+        "0.1 MPa",
+        "1 MPa ＝ 1000 kPa"
+      ]
     }
   ]
 }

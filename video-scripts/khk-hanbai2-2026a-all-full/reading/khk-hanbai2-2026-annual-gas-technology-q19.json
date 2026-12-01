@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述イ、記述ロ、記述ハです。",
+      "say": "正解は4番。イの発熱量、ロのサーモバルブ、ハの予備の自然気化設備が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。正しい。強制気化方式では液を気化して供給するため、自然気化に比べてガス組成と発熱量を一定に保ちやすい。記述ロ。正しい。消費型蒸発器のサーモバルブは熱交換器入口側にあり、熱媒温度低下を検知して液状エルピーガスの流出を防止する。記述ハ。正しい。停電等で電熱式蒸発器が使えなくなる場合に備え、自然気化方式の供給設備を併設する対策は適切です。記述ニ。誤り。液流出防止装置の作動後は原因を確認して手動で復帰させる。温度回復だけで自動復帰するものではありません。",
+      "say": "イは「強制気化ならガスの成分が一定で、発熱量がそろう」でした。強制気化は、加熱して液体をガスに変える方式です。ロの「サーモバルブは熱交換器の入口側で、温度低下による液の流出を防ぐ」は、ガスになる前の液を送り出さないためです。ハは「電熱式が止まる場合に備え、自然気化で供給できる設備も置く」でした。別の方式で供給を続けられます。ニの「液流出防止装置は温度が戻れば自動復帰する」は誤りです。作動した原因を確認してから手動で復帰する方式です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蒸発器では、ガスを安定して供給しながら液状のまま流れ出ることを防ぎます。",
+      "say": "液が流れ出ない仕組みと、電熱式が使えないときに供給を続ける仕組みは目的が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,14 +195,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -316,6 +316,28 @@
     {
       "claim": "記述イ。正しい。強制気化方式では液を気化して供給するため、自然気化に比べてガス組成と発熱量を一定に保ちやすい。記述ロ。正しい。消費型蒸発器のサーモバルブは熱交換器入口側にあり、熱媒温度低下を検知して液状LPガスの流出を防止する。記述ハ。正しい。停電等で電熱式蒸発器が使えなくなる場合に備え、自然気化方式の供給設備を併設する対策は適切です。記述ニ。誤り。液流出防止装置の作動後は原因を確認して手動で復帰させる。温度回復だけで自動復帰するものではありません。",
       "source": "https://www.khk.or.jp/Portals/0/khk/insp/gyoumu/2026/30403-7.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "蒸発器の異常と供給の維持",
+      "rows": [
+        [
+          "温度低下",
+          "液の流出を防ぐ装置が作動"
+        ],
+        [
+          "電熱式が使えない",
+          "自然気化設備で供給を維持"
+        ],
+        [
+          "液流出防止装置が作動",
+          "原因を確認し手動で復帰"
+        ]
+      ],
+      "caption": "停止した原因を確かめて復帰する"
     }
   ]
 }

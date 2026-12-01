@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述イ、記述ロ、記述ハです。",
+      "say": "正解は4番。イの排気筒の材質、ロのエフエフ式、ハの開放式の換気が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。正しい。排気筒には不燃性と耐食性が必要であり、エスユーエス304のステンレス鋼板はその材料として適切です。記述ロ。正しい。エフエフ式は屋外から燃焼用空気を取り入れ、送風機で給排気する密閉式の方式です。記述ハ。正しい。開放式燃焼器は室内の空気を使って排ガスも室内へ放出するため、換気不足による一酸化炭素中毒と酸欠に注意する。記述ニ。誤り。シーエフ式は自然排気式です。室内の空気を用い送風機で排気するのはエフイー式です。",
+      "say": "イは「不燃性で腐食しにくいステンレス鋼板を排気筒に使う」でした。排気筒は燃えた後のガスを逃がす筒です。ロの「エフエフ式は屋外から空気を取り、送風機で排気する」は正しいです。ハの「開放式は換気不足で一酸化炭素中毒と酸欠に注意」は、室内の空気を使い、排気も室内に出るためです。ニは「シーエフ式は排気用送風機を使う」でした。シーエフ式の排気は自然に行い、送風機を使うのはエフイー式です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "給排気方式は、空気を取る場所と、排気をどの力で行うかで区別します。",
+      "say": "燃焼方式は、空気をどこから取り入れるかと、排気を何で出すかで見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,14 +195,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -332,6 +332,32 @@
     {
       "claim": "記述イ。正しい。排気筒には不燃性と耐食性が必要であり、SUS304のステンレス鋼板はその材料として適切です。記述ロ。正しい。FF式は屋外から燃焼用空気を取り入れ、送風機で給排気する密閉式の方式です。記述ハ。正しい。開放式燃焼器は室内の空気を使って排ガスも室内へ放出するため、換気不足によるCO中毒と酸欠に注意する。記述ニ。誤り。CF式は自然排気式です。室内の空気を用い送風機で排気するのはFE式です。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "燃焼器の空気と排気",
+      "rows": [
+        [
+          "FF式",
+          "屋外から給気し、送風機で屋外へ排気"
+        ],
+        [
+          "CF式",
+          "屋内から給気し、自然排気"
+        ],
+        [
+          "FE式",
+          "屋内から給気し、送風機で排気"
+        ],
+        [
+          "開放式",
+          "室内から給気し、室内に排気"
+        ]
+      ],
+      "caption": "CFは自然排気、FEは送風機による排気"
     }
   ]
 }

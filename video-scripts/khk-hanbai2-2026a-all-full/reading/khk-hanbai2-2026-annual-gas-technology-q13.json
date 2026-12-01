@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述イ、記述ハです。",
+      "say": "正解は1番。イの凍結予防ヒータと、ハの温度ヒューズへの対応が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。正しい。屋外給湯器の凍結予防ヒータは水室部や熱交換器の水管等を加熱し、内部に残った水の凍結を防ぎます。記述ハ。正しい。温度ヒューズは作動原因を調査、対策したうえで交換する。原因を残したまま復旧しない。記述ロ。誤り。立消え安全装置は炎が消えたときにガスを止める装置です。水の入れ忘れによる空だきの防止とは役割が異なる。記述ニ。誤り。不完全燃焼防止装置は異常を検出してガスを遮断する。警報音だけで使用者へ停止を任せる装置ではありません。",
+      "say": "イは「屋外の給湯器で残った水が凍るのを電気ヒータで防ぐ」でした。水が残りやすい水室や水管を温めます。ハは「温度ヒューズが働いたら、原因を調べ、対策してから交換する」でした。温度が上がりすぎる原因を残したままでは、再び異常が起きます。ロの「立消え安全装置で空だきを防ぐ」は役割の取り違えです。立消えとは、燃えていた火が消えることです。ニの「不完全燃焼のとき、警報を出すだけ」は誤りです。防止装置は異常な燃焼を検知してガスを止めます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "異常の種類ごとに、検知と遮断を担う装置が決まっています。",
+      "say": "安全装置の名前から、凍結、過熱、火が消えること、不完全燃焼のどれに備えるかを読み取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,14 +171,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -317,6 +317,32 @@
     {
       "claim": "記述イ。正しい。屋外給湯器の凍結予防ヒータは水室部や熱交換器の水管等を加熱し、内部に残った水の凍結を防ぎます。記述ハ。正しい。温度ヒューズは作動原因を調査・対策したうえで交換する。原因を残したまま復旧しない。記述ロ。誤り。立消え安全装置は炎が消えたときにガスを止める装置です。水の入れ忘れによる空だきの防止とは役割が異なる。記述ニ。誤り。不完全燃焼防止装置は異常を検出してガスを遮断する。警報音だけで使用者へ停止を任せる装置ではありません。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "家庭用燃焼器の安全装置",
+      "rows": [
+        [
+          "凍結予防ヒータ",
+          "残った水の凍結を防ぐ"
+        ],
+        [
+          "温度ヒューズ",
+          "過熱で作動"
+        ],
+        [
+          "立消え安全装置",
+          "炎が消えるとガスを止める"
+        ],
+        [
+          "不完全燃焼防止装置",
+          "異常燃焼でガスを止める"
+        ]
+      ],
+      "caption": "異常の種類で役割を分ける"
     }
   ]
 }

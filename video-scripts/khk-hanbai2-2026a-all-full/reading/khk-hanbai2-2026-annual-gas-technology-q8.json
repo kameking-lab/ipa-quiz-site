@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述ロ、記述ハ、記述ニです。",
+      "say": "正解は5番。ロの遮断値の設定、ハの必要な計量能力、ニの検定の有効期間が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述ロ。正しい。合計、増加流量遮断値は無段階自動設定機能により、消費者宅の使用状況に応じて設定される。記述ハ。正しい。メーターは使用するすべての燃焼器の合計流量を計量できる能力のものを選定する。最大の燃焼器1台だけで選ばない。記述ニ。正しい。エルピーガス用で使用最大流量10立方メートル毎時のものは、計量法施行令別表第3における7年の区分に当たります。記述イ。誤り。電池電圧の低下ではまず警告表示を行い、所定の経過を経て遮断する。低下を検出した直後に必ず遮断する方式ではありません。",
+      "say": "ロは「使い方に応じて合計や増加流量の遮断値を自動で設定」でした。遮断値は、異常と判断してガスを止める目安です。ハは「燃焼器すべての合計流量を測れるメーターを選ぶ」でした。ニは「使用最大流量が毎時10立方メートルのメーターは、検定の有効期間が7年」でした。イの「電池の電圧が下がるとすぐ遮断」は誤りです。まず警告を表示し、定められた経過を経て遮断します。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "メーターの能力は、設置した燃焼器の合計流量を考えて選びます。",
+      "say": "メーターでは、測る能力、ガスを止める条件、検定の期間をそれぞれ確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "ロ、ハ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -334,6 +334,28 @@
     {
       "claim": "記述ロ。正しい。合計・増加流量遮断値は無段階自動設定機能により、消費者宅の使用状況に応じて設定される。記述ハ。正しい。メーターは使用するすべての燃焼器の合計流量を計量できる能力のものを選定する。最大の燃焼器1台だけで選ばない。記述ニ。正しい。LPガス用で使用最大流量10 m³/hのものは、計量法施行令別表第3における7年の区分に当たります。記述イ。誤り。電池電圧の低下ではまず警告表示を行い、所定の経過を経て遮断する。低下を検出した直後に必ず遮断する方式ではありません。",
       "source": "https://www.ricohelemex.co.jp/products/close/meter/pdf/m_sr25mmt1c.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "マイコンメーターの役割",
+      "rows": [
+        [
+          "遮断値",
+          "使用状況に応じて自動設定"
+        ],
+        [
+          "計量能力",
+          "燃焼器の合計流量に対応"
+        ],
+        [
+          "設問の検定",
+          "有効期間7年"
+        ]
+      ],
+      "caption": "異常時の遮断と流量の計量を区別"
     }
   ]
 }

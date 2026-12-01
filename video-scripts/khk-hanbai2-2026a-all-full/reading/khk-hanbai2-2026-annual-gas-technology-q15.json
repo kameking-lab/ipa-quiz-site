@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述イ、記述ロ、記述ニです。",
+      "say": "正解は5番。イの採光材の面積、ロの障壁と距離、ニの防爆照明が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。正しい。所定の明かり採り材を使う場合、その使用面積は屋根総面積の4分の1以下に制限される。記述ロ。正しい。保安物件距離と火気距離を十分確保できれば、壁面を障壁構造としない構成を採ることができます。記述ニ。正しい。貯蔵施設の電気設備には着火源とならない措置が必要であり、耐圧防爆構造の照明は適切な方法です。記述ハ。誤り。エルピーガスの漏えい時に滞留させない換気が必要です。四方を囲ったうえ換気口を設けない構造は危険です。",
+      "say": "イは「所定の屋根材で明かりを取る面積は、屋根全体の4分の1以下」でした。窓のように光を通す部分にも面積の上限があります。ロの「保安物件と火気からの距離を十分に取れば、壁を障壁構造にしなくてよい」は、距離でも保安を確保できるという条件です。ニは「照明に耐圧防爆構造を使う」でした。照明の内部から周囲へ火が移らないようにする構造です。ハの「四方を囲って換気口を作らない」は誤りです。漏れたガスが内部にたまらないよう換気が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスの滞留を防ぐ対策と、着火源を避ける対策の両方が必要です。",
+      "say": "貯蔵施設では、周囲との距離に加え、漏れたガスをためないことと着火を防ぐことを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -187,7 +187,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,7 +195,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -318,6 +318,32 @@
     {
       "claim": "記述イ。正しい。所定の明かり採り材を使う場合、その使用面積は屋根総面積の4分の1以下に制限される。記述ロ。正しい。保安物件距離と火気距離を十分確保できれば、壁面を障壁構造としない構成を採ることができます。記述ニ。正しい。貯蔵施設の電気設備には着火源とならない措置が必要であり、耐圧防爆構造の照明は適切な方法です。記述ハ。誤り。LPガスの漏えい時に滞留させない換気が必要です。四方を囲ったうえ換気口を設けない構造は危険です。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "貯蔵施設の構造",
+      "rows": [
+        [
+          "採光材",
+          "所定の材は屋根全体の1/4以下"
+        ],
+        [
+          "障壁",
+          "保安物件と火気からの距離も確認"
+        ],
+        [
+          "換気",
+          "漏れたガスを内部にためない"
+        ],
+        [
+          "照明",
+          "着火源にならない構造"
+        ]
+      ],
+      "caption": "換気と着火防止を両方確かめる"
     }
   ]
 }

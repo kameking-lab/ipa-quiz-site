@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ロ、記述ハです。",
+      "say": "正解は4番。ロの劇場と、ハの液化ガスの記述が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力ゼロ点ニメガパスカルとなる液化ガスは高圧ガスに当たります。現在の圧力がゼロ点イチメガパスカルでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造、貯蔵、販売、移動のみとは定めていない。",
+      "say": "ロの「定員300人以上の劇場」は、多くの人が集まるため保護する対象で、第1種保安物件に入ります。ハは「35度以下で圧力がゼロ点ニメガパスカルになる液化ガス」でした。今の圧力だけを見るのでなく、その圧力に達する温度で判断する条件です。イは「規制は製造、貯蔵、販売、移動のみ」でした。消費や容器の取扱いも対象で、事業者自らが安全を守る活動も促します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "液化ガスが高圧ガスに当たるかは、現在の圧力だけで判断できません。",
+      "say": "法律の範囲は「のみ」に注意し、液化ガスの判定では圧力と温度をセットで見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -197,14 +197,14 @@
       "verdict": "correct",
       "judgement_span": "ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -319,6 +319,28 @@
     {
       "claim": "記述ロ。正しい。液化石油ガス保安規則でも、収容定員300人以上の劇場は第一種保安物件に含まれます。記述ハ。正しい。35度以下で圧力0.2 MPaとなる液化ガスは高圧ガスに当たります。現在の圧力が0.1 MPaでも対象外にはなりません。記述イ。誤り。法の目的には、消費や容器の取扱いの規制、自主保安活動の促進も含まれます。製造・貯蔵・販売・移動のみとは定めていない。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400052"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "高圧ガス保安法の範囲と判定",
+      "rows": [
+        [
+          "イ",
+          "消費・容器の取扱いも規制"
+        ],
+        [
+          "ロ",
+          "定員300人以上の劇場は第1種保安物件"
+        ],
+        [
+          "ハ",
+          "0.2 MPaになる温度が35℃以下かを確認"
+        ]
+      ],
+      "caption": "液化ガスは現在の圧力だけで判断しない"
     }
   ]
 }

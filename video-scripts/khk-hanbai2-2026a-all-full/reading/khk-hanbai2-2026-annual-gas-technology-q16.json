@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ロ、記述ニです。",
+      "say": "正解は2番。ロの流量と圧力損失の関係と、ニの残液と気化能力の関係が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ロ。正しい。同じ配管ではガス流量が多いほど摩擦等による圧力損失が大きくなる。必要流量を考慮して配管を選ぶ。記述ニ。正しい。自然気化能力は容器内の残液量にも影響される。残液が減った場合の供給能力も考慮する必要があります。記述イ。誤り。電気式ダイヤフラム式自記圧力計で、低圧配管等の内容積が10リットルを超え50リットル以下の場合、気密試験の圧力保持時間は5分間以上とする。15リットルはこの範囲に入るので、2分間では不足する。記述ハ。誤り。戸別の最大ガス消費量は設置された燃焼器群の使用を考慮して求めます。最大の1台だけの消費量とはしない。",
+      "say": "ロは「同じ配管なら、流れる量が増えるほど失う圧力も大きい」でした。圧力損失は、流れる間に管の抵抗で圧力が下がることです。ニの「自然に気化できる量は残った液の量で変わる」は、容器内の状態でも供給能力が変わるという意味です。イの「内容積15リットルの気密試験は2分間」は誤りです。指定の圧力計で10リットルを超え50リットル以下なら、5分間以上保持します。ハは「最も使用量の大きい1台だけで最大消費量を決める」でした。設置した燃焼器全体の使用を考えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "供給量の設計では、必要な流量と、容器が気化して供給できる量を確認します。",
+      "say": "ガス設備の能力は、配管で失う圧力、容器から供給できる量、使う機器全体で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -180,14 +180,14 @@
       "verdict": "correct",
       "judgement_span": "ロ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,7 +195,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -203,7 +203,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -322,6 +322,32 @@
     {
       "claim": "記述ロ。正しい。同じ配管ではガス流量が多いほど摩擦等による圧力損失が大きくなる。必要流量を考慮して配管を選ぶ。記述ニ。正しい。自然気化能力は容器内の残液量にも影響される。残液が減った場合の供給能力も考慮する必要があります。記述イ。誤り。電気式ダイヤフラム式自記圧力計で、低圧配管等の内容積が10 Lを超え50 L以下の場合、気密試験の圧力保持時間は5分間以上とする。15 Lはこの範囲に入るので、2分間では不足する。記述ハ。誤り。戸別の最大ガス消費量は設置された燃焼器群の使用を考慮して求めます。最大の1台だけの消費量とはしない。",
       "source": "https://aim-tech.co.jp/support/files/spn_lp_t_202302.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ガス設備の能力と試験",
+      "rows": [
+        [
+          "流量が増える",
+          "同じ配管では圧力損失が増える"
+        ],
+        [
+          "気化能力",
+          "容器内の残液量で変化"
+        ],
+        [
+          "気密試験・設問の15 L",
+          "圧力保持5分間以上"
+        ],
+        [
+          "最大ガス消費量",
+          "燃焼器全体の使用を考慮"
+        ]
+      ],
+      "caption": "配管・容器・消費機器を別々に確認"
     }
   ]
 }

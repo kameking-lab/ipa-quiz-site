@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述イ、記述ロ、記述ハです。",
+      "say": "正解は4番。イの濃度を検知したときの停止、ロの誤発進防止、ハの操作箱を開けたときの停止が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イ。正しい。新型バルクローリには操作箱内のガス濃度を検知し、規定値以上なら充てんを自動停止する機能があります。記述ロ。正しい。充てん中の誤発進を防ぐため、ローリには誤発進防止装置を設けている。記述ハ。正しい。充てん作業中に附属品操作箱が開いた場合も、自動停止する機能を備えている。記述ニ。誤り。連結弁方式の元弁は安全弁を取り外す操作に伴って閉止する構造です。あらかじめ手動で元弁を閉じるとの説明は異なる。",
+      "say": "イは「操作箱のガス濃度が規定値に達すると充てんを止める」でした。ガスが漏れた状態で作業が続くのを防ぎます。ロの「誤発進防止装置がある」は、充てん作業が終わる前に車が動くのを防ぐ仕組みです。ハの「附属品操作箱が開くと自動停止する」も、新型ローリの保安機能です。ニは「連結弁方式の元弁を事前に手動で閉じる」でした。設問の方式は、安全弁を外す動作に連動して元弁が閉じる構造です。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バルク供給車では、充てん時の異常と誤発進の両方を防ぎます。",
+      "say": "ローリの自動停止と誤発進防止、貯槽の元弁が閉じる仕組みを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -195,14 +195,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ、ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -312,6 +312,32 @@
     {
       "claim": "記述イ。正しい。新型バルクローリには操作箱内のガス濃度を検知し、規定値以上なら充てんを自動停止する機能があります。記述ロ。正しい。充てん中の誤発進を防ぐため、ローリには誤発進防止装置を設けている。記述ハ。正しい。充てん作業中に附属品操作箱が開いた場合も、自動停止する機能を備えている。記述ニ。誤り。連結弁方式の元弁は安全弁を取り外す操作に伴って閉止する構造です。あらかじめ手動で元弁を閉じるとの説明は異なる。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "バルク供給の安全機能",
+      "rows": [
+        [
+          "操作箱のガス濃度が上昇",
+          "充てんを自動停止"
+        ],
+        [
+          "充てん作業中に操作箱が開く",
+          "充てんを自動停止"
+        ],
+        [
+          "誤発進防止",
+          "作業中の車両の移動を防ぐ"
+        ],
+        [
+          "連結弁方式",
+          "安全弁を外す動作に連動"
+        ]
+      ],
+      "caption": "何をきっかけに作動するかに注目"
     }
   ]
 }

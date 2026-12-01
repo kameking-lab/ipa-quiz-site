@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述ハ、記述ニです。",
+      "say": "正解は3番。ハの複合型警報器と、ニの検知部を置く場所の温度条件が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。正しい。一酸化炭素警報器にはガス漏れ警報器と組み合わせた複合型もある。複数の危険を検知する機能を備えられる。記述ニ。正しい。検知部は外かく温度が50度以上又は0度以下となるおそれのある場所を避ける。環境条件も確認して設置する。記述イ。誤り。張力式は容器移動等による引張力を検知してガス放出を防ぎます。大量流出を流量で検知する方式とは区別する。記述ロ。誤り。一酸化炭素警報器を床上25センチメートルの低い位置に置く方法は適切でない。エルピーガス漏れ検知部と一酸化炭素検知部の設置条件を混同しない。",
+      "say": "ハは「一酸化炭素警報器にはガス漏れ警報器と組み合わせた型がある」でした。燃え方の異常と、燃える前のガスの漏れを別々に検知できます。ニは「外側が50度以上か0度以下になるおそれのある所には置かない」でした。検知部には使用できる温度の範囲があります。イは「張力式は大量のガスが流れたときに止める」でした。張力式はホースが引っ張られたときに働きます。ロは「一酸化炭素の検知部を床上25センチメートルに置く」でした。低い位置の条件を一酸化炭素の検知部に当てはめるのは誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検知するガスの種類と、検知部を取り付ける場所を対応させます。",
+      "say": "安全機器ごとに、何を検知するかと、どの場所で使えるかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "ハ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }

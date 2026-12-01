@@ -160,7 +160,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。条件20。本です。",
+      "say": "正解は5番。2系列に10本ずつ設置するので、合計20本です。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "60戸の最大ガス消費率は27パーセントです。ゼロ点ニーナナにゼロ点ナナをかけ、平均ガス消費率をゼロ点イチハチキュウとします。60戸に23点サンキロワット、平均ガス消費率、安全率1点イチを順にかけ、14で割ると約20点ナナロクキログラム毎時です。これを容器1本当たりの発生能力2点ニーで割ると約9点ヨンヨン本です。各系列10本、同本数の二系列で合計20本です。",
+      "say": "5番は「20本」でした。条件は60戸で、1戸1日当たり23点サンキロワットです。使うのは50キログラム型容器で、同じ本数の2系列を自動で切り替えます。1本の発生能力は毎時2点ニーキログラムです。60戸の最大ガス消費率は27パーセントです。これに条件のゼロ点ナナを掛け、平均の消費率を18点キューパーセントとします。60戸分の消費量にこの割合と、安全率1点イチを掛けます。毎時1キログラムが14キロワットなので、14で割ると毎時約20点ナナロクキログラムです。さらに1本の発生能力で割ると、1系列につき約9点ヨンヨン本です。足りなくならないよう先に切り上げて各10本とし、2系列で20本です。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一系列当たりの端数を切り上げた後、系列数をかけます。",
+      "say": "1系列ごとに必要本数を切り上げ、切り替えて使うもう1系列にも同じ本数を置きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "12 本",
-      "error_span": "12 本",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "14 本",
-      "error_span": "14 本",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "16 本",
-      "error_span": "16 本",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "18 本",
-      "error_span": "18 本",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -361,5 +361,43 @@
       "claim": "60戸の最大ガス消費率は27パーセントです。ゼロ点ニー ナナにゼロ点ナナをかけ、平均ガス消費率をゼロ点イチハチキュウとします。60戸に23点サンキロワット、平均ガス消費率、安全率1点イチを順にかけ、14で割ると約20点ナナロクキログラム毎時です。これを容器1本当たりの発生能力2点ニーで割ると約9点ヨンヨン本です。各系列10本、同本数の二系列で合計20本です。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "2系列に設置する容器の本数",
+      "rows": [
+        [
+          "平均ガス消費率",
+          "27% × 0.7 ＝ 18.9%"
+        ],
+        [
+          "必要供給量",
+          "60 × 23.3 × 0.189 × 1.1 ÷ 14 ≈ 20.76 kg/h"
+        ],
+        [
+          "1系列の本数",
+          "20.76 ÷ 2.2 ≈ 9.44本 → 10本"
+        ],
+        [
+          "2系列の本数",
+          "10本 × 2 ＝ 20本"
+        ]
+      ],
+      "caption": "系列ごとに切り上げてから合計する",
+      "pinned_numbers": [
+        "60戸",
+        "23.3 kW/戸",
+        "27% × 0.7",
+        "安全率1.1",
+        "14 kW/(kg/h)",
+        "2.2 kg/(h・本)",
+        "50 kg型・2系列"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/khk-hanbai2/2026-KY-q17.png"
   ]
 }

@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述イです。",
+      "say": "正解は1番。複数の消費設備に供給するときに、メーターの入口側へガス栓を付けるというイだけが正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述イ。正しい。一つの供給設備から二つ以上の消費設備へ供給する場合には、メーター入口側の供給管にガス栓を設ける。記述ロ。誤り。ガスの滞留防止と容器を40度以下に保つ措置は別の基準です。滞留防止だけでは温度管理を省略できません。記述ハ。誤り。漏えい試験には気化装置も含まれます。バルブ、集合装置、供給管だけに対象を限定している点が誤りです。",
+      "say": "イは「1つの供給設備から2つ以上に供給するとき、メーター入口側の供給管にガス栓を設置」でした。入口側に栓があると、その先へ送るガスを止められます。ロの「ガスの滞留を防げば40度以下に保たなくてよい」は誤りです。ガスがたまらない対策と、容器を熱くしない対策は独立しています。ハは「漏えい試験をバルブ、集合装置、供給管に限る」でした。液をガスにする気化装置も試験に含みます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスがたまらない措置と、容器を熱から守る措置は別々に必要です。",
+      "say": "供給を止める場所、容器の温度、漏えい試験の範囲には別々の基準があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,14 +171,14 @@
       "verdict": "correct",
       "judgement_span": "イ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ハ",
-      "error_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }

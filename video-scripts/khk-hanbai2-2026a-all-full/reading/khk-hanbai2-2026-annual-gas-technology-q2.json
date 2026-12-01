@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述ハ、記述ニです。",
+      "say": "正解は3番。ハの絶対圧力の求め方と、ニの比熱容量の単位が正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述ハ。正しい。ゲージ圧力は大気圧を基準にした圧力なので、大気圧を加えると絶対圧力になります。記述ニ。正しい。比熱容量は単位質量を1ケルビン温度変化させる熱量であり、キログラムケルビン当たりジュールはその単位です。記述イ。誤り。仕事も熱量もエネルギーなので単位はジェーを用います。ダブリューは単位時間当たりの仕事や熱を表す仕事率の単位です。記述ロ。誤り。1000ニュートン毎平方メートルは1000パスカルイコール1キロパスカルイコールゼロ点ゼロゼロイチメガパスカルです。1メガパスカルとする換算は1000倍ずれている。",
+      "say": "ハは「ゲージ圧に大気圧を足せば絶対圧になる」でした。ゲージ圧は周りの空気をゼロとし、絶対圧は真空をゼロとします。ニの比熱容量は、1キログラムの物を1ケルビン温めるのに要る熱量です。単位はキログラムとケルビン当たりのジュールです。イの「熱量はジュール、仕事量はワット」は、仕事量の単位が誤りです。どちらもジュールで、ワットは1秒当たりに使うエネルギーです。ロは「1000ニュートン毎平方メートルが1メガパスカル」でした。1000パスカルは1キロパスカルです。さらに1000で割ると、ゼロ点ゼロゼロイチメガパスカルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エネルギーと、単位時間当たりのエネルギーは単位が異なります。",
+      "say": "圧力を比べるときは、ゼロの基準と単位の大きさを別々にそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -192,14 +192,14 @@
       "verdict": "correct",
       "judgement_span": "ハ、ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -207,7 +207,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -367,6 +367,30 @@
     {
       "claim": "記述ハ。正しい。ゲージ圧力は大気圧を基準にした圧力なので、大気圧を加えると絶対圧力になります。記述ニ。正しい。比熱容量は単位質量を1 K温度変化させる熱量であり、J/(kg・K)はその単位です。記述イ。誤り。仕事も熱量もエネルギーなので単位はJを用います。Wは単位時間当たりの仕事や熱を表す仕事率の単位です。記述ロ。誤り。1000 N/m²は1000 Pa=1 kPa=0.001 MPaです。1 MPaとする換算は1000倍ずれている。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "圧力の基準と単位",
+      "rows": [
+        [
+          "圧力の基準",
+          "絶対圧 ＝ ゲージ圧 ＋ 大気圧"
+        ],
+        [
+          "圧力の単位",
+          "1000 Pa ＝ 1 kPa ＝ 0.001 MPa"
+        ]
+      ],
+      "caption": "1 Paは1 N/m²",
+      "pinned_numbers": [
+        "1 m²",
+        "1000 N",
+        "1 Pa ＝ 1 N/m²",
+        "1000 Pa ＝ 1 kPa"
+      ]
     }
   ]
 }

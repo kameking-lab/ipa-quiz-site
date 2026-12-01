@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述イ、記述ロです。",
+      "say": "正解は3番。イの法律の目的と、ロの船内で使う者の扱いが正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イ。正しい。液化石油ガス法は災害防止と取引の適正化を通じて公共の福祉を増進することを目的とする。記述ロ。正しい。船舶内で調理用の業務用燃料に使う者は、この法律の一般消費者等には含まれない。使用場所も適用判断の条件になります。記述ハ。誤り。屋外式燃焼器は消費設備に属する。供給設備と、ガスを燃焼、消費する側の設備を区別する。",
+      "say": "イは「災害を防ぎ、取引も適正にする」でした。安全を守ることに加え、販売などの取引を適切にする目的があります。ロは「船内で業務用の調理燃料として使う者は一般消費者等に含まれない」でした。何に使うかだけでなく、使う場所も条件です。ハは「屋外式の燃焼器は供給設備」でした。燃焼器はガスを燃やして使うので、消費設備です。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どこで、どのような用途でガスを使うかが、一般消費者等の範囲を判断する材料です。",
+      "say": "ガスを届ける設備と、届いたガスを燃やして使う設備は区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -187,14 +187,14 @@
       "verdict": "correct",
       "judgement_span": "イ、ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -299,6 +299,24 @@
     {
       "claim": "記述イ。正しい。液化石油ガス法は災害防止と取引の適正化を通じて公共の福祉を増進することを目的とする。記述ロ。正しい。船舶内で調理用の業務用燃料に使う者は、この法律の一般消費者等には含まれない。使用場所も適用判断の条件になります。記述ハ。誤り。屋外式燃焼器は消費設備に属する。供給設備と、ガスを燃焼・消費する側の設備を区別する。",
       "source": "https://laws.e-gov.go.jp/law/409M50000400011_20251225_507M60000400006"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "LPガスの設備の分類",
+      "rows": [
+        [
+          "供給設備",
+          "ガスを送り届ける側"
+        ],
+        [
+          "消費設備",
+          "燃焼器などガスを使う側"
+        ]
+      ],
+      "caption": "屋外にあっても燃やす機器は消費設備"
     }
   ]
 }

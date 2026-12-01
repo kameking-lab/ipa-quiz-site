@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述イ、記述ロ、記述ハです。",
+      "say": "正解は5番。イの保安距離、ロの供給管を通す場所、ハの気密試験はすべて正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イ。正しい。2000キログラムの貯蔵設備に所定の障壁等を設けない場合、第一種、第二種保安物件からそれぞれ所定距離を確保する。記述ロ。正しい。供給管は建物の基礎面下に設置できません。損傷防止措置を講じれば設置禁止がなくなるわけではありません。記述ハ。正しい。設問の調整器とメーター間の供給管は、設置工事後8点ヨンキロパスカル以上の圧力で気密試験に合格する必要があります。",
+      "say": "イは「2000キログラムの貯蔵設備に所定の障壁などがなければ、第1種と第2種の保安物件から所定の距離を取る」でした。ロは「損傷を防ぐ対策をしても建物の基礎の下に供給管を通さない」でした。配管の通る場所自体に制限があります。ハは「調整器とメーターの間の供給管を、工事後に8点ヨンキロパスカル以上で試験する」でした。気密試験では中のガスが外へ漏れないことを確認します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "供給設備では保安物件との距離、供給管の経路、気密性をそれぞれチェックします。",
+      "say": "貯蔵設備は距離、供給管は置き場所と試験圧力を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -311,6 +311,28 @@
     {
       "claim": "記述イ。正しい。2000 kgの貯蔵設備に所定の障壁等を設けない場合、第一種・第二種保安物件からそれぞれ所定距離を確保する。記述ロ。正しい。供給管は建物の基礎面下に設置できません。損傷防止措置を講じれば設置禁止がなくなるわけではありません。記述ハ。正しい。設問の調整器とメーター間の供給管は、設置工事後8.4 kPa以上の圧力で気密試験に合格する必要があります。",
       "source": "https://laws.e-gov.go.jp/law/409M50000400011_20251225_507M60000400006"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "供給設備の安全条件",
+      "rows": [
+        [
+          "2000 kgの貯蔵設備",
+          "障壁などがなければ所定距離"
+        ],
+        [
+          "供給管の経路",
+          "建物基礎の下は禁止"
+        ],
+        [
+          "調整器からメーター",
+          "工事後に8.4 kPa以上で気密試験"
+        ]
+      ],
+      "caption": "どの設備・どの区間にかかる条件かを見る"
     }
   ]
 }
