@@ -1,0 +1,249 @@
+{
+  "question_id": "kogai-17-2024-annual-gakka-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20250214035211id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_17.pdf",
+    "answer_url": "https://web.archive.org/web/20250214050321id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "水素とCOの混合ガスを燃焼させたとき，最大CO₂濃度（(CO₂)max）が24.2％となる混合ガス中の水素濃度（体積％）は，およそいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30"
+      },
+      {
+        "label_official": "2",
+        "text": "40"
+      },
+      {
+        "label_official": "3",
+        "text": "50"
+      },
+      {
+        "label_official": "4",
+        "text": "60"
+      },
+      {
+        "label_official": "5",
+        "text": "70"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "混合ガス中の水素濃度は体積でおよそ何パーセントか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。混合ガスの水素濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水素と一酸化炭素の混合ガスを燃焼させたとき、最大二酸化炭素濃度、シーオーツーの最大濃度の記号、が24点にパーセントとなる混合ガス中の水素濃度、体積パーセント、は、およそいくらか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、30体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、40体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、50体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、60体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、70体積パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合ガス中の水素濃度は体積でおよそ何パーセントか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。答えの選択肢は、40体積パーセント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.reason01",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、40体積パーセントでした。条件は、乾きガスの二酸化炭素が最大で24点にパーセントです。燃料1体積のうち、水素をエックス、一酸化炭素を1ひくエックスとします。どちらも燃料1体積に酸素半体積が必要です。空気に含まれる窒素は約1点はちはち体積です。燃やした後、乾きガスは二酸化炭素1ひくエックスに、その窒素を足した量です。二酸化炭素の割合を0点によんにと置いて解くと、水素は約40パーセントです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最大の二酸化炭素濃度では、燃えずに残る余分な酸素がありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.reason01"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.reason01"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.reason01"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "60",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.reason01"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.reason01",
+      "kind": "calc",
+      "title": "混合ガスの水素濃度",
+      "rows": [
+        [
+          "燃料1体積",
+          "水素 x、一酸化炭素 1 − x"
+        ],
+        [
+          "乾きガス",
+          "CO₂ 1 − x、窒素 約1.88"
+        ],
+        [
+          "体積の比",
+          "(1 − x) ÷ (1 − x + 1.88) = 0.242"
+        ],
+        [
+          "答え",
+          "x ≈ 0.40 → 約40%"
+        ]
+      ],
+      "pinned_numbers": [
+        "最大CO₂濃度 24.2%",
+        "燃料は水素・一酸化炭素の混合"
+      ],
+      "progressive": true,
+      "caption": "最大CO₂濃度は余分な空気なしで完全燃焼したとき"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(CO₂)max",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "シーオーツーの最大濃度の記号"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "二酸化炭素"
+    },
+    {
+      "literal": "CO",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "一酸化炭素"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "パーセント"
+    }
+  ]
+}

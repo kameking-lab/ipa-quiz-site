@@ -1,0 +1,256 @@
+{
+  "question_id": "kogai-17-2024-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20250214035211id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_17.pdf",
+    "answer_url": "https://web.archive.org/web/20250214050321id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "ファン又はブロワーに要する消費電力を，集じん装置の圧力損失と処理ガス流量（実ガス流量）を基に算出する式として，正しいものはどれか。ただし，P：消費電力（kW），Q：処理ガス流量（m³/h），Δp：圧力損失（kPa）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "P = 2.78 × 10⁻⁴ Q Δp"
+      },
+      {
+        "label_official": "2",
+        "text": "P = 2.78 × 10⁻⁴ Q² Δp"
+      },
+      {
+        "label_official": "3",
+        "text": "P = 2.78 × 10⁻⁴ Q Δp²"
+      },
+      {
+        "label_official": "4",
+        "text": "P = 2.73 × 10⁻⁶ Q Δp"
+      },
+      {
+        "label_official": "5",
+        "text": "P = 2.73 × 10⁻⁶ Q Δp²"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "圧力損失とガス流量から消費電力を求める正しい式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。送風機の消費電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ファン又はブロワーに要する消費電力を、集じん装置の圧力損失と処理ガス流量、実ガス流量、を基に算出する式として、正しいものはどれか。ただし、ピー、消費電力、キロワット、キュー、処理ガス流量、立方メートル毎時、デルタピー、圧力損失、キロパスカル、である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ピーは、2点ななはちかける10のマイナス4乗、かけるキュー、かけるデルタピー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ピーは、2点ななはちかける10のマイナス4乗、かけるキューの2乗、かけるデルタピー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ピーは、2点ななはちかける10のマイナス4乗、かけるキュー、かけるデルタピーの2乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ピーは、2点ななさんかける10のマイナス6乗、かけるキュー、かけるデルタピー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ピーは、2点ななさんかける10のマイナス6乗、かけるキュー、かけるデルタピーの2乗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "圧力損失とガス流量から消費電力を求める正しい式はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。答えの選択肢は、ピーは、2点ななはちかける10のマイナス4乗、かけるキュー、かけるデルタピー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.reason01",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、流量と圧力損失の積に、2点ななはちかける10のマイナス4乗を掛ける式でした。条件は、流量が1時間あたりの立方メートルで、圧力損失はキロパスカルです。電力は1秒ごとの値なので、流量を3600で割ります。その流量に圧力損失を掛けます。3600分の1は約2点ななはちかける10のマイナス4乗です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流量は1時間あたりから1秒あたりに換算し、圧力損失を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "P = 2.78 × 10⁻⁴ Q Δp",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.reason01"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "P = 2.78 × 10⁻⁴ Q² Δp",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason01"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "P = 2.78 × 10⁻⁴ Q Δp²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason01"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "P = 2.73 × 10⁻⁶ Q Δp",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason01"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "P = 2.73 × 10⁻⁶ Q Δp²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.reason01",
+      "kind": "calc",
+      "title": "送風機の消費電力",
+      "rows": [
+        [
+          "時間を秒に換算",
+          "Q ÷ 3600（m³/s）"
+        ],
+        [
+          "圧力損失を掛ける",
+          "Δp × Q ÷ 3600（kW）"
+        ],
+        [
+          "公式の係数",
+          "1 ÷ 3600 ≈ 2.78 × 10⁻⁴"
+        ]
+      ],
+      "pinned_numbers": [
+        "流量 Q（m³/h）",
+        "圧力損失 Δp（kPa）",
+        "消費電力 P（kW）"
+      ],
+      "progressive": true,
+      "caption": "流量と圧力損失はどちらも1乗"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³/h",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "kW",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "Δp",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "デルタピー"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字記号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字記号",
+      "reading": "キュー"
+    }
+  ]
+}
