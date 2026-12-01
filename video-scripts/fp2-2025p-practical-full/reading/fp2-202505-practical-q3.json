@@ -1,0 +1,220 @@
+{
+  "question_id": "fp2-202505-practical-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202505_q.pdf#page=2",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202505_a.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "長谷川さんは、保有しているRM投資信託(追加型国内公募株式投資信託)の収益分配金を当年中に\n受け取った。RM投資信託の運用状況が下記<資料>のとおりである場合、収益分配後の個別元本とし\nて、正しいものはどれか。\n\n<資料>\n\n[長谷川さんが保有するRM投資信託の収益分配金受取時の状況]\n収益分配前の個別元本:10,800円\n収益分配前の基準価額:11,400円\n収益分配金:1,000円\n収益分配後の基準価額:10,400円",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9,800円"
+      },
+      {
+        "label_official": "2",
+        "text": "10,200円"
+      },
+      {
+        "label_official": "3",
+        "text": "10,400円"
+      },
+      {
+        "label_official": "4",
+        "text": "10,800円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "て、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。収益分配後の個別元本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長谷川さんは、保有しているアールエム投資信託、追加型国内公募株式投資信託、の収益分配金を当年中に受け取った。アールエム投資信託の運用状況が次、資料、のとおりである場合、収益分配後の個別元本として、正しいものはどれか。資料。長谷川さんが保有するアールエム投資信託の収益分配金受取時の状況。収益分配前の個別元本、10,800円収益分配前の基準価額、11,400円収益分配金、1,000円収益分配後の基準価額、10,400円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、9,800円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、10,200円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、10,400円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、10,800円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "て、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。10,400円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、10,400円、という内容でした。条件を確認します。個別元本は10,800円、基準価額は11,400円、収益分配金は1,000円、基準価額は10,400円。分配前基準価額11,400円と個別元本10,800円の差額600円が普通分配金。分配金1,000円のうち残り400円は特別分配金、元本払戻金、となり、個別元本はその分だけ減少、10,800-400イコール10,400円。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求める値は10,400円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "9,800円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.reason3"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10,200円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.reason3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "10,400円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10,800円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RM",
+      "meaning": "アルファベット表記",
+      "reading": "アールエム"
+    },
+    {
+      "literal": "=",
+      "meaning": "資料の表記",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.reason3",
+      "kind": "calc",
+      "title": "収益分配後の個別元本",
+      "rows": [
+        [
+          "1段階目",
+          "設問の答えは10,400円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "個別元本",
+          "10,800円"
+        ],
+        [
+          "基準価額",
+          "11,400円"
+        ],
+        [
+          "収益分配金",
+          "1,000円"
+        ],
+        [
+          "基準価額",
+          "10,400円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
