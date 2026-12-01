@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。3台です。",
+      "say": "正解は記号ウ、最低3台です。今度は太陽光発電が進みの無効電力も補うため、必要なコンデンサが減ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "太陽光発電が補償する進み無効電力は400、タンジェントかっこ、アークコサイン0点9、かっこ閉じイコール193点73、ケーブイエーアール。残る無効電力は366点11、マイナス193点73、イコール172点38、ケーブイエーアール。必要補償量は172点38、マイナス60点92、イコール111点46、ケーブイエーアールなので50キロバールのコンデンサは切り上げて3台必要。",
+      "say": "400キロワットを力率0点90の進みで運転すると、進みの無効電力は約193点73キロバールです。負荷の366点11からそれを引き、目標の力率で残せる60点92も引きます。コンデンサに求める補償は約111点46です。2台の100では足りず、3台です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -208,7 +208,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "発電設備でも無効電力を補償すれば、必要なコンデンサが減ります。",
+      "say": "太陽光が補う分を最初に引きます。残りの必要補償量から、50キロバールずつの台数を切り上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,17 +220,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -238,23 +238,23 @@
       "judgement_span": "3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -386,5 +386,40 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "太陽光が進み無効電力を補う場合",
+      "rows": [
+        [
+          "太陽光の進み",
+          "400√(1−0.90²)/0.90 ≈ 193.73 kvar"
+        ],
+        [
+          "受電点に残る遅れ",
+          "366.11−193.73 ≈ 172.38 kvar"
+        ],
+        [
+          "必要な追加補償",
+          "172.38−60.92 ≈ 111.46 kvar"
+        ],
+        [
+          "台数",
+          "111.46/50 ≈ 2.23 → 3台"
+        ]
+      ],
+      "caption": "受電の有効電力は300 kW",
+      "pinned_numbers": [
+        "太陽光400 kW・90％進み",
+        "目標98％遅れ",
+        "50 kvar/台"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q07-power-factor.png"
   ]
 }

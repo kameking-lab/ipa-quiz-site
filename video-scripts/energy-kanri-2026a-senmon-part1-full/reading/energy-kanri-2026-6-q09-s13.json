@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。1点66キロワットです。",
+      "say": "正解は記号ウ、約1点66キロワット。負荷がなくても、鉄心に交流の磁束を作るため損失が生じます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "星形1相の電圧は6600割るルート3、ブイ。無負荷損は3グラム添字0、ブイの2乗イコール3かける0点038かける10のマイナス3乗かけるかっこ、6600割るルート3、かっこ閉じの2乗イコール1655点28ワット、約1点66キロワット。",
+      "say": "線と線の電圧は6600ボルトなので、星形の1相は6600をルート3で割ります。電力を失う枝のコンダクタンスは0点038ミリジーメンスなので、1000で割ってジーメンスに直します。相電圧の2乗を掛けて1相分とし、3倍すると1点66キロワットです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -239,7 +239,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "星形結線の励磁回路では、線間電圧を相電圧に換算します。",
+      "say": "無負荷損は巻線の負荷電流ではなく、相電圧と鉄心の損失を表す枝から求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,17 +251,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "0.55",
-      "error_span": "0.55",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0.96",
-      "error_span": "0.96",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -269,23 +269,23 @@
       "judgement_span": "1.66",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "2.88",
-      "error_span": "2.88",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "3.32",
-      "error_span": "3.32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -482,5 +482,36 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "定格電圧での変圧器の無負荷損",
+      "rows": [
+        [
+          "相電圧",
+          "6600/√3 V"
+        ],
+        [
+          "コンダクタンス",
+          "0.038×10⁻³ S"
+        ],
+        [
+          "無負荷損",
+          "3 × g₀ × (6600/√3)² ≈ 1.66 kW"
+        ]
+      ],
+      "caption": "1相の励磁枝を3相分にする",
+      "pinned_numbers": [
+        "線間6600 V",
+        "星形",
+        "g₀ = 0.038 mS"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q09-transformer-equivalent.png"
   ]
 }

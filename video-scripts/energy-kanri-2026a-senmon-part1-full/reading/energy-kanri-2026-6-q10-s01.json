@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。375キロワットです。",
+      "say": "正解は記号ウ、375キロワットです。省エネの基準が適用される電動機には、電圧と出力の範囲があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "出題時点の法令、ジスに基づく説明。原問で述べる対象出力範囲は0点75キロワット以上375キロワット以下で、その他の付帯条件も満たす必要がある。",
+      "say": "出力の上限は375キロワットで、その値も含みます。下限は0点75キロワット、定格電圧は1000ボルト以下です。設問の基準に該当するかは、ほかの付帯条件も合わせて判定します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "対象となるかは、出力の上下限と付帯条件で判定します。",
+      "say": "定格出力で見た範囲は0点75以上375以下です。上限と下限のどちらも含みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "200",
-      "error_span": "200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "300",
-      "error_span": "300",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -210,15 +210,15 @@
       "judgement_span": "375",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "450",
-      "error_span": "450",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -301,6 +301,28 @@
       "literal": "－",
       "meaning": "演算・関係・区切り",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "table",
+      "title": "低圧三相誘導電動機の対象範囲",
+      "rows": [
+        [
+          "定格電圧",
+          "1000 V以下"
+        ],
+        [
+          "定格出力",
+          "0.75～375 kW、両端を含む"
+        ],
+        [
+          "そのほか",
+          "付帯条件も確認"
+        ]
+      ],
+      "caption": "出題時点の法令・JISの条件"
     }
   ]
 }

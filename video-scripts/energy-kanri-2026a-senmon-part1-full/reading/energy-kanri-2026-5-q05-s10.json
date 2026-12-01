@@ -157,7 +157,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。1です。",
+      "say": "正解は記号イ、1です。8ビットの2の補数では、左端が負の重みを足すかどうかを決めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "8ビットの負数は最上位ビットが1になり、その重みをマイナス128として残る7ビットの値を加えます。",
+      "say": "最上位が1ならマイナス128を足します。残り7ビットを全部1にしても足せるのは127なので、結果は必ず負になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "2の補数表現では最上位ビット0は非負の値に対応する。負の値では1です。",
+      "say": "先頭が0ならマイナス128は足しません。残りの重みはゼロか正なので、負にはなりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "最上位ビットが1なら、その桁の重みは負として扱います。",
+      "say": "2進数の1桁は0か1です。最上位が1のときが負の側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,8 +202,8 @@
       "verdict": "incorrect",
       "judgement_span": "0",
       "error_span": "0",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
@@ -211,23 +211,23 @@
       "judgement_span": "1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "126",
-      "error_span": "126",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -275,6 +275,27 @@
       "literal": "−",
       "meaning": "演算・関係・区切り",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "2の補数の最上位ビット",
+      "rows": [
+        [
+          "最上位1",
+          "−128を足す → 負"
+        ],
+        [
+          "最上位0",
+          "負の重みが入らない → 0以上"
+        ]
+      ],
+      "caption": "8ビットでは左端の重みが−128"
     }
   ]
 }

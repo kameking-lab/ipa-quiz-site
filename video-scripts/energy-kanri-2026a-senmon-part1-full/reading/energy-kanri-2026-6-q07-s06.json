@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。3です。",
+      "say": "正解は記号ウ、3乗です。風が速くなると、空気1キログラムの勢いと、毎秒通り過ぎる空気の量が両方増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "単位時間に通過する空気の質量はローエーブイ、単位質量の運動エネルギーはブイの2乗割る2なので、受ける風の動力はローエーブイの3乗割る2となり風速の3乗に比例する。",
+      "say": "風の動力は風速の3乗に比例します。風速が2倍なら、同じ面を毎秒通る質量が2倍。1キログラム当たりの運動エネルギーは速さの2乗なので4倍です。両方を掛け、毎秒では8倍です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "風速は、空気の通過量と空気の運動エネルギーの両方に効きます。",
+      "say": "通る質量の1乗と、質量当たりの運動エネルギーの2乗を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,17 +179,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -197,15 +197,15 @@
       "judgement_span": "3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -273,6 +273,35 @@
       "literal": "/",
       "meaning": "演算・関係・区切り",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "風が毎秒運ぶ運動エネルギー",
+      "rows": [
+        [
+          "毎秒の質量",
+          "ρAv、風速2倍で2倍"
+        ],
+        [
+          "質量当たりの運動エネルギー",
+          "v²/2、風速2倍で4倍"
+        ],
+        [
+          "風が毎秒運ぶエネルギー",
+          "ρAv³/2、風速2倍で8倍"
+        ]
+      ],
+      "caption": "面積と空気密度は一定",
+      "pinned_numbers": [
+        "面積A",
+        "空気密度ρ",
+        "風速v",
+        "2倍の例"
+      ],
+      "progressive": true
     }
   ]
 }

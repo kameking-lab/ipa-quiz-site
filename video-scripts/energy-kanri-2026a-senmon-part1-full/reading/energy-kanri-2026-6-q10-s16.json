@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。5点18キロボルトです。",
+      "say": "正解は記号ウ、約5点18キロボルトです。交流の電圧は、大きさだけでなく位相の向きも考えて足し引きします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "相電圧は6600割るルート3イコール3810点51、ブイ。力率100パーセントなのでアイとブイは同相で、電動機のイーイコールブイマイナスジェイエックス添字エス、アイより、イー、イコールルート大かっこ、かっこ、6600割るルート3、かっこ閉じの2乗プラスかっこ、38点6かける91、かっこ閉じの2乗、大かっこ閉じイコール5182点50、ブイ、約5点18キロボルト。",
+      "say": "線間6点6キロボルトをルート3で割ると、1相は約3点81キロボルトです。力率1なので電流は端子電圧と同じ向きです。同期リアクタンス38点6オームに91アンペアを掛けた電圧が、その向きと直角になります。2つの大きさを2乗して足し、平方根を取ります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "電圧とリアクタンスによる電圧降下は、位相も含めて計算します。",
+      "say": "同期リアクタンスによる電圧は端子電圧と直角です。直角三角形の斜辺を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,17 +201,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1.48",
-      "error_span": "1.48",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "3.81",
-      "error_span": "3.81",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -219,23 +219,23 @@
       "judgement_span": "5.18",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "7.32",
-      "error_span": "7.32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "7.48",
-      "error_span": "7.48",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -368,6 +368,34 @@
       "literal": "×",
       "meaning": "演算・関係・区切り",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "1相の誘導起電力の大きさ",
+      "rows": [
+        [
+          "端子の相電圧",
+          "6600/√3 ≈ 3811 V"
+        ],
+        [
+          "直角の電圧成分",
+          "38.6×91 ≈ 3513 V"
+        ],
+        [
+          "起電力の大きさ",
+          "√(3811²＋3513²) ≈ 5.18 kV"
+        ]
+      ],
+      "caption": "力率1、電機子抵抗は無視",
+      "pinned_numbers": [
+        "線間6600 V",
+        "91 A",
+        "Xs = 38.6 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

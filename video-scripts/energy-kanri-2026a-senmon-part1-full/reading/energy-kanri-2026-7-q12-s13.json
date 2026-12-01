@@ -210,7 +210,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。0点352パーユニットです。",
+      "say": "正解は記号イ、定格の約0点352です。回転を下げる方法では、全開の管路で必要な揚程から、回転速度を逆算します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -222,7 +222,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "弁全開でキューイコール0点5よりエイチイコールアールイコール0点625。丸1からかっこ、エヌスター、かっこ閉じの2乗イコールかっこ、0点625プラス0点2かける0点5の2乗、かっこ閉じ割る1点2イコール0点5625、エヌスターイコール0点75。丸2からイータスターイコール2かけるかっこ、2割る3、かっこ閉じマイナスかっこ、2割る3、かっこ閉じの2乗イコール8割る9。軸動力はキューエイチ割るイータスターイコール0点5かける0点625割るかっこ、8割る9、かっこ閉じイコール0点3515625、約0点352。実揚程があるため単純な速度の3乗則だけでは求められない。",
+      "say": "流量の比は0点5、管路の式で必要な揚程は0点625です。ポンプの式でこの高さになる回転速度の比は0点75です。流量をその速度で割ると3分の2で、効率はこの値を2倍し、その2乗を引いて9分の8です。流量と揚程の積を効率で割り、約0点352です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -234,7 +234,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "実揚程のあるポンプの軸動力は、単純な速度の三乗則だけでは求まりません。",
+      "say": "揚程、回転速度、効率の順に求めます。流量と揚程の積を効率の比で割れば、軸動力の定格比になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,9 +246,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "0.125",
-      "error_span": "0.125",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -256,39 +256,39 @@
       "judgement_span": "0.352",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "0.625",
-      "error_span": "0.625",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "0.750",
-      "error_span": "0.750",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "0.767",
-      "error_span": "0.767",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "カ",
       "verdict": "incorrect",
       "judgement_span": "0.889",
-      "error_span": "0.889",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -486,6 +486,37 @@
       "literal": "×",
       "meaning": "演算・関係・区切り",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "回転速度制御での軸動力の定格比",
+      "rows": [
+        [
+          "揚程の比",
+          "h = r = 0.625"
+        ],
+        [
+          "速度の比",
+          "(n*)² = (0.625＋0.2×0.5²)/1.2 → n* = 0.75"
+        ],
+        [
+          "効率の比",
+          "η* = 2×(2/3)−(2/3)² = 8/9"
+        ],
+        [
+          "軸動力の比",
+          "0.50×0.625/(8/9) ≈ 0.352"
+        ]
+      ],
+      "caption": "弁は全開、実際に水を上げる高さも含む",
+      "pinned_numbers": [
+        "q = 0.50",
+        "r = 0.5＋0.5q²"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -197,7 +197,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。5ニュートンメートルです。",
+      "say": "正解は記号ア、約5ニュートンメートルです。同じ重さのかごが片方上がり、片方下がると、重力による回転は打ち消し合います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "空カゴの重力成分は相殺するが、摩擦は両カゴの動きを妨げる。2台分の走行抵抗2かける5点092、エヌに半径0点5メートルを掛け、5点092、エヌかけるエム、約5ニュートンメートル。",
+      "say": "空のかご2台の重力の斜面成分は大きさが同じで、ドラムを逆向きに回すので相殺します。走行抵抗はどちらも動きを妨げるため、2台分を足します。約10点18ニュートンに半径0点5を掛けると約5点09です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "つるべ式で重さがつり合っても、走行抵抗は残ります。",
+      "say": "重力は反対向きで差し引きますが、摩擦は両方とも運動に逆らうので足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,39 +235,39 @@
       "judgement_span": "5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "40",
-      "error_span": "40",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -429,5 +429,36 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "つるべ式で空のかご2台を動かすトルク",
+      "rows": [
+        [
+          "重力による差",
+          "0 N"
+        ],
+        [
+          "走行抵抗の合計",
+          "2×5.09 ≈ 10.18 N"
+        ],
+        [
+          "トルク",
+          "10.18×0.50 ≈ 5.09 N·m"
+        ]
+      ],
+      "caption": "同じ質量のかごが逆向きに移動",
+      "pinned_numbers": [
+        "抵抗5.09 N/台",
+        "2台",
+        "半径0.50 m"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q11-hoists.png"
   ]
 }

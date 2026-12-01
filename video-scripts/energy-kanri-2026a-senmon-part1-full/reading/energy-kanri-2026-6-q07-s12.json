@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。7台です。",
+      "say": "正解は記号イ、最低7台です。力率98パーセントに達するため、受電点に残してよい無効電力を先に求めます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "力率98パーセントで許される遅れ無効電力は300、タンジェントかっこ、アークコサイン0点98、かっこ閉じイコール60点92、ケーブイエーアール。必要補償量は366点11、マイナス60点92、イコール305点19、ケーブイエーアール。50キロバールで割り切り上げると7台。6台では不足する。",
+      "say": "受電する有効電力は300キロワットです。力率0点98から計算すると、残せる遅れ無効電力は約60点92キロバールです。もとの366点11から引くと必要な補償は約305点19。1台が50なので、6台の300では少し不足し、7台必要です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -208,7 +208,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "必要台数は、補償容量を一台の容量で割って切り上げます。",
+      "say": "必要な305キロバール余りを50ずつ足すので、台数は切り上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,9 +220,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -230,31 +230,31 @@
       "judgement_span": "7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -396,5 +396,37 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "力率98％に必要なコンデンサ台数",
+      "rows": [
+        [
+          "残せる遅れ",
+          "300√(1−0.98²)/0.98 ≈ 60.92 kvar"
+        ],
+        [
+          "必要な補償",
+          "366.11−60.92 ≈ 305.19 kvar"
+        ],
+        [
+          "台数",
+          "305.19/50 ≈ 6.10 → 7台"
+        ]
+      ],
+      "caption": "太陽光は有効電力だけを供給",
+      "pinned_numbers": [
+        "300 kW",
+        "366.11 kvar",
+        "目標0.98",
+        "50 kvar/台"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q07-power-factor.png"
   ]
 }

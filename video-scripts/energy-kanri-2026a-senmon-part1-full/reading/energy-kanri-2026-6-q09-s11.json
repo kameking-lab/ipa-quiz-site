@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。短絡電流です。",
+      "say": "正解は記号ウ、短絡電流です。給電を止めず接点を移す途中では、電圧の違う隣り合う点が一時的につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "隣接タップには電位差があるため、その端子を直接橋絡すると短絡電流が流れる。抵抗やリアクトルでこれを制限する。",
+      "say": "隣り合うタップの間には電圧差があります。違う電圧の2点をつなぐと、その間に短絡電流が流れます。抵抗やリアクトルを通すことで、切換え中のこの電流を制限します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "過電流は過大な電流全般で、ここではタップ間橋絡に伴う短絡電流と特定できる。この空欄では短絡電流が適切。",
+      "say": "過電流は大き過ぎる電流全般です。ここでは電位の異なる2つのタップをつないだ原因まで分かるので、短絡電流と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "充電電流は静電容量を充電する電流。この空欄では短絡電流が適切。",
+      "say": "充電電流は静電容量に電荷をためるときの電流です。タップ同士を一時的につなぐ電流とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "地絡電流は回路から大地へ流れる事故電流。この空欄では短絡電流が適切。",
+      "say": "地絡電流は大地に向かう経路で流れます。設問で一時的につながるのは隣り合うタップ同士です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "橋絡で発生する電流は、隣り合うタップの電位差によるものです。",
+      "say": "切換え中は、電圧が違うタップをつないだときの電流を抵抗やリアクトルで抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,15 +209,15 @@
       "judgement_span": "過電流",
       "error_span": "過電流",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "充電電流",
       "error_span": "充電電流",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
@@ -225,15 +225,15 @@
       "judgement_span": "短絡電流",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "地絡電流",
       "error_span": "地絡電流",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
     }
   ],
   "symbols": [
@@ -266,6 +266,28 @@
       "literal": "［11］",
       "meaning": "解答欄",
       "reading": "空欄11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "steps",
+      "title": "負荷を切らずにタップを換える",
+      "rows": [
+        [
+          "一時的な橋絡",
+          "隣接タップ間に短絡電流"
+        ],
+        [
+          "制限",
+          "抵抗またはリアクトル"
+        ],
+        [
+          "切換え後",
+          "選んだタップへ移る"
+        ]
+      ],
+      "caption": "電位の違う隣接端子を一時的につなぐ"
     }
   ]
 }

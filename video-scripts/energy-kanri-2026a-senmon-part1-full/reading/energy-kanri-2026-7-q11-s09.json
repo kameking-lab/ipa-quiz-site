@@ -196,7 +196,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。5ニュートンです。",
+      "say": "正解は記号イ、約5ニュートンです。走行抵抗はかごの重さのうち、斜面を押す成分に関わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "単位質量当たりの走行抵抗に50キログラムを掛け、50かける12かける9点8かける10のマイナス3乗かけるコサイン30度イコール5点092、エヌ、最も近い5ニュートン。",
+      "say": "問題の1キログラム当たりの式に、空のかごの50キログラムを掛けます。重力加速度9点8と30度のコサインを使い、12かける0点001という係数も掛けると約5点09ニュートンです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "走行抵抗は、斜面に垂直な力の成分に比例します。",
+      "say": "摩擦の計算で使うのは斜面に垂直な成分なので、サインではなくコサインを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,9 +232,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -242,31 +242,31 @@
       "judgement_span": "5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "16",
-      "error_span": "16",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -428,5 +428,33 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "空のかご1台の走行抵抗",
+      "rows": [
+        [
+          "斜面を押す力",
+          "50×9.8×cos30° ≈ 424.35 N"
+        ],
+        [
+          "走行抵抗",
+          "0.012×424.35 ≈ 5.09 N"
+        ]
+      ],
+      "caption": "斜面に垂直な成分に比例",
+      "pinned_numbers": [
+        "50 kg",
+        "30°",
+        "g = 9.8 m/s²",
+        "係数0.012"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q11-hoists.png"
   ]
 }

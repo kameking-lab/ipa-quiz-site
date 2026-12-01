@@ -196,7 +196,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。245ニュートンです。",
+      "say": "正解は記号ア、245ニュートンです。かごの重さのうち、斜面に沿って下へ引く分だけを求めます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "重力の斜面方向成分はエムジー、サインシータイコール50かける9点8かけるサイン30度イコール245ニュートン。490ニュートンは重力そのもの。",
+      "say": "質量50キログラムに重力加速度9点8を掛けると、鉛直下向きに490ニュートンです。斜面が30度なので、斜面方向は30度のサイン、2分の1を掛けます。245ニュートンになります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "斜面方向の力は、重力を斜面に沿う成分に分解して求めます。",
+      "say": "490ニュートンは重力全体です。斜面と平行な成分は、そこにサイン30度を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,39 +234,39 @@
       "judgement_span": "245",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "265",
-      "error_span": "265",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "386",
-      "error_span": "386",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "424",
-      "error_span": "424",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "490",
-      "error_span": "490",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -433,5 +433,32 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "空のかごを斜面下へ引く重力",
+      "rows": [
+        [
+          "重力全体",
+          "50 × 9.8 = 490 N"
+        ],
+        [
+          "斜面方向",
+          "490 sin30° = 245 N"
+        ]
+      ],
+      "caption": "重力を斜面に沿う向きに分ける",
+      "pinned_numbers": [
+        "50 kg",
+        "g = 9.8 m/s²",
+        "斜面30°"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q11-hoists.png"
   ]
 }

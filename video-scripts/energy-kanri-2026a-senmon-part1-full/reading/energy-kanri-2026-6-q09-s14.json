@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。99点2パーセントです。",
+      "say": "正解は記号イ、約99点2パーセントです。効率は入ってきた電力のうち、負荷へ有効に渡った分の割合です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "有効出力は1500かける0点8イコール1200キロワット。負荷損約8点00キロワットと無負荷損約1点66キロワットを加えると、効率は1200割るかっこ、1200プラス8点00プラス1点66、かっこ閉じかける100イコール99点20、パーセント。",
+      "say": "容量1500キロボルトアンペアに力率0点8を掛けると、出力は1200キロワットです。入力には、これに巻線の負荷損8点00と無負荷損1点66を足します。1200を1209点66で割って、約99点2パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -239,7 +239,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "変圧器の入力は、有効出力に負荷損と無負荷損を加えた値です。",
+      "say": "効率で使う出力は皮相電力ではなく有効電力です。分母には2種類の損失を足した入力を置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,9 +251,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "89.9",
-      "error_span": "89.9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -261,31 +261,31 @@
       "judgement_span": "99.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "99.5",
-      "error_span": "99.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "99.7",
-      "error_span": "99.7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "99.8",
-      "error_span": "99.8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -462,5 +462,37 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "定格容量での変圧器効率",
+      "rows": [
+        [
+          "有効出力",
+          "1500 × 0.80 = 1200 kW"
+        ],
+        [
+          "有効入力",
+          "1200＋8.00＋1.66 = 1209.66 kW"
+        ],
+        [
+          "効率",
+          "1200/1209.66 ≈ 99.2％"
+        ]
+      ],
+      "caption": "力率0.80の平衡負荷",
+      "pinned_numbers": [
+        "1500 kV·A",
+        "力率0.80",
+        "負荷損8.00 kW",
+        "無負荷損1.66 kW"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q09-transformer-equivalent.png"
   ]
 }

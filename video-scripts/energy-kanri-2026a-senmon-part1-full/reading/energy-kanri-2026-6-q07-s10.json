@@ -189,7 +189,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。98点7パーセントです。",
+      "say": "正解は記号ア、力率は約98点7パーセントです。コンデンサは、遅れ無効電力を打ち消す方向に働きます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "コンデンサ投入後の無効電力は366点11、マイナス250イコール116点11、ケーブイエーアール。力率は700割るルートかっこ、700の2乗プラス116点11、の2乗、かっこ閉じかける100イコール98点65、パーセント、約98点7パーセント。",
+      "say": "有効電力700キロワットは変わりません。遅れの366点11キロバールから、50キロバール5台の250を引くと116点11です。有効と無効の両方を2乗して足し、平方根を取った値が皮相電力です。700をこの値で割り、百分率にすると約98点7です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -213,7 +213,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "進相コンデンサは、遅れ無効電力を打ち消す方向に働きます。",
+      "say": "コンデンサ投入後に変わるのは無効電力です。力率は、有効電力を皮相電力で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,39 +227,39 @@
       "judgement_span": "98.7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "98.9",
-      "error_span": "98.9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "99.2",
-      "error_span": "99.2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "99.5",
-      "error_span": "99.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "99.6",
-      "error_span": "99.6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -416,5 +416,36 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "コンデンサ5台を投入した力率",
+      "rows": [
+        [
+          "補償した量",
+          "50 × 5 = 250 kvar"
+        ],
+        [
+          "残る遅れ無効電力",
+          "366.11−250 = 116.11 kvar"
+        ],
+        [
+          "力率",
+          "700/√(700²＋116.11²) ≈ 98.65％ → 98.7％"
+        ]
+      ],
+      "caption": "遅れを正、コンデンサの進みを負とする",
+      "pinned_numbers": [
+        "P = 700 kW",
+        "Q = 366.11 kvar",
+        "50 kvar × 5台"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q07-power-factor.png"
   ]
 }

@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。0点344です。",
+      "say": "正解は記号ウ、約0点344です。補機だけで使うエネルギーを、走行も含む全体で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "最適速度はかっこ、1点25かける1000、かっこ閉じの、指数は1割る3、の累乗イコール10点77217、エム割るエス。補機の距離当たり消費は1000割るブイ添字0、イコール92点83177、全体は130点666、プラス1点5かける92点83177、イコール269点9143、比は0点34393、約0点344。",
+      "say": "補機は1000ワットで、最適速度は丸める前で約10点77メートル毎秒です。1000を速度で割ると、1キロメートル当たり約92点83キロジュール。転がりと空気抵抗も含む全体は約269点91です。92点83を全体で割ると0点344です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -218,7 +218,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "電費に占める補機の割合は、同じ速度で各成分を計算して求めます。",
+      "say": "分子は補機だけ、分母は転がり抵抗、空気抵抗、補機の合計です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,17 +230,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "0.325",
-      "error_span": "0.325",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0.335",
-      "error_span": "0.335",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -248,23 +248,23 @@
       "judgement_span": "0.344",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "0.356",
-      "error_span": "0.356",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "0.37",
-      "error_span": "0.37",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -557,6 +557,34 @@
       "literal": "×",
       "meaning": "演算・関係・区切り",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "走行全体に占める補機の割合",
+      "rows": [
+        [
+          "補機の消費",
+          "1000/10.772 ≈ 92.83 kJ/km"
+        ],
+        [
+          "全体",
+          "130.67＋1.5×92.83 ≈ 269.91 kJ/km"
+        ],
+        [
+          "割合",
+          "92.83/269.91 ≈ 0.344"
+        ]
+      ],
+      "caption": "速さは丸める前の値を使う",
+      "pinned_numbers": [
+        "補機1000 W",
+        "最適速度10.772 m/s",
+        "転がり130.67 kJ/km"
+      ],
+      "progressive": true
     }
   ]
 }

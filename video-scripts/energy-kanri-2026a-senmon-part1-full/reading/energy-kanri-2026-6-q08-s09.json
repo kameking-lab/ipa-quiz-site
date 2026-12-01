@@ -214,7 +214,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[カ]",
-      "say": "正解は記号カ。104ボルトです。",
+      "say": "正解は記号カ、約104ボルトです。片側だけ負荷が大きいと、中性線にも電流が流れ、負荷の中性点の電圧がずれます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -226,7 +226,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "ユー線電流は20プラス40イコール60アンペア、ブイ線は40プラス40イコール80アンペア。中性線は差20アンペアが変圧器から負荷へ流れ、中性点電位はマイナス0点6ボルト。ブイ添字1、イコール105マイナス60かける0点03プラス20かける0点03イコール103点8ボルト。選択肢では整数104ボルトを選ぶ。",
+      "say": "負荷1には20アンペア、両端をつなぐ負荷3には40アンペアが流れます。ユー線は合計60アンペアです。反対のブイ線は80アンペアなので、中性線には差の20が流れます。105ボルトからユー線の下がり1点8を引き、中性点も0点6低くなる分を足すと103点8です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -238,7 +238,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[カ]",
-      "say": "単相三線式では、中性線の電位も負荷端電圧に影響します。",
+      "say": "負荷1の電圧は、ユー線の電圧と中性線の電圧の差です。どちらが下がったかを別々に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -250,41 +250,41 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "99",
-      "error_span": "99",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-6"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-6"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "101",
-      "error_span": "101",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-6"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "102",
-      "error_span": "102",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-6"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "103",
-      "error_span": "103",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-6"
     },
     {
       "choice_label": "カ",
@@ -292,7 +292,7 @@
       "judgement_span": "104",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-6"
     }
   ],
   "symbols": [
@@ -419,5 +419,38 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "calc",
+      "title": "単相3線で負荷R₁にかかる電圧",
+      "rows": [
+        [
+          "負荷側u線",
+          "105−60×0.03 = 103.2 V"
+        ],
+        [
+          "負荷側中性点",
+          "−20×0.03 = −0.6 V"
+        ],
+        [
+          "差",
+          "103.2−(−0.6) = 103.8 V → 104 V"
+        ]
+      ],
+      "caption": "各線の抵抗は同じ、基準は変圧器側の中性点",
+      "pinned_numbers": [
+        "105 V",
+        "0.03 Ω/線",
+        "Iu = 60 A",
+        "In = 20 A",
+        "Iv = 80 A"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q08-three-wire.png"
   ]
 }

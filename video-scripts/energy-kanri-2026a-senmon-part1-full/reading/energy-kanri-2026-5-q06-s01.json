@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。2です。",
+      "say": "正解は記号イ、2倍です。連続した波を数字で残すには、波の動きに比べて十分細かい間隔で値を取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "帯域制限された信号では、サンプリング周波数を最高周波数の2倍を超える値にするのが標本化定理の条件。",
+      "say": "最高周波数の2倍を超える頻度で測ります。速く揺れる成分ほど短い間隔で測る必要があります。たとえば上限が1000ヘルツなら毎秒2000回を超える頻度です。少なすぎると、取った点が別のゆっくりした波にも見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "最高周波数から標本化周波数の下限が決まります。",
+      "say": "基準は信号に含まれる最も速い成分の2倍です。ちょうど2倍では足りない場合があるので、超えるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,9 +178,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -188,23 +188,23 @@
       "judgement_span": "2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -252,6 +252,30 @@
       "literal": "－",
       "meaning": "演算・関係・区切り",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "信号を元に戻せる標本化",
+      "rows": [
+        [
+          "条件",
+          "標本化周波数 ＞ 2 × fmax"
+        ],
+        [
+          "上限1000 Hzなら",
+          "毎秒2000回を超えて記録"
+        ]
+      ],
+      "caption": "信号の周波数に上限がある条件",
+      "pinned_numbers": [
+        "上限fmax",
+        "基準2倍",
+        "例1000 Hz"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。マイナス2です。",
+      "say": "正解は記号イ、マイナス2です。まったく同じビット列でも、符号付きと符号なしで値が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "符号なしでは254だが、最上位ビット1の8ビット2の補数なので254マイナス256イコールマイナス2。反転して1を加えても絶対値2になる。",
+      "say": "8桁の左端は1です。符号なしで読むと254ですが、2の補数では、この左端の重みをプラス128からマイナス128に変えます。差の256を引くとマイナス2です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "同じビット列でも、符号の扱いによって数値は変わります。",
+      "say": "符号なしで読んでから256を引けるのは、8ビットで先頭が1のときです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,9 +197,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "−3",
-      "error_span": "−3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -207,23 +207,23 @@
       "judgement_span": "−2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "−1",
-      "error_span": "−1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "254",
-      "error_span": "254",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -271,6 +271,34 @@
       "literal": "=",
       "meaning": "演算・関係・区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "1111 1110₂を符号付きで読む",
+      "rows": [
+        [
+          "符号なしの値",
+          "254"
+        ],
+        [
+          "左端の重みの変更",
+          "＋128 → −128、差は−256"
+        ],
+        [
+          "符号付きの値",
+          "254−256 = −2"
+        ]
+      ],
+      "caption": "8ビットの2の補数",
+      "pinned_numbers": [
+        "1111 1110₂",
+        "左端1",
+        "2⁸ = 256"
+      ],
+      "progressive": true
     }
   ]
 }

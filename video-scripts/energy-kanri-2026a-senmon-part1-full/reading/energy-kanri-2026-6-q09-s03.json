@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。ヒステリシスです。",
+      "say": "正解は記号ア、ヒステリシスです。鉄心は、今の電流だけでなく、直前にどう磁化されたかの影響も受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "鉄心の磁化にはヒステリシスと非線形性があり、正弦波の主磁束を作る励磁電流はひずんだ波形となります。",
+      "say": "ヒステリシスは磁化の履歴です。磁化する力を増やすときと減らすときで、同じ力でも磁束が違います。この性質や飽和があるため、磁束が滑らかな波でも、磁束を作る電流には高調波が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "飽和磁束は飽和領域の磁束を表す量で、ここで述べる履歴現象の名称ではない。この空欄ではヒステリシスが適切。",
+      "say": "飽和磁束は、強く磁化して磁束が増えにくくなった状態での磁束の大きさです。履歴の性質を表す語とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "うず電流は鉄心内部等を流れる誘導電流。この空欄ではヒステリシスが適切。",
+      "say": "うず電流は、磁束が変化すると鉄心の中を回る電流です。増やすときと減らすときで磁化の道筋が違うことはヒステリシスと呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "残留磁束は磁化力を除いたときにも残る磁束。この空欄ではヒステリシスが適切。",
+      "say": "残留磁束は、磁化する力を取り去っても残る磁束です。履歴の結果として現れる一つの量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "正弦波の磁束を作る励磁電流が、正弦波になるとは限りません。",
+      "say": "ヒステリシスがあると、磁化の力が同じでも前の状態によって磁束が違い、必要な電流がサイン波から崩れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,23 +209,23 @@
       "judgement_span": "ヒステリシス",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "うず電流",
       "error_span": "うず電流",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "残留磁束",
       "error_span": "残留磁束",
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
@@ -233,7 +233,7 @@
       "judgement_span": "飽和磁束",
       "error_span": "飽和磁束",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     }
   ],
   "symbols": [
@@ -281,6 +281,27 @@
       "literal": "－",
       "meaning": "演算・関係・区切り",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "鉄心の履歴とその結果",
+      "rows": [
+        [
+          "ヒステリシス",
+          "履歴によって磁束が異なる"
+        ],
+        [
+          "残留磁束",
+          "磁化する力を0にしても残る磁束"
+        ]
+      ],
+      "caption": "磁化の力を増やす経路と減らす経路を区別"
     }
   ]
 }

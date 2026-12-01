@@ -175,7 +175,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解は記号エ。125キロメートルあたりワット時です。",
+      "say": "正解は記号エ、1キロメートル当たり125ワット時以下です。使える電池のエネルギーを走りたい距離で分けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "100キロワット時イコール100000ワット時。これを800キロメートルで割ると125キロメートルあたりワット時。",
+      "say": "使える100キロワット時は10万ワット時です。800キロメートルに分けると、1キロメートル当たり125ワット時です。平均でこれを超えると、800キロメートルの前に電池を使い切ります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "使える蓄電池容量を走行距離で割ると、許容される平均電費が出ます。",
+      "say": "蓄電池の量をワット時に直し、距離で割ると、距離当たりに使える上限が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,25 +212,25 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "95",
-      "error_span": "95",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "エ",
@@ -238,15 +238,15 @@
       "judgement_span": "125",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "135",
-      "error_span": "135",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-4"
     }
   ],
   "symbols": [
@@ -519,6 +519,33 @@
       "literal": "W·h",
       "meaning": "単位",
       "reading": "ワット時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "calc",
+      "title": "800 km走るための平均電費",
+      "rows": [
+        [
+          "エネルギーの換算",
+          "100000 W·h"
+        ],
+        [
+          "距離で割る",
+          "100000/800 = 125 W·h/km"
+        ],
+        [
+          "条件",
+          "平均125 W·h/km以下"
+        ]
+      ],
+      "caption": "電池の利用可能な分だけを使用",
+      "pinned_numbers": [
+        "利用可能100 kW·h",
+        "距離800 km"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。マイナス128です。",
+      "say": "正解は記号ア、マイナス128です。8桁の2進数を負の数にも使えるように、先頭の桁に負の重みを持たせます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "8ビットの2の補数表現の値域はマイナス2の7乗から2の7乗マイナス1、すなわちマイナス128から127。0を含む非負側が128通り、負側も128通りになる。",
+      "say": "8ビットの先頭の重みはマイナス2の7乗、マイナス128です。最小になるのは、先頭だけが1で、残り7桁がすべてゼロのときです。ゼロを含む反対側は、先頭ゼロで残りがすべて1の127までです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "符号付き整数の値域では、ゼロを非負側に含めます。",
+      "say": "8ビットの2の補数では、負の側に128通り、ゼロを含む非負の側にも128通りあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,31 +199,31 @@
       "judgement_span": "−128",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "−127",
-      "error_span": "−127",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "−126",
-      "error_span": "−126",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "−125",
-      "error_span": "−125",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -276,6 +276,34 @@
       "literal": "⁷",
       "meaning": "上付き指数",
       "reading": "の7乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "8ビット符号付き整数の最小値",
+      "rows": [
+        [
+          "最小値",
+          "1000 0000₂ → −128"
+        ],
+        [
+          "最大値",
+          "0111 1111₂ → 127"
+        ],
+        [
+          "値域",
+          "−128～127"
+        ]
+      ],
+      "caption": "2の補数では最上位だけ負の重み",
+      "pinned_numbers": [
+        "8ビット",
+        "最上位−2⁷",
+        "下位7桁"
+      ],
+      "progressive": true
     }
   ]
 }

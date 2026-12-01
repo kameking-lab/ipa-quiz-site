@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。0点545オームです。",
+      "say": "正解は記号イ、約0点545オーム。抵抗の損失は、電流の2乗に抵抗を掛けた値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電機子回路損は三相分で3アイの2乗アール添字エー、入力ルート3かける6点6かける91キロワットから求めた回路損13点530、キロワットを使い、アール添字エー、イコール13530、割るかっこ、3かける91の2乗、かっこ閉じイコール0点5446、オーム、約0点545オーム。",
+      "say": "電機子回路損13点53キロワットは3相分です。まず13530ワットに直し、3で割って1相分にします。1相の電流91アンペアの2乗で割ると、1相の抵抗は約0点545オームです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "電機子1相の抵抗は、三相分の抵抗損から換算します。",
+      "say": "問われたのは1相の抵抗です。3相の損失のまま電流の2乗で割ると、3倍になってしまいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,9 +201,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "0.424",
-      "error_span": "0.424",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -211,31 +211,31 @@
       "judgement_span": "0.545",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "0.665",
-      "error_span": "0.665",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "0.786",
-      "error_span": "0.786",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "1.59",
-      "error_span": "1.59",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -348,6 +348,30 @@
       "literal": "/",
       "meaning": "演算・関係・区切り",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "1相分の電機子抵抗",
+      "rows": [
+        [
+          "電力を換算",
+          "13.53 kW = 13530 W"
+        ],
+        [
+          "1相の抵抗",
+          "13530/(3×91²) ≈ 0.545 Ω"
+        ]
+      ],
+      "caption": "抵抗損は3相合計で3I²Rₐ",
+      "pinned_numbers": [
+        "回路損13.53 kW",
+        "91 A",
+        "3相"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -180,7 +180,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。130点7です。",
+      "say": "正解は記号ア、1キロメートル当たり約130点7キロジュールです。タイヤを転がす抵抗の分は、このモデルでは速度によらず一定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -192,7 +192,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "速度に依存しない転がり抵抗の項はかっこ、100割る90、かっこ閉じかける0点006かける2000かける9点8イコール130点666、キロメートルあたりキロジュール、約130点7。",
+      "say": "質量2000キログラムに重力加速度9点8を掛け、転がり抵抗係数0点006を掛けると、力は117点6ニュートンです。駆動の効率は90パーセントなので、電源から必要な分は0点9で割ります。1キロメートルでは約130点7キロジュールです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "転がり抵抗による距離当たりの消費は、速度に依存しません。",
+      "say": "1ニュートンの力で1キロメートル進む仕事は1キロジュールです。駆動の効率を分母に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,39 +218,39 @@
       "judgement_span": "130.7",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "135.2",
-      "error_span": "135.2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "140.8",
-      "error_span": "140.8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "145.5",
-      "error_span": "145.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "150.3",
-      "error_span": "150.3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -533,6 +533,31 @@
       "literal": "×",
       "meaning": "演算・関係・区切り",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "速度に依存しない転がり抵抗の項",
+      "rows": [
+        [
+          "転がり抵抗",
+          "0.006×2000×9.8 = 117.6 N"
+        ],
+        [
+          "電源側の消費",
+          "117.6/0.90 ≈ 130.7 kJ/km"
+        ]
+      ],
+      "caption": "エネルギーを1 km当たりで表示",
+      "pinned_numbers": [
+        "質量2000 kg",
+        "係数0.006",
+        "g = 9.8 m/s²",
+        "効率90％"
+      ],
+      "progressive": true
     }
   ]
 }

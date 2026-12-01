@@ -197,7 +197,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。25ワットです。",
+      "say": "正解は記号イ、約25ワットです。2台のかごを動かすうち、この場合に動力が必要なのは、摩擦に逆らう分です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "2台分の走行抵抗2かける5点092、エヌに速度2点5秒あたりメートルを掛け、25点461、ワット。最も近い25ワットを選ぶ。",
+      "say": "走行抵抗は1台当たり約5点09ニュートンで、2台分だと約10点18です。時速9キロメートルは秒速2点5メートルなので、抵抗に速さを掛けると約25点46ワットです。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "定速での動力は、運動に逆らう力と移動速度の積です。",
+      "say": "2台分の摩擦を足してから速さを掛けます。重力の分は片方が上がり片方が下がって相殺します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,9 +233,9 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "13",
-      "error_span": "13",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
@@ -243,31 +243,31 @@
       "judgement_span": "25",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "32",
-      "error_span": "32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "44",
-      "error_span": "44",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-2"
     }
   ],
   "symbols": [
@@ -434,5 +434,32 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "つるべ式で空のかごを動かす動力",
+      "rows": [
+        [
+          "抵抗を合計",
+          "約10.18 N"
+        ],
+        [
+          "動力",
+          "10.18×2.5 ≈ 25.46 W → 25 W"
+        ]
+      ],
+      "caption": "重力による回転の効果は相殺",
+      "pinned_numbers": [
+        "2台",
+        "抵抗5.09 N/台",
+        "9 km/h = 2.5 m/s"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/energy-kanri/2026/electric-q11-hoists.png"
   ]
 }

@@ -169,7 +169,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。5パーセントです。",
+      "say": "正解は記号ウ、5パーセントです。総合電圧ひずみ率は、元の周波数の電圧に対する高調波全体の大きさを表します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "高調波環境目標は高圧配電系統で総合電圧ひずみ率5パーセント。出題時点のガイドラインに基づいて公式正答を採用する。",
+      "say": "高圧配電系統の環境目標が5パーセントです。それを保つために、対象となる需要家が電源側へ流す高調波電流の上限は、調波の次数と契約電力に応じて定められています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -192,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "総合電圧ひずみ率の目標値と、次数ごとの流出電流基準は別です。",
+      "say": "5パーセントは高圧配電系統の電圧のひずみの目標です。各需要家の電流上限とは異なる指標です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,17 +204,17 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -222,15 +222,15 @@
       "judgement_span": "5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -278,6 +278,24 @@
       "literal": "kW",
       "meaning": "単位",
       "reading": "キロワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "table",
+      "title": "高圧配電系統の高調波対策",
+      "rows": [
+        [
+          "環境目標",
+          "総合電圧ひずみ率5％"
+        ],
+        [
+          "需要家側",
+          "契約電力1 kW当たり、次数ごとの流出電流を制限"
+        ]
+      ],
+      "caption": "出題時点の高調波抑制対策ガイドライン"
     }
   ]
 }
