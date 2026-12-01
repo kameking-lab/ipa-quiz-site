@@ -1,0 +1,350 @@
+{
+  "question_id": "saibansho-ippan-dai-2024-annual-senmon-40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13mondai/02-XYC-13senmontashi.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13seitou/XYC-13senmonseitou.pdf"
+  },
+  "original": {
+    "prompt": "個人の効用関数が次のように与えられているとする。\n\nu＝(24−L)²x\n\nu：効用水準、x：X財の消費量、L：労働時間\n\nこの個人は、労働により得た賃金所得のすべてを X 財の購入に充て、賃金所得以外に所得はないものとする。また、1 日（24 時間）を労働時間か余暇時間のいずれかに充てるものとする。X 財の価格を p、1 時間あたりの賃金を w とするとき、この個人の X 財の需要関数として妥当なものはどれか。\n12p",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "x＝24−12p/w"
+      },
+      {
+        "label_official": "2",
+        "text": "x＝12−8w/p"
+      },
+      {
+        "label_official": "3",
+        "text": "x＝8"
+      },
+      {
+        "label_official": "4",
+        "text": "x＝8w/p"
+      },
+      {
+        "label_official": "5",
+        "text": "x＝12p/w"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "経済理論について、妥当ものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。経済理論。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "個人の効用関数が次のように与えられているとする。uイコール、24引くL、の2乗x。uの記述、効用水準、x、X財の消費量、L、労働時間。この個人は、労働により得た賃金所得のすべてをX財の購入に充て、賃金所得以外に所得はないものとする。また、1日、24時間、を労働時間か余暇時間のいずれかに充てるものとする。X財の価格をp、1時間あたりの賃金をwとするとき、この個人のX財の需要関数として妥当なものはどれか。12p。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。xイコール24から12p割るw。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。xイコール12から8w割るp。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。xイコール8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。xイコール8w割るp。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。xイコール12p割るw。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "経済理論について、妥当ものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。xイコール8w割るpです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「xイコール8w割るp」という内容でした。条件は、1日、24時間、1時間です。xイコールwL割るpを効用に代入してLで微分すると、導関数は、w割るp、24引くL、24から3リットル、です。内部最大点はLイコール8なので、需要関数はxイコール8w割るpとなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「xイコール24から12p割るw」という内容でした。予算制約から財の量はxイコールwL割るpであり、効用を最大にする労働時間は8です。財の需要は24から12p割るwにはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「xイコール12から8w割るp」という内容でした。所得はwLであるから、最適労働時間8を予算制約に入れるとxイコール8w割るpになる。12からその量を引く項は生じない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「xイコール8」という内容でした。8は効用を最大にする労働時間です。財の消費量はその賃金所得8wを財の価格pで割って求める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「xイコール12p割るw」という内容でした。賃金が上がれば、一定の労働時間で買える財の量は増える。xイコール12p割るwは賃金や価格に対する関係が逆であり、実際はxイコール8w割るpです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "xイコールwL割るpを効用に代入してLで微分すると、導関数は、w割るp、24引くL、24から3リットル、です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "x＝24−12p/w",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "x＝12−8w/p",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "x＝8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "x＝8w/p",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "x＝12p/w",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "u:",
+      "meaning": "記述ラベル",
+      "reading": "uの記述、"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き数字は指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    },
+    {
+      "literal": "24−12",
+      "meaning": "数値の範囲",
+      "reading": "24から12"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "12−8",
+      "meaning": "数値の範囲",
+      "reading": "12から8"
+    },
+    {
+      "literal": "24−3",
+      "meaning": "数値の範囲",
+      "reading": "24から3"
+    },
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "1 日、24 時間、1 時間"
+        ],
+        [
+          "途中式",
+          "x=wL/pを効用に代入してLで微分すると、導関数は(w/p)(24−L)(24−3L)です"
+        ],
+        [
+          "途中式",
+          "内部最大点はL=8なので、需要関数はx=8w/pとなります"
+        ],
+        [
+          "答え",
+          "x=8w/p"
+        ]
+      ],
+      "pinned_numbers": [
+        "1 日",
+        "24 時間",
+        "1 時間"
+      ],
+      "progressive": true
+    }
+  ]
+}

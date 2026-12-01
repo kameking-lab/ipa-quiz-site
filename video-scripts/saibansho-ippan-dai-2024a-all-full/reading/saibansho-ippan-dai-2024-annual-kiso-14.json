@@ -1,0 +1,321 @@
+{
+  "question_id": "saibansho-ippan-dai-2024-annual-kiso-14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13mondai/01-XYC-13kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13seitou/XYC-13kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃ、Ｄ、Ｅ、Ｆの６つの工場で、ある製品をそれぞれ 1000 個ずつ作ったところ、1000 個とも正規のものより３ｇだけ軽い不良品を作ってしまった工場があることがわかった。正規の製品１個の重量はわかっているが、不良品を作った工場は１つとは限らない。\nいま、６つの工場で作られた製品の中から、工場によって異なる個数（Ａ＜Ｂ＜Ｃ＜Ｄ＜Ｅ＜Ｆ）の製品をピックアップし、その総重量を量り、不良品を作った工場を特定することを考える。ピックアップする製品の個数は、その総重量を１回量るだけで不良品を作った工場を特定できるのに必要な最小個数とする。\nこの場合、ピックアップした製品の総重量が正規の総重量よりも 18 ｇ軽ければ不良品はＢ工場とＣ工場で作られたとわかり、99 ｇ軽ければ不良品はＡ工場とＦ工場で作られたとわかる。\n今回、ピックアップした製品の総重量を量ったところ、正規の総重量よりも 135 ｇ軽かった。このとき、不良品を作った工場を全て挙げているものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｃ工場とＤ工場とＥ工場"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ工場とＥ工場とＦ工場"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃ工場とＤ工場とＦ工場"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ工場とＢ工場とＥ工場とＦ工場"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ工場とＣ工場とＤ工場とＦ工場"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "このとき、不良品を作った工場を全て挙げているものは次のうちどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。判断推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A、B、C、D、E、Fの6つの工場で、ある製品をそれぞれ1000個ずつ作ったところ、1000個とも正規のものより3グラムだけ軽い不良品を作ってしまった工場があることがわかった。正規の製品1個の重量はわかっているが、不良品を作った工場は1つとは限らない。いま、6つの工場で作られた製品の中から、工場によって異なる個数、Aは次の値より小さい。Bは次の値より小さい。Cは次の値より小さい。Dは次の値より小さい。Eは次の値より小さい。F、の製品をピックアップし、その総重量を量り、不良品を作った工場を特定することを考える。ピックアップする製品の個数は、その総重量を1回量るだけで不良品を作った工場を特定できるのに必要な最小個数とする。この場合、ピックアップした製品の総重量が正規の総重量よりも18グラム軽ければ不良品はB工場とC工場で作られたとわかり、99グラム軽ければ不良品はA工場とF工場で作られたとわかる。今回、ピックアップした製品の総重量を量ったところ、正規の総重量よりも135グラム軽かった。このとき、不良品を作った工場を全て挙げているものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。C工場とD工場とE工場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。A工場とE工場とF工場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。C工場とD工場とF工場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。A工場とB工場とE工場とF工場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。A工場とC工場とD工場とF工場。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、不良品を作った工場を全て挙げているものは次のうちどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。A工場とC工場とD工場とF工場です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「A工場とC工場とD工場とF工場」という内容でした。条件は、1000個、3グラム、1個、1回、18グラム、99グラム、135グラムです。64通りの工場の組合せをすべて区別する最少の取出し個数は合計63個で、工場別に1、2、4、8、16、32個を取る。135割る3イコール45イコール1プラス4プラス8プラス32なので、A、C、D、Fです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「C工場とD工場とE工場」という内容でした。最少の取出し個数はAから順に1、2、4、8、16、32個です。C、D、Eなら合計28個で、84グラム軽くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「A工場とE工場とF工場」という内容でした。A、E、Fからだと不良は1プラス16プラス32イコール49個、重量差は147グラムです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「C工場とD工場とF工場」という内容でした。C、D、Fだと4プラス8プラス32イコール44個なので、132グラムの差になる。135グラムとの差はAの1個分に当たります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「A工場とB工場とE工場とF工場」という内容でした。A、B、E、Fだと1プラス2プラス16プラス32イコール51個であり、重量差は153グラムになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、64通りの工場の組合せをすべて区別する最少の取出し個数は合計63個で、工場別に1、2、4、8、16、32個を取る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ工場とＤ工場とＥ工場",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ工場とＥ工場とＦ工場",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ工場とＤ工場とＦ工場",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ工場とＢ工場とＥ工場とＦ工場",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "Ａ工場とＣ工場とＤ工場とＦ工場",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "は次の値より小さい。"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "1000 個、3 g、1 個、1 回、18 g"
+        ],
+        [
+          "途中式",
+          "135÷3=45=1+4+8+32なので、A・C・D・Fです"
+        ],
+        [
+          "答え",
+          "A工場とC工場とD工場とF工場"
+        ]
+      ],
+      "pinned_numbers": [
+        "1000 個",
+        "3 g",
+        "1 個",
+        "1 回",
+        "18 g",
+        "99 g",
+        "135 g"
+      ],
+      "progressive": true
+    }
+  ]
+}
