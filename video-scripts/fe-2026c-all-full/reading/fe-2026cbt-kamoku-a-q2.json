@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。基準値を選んで大小のグループに分割し、その操作を繰り返す方法です。",
+      "say": "正解はウ。基準になる値を選び、大小で分ける処理を繰り返す方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "クイックソートの判断の軸は、基準値による分割です。基準値より小さい側と大きい側に分け、分割後の各グループでも同じ処理を繰り返します。",
+      "say": "ウは、基準値より小さいグループと大きいグループに分ける、でした。並べ替える範囲を小さくして、分けた先でも同じ手順を繰り返します。これがクイックソートです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは挿入ソートです。整列済みの列の適切な位置へ一つずつ挿入します。",
+      "say": "アは、並べ終えた列の正しい位置に、次の値を入れる、でした。手持ちのカードに次の1枚を差し込むような方法で、挿入ソートと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは選択ソートです。未整列の部分から最小値を選び、順に位置を確定します。",
+      "say": "イは、残っている中から最小値を探して並べる、でした。順に置く値を選ぶので、選択ソートと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エはバブルソートです。隣り合う要素を比較して入れ替えます。",
+      "say": "エは、隣同士を比べて必要なら入れ替える、でした。値が入替えを繰り返して端へ移るので、バブルソートと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クイックソートは、基準値で分割を繰り返します。",
+      "say": "クイックソートは、基準値で大小に分けてから、分けた中で同じことを繰り返します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,6 +252,37 @@
     {
       "claim": "解説に追加した用語・定義又は権利の取扱い",
       "source": "https://xlinux.nist.gov/dads/HTML/bubblesort.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "並べ替え方の違い",
+      "rows": [
+        [
+          "クイックソート",
+          "基準値で大小に分ける"
+        ],
+        [
+          "挿入ソート",
+          "整列済みの列へ差し込む"
+        ],
+        [
+          "選択ソート",
+          "未整列の部分から最小値を選ぶ"
+        ],
+        [
+          "バブルソート",
+          "隣同士を比較して入れ替える"
+        ]
+      ],
+      "caption": "基準値での分割がクイックソートの目印"
     }
   ]
 }

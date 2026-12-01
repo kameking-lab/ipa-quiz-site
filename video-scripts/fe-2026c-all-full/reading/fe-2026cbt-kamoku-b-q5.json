@@ -224,7 +224,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄エーがカラーズの要素番号アイの値、空欄ビーがカラーズの要素番号ジェイの値とカラーベクターの要素番号ケーの値との一致です。",
+      "say": "正解はイ。空欄エーでは入力の色を一覧に入れ、空欄ビーでは現在の色と一覧の色を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "最初の繰返しでは、まだ一覧にない色の名前を追加するので、空欄エーはカラーズの要素番号アイの値です。次の繰返しでは、今処理している色と、一覧のケー番目の色が等しいときだけ1にします。その比較をしているのが、イの空欄ビーです。",
+      "say": "イは、入力の色名を一覧に追加し、変換するときは今の色が一覧の色と一致するか比べる、でした。ワンホット表現とは、一つの場所だけを1にして残りを0にする表し方です。たとえば色の一覧が赤、緑、青なら、緑は真ん中だけが1です。まず実際の色名で一覧を作り、一致した場所だけを1にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,7 +246,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの条件では、一覧の色が入力配列のどこかに存在するかを調べています。一覧は入力から作っているので、今の入力色と違う色の位置まで1になります。",
+      "say": "アは、一覧の色が入力のどこかにあるかを調べる、でした。一覧は入力から作るので、今の色と違う位置でも条件が成り立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -257,7 +257,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは色の一覧に未定義の値を追加し、比較条件も今の入力色との一致を調べていません。",
+      "say": "ウは、一覧に未定義の値を入れ、入力のどこかにあるかを調べる、でした。まず色の一覧に実際の色が登録されません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -268,7 +268,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは比較の形は合っていますが、一覧に実際の色名ではなく未定義の値を追加してしまいます。",
+      "say": "エは、今の色と一覧の色を比べる、でした。比較は合っていますが、追加する値が未定義なので、一覧を正しく作れません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,7 +279,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "色の一覧を作り、各入力色と一致する位置にだけ1を置きます。",
+      "say": "実際の色名で重複しない一覧を作り、入力の色と一致した位置だけを1にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -313,7 +313,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：未定義の値，b：colorsの要素のいずれかにcolorVector[k]の値が格納されている",
       "error_span": "a：未定義の値，b：colorsの要素のいずれかにcolorVector[k]の値が格納されている",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -488,6 +488,33 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "色の一覧とワンホット表現",
+      "rows": [
+        [
+          "赤",
+          "[1, 0, 0]"
+        ],
+        [
+          "緑",
+          "[0, 1, 0]"
+        ],
+        [
+          "青",
+          "[0, 0, 1]"
+        ]
+      ],
+      "caption": "色が一致する場所だけ1にする"
     }
   ]
 }

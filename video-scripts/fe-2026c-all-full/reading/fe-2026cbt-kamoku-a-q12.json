@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。縦軸を残作業の量、横軸を時間にするグラフです。",
+      "say": "正解はウ。横に時間、縦に残っている作業量を取るグラフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "バーンダウンチャートで追うのは、完了した量ではなく、残っている作業の量です。横軸の時間が進むにつれ、残作業量がどう減るかを確認します。",
+      "say": "ウは、時間が進むにつれて、残っている作業の量がどれだけ減るかを見る、でした。バーンダウンチャートは、まだ終わっていない仕事を見える形にするグラフです。予定どおりに仕事が減っているかを確認できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのように完成した量を積み上げるのは、バーンアップの見方です。バーンダウンは残りを追います。",
+      "say": "アは、完成した成果物の総量を見る、でした。済んだ分を積み上げる見方はバーンアップです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "残課題の個数と残作業量は同じではありません。課題ごとの作業の大きさも違うため、残課題数だけを縦軸にする説明は当たりません。",
+      "say": "イは、残課題の総数を数える、でした。課題の数が同じでも、一つずつにかかる作業の大きさは異なることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "延べ工数は、それまでに費やした工数の累計です。これから必要な残作業量とは異なります。",
+      "say": "エは、延べ工数を見る、でした。延べ工数は、そこまでに使った作業時間の合計です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バーンダウンチャートは、時間に対する残作業量を示します。",
+      "say": "バーンダウンチャートは、時間が進むときに、残りの仕事がどれだけ減るかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -244,6 +244,33 @@
     {
       "claim": "解説に追加した用語・定義又は権利の取扱い",
       "source": "https://www.scrum.org/resources/forecasting-techniques"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "進捗を示す指標の違い",
+      "rows": [
+        [
+          "バーンダウン",
+          "残っている作業量"
+        ],
+        [
+          "バーンアップ",
+          "完了した作業量を積み上げる"
+        ],
+        [
+          "延べ工数",
+          "使った作業時間を積み上げる"
+        ]
+      ],
+      "caption": "バーンダウンの縦軸は残作業量"
     }
   ]
 }

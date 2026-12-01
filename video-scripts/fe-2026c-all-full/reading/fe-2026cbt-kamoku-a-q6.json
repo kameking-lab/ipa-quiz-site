@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。入力エーとビーがともに0の区間だけ、出力ワイが1となるチャートです。",
+      "say": "正解はイ。入力エーとビーがどちらも0の間だけ、出力ワイが1になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "入力の二つを束ねた否定論理積素子は、入力を反転します。最初の二つでエーとビーをそれぞれ反転し、その結果を中央の否定論理積素子へ入れ、最後にもう一度反転します。結果は、エーとビーがともに0のときだけ1です。図イの出力ワイは、その区間で1になっています。",
+      "say": "イは、両方の入力が0のときだけ、出力が1でした。否定論理積の素子は、入力が両方1のときだけ0を出します。同じ信号を二つの端子に入れると、0と1を逆にできます。最初の二つでエーとビーを逆にします。次の素子で、その二つがともに1かを確認します。最後の素子でもう一度逆にするので、元の入力が両方0の場合だけ、ワイが1になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各素子を順にたどると、両入力が0の区間だけ出力が1になります。",
+      "say": "同じ入力を二つに入れた素子は反転として扱い、入口から順に出力を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,5 +258,34 @@
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "入力A・Bから出力Yを求める",
+      "rows": [
+        [
+          "A＝0、B＝0",
+          "Y＝1"
+        ],
+        [
+          "A＝0、B＝1",
+          "Y＝0"
+        ],
+        [
+          "A＝1、B＝0",
+          "Y＝0"
+        ],
+        [
+          "A＝1、B＝1",
+          "Y＝0"
+        ]
+      ],
+      "caption": "両方の入力が0のときだけ出力が1"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/ipa-latest2/fe-2026cbt-kamoku-a-q6-figure.webp"
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。発生したセキュリティインシデントへの対応を行う組織です。",
+      "say": "正解はウ。情報セキュリティ上の事故が起きたときに、対応する組織です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーサートは、発生したインシデントへの対応を担う組織です。監視やログ分析を主に担う組織と、事故への対応を担う組織を区別しましょう。",
+      "say": "ウは、発生したインシデントに対応する組織、でした。インシデントは、情報を守る上で対処が必要な事故などです。シーサートは、起きた事態の影響を調べ、被害を抑えたり回復したりする対応を担います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはピーサートの役割です。顧客に提供する製品やサービスの脆弱性に起因するリスクに対応します。",
+      "say": "アは、顧客に提供する製品などの弱点から生じるリスクへの対応でした。自社製品などの安全に対応するチームは、ピーサートと呼ばれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イはソックの役割です。システム監視やログ分析などのセキュリティ運用を担います。",
+      "say": "イは、システムの監視や操作記録の分析でした。異常の兆候を見つけるための日々の監視は、ソックの代表的な役割です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エはアイピーエーのジェイ・クラートです。標的型攻撃の相談を受け、被害の低減や攻撃の連鎖の遮断を支援します。",
+      "say": "エは、標的型のサイバー攻撃を受けた組織を相談窓口で支援する、でした。アイピーエーのジェイクラートに当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シーサートは、セキュリティインシデントの対応を担います。",
+      "say": "普段の監視を担う組織と、発生した事故への対応を担うシーサートを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -259,6 +259,37 @@
     {
       "claim": "解説に追加した用語・定義又は権利の取扱い",
       "source": "https://www.ipa.go.jp/security/todokede/tokubetsu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "情報セキュリティに関わる組織",
+      "rows": [
+        [
+          "CSIRT",
+          "発生した事故への対応"
+        ],
+        [
+          "PSIRT",
+          "自社製品・サービスの安全上の弱点への対応"
+        ],
+        [
+          "SOC",
+          "システムの監視や操作記録の分析"
+        ],
+        [
+          "J-CRAT",
+          "標的型攻撃を受けた組織の相談・支援"
+        ]
+      ],
+      "caption": "問われているのは発生した事故への対応"
     }
   ]
 }

@@ -386,7 +386,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ケ]",
-      "say": "正解はケ。項番に、よんです。",
+      "say": "正解はケ。ルール3に違反するのは、項番2と項番4です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -397,7 +397,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ルール3が求めるのは、運用担当者を複数名にし、ログへのアクセスを担当者だけに限ることです。項番には担当者がシー主任だけなので違反です。項番よんの保存先であるワイサーバは、営業部の一般利用者も全てのファイルを編集できます。担当者だけにアクセスを限る条件を満たさないため、これも違反です。",
+      "say": "ケは、項番2と項番4の組合せでした。ルール3では、運用担当を複数人にし、操作などの記録にアクセスできる人を担当者に限ります。項番2では、担当がシー主任1人だけです。項番4では、営業部の一般利用者も保存先のファイルを編集できます。どちらも、ルール3の条件を満たしません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -408,7 +408,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "項番いちの上書きは、保存期間や改ざん対策に関する問題です。アクセス管理のルール3への違反として選ぶ対象とは異なります。",
+      "say": "項番1は、記録を上書きする設定でした。記録をどれだけ残すかや、変更されないようにすることに関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -419,7 +419,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "項番さんのユーティーシーでの記録は、日本標準時を求めるルール2への違反です。ルール3の違反とは区別します。",
+      "say": "項番3は、記録時刻にユーティーシー、つまり協定世界時を用いる、でした。これは時刻を日本標準時とするルール2との照合事項です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -430,7 +430,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長い事例では、問われたルールと事例中の条件を一つずつ対応させます。",
+      "say": "ルール3は、運用担当が複数かと、記録のアクセスを担当者に限っているかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -455,8 +455,9 @@
       "verdict": "incorrect",
       "judgement_span": "（一），（二）",
       "error_span": "（一），（二）",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
+        "reason-1",
         "reason-2"
       ]
     },
@@ -465,8 +466,10 @@
       "verdict": "incorrect",
       "judgement_span": "（一），（二），（三）",
       "error_span": "（一），（二），（三）",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
+        "reason-1",
+        "reason-2",
         "reason-3"
       ]
     },
@@ -477,7 +480,8 @@
       "error_span": "（一），（二），（四）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-2"
       ]
     },
     {
@@ -487,7 +491,9 @@
       "error_span": "（一），（三）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-2",
+        "reason-3"
       ]
     },
     {
@@ -497,7 +503,9 @@
       "error_span": "（一），（三），（四）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-2",
+        "reason-3"
       ]
     },
     {
@@ -507,7 +515,8 @@
       "error_span": "（一），（四）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-2"
       ]
     },
     {
@@ -517,7 +526,8 @@
       "error_span": "（二），（三）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-3"
       ]
     },
     {
@@ -527,7 +537,8 @@
       "error_span": "（二），（三），（四）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-3"
       ]
     },
     {
@@ -547,7 +558,8 @@
       "error_span": "（三），（四）",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1"
+        "reason-1",
+        "reason-3"
       ]
     }
   ],
@@ -640,6 +652,28 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "ルール3との照合",
+      "rows": [
+        [
+          "項番2｜担当者",
+          "1人だけなので違反"
+        ],
+        [
+          "項番4｜ログのアクセス",
+          "一般利用者も編集できるので違反"
+        ]
+      ],
+      "caption": "担当者の人数とアクセス範囲が確認点"
     }
   ]
 }

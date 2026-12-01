@@ -254,7 +254,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エーも空欄ビーも、ポインターリストの要素番号ピーに格納された値です。",
+      "say": "正解はエ。終わりを判定するときも、次に進むときも、ポインターリストのピー番目を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -265,7 +265,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "値の格納場所と、次の要素を示す番号を分けて考えます。末尾ではポインターリストの要素が未定義なので、その判定に使うのが空欄エーです。次へ進むには、同じ要素に入った番号をピーへ代入します。番号は1、3、2、4とたどられ、値は10、20、30、40の順になります。",
+      "say": "エは、二つの空欄にどちらもポインターリストのピー番目を使う、でした。ポインターとは、次の値がある要素番号です。ポインターが未定義なら、次に進む先がないので終了します。番号があればその番号に進みます。1番目から3番目、2番目、4番目へ進むため、値は10、20、30、40になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -276,7 +276,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは値を格納する配列で末尾を判定し、次の番号にはループ変数アイを使っています。どちらもリンクをたどる条件に合いません。",
+      "say": "アは、データの配列で終了を判断し、次にループの数を使う、でした。データの値は次の位置を表さず、ループの回数も次の位置とは限りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -287,7 +287,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは次への進み方は合っていますが、末尾の判定対象がデータリストになっています。末尾の値40自体は未定義ではありません。",
+      "say": "イは、進む先はポインターで決め、終了はデータの値で決める、でした。最後のデータには40という値があるため、そこで止まれません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは末尾の判定は合っていますが、次の要素番号をアイにすると、ポインターのつながりをたどれません。",
+      "say": "ウは、終わりはポインターで判定し、進む先にループの数を使う、でした。順番どおりに並べるにはポインターが示す先へ進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -309,7 +309,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "単方向リストは、配列の並び順ではなく次の要素番号をたどります。",
+      "say": "値を集める配列と次の行き先を調べる配列を分け、移動と終了には後者を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：dataList[p]，b：i",
       "error_span": "a：dataList[p]，b：i",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -343,7 +343,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：pointerList[p]，b：i",
       "error_span": "a：pointerList[p]，b：i",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -488,6 +488,37 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "単方向リストをたどる",
+      "rows": [
+        [
+          "1番目｜値10",
+          "次は3番目"
+        ],
+        [
+          "3番目｜値20",
+          "次は2番目"
+        ],
+        [
+          "2番目｜値30",
+          "次は4番目"
+        ],
+        [
+          "4番目｜値40",
+          "次が未定義なので終了"
+        ]
+      ],
+      "caption": "要素番号の並びより、次の行き先を見る"
     }
   ]
 }

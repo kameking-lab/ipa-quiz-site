@@ -144,7 +144,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。サービスビーです。",
+      "say": "正解はイ。サービスビーが60パーセントで、継続した会員の割合が最も高くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "前月から継続した人数は、当月末会員数から当月新規会員数を引いて求めます。それを前月末会員数で割ります。エーは300人を1000人で割って30パーセント。ビーは600人を1000人で割って60パーセント。シーは600人を1500人で割って40パーセント。ディーは800人を1500人で割って約53.3パーセントです。最も高いのはビーです。",
+      "say": "この問では、新しく入った会員はその月の末まで退会しません。リテンション率は、前月末の会員のうち、当月末まで残った人の割合です。イのビーは、前月末が1000人、新規が200人、当月末が800人です。800人から新規200人を引くと、継続は600人。600を最初の1000で割って、60パーセントです。アのエーは800人から500人を引き、1000人で割って30パーセント。ウのシーは1100人から500人を引き、1500人で割って40パーセント。エのディーは1800人から1000人を引き、1500人で割って約53点3パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リテンション率は、新規会員を除いた継続人数を前月末人数で割ります。",
+      "say": "初めの会員がどれだけ残ったかを見るので、月末の人数から新しい会員を引いて計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "サービスA",
       "error_span": "サービスA",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "サービスC",
       "error_span": "サービスC",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "サービスD",
       "error_span": "サービスD",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -275,6 +275,40 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "4サービスの継続率",
+      "rows": [
+        [
+          "B",
+          "(800 − 200) ÷ 1,000 ＝ 60%"
+        ],
+        [
+          "A",
+          "(800 − 500) ÷ 1,000 ＝ 30%"
+        ],
+        [
+          "C",
+          "(1,100 − 500) ÷ 1,500 ＝ 40%"
+        ],
+        [
+          "D",
+          "(1,800 − 1,000) ÷ 1,500 ≒ 53.3%"
+        ]
+      ],
+      "caption": "前月末の会員数で割る",
+      "pinned_numbers": [
+        "前月末・新規・当月末の順（人）",
+        "A 1,000 / 500 / 800",
+        "B 1,000 / 200 / 800",
+        "C 1,500 / 500 / 1,100",
+        "D 1,500 / 1,000 / 1,800"
+      ],
+      "progressive": true
     }
   ]
 }

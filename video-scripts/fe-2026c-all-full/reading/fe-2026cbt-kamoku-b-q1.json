@@ -159,7 +159,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。レンから2まで1ずつ減らす手順です。",
+      "say": "正解はエ。要素番号レンから2まで、1ずつ減らして処理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "移動元の値を残すため、後ろから順に代入します。最初に末尾をトップへ退避し、要素番号レンから2まで、一つ前の値をコピーします。最後に先頭へトップを置けば、元の値を失わずに移動できます。",
+      "say": "エは、末尾の要素番号から2まで、後ろから順に処理する、でした。条件は、配列が1から9までの並びで、最後の9を先頭に移すことです。先に9をトップに取っておきます。8番目の8を9番目へ、次に7番目の7を8番目に写します。先頭側から写すと、これから使う値を先に書き換えてしまいます。後ろから写し、最後に保存した9を先頭へ置くと完成です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配列を後ろへずらすときは、末尾側から代入します。",
+      "say": "元の値を消さずに右へずらすには、末尾の側から1つずつ写します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -301,6 +301,34 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "配列を後ろにずらす順序",
+      "rows": [
+        [
+          "末尾を保存",
+          "topに9を入れる"
+        ],
+        [
+          "後ろからコピー",
+          "8番目 → 9番目、7番目 → 8番目、…、1番目 → 2番目"
+        ],
+        [
+          "先頭に戻す",
+          "1番目にtopの9を入れる"
+        ]
+      ],
+      "caption": "これから使う値を先に上書きしない",
+      "pinned_numbers": [
+        "配列の要素 9個",
+        "最初の処理位置 9番目",
+        "最後の処理位置 2番目"
+      ],
+      "progressive": true
     }
   ]
 }

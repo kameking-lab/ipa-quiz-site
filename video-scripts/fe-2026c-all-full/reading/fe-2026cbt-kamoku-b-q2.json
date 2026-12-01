@@ -193,7 +193,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[カ]",
-      "say": "正解はカ。全ビットが1の値との排他的論理和です。",
+      "say": "正解はカ。1が8個並ぶ値との排他的論理和を取り、全ビットを反転します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "8ビット全てを反転してから1を加えると、元の値に足した結果の下位8ビットが全て0になります。排他的論理和は、相手のビットが1なら元のビットを反転するので、全ビットが1の値を使うカが当てはまります。",
+      "say": "カは、1が8個並ぶ値と排他的論理和を取る、でした。排他的論理和で相手が1なら、0と1が入れ替わります。条件は、8ビットからあふれた桁を捨てることです。元の値と全部を反転した値を足すと、1が8個並びます。さらに1を足すと桁があふれ、残る8桁は全部0です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの論理積は最上位ビットを0にしますが、ほかのビットを反転しません。",
+      "say": "アは、先頭が0で残りが1の値との論理積でした。論理積は両方が1のときだけ1です。先頭が0に固定されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのように全ビット1との論理積を取ると、元の値のままです。",
+      "say": "イは、全部が1の値との論理積でした。相手が1なら元の値を保つので、反転しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -237,7 +237,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの論理和は下位7ビットを全て1にします。反転とは異なります。",
+      "say": "ウは、先頭が0で残りが1の値との論理和でした。論理和は片方でも1なら1です。下の7桁は1に固定されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -248,7 +248,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの論理和は、元の値によらず全ビットを1にします。",
+      "say": "エは、全部が1の値との論理和でした。この場合は元の値にかかわらず、全桁が1になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -259,7 +259,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは最上位ビットを反転しません。必要なのは8ビット全ての反転です。",
+      "say": "オは、先頭が0で残りが1の値との排他的論理和でした。相手が0の先頭の桁は、元の値のままです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,7 +270,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2の補数は、全ビット反転の後に1を加えて求めます。",
+      "say": "8ビットをすべて入れ替えて1を足すと、元の数と合計したとき、下の8桁がすべて0になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -415,6 +415,41 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "calc",
+      "title": "8ビットの下位だけを残す計算",
+      "rows": [
+        [
+          "全ビットを反転",
+          "xと11111111の排他的論理和"
+        ],
+        [
+          "元の値＋反転した値",
+          "11111111"
+        ],
+        [
+          "さらに1を足す",
+          "1 00000000。あふれた桁を捨てて00000000"
+        ]
+      ],
+      "caption": "全部の桁を反転し、1を加える",
+      "pinned_numbers": [
+        "保持する桁 8ビット",
+        "反転用の値 11111111",
+        "加える値 1"
+      ],
+      "progressive": true
     }
   ]
 }

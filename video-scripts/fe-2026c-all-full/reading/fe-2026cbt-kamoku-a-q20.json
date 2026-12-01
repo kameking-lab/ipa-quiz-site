@@ -153,7 +153,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。作成者名をビー社からエー社に変更して提示することはできないという記述です。",
+      "say": "正解はイ。業務フロー図の作成者名を、ビー社からエー社へ勝手に変えることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "著作権を全て譲渡するという契約でも、著作者人格権は譲渡されません。作成者名の表示を決める氏名表示権が残るため、著作権を得たことだけを理由に、作成者名を自社名へ置き換えることはできません。",
+      "say": "イは、ビー社が作ったと書いてある図の名前をエー社へ変え、シー社に見せる、でした。氏名表示権は、著作物に作成者名をどう表示するかを決める権利です。著作者人格権の一つで、著作権を譲った後も作成者に残ります。この条件では、エー社が作ったように名前を変えることはできません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "著作権はエー社へ譲渡されています。氏名表示などの人格権に関する問題と、電子データを利用のために提供する行為を分けて考えます。",
+      "say": "アは、守秘義務契約を結んでもシー社に電子データを渡せない、でした。問題の条件では、エー社が著作権を得ているため、そのような一律の制限は示されていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "社内配布のための印刷は複製に関する利用です。著作権が全て譲渡されたという条件では、できないとはいえません。",
+      "say": "ウは、印刷してエー社の社員に配れない、でした。著作権が譲渡されているという条件では、作成者名を変える場合とは扱いが異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "バックアップの複製と保管も、著作権の譲渡を受けた条件では、できないとはいえません。",
+      "say": "エは、データを複製して自社だけの保管場所に置けない、でした。バックアップのための複製も、名前の表示を勝手に変える行為とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "著作権の譲渡と、作成者名の表示に関する権利は分けて考えます。",
+      "say": "著作物を利用する権利の譲渡を受けても、作成者名の表示を決める権利は著作者に残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "C 社と守秘義務契約を締結したとしても，C 社に対して，納品された業務フロー図の電子データを提供することはできない。",
       "error_span": "C 社と守秘義務契約を締結したとしても，C 社に対して，納品された業務フロー図の電子データを提供することはできない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "納品された業務フロー図を印刷し，社内資料としてA 社の社員に配布することはできない。",
       "error_span": "納品された業務フロー図を印刷し，社内資料としてA 社の社員に配布することはできない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "バックアップの目的で，納品された業務フロー図の電子データを複製し，A 社だけがアクセス可能なクラウドストレージに保管することはできない。",
       "error_span": "バックアップの目的で，納品された業務フロー図の電子データを複製し，A 社だけがアクセス可能なクラウドストレージに保管することはできない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -287,6 +287,29 @@
     {
       "claim": "解説に追加した用語・定義又は権利の取扱い",
       "source": "https://www.bunka.go.jp/seisaku/bunka_gyosei/kibankyoka/faq/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "業務フロー図に関する2つの権利",
+      "rows": [
+        [
+          "著作権",
+          "この契約ではA社に譲渡"
+        ],
+        [
+          "著作者人格権",
+          "作成者名などの扱いを決める権利は著作者に残る"
+        ]
+      ],
+      "caption": "B社の名義をA社の名義に差し替えられない"
     }
   ]
 }

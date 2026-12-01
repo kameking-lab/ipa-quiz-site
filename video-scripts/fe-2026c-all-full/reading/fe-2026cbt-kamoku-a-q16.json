@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。複数の顧客接点で情報を一元管理し、共有して接客する事例です。",
+      "say": "正解はア。店舗、ネット、電話などの間で顧客情報や在庫を共有し、接客につなげます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "実店舗やオンライン店舗、コールセンタを連携させる点が判断の軸です。顧客情報と在庫情報を共有して、どの接点でも便利に利用できるようにするのが、オムニチャネル戦略です。",
+      "say": "アは、実店舗やオンライン店舗などで、顧客情報や在庫を共有して接客する、でした。顧客接点とは、お客さんが店とやり取りする窓口です。窓口をつなぐと、たとえばネットで注文した品を店頭で受け取れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは企業間の取引情報を電子的に交換する事例です。顧客接点の連携を述べたものではありません。",
+      "say": "イは、卸売業者とメーカーが注文や請求などの情報を電子的に交換する、でした。会社同士の取引を効率化する使い方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは監視画像を集めて店舗の状況を把握する事例です。",
+      "say": "ウは、監視カメラの画像を本部に集める、でした。本部が店舗の状況を把握するための使い方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは販売データを分析して商品や棚割を計画する事例です。顧客情報や在庫を接点間で共有して接客するアと区別します。",
+      "say": "エは、レジの販売記録を分析して、商品や棚の使い方を決める、でした。何が売れるかを知って陳列を良くする使い方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オムニチャネルは、顧客接点をつなぎ、情報を共有します。",
+      "say": "オムニチャネルでは、お客さんが使う窓口同士をつなげて、サービスを利用しやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "複数店舗からネットワークを経由して，受発注，出荷，請求，支払などの取引情報を電子的に交換することによって，卸売業者とメーカとの間の受発注業務の効率を高める。",
       "error_span": "複数店舗からネットワークを経由して，受発注，出荷，請求，支払などの取引情報を電子的に交換することによって，卸売業者とメーカとの間の受発注業務の効率を高める。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "複数店舗のPOS データを本部に集め，本部が日次で売れ筋商品の抽出，複数の商品の併売率の分析を行うことによって，商品計画や棚割計画を最適化する。",
       "error_span": "複数店舗のPOS データを本部に集め，本部が日次で売れ筋商品の抽出，複数の商品の併売率の分析を行うことによって，商品計画や棚割計画を最適化する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -252,6 +252,33 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "顧客の窓口をつなぐ",
+      "rows": [
+        [
+          "接点",
+          "実店舗・オンライン店舗・電話"
+        ],
+        [
+          "共有する情報",
+          "顧客情報・在庫情報"
+        ],
+        [
+          "利用例",
+          "オンラインで注文し、実店舗で受け取る"
+        ]
+      ],
+      "caption": "どの窓口でも一貫した接客につなげる"
     }
   ]
 }

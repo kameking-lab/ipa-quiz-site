@@ -155,7 +155,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー足すビーが1、シー足すディーが1です。",
+      "say": "正解はイ。エーとビーの和が1、シーとディーの和も1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "入力の値を一つに固定して考えます。出力は0か1のいずれかなので、入力0のときはエーとビーの和が1です。同じように、入力1のときはシーとディーの和が1になります。",
+      "say": "イは、入力ごとの確率を足すと、それぞれ1になる、でした。条件は、入力も出力も0か1のどちらかです。エーとビーは、入力が0のときにそれぞれ0と1が出る確率です。どちらかは必ず出るので、足すと1になります。入力が1のシーとディーでも考え方は同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遷移確率は、入力ごとに出力の確率を足すと1です。",
+      "say": "足して1になるのは、同じ入力から起こり得る出力の確率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -291,6 +291,29 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同じ入力からの出力を足す",
+      "rows": [
+        [
+          "入力が0",
+          "a ＋ b ＝ 1"
+        ],
+        [
+          "入力が1",
+          "c ＋ d ＝ 1"
+        ]
+      ],
+      "caption": "入力を固定して足す",
+      "pinned_numbers": [
+        "入力 0または1",
+        "出力 0または1"
+      ],
+      "progressive": true
     }
   ]
 }

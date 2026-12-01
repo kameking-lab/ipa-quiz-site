@@ -242,7 +242,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。2掛けるデータの要素番号1の値、足すデータの要素番号2の値です。",
+      "say": "正解はア。データの1番目を2倍し、2番目を足します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ファンクいちは、二つ前の値の2倍と、一つ前の値を足します。ファンクにの繰返しでは、先に二つの代入を済ませるため、その時点の要素番号1が二つ前、要素番号2が一つ前です。この2か所を使うのがアです。",
+      "say": "アは、データの1番目を2倍して2番目を足す、でした。条件は、最初の二つの値がどちらも1で、配列の長さは3です。求める式は、二つ前の値の2倍に一つ前の値を足します。繰返しの最初の代入二つで、二つ前が1番目、一つ前が2番目に移ります。たとえば最初に計算する値は、2掛ける1、足す1で3です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イでは二つ前と一つ前の値に掛ける係数が逆になります。",
+      "say": "イは、2番目を2倍する式でした。式で2倍するのは一つ前の値ではなく、二つ前の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはアイを添字に含みます。アイが増えると、要素数3の配列の領域外を参照するため、条件を満たしません。",
+      "say": "ウは、アイ引く1とアイ引く2を使う式でした。アイが5になると、アイ引く1は4です。長さ3の配列の外を参照します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エもアイを添字に含むため、繰返しが進むと領域外の参照を起こします。",
+      "say": "エも、アイ引く2とアイ引く1を使います。係数の順は合っていても、同じ理由で配列の外を読む場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -297,7 +297,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは漸化式にない現在の要素番号3の値まで加えています。",
+      "say": "オは、3番目に残っている値も足す式でした。元の規則は、移動済みの1番目、2番目だけを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -308,7 +308,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カも要素番号3の値を余分に加え、係数の対応も異なります。",
+      "say": "カも3番目を余分に足し、さらに、2倍する対象を2番目にしています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -319,7 +319,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キは余分な加算に加え、アイによる領域外参照の問題もあります。",
+      "say": "キは、3番目を足す上に、アイ引く1などでデータの位置を指定します。読む値が余分で、配列の範囲も守れません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -330,7 +330,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "クも余分な加算と領域外参照があるため、元の関数と同じ値を返せません。",
+      "say": "クは二つ前に2を掛ける並びですが、アイを使った位置指定と3番目の加算は、この処理に合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -341,7 +341,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配列の式を選ぶときは、直前の代入後に各要素が持つ値を追います。",
+      "say": "先に値を移動した直後の配列で、二つ前の値と一つ前の値がどこにあるかを追います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -365,7 +365,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 × data[2] ＋ data[1]",
       "error_span": "2 × data[2] ＋ data[1]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -385,7 +385,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 × data[i － 2] ＋ data[i － 1]",
       "error_span": "2 × data[i － 2] ＋ data[i － 1]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -395,7 +395,7 @@
       "verdict": "incorrect",
       "judgement_span": "data[3] ＋ 2 × data[1] ＋ data[2]",
       "error_span": "data[3] ＋ 2 × data[1] ＋ data[2]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -405,7 +405,7 @@
       "verdict": "incorrect",
       "judgement_span": "data[3] ＋ 2 × data[2] ＋ data[1]",
       "error_span": "data[3] ＋ 2 × data[2] ＋ data[1]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-6"
       ]
@@ -415,7 +415,7 @@
       "verdict": "incorrect",
       "judgement_span": "data[3] ＋ 2 × data[i － 1] ＋ data[i － 2]",
       "error_span": "data[3] ＋ 2 × data[i － 1] ＋ data[i － 2]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-7"
       ]
@@ -425,7 +425,7 @@
       "verdict": "incorrect",
       "judgement_span": "data[3] ＋ 2 × data[i － 2] ＋ data[i － 1]",
       "error_span": "data[3] ＋ 2 × data[i － 2] ＋ data[i － 1]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-8"
       ]
@@ -531,6 +531,47 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6",
+        "reason-7",
+        "reason-8"
+      ],
+      "kind": "calc",
+      "title": "移動後の位置を固定して計算",
+      "rows": [
+        [
+          "data[1]",
+          "2つ前の値"
+        ],
+        [
+          "data[2]",
+          "1つ前の値"
+        ],
+        [
+          "data[3]に書く値",
+          "2 × data[1] ＋ data[2]"
+        ],
+        [
+          "最初の計算",
+          "2 × 1 ＋ 1 ＝ 3"
+        ]
+      ],
+      "caption": "配列は3個。iを添字に使い続けない",
+      "pinned_numbers": [
+        "配列 3要素",
+        "最初の2値は各1",
+        "2つ前の値の係数 2"
+      ],
+      "progressive": true
     }
   ]
 }

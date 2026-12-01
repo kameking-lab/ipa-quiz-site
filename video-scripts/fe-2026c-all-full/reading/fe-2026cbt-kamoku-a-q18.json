@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ピーアイディー制御のモーターコントローラーです。",
+      "say": "正解はア。目標との差を決められた計算で補正する、ピーアイディー制御の例です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "問われているのは、エーアイの事例として適切でないものです。アの説明は、目標値との差を決められた制御則で補正するものです。説明された処理には、学習や推論を行うエーアイの処理は含まれていません。",
+      "say": "アは、モーターの動きを測り、目標との差から修正する、でした。フィードバックとは、結果を測って次の調整に使うことです。この例に書かれているのは、決められた計算による補正です。データを学んだり、状況を推測したりする処理は説明されていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イには部屋や家具の位置を学習してルートを決める処理があります。",
+      "say": "イは、部屋や家具の位置を学習して掃除の経路を決める、でした。集めた情報を基に、どこを通るかを決めています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウには自然言語の質問の意味を推測する処理があります。",
+      "say": "ウは、質問の意味を推測して答える、でした。人が使う言葉を処理して、応答を選ぶ例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは多数のデータを使い、人間に勝るゲームの判断を行うソフトウェアの事例です。",
+      "say": "エは、多くのデータを用い人間に勝るゲームの判断をする、でした。ゲームでどう手を打つかを決める例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "適切でないものを選ぶ問いでは、選ぶ向きを取り違えないようにします。",
+      "say": "説明された処理で、決められた計算による補正か、学習や推論を利用した判断かを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,9 +193,9 @@
   "explanations": [
     {
       "choice_label": "ア",
-      "verdict": "correct",
-      "judgement_span": "制御量を目標値側へフィードバックすることによって両者を比較し，その差によって両者を一致させるような修正動作を行うPID 制御のモーターコントローラー",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "PID 制御",
+      "error_span": "PID 制御",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -203,9 +203,9 @@
     },
     {
       "choice_label": "イ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "部屋の広さや形，家具の位置などを学習し，移動のルートを決めて掃除をするロボット",
-      "error_span": "部屋の広さや形，家具の位置などを学習し，移動のルートを決めて掃除をするロボット",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-2"
@@ -213,9 +213,9 @@
     },
     {
       "choice_label": "ウ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ヘルプデスク及びコールセンターに代わって，自然言語による質問の意味を推測して返事をするチャットボット",
-      "error_span": "ヘルプデスク及びコールセンターに代わって，自然言語による質問の意味を推測して返事をするチャットボット",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-3"
@@ -223,9 +223,9 @@
     },
     {
       "choice_label": "エ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ボードゲームでプロの人間に勝つような，多数の統計データを処理することによって人間に勝るソフトウェア",
-      "error_span": "ボードゲームでプロの人間に勝つような，多数の統計データを処理することによって人間に勝るソフトウェア",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-4"

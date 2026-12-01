@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。パスワード認証と静脈認証です。",
+      "say": "正解はウ。パスワードと、体の特徴である静脈を組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "二つの認証手段が、異なる種類の要素に属するかを見ます。パスワードは本人が知っている情報という知識要素、静脈は身体の特徴という生体要素です。",
+      "say": "ウは、パスワード認証と静脈認証の組合せでした。認証とは、使う人が本人かを確かめることです。パスワードは知っていること、静脈の模様は体の特徴です。種類が違うため、2要素になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのクライアント証明書とハードウェアトークンは、この設問ではいずれも所持要素です。手段が二つあっても、要素の種類は同じです。",
+      "say": "アは、クライアント証明書とハードウェアトークンでした。この設問では、どちらも本人が持つものを用いる所持要素に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの静脈と指紋は、どちらも生体要素です。",
+      "say": "イは静脈と指紋でした。どちらも体の特徴を使う生体要素です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのパスワードと秘密の質問の答えは、どちらも知識要素です。",
+      "say": "エはパスワードと秘密の質問の答えでした。どちらも知っている情報を使う知識要素です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2要素認証は、異なる種類の認証要素を組み合わせます。",
+      "say": "2要素認証では、知識、所持、生体のうち異なる種類を組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "静脈認証，指紋認証",
       "error_span": "静脈認証，指紋認証",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "パスワード認証，秘密の質問の答え",
       "error_span": "パスワード認証，秘密の質問の答え",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -240,6 +240,33 @@
     {
       "claim": "公式正答のラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "本人確認に使う3種類の要素",
+      "rows": [
+        [
+          "知識",
+          "パスワード、秘密の質問の答え"
+        ],
+        [
+          "所持",
+          "端末やトークンなど本人が持つもの"
+        ],
+        [
+          "生体",
+          "静脈の模様、指紋"
+        ]
+      ],
+      "caption": "パスワードと静脈は異なる種類"
     }
   ]
 }
