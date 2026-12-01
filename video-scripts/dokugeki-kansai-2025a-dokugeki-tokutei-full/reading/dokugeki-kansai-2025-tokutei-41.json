@@ -1,0 +1,245 @@
+{
+  "question_id": "dokugeki-kansai-2025-tokutei-41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/03_R7dokugekishiken_tokutei.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R7dokugeki_kaitou.pdf",
+    "law_reference_date": "2025-12-06"
+  },
+  "original": {
+    "prompt": "次の物質の用途について、最も適切な組合せを選べ。\n\n＜物質名＞ 蓚酸、二酸化鉛、硫酸\n\nａ 工業用の酸化剤、電池の製造\n\nｂ 木、コルク、綿、藁製品等の漂白剤\n\nｃ 肥料、化学薬品の製造、石油の精製",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：蓚酸 ／ ｂ：二酸化鉛 ／ ｃ：硫酸"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：二酸化鉛 ／ ｂ：硫酸 ／ ｃ：蓚酸"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：二酸化鉛 ／ ｂ：蓚酸 ／ ｃ：硫酸"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：硫酸 ／ ｂ：蓚酸 ／ ｃ：二酸化鉛"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ：硫酸 ／ ｂ：二酸化鉛 ／ ｃ：蓚酸"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "酸や酸化物と工業用途の、最も適切な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。化学物質の工業用途。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の物質の用途について、最も適切な組合せを選べ。物質名、蓚酸、二酸化鉛、硫酸。エー、工業用の酸化剤、電池の製造。ビー、木、コルク、綿、藁製品等の漂白剤。シー、肥料、化学薬品の製造、石油の精製",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、蓚酸、ビー、二酸化鉛、シー、硫酸。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、二酸化鉛、ビー、硫酸、シー、蓚酸。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、二酸化鉛、ビー、蓚酸、シー、硫酸。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、硫酸、ビー、蓚酸、シー、二酸化鉛。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エー、硫酸、ビー、二酸化鉛、シー、蓚酸。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "酸や酸化物と工業用途の、最も適切な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エー、二酸化鉛、ビー、蓚酸、シー、硫酸です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "電池の製造や酸化剤には二酸化鉛が対応します。木材などの漂白には蓚酸、肥料の製造や石油の精製には硫酸が対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "用途は、電池、漂白、肥料といった分野ごとに整理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：蓚酸 ／ ｂ：二酸化鉛 ／ ｃ：硫酸",
+      "error_span": "ａ：蓚酸 ／ ｂ：二酸化鉛 ／ ｃ：硫酸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：二酸化鉛 ／ ｂ：硫酸 ／ ｃ：蓚酸",
+      "error_span": "ａ：二酸化鉛 ／ ｂ：硫酸 ／ ｃ：蓚酸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ：二酸化鉛 ／ ｂ：蓚酸 ／ ｃ：硫酸",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：硫酸 ／ ｂ：蓚酸 ／ ｃ：二酸化鉛",
+      "error_span": "ａ：硫酸 ／ ｂ：蓚酸 ／ ｃ：二酸化鉛",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：硫酸 ／ ｂ：二酸化鉛 ／ ｃ：蓚酸",
+      "error_span": "ａ：硫酸 ／ ｂ：二酸化鉛 ／ ｃ：蓚酸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    }
+  ]
+}
