@@ -1,0 +1,221 @@
+{
+  "question_id": "shashutsu1-2025-early-gakka-b-010",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図の成形品の質量（g）として、最も適切なものはどれか。\nただし、密度は1.2g/cm³、円周率は3.14とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "2.8g"
+      },
+      {
+        "label_official": "ロ",
+        "text": "3.1g"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3.4g"
+      },
+      {
+        "label_official": "ニ",
+        "text": "6.8g"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "正方形の板に円形の突起が付いた成形品の質量として、最も適切なものはどれか。一つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。成形品の体積と質量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "一辺50ミリメートルの正方形の板で、板厚は1ミリメートルです。中央の円形の突起は直径20ミリメートルで、板の面からさらに1ミリメートル出ています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した成形品の質量をグラムで求めます。最も適切なものはどれか。ただし、密度は1立方センチメートルあたり1.2グラム、円周率は3.14とする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2.8グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。3.1グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。3.4グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。6.8グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正方形の板に円形の突起が付いた成形品の質量として、最も適切なものはどれか。一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。3.4グラムです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "板の体積は、50かける50かける1で、2500立方ミリメートルです。円形の突起は、円周率3.14に半径10の二乗と高さ1を掛けて、314立方ミリメートルです。合わせると2814立方ミリメートル、つまり2.814立方センチメートルです。これに1.2を掛けます。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "密度を掛けると3.3768グラムなので、選択肢では約3.4グラムです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2.8g",
+      "error_span": "2.8g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "3.1g",
+      "error_span": "3.1g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "3.4g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "6.8g",
+      "error_span": "6.8g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "φ",
+      "meaning": "円形の突起の直径",
+      "reading": "直径"
+    },
+    {
+      "literal": "mm",
+      "meaning": "図の寸法の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "g/cm³",
+      "meaning": "密度の単位",
+      "reading": "立方センチメートルあたりのグラム"
+    }
+  ]
+}
