@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ユーブイフィルタです。",
+      "say": "正解はニ。紫外線を主に吸収するのはユーブイフィルタです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ユーブイフィルタは紫外線を吸収するためのフィルタです。",
+      "say": "ニのユーブイは紫外線を表します。フィルタはレンズの前などで光の一部を通しにくくする道具です。ユーブイフィルタは紫外線を主に吸収します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エヌディーフィルタは主に光量を減らすために使います。",
+      "say": "イのエヌディーフィルタは、写りの色をなるべく変えず、通る光の量を減らします。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。偏光フィルタは光の偏りを利用して反射などを調整します。",
+      "say": "ロの偏光フィルタは、光の揺れる向きを選んで通します。水面などの反射を弱めるのに使います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ソフトフィルタは描写を軟らかくするために使います。",
+      "say": "ハのソフトフィルタは、輪郭や光をやわらかく見せるためのフィルタです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ユーブイフィルタは紫外線を吸収するためのフィルタです。",
+      "say": "フィルタは、通したくない光や、作りたい写り方で使い分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "NDフィルタ",
-      "error_span": "NDフィルタ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "偏光フィルタ",
-      "error_span": "偏光フィルタ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ソフトフィルタ",
-      "error_span": "ソフトフィルタ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "UVフィルタ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -231,6 +231,37 @@
       "literal": "UV",
       "meaning": "アルファベットの表記",
       "reading": "ユーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "撮影に使う4つのフィルタ",
+      "rows": [
+        [
+          "UV",
+          "紫外線を吸収"
+        ],
+        [
+          "ND",
+          "光の量を減らす"
+        ],
+        [
+          "偏光",
+          "偏った反射光を抑える"
+        ],
+        [
+          "ソフト",
+          "やわらかな描写にする"
+        ]
+      ],
+      "caption": "何を変えたいかで選ぶ",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

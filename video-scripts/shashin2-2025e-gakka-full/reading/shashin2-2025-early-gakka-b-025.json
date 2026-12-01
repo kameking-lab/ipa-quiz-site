@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。100万分の1です。",
+      "say": "正解はニ。百万分の一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ピーピーエムはピーエーアールティーエス、ピーイーアール、エムアイエルエルアイオーエヌで、100万分の1を表します。",
+      "say": "ニは百万分の一でした。ピーピーエムは、パーツ・パー・ミリオンの略です。ミリオンが百万なので、全体を百万等分したうちの一つが一ピーピーエムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。1千分の1は10のマイナス3乗であり、ピーピーエムの10のマイナス6乗とは異なります。",
+      "say": "イは千分の一でした。これは百万分の千で、一ピーピーエムより千倍大きな割合です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。1万分の1は10のマイナス4乗であり、ピーピーエムとは異なります。",
+      "say": "ロは一万分の一でした。これは百万分の百です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。10万分の1は10のマイナス5乗であり、ピーピーエムとは異なります。",
+      "say": "ハは十万分の一でした。これは百万分の十です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "排水基準の単位は、100万分の1がこの問での判断です。",
+      "say": "ピーピーエムは、全体を百万としたときに何個分かを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1千分の1",
-      "error_span": "1千分の1",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1万分の1",
-      "error_span": "1万分の1",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "10万分の1",
-      "error_span": "10万分の1",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "100万分の1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -261,6 +261,32 @@
       "literal": "million",
       "meaning": "アルファベットの表記",
       "reading": "エムアイエルエルアイオーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ppmと分数の対応",
+      "rows": [
+        [
+          "1/1,000",
+          "1,000 ppm"
+        ],
+        [
+          "1/10,000",
+          "100 ppm"
+        ],
+        [
+          "1/100,000",
+          "10 ppm"
+        ],
+        [
+          "1/1,000,000",
+          "1 ppm"
+        ]
+      ],
+      "caption": "分母を100万にそろえる",
+      "after_segment": "09"
     }
   ]
 }

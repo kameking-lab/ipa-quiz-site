@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。赤外線です。",
+      "say": "正解はニ。可視光より波長が長いのは赤外線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "赤外線は可視光の赤より長波長の領域です。",
+      "say": "ニは赤外線でした。可視光は、人の目で見える光です。その赤よりも波長が長い側に赤外線があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ガンマ線は可視光線より短波長の領域にあります。",
+      "say": "イはガンマ線でした。ガンマ線の波長は可視光線より短い側にあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。エックス線は可視光線より短波長です。",
+      "say": "ロはエックス線でした。エックス線も可視光線より波長が短いです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。紫外線は可視光の紫より短波長の領域です。",
+      "say": "ハは紫外線でした。紫に近い名前のとおり、可視光の紫よりも短い側にあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "赤外線は可視光の赤より長波長の領域です。",
+      "say": "赤外線は赤より長く、紫外線は紫より短い波長です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ガンマ線",
-      "error_span": "ガンマ線",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "X線",
-      "error_span": "X線",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "紫外線",
-      "error_span": "紫外線",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "赤外線",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "X",
       "meaning": "アルファベットの表記",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "可視光より長い波長と短い波長",
+      "rows": [
+        [
+          "可視光より長い",
+          "赤外線"
+        ],
+        [
+          "可視光より短い",
+          "紫外線、X線、ガンマ線"
+        ]
+      ],
+      "caption": "赤と紫を見える光の境目にする",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

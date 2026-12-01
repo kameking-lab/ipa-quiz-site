@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。レンズ面をティルトする。",
+      "say": "正解はハ。レンズ面をティルトします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "レンズ面を上下方向に傾けるティルトで、前列から後列に沿うようにピント面を調整します。",
+      "say": "ハのティルトは、レンズの面を上下方向に傾ける操作です。そうすると、ピントが合う面も傾きます。前列から後列まで人が並ぶ方向に合わせて、その面を調整できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ライズは上下の位置調整であり、前列から後列へのピント面の傾きを調整する操作ではありません。",
+      "say": "イのライズは、面を上に平行移動する操作です。上下の写す範囲の調整に使います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。フォールも上下の位置調整で、この条件で必要なピント面の傾きを作る操作ではありません。",
+      "say": "ロのフォールは、面を下に平行移動する操作です。面の傾きは変わりません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。スイングは左右方向の傾きの調整で、前列と後列に対する対策としてはティルトが適切です。",
+      "say": "ニのスイングは、面を左右方向に傾けます。この問題では、前後の列に沿う上下方向の傾きが必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "レンズ面を上下方向に傾けるティルトで、前列から後列に沿うようにピント面を調整します。",
+      "say": "列の奥行きにピントの面を合わせるには、上下へずらす操作より、レンズ面を傾ける操作を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "フィルム面をライズする。",
-      "error_span": "フィルム面をライズする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "フィルム面をフォールする。",
-      "error_span": "フィルム面をフォールする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,37 @@
       "judgement_span": "レンズ面をティルトする。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "レンズ面をスイングする。",
-      "error_span": "レンズ面をスイングする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ビューカメラで面を動かす操作",
+      "rows": [
+        [
+          "ライズ・フォール",
+          "上下に平行移動"
+        ],
+        [
+          "ティルト",
+          "上下方向に傾ける"
+        ],
+        [
+          "スイング",
+          "左右方向に傾ける"
+        ]
+      ],
+      "caption": "ずらす操作と傾ける操作を区別",
+      "after_segment": "09"
     }
   ]
 }

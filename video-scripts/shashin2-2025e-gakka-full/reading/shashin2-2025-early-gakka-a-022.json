@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。一インチ当たり約二百五十ドットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "1インチは2.54センチメートルなので、100かける2.54イコール254です。",
+      "say": "一センチメートルに百画素なら、約二百五十ディーピーアイ、という話でした。条件は一センチメートル当たり百画素です。ディーピーアイは、一インチにいくつ点が入るかです。一インチは二点五四センチメートルなので、百に二点五四を掛けます。二百五十四なので、およそ二百五十です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1センチメートル当たり100画素は約250ディーピーアイに相当します。",
+      "say": "一センチ当たりの点の数を一インチ当たりに直すときは、二点五四倍します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,15 +123,15 @@
       "judgement_span": "プリント上で1cm当たりの画素数が100画素である場合、dpiに換算すると、約250dpiとなる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "プリント上で1cm当たりの画素数が100画素である場合、dpiに換算すると、約250dpiとなる。",
-      "error_span": "プリント上で1cm当たりの画素数が100画素である場合、dpiに換算すると、約250dpiとなる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "○"
+      "covered_by": "07"
     }
   ],
   "symbols": [
@@ -159,6 +159,29 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "1 cm当たりの画素数をdpiに直す",
+      "rows": [
+        [
+          "1インチ当たり",
+          "100 × 2.54 ＝ 254 dpi"
+        ],
+        [
+          "概数",
+          "約250 dpi"
+        ]
+      ],
+      "caption": "1インチは2.54 cm",
+      "progressive": true,
+      "after_segment": "07",
+      "pinned_numbers": [
+        "100画素/cm",
+        "1インチ ＝ 2.54 cm"
+      ]
     }
   ]
 }

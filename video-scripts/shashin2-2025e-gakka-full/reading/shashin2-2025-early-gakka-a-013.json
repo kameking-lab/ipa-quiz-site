@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。補助の光だけの側と、主照明と補助光の両方が当たる側を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "本問は、フィルインライトだけが当たる側の強さと、メインライトとフィルインライトが加わる側の強さを比べています。ビー群12の5対1は明部、暗部、ビー群14の1対5は暗部、明部です。",
+      "say": "照明比は、二つの光が当たる側に対する、フィルライトだけの側の強さ、という記述でした。フィルライトは影を明るくする補助光です。暗い側は補助光だけ、明るい側は主照明と補助光を足した強さになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "比を読むときは左右が何を表すかを確認します。",
+      "say": "照明比は、被写体の暗い側と明るい側を比べ、どちらを先に書くかも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,15 +123,15 @@
       "judgement_span": "照明比は、被写体の位置でのメインライトとフィルインライト(フィルライト)の照明の強さに対する、フィルインライトの照明の強さである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "照明比は、被写体の位置でのメインライトとフィルインライト(フィルライト)の照明の強さに対する、フィルインライトの照明の強さである。",
-      "error_span": "照明比は、被写体の位置でのメインライトとフィルインライト(フィルライト)の照明の強さに対する、フィルインライトの照明の強さである。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "○"
+      "covered_by": "07"
     }
   ],
   "symbols": [
@@ -149,6 +149,24 @@
       "literal": "B",
       "meaning": "アルファベットの表記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2灯で照らしたときの照明比",
+      "rows": [
+        [
+          "暗い側",
+          "フィルライトのみ"
+        ],
+        [
+          "明るい側",
+          "メインライト ＋ フィルライト"
+        ]
+      ],
+      "caption": "照明の強さを顔の位置で比べる",
+      "after_segment": "07"
     }
   ]
 }

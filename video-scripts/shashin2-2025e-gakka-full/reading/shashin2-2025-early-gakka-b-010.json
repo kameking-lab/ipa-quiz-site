@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "この設問では、5500ケルビンに最も近い状態は昼光です。",
+      "say": "ロは昼光でした。色温度は、光が赤っぽいか青っぽいかを表す値です。設問の五千五百ケルビンは、写真で使う昼光の目安です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。朝夕の光は赤みが強くなり、5500ケルビンに最も近い状態としては適切ではありません。",
+      "say": "イの朝夕の光は赤みが増え、昼光より色温度が低い側です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。曇天光は昼光より青みが強く、色温度が高い側になります。",
+      "say": "ハの曇天光は青みを帯び、昼光より色温度が高い側になります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。雨天光は、この選択肢で5500ケルビンに最も近い状態ではありません。",
+      "say": "ニの雨天光も雲の条件などで青みを帯びます。ここでいう五千五百ケルビンの目安は昼光です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "この設問では、5500ケルビンに最も近い状態は昼光です。",
+      "say": "見え方が赤寄りなら色温度は低め、青寄りなら高めです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "朝夕光",
-      "error_span": "朝夕光",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "昼光",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "曇天光",
-      "error_span": "曇天光",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "雨天光",
-      "error_span": "雨天光",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "K",
       "meaning": "単位",
       "reading": "ケルビン"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "光の色温度の目安",
+      "rows": [
+        [
+          "朝夕の光",
+          "赤みが強く低め"
+        ],
+        [
+          "昼光",
+          "約5,500 K"
+        ],
+        [
+          "曇天光",
+          "青みを帯び高め"
+        ]
+      ],
+      "caption": "光の色みをケルビンで表す",
+      "after_segment": "09"
     }
   ]
 }

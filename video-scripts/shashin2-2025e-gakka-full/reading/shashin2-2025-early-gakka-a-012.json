@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。形がゆがむのは歪曲収差です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "画像の形がゆがむ現象は歪曲収差に関わります。",
+      "say": "レンズで像の形がゆがむのを回折と呼ぶ、という記述でした。歪曲収差では、直線が曲がって写ることがあります。回折は、光が小さな穴や物の端を通るときに広がる現象です。絞りを小さくしたときのぼやけにつながります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回折は、光が小さな開口などで回り込む波の現象であり、画像のゆがみの名称ではありません。",
+      "say": "直線などの形のゆがみは歪曲収差、光が狭い所を通って広がるのは回折です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,18 +120,36 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "レンズの光学特性によって起こる画像のゆがみを、「回折現象」という。",
-      "error_span": "レンズの光学特性によって起こる画像のゆがみを、「回折現象」という。",
+      "judgement_span": "「回折現象」という",
+      "error_span": "「回折現象」という",
       "reason_mode": "omitted_trivial",
-      "covered_by": "×"
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "レンズの光学特性によって起こる画像のゆがみを、「回折現象」という。",
+      "judgement_span": "「回折現象」という",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "歪曲収差と回折",
+      "rows": [
+        [
+          "歪曲収差",
+          "直線が曲がるなど形がゆがむ"
+        ],
+        [
+          "回折",
+          "小さな開口を通る光が広がる"
+        ]
+      ],
+      "caption": "形のゆがみと光の広がりを分ける",
+      "after_segment": "07"
     }
   ]
 }

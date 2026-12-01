@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。レンズのエフナンバーは、レンズの焦点距離をレンズの有効口径で除した値である。",
+      "say": "正解はイ。焦点距離を有効口径で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エフナンバーは焦点距離割る有効口径で求めます。",
+      "say": "イは、焦点距離を有効口径で割る、でした。有効口径は、光が入る開口部を前から見た大きさです。焦点距離が同じなら、開口部が大きいほどエフナンバーが小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。焦点距離の基準はレンズの前面ではなく主点です。",
+      "say": "ロは、焦点距離をレンズの前面から測る、でした。基準になるのは、光の進み方を計算するための主点です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。焦点深度は像側の許容範囲、被写界深度は被写体側の範囲であり、同じものではありません。",
+      "say": "ハは、焦点深度と被写界深度を同じとしました。前者は像を受ける側、後者は撮られる物がある側で、ピントが合って見える奥行きです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。包括角度と、撮影画面に写る範囲を示す画角は区別します。",
+      "say": "ニは、包括角度を画角としました。包括角度はレンズが像を作れる角度で、画角は撮影画面に収まる範囲の角度です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "エフナンバーは焦点距離割る有効口径で求めます。",
+      "say": "レンズの値を問われたら、何と何の比か、画面や被写体のどの位置を指すかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "レンズのFナンバーは、レンズの焦点距離をレンズの有効口径で除した値である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "レンズの焦点距離は、無限遠にピントを合わせたときのレンズの前面から焦点面までの距離である。",
-      "error_span": "レンズの焦点距離は、無限遠にピントを合わせたときのレンズの前面から焦点面までの距離である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "レンズの焦点深度とは、被写界深度のことをいう。",
-      "error_span": "レンズの焦点深度とは、被写界深度のことをいう。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "レンズの包括角度とは、画角のことをいう。",
-      "error_span": "レンズの包括角度とは、画角のことをいう。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,32 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "レンズと撮影の用語",
+      "rows": [
+        [
+          "Fナンバー",
+          "焦点距離 ÷ 有効口径"
+        ],
+        [
+          "焦点深度",
+          "像を受ける側の余裕"
+        ],
+        [
+          "被写界深度",
+          "被写体側のピントの範囲"
+        ],
+        [
+          "画角",
+          "画面に収まる範囲の角度"
+        ]
+      ],
+      "caption": "角度や深さを測る側を区別",
+      "after_segment": "09"
     }
   ]
 }

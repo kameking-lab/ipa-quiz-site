@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。24です。",
+      "say": "正解はハ。二十四ビットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "アールジービー各色に8ビットずつ割り当てると、8かける3イコール24ビットです。",
+      "say": "ハは二十四ビットでした。条件は、赤、緑、青の各色が八ビットです。ビットはゼロか一を表す情報の単位です。三色の明るさを別々に記録するため、八ビットを三色分足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。アールジービー各色8ビットの色表現に必要なのは24ビットです。32ビットではありません。",
+      "say": "ニは三十二ビットでした。透明度などの分まで持つ場合は別ですが、この設問は色のための三つの情報を数えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。8ビットでは、アールジービー各色8ビットのうち1色分しか表せません。",
+      "say": "イは八ビットでした。各色が八ビットなので、一色分です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アールジービーの3色に各8ビットを用いるため、16ビットでは足りません。",
+      "say": "ロは十六ビットでした。八ビットが二つで、三色分には足りません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "アールジービー各色に8ビットずつ割り当てると、8かける3イコール24ビットです。",
+      "say": "フルカラーで赤、緑、青が各八ビットなら、色の情報は合計二十四ビットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "16",
-      "error_span": "16",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "24",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "32",
-      "error_span": "32",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -246,6 +246,29 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3色を表すビット数",
+      "rows": [
+        [
+          "赤・緑・青",
+          "各8 bit"
+        ],
+        [
+          "合計",
+          "8 × 3 ＝ 24 bit"
+        ]
+      ],
+      "caption": "各色の情報を別々に持つ",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "各色 8 bit",
+        "RGB 3色"
+      ]
     }
   ]
 }

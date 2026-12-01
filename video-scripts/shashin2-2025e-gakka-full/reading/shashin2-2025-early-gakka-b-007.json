@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。50です。",
+      "say": "正解はロ。一般に五十ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "35ミリメートルフルサイズでは、50ミリメートル前後を標準レンズと呼びます。",
+      "say": "ロは五十ミリメートルでした。焦点距離は写る範囲に関わります。三十五ミリメートルのフルサイズでは、五十ミリメートル前後が標準です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。28ミリメートルは一般に広角側の焦点距離です。",
+      "say": "イは二十八ミリメートルでした。焦点距離が短いので、標準より広い範囲が写ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。85ミリメートルは一般に中望遠側の焦点距離です。",
+      "say": "ハは八十五ミリメートルでした。標準より狭い範囲を大きく写す中望遠です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。135ミリメートルは標準より長い望遠側の焦点距離です。",
+      "say": "ニは百三十五ミリメートルでした。八十五よりさらに長く、写る範囲が狭くなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "35ミリメートルフルサイズでは、50ミリメートル前後を標準レンズと呼びます。",
+      "say": "焦点距離の標準は、カメラのセンサーの大きさと組み合わせて判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "28",
-      "error_span": "28",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "50",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "85",
-      "error_span": "85",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "135",
-      "error_span": "135",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,33 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "35 mmフルサイズでの焦点距離",
+      "rows": [
+        [
+          "28 mm",
+          "広角"
+        ],
+        [
+          "50 mm前後",
+          "標準"
+        ],
+        [
+          "85 mm・135 mm",
+          "標準より望遠側"
+        ]
+      ],
+      "caption": "長くなるほど写る範囲が狭くなる",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

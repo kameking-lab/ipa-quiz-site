@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。2絞りです。",
+      "say": "正解はハ。二絞りの差です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "2絞りの差でメイン、フィルは4対1です。",
+      "say": "ハは二絞りでした。条件は、明るい側と暗い側の照明比が五対一です。影の側には補助の光だけが当たります。明るい側では、その補助光に主照明が加わります。五のうち一が補助光なので、主照明だけでは四です。一絞り分の差は光量二倍、二絞り分なら二倍を二回で四倍です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。1絞りの差は光量比2対1です。明部に両灯が加わると3対1になります。",
+      "say": "イの一絞りでは主照明が二倍です。補助光を足して、明るい側は三倍にとどまります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。3絞りの差は個別の光量比8対1です。明部と暗部は9対1になり、この条件に合いません。",
+      "say": "ニの三絞りでは主照明が八倍です。補助光を足した明るい側は九倍になります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。1.5絞りの差では、個別の光量比が4対1に達しません。",
+      "say": "ロの一絞り半では、主照明の光が補助光の四倍に届きません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "明部は4プラス1、暗部は1となり、照明比5対1になります。",
+      "say": "明るい側の光から補助光を引いて、二灯それぞれの光の比に直すのが先です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1絞り",
-      "error_span": "1絞り",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1.5絞り",
-      "error_span": "1.5絞り",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "2絞り",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "3絞り",
-      "error_span": "3絞り",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     }
   ],
   "symbols": [
@@ -256,6 +256,38 @@
       "literal": "9:",
       "meaning": "比",
       "reading": "9対"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "個別に測った2灯の絞りの差",
+      "rows": [
+        [
+          "暗い側",
+          "補助光だけで1"
+        ],
+        [
+          "明るい側",
+          "主照明 ＋ 補助光 ＝ 5"
+        ],
+        [
+          "主照明",
+          "5 − 1 ＝ 4"
+        ],
+        [
+          "絞りの差",
+          "2 × 2 ＝ 4倍なので2絞り"
+        ]
+      ],
+      "caption": "明るい側には両方の光が当たる",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "明部 : 暗部 ＝ 5 : 1",
+        "1絞り ＝ 光量2倍",
+        "暗部は補助光のみ"
+      ]
     }
   ]
 }
