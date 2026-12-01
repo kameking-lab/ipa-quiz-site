@@ -1,0 +1,365 @@
+{
+  "question_id": "gas-hei-2025-technology-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R7.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "official_pdf_page": 30
+  },
+  "original": {
+    "prompt": "低圧ガスを通ずる導管において、導管の内径及びガス比重が同じで、ガス流量が1.5倍、導管延長が2倍となったとき、圧力損失はX倍となった。Xの値として最も近い値はどれか。ただし、計算には次式を用いる。",
+    "conditions": [
+      "Q＝0.707√{HD⁵／(9.80665×SL)}",
+      "Q：ガス流量（m³/h）、D：導管の内径（cm）、H：圧力損失（Pa）、S：ガス比重（空気を1とする）、L：導管延長（m）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.75"
+      },
+      {
+        "label_official": "2",
+        "text": "1.41"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4.5"
+      },
+      {
+        "label_official": "5",
+        "text": "6"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "導管の圧力損失について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "technology11.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。導管の圧力損失。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低圧ガスを通ずる導管において、導管の内径及びガス比重が同じで、ガス流量が1.5倍、導管延長が2倍となったとき、圧力損失はエックス倍となった。エックスの値として最も近い値はどれか。ただし、計算には次式を用いる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "キューは、0.707に次の値の平方根を掛けたものです。平方根の中は、エイチかけるディーの5乗を、9.80665かけるエスかけるエルで割った値です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "キュー、ガス流量、立方メートル毎時、ディー、導管の内径、センチメートル、エイチ、圧力損失、パスカル、エス、ガス比重、空気を1とする、リットル、導管延長、メートル。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.75倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "technology11.s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.41倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "technology11.s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "technology11.s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4.5倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "technology11.s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "technology11.s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "導管の圧力損失について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。選択肢は「4.5倍」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "technology11.s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "圧力損失とは、管の中を流れるうちに圧力が下がることです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。管の内径とガスの比重は同じです。ガス流量は1.5倍、導管の長さは2倍です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "technology11.s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「4.5倍」でした。問題の式を圧力損失について解きます。内径と比重が一定なら、圧力損失は流量の2乗と管の長さに比例します。1.5を2乗した2.25に、長さの倍率2を掛けると4.5倍です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "technology11.s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流量の倍率を2乗し、管の長さの倍率を掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.75",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "technology11.s14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.41",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "technology11.s14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "technology11.s14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "technology11.s14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "technology11.s14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "エックス"
+    },
+    {
+      "literal": "√{}",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ルートの範囲"
+    },
+    {
+      "literal": "/",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "分子を分母で割る"
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "メートル"
+    },
+    {
+      "literal": "L",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "リットル"
+    },
+    {
+      "literal": "Q",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "キュー"
+    },
+    {
+      "literal": "D",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ディー"
+    },
+    {
+      "literal": "H",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "S",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "technology11.s13",
+        "technology11.s14"
+      ],
+      "kind": "calc",
+      "title": "導管の圧力損失",
+      "rows": [
+        [
+          "流量による倍率",
+          "1.5² = 2.25"
+        ],
+        [
+          "圧力損失の倍率",
+          "2.25 × 2 = 4.5倍"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "ガス流量",
+          "1.5倍"
+        ],
+        [
+          "導管延長",
+          "2倍"
+        ],
+        [
+          "内径と比重",
+          "一定"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

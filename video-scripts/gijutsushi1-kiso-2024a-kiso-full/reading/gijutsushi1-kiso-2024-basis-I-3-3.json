@@ -1,0 +1,345 @@
+{
+  "question_id": "gijutsushi1-kiso-2024-basis-I-3-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/010/attached/attach_10606_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_5.pdf",
+    "question_data_path": "data/questions/gijutsushi1-kiso/2024-annual.json"
+  },
+  "original": {
+    "prompt": "下図は、ニュートン-ラフソン法（ニュートン法）を用いて非線形方程式f(x)＝0の近似解を得るためのフローチャートを示している。図中の（ア）及び（イ）に入れる処理の組合せとして、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：Δx←−f(x_n)・f′(x_n)／イ：|Δx|＜ε"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：Δx←−f′(x_n)/f(x_n)／イ：|Δx|＞ε"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：Δx←−f′(x_n)/f(x_n)／イ：|Δx|＜ε"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：Δx←−f(x_n)/f′(x_n)／イ：|Δx|＞ε"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：Δx←−f(x_n)/f′(x_n)／イ：|Δx|＜ε"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ニュートン法の2つの空欄に入る処理として、最も適切な組合せはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。ニュートン法の手順。",
+      "choice_label": null,
+      "transform_codes": []
+    },
+    {
+      "id": "q15.s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q15.s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図は、ニュートン-ラフソン法、ニュートン法、を用いて非線形方程式エフ、エックス、は、0の近似解を得るためのフローチャートを示している。図中の記述ア及び記述イに入れる処理の組合せとして、最も適切なものはどれか。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "初期値としきい値のイプシロンを設定し、エヌを0にします。関数の値と導関数を求め、空欄アの処理をし、空欄イで判定します。はいならエックスのエヌ番を出力して終わります。いいえならエックスに修正量を足し、エヌを1増やして、関数の値と導関数を求める処理へ戻ります。",
+      "choice_label": null,
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q15.s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、修正量に、マイナスを付けた関数値と導関数の積を入れる、イ、修正量の絶対値がイプシロンより小さい。",
+      "choice_label": "1",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、修正量に、導関数を関数値で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより大きい。",
+      "choice_label": "2",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、修正量に、導関数を関数値で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより小さい。",
+      "choice_label": "3",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、修正量に、関数値を導関数で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより大きい。",
+      "choice_label": "4",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、修正量に、関数値を導関数で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより小さい。",
+      "choice_label": "5",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ニュートン法の2つの空欄に入る処理として、最も適切な組合せはどれか一つ選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q15.s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。「ア、修正量に、関数値を導関数で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより小さい」です。",
+      "choice_label": "5",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q15.s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ニュートン法は、直線で曲線を近似しながら、方程式の解に近づける方法です。小さな修正を繰り返します。",
+      "choice_label": null,
+      "transform_codes": []
+    },
+    {
+      "id": "q15.s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「ア、修正量に、関数値を導関数で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより小さい」でした。曲線に接する直線で考えると、修正量は関数値を導関数で割ってマイナスを付けた値です。判定では、この修正量の絶対値がイプシロンより小さくなったら終わります。",
+      "choice_label": "5",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q15.s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の選択肢は「ア、修正量に、マイナスを付けた関数値と導関数の積を入れる、イ、修正量の絶対値がイプシロンより小さい」でした。更新量では関数値と導関数を掛けず、関数値を導関数で割ります。",
+      "choice_label": "1",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の選択肢は「ア、修正量に、導関数を関数値で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより大きい」でした。比の分子分母が逆で、判定の不等号も終了条件と逆です。",
+      "choice_label": "2",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の選択肢は「ア、修正量に、導関数を関数値で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより小さい」でした。収束判定は正しいですが、更新量の分子分母が逆です。",
+      "choice_label": "3",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「ア、修正量に、関数値を導関数で割ってマイナスを付けた値を入れる、イ、修正量の絶対値がイプシロンより大きい」でした。更新量は正しいですが、ワイイーエスで終了するので小さい側を判定します。",
+      "choice_label": "4",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q15.s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接線で修正量を求め、それが十分小さくなったら止めます。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Δx←−f(x_n)・f′(x_n)／イ：|Δx|＜ε",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.s14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Δx←−f′(x_n)/f(x_n)／イ：|Δx|＞ε",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.s15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Δx←−f′(x_n)/f(x_n)／イ：|Δx|＜ε",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.s16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：Δx←−f(x_n)/f′(x_n)／イ：|Δx|＞ε",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.s17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：Δx←−f(x_n)/f′(x_n)／イ：|Δx|＜ε",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.s13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "YES",
+      "meaning": "原文の記号または単位",
+      "reading": "ワイイーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ニュートン法の手順",
+      "after_segment": [
+        "q15.s13",
+        "q15.s18"
+      ],
+      "rows": [
+        [
+          "修正量",
+          "Δx = −f(xₙ)/f′(xₙ)"
+        ],
+        [
+          "終了条件",
+          "|Δx| < ε"
+        ],
+        [
+          "続けるとき",
+          "xₙ₊₁ = xₙ + Δx"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "初期値としきい値のイプシロンを設定し、エヌを0にします。関数の値と導関数を求め、空欄アの処理をし、空欄イで判定します。はいならエックスのエヌ番を出力して終わります。いいえならエックスに修正量を足し、エヌを1増やして、関数の値と導関数を求める処理へ戻ります。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/batch1/9e4aeb67c62c8e3b565a186b162a49015f1beadfaa4eb239b4ba1186b2640a8b.png"
+  ]
+}
