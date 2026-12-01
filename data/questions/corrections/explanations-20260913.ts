@@ -3507,7 +3507,7 @@ export const IPA_EXPLANATION_REPAIRS: Record<string, Partial<Question>> = {
     "imageUrls": []
   },
   "ip-2019a-am-q81": {
-    "explanation": "正解はアのLPWA（Low Power Wide Area）です。低消費電力と広い通信範囲を特徴とし、少量のセンサデータを送るIoT用途などに向きます。電池寿命や距離は通信方式・頻度・環境に依存します。MDMはモバイル端末管理、SDNはソフトウェアによるネットワーク制御、WPA2は無線LANのセキュリティ方式であり、設問の無線ネットワークの分類ではありません。",
+    "explanation": "少量のデータを遠くへ送り、電池を長持ちさせられる無線通信はアのLPWAです。イのMDMはモバイル端末の管理、ウのSDNはソフトウェアによるネットワーク制御、エのWPA2は無線LANのセキュリティ規格です。",
     "question": "IoT システム向けに使われる無線ネットワークであり、一般的な電池で数年以上運用が可能な省電力性と、最大で数十kmの通信が可能な広域性を有するものはどれか。",
     "hasImage": false,
     "imageUrls": []
@@ -3519,7 +3519,7 @@ export const IPA_EXPLANATION_REPAIRS: Record<string, Partial<Question>> = {
     "imageUrls": []
   },
   "ip-2019h-am-q1": {
-    "explanation": "正解はエです。リスクアセスメントは、リスクを洗い出す特定、起こりやすさや影響から大きさを見積もる分析、基準と照らして対応の必要性などを判断する評価から成ります。移転・回避・低減は、アセスメントの結果を踏まえて選ぶリスク対応の方法です。",
+    "explanation": "リスクを特定し、発生可能性や影響を分析して、受容できるかを評価します。抜けているのはエのリスクの分析です。アの移転、イの回避、ウの低減は、評価の後に選ぶリスクへの対応の種類です。",
     "question": "リスクアセスメントを三つのプロセスに分けるとすると、リスクの特定、リスクの評価ともう一つはどれか。",
     "hasImage": false,
     "imageUrls": []
