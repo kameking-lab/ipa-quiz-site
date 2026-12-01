@@ -1,0 +1,207 @@
+{
+  "question_id": "chizai3-2026-july-practical-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=8",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=14",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "ア～ウを比較して，特許を受けることができる発明として，最も適切と考えられるものを１つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "商品の型番・仕様・価格・使用方法を表記した製品カタログ"
+      },
+      {
+        "label_official": "イ",
+        "text": "来店毎にスタンプを押し，１０個貯まると店長が割引券を発行する会員制度"
+      },
+      {
+        "label_official": "ウ",
+        "text": "人が地中に設置した振動センサの時系列データを解析し，地震を予知する装置"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "特許を受けることができる発明について、最も適切と考えられるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。特許を受けられる発明。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウを比較して、特許を受けることができる発明として、最も適切と考えられるものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。商品の型番、仕様、価格、使用方法を表記した製品カタログ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。来店毎にスタンプを押し、10個貯まると店長が割引券を発行する会員制度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。人が地中に設置した振動センサの時系列データを解析し、地震を予知する装置。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特許を受けることができる発明について、最も適切と考えられるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。人が地中に設置した振動センサの時系列データを解析し、地震を予知する装置。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "特許法の発明は、自然法則を利用した技術的思想の創作です。情報の単なる提示や人為的な営業上の取決めだけでは足りません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。型番や価格等を表記するだけのカタログは、情報の提示であって技術的発明ではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。スタンプと割引券の会員制度だけでは、人為的な営業上のルールにとどまります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "センサのデータを解析する具体的装置は技術的手段を備えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "商品の型番・仕様・価格・使用方法を表記した製品カタログ",
+      "error_span": "商品の型番・仕様・価格・使用方法を表記した製品カタログ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "来店毎にスタンプを押し，１０個貯まると店長が割引券を発行する会員制度",
+      "error_span": "来店毎にスタンプを押し，１０個貯まると店長が割引券を発行する会員制度",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "人が地中に設置した振動センサの時系列データを解析し，地震を予知する装置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "記号の文脈上の読み",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特許法の発明は、自然法則を利用した技術的思想の創作です。情報の単なる提示や人為的な営業上の取決めだけでは足りません。センサのデータを解析する具体的装置は技術的手段を備えます。",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000121"
+    }
+  ]
+}
