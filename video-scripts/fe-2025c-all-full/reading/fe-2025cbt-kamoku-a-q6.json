@@ -1,0 +1,298 @@
+{
+  "question_id": "fe-2025cbt-kamoku-a-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "“商品”表に対する次のSQL文と同じ結果が得られるSELECT文はどれか。\n\n〔原表〕商品ID／商品名称／仕入先ID／単価：S001 冷蔵庫 M001 155,000円、S002 食器洗い機 M002 85,000円、S003 電子レンジ M003 78,000円、S004 炊飯器 M003 32,000円、S005 コーヒーメーカー M004 15,000円、S006 ホットプレート M004 12,000円。\n\n〔SQL文〕SELECT * FROM 商品 WHERE 仕入先ID IN ('M002', 'M004')",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002' AND 仕入先 ID = 'M004'"
+      },
+      {
+        "label_official": "イ",
+        "text": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002'\nINTERSECT\nSELECT * FROM 商品 WHERE 仕入先 ID = 'M004'"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002' OR 仕入先 ID = 'M004'"
+      },
+      {
+        "label_official": "エ",
+        "text": "SELECT * FROM 商品 WHERE 仕入先 ID BETWEEN 'M002' AND 'M004'"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "「商品」表に対する次のエスキューエル文と同じ結果が得られるエスイーエルイーシーティー文はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。データベース。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「商品」表に対する次のエスキューエル文と同じ結果が得られるエスイーエルイーシーティー文はどれか。 〔原表〕商品アイディー割る商品名称割る仕入先アイディー割る単価、エス001 冷蔵庫 エム001 155,000円、エス002 食器洗い機 エム002 85,000円、エス003 電子レンジ エム003 78,000円、エス004 炊飯器 エム003 32,000円、エス005 コーヒーメーカー エム004 15,000円、エス006 ホットプレート エム004 12,000円。 〔エスキューエル文〕エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先アイディー アイエヌ 、'エム002'、 'エム004'。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' と論理積を取る 仕入先 アイディー イコール 'エム004'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' INTERSECT エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム004'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' と論理和を取る 仕入先 アイディー イコール 'エム004'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー ビーイーティーダブリューイーイーエヌ 'エム002' と論理積を取る 'エム004'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "「商品」表に対する次のエスキューエル文と同じ結果が得られるエスイーエルイーシーティー文はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' と論理和を取る 仕入先 アイディー イコール 'エム004'という内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' と論理和を取る 仕入先 アイディー イコール 'エム004'」という内容でした。アイエヌは指定した値のどれかに一致する行を選びます。と論理和を取るで二つの等価条件を結んでもエム002とエム004の行だけが対象になり、エス002、エス005、エス006を取得します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' と論理積を取る 仕入先 アイディー イコール 'エム004'」という内容でした。と論理積を取るは同じ行に二つの条件が同時に成立することを求めます。商品1行の仕入先アイディーは一つなので、エム002とエム004の両方には一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム002' INTERSECT エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー イコール 'エム004'」という内容でした。INTERSECTは二つの検索結果に共通する行だけを返します。仕入先アイディーが異なる二つの結果に共通行はなく、結果は空になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エスイーエルイーシーティー かける エフアールオーエム 商品 ダブリューエイチイーアールイー 仕入先 アイディー ビーイーティーダブリューイーイーエヌ 'エム002' と論理積を取る 'エム004'」という内容でした。ビーイーティーダブリューイーイーエヌは両端を含む範囲を指定します。エム002とエム004のほか、中間のエム003に該当するエス003とエス004も選ばれてしまいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ウが正解となるのは、`と論理和を取る` 演算子を用いることで、指定されたいずれかの条件を満たすレコードを抽出できるためです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002' OR 仕入先 ID = 'M004'",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002' AND 仕入先 ID = 'M004'",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT * FROM 商品 WHERE 仕入先 ID = 'M002'\nINTERSECT\nSELECT * FROM 商品 WHERE 仕入先 ID = 'M004'",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT * FROM 商品 WHERE 仕入先 ID BETWEEN 'M002' AND 'M004'",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "*",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "／",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "エスキューエル",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "エスイーエルイーシーティー",
+      "reading": "エスイーエルイーシーティー"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイディー",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    },
+    {
+      "literal": "M",
+      "meaning": "エム",
+      "reading": "エム"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "エフアールオーエム",
+      "reading": "エフアールオーエム"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "ダブリューエイチイーアールイー",
+      "reading": "ダブリューエイチイーアールイー"
+    },
+    {
+      "literal": "IN",
+      "meaning": "アイエヌ",
+      "reading": "アイエヌ"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "BETWEEN",
+      "meaning": "ビーイーティーダブリューイーイーエヌ",
+      "reading": "ビーイーティーダブリューイーイーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "判断のポイント",
+          "INは指定した値のどれかに一致する行を選びます"
+        ]
+      ],
+      "caption": "INは指定した値のどれかに一致する行を選びます"
+    }
+  ]
+}
