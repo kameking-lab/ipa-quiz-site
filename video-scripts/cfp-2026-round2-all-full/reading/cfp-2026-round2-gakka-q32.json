@@ -132,7 +132,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。期待収益率6.80パーセント標準偏差5.23パーセントです。",
+      "say": "正解は4番。期待収益率は六点八〇パーセント、標準偏差は五点二三パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "資産ワイエーが40パーセント、資産ワイビーが60パーセントなので、期待収益率は5パーセントの0.4倍と8パーセントの0.6倍を足した6.8パーセントです。分散は、2.4の二乗、足す6の二乗、足す2掛ける0.4掛ける0.6掛ける6掛ける10掛けるマイナス0.5で、27.36です。平方根を取って5.23パーセントです。",
+      "say": "残ったワイエーが四割、買ったワイビーが六割です。収益率の五と八にその割合を掛けて足します。リスクの計算では、割合を掛けた二点四と六をそれぞれ二乗します。二つが逆に動きやすい分のマイナス十四点四も加えると、分散は二十七点三六です。平方根を取ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "期待収益率では保有比率がワイ・エー40パーセント、ワイ・ビー60パーセントとなる点を反映する。",
+      "say": "一番の標準偏差は合いますが、期待収益率の六点二〇は、二つの保有割合を逆にした結果です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "保有比率のほか、負の相関による分散の低下を反映する。",
+      "say": "二番は期待収益率で割合を逆にし、さらに標準偏差が五点八八と高くなっています。相関はマイナス〇点五です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "標準偏差は単純な加重平均ではなく、共分散項を含む式の平方根を使います。",
+      "say": "三番は期待収益率が合います。標準偏差は、逆に動きやすい分を引いた分散から求めるので、五点二三です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "収益率は5パーセント掛ける0.4足す8パーセント掛ける0.6。",
+      "say": "収益率は割合で平均し、リスクには二つの資産が一緒に動くかどうかも反映します。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -190,8 +190,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "期待収益率 ６.２０％  標準偏差 ５.２３％",
-      "error_span": "期待収益率 ６.２０％  標準偏差 ５.２３％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "期待収益率 ６.２０％  標準偏差 ５.８８％",
-      "error_span": "期待収益率 ６.２０％  標準偏差 ５.８８％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "期待収益率 ６.８０％  標準偏差 ５.８８％",
-      "error_span": "期待収益率 ６.８０％  標準偏差 ５.８８％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -282,6 +282,44 @@
       "literal": "×",
       "reading": "掛ける",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "資産入替え後の収益とリスク",
+      "rows": [
+        [
+          "割合",
+          "YA 40%、YB 60%"
+        ],
+        [
+          "期待収益率",
+          "0.4×5＋0.6×8＝6.80%"
+        ],
+        [
+          "分散",
+          "(0.4×6)²＋(0.6×10)²＋2×0.4×0.6×6×10×(−0.5)＝27.36"
+        ],
+        [
+          "標準偏差",
+          "√27.36 ≈5.23%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "40%",
+        "60%",
+        "5",
+        "8",
+        "6.80%",
+        "6",
+        "10",
+        "−0.5",
+        "27.36",
+        "5.23%"
+      ]
     }
   ]
 }

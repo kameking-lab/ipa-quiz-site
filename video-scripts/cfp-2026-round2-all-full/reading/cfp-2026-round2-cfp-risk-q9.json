@@ -287,7 +287,7 @@
       "id": "reveal-22",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。見直し前、アール・エー社、より見直し後、アール・ビー社、の方が、49.9万円多いです。",
+      "say": "正解は4番。見直し後のアールビー社の方が、四十九万九千円多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -297,7 +297,7 @@
       "id": "reason-23",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アール・エー社は入院5日目からの18日分18万円と手術給付10万円で28万円です。アール・ビー社は173000点掛ける3円イコール51.9万円、入院一時金10万円、日額分11万円、骨折の特定損傷給付5万円で77.9万円となり、差は49.9万円です。",
+      "say": "アールエー社は入院五日目から十八日分で十八万円、手術の十万円を加えて二十八万円です。アールビー社の入院治療は、十七万三千点に三円を掛けて五十一万九千円です。これに初期一時金十万円、二十二日分の十一万円、骨折の五万円を加えて七十七万九千円です。両社の差を取ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -309,7 +309,7 @@
       "id": "summary-24",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、生命保険の給付金比較で問われた条件です。",
+      "say": "入院給付は何日目から出るか、骨折に固有の一時金があるかを確認します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -319,7 +319,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "見直し前(RA社)より見直し後(RB社)の方が、39.9万円多い。",
-      "error_span": "見直し前(RA社)より見直し後(RB社)の方が、39.9万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -329,7 +329,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "見直し前(RA社)より見直し後(RB社)の方が、44.9万円多い。",
-      "error_span": "見直し前(RA社)より見直し後(RB社)の方が、44.9万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -339,7 +339,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "見直し前(RA社)より見直し後(RB社)の方が、45.9万円多い。",
-      "error_span": "見直し前(RA社)より見直し後(RB社)の方が、45.9万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -556,6 +556,46 @@
       "literal": "=",
       "reading": "イコール",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-23",
+      "kind": "calc",
+      "title": "骨折で22日入院した場合",
+      "rows": [
+        [
+          "RA社・入院料",
+          "(22−4)×1万円＝18万円"
+        ],
+        [
+          "RA社・手術を加算",
+          "18＋10＝28万円"
+        ],
+        [
+          "RB社",
+          "51.9＋10＋11＋5＝77.9万円"
+        ],
+        [
+          "差",
+          "77.9−28＝49.9万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "22",
+        "4",
+        "18",
+        "10",
+        "28",
+        "173,000",
+        "3",
+        "51.9",
+        "11",
+        "5",
+        "77.9",
+        "49.9"
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。11パーセントポイントです。",
+      "say": "正解は2番。業況判断ディーアイは、十一パーセントポイントです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "良い、31パーセントから、悪い、20パーセントを引いた差は11パーセントポイント。",
+      "say": "企業の回答の中で、良いと言った会社は三十一パーセント、悪いと言った会社は二十パーセントです。良いと答えた割合から悪いと答えた割合を引くので、十一ポイントになります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "中立回答の構成比を差し引かない。",
+      "say": "一番のマイナス三十八は、良いの割合から、悪いと中間の割合を両方引いた値です。「さほど良くない」は計算に入れません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "31パーセントは、良い、の構成比で、差引き前の値。",
+      "say": "三番の三十一は、良いと答えた割合だけです。悪いと答えた二十を引きます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "三つの区分を平均・加算する計算ではありません。",
+      "say": "四番は五十五ポイントとしていますが、二つの割合の差を使い、ほかの回答は加えません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、日銀短観の業況判断で問われた条件です。",
+      "say": "割合を引き算した差なので、単位はパーセントポイントです。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "▲３８％ポイント",
-      "error_span": "▲３８％ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３１％ポイント",
-      "error_span": "３１％ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５５％ポイント",
-      "error_span": "５５％ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -272,6 +272,33 @@
       "literal": "0%",
       "reading": "0パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "業況判断DIの引き算",
+      "rows": [
+        [
+          "良い",
+          "31%"
+        ],
+        [
+          "悪い",
+          "20%"
+        ],
+        [
+          "DI",
+          "31−20＝11ポイント"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "31",
+        "20",
+        "11"
+      ]
     }
   ]
 }

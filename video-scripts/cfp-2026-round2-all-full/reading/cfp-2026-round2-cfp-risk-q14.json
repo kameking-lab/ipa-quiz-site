@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。中退共は、短時間労働者、パートタイマー等、も加入できるが、短時間労働者の特例掛金月額、掛金月額4000円以下、加入者については、国からの掛金の新規加入助成はないです。",
+      "say": "正解は2番。短時間労働者の特例掛金にも、新規加入時の助成があります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "特例掛金2000円・3000円・4000円には、それぞれ300円・400円・500円の上乗せ助成があります。",
+      "say": "中退共は、事業主が掛金を出し、従業員の退職金を用意する制度です。短時間労働者向けの特例では、月二千円、三千円、四千円の掛金に応じ、三百円、四百円、五百円の上乗せ助成があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "家族であっても実態として従業員であるなどの要件を満たせば加入できます。",
+      "say": "一番の事業主の家族も、実際に従業員として働いているなどの条件を満たせば加入できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "掛金は事業主が全額負担する制度で、従業員のマッチング拠出はありません。",
+      "say": "三番のマッチング拠出は、従業員が掛金を上乗せする方法です。中退共の掛金は全額事業主負担なので、行いません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中退共とイデコの間の直接の資産移換制度はありません。",
+      "say": "四番の中退共とイデコの資産は、この二つの制度の間でどちら向きにも直接移せません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "短時間労働者の特例掛金加入者も新規加入助成の対象であり、通常の助成に加えた上乗せがあります。",
+      "say": "少額の特例掛金だから助成がない、と判断しないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "中退共は、従業員である実態があれば事業主の家族であっても加入できる。",
-      "error_span": "中退共は、従業員である実態があれば事業主の家族であっても加入できる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "中退共では、事業主が拠出する掛金に上乗せして従業員が掛金を拠出する「マッチング拠出」を行うことはできない。",
-      "error_span": "中退共では、事業主が拠出する掛金に上乗せして従業員が掛金を拠出する「マッチング拠出」を行うことはできない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -222,8 +222,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "中退共とiDeCo(個人型確定拠出年金)の間では、年金資産の持ち運び(ポータビリティ)について、「中退共からiDeCo」、「iDeCoから中退共」のいずれも行うことができない。",
-      "error_span": "中退共とiDeCo(個人型確定拠出年金)の間では、年金資産の持ち運び(ポータビリティ)について、「中退共からiDeCo」、「iDeCoから中退共」のいずれも行うことができない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -305,6 +305,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://chutaikyo.taisyokukin.go.jp/faq/qa-01/1-2-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "短時間労働者の中退共の特例",
+      "rows": [
+        [
+          "掛金2,000円",
+          "上乗せ助成300円"
+        ],
+        [
+          "掛金3,000円",
+          "上乗せ助成400円"
+        ],
+        [
+          "掛金4,000円",
+          "上乗せ助成500円"
+        ]
+      ]
     }
   ]
 }

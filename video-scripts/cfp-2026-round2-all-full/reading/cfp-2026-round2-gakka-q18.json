@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。いわゆる概算取得費として売却代金の5パーセント相当額を取得費とできますので、取得費は110円となります。",
+      "say": "正解は2番。一株当たり百十円の概算取得費を使うと、売却益が少なくなります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "売却単価2200円の5パーセントは110円。分割後の実額100円より大きいため譲渡益が小さい。",
+      "say": "相続では前の持ち主の取得費を引き継ぎます。一株が三株に分かれたので、分割後は三百円を三で割った百円です。別に、売値の二千二百円の五パーセントも取得費として使えます。こちらは百十円なので、売却益を求めるときにより多く引けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "株式分割を調整した取得費は100円。概算取得費を使う場合はこの額より大きい。",
+      "say": "一番の百円は、分割後の実際の取得費として合っています。ただし概算の百十円を使う方が、売却益を小さくできます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "300円は分割前の1株当たり取得費です。",
+      "say": "三番の三百円は分割前の一株の額です。分割後の一株には、三分の一ずつを振り分けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "相続税の評価額で、被相続人から引き継ぐ取得費を置き換えない。",
+      "say": "四番の千八百円は相続税の計算に使う評価額です。株の売却益を計算する取得費には置き換えません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、相続した株式の取得費で問われた条件です。",
+      "say": "同じ売値なら、取得費が大きい方が売却益は小さくなります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -194,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「相続した株式は、被相続人の取得費を引き継ぎますが、１：３の株式分割を行っているので、取得費は１００円となります。」",
-      "error_span": "「相続した株式は、被相続人の取得費を引き継ぎますが、１：３の株式分割を行っているので、取得費は１００円となります。」",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -214,8 +214,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は３００円となります。」",
-      "error_span": "「相続した株式は、被相続人の購入した価額を引き継ぎますので、取得費は３００円となります。」",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -224,8 +224,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「相続した株式は、相続税評価額が取得費となりますので、取得費は１,８００円となります。」",
-      "error_span": "「相続した株式は、相続税評価額が取得費となりますので、取得費は１,８００円となります。」",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -306,6 +306,36 @@
       "literal": "5%",
       "reading": "5パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "相続した株の取得費を比べる",
+      "rows": [
+        [
+          "実際の取得費",
+          "300÷3＝100円/株"
+        ],
+        [
+          "概算取得費",
+          "2,200×5%＝110円/株"
+        ],
+        [
+          "売却益が少ない方",
+          "110円を取得費にする"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "300",
+        "3",
+        "100",
+        "2,200",
+        "5%",
+        "110"
+      ]
     }
   ]
 }

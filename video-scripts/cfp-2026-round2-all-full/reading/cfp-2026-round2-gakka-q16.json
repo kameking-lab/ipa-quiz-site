@@ -150,7 +150,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。項目ア44000項目イ90000項目ウ4480です。",
+      "say": "正解は2番。空欄は順に、四万四千円、九万円、四千四百八十円です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "各口座の源泉徴収を個別に扱うと44000円。申告分離課税の対象を通算した所得は90000円、国内株式配当と普通分配金の配当控除は4480円。",
+      "say": "申告しないと、各特定口座の中で相殺し、二つの口座で三万六千円と四千円、一般口座の普通分配金にも四千円です。申告分離なら、二十五万円の譲渡損を、配当や利子などの三十四万円から引いて九万円です。総合課税の配当控除は、国内株式の六万円に六点四パーセント、国内投信の普通分配金二万円に三点二パーセントを掛けて足します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "別枠の先物損益を上場株式等に通算せず、同一口座内の相殺を先に考える。",
+      "say": "一番の八万二千円は口座内での相殺を反映しません。各特定口座で税を計算するときは、その口座の譲渡損も考えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "トピックス先物の20万円損失は上場株式等の譲渡損益に通算しない。",
+      "say": "三番のマイナス十一万円は、九万円から先物の二十万円の損を引いた額です。先物損失は上場株式等と通算できません。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "配当控除には課税所得1000万円超の率を用い、特別分配金は対象に加えない。",
+      "say": "四番の配当控除八千三百二十円にはなりません。課税所得が一千万円を超えるので指定の低い方の率を使い、特別分配金も除きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -198,7 +198,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、証券取引の税額で問われた条件です。",
+      "say": "口座をまたいで差し引けるかと、税額控除の対象に何が入るかを分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -208,8 +208,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（ア）８２,０００ （イ） ２８０,０００ （ウ）４,４８０",
-      "error_span": "（ア）８２,０００ （イ） ２８０,０００ （ウ）４,４８０",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -228,8 +228,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）４４,０００ （イ）▲１１０,０００ （ウ）８,３２０",
-      "error_span": "（ア）４４,０００ （イ）▲１１０,０００ （ウ）８,３２０",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ア）８２,０００ （イ）  ８０,０００ （ウ）８,３２０",
-      "error_span": "（ア）８２,０００ （イ）  ８０,０００ （ウ）８,３２０",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -415,6 +415,48 @@
       "literal": "TOPIX",
       "reading": "トピックス",
       "meaning": "略語・用語の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "上場株式等の税金を3通りで見る",
+      "rows": [
+        [
+          "ア・申告なし",
+          "口座別の課税額3.6万＋0.4万＋0.4万＝4.4万円"
+        ],
+        [
+          "イ・譲渡損益",
+          "−4−15＋25−18−13＝−25万円"
+        ],
+        [
+          "イ・分離課税の対象",
+          "−25＋12＋6＋14＋2＝9万円"
+        ],
+        [
+          "ウ・配当控除",
+          "60,000×6.4%＋20,000×3.2%＝4,480円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3.6",
+        "0.4",
+        "4.4",
+        "25",
+        "12",
+        "6",
+        "14",
+        "2",
+        "9",
+        "60,000",
+        "20,000",
+        "6.4%",
+        "3.2%",
+        "4,480"
+      ]
     }
   ]
 }

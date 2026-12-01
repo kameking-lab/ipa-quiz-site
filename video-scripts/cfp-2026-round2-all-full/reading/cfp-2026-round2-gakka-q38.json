@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。項目ア110.50項目イ2099500項目ウ2105500です。",
+      "say": "正解は1番。アは百十点五〇円、イは二百九万九千五百円、ウは二百十万五千五百円です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "源泉徴収34800円を税率20パーセントで割り、売却手取額から譲渡益174000円を差し引く。取得額は2105500円で、手数料を除いた約定金額からレートを求めます。",
+      "say": "税額の三万四千八百円を二割で割ると、利益は十七万四千円です。売却時の受渡額から利益を引けば買付けの受渡額です。そこから手数料の六千円を引いた値が、円での約定金額です。一株三十八ドルを五百株買ったので、円の約定金額を一万九千ドルで割ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2105500円から6000円を引くと2099500円であり、約定金額は2111500円になりません。",
+      "say": "二番は受渡額が合っています。買付時は約定金額に六千円を足して受渡額になるので、逆算するときは六千円を引きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "税額から逆算した取得額は2123000円となりません。",
+      "say": "三番の受渡額は売却時との差が十七万四千円になりません。税額から戻した利益を先に使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -209,7 +209,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "購入時の諸経費は円の約定金額に加える。",
+      "say": "四番は受渡額が約定額より六千円小さくなっています。買うときの諸経費は支払う額に足します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、外貨建て商品の取得レートで問われた条件です。",
+      "say": "税、利益、手数料込みの買値、為替の順に戻って求めます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -237,7 +237,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）１１１.１３ （イ）２,１１１,５００ （ウ）２,１０５,５００",
-      "error_span": "（ア）１１１.１３ （イ）２,１１１,５００ （ウ）２,１０５,５００",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -247,8 +247,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１２３,０００",
-      "error_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１２３,０００",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -257,8 +257,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１１１,０００",
-      "error_span": "（ア）１１１.４２ （イ）２,１１７,０００ （ウ）２,１１１,０００",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -439,6 +439,44 @@
       "literal": "174,000",
       "reading": "174000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "源泉徴収額から買値を逆算",
+      "rows": [
+        [
+          "譲渡益",
+          "34,800÷20%＝174,000円"
+        ],
+        [
+          "ウ・買付けの受渡額",
+          "2,279,500−174,000＝2,105,500円"
+        ],
+        [
+          "イ・約定金額",
+          "2,105,500−6,000＝2,099,500円"
+        ],
+        [
+          "ア・為替レート",
+          "2,099,500÷(38×500)＝110.50円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "34,800",
+        "20%",
+        "174,000",
+        "2,279,500",
+        "2,105,500",
+        "6,000",
+        "2,099,500",
+        "38",
+        "500",
+        "110.50"
+      ]
     }
   ]
 }

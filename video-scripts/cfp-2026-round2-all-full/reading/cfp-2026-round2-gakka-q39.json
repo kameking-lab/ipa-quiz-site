@@ -163,7 +163,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。52000豪ドルです。",
+      "say": "正解は3番。予約する最小の額は、五万二千豪ドルです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "予約レートは113掛ける、1足す0.01割る2、割る、1足す0.04割る2、で111.34円。無予約分を100円として、元本分を超える最小の10豪ドル単位は52000豪ドル。",
+      "say": "最初に払う円は千百万円です。二つの定期預金の利息を順に足すと、満期は十万四千百三点七五豪ドルです。円と豪ドルの半年分の金利を使うと、予約レートは百十一点三四円です。予約しない分が百円なら、予約した一豪ドルにつき十一点三四円分を増やせます。円の不足額を十一点三四で割って、超える最初の十豪ドル単位にします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "必要額を上回る予約はできるが、最小ではありません。",
+      "say": "一番の六万五百四十豪ドルなら元本は超えますが、もっと少ない予約でも足ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -193,7 +193,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "先物予約では円と豪ドルの6ヵ月分の金利差を反映させる。",
+      "say": "二番の五万二千百八十豪ドルも条件を満たします。十豪ドル刻みでさらに減らせます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -201,7 +201,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この予約額では、円高時に元利金の合計を当初の円支払額より大きくできません。",
+      "say": "四番の四万五千三百六十豪ドルでは、予約で増える円が約五十一万円で、約五十九万円の不足を埋められません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -209,7 +209,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、豪ドル資産の為替予約で問われた条件です。",
+      "say": "予約をするごとに、円の受取額が予約レートと百円との差だけ増えます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -219,8 +219,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "６０,５４０豪ドル",
-      "error_span": "６０,５４０豪ドル",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -229,8 +229,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "５２,１８０豪ドル",
-      "error_span": "５２,１８０豪ドル",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -249,7 +249,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "４５,３６０豪ドル",
-      "error_span": "４５,３６０豪ドル",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -341,6 +341,45 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "元本割れを避ける最小の為替予約",
+      "rows": [
+        [
+          "外貨の満期額",
+          "100,000×(1＋7%÷12)をセントに丸め、1.035倍 → 104,103.75豪ドル"
+        ],
+        [
+          "予約レート",
+          "113×(1＋1%÷2)÷(1＋4%÷2) ≈111.34円"
+        ],
+        [
+          "予約なしなら",
+          "104,103.75×100＝10,410,375円"
+        ],
+        [
+          "必要量",
+          "(11,000,000−10,410,375)÷11.34 ≈51,995.15、最小で52,000豪ドル"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100,000",
+        "7%",
+        "1.035",
+        "104,103.75",
+        "113",
+        "111.34",
+        "100",
+        "10,410,375",
+        "11,000,000",
+        "11.34",
+        "52,000"
+      ]
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。店舗併用住宅建物を保険の対象とする保険期間1年の火災保険を契約した場合、その保険料の全額を必要経費にできるです。",
+      "say": "正解は1番。店舗を兼ねる住宅の火災保険料は、店舗に対応する分だけ経費にできます。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "居住用部分の保険料まで必要経費にはできず、合理的な基準で按分します。",
+      "say": "火災保険は建物全体にかかっていますが、その建物には仕事に使う部分と私生活に使う部分があります。面積など、合理的な基準で保険料を分けて、事業に使う部分を計上します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "業務専用車の保険料は事業の必要経費です。",
+      "say": "二番は仕事だけに使う車なので、車の保険料を全額、事業の必要経費にできます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長期契約の一時払保険料は、当年の保険期間に対応する額を経費とします。",
+      "say": "三番の設備什器は事業のためのものです。ただし五年分を先払いしているので、当年の保障期間の分を月割りで計上します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "親族を含まない全従業員対象の福利厚生の保険料は必要経費にできます。",
+      "say": "四番は従業員全員のための保険で、親族は含まれません。福利厚生にかかる事業の経費として全額を計上できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "店舗併用住宅の保険料は業務用部分と私用部分に分け、事業に対応する部分だけを必要経費とします。",
+      "say": "事業にも自宅にも使う物は、事業に関係する割合を求めます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -170,8 +170,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "業務のみで使用する自動車の自動車保険の保険料は、その全額を必要経費にできる。",
-      "error_span": "業務のみで使用する自動車の自動車保険の保険料は、その全額を必要経費にできる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -180,8 +180,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "店舗の設備什器を保険の対象とする保険期間5年の火災保険を一時払いで契約した場合、その年に対応する部分を月割按分して必要経費にできる。",
-      "error_span": "店舗の設備什器を保険の対象とする保険期間5年の火災保険を一時払いで契約した場合、その年に対応する部分を月割按分して必要経費にできる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -190,8 +190,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "従業員全員を被保険者とする保険期間1年の交通事故傷害保険を契約した場合、その保険料の全額を必要経費にできる。",
-      "error_span": "従業員全員を被保険者とする保険期間1年の交通事故傷害保険を契約した場合、その保険料の全額を必要経費にできる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -212,6 +212,31 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "損害保険料を事業の経費にできる範囲",
+      "rows": [
+        [
+          "店舗と住宅の兼用",
+          "店舗に対応する部分"
+        ],
+        [
+          "業務専用車",
+          "全額"
+        ],
+        [
+          "長期契約の一時払い",
+          "当年分を月割り"
+        ],
+        [
+          "全従業員への福利厚生",
+          "設問の条件では全額"
+        ]
+      ]
     }
   ]
 }

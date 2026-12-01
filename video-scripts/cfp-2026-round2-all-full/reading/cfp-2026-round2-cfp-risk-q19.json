@@ -215,7 +215,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1200万円です。",
+      "say": "正解は2番。幸子さんの課税対象額は、一千二百万円です。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "契約7番も合算した場合、2000引く800イコール1200万円です。",
+      "say": "史郎さんが保険料を負担し、幸子さんが受け取る契約は、千七百万円と、少額短期保険の三百万円です。法定相続人は妻、二人の子と養子の四人で、全体の非課税枠は二千万円です。相続人が受け取る対象の保険金は全員で五千万円で、幸子さんの受取はそのうち二千万円です。非課税枠も同じ割合で配ると八百万円なので、受取から引きます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -237,7 +237,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "公式正答は2です。",
+      "say": "非課税枠を配るときは、法定相続分ではなく、相続人が受け取る対象の保険金の割合を使います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -247,7 +247,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "850万円",
-      "error_span": "850万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-18"
@@ -267,7 +267,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1,250万円",
-      "error_span": "1,250万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-18"
@@ -277,7 +277,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2,000万円",
-      "error_span": "2,000万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-18"
@@ -424,6 +424,42 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000071"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-18",
+      "kind": "calc",
+      "title": "配偶者が受け取る死亡保険金の課税",
+      "rows": [
+        [
+          "幸子さんの受取",
+          "1,700＋300＝2,000万円、契約①と⑦"
+        ],
+        [
+          "相続人全体の非課税枠",
+          "500×4＝2,000万円"
+        ],
+        [
+          "幸子さんの非課税分",
+          "2,000×2,000÷5,000＝800万円"
+        ],
+        [
+          "課税対象",
+          "2,000−800＝1,200万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1,700",
+        "300",
+        "2,000",
+        "500",
+        "4",
+        "5,000",
+        "800",
+        "1,200"
+      ]
     }
   ]
 }

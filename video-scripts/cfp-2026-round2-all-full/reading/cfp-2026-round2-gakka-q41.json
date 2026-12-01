@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。40万円です。",
+      "say": "正解は2番。給与所得に加えるのは、個人年金シーの四十万円です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一時払い年金エーの短期解約に係る利益は源泉分離の扱い。給与に加算するのはシーの年金100万円から必要経費60万円を引いた40万円。",
+      "say": "シーは毎年受け取る年金百万円から、必要経費の六十万円を引いて、雑所得四十万円です。エーの一時払いの確定年金は五年以内に解約しており、その利益は源泉分離課税です。ビーの終身保険の解約損は、シーの雑所得から引きません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "終身保険の解約損を個人年金シーの雑所得から差し引かない。",
+      "say": "一番の三十万円は、シーの四十万円からビーの解約損十万円を引いた値です。異なる所得のため、ここでは相殺しません。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "解約返戻金と年金による雑所得を分け、総合課税に入るものだけを合計する。",
+      "say": "三番の四十五万円にはなりません。エーの短期解約で得た一時金を年金の雑所得に混ぜず、シーの収入と経費で判断します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "受取年金の総額から必要経費60万円を控除する。",
+      "say": "四番の五十万円は、シーの百万円から設問の必要経費六十万円を引いた額ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、外貨建て保険の所得区分で問われた条件です。",
+      "say": "保険金の種類ごとに課税の区分を決め、そのうち総合課税に入る額を足します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -174,8 +174,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "30万円",
-      "error_span": "30万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -194,7 +194,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "45万円",
-      "error_span": "45万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -204,8 +204,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "50万円",
-      "error_span": "50万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -236,6 +236,33 @@
       "literal": "C",
       "reading": "シー",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "給与に加える保険の所得",
+      "rows": [
+        [
+          "Aの短期解約益",
+          "源泉分離課税"
+        ],
+        [
+          "Bの終身保険の解約損",
+          "年金Cの雑所得と相殺しない"
+        ],
+        [
+          "Cの雑所得",
+          "100万円−60万円＝40万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100",
+        "60",
+        "40"
+      ]
     }
   ]
 }

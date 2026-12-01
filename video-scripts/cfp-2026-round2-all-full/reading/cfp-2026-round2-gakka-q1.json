@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2025年10月から12月期、名目季節調整系列、における民需項目アの寄与度は、48.0パーセントであるです。",
+      "say": "正解は3番。民需アの寄与度は、約〇点四ポイントです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "増加額27984を前期ジーディーピーで割ると寄与度は約0.4ポイント。48.0パーセントはジーディーピー増加額に占める比率で、寄与度ではありません。",
+      "say": "寄与度は、その項目が全体の成長率を何ポイント動かしたかです。アは二万七千九百八十四億円増えました。前の期の国内総生産、六百六十五万七千二百四十四億円で割って百を掛けます。全体の増加額で割ると四十八パーセントですが、それは増加額の内訳です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "6715549割る6657244、の4乗引く1は約3.55パーセント。設問の丸めで3.5パーセントになります。",
+      "say": "一番は四半期の伸びを一年の伸びに直します。今期の名目額を前期で割った倍率を四乗し、一を引くと約三点五パーセントです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "名目ジーディーピーを実質ジーディーピーで割り100倍すると約113.5になります。",
+      "say": "二番のデフレーターは、今期の名目額を同じ期の実質額で割り、百を掛けます。約百十三点五です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "民需項目イの規模は、家計を中心とした民間最終消費支出の系列に対応する。",
+      "say": "四番のイは、家計による商品やサービスの購入などを合計した、民間最終消費支出に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、国内総生産の統計で問われた条件です。",
+      "say": "寄与度の分母は、増えた金額ではなく、前の期の全体の金額です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２０２５年１０月－１２月期のＧＤＰ（名目季節調整系列）の成長率（年率換算）は、３.５％である。",
-      "error_span": "２０２５年１０月－１２月期のＧＤＰ（名目季節調整系列）の成長率（年率換算）は、３.５％である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -198,8 +198,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２０２５年１０月－１２月期（季節調整系列）のＧＤＰデフレーターは、１１３.５である。",
-      "error_span": "２０２５年１０月－１２月期（季節調整系列）のＧＤＰデフレーターは、１１３.５である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "表中の民需（イ）は民間最終消費支出である。",
-      "error_span": "表中の民需（イ）は民間最終消費支出である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -300,6 +300,37 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "GDP成長率に対する寄与度",
+      "rows": [
+        [
+          "民需アの増加",
+          "1,267,602−1,239,618＝27,984億円"
+        ],
+        [
+          "寄与度",
+          "27,984÷6,657,244×100 ≈0.4ポイント"
+        ],
+        [
+          "増加額に占める割合",
+          "27,984÷58,305×100 ≈48.0%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1,267,602",
+        "1,239,618",
+        "27,984",
+        "6,657,244",
+        "0.4",
+        "58,305",
+        "48.0"
+      ]
     }
   ]
 }

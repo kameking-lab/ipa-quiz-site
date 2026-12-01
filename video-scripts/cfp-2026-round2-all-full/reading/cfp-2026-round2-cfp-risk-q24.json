@@ -232,7 +232,7 @@
       "id": "reveal-18",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。41600万円です。",
+      "say": "正解は2番。税引前に用意する死亡保険金は、四億千六百万円です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "必要資金は、流動負債13500引く売掛金3000、足す長期借入金12500足す販管費16000掛ける3割る12イコール27000万円です。税引前保険金は27000割る0.65イコール41538.46、以下同じ、万円となり、百万円未満切上げで41600万円です。",
+      "say": "短期の負債から売掛金を引くと一億五百万円です。長期借入金の一億二千五百万円と、販売費や管理費の三か月分の四千万円を足して、必要な手取りは二億七千万円です。法人税などで三十五パーセントが引かれるので、必要な額を残りの割合の〇点六五で割ります。最後に百万円単位に切り上げます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -254,7 +254,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、事業保障資金で問われた条件です。",
+      "say": "税引前の額へ戻すには、必要な手取りを、税を引いて残る割合で割ります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -264,7 +264,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "38,600万円",
-      "error_span": "38,600万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-19"
@@ -284,7 +284,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "46,200万円",
-      "error_span": "46,200万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-19"
@@ -294,7 +294,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "60,000万円",
-      "error_span": "60,000万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-19"
@@ -621,6 +621,45 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-19",
+      "kind": "calc",
+      "title": "税を引いても足りる事業保障資金",
+      "rows": [
+        [
+          "必要資金",
+          "(13,500−3,000)＋12,500＋16,000×3/12＝27,000万円"
+        ],
+        [
+          "税引後に残る割合",
+          "100%−35%＝65%"
+        ],
+        [
+          "税引前の必要額",
+          "27,000÷0.65 ≈41,538.46万円"
+        ],
+        [
+          "100万円単位に切上げ",
+          "41,600万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "13,500",
+        "3,000",
+        "12,500",
+        "16,000",
+        "3",
+        "12",
+        "27,000",
+        "35%",
+        "65%",
+        "41,538.46",
+        "41,600"
+      ]
     }
   ]
 }

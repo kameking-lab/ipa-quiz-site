@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。192000円です。",
+      "say": "正解は1番。所得補償保険の支払額は、十九万二千円です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "就業不能期間は13足す18イコール31日です。免責7日を除いた24日分について、保険金月額24万円割る30日掛ける24日イコール192000円となります。実際の所得月額36万円を基礎額に置き換えません。",
+      "say": "入院の十三日と、退院後も仕事ができなかった十八日を足し、三十一日です。このうち最初の七日は免責で支払いがなく、残り二十四日が対象です。契約の月額二十四万円を三十日で割ると、日額八千円です。二十四日分を掛けます。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -190,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、所得補償保険で問われた条件です。",
+      "say": "休む前の収入は三十六万円ですが、日割りの基準は契約の保険金月額です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -210,7 +210,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "248,000円",
-      "error_span": "248,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -220,7 +220,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "288,000円",
-      "error_span": "288,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -230,7 +230,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "372,000円",
-      "error_span": "372,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -352,6 +352,43 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "所得補償保険の支払い日数",
+      "rows": [
+        [
+          "働けない日数",
+          "入院13＋自宅療養18＝31日"
+        ],
+        [
+          "対象期間",
+          "31−免責7＝24日"
+        ],
+        [
+          "1日分",
+          "240,000÷30＝8,000円"
+        ],
+        [
+          "給付",
+          "8,000×24＝192,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "13",
+        "18",
+        "31",
+        "7",
+        "24",
+        "240,000",
+        "30",
+        "8,000",
+        "192,000"
+      ]
     }
   ]
 }

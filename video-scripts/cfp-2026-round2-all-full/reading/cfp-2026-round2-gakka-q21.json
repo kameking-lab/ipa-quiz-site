@@ -132,7 +132,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。項目ア1.75項目イ2.00です。",
+      "say": "正解は4番。一年後から二年間は一点七五パーセント、二年後から一年間は二点〇〇パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "割引係数の比から、項目アは平方根、99.01割る95.63、引く1、項目イは97.54割る95.63引く1となります。",
+      "say": "どちらも今から三年後に受け取るようにそろえます。アでは、一年物の価格九十九点〇一を三年物の九十五点六三で割ると、途中二年間の倍率です。平方根を取り一を引きます。イは、二年物の九十七点五四を三年物で割ります。残りは一年なので、一を引くだけです。",
       "transform_codes": [
         "format",
         "label",
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "項目アは2年物のスポットレートではなく、1年後に始まる2年間のフォワードレート。",
+      "say": "一番のイは合いますが、アは今から二年の金利ではありません。一年後から三年後までの期間だけを取り出します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "項目アも項目イもスポットレート自体を当てはめない。",
+      "say": "二番はどちらも、指定の時点から先の金利として計算した結果より低いです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "項目イは2年後の1年間であり、現時点の1年物レートとは異なります。",
+      "say": "三番のアは合います。イは今から一年の金利を使わず、二年物と三年物の価格の比から出します。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、将来の適用金利で問われた条件です。",
+      "say": "区間の長さが二年なら平方根、一年ならそのまま、一年当たりの倍率に直します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -194,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（ア）１.２５ （イ）２.００",
-      "error_span": "（ア）１.２５ （イ）２.００",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -204,8 +204,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）１.２５ （イ）１.００",
-      "error_span": "（ア）１.２５ （イ）１.００",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -214,8 +214,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）１.７５ （イ）１.００",
-      "error_span": "（ア）１.７５ （イ）１.００",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -301,6 +301,31 @@
       "literal": "√",
       "reading": "平方根",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "将来始まる期間の金利",
+      "rows": [
+        [
+          "ア・1年後から2年間",
+          "√(99.01÷95.63)−1 ≈1.75%"
+        ],
+        [
+          "イ・2年後から1年間",
+          "97.54÷95.63−1 ≈2.00%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "99.01",
+        "95.63",
+        "97.54",
+        "1.75%",
+        "2.00%"
+      ]
     }
   ]
 }

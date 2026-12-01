@@ -131,7 +131,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。18.42パーセントです。",
+      "say": "正解は2番。時間加重収益率は、年率十八点四二パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "各年の倍率は120割る100、110割る120、220割る160、286割る220です。3年目の期首だけは、前の期末時価110に追加拠出50を足して基準額を160にします。四つの倍率の積の4乗根を取り、1を引いて百分率にすると18.42パーセントです。",
+      "say": "一年目は百二十を百で、二年目は百十を百二十で割ります。三年目の期首では、百十に外からの五十億円を足した百六十を出発額にし、二百二十をこれで割ります。四年目は二百八十六を二百二十で割ります。四つの倍率を掛け、四乗根を取って一を引きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "外部資金を追加した時点で区切り、2年目末の時価に50億円を加えて3年目を計算する。",
+      "say": "一番の十七点五一は期首の追加を正しく反映した値とは合いません。三年目の出発額は百六十億円です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "出資を運用による増益に含めず、期首残高の調整を先に行う。",
+      "say": "三番の二十一点七九では三年目の増え方を大きく見積もっています。二百二十は、拠出後の百六十と比べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4年分の増減を足し合わせず、各年の資産倍率を連鎖させる。",
+      "say": "四番の三十点〇五は、一年当たりの倍率に直した結果より大きくなっています。四年分は倍率を掛け、四乗根にします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "1.2掛ける、110割る120、掛ける、220割る160、掛ける、286割る220、を掛け、4乗根を取って年率にすると18.42パーセント。",
+      "say": "外から入れたお金は、運用で増えた分に含めません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１７.５１％",
-      "error_span": "１７.５１％",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -207,8 +207,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "２１.７９％",
-      "error_span": "２１.７９％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -217,8 +217,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３０.０５％",
-      "error_span": "３０.０５％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -274,6 +274,42 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "追加拠出を除く時間加重収益率",
+      "rows": [
+        [
+          "1年目・2年目",
+          "120÷100、110÷120"
+        ],
+        [
+          "3年目",
+          "220÷(110＋50)＝220÷160"
+        ],
+        [
+          "4年目",
+          "286÷220"
+        ],
+        [
+          "年率",
+          "(120/100×110/120×220/160×286/220)の4乗根−1 ≈18.42%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "120",
+        "100",
+        "110",
+        "50",
+        "160",
+        "220",
+        "286",
+        "18.42%"
+      ]
     }
   ]
 }

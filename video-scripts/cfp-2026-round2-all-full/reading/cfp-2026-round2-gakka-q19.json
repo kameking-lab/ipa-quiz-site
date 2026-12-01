@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。東京証券取引所プライム市場における個人投資家の売買代金のうち、半数以上が信用取引となっています。",
+      "say": "正解は4番。この設問では、プライム市場の個人投資家の売買代金の半数以上が信用取引だとする説明が適切です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "設問が対象とする市場区分と個人投資家の売買代金のうち、信用取引が半数以上を占めるという説明を選びます。",
+      "say": "信用取引は、証券会社からお金や株式を借りて売買する取引です。ここで比べているのは、プライム市場における個人投資家の売買代金のうち、信用取引で行われた金額の割合です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "取引所規則で定められる方式は制度信用取引。",
+      "say": "一番の品貸料や返済期限が取引所の規則で決まるものは、一般信用ではなく制度信用です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "現渡しは借りた株式を現物株で返す取引であり、借入金の返済とは区別する。",
+      "say": "二番のように借りたお金を用意して返す方法は現引きです。貸してもらった株を現物で返すのが現渡しです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "提示された20パーセント・最低100万円は委託保証金の条件に合わない。",
+      "say": "三番の二十パーセント、最低百万円は、原則の条件と違います。委託保証金は、約定額の三十パーセント以上かつ最低三十万円です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、株式の信用取引で問われた条件です。",
+      "say": "信用取引をする人の人数ではなく、売買した代金を基準にします。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -167,8 +167,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「品貸料および弁済の期限が取引所規則により定められている信用取引を一般信用取引といいます。」",
-      "error_span": "「品貸料および弁済の期限が取引所規則により定められている信用取引を一般信用取引といいます。」",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「信用取引をする際に証券会社から借り入れた金銭を自ら用意して返済することを現渡しといいます。」",
-      "error_span": "「信用取引をする際に証券会社から借り入れた金銭を自ら用意して返済することを現渡しといいます。」",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -187,8 +187,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「信用取引の委託保証金は、新規取引に係る約定価額の２０％以上（最低１００万円）が必要です。」",
-      "error_span": "「信用取引の委託保証金は、新規取引に係る約定価額の２０％以上（最低１００万円）が必要です。」",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -239,6 +239,27 @@
       "literal": "0%",
       "reading": "0パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "信用取引の制度と決済",
+      "rows": [
+        [
+          "市場の設問",
+          "プライム市場の個人売買代金の半数以上"
+        ],
+        [
+          "現渡し",
+          "現物株を渡して返す"
+        ],
+        [
+          "委託保証金",
+          "原則30%以上、最低30万円"
+        ]
+      ]
     }
   ]
 }

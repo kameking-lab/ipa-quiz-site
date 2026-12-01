@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。項目ア0.086項目イ0.029です。",
+      "say": "正解は3番。アは〇点〇八六、イは〇点〇二九です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "資産ジーエーのリターン0.088から無リスクレート0.015を引き、ベータ0.85で割ります。第4位を四捨五入して0.086です。資産ジービーは市場リターン0.10から0.015を引いた差を1.25倍し、0.015を足した値が基準です。その基準を実績0.15から引き、第4位を四捨五入すると0.029です。",
+      "say": "ジーエーは実績から、安全な投資で得られる収益率を引くと〇点〇七三です。市場への反応の強さを示すベータの〇点八五で割って、アを求めます。ジービーは、市場と安全な投資の差にベータの一点二五を掛け、安全な投資の収益率を足すと、基準は約〇点一二一です。実績の〇点一五から引いて、イを求めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "項目アは無リスク利子率との差を取るだけでなく、ベータで割る。",
+      "say": "一番のアの〇点〇七三は、安全な投資の収益率を引いた直後の値です。さらにベータで割ります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "項目アのベータによるリスク調整と、項目イの比較基準の両方を確認する。",
+      "say": "二番はアでベータで割らず、イは市場の収益率をそのまま実績から引いています。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "項目イの比較対象は市場収益率そのものではなく、ベータで調整した期待収益率。",
+      "say": "四番のイの〇点〇五は、実績の〇点一五と市場の〇点一〇の差です。市場への反応が一点二五倍であることも考えます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "トレイナー尺度は超過リターンをベータで割り、ジェンセンのアルファはベータに見合う基準と実績との差を取ります。",
+      "say": "アは市場への反応一単位当たりの利益、イはリスクに応じた基準を上回った差です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -193,8 +193,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "(ア)0.073(イ)0.029",
-      "error_span": "(ア)0.073(イ)0.029",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -203,8 +203,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(ア)0.073(イ)0.050",
-      "error_span": "(ア)0.073(イ)0.050",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(ア)0.086(イ)0.050",
-      "error_span": "(ア)0.086(イ)0.050",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -315,6 +315,44 @@
       "literal": "α",
       "reading": "アルファ",
       "meaning": "ギリシャ文字または単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "トレイナーとジェンセンの指標",
+      "rows": [
+        [
+          "ア・超過収益",
+          "0.088−0.015＝0.073"
+        ],
+        [
+          "ア・トレイナー",
+          "(0.088−0.015)÷0.85 ≈0.086"
+        ],
+        [
+          "イ・基準収益",
+          "0.015＋1.25×(0.10−0.015) ≈0.121"
+        ],
+        [
+          "イ・ジェンセン",
+          "0.150−0.121＝0.029"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0.088",
+        "0.015",
+        "0.073",
+        "0.85",
+        "0.086",
+        "1.25",
+        "0.10",
+        "0.121",
+        "0.150",
+        "0.029"
+      ]
     }
   ]
 }

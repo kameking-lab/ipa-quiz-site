@@ -265,7 +265,7 @@
       "id": "reveal-20",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。見直し後、アール・ビー社、より見直し前、アール・エー社、の方が、1800万円多いです。",
+      "say": "正解は3番。見直し前のアールエー社の方が、千八百万円多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -275,7 +275,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アール・エー社は終身150万円、定期850万円、3大疾病500万円、傷害1000万円で合計2500万円です。アール・ビー社は定期500万円と生活サポート終身年金特約の死亡時200万円で700万円となり、アール・エー社が1800万円多くなります。",
+      "say": "事故で亡くなったので、アールエー社は終身の百五十万円と定期の八百五十万円に、三大疾病保障定期保険の死亡時の五百万円と、傷害特約の千万円を足します。合計は二千五百万円です。アールビー社は定期の五百万円と生活サポート特約の死亡時の二百万円で、七百万円です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -286,7 +286,7 @@
       "id": "summary-22",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、死亡保障の給付金比較で問われた条件です。",
+      "say": "病気の名前を使った特約でも、死亡時に支払う条件があれば合計に加えます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -296,7 +296,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "見直し後(RB社)より見直し前(RA社)の方が、800万円多い。",
-      "error_span": "見直し後(RB社)より見直し前(RA社)の方が、800万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-21"
@@ -306,7 +306,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "見直し後(RB社)より見直し前(RA社)の方が、1,300万円多い。",
-      "error_span": "見直し後(RB社)より見直し前(RA社)の方が、1,300万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-21"
@@ -326,7 +326,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "見直し後(RB社)より見直し前(RA社)の方が、2,000万円多い。",
-      "error_span": "見直し後(RB社)より見直し前(RA社)の方が、2,000万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-21"
@@ -533,6 +533,42 @@
       "literal": "2,500",
       "reading": "2500",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-21",
+      "kind": "calc",
+      "title": "不慮の事故で亡くなった場合",
+      "rows": [
+        [
+          "RA社・主契約と定期",
+          "150＋850万円"
+        ],
+        [
+          "RA社・残りの特約",
+          "500＋1,000万円、合計2,500万円"
+        ],
+        [
+          "RB社",
+          "定期500＋死亡時200＝700万円"
+        ],
+        [
+          "差",
+          "2,500−700＝1,800万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "150",
+        "850",
+        "500",
+        "1,000",
+        "2,500",
+        "200",
+        "700",
+        "1,800"
+      ]
     }
   ]
 }

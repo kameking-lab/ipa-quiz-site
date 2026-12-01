@@ -165,7 +165,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。住宅向け火災保険の保険の対象に門と塀が含まれている場合でも、地震保険では保険の対象とならないです。",
+      "say": "正解は3番。門や塀を地震保険の対象から一律に外すという説明が、不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "門・塀を対象から一律に除外する記述が誤りです。主要構造部の損害による支払判定とは分けます。",
+      "say": "火災保険の契約で門や塀が建物の一部として含まれるなら、地震保険でも対象になり得ます。ただし支払うかどうかは、建物の主要な構造部分などの損害で判定します。そのため、門や塀だけが傷んでも、支払いの基準を満たさない場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "近隣での爆発による住宅建物の損害は火災保険の対象となります。",
+      "say": "一番の近くの工場の爆発で外壁が壊れた場合、爆発が原因の住宅建物の損害として、設問の火災保険の対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "盗難に伴う窓ガラスの損壊も対象となります。",
+      "say": "二番は盗難に伴って窓が壊れた場合です。住宅向け火災保険では、このような盗難による建物の損害も対象になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "地震保険の家財は生活用動産であり、業務用の什器・備品は含みません。",
+      "say": "四番の業務用の什器や備品は、地震保険で家財として扱う生活用の物に含まれません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -207,7 +207,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "火災保険に含まれる門や塀等は地震保険の対象にも含まれ得ます。",
+      "say": "保険の対象に含まれることと、支払いの基準を満たすことを区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -217,8 +217,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
-      "error_span": "近隣の工場で爆発事故が発生し、住宅建物の外壁が損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -227,8 +227,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
-      "error_span": "盗難事故により自宅の窓ガラスが損壊した場合、住宅向け火災保険の損害保険金の支払い対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -247,8 +247,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。",
-      "error_span": "住宅建物内に保管している業務用の什器・備品は、地震保険の保険の対象にできない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -340,6 +340,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.sompo-direct.co.jp/eraberu/ins_detail/jisin/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "compare",
+      "title": "住宅の地震保険で確認すること",
+      "rows": [
+        [
+          "門や塀",
+          "火災保険で対象なら地震保険でも対象に含まれ得る"
+        ],
+        [
+          "支払いの判定",
+          "建物の主要構造部などの損害を確認"
+        ],
+        [
+          "家財",
+          "生活用、業務用の備品は対象外"
+        ]
+      ]
     }
   ]
 }

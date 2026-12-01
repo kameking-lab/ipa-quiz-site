@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。65歳時に死亡保障に加入するとき、契約日を含めて4年以上経過した別の契約がある場合は、被保険者1人について累計で2000万円まで加入できるです。",
+      "say": "正解は1番。六十五歳の加入に、既契約が四年以上という理由だけで二千万円までの枠は使えません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加入後4年以上の契約がある場合の2000万円の取扱いは、満20歳以上満55歳以下などの条件があります。",
+      "say": "かんぽ生命の死亡保障には、一人が加入できる保険金の上限があります。設問の二千万円までの扱いには、既契約が一定の期間を経ていることに加え、加入する年齢が満二十歳から満五十五歳までなどの条件があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "医師の診査によらず告知書で申し込む方式です。",
+      "say": "二番の申込みは、設問の制度では医師の診査ではなく、健康状態を告知書で伝える方式です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本問の医療保障は死亡保障の基本契約に医療特約を付加して準備します。",
+      "say": "三番の医療保障は、設問のかんぽ生命の商品構成では、基本契約に医療特約を付けて準備します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "かんぽ生命も生命保険契約者保護機構の会員で、対象契約は補償対象です。",
+      "say": "四番のかんぽ生命は生命保険契約者保護機構に参加しており、同機構の対象契約は補償の対象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "かんぽ生命の累計2000万円の取扱いは年齢等の条件付きであり、65歳での新規加入にそのまま適用できません。",
+      "say": "続いている契約の年数に加え、新しく入るときの年齢を確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -187,8 +187,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。",
-      "error_span": "加入する場合、医師による診査はなく、告知書扱いでの申込みとなる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -197,8 +197,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。",
-      "error_span": "医療保障を準備する場合、かんぽ生命には病気・ケガだけに備える医療保険商品はないため、医療特約を付加することになる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -207,8 +207,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。",
-      "error_span": "かんぽ生命の保険契約は、生命保険契約者保護機構による補償の対象となっている。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -254,6 +254,27 @@
       "literal": "2,000",
       "reading": "2000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "かんぽ生命の死亡保障の加入上限",
+      "rows": [
+        [
+          "一定の増額枠",
+          "満20歳以上満55歳以下などの条件"
+        ],
+        [
+          "既契約",
+          "契約日を含め4年以上など"
+        ],
+        [
+          "65歳の加入",
+          "設問の2,000万円枠の対象外"
+        ]
+      ]
     }
   ]
 }

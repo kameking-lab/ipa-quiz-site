@@ -243,7 +243,7 @@
       "id": "reveal-19",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。借方は支払保険料1440000円と前払保険料2160000円。貸方は現金・預金3600000円です。",
+      "say": "正解は1番。支払保険料は百四十四万円、前払保険料は二百十六万円です。",
       "transform_codes": [
         "label"
       ],
@@ -253,7 +253,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "支払保険料144万円・前払保険料216万円が該当区分の処理です。",
+      "say": "解約で返る割合が最も高い時点で、二千九百十六万円を払込み累計三千六百万円で割ると八十一パーセントです。この区分では、当初の保険料の六割を前払保険料として資産にします。三百六十万円の六割は二百十六万円で、残り百四十四万円を費用にします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -261,7 +261,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "最高解約返戻率は2916割る3600イコール81パーセントで、70パーセント超85パーセント以下の区分です。",
+      "say": "現金は全額が出ますが、その全額を支払った年の費用にするわけではありません。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -284,7 +284,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "借方貸方支払保険料1,800,000円現金・預金3,600,000円前払保険料1,800,000円",
-      "error_span": "借方貸方支払保険料1,800,000円現金・預金3,600,000円前払保険料1,800,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -294,7 +294,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "借方貸方支払保険料2,160,000円現金・預金3,600,000円前払保険料1,440,000円",
-      "error_span": "借方貸方支払保険料2,160,000円現金・預金3,600,000円前払保険料1,440,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -304,7 +304,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "借方貸方支払保険料2,520,000円現金・預金3,600,000円前払保険料1,080,000円",
-      "error_span": "借方貸方支払保険料2,520,000円現金・預金3,600,000円前払保険料1,080,000円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -657,6 +657,41 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5364-2.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-20",
+      "kind": "calc",
+      "title": "定期保険の初回保険料の仕訳",
+      "rows": [
+        [
+          "最高解約返戻率",
+          "2,916÷3,600＝81%"
+        ],
+        [
+          "資産にする額",
+          "360万円×60%＝216万円"
+        ],
+        [
+          "費用にする額",
+          "360−216＝144万円"
+        ],
+        [
+          "支出",
+          "現金・預金から360万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2,916",
+        "3,600",
+        "81%",
+        "360",
+        "60%",
+        "216",
+        "144"
+      ]
     }
   ]
 }

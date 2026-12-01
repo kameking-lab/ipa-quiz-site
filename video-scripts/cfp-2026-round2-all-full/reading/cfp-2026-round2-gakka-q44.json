@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。トピックス先物2枚とミニトピックス先物9枚です。",
+      "say": "正解は1番。通常の先物を二枚、ミニを九枚売り建てます。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ベータ調整後のヘッジ対象は1億1千万円。通常先物は3800万円、ミニは380万円なので、2枚足す9枚で調整する。",
+      "say": "株式一億円は、市場への反応が一点一倍なので、一億一千万円分を打ち消す必要があります。通常の一枚は三千八百万円、ミニは三百八十万円です。ミニだけなら約二十八点九五枚で、丸めて二十九枚です。通常一枚はミニ十枚分なので、二枚分を通常の先物に置き換えます。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "通常先物3枚はヘッジ対象より大きく、ミニを使う組合せの方が近い。",
+      "say": "二番の通常三枚は一億千四百万円です。通常二枚とミニ九枚の方が、一億一千万円に近づきます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "通常先物の取引単位とミニの取引単位を取り違えている。",
+      "say": "三番の通常二十八枚は一枚三千八百万円を二十八倍するため、必要額を大幅に超えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "29枚はミニの単位で考えた場合の規模であり、通常先物29枚は多すぎる。",
+      "say": "四番の二十九枚はミニ換算での枚数です。通常の先物で二十九枚を売るのとは金額が十倍違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、先物のヘッジ枚数で問われた条件です。",
+      "say": "ベータで調整した金額を先に出し、通常とミニの大きさをそろえて枚数に直します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -174,8 +174,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＴＯＰＩＸ先物３枚とミニＴＯＰＩＸ先物０枚",
-      "error_span": "ＴＯＰＩＸ先物３枚とミニＴＯＰＩＸ先物０枚",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -184,8 +184,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＴＯＰＩＸ先物２８枚とミニＴＯＰＩＸ先物９枚",
-      "error_span": "ＴＯＰＩＸ先物２８枚とミニＴＯＰＩＸ先物９枚",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＴＯＰＩＸ先物２９枚とミニＴＯＰＩＸ先物０枚",
-      "error_span": "ＴＯＰＩＸ先物２９枚とミニＴＯＰＩＸ先物０枚",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -236,6 +236,44 @@
       "literal": "+",
       "reading": "足す",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "TOPIX先物で必要なヘッジ枚数",
+      "rows": [
+        [
+          "対象金額",
+          "1億円×1.10＝1億1,000万円"
+        ],
+        [
+          "1枚分",
+          "通常3,800×10,000＝3,800万円、ミニ380万円"
+        ],
+        [
+          "ミニ換算",
+          "11,000÷380 ≈28.95 → 29枚"
+        ],
+        [
+          "組合せ",
+          "通常2枚＋ミニ9枚、計1億1,020万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1.10",
+        "11,000",
+        "3,800",
+        "10,000",
+        "380",
+        "28.95",
+        "29",
+        "2",
+        "9",
+        "11,020"
+      ]
     }
   ]
 }

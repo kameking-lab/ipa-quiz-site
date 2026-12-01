@@ -248,7 +248,7 @@
       "id": "reveal-19",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。7310万円です。",
+      "say": "正解は2番。人身傷害と車両保険の合計は、七千三百十万円です。",
       "transform_codes": [
         "label"
       ],
@@ -258,7 +258,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "人身傷害は死亡による損害7450万円のうち、契約の上限の7000万円までです。車両は全損で、車両保険金額と保険価額が等しいため、保険価額の310万円が支払われます。合計は7310万円です。",
+      "say": "亡くなったことによる損害は七千四百五十万円ですが、契約の上限は七千万円なので、人身傷害は上限までです。車は全損で、契約の車両保険金額と車の保険価額がどちらも三百十万円です。全損のため、分損に適用する十万円の免責額は引きません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -266,7 +266,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "全損の場合の車両保険金と、人身傷害の契約限度額は、別々に求めて足します。",
+      "say": "人の損害と車の損害で、別々の支払いの上限を確認します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -276,7 +276,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "7,300万円",
-      "error_span": "7,300万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -296,7 +296,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7,750万円",
-      "error_span": "7,750万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -306,7 +306,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7,760万円",
-      "error_span": "7,760万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-20"
@@ -468,6 +468,34 @@
       "literal": "7,760",
       "reading": "7760",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-20",
+      "kind": "calc",
+      "title": "全損事故の人身傷害と車両保険",
+      "rows": [
+        [
+          "人身の損害",
+          "7,450万円、1人の上限は7,000万円"
+        ],
+        [
+          "車両",
+          "全損、車両保険金額と保険価額は310万円"
+        ],
+        [
+          "合計",
+          "7,000＋310＝7,310万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "7,450",
+        "7,000",
+        "310",
+        "7,310"
+      ]
     }
   ]
 }

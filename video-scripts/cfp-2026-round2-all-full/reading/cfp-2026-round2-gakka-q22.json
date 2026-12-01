@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。項目ア利付債券アール・ケー項目イ利付債券アール・エル項目ウ1.99項目エ大きくなるです。",
+      "say": "正解は2番。利率が高いのはアールケーです。アールエルのデュレーションは約一点九九年で、価格変動率が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "利率はアール・ケーが高い。利率の低いアール・エルの受取時期の加重平均は約1.99年と長く、価格変動率も大きい。",
+      "say": "同じ二年でも、早い時期に多く利息を受け取るほど、受取りまでの平均は短くなります。アールエルは一回の利息が約一点一五円で、満期に百一点一五円を受け取ります。一年目は一点〇二四で割り、二年目はその二乗で割って、それぞれ今の価値に直します。受取年の一と二を掛けて足します。価格の九十七点五八円で割ると、約一点九九年です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "早期に受け取る利金の割合が高いアール・ケーの方がデュレーションは短い。",
+      "say": "一番は長い方をアールケーとします。この債券は一年目の利息が多く、平均受取時期はアールエルより前です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "利率の大小を逆にしており、アール・エルより低い利率をアール・ケーとみなすのは不適切。",
+      "say": "三番の利率の高い方はアールエルとしています。価格と利回りから利息を逆算すると、アールケーが約五点〇九パーセントで高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アール・エルのデュレーションは約1.99年で、1.95年とはなりません。",
+      "say": "四番は長い方をアールエルとした点は合いますが、一点九五年はアールケーの方に近い値です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、利付債券のデュレーションで問われた条件です。",
+      "say": "受取りの大部分が満期に集中すると、デュレーションは満期までの長さに近づきます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -195,8 +195,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（ア）利付債券ＲＫ （イ）利付債券ＲＫ （ウ）１.９９ （エ）小さくなる",
-      "error_span": "（ア）利付債券ＲＫ （イ）利付債券ＲＫ （ウ）１.９９ （エ）小さくなる",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -215,8 +215,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）利付債券ＲＬ （イ）利付債券ＲＫ （ウ）１.９５ （エ）小さくなる",
-      "error_span": "（ア）利付債券ＲＬ （イ）利付債券ＲＫ （ウ）１.９５ （エ）小さくなる",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -225,8 +225,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ア）利付債券ＲＬ （イ）利付債券ＲＬ （ウ）１.９５ （エ）大きくなる",
-      "error_span": "（ア）利付債券ＲＬ （イ）利付債券ＲＬ （ウ）１.９５ （エ）大きくなる",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -322,6 +322,40 @@
       "literal": "(ウ)",
       "reading": "項目ウ",
       "meaning": "空欄または項目のラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "受取りまでの平均時間",
+      "rows": [
+        [
+          "RKの利率",
+          "約5.09%、RLは約1.15%"
+        ],
+        [
+          "RLの受取額の現在価値",
+          "1年目1.15÷1.024、2年目101.15÷1.024²"
+        ],
+        [
+          "年数の重み付き平均",
+          "各現在価値×年数の合計÷97.58"
+        ],
+        [
+          "RLのデュレーション",
+          "約1.99年、価格変動率が大きい"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "5.09%",
+        "1.15%",
+        "1.024",
+        "101.15",
+        "97.58",
+        "1.99"
+      ]
     }
   ]
 }

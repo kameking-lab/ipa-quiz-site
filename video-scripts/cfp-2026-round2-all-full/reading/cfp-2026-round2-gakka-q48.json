@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。21500円です。",
+      "say": "正解は1番。住民税の還付額は、二万千五百円です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "住民税の基礎控除43万円を差し引くと課税所得は57万円。所得割5パーセントは28500円なので、源泉分50000円との差は21500円。",
+      "say": "先に引かれた金額は、譲渡所得百万円の五パーセント、五万円です。申告では住民税の基礎控除四十三万円を引けるので、課税する額は五十七万円です。五パーセントを掛けた二万八千五百円が本来の税額です。すでに引かれた五万円との差が戻ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "28500円は申告で計算した住民税額であり、還付額ではありません。",
+      "say": "二番の二万八千五百円は、控除を使って計算し直した税額です。還付は先に払った税との差です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "住民税の基礎控除と株式譲渡所得への税率で再計算して、納税済み額との差を求めます。",
+      "say": "三番の四万七千五百円を求めるには税額が二千五百円でなければなりません。五十七万円に五パーセントを掛けると、二万八千五百円です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "申告分離課税の税額が全額なくなるわけではありません。",
+      "say": "四番の五万円は先に引かれた全額です。基礎控除のあとにも住民税が残るので、全額は戻りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、譲渡所得と住民税で問われた条件です。",
+      "say": "申告後の税額と、実際に戻る税額を区別します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２８,５００円",
-      "error_span": "２８,５００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "４７,５００円",
-      "error_span": "４７,５００円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -210,8 +210,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５０,０００円",
-      "error_span": "５０,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -262,6 +262,41 @@
       "literal": "5%",
       "reading": "5パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "株式の譲渡所得にかかる住民税の還付",
+      "rows": [
+        [
+          "源泉分",
+          "1,000,000×5%＝50,000円"
+        ],
+        [
+          "申告後の課税額",
+          "1,000,000−430,000＝570,000円"
+        ],
+        [
+          "再計算した税",
+          "570,000×5%＝28,500円"
+        ],
+        [
+          "還付",
+          "50,000−28,500＝21,500円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1,000,000",
+        "5%",
+        "50,000",
+        "430,000",
+        "570,000",
+        "28,500",
+        "21,500"
+      ]
     }
   ]
 }

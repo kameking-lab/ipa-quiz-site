@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。20倍です。",
+      "say": "正解は3番。株価収益率、ピーイーアールは二十倍です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピー・ビー・アールイコールピー・イー・アール掛けるアール・オー・イーなので、ピー・イー・アールは3割る0.15イコール20倍。",
+      "say": "ピーイーアールは株価を一株当たりの利益で割った値です。アールオーイーは利益を自己資本で割る率です。掛けると利益が消えて、株価を一株当たりの自己資本で割るピービーアールになります。逆に求めるので、三を〇点一五で割ります。",
       "transform_codes": [
         "label",
         "formula"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "15パーセントを0.15に直し、ピー・ビー・アールをアール・オー・イーで割る。",
+      "say": "一番の十倍を採用すると、十五パーセントを掛けても一点五倍です。資料のピービーアール三倍と合いません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "15はアール・オー・イーのパーセント表示であり、ピー・イー・アールそのものではありません。",
+      "say": "二番の十五は利益率のパーセント表示です。株価が利益の何倍かを示す値ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピー・ビー・アール3倍、アール・オー・イー15パーセントを式に入れると25倍にはなりません。",
+      "say": "四番の二十五倍に〇点一五を掛けると三点七五倍です。資料では三倍です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -187,7 +187,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、株価収益率で問われた条件です。",
+      "say": "十五パーセントは、式に入れるとき〇点一五に直します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -197,8 +197,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１０倍",
-      "error_span": "１０倍",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -207,8 +207,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "１５倍",
-      "error_span": "１５倍",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -227,8 +227,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "２５倍",
-      "error_span": "２５倍",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -309,6 +309,34 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "PBRとROEからPERを出す",
+      "rows": [
+        [
+          "関係式",
+          "PBR＝PER×ROE"
+        ],
+        [
+          "ROE",
+          "15%＝0.15"
+        ],
+        [
+          "PER",
+          "3÷0.15＝20倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3",
+        "15%",
+        "0.15",
+        "20"
+      ]
     }
   ]
 }

@@ -181,7 +181,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。569100円です。",
+      "say": "正解は3番。トータルリターンは、五十六万九千百円です。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1180000足す160000足す1150000引く1920900イコール569100円。残高評価、分配、解約、購入費用を合わせる。",
+      "say": "残る百万口は百十八万円です。分配は二回とも一部を売る前なので、二百万口分ずつを受け取り、合計十六万円です。一部解約の百十五万円も加えます。最後に、購入価格に手数料を足した百九十二万九百円を引きます。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "残口数の基準日評価と売却済みの分の収入を分けて加算する。",
+      "say": "一番の五十三万七千百円では、基準日の残高、分配二回分、一部解約の合計から買付総額を引いた値になりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -210,7 +210,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "買付代金には外枠の購入時手数料も加える。",
+      "say": "二番の五十五万八千円は、設問の一万口当たりの額を口数に合わせ、外枠の買付手数料を含めた損益と一致しません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -218,7 +218,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "590000円は購入時手数料20900円を控除していない額。",
+      "say": "四番の五十九万円は、購入手数料の二万九百円をまだ引いていない額です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -228,7 +228,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、投資信託のトータルリターンで問われた条件です。",
+      "say": "残っている価値だけでなく、途中で受け取った分配や売却代金も含めます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -238,8 +238,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "５３７,１００円",
-      "error_span": "５３７,１００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -248,8 +248,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "５５８,０００円",
-      "error_span": "５５８,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -268,8 +268,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "５９０,０００円",
-      "error_span": "５９０,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
       ]
@@ -415,6 +415,42 @@
       "literal": "20,900",
       "reading": "20900",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "投資信託のトータルリターン",
+      "rows": [
+        [
+          "残高の評価",
+          "11,800×100＝1,180,000円"
+        ],
+        [
+          "分配と解約",
+          "300×200＋500×200＝160,000円、解約1,150,000円"
+        ],
+        [
+          "買付けの総額",
+          "1,900,000＋20,900＝1,920,900円"
+        ],
+        [
+          "損益",
+          "1,180,000＋160,000＋1,150,000−1,920,900＝569,100円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "11,800",
+        "1,180,000",
+        "160,000",
+        "1,150,000",
+        "1,900,000",
+        "20,900",
+        "1,920,900",
+        "569,100"
+      ]
     }
   ]
 }

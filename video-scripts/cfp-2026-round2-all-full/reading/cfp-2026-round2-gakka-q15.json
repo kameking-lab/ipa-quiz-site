@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。276000百万円です。",
+      "say": "正解は1番。予想される純利益は、二千七百六十億円です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "取得株式は6000億円割る2000円で3億株。配当は残る23億株掛ける60円で1380億円。その配当性向50パーセントから純利益は2760億円。",
+      "say": "六千億円を一株二千円で割ると、自社で買い取るのは三億株です。元の二十六億株から引いて、配当を出すのは二十三億株です。一株六十円を掛けると、配当総額は千三百八十億円です。これは純利益の五割なので、二倍します。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "配当総額は取得後の株式数に1株配当60円を掛けて整数の前提で求める。",
+      "say": "二番の三千百八億千万円は、買い取った三億株をすべて除いた二十三億株で計算した額とは一致しません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "取得前の26億株すべてを使うと3120億円となり、自己株式を除けていない。",
+      "say": "三番の三千百二十億円は、取得前の二十六億株すべてに配当するとして計算した値です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "取得後は配当対象株式が減るため、26億株を使った金額より大きくなりません。",
+      "say": "四番の三千四百八十億円では、自社株を買い取る前の株数を使った結果よりも大きくなってしまいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -196,7 +196,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、自己株式取得と利益予想で問われた条件です。",
+      "say": "配当総額を求める前に、会社が買い取った自社株を株数から引きます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -216,8 +216,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３１０,８１０百万円",
-      "error_span": "３１０,８１０百万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３１２,０００百万円",
-      "error_span": "３１２,０００百万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３４８,０００百万円",
-      "error_span": "３４８,０００百万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -343,6 +343,43 @@
       "literal": "3,120",
       "reading": "3120",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "自己株式取得後の純利益予想",
+      "rows": [
+        [
+          "取得株数",
+          "6,000億円÷2,000円＝3億株"
+        ],
+        [
+          "配当対象",
+          "26億株−3億株＝23億株"
+        ],
+        [
+          "配当総額",
+          "23億株×60円＝1,380億円"
+        ],
+        [
+          "純利益",
+          "1,380億円÷50%＝2,760億円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "6,000",
+        "2,000",
+        "3",
+        "26",
+        "23",
+        "60",
+        "1,380",
+        "50%",
+        "2,760"
+      ]
     }
   ]
 }

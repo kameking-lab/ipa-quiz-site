@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。フリート契約では、所有・使用する車両1台ごとの事故歴により、それぞれの車両に保険料の割増引が決定されるです。",
+      "say": "正解は2番。フリート契約の保険料の割増や割引は、車一台ごとの事故歴では決まりません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "契約者全体で扱う制度であり、ノンフリート等級のように車両単位で割増引を決めません。",
+      "say": "フリート契約は、会社などが使う複数の車をまとめて扱います。割増や割引は一台ずつではなく、契約者全体の保険金の支払いなどの実績で決まります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "所有権留保付きで購入して自ら使用する車両も台数に含めます。",
+      "say": "一番の所有権留保付きの購入では、代金を払い切るまで販売側に所有権が残っていても、自分で使用する車は台数に含めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "全車両一括付保特約では、増減車の保険料を日割り精算します。",
+      "say": "三番の一括付保特約では、車の台数が変わった日からの残り日数などに応じて、追加額や返還額を精算します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この特約では分割払いによる割増保険料を加算しません。",
+      "say": "四番は、全車両一括付保特約付きの契約で分割払いにする場合、分割による割増保険料を加えないという説明です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "フリート契約では、個々の車両の事故歴ごとではなく、契約者全体の損害率等に基づいて割増引を決めます。",
+      "say": "どの単位で実績をまとめて保険料に反映するかが、違いです。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -174,8 +174,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。",
-      "error_span": "フリート契約では、所有権留保条項付売買契約により購入し、かつ自ら使用する車両は、契約台数に含める。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -194,8 +194,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。",
-      "error_span": "フリート契約に全車両一括付保特約を付帯した場合、増車、減車による追加・返還保険料は、日割りにより計算される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -204,8 +204,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。",
-      "error_span": "フリート契約に全車両一括付保特約を付帯した場合、保険料を分割払いにしても割増保険料が加算されない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -261,6 +261,27 @@
       "literal": "]",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "フリート契約の割増引",
+      "rows": [
+        [
+          "判定単位",
+          "契約者の車両全体"
+        ],
+        [
+          "所有権留保で購入して自ら使用",
+          "台数に含む"
+        ],
+        [
+          "全車両一括付保の特約",
+          "増減車の保険料を日割り"
+        ]
+      ]
     }
   ]
 }

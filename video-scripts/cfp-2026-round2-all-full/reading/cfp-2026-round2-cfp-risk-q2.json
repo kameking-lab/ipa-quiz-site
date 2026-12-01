@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。基礎利益とは、生命保険会社の本業による収益を示す指標であり、経常利益から有価証券の売却損益などのキャピタル損益と特別損益を控除して求めるです。",
+      "say": "正解は3番。基礎利益で経常利益から除くのは、キャピタル損益と臨時損益です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "控除するのはキャピタル損益と臨時損益です。特別損益との取り違えです。",
+      "say": "キャピタル損益とは、保有する株式や債券などの売却で生じる利益や損失です。このような損益や一時的な臨時損益を取り除き、生命保険会社の本業でどれだけ稼げたかを見ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "将来の保険金等に備えて積み立てる金額が責任準備金です。",
+      "say": "一番の責任準備金は、将来の保険金などの支払いに備え、保険料から積み立てる金額です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "割引に用いる標準利率が上がると必要な責任準備金は小さくなり、下がると大きくなります。",
+      "say": "二番は、計算に用いる標準利率が高いと、今準備するお金が少なくて済む関係を述べています。利率が低い場合は逆です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "格付機関ごとに評価方法が異なるため、異なる機関の記号を単純に同一視できません。",
+      "say": "四番の格付けは財務の健全性などを記号にした評価で、何を重視するかや調べ方は格付機関によって異なります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "基礎利益は経常利益からキャピタル損益と臨時損益を除いた指標です。",
+      "say": "取り除く二つ目の区分の名前は、特別損益ではなく臨時損益です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -160,8 +160,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "責任準備金とは、将来の保険金等の支払いに備え、保険料の一部を積み立てておき、保険金等を安定的に支払えるように準備する金額のことである。",
-      "error_span": "責任準備金とは、将来の保険金等の支払いに備え、保険料の一部を積み立てておき、保険金等を安定的に支払えるように準備する金額のことである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "標準利率とは、生命保険会社が責任準備金を確実に積み立てられるよう金融庁が使用を義務付けている利率で、標準利率が上昇すると責任準備金の額が小さくなり、下降すると責任準備金の額が大きくなる。",
-      "error_span": "標準利率とは、生命保険会社が責任準備金を確実に積み立てられるよう金融庁が使用を義務付けている利率で、標準利率が上昇すると責任準備金の額が小さくなり、下降すると責任準備金の額が大きくなる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "格付けとは、生命保険会社の財務健全性や収益力などを格付機関が総合評価して記号化したものであり、格付けの判断基準や調査方法は各格付機関によって異なる。",
-      "error_span": "格付けとは、生命保険会社の財務健全性や収益力などを格付機関が総合評価して記号化したものであり、格付けの判断基準や調査方法は各格付機関によって異なる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -218,6 +218,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.dai-ichi-life.co.jp/support/glossary/term0026.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "生命保険会社の基礎利益",
+      "rows": [
+        [
+          "起点",
+          "経常利益"
+        ],
+        [
+          "除くもの",
+          "キャピタル損益と臨時損益"
+        ],
+        [
+          "目的",
+          "本業の収益を把握"
+        ]
+      ]
     }
   ]
 }

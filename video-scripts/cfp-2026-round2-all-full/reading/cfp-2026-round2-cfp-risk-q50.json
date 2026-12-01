@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。雑損控除は、災害以外にも詐欺による損害も対象となるです。",
+      "say": "正解は2番。詐欺で財産を失っても、雑損控除は受けられません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "詐欺や恐喝による損失は雑損控除の対象外です。",
+      "say": "雑損控除は、自宅や生活用品などが災害で壊れたり、盗まれたり、横領されたりした場合に、所得から一定額を差し引く制度です。だまされてお金などを渡した場合は、制度で決めた原因に含まれません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "控除しきれない雑損失は原則3年間繰り越せます。特定非常災害の場合の特例は別にあります。",
+      "say": "一番の控除できなかった分は、原則として翌年から三年間繰り越せます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "災害減免法の損害額も保険金等の補てん額を控除して求めます。",
+      "say": "三番の災害減免法では、保険金で補われる部分を引き、残る損失をもとに計算します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同一の災害について災害減免法と雑損控除を重ねて適用することはできません。",
+      "say": "四番は同じ災害で両方を受けられるかの話です。災害減免法を適用するときは、同じ損害について雑損控除を重ねられません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "雑損控除の対象は災害・盗難・横領による所定の損失で、詐欺による損失は含みません。",
+      "say": "実際に損をしただけでなく、その損が制度で認める原因から生じたかを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "雑損控除は、その年の所得金額から控除しきれない場合、原則として翌年以後3年間繰り越すことができる。",
-      "error_span": "雑損控除は、その年の所得金額から控除しきれない場合、原則として翌年以後3年間繰り越すことができる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -180,8 +180,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "災害減免法の損害金額の算定においては、保険金により補てんされる金額を差し引く。",
-      "error_span": "災害減免法の損害金額の算定においては、保険金により補てんされる金額を差し引く。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "災害減免法の適用を受ける場合、雑損控除の適用を受けることはできない。",
-      "error_span": "災害減免法の適用を受ける場合、雑損控除の適用を受けることはできない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -218,6 +218,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "雑損控除と災害減免法",
+      "rows": [
+        [
+          "雑損控除の原因",
+          "災害・盗難・横領など、詐欺は対象外"
+        ],
+        [
+          "控除しきれない分",
+          "原則、翌年以後3年"
+        ],
+        [
+          "災害減免法",
+          "保険金の補填分を除く、雑損控除との重複不可"
+        ]
+      ]
     }
   ]
 }

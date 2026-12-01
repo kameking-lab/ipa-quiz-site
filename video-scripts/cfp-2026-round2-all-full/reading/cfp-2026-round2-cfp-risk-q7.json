@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。220.18万円です。",
+      "say": "正解は2番。雑所得は、二百二十万千八百円です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公的年金等は170足す150引く110イコール210万円です。個人年金3番は50引く400割る10イコール10万円、相続年金4番は課税収入1.2万円から必要経費1.02万円を引いて0.18万円となり、合計220.18万円です。",
+      "say": "老齢年金百七十万円と企業型確定拠出年金の百五十万円を合わせ、六十五歳以上の控除百十万円を引くと、二百十万円です。自分で払った個人年金は四百万円を十年に分け、その四十万円を年金の五十万円から引きます。相続した年金は、父が払った三百八十万円を総受取見込の四百五十万円で割った割合を、課税部分の一万二千円に掛けます。経費を一万二百円に切り上げるため、残りは千八百円です。三つを足します。",
       "transform_codes": [
         "label",
         "formula"
@@ -181,7 +181,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、年金の雑所得で問われた条件です。",
+      "say": "勤務先の年金、自分で保険料を払った年金、相続した年金で、それぞれ計算が異なります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "160.18万円",
-      "error_span": "160.18万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "222.68万円",
-      "error_span": "222.68万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "233.18万円",
-      "error_span": "233.18万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -343,6 +343,47 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1620.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "3つに分ける年金の雑所得",
+      "rows": [
+        [
+          "公的年金等",
+          "170＋150−110＝210万円"
+        ],
+        [
+          "本人負担の個人年金",
+          "50−400÷10＝10万円"
+        ],
+        [
+          "相続年金",
+          "経費1.2×380÷450 →1.02万円、1.2−1.02＝0.18万円"
+        ],
+        [
+          "雑所得",
+          "210＋10＋0.18＝220.18万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "170",
+        "150",
+        "110",
+        "210",
+        "50",
+        "400",
+        "10",
+        "380",
+        "450",
+        "1.2",
+        "1.02",
+        "0.18",
+        "220.18"
+      ]
     }
   ]
 }

@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。106200円です。",
+      "say": "正解は3番。生命保険料控除の合計は、十万六千二百円です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "旧一般生命保険料33600円の控除額29300円と新一般の16200円を併用すると、一般分は上限40000円です。介護医療分28600円、旧個人年金分37600円を加えて106200円です。復活は旧契約のまま、更新された団体定期は新契約として扱います。",
+      "say": "一般の生命保険料は、復活した終身保険が旧契約、更新された団体定期と、死亡保障と介護保障の保険料を分けない契約が新契約です。旧分の二万九千三百円と新分の一万六千二百円を合わせても、控除は上限の四万円です。続いて医療保険は二万八千六百円、旧制度の個人年金は三万七千六百円です。三つを足します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -175,7 +175,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、生命保険料控除で問われた条件です。",
+      "say": "契約が復活したときと契約が更新されたときで、新旧の判定が異なります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -185,7 +185,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "98,650円",
-      "error_span": "98,650円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "105,700円",
-      "error_span": "105,700円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "107,950円",
-      "error_span": "107,950円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -412,6 +412,44 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1141.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "生命保険料控除を区分ごとに合計",
+      "rows": [
+        [
+          "一般・旧分",
+          "33,600÷2＋12,500＝29,300円"
+        ],
+        [
+          "一般・新旧併用",
+          "29,300＋12,000＋4,200、上限40,000円"
+        ],
+        [
+          "介護医療・新分",
+          "37,200÷2＋10,000＝28,600円"
+        ],
+        [
+          "個人年金・旧分と合計",
+          "50,400÷4＋25,000＝37,600円、3区分計106,200円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "33,600",
+        "29,300",
+        "12,000",
+        "4,200",
+        "40,000",
+        "37,200",
+        "28,600",
+        "50,400",
+        "37,600",
+        "106,200"
+      ]
     }
   ]
 }

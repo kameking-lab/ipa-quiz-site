@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。外貨建てエム・エム・エフを積立方式で買い付け、一定期間保有した後に円決済で売却した場合、為替差益を含む売却益は雑所得として総合課税の対象となるです。",
+      "say": "正解は4番。円で決済した外貨建てエムエムエフの売却益は、雑所得として総合課税するものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "外貨建てエム・エム・エフの売却による損益には、円換算による為替変動も反映される。設問のような総合課税の雑所得として扱わない。",
+      "say": "売却した時点の金額を円で計算し、買ったときの円換算額と比べます。差には、商品自体の値動きと為替の変化の両方が入ります。この商品の売却損益は、原則として上場株式などの譲渡所得等と同じ分離課税で扱います。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "毎月の積立と、特別月に増額する積立で日を分けて指定できます。",
+      "say": "一番の自動積立定期貯金は、毎月の積立日と、年六回以内の特別月の積立日を別々に指定できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "払込みが遅れた場合には掛金の払込みがそろわず、遅延利息や満期日の調整が生じ得る。",
+      "say": "二番の定期積金は、掛金の払込みが遅れると、遅延利息を求められたり、満期日が先に延びたりすることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "換金申込日と受渡日が同日になるとは限らない。",
+      "say": "三番の公社債投信では、換金を申し込んだ日から数えて、原則四営業日目に受け渡されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、積立型の金融商品で問われた条件です。",
+      "say": "円で見ると為替の影響も含みますが、それを取り出して売却益全体を雑所得にするわけではありません。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -164,8 +164,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ゆうちょ銀行の自動積立定期貯金では、一般月（毎月）と特別月（年６回以内）の積立日を別々の日に指定することができる。",
-      "error_span": "ゆうちょ銀行の自動積立定期貯金では、一般月（毎月）と特別月（年６回以内）の積立日を別々の日に指定することができる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "信用金庫などが取り扱う定期積金の毎月の掛金の払込みが遅れた場合、一般に、遅延利息の徴求または満期日の繰延べが行われる。",
-      "error_span": "信用金庫などが取り扱う定期積金の毎月の掛金の払込みが遅れた場合、一般に、遅延利息の徴求または満期日の繰延べが行われる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -184,8 +184,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "積立方式で買い付けた「公社債投信」を換金する場合、原則として換金申込受付日から起算して４営業日目が受渡日になる。",
-      "error_span": "積立方式で買い付けた「公社債投信」を換金する場合、原則として換金申込受付日から起算して４営業日目が受渡日になる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -231,6 +231,27 @@
       "literal": "MMF",
       "reading": "エム・エム・エフ",
       "meaning": "アルファベット表記"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "外貨建てMMFを売却したとき",
+      "rows": [
+        [
+          "売却益",
+          "円換算した売却額と取得額で計算"
+        ],
+        [
+          "為替の変化",
+          "売却損益に反映"
+        ],
+        [
+          "課税の区分",
+          "原則、上場株式等の譲渡所得等として申告分離"
+        ]
+      ]
     }
   ]
 }

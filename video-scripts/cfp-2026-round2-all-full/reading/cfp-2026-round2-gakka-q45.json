@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3887ポイントです。",
+      "say": "正解は3番。理論価格は、三千八百八十七ポイントです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3900掛ける、1足す、0.01引く0.03、掛ける60割る365、を計算し、3887ポイントとなります。",
+      "say": "現物を持つと配当を受け取れますが、資金の分だけ金利の負担があります。金利の一パーセントから配当利回りの三パーセントを引くと、差はマイナス二パーセントです。この差を六十日分にし、一に足した倍率を、三千九百ポイントに掛けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "配当利回りが短期金利より高いので理論先物価格は現物より低い。",
+      "say": "一番は今の指数より上です。配当利回りの方が高いので、調整はマイナスになります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "配当相当額は先物の保有が得られない分で、金利から差し引く。",
+      "say": "二番は三千九百を上回ります。配当は、金利の負担に足すのではなく引きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "配当に加えて金利も差し引く計算ではありません。運用金利は加える。",
+      "say": "四番の三千八百八十一では差を大きく見積もっています。金利と配当を両方引かず、金利から配当を引きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、株価指数先物の理論価格で問われた条件です。",
+      "say": "短期金利より配当利回りが高いので、理論上、先物は今の指数より低くなります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -169,8 +169,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３,９１３ポイント",
-      "error_span": "３,９１３ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -179,8 +179,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３,９０４ポイント",
-      "error_span": "３,９０４ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -199,8 +199,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３,８８１ポイント",
-      "error_span": "３,８８１ポイント",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -286,6 +286,41 @@
       "literal": "]",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "TOPIX先物の理論価格",
+      "rows": [
+        [
+          "指数",
+          "3,900ポイント"
+        ],
+        [
+          "保有コストの年率",
+          "1.0%−3.0%＝−2.0%"
+        ],
+        [
+          "満期まで",
+          "60/365年"
+        ],
+        [
+          "理論価格",
+          "3,900×(1−0.02×60/365) ≈3,887ポイント"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "3,900",
+        "1.0%",
+        "3.0%",
+        "2.0%",
+        "60",
+        "365",
+        "3,887"
+      ]
     }
   ]
 }

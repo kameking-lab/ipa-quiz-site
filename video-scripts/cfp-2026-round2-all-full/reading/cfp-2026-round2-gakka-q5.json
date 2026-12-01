@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。16918億円です。",
+      "say": "正解は2番。基礎的財政収支は、一万六千九百十八億円の黒字です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公債金収入を除く927252億円から、国債費を除く910334億円を引くと16918億円。",
+      "say": "借金をしないで入るお金は、税などの八十三万七千三百五十億円と、その他の八万九千九百二億円です。合わせて九十二万七千二百五十二億円です。歳出の総額から国債費を引くと九十一万三百三十四億円。これを歳入側から引きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "政策的経費を算出する際、地方交付税交付金等も含める。",
+      "say": "一番の三万七千二百七十六億円は、国債費だけを除いた歳出を使うと出ません。政策に使うお金には地方交付税交付金等も入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "税収だけから歳出と比較するのではなく、その他収入も含める。",
+      "say": "三番の赤字は、税収だけを歳出と比べたときの差です。借入れ以外のその他の収入も足します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "借入額や利払費を含めた別の収支概念と区別する。",
+      "say": "四番の十六万五千百六十八億円の赤字には、債務の元本を返す費用を引いたときの差が表れます。基礎的財政収支では国債費を全部除きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、一般会計の財政収支で問われた条件です。",
+      "say": "税収などで、その年の政策にかかる費用をどの程度賄えるかを見る指標です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -176,8 +176,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３７,２７６億円",
-      "error_span": "３７,２７６億円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -196,8 +196,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "▲７２,９８４億円",
-      "error_span": "▲７２,９８４億円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -206,8 +206,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "▲１６５,１６８億円",
-      "error_span": "▲１６５,１６８億円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -268,6 +268,37 @@
       "literal": "910,334",
       "reading": "910334",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "国の基礎的財政収支",
+      "rows": [
+        [
+          "借入れを除く歳入",
+          "837,350＋89,902＝927,252億円"
+        ],
+        [
+          "国債費を除く歳出",
+          "1,223,092−312,758＝910,334億円"
+        ],
+        [
+          "収支",
+          "927,252−910,334＝16,918億円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "837,350",
+        "89,902",
+        "927,252",
+        "1,223,092",
+        "312,758",
+        "910,334",
+        "16,918"
+      ]
     }
   ]
 }

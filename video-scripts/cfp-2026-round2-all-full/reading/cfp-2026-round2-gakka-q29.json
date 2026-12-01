@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。購入時手数料の料率は、販売会社ごとに、その上限の料率の範囲内で自由に設定でき、運用管理費用、信託報酬、の料率についても、販売会社が上限の料率の範囲内で自由に設定できるです。",
+      "say": "正解は1番。販売会社が信託報酬の料率まで自由に決められる、という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "購入時手数料と信託報酬の決まり方を区別する。販売会社が信託報酬の料率も自由に設定できるとの記述が不適切。",
+      "say": "購入時の手数料は、販売会社によって違うことがあります。一方、信託報酬は、預かったお金を運用したり管理したりする費用です。その割合はファンドの取り決めによるので、販売会社が独自に変えられません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "信託財産の純資産総額に対して報酬を日割りで計上する。",
+      "say": "二番の信託報酬は、預かっている純資産総額に応じて日々計算し、まだ払っていない費用として記録します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "販売会社の報酬部分は信託報酬の配分を通じて支払われる。",
+      "say": "三番の販売会社の取り分は、運用を委託された会社が受け取る委託者報酬から配分されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "留保額は売却に伴う負担を調整するため、信託財産内に残る。",
+      "say": "四番の信託財産留保額は、換金で生じる負担に備えて信託財産に残すもので、販売会社の売上にはなりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、投資信託の費用で問われた条件です。",
+      "say": "買うときの費用と、持ち続ける間の費用を区別します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -173,8 +173,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "運用管理費用（信託報酬）の金額は、信託財産の純資産総額にその料率を乗じて日々計算して未払費用として計上される。",
-      "error_span": "運用管理費用（信託報酬）の金額は、信託財産の純資産総額にその料率を乗じて日々計算して未払費用として計上される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -183,8 +183,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "運用管理費用（信託報酬）のうち販売会社に配分される部分は、投資信託委託会社に支払われる委託者報酬の中から支払われる。",
-      "error_span": "運用管理費用（信託報酬）のうち販売会社に配分される部分は、投資信託委託会社に支払われる委託者報酬の中から支払われる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -193,8 +193,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "投資信託の換金時等に徴収される信託財産留保額は、販売会社や投資信託委託会社の収益になるものではなく、信託財産内に留保される。",
-      "error_span": "投資信託の換金時等に徴収される信託財産留保額は、販売会社や投資信託委託会社の収益になるものではなく、信託財産内に留保される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -215,6 +215,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "投資信託の費用を決める仕組み",
+      "rows": [
+        [
+          "購入時手数料",
+          "上限内で販売会社が設定"
+        ],
+        [
+          "信託報酬",
+          "ファンドの取り決めによる"
+        ],
+        [
+          "信託財産留保額",
+          "ファンドの中に残す"
+        ]
+      ]
     }
   ]
 }

@@ -287,7 +287,7 @@
       "id": "reveal-22",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。見直し後、アール・ビー社、より見直し前、アール・エー社、の方が、39万円多いです。",
+      "say": "正解は1番。見直し前のアールエー社の方が、三十九万円多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -297,7 +297,7 @@
       "id": "reason-23",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アール・エー社は3大疾病500万円、入院6万円、手術40万円で546万円です。アール・ビー社は入院58.8万円、初期一時金10万円、日額5万円、通院83.2万円、がん300万円、がん・上皮内新生物50万円で507万円となり、アール・エー社が39万円多くなります。",
+      "say": "アールエー社は三大疾病の五百万円、入院五日目からの六万円、手術四十万円で五百四十六万円です。アールビー社は、入院の点数に三円を掛けた五十八万八千円、一時金十万円、日額分五万円です。通院は点数分に初回の一万円を加えて八十三万二千円です。がんの三百万円と五十万円を足して五百七万円です。再発は十か月後なので、二回目の三百万円に必要な一年を経過していません。",
       "transform_codes": [
         "label"
       ],
@@ -307,7 +307,7 @@
       "id": "summary-24",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、がん保障の給付金比較で問われた条件です。",
+      "say": "再発でも給付を受けられる特約は、前回から必要な期間が空いているかを見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -327,7 +327,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "見直し後(RB社)より見直し前(RA社)の方が、40万円多い。",
-      "error_span": "見直し後(RB社)より見直し前(RA社)の方が、40万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -337,7 +337,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "見直し後(RB社)より見直し前(RA社)の方が、89万円多い。",
-      "error_span": "見直し後(RB社)より見直し前(RA社)の方が、89万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -347,7 +347,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "見直し前(RA社)より見直し後(RB社)の方が、261万円多い。",
-      "error_span": "見直し前(RA社)より見直し後(RB社)の方が、261万円多い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-23"
@@ -559,6 +559,48 @@
       "literal": "274,000",
       "reading": "274000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-23",
+      "kind": "calc",
+      "title": "がん治療で受け取る総額",
+      "rows": [
+        [
+          "RA社",
+          "500＋(10−4)×1＋40＝546万円"
+        ],
+        [
+          "RB社・入院",
+          "58.8＋10＋5万円"
+        ],
+        [
+          "RB社・通院と診断",
+          "83.2＋300＋50万円、総額507万円"
+        ],
+        [
+          "差",
+          "546−507＝39万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "500",
+        "10",
+        "4",
+        "40",
+        "546",
+        "196,000",
+        "58.8",
+        "5",
+        "274,000",
+        "83.2",
+        "300",
+        "50",
+        "507",
+        "39"
+      ]
     }
   ]
 }

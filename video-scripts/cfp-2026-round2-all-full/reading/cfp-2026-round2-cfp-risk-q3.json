@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。7800円です。",
+      "say": "正解は4番。一年分の保険料は、七千八百円です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "純保険料は、保険金1000万円に予定死亡率0.00068を掛けて6800円です。付加保険料は、1000万円に予定事業費率0.01パーセントを掛けて1000円です。合わせると7800円です。",
+      "say": "まず一千万円の保障に、予定死亡率の〇点〇〇〇六八を掛けます。これが死亡保険金に備える六千八百円です。次に、保険の事務などに使う費用は、一千万円の〇点〇一パーセントで千円です。両方を足します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "この設問は予定利率が0なので、純保険料と付加保険料をそのまま足します。",
+      "say": "六千八百円は保障に備える分だけです。保険料には事業費の分も含まれます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5,200円",
-      "error_span": "5,200円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5,800円",
-      "error_span": "5,800円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6,800円",
-      "error_span": "6,800円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -290,6 +290,36 @@
       "literal": "7,800",
       "reading": "7800",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "年払保険料の内訳",
+      "rows": [
+        [
+          "死亡保障分",
+          "10,000,000×0.00068＝6,800円"
+        ],
+        [
+          "事業費分",
+          "10,000,000×0.01%＝1,000円"
+        ],
+        [
+          "合計",
+          "6,800＋1,000＝7,800円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "10,000,000",
+        "0.00068",
+        "6,800",
+        "0.01%",
+        "1,000",
+        "7,800"
+      ]
     }
   ]
 }

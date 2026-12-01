@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1.80パーセントです。",
+      "say": "正解は2番。四年のスポットレートは、一点八〇パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "最初の3回の利払いを各割引債の割引係数で現在価値に直し、102.36円から引く。残りを4年目の102.40円の現在価値として解く。",
+      "say": "割引債の価格を百で割れば、各年の受取りを今の価値へ戻す倍率になります。一年目から三年目の二点四円の利息にそれぞれ掛けて足すと、約七点〇一円です。債券の価格、百二点三六円から引くと、四年目の現在価値は約九十五点三五円です。満期の受取額、百二点四円をその額で割り、四乗根を取り、一を引きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "4年目のキャッシュフローから求める割引率と、表に示された利率とは別の値。",
+      "say": "一番の二点三四パーセントでは、四年目の受取りを戻した値が約九十五点三五円になりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "各年の利金は、その支払年の割引係数で評価する。",
+      "say": "三番のような近い値を比べるときも、一年目から三年目の利息はそれぞれ別の割引係数で計算します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四年目には利金だけでなく額面100円の償還も含めて割り引く。",
+      "say": "四番の一点七二パーセントでは価格と合いません。満期の受取りは利息だけでなく、返ってくる額面百円も加えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、残存期間別の金利で問われた条件です。",
+      "say": "満期分を計算する前に、すでに評価できる一年目から三年目までの利息を価格から除きます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -178,7 +178,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２.３４％",
-      "error_span": "２.３４％",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -198,8 +198,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１.７７％",
-      "error_span": "１.７７％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -208,8 +208,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１.７２％",
-      "error_span": "１.７２％",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -285,6 +285,44 @@
       "literal": "2%",
       "reading": "2パーセント",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "4年物のスポットレート",
+      "rows": [
+        [
+          "1〜3年目の利息の現在価値",
+          "2.40×(0.9901＋0.9754＋0.9563) ≈7.0123円"
+        ],
+        [
+          "4年目の受取り",
+          "100＋2.40＝102.40円"
+        ],
+        [
+          "4年目の現在価値",
+          "102.36−7.0123＝95.3477円"
+        ],
+        [
+          "スポットレート",
+          "(102.40÷95.3477)の4乗根−1 ≈1.80%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2.40",
+        "0.9901",
+        "0.9754",
+        "0.9563",
+        "7.0123",
+        "102.36",
+        "102.40",
+        "95.3477",
+        "4",
+        "1.80%"
+      ]
     }
   ]
 }

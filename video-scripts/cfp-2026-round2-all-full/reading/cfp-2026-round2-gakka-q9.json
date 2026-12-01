@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。3085330円です。",
+      "say": "正解は2番。公式の正答は、三百八万五千三百三十円です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "半年複利で5年間運用した利子を求め、源泉徴収税額を引いて元金に加える。指定の切捨て後は3085330円。",
+      "say": "五年の定期貯金は半年複利なので、年〇点七パーセントを半分にし、半年ごとに付く利息を元金に足します。十回分の利息は約十万六千六百六十九円です。ここから税を二十パーセントとして引くと、残る利息は約八万五千三百三十五円です。元金に足して、十円未満を切り捨てると、公式の正答を再現できます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "所定の複利計算と各税額の切捨てで求めた税引後金額を下回ります。",
+      "say": "一番は八万五千百八十円の利息を残す値で、半年複利で計算して税を二割引くと得られる額より小さくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "税込みの利子に近い。満期の受取額は税額を除いて計算する。",
+      "say": "三番は元金に十万六千円以上を足しています。半年複利の税引前利息に近く、税を引いた後の額より大きいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "税引前の元利合計額をそのまま満期受取額としない。",
+      "say": "四番はほぼ税引前の元利合計です。問いでは利息にかかる税を引きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、定期貯金の満期受取額で問われた条件です。",
+      "say": "問題文には税率の指定がありません。ここで使った二十パーセントは、公式の正答を再現するための計算上の置き方です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -167,8 +167,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３,０８５,１８０円",
-      "error_span": "３,０８５,１８０円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -187,8 +187,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３,１０６,４８０円",
-      "error_span": "３,１０６,４８０円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -197,8 +197,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３,１０６,６６０円",
-      "error_span": "３,１０６,６６０円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -244,6 +244,42 @@
       "literal": "3,106,660",
       "reading": "3106660",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "定期貯金5年物の満期受取額",
+      "rows": [
+        [
+          "半年の利率",
+          "0.70%÷2＝0.35%、10回"
+        ],
+        [
+          "税引前利息",
+          "3,000,000×(1.0035¹⁰−1) ≈106,669円"
+        ],
+        [
+          "公式正答を再現する税率",
+          "20%、税引後利息は約85,335円"
+        ],
+        [
+          "10円未満切捨て",
+          "3,085,330円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0.70%",
+        "0.35%",
+        "10",
+        "3,000,000",
+        "106,669",
+        "20%",
+        "85,335",
+        "3,085,330"
+      ]
     }
   ]
 }

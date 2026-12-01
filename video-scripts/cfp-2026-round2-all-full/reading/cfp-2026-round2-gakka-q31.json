@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。投資信託のパフォーマンス評価は、過去の実績に基づくものであり、今後もそのようになるとは限らないです。",
+      "say": "正解は4番。過去の運用成績に基づく評価は、将来も同じ成績になることを保証しません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "評価時点までの実績を表すもので、今後の同じ成果を保証しない。",
+      "say": "評価機関は、決めた期間にどれだけ値上がりしたかや、どれだけ値動きが大きかったかなどを調べます。市場や運用の状況は後で変わるため、過去の評価だけで次の成績は決まりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "評価方法や基準は評価機関ごとに異なります。",
+      "say": "一番は評価がどこでも同じとします。評価機関によって調べる期間や重視する基準が異なることがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公表媒体は雑誌に限られない。",
+      "say": "二番の分析結果は、経済誌などの紙の媒体だけでなく、ウェブ上で公開されることもあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "運用実績などの数値が定量評価、運用方針や体制の検討が定性評価にあたる。",
+      "say": "三番は定量と定性が逆です。成績の数値を使うのが定量、運用方針や組織を調べるのが定性です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、投資信託の外部評価で問われた条件です。",
+      "say": "評価を読むときは、どの時点までの情報で、何を基準に判定したかを見ます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -160,8 +160,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "投資信託のパフォーマンス評価は、どの評価機関も同じである。",
-      "error_span": "投資信託のパフォーマンス評価は、どの評価機関も同じである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -170,8 +170,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "投資信託のパフォーマンス評価機関の分析結果については、経済誌や季刊誌で公表され、インターネットでは公表されていない。",
-      "error_span": "投資信託のパフォーマンス評価機関の分析結果については、経済誌や季刊誌で公表され、インターネットでは公表されていない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "投資信託の評価は、投資信託の過去の運用実績に基づく定性評価に加え、運用方針の独自性やファンドの運用体制などに基づく定量評価を基に行われている。",
-      "error_span": "投資信託の評価は、投資信託の過去の運用実績に基づく定性評価に加え、運用方針の独自性やファンドの運用体制などに基づく定量評価を基に行われている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -212,6 +212,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "投資信託の評価に使う情報",
+      "rows": [
+        [
+          "定量評価",
+          "過去の運用実績などの数値"
+        ],
+        [
+          "定性評価",
+          "運用方針や体制"
+        ],
+        [
+          "過去の実績",
+          "将来の同じ成績を保証しない"
+        ]
+      ]
     }
   ]
 }

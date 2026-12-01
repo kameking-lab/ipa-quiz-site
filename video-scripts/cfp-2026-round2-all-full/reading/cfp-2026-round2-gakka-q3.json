@@ -127,7 +127,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。102.9です。",
+      "say": "正解は4番。パーシェ式の物価指数は、百二点九です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "分子は比較時の価格と数量を使い、2000掛ける25と800掛ける50を足して90000です。分母は基準時の価格と比較時の数量を使い、1500掛ける25と1000掛ける50を足して87500です。分子を分母で割って100を掛け、小数点以下第2位を四捨五入すると102.9になります。",
+      "say": "比較時の数量で、エーを二十五個、ビーを五十個買うとします。比較時の金額は五万と四万を足して九万です。基準時の値段なら、三万七千五百と五万を足して八万七千五百です。九万を八万七千五百で割って百を掛け、指定どおり丸めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "基準時の数量を重みにすると、指定されたパーシェ式と異なります。",
+      "say": "一番の九十七点八は、比較時の数量で二時点を計算して得られる比とは違います。分子も分母もエーが二十五、ビーが五十です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "価格の上下を単純に相殺せず、比較時の数量で重み付けする。",
+      "say": "二番の百なら支払額が同額という意味です。実際は比較時の方が二千五百高くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "価格と数量を財ごとに乗じて合算してから比を求めます。",
+      "say": "三番の百点六では、基準の金額に対する二千五百の増加を捉えられません。八万七千五百に対し約二点九パーセント増えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "パーシェ式では、価格だけが基準時と比較時で異なり、数量は両方とも比較時です。",
+      "say": "二時点を同じ買い物で比べるため、数量はどちらも比較時のものを使います。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -179,8 +179,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "９７.８",
-      "error_span": "９７.８",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -189,8 +189,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "１００.０",
-      "error_span": "１００.０",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -199,8 +199,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１００.６",
-      "error_span": "１００.６",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -241,6 +241,39 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "比較時の数量を使うパーシェ式",
+      "rows": [
+        [
+          "比較時の価格",
+          "2,000×25＋800×50＝90,000"
+        ],
+        [
+          "基準時の価格",
+          "1,500×25＋1,000×50＝87,500"
+        ],
+        [
+          "物価指数",
+          "90,000÷87,500×100 ≈102.9"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2,000",
+        "25",
+        "800",
+        "50",
+        "90,000",
+        "1,500",
+        "1,000",
+        "87,500",
+        "102.9"
+      ]
     }
   ]
 }

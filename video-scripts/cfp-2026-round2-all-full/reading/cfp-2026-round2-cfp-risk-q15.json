@@ -168,7 +168,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ケー・ビー社が浩二さんから生命保険契約の権利を買い取る場合、既払込保険料総額300万円を保険積立金、配当金5万円を配当金積立金として資産に計上するです。",
+      "say": "正解は1番。法人が買い取った保険の資産額は、過去の保険料の合計三百万円で計上するものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "既払込保険料300万円をそのまま保険積立金にする点が誤りです。",
+      "say": "名義を変えるときに評価するのは、その時点で解約すれば戻る八十万円です。配当金の五万円は分けて積み立てます。契約者が保険を担保に借りていた元利金の三十五万円は、法人が引き継ぐ負債です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -186,7 +186,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "法人が引き継ぐ契約者貸付金元利35万円は負債です。",
+      "say": "二番の契約者貸付は返さなければならないので、元金と利息を合わせた三十五万円を負債にします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -194,7 +194,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "無償取得による純資産の増加は80足す5引く35イコール50万円です。",
+      "say": "三番は無償の譲受けです。八十万円と五万円から引き継ぐ負債の三十五万円を引いた五十万円を、法人の雑収入にします。",
       "transform_codes": [
         "formula"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この無償移転では個人の一時所得として収入を得たことにはなりません。",
+      "say": "四番の設問の無償移転では、浩二さん個人は権利を手放す対価を受け取らず、個人に一時所得は生じません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "法人が取得する契約の資産額は、過去の払込保険料累計300万円ではなく、移転時の解約返戻金相当額80万円を基礎にします。",
+      "say": "これまで払った額より、名義変更の時点で持つ権利と引き継ぐ借金を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -232,8 +232,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "KB社が浩二さんから生命保険契約の権利を買い取る場合、契約者貸付金元利合計額35万円を負債に計上する。",
-      "error_span": "KB社が浩二さんから生命保険契約の権利を買い取る場合、契約者貸付金元利合計額35万円を負債に計上する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -242,8 +242,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "KB社が浩二さんから生命保険契約の権利を無償で譲り受ける場合、解約返戻金相当額80万円と配当金5万円の合計85万円から契約者貸付金元利合計額35万円を差し引いた50万円が雑収入となる。",
-      "error_span": "KB社が浩二さんから生命保険契約の権利を無償で譲り受ける場合、解約返戻金相当額80万円と配当金5万円の合計85万円から契約者貸付金元利合計額35万円を差し引いた50万円が雑収入となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -252,8 +252,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "KB社が浩二さんから生命保険契約の権利を無償で譲り受ける場合、浩二さん個人には課税関係は発生しない。",
-      "error_span": "KB社が浩二さんから生命保険契約の権利を無償で譲り受ける場合、浩二さん個人には課税関係は発生しない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
       ]
@@ -349,6 +349,39 @@
       "literal": "+",
       "reading": "足す",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "個人の保険を法人に移す",
+      "rows": [
+        [
+          "保険積立金",
+          "解約返戻金相当額80万円"
+        ],
+        [
+          "配当金積立金",
+          "5万円"
+        ],
+        [
+          "引き継ぐ負債",
+          "契約者貸付35万円"
+        ],
+        [
+          "無償取得なら雑収入",
+          "80＋5−35＝50万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "80",
+        "5",
+        "35",
+        "50",
+        "300"
+      ]
     }
   ]
 }

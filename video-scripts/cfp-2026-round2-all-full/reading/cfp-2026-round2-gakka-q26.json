@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。110000円です。",
+      "say": "正解は2番。普通分配金は、二回で十一万円です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "最初の普通分配金は1万口当たり200円掛ける200イコール40000円。2回目は700円掛ける100イコール70000円で合計110000円。",
+      "say": "最初は一万口当たり四百円を受け取ります。分配後の基準価額は、元の個別元本を二百円下回るので、その二百円は元本の返還です。普通分配金の二百円を二百万口分に直すと四万円です。二回目は七百円すべてが普通分配金で、持っている百万口分では七万円です。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最初の分配の一部は普通分配金に該当するため、これを外さない。",
+      "say": "一番の九万円では、初回の分配をすべて元本の返還とせず、普通分配金に当たる二百円を含めた額を下回ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "初回の分配の全額を普通分配金とせず、分配落ち後の基準価額と比較する。",
+      "say": "三番は最初の四百円を全部普通分配金にすると出る額です。初回は半分が元本の払戻しです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2回目まで当初の200万口を保有したとして計算しない。",
+      "say": "四番は二回目も二百万口のまま計算した額です。途中に半分の売却があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、投資信託の普通分配金で問われた条件です。",
+      "say": "分配の種類を一万口当たりで判断したあと、そのとき保有する口数を掛けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -210,8 +210,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "９０,０００円",
-      "error_span": "９０,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -230,8 +230,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１５０,０００円",
-      "error_span": "１５０,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -240,8 +240,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１８０,０００円",
-      "error_span": "１８０,０００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -352,6 +352,43 @@
       "literal": "×",
       "reading": "掛ける",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "投資信託の普通分配金の合計",
+      "rows": [
+        [
+          "1回目",
+          "400−(10,500−10,300)＝200円/1万口"
+        ],
+        [
+          "1回目の合計",
+          "200×200＝40,000円"
+        ],
+        [
+          "売却後2回目",
+          "700×100＝70,000円"
+        ],
+        [
+          "両方の合計",
+          "40,000＋70,000＝110,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "400",
+        "10,500",
+        "10,300",
+        "200",
+        "40,000",
+        "700",
+        "100",
+        "70,000",
+        "110,000"
+      ]
     }
   ]
 }

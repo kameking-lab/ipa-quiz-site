@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。440万円です。",
+      "say": "正解は4番。総所得金額に入れるのは、四百四十万円です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2番は貸付金控除前の330万円から保険料300万円を引き30万円、3番は50万円、4番は100万円、5番は750万円の利益です。非課税の就業不能給付金を除き、30足す50足す100足す750引く50、割る2イコール440万円を総所得に算入します。",
+      "say": "就業不能の給付金は非課税です。終身保険の返戻金は、貸付金の返済に回った五十万円を戻して三百三十万円とし、払った三百万円との差は三十万円です。ほかの三つの利益、五十万円、百万円、七百五十万円を足すと九百三十万円です。ここから特別控除の五十万円を引き、残りを半分にします。",
       "transform_codes": [
         "format",
         "label",
@@ -157,7 +157,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、生命保険の一時所得で問われた条件です。",
+      "say": "貸付金を返すために差し引かれた金額は、返戻金を計算するときに戻します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -167,7 +167,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "65万円",
-      "error_span": "65万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "390万円",
-      "error_span": "390万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -187,7 +187,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "415万円",
-      "error_span": "415万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -274,6 +274,44 @@
       "literal": "÷",
       "reading": "割る",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "保険金から総所得に入る一時所得",
+      "rows": [
+        [
+          "終身保険の利益",
+          "(280＋50)−300＝30万円"
+        ],
+        [
+          "他の一時所得",
+          "50＋100＋750＝900万円"
+        ],
+        [
+          "特別控除後",
+          "930−50＝880万円"
+        ],
+        [
+          "総所得への算入",
+          "880÷2＝440万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "280",
+        "50",
+        "300",
+        "30",
+        "100",
+        "750",
+        "900",
+        "930",
+        "880",
+        "440"
+      ]
     }
   ]
 }

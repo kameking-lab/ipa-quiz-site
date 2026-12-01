@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。項目ア減少する項目イ低下し項目ウ上昇する項目エ低下するです。",
+      "say": "正解は1番。買い取ると自己資本が減り、自己資本比率は下がり、アールオーイーは上がります。自社株を交付すると、アールオーイーは下がります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自己株式の取得で自己資本が減り、自己資本比率は低下する。利益が一定ならアール・オー・イーは上がる。自己株式の交付でこの方向が反対になります。",
+      "say": "自社株を買うと、現金が減り、自己資本も減ります。資産に占める自己資本の割合が下がります。利益を自己資本で割るアールオーイーでは、利益が変わらず分母が小さくなり、割合が大きくなります。持っていた自社株を取得の対価として交付すると、自己資本は増える方向に働きます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "取得による自己資本の減少は合うが、利益一定でアール・オー・イーは上がる。",
+      "say": "二番の自己資本が減る点は合います。その結果、自己資本比率は下がり、利益が一定なら利益率の方は上がります。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "自己株式を取得すると自己資本は増加でなく減少する。",
+      "say": "三番は買い取ると自己資本が増えるとします。買った自社株は自己資本から差し引くので、逆です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自己株式取得と交付では自己資本への影響の方向が反対になります。",
+      "say": "四番の交付でアールオーイーが変わらないという説明が誤りです。交付により自己資本が増え、利益が同じなら比率は下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、自己株式と財務指標で問われた条件です。",
+      "say": "自己資本を分子に使う比率と、分母に使う利益率では、向きが異なります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -201,8 +201,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）減少する （イ）上昇し （ウ）低下する （エ）変わらない",
-      "error_span": "（ア）減少する （イ）上昇し （ウ）低下する （エ）変わらない",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -211,8 +211,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）増加する （イ）低下し （ウ）低下する （エ）上昇する",
-      "error_span": "（ア）増加する （イ）低下し （ウ）低下する （エ）上昇する",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -221,8 +221,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ア）増加する （イ）上昇し （ウ）上昇する （エ）変わらない",
-      "error_span": "（ア）増加する （イ）上昇し （ウ）上昇する （エ）変わらない",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -318,6 +318,27 @@
       "literal": "(ウ)",
       "reading": "項目ウ",
       "meaning": "空欄または項目のラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "自社株の取得と交付",
+      "rows": [
+        [
+          "取得",
+          "自己資本が減り、自己資本比率が低下"
+        ],
+        [
+          "利益一定で取得",
+          "ROEが上昇"
+        ],
+        [
+          "保有していた自己株式を交付",
+          "自己資本が増え、ROEが低下"
+        ]
+      ]
     }
   ]
 }

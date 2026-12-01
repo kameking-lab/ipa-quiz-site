@@ -146,7 +146,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3.5万円です。",
+      "say": "正解は3番。医療費控除は、三万五千円です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "妻の対象医療費は38引く10引く3イコール25万円で、対応する給付金23万円を差し引くと2万円です。治療につながった人間ドック4.5万円、治療費3万円、長男の治療費4万円を加え、10万円を引くと3.5万円です。",
+      "say": "妻の三十八万円から、本人が希望した個室の十万円と医師への謝礼三万円を外します。残り二十五万円から、妻の治療に対応する給付金二十三万円を引き、二万円です。病気が見つかり治療につながった人間ドックと本人の治療費、生計を同じくする長男の治療費を足すと十三万五千円です。この所得では十万円を引きます。",
       "transform_codes": [
         "formula"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、医療費控除で問われた条件です。",
+      "say": "給付金は対象となった治療費から引き、同じ生計の家族の医療費を合わせます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0円",
-      "error_span": "0円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.5万円",
-      "error_span": "1.5万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4.0万円",
-      "error_span": "4.0万円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -279,6 +279,44 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "家族の医療費から控除を計算",
+      "rows": [
+        [
+          "妻の対象",
+          "38−10−3＝25万円"
+        ],
+        [
+          "妻の給付金を差引",
+          "25−23＝2万円"
+        ],
+        [
+          "家族の合計",
+          "2＋4.5＋3＋4＝13.5万円"
+        ],
+        [
+          "医療費控除",
+          "13.5−10＝3.5万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "38",
+        "10",
+        "3",
+        "25",
+        "23",
+        "2",
+        "4.5",
+        "4",
+        "13.5",
+        "3.5"
+      ]
     }
   ]
 }

@@ -137,7 +137,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。177.78円です。",
+      "say": "正解は3番。満期にドルを円へ替えるレートは、一ドル百七十七点七八円です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "税引後外貨元利金は51000米ドル。ティー・ティー・ビーをエックス円とし、51000エックス引く0.30掛ける50000掛ける、エックス引く160、イコール8800000より177.78円。",
+      "say": "一ドル百六十円で五万ドルを買うので、最初は八百万円です。一割増の目標は八百八十万円です。利息に税を掛けた後、受取りは五万一千ドルです。このドルを満期のレートで円に直し、元本の為替差益にかかる三割の税を引いた値が、八百八十万円になるように逆算します。",
       "transform_codes": [
         "format",
         "label",
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "満期時の利息だけでなく、為替差益に対する課税を控除する。",
+      "say": "一番の百七十二点五五円は、為替差益への税を引いた後では八百八十万円に届きません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "目標は円で8800000円の税引後受取であり、これを満たすティー・ティー・ビーを逆算する。",
+      "say": "二番の百七十六点五五円では、税を引いた円の受取りが目標より低くなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ティー・ティー・ビーには満期時の為替手数料が既に含まれているため、その分をさらに控除しない。",
+      "say": "四番は交換レートが高すぎます。問いのティーティービーはすでに換金時の手数料を含めたレートです。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、外貨預金の満期受取額で問われた条件です。",
+      "say": "ドルの利息にかかる税と、元本を円に戻すときの為替差益の税は別々に計算します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -199,8 +199,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１７２.５５円",
-      "error_span": "１７２.５５円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -209,7 +209,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "１７６.５５円",
-      "error_span": "１７６.５５円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１７９.２７円",
-      "error_span": "１７９.２７円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -316,6 +316,45 @@
       "literal": "×",
       "reading": "掛ける",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "円の税引後利回りを10%にするレート",
+      "rows": [
+        [
+          "円の元本と目標",
+          "50,000×160＝8,000,000円、目標8,800,000円"
+        ],
+        [
+          "税引後のドル",
+          "50,000＋50,000×2.50%×80%＝51,000ドル"
+        ],
+        [
+          "円の税引後受取",
+          "51,000x−50,000×(x−160)×30%"
+        ],
+        [
+          "式を解く",
+          "36,000x＋2,400,000＝8,800,000、x≈177.78円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "50,000",
+        "160",
+        "8,000,000",
+        "8,800,000",
+        "2.50%",
+        "80%",
+        "51,000",
+        "30%",
+        "36,000",
+        "2,400,000",
+        "177.78"
+      ]
     }
   ]
 }

@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。36500円です。",
+      "say": "正解は3番。解約で生じる譲渡所得は、三万六千五百円です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "解約額は10500円掛ける99パーセント掛ける100イコール1039500円。購入額1033000円から元本払戻金30000円を引いた額との差は36500円。",
+      "say": "購入時は百万口分の百万円に、手数料三万三千円を足します。分配後は一万口当たり三百円が元本の返還なので、取得額から三万円を引きます。解約時は一万口当たり一万五百円から一パーセントを引いて、百万口分で百三万九千五百円です。この額から修正後の取得額を引きます。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "購入時の手数料と元本払戻金による取得費の修正を考慮する。",
+      "say": "一番の六千五百円は、解約額から元の購入額をそのまま引いた差です。返ってきた元本の三万円を購入額から引きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "分配落ち後の基準価額との差に基づく元本払戻金を取得費から控除する。",
+      "say": "二番の二万六千五百円では、個別元本と分配後の値の差、三百円を百万口に換算した払戻額を反映できません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "解約の対価から、修正後の購入金額と留保額を正しく差し引く。",
+      "say": "四番の六万九千五百円は、取得費に買付けの手数料三万三千円を足さない場合の値です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "判断の基準は、投資信託の解約と譲渡所得で問われた条件です。",
+      "say": "買ったときの手数料は足し、あとで戻った元本は取得額から引きます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -210,8 +210,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "６,５００円",
-      "error_span": "６,５００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -220,8 +220,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２６,５００円",
-      "error_span": "２６,５００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -240,8 +240,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "６９,５００円",
-      "error_span": "６９,５００円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -362,6 +362,44 @@
       "literal": "×",
       "reading": "掛ける",
       "meaning": "演算子または関係記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "分配金があった投信の解約益",
+      "rows": [
+        [
+          "購入額",
+          "1,000,000＋33,000＝1,033,000円"
+        ],
+        [
+          "元本の払戻し",
+          "(10,000−9,700)×100＝30,000円"
+        ],
+        [
+          "解約額",
+          "10,500×99%×100＝1,039,500円"
+        ],
+        [
+          "譲渡所得",
+          "1,039,500−(1,033,000−30,000)＝36,500円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1,000,000",
+        "33,000",
+        "1,033,000",
+        "10,000",
+        "9,700",
+        "30,000",
+        "10,500",
+        "99%",
+        "1,039,500",
+        "36,500"
+      ]
     }
   ]
 }
