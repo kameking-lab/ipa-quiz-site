@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。一般の外板は9センチメートル以上で、側とつまの両端の外板は15センチメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "一般部分の外板幅の下限は9センチメートルです。側と、つまと呼ばれる端の面では、両端に来る外板の下限は15センチメートルです。",
+      "say": "問題では、一般の外板幅と、側やつまの両端に使う板の幅を分けています。側は箱の横の面、つまは箱の端の面です。一般の板は9センチメートル以上で、この2つの面の両端に来る板は、より広い15センチメートル以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "板を張る位置によって、幅の下限が変わります。",
+      "say": "板の幅の下限は、外板が面の両端に来るかで違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)によれば、密閉板張り枠組箱の外板幅は、9cm以上とし、側及びつまの外板の両端の外板幅は、15cm以上とすると規定されている。",
-      "error_span": "誤り",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -139,6 +139,27 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "密閉板張り枠組箱の外板幅",
+      "rows": [
+        [
+          "一般部分",
+          "9 cm 以上"
+        ],
+        [
+          "側とつまの両端",
+          "15 cm 以上"
+        ]
+      ],
+      "caption": "側とつまの両端は広い板を使う"
     }
   ]
 }

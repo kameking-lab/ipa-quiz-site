@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。はり合せアルミニウムはくに検査用の窓を必ず設けるという記述です。",
+      "say": "正解はニ。浮かしバリヤ法で検査窓を必ず設ける、という条件はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "浮かしバリヤ法で金属製品を包む材料に、検査用の窓が必ず必要という条件はありません。したがって、必ず窓を設けるとする記述が適切でありません。",
+      "say": "ニでは、製品を囲うアルミニウムはくの材料に検査窓が必ず必要としています。浮かしバリヤ法は、湿気などを通しにくい材料で製品を包む方法です。内部を見る窓は、この工法で必ず設けるものではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。固定用の孔には、ガスケットを付けます。",
+      "say": "イの支持台などの固定用の穴には、ガスケットを付けて、すき間をふさぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。さび止め油を塗った部分には、油に耐える材料を当てて固定します。",
+      "say": "ロのさび止め油を塗った部分には、油に強いバリヤ材を当てて固定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。内部の空気を減らした後、吸引した部分をヒートシールします。",
+      "say": "ハは、ポンプで内側の空気を減らした後、その箇所を熱で接着して閉じる手順です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密閉に必要な手順と、検査に使う任意の設備を分けて考えます。",
+      "say": "浮かしバリヤ法は、製品を固定し、包む材料の内側を封じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,24 +174,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "金属製品を固定させるため、外装の内側の支持台又は容器の底面に孔をあけ、ガスケットを付ける。",
-      "error_span": "金属製品を固定させるため、外装の内側の支持台又は容器の底面に孔をあけ、ガスケットを付ける。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "さび止め油を被覆した部分には、耐油性バリヤ材を当て、テープ、ひもなどで固定し、金属製品を支持台又は容器底面に固定する。",
-      "error_span": "さび止め油を被覆した部分には、耐油性バリヤ材を当て、テープ、ひもなどで固定し、金属製品を支持台又は容器底面に固定する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "吸引ポンプによって、内部の空気量ができるだけ少なくなるように吸引し、その部分をヒートシールする。",
-      "error_span": "吸引ポンプによって、内部の空気量ができるだけ少なくなるように吸引し、その部分をヒートシールする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -208,6 +208,34 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "浮かしバリヤ法で製品を包む",
+      "rows": [
+        [
+          "固定",
+          "支持台などに金属製品を固定"
+        ],
+        [
+          "保護",
+          "油を塗った所に耐油性バリヤ材"
+        ],
+        [
+          "封止",
+          "空気を吸引してヒートシール"
+        ]
+      ],
+      "caption": "検査窓は必須とされていない"
     }
   ]
 }

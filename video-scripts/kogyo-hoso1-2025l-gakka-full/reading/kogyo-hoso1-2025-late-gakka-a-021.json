@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。腰下付木箱の2のビー形では、内容品の質量は1500キログラム以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "腰下付木箱の二のビー形は、板の間に隙間のあるすかしの形式です。内容品質量の規格の上限は1500キログラムで、200キログラムではありません。",
+      "say": "問題では、腰下付木箱の2のビー形に入れる品物を200キログラム以下としています。2のビー形は、板と板の間を空けるすかし板張りの形式です。この形式の内容品の上限は1500キログラムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "木箱の上限質量は、普通木箱か腰下付木箱かによって変わります。",
+      "say": "木箱の質量の上限は、腰下や板の張り方を示す形式ごとに確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)によれば、腰下付木箱Ⅱ・B形の内容品質量は、200kg以下と規定されている。",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -145,6 +145,27 @@
     {
       "claim": "腰下付木箱Ⅱ・B形の内容品質量の上限は1500キログラム",
       "source": "https://www.mod.go.jp/asdf/amc/choutatsu/kyotsu.files/pdf/X/E00037-16.pdf#page=52"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "腰下付木箱の内容品質量",
+      "rows": [
+        [
+          "形式",
+          "Ⅱ・B形、すかし板張り"
+        ],
+        [
+          "内容品質量",
+          "1,500 kg 以下"
+        ]
+      ],
+      "caption": "2のB形の上限は200 kgではなく1,500 kg"
     }
   ]
 }

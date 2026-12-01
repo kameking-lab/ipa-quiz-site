@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。そえ柱を使う場合は、支柱の長さの3分の2以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "必要に応じて、はり受けの下にそえ柱を取り付けます。その長さは、支柱の長さの3分の2以上です。",
+      "say": "問題は、必要になったそえ柱を支柱の半分以上としています。そえ柱は、はりを受ける部分を下から助けるために加える部材です。規格の長さの下限は、支柱の3分の2です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そえ柱の長さは、支柱の長さに対する割合で確かめます。",
+      "say": "そえ柱の長さは、もとの支柱に対する割合で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)によれば、枠組箱において、そえ柱を必要とする場合、その長さは、支柱の長さの1／2以上とすると規定されている。",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -140,6 +140,27 @@
     {
       "claim": "そえ柱の長さは支柱の長さの3分の2以上",
       "source": "https://kikakurui.com/z1/Z1403-2018-01.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "枠組箱のそえ柱の長さ",
+      "rows": [
+        [
+          "対象",
+          "そえ柱を必要とする場合"
+        ],
+        [
+          "長さの下限",
+          "支柱の 2/3"
+        ]
+      ],
+      "caption": "もとの支柱の長さと比べる"
     }
   ]
 }

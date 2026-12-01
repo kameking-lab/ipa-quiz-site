@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。滑材及びすり材の下面などに用いるボルトは、沈頭しなければならないという記述です。",
+      "say": "正解はニ。枠組箱の底に使うボルトの頭は、表面から出ないように沈めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,17 +125,37 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "滑材やすり材の下面では、ボルトの頭を部材の表面から出ないよう沈めます。これが沈頭です。",
+      "say": "ニの沈頭は、滑材やすり材の下面からボルトの頭が出ないよう、木の表面より内側へ入れることです。箱を置いたり動かしたりするときに、頭が引っ掛からないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのボルト径より大きい穴に打ち込む、という条件は、この規格の締め方に合いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、ナットの端から出るねじを1山以下にするとしています。この規格の条件としては適切ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ラグスクリューの下穴を外径と同じにすると、ねじ山が木に十分掛かりません。",
+      "say": "ハのラグスクリューは、木にねじ込む金物です。直径と同じ穴を先にあけると、ねじ山が木に掛かりにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下面の金物が出っ張らないように、取付け位置を仕上げます。",
+      "say": "箱の下面に取り付けるボルトは、頭の出っ張りをなくすことが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,16 +178,16 @@
       "verdict": "incorrect",
       "judgement_span": "ボルトは、部材にその径よりも大きい孔をあけて打ち込む。",
       "error_span": "ボルトは、部材にその径よりも大きい孔をあけて打ち込む。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ボルトは、ナットを締めたとき、ナットの先端からの余りが1ねじ以下となるものを使用する。",
       "error_span": "ボルトは、ナットを締めたとき、ナットの先端からの余りが1ねじ以下となるものを使用する。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
@@ -197,5 +217,6 @@
       "meaning": "単位",
       "reading": "ミリメートル"
     }
-  ]
+  ],
+  "visuals": []
 }

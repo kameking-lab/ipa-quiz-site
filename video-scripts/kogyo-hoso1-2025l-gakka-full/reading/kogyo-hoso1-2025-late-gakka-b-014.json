@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1は、圧縮力、空欄2は、引張力です。",
+      "say": "正解はハ。中央を下へ曲げると、上は圧縮、下は引っ張りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "中央が下にたわむと、中立面より上側は縮むので圧縮力が働きます。下側は伸びるため、引張力が働きます。",
+      "say": "ハは、中立面より上が圧縮で、下が引っ張りという組み合わせです。木材の中央を下げると、上側は短く、下側は長くなります。その間にある、長さが変わらない場所が中立面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲がった材料の、縮む側と伸びる側で応力の向きが違います。",
+      "say": "曲げられた木材は、縮む側に圧縮、伸びる側に引っ張りの力が働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,6 +200,31 @@
       "literal": "( )",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "木材の中央を下に押したとき",
+      "rows": [
+        [
+          "上側",
+          "圧縮"
+        ],
+        [
+          "中立面",
+          "長さが変わらない"
+        ],
+        [
+          "下側",
+          "引張り"
+        ]
+      ],
+      "caption": "中立面を境に上は縮み、下は伸びる"
     }
   ]
 }

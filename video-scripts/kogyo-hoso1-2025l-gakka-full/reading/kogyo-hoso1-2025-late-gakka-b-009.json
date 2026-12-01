@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。3層以上です。",
+      "say": "正解はイ。表示厚さ15ミリメートル未満の構造用合板では、単板を3層以上重ねます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "表示厚さが15.0ミリメートル未満の厚さ区分では、単板の積層数の下限は3です。",
+      "say": "イの3が単板の積層数の下限です。単板は、薄く切った木の板です。構造用合板は何枚かの単板を重ねて作ります。日本農林規格では、表示厚さ15.0ミリメートル未満の区分は3層以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "「未満」は15.0ミリメートルちょうどを含まない条件です。",
+      "say": "合板の単板数は、板の表示厚さがどの区分に入るかで確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,6 +194,27 @@
     {
       "claim": "表示厚さ15.0ミリメートル未満の構造用合板の単板積層数は3以上",
       "source": "https://www.maff.go.jp/j/jas/kaigi/attach/pdf/221018-14.pdf#page=45"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "構造用合板の単板数",
+      "rows": [
+        [
+          "表示厚さの区分",
+          "15.0 mm 未満"
+        ],
+        [
+          "単板の積層数",
+          "3以上"
+        ]
+      ],
+      "caption": "厚さ15.0 mmちょうどは「未満」に含まれない"
     }
   ]
 }

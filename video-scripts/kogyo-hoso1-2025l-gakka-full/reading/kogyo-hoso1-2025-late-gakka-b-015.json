@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。30センチメートル以上です。",
+      "say": "正解はニ。内容品が3トン以下の枠組箱では、フォークの差込口は1口につき幅30センチメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "内容品が3トン以下で、すり材を使ってフォークの差込口を設ける場合、一つの口の幅は30センチメートル以上です。",
+      "say": "ニの30センチメートル以上は、フォークの差込口1つの幅です。すり材は箱の底の部材です。この部材の間にフォークを入れる口を作るとき、内容品が3トン以下なら、規格の幅の下限は30センチメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測るのは口の中心間隔ではなく、それぞれの口を作るすり材どうしの間隔です。",
+      "say": "フォークを入れるすき間は、差込口ごとに幅を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,6 +188,27 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "フォーク差込口の幅",
+      "rows": [
+        [
+          "内容品質量",
+          "3 t 以下"
+        ],
+        [
+          "各差込口の幅",
+          "30 cm 以上"
+        ]
+      ],
+      "caption": "測るのは各差込口のすり材の間隔"
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ハンドトラック使用制限です。",
+      "say": "正解はハ。手押しの台車の使用を制限する、ハンドトラック使用制限の記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,17 +142,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "小さな車輪のある台車と交差線を組み合わせた記号です。ハンドトラックの使用制限を表します。",
+      "say": "ハのハンドトラックは、小さな車輪を使う手押し台車です。記号には、車輪の丸と斜めに伸びる台車の枠があります。その上のばつが、台車の使用を制限する意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ハ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのフォーク差込みは、荷物の下へ爪を差し込む動きです。設問の印は車輪のある台車を描いています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの転がし禁止は、荷物そのものを転がす操作の禁止です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの重心への注意は、荷物の重さが片側に偏るという意味で、台車の使用とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "荷扱い図記号は、どの機器をどう扱うかを図形の組合せで示します。",
+      "say": "荷扱い記号の交差線が何に重なるかで、どの器具の使用を制限するかが分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,16 +195,16 @@
       "verdict": "incorrect",
       "judgement_span": "フォーク差込み禁止",
       "error_span": "フォーク差込み禁止",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "転がし禁止",
       "error_span": "転がし禁止",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
@@ -189,8 +219,8 @@
       "verdict": "incorrect",
       "judgement_span": "重心の片寄りに注意",
       "error_span": "重心の片寄りに注意",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r4"
     }
   ],
   "figures": [
@@ -200,6 +230,30 @@
       "audio_mode": "overview",
       "gist_note": "",
       "source_image": "/questions/kogyo-hoso1/kogyo-hoso1-2025-late-044.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r4",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "ハンドトラックの使用制限",
+      "rows": [
+        [
+          "車輪と斜めの枠",
+          "手押し台車"
+        ],
+        [
+          "ばつ形の交差線",
+          "使用を制限"
+        ]
+      ],
+      "caption": "器具の形に交差線が重なる"
     }
   ]
 }

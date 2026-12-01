@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。さびを防ぐ紙には、気化性と接触式があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "気化性防せい紙は、気化した成分で金属を保護します。接触式防せい紙は、金属と接した部分に作用します。",
+      "say": "問題は、防せい紙に気化性と接触式があるという内容です。防せい紙は、金属がさびるのを防ぐ紙です。気化性は紙の成分が気体になって働きます。接触式は紙が金属に接する場所で働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "それぞれ、さびを防ぐ成分が金属に届く仕組みが違います。",
+      "say": "成分が気体になって働くか、紙と金属が接する所で働くかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)によれば、防せい紙には、気化性防せい紙と接触式防せい紙がある。",
-      "error_span": "誤り",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -134,6 +134,27 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "さびを防ぐ紙の種類",
+      "rows": [
+        [
+          "気化性防せい紙",
+          "成分が気体になって働く"
+        ],
+        [
+          "接触式防せい紙",
+          "接した金属の面で働く"
+        ]
+      ],
+      "caption": "金属を守る成分がどのように届くか"
     }
   ]
 }

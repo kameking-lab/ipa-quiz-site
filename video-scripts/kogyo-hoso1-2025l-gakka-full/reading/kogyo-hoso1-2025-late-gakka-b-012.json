@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。20パーセント以下です。",
+      "say": "正解はハ。枠組箱に使う木材の含水率は、通常20パーセント以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "枠組箱に使う木材は、通常は含水率20パーセント以下とします。",
+      "say": "ハの20パーセントが、通常の枠組箱用の木材で許される含水率の上限です。含水率は、木にどのくらい水分が含まれるかを表す値です。設問では20パーセント以下なので、20ちょうども含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の数値は、枠組箱に使用する木材の通常の上限です。",
+      "say": "枠組箱の木材は、使う前に木の中に含む水分が規格の範囲か確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,6 +188,23 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "枠組箱用木材の含水率",
+      "rows": [
+        [
+          "通常の上限",
+          "20 % 以下"
+        ]
+      ],
+      "caption": "20 %ちょうどを含む"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。人的荷役がほとんどなく、大半が機械荷役で、大きな外力がかかる可能性がない条件です。",
+      "say": "正解はイ。レベル4は、大半を機械で扱い、大きな外力を想定しない条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この分類のレベル4は、人による荷役がほとんどなく、大半が機械による荷役で、大きな外力を想定しない条件です。",
+      "say": "イは、人の手で荷物を扱う回数がほとんどなく、大半が機械による扱いです。荷役は、荷物を積んだり移したりする作業です。大きな力がかかる可能性もないという条件が、設問のレベル4です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "荷役の方法と回数、加わり得る外力から試験条件を選びます。",
+      "say": "この区分では、人が荷物を移す回数や、大きな力を受ける可能性を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,6 +178,31 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "落下・衝撃試験のレベル4",
+      "rows": [
+        [
+          "人的荷役",
+          "ほとんどない"
+        ],
+        [
+          "機械荷役",
+          "大半を占める"
+        ],
+        [
+          "大きな外力",
+          "想定しない"
+        ]
+      ],
+      "caption": "大きな外力を想定しない条件"
     }
   ]
 }
