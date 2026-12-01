@@ -1,0 +1,256 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-a-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "容量形可変リアクタンス減衰器の等価回路について、空欄の正しい組合せを選べ。入力電圧を e_i〔V〕、出力電圧を e_o〔V〕、静電容量を C₁、C₂〔F〕とし、入力の角周波数を ω〔rad/s〕とする。\n出力端子を開放したとき e_o=e_i×{1/(jωC₂)}/{1/(jωC₁)+1/(jωC₂)}=e_i×空欄 A〔V〕。C₁とC₂の間に空欄 B の関係が成り立つと e_o/e_i≒C₁/C₂ となり、C₁を変化させると減衰量を変えられる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "C₁/(C₁+C₂)、C₁≪C₂"
+      },
+      {
+        "label_official": "2",
+        "text": "C₁/(C₁+C₂)、C₁≫C₂"
+      },
+      {
+        "label_official": "3",
+        "text": "C₂/(C₁+C₂)、C₁≪C₂"
+      },
+      {
+        "label_official": "4",
+        "text": "C₂/(C₁+C₂)、C₁≫C₂"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "容量形可変リアクタンス減衰器で、分圧式と近似の条件の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問エーの十四。容量形可変リアクタンス減衰器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力の上側から可変コンデンサ一を通った点が出力の上側です。そこから共通線へコンデンサ二がつながります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "容量形可変リアクタンス減衰器の等価回路について、空欄の正しい組合せを選んでください。入力電圧をイーの添字アイ、出力電圧をイーの添字オーとし、単位はボルトです。静電容量はシーの添字一と二で、単位はファラドです。入力の角周波数をオメガとし、単位はラジアン毎秒です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出力端子を開放すると、出力電圧は入力電圧に分圧の比を掛けた値です。その比の分子は、ジェイ、オメガ、容量二の積の逆数。分母は、ジェイ、オメガ、容量一の積の逆数と、ジェイ、オメガ、容量二の積の逆数の和です。この比が空欄エーで、出力の単位はボルトです。容量一と容量二の間に空欄ビーの関係が成り立つと、出力電圧を入力電圧で割った比は、容量一を容量二で割った値にほぼ等しくなり、容量一を変えると減衰量を変えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、容量一を二つの容量の和で割る。容量一は容量二よりはるかに小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、容量一を二つの容量の和で割る。容量一は容量二よりはるかに大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、容量二を二つの容量の和で割る。容量一は容量二よりはるかに小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、容量二を二つの容量の和で割る。容量一は容量二よりはるかに大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "容量形可変リアクタンス減衰器で、分圧式と近似の条件の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。容量一を容量の和で割る式と、容量一が容量二よりはるかに小さいという条件です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "出力はコンデンサ二の両端から取るので、分圧比の分子はコンデンサ二のインピーダンスです。両方の容量の逆数を使う式を整理すると、容量一を容量の和で割った値になります。容量一が十分小さければ分母はほぼ容量二です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コンデンサのインピーダンスは静電容量に反比例します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "C₁/(C₁+C₂)、C₁≪C₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "C₁/(C₁+C₂)、C₁≫C₂",
+      "error_span": "C₁/(C₁+C₂)、C₁≫C₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C₂/(C₁+C₂)、C₁≪C₂",
+      "error_span": "C₂/(C₁+C₂)、C₁≪C₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C₂/(C₁+C₂)、C₁≫C₂",
+      "error_span": "C₂/(C₁+C₂)、C₁≫C₂",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "容量形可変リアクタンス減衰器の等価回路について、空欄の正しい組合せを選べ。入力電圧を e_i〔V〕、出力電圧を e_o〔V〕、静電容量を C₁、C₂〔F〕とし、入力の角周波数を ω〔rad/s〕とする。",
+      "meaning": "問題文に含まれる式・単位",
+      "reading": "容量形可変リアクタンス減衰器の等価回路について、空欄の正しい組合せを選んでください。入力電圧をイーの添字アイ、出力電圧をイーの添字オーとし、単位はボルトです。静電容量はシーの添字一と二で、単位はファラドです。入力の角周波数をオメガとし、単位はラジアン毎秒です。"
+    },
+    {
+      "literal": "出力端子を開放したとき e_o=e_i×{1/(jωC₂)}/{1/(jωC₁)+1/(jωC₂)}=e_i×空欄 A〔V〕。C₁とC₂の間に空欄 B の関係が成り立つと e_o/e_i≒C₁/C₂ となり、C₁を変化させると減衰量を変えられる。",
+      "meaning": "問題文に含まれる式・単位",
+      "reading": "出力端子を開放すると、出力電圧は入力電圧に分圧の比を掛けた値です。その比の分子は、ジェイ、オメガ、容量二の積の逆数。分母は、ジェイ、オメガ、容量一の積の逆数と、ジェイ、オメガ、容量二の積の逆数の和です。この比が空欄エーで、出力の単位はボルトです。容量一と容量二の間に空欄ビーの関係が成り立つと、出力電圧を入力電圧で割った比は、容量一を容量二で割った値にほぼ等しくなり、容量一を変えると減衰量を変えられます。"
+    },
+    {
+      "literal": "C₁/(C₁+C₂)、C₁≪C₂",
+      "meaning": "選択肢の式・単位",
+      "reading": "容量一を二つの容量の和で割る。容量一は容量二よりはるかに小さい。"
+    },
+    {
+      "literal": "C₁/(C₁+C₂)、C₁≫C₂",
+      "meaning": "選択肢の式・単位",
+      "reading": "容量一を二つの容量の和で割る。容量一は容量二よりはるかに大きい。"
+    },
+    {
+      "literal": "C₂/(C₁+C₂)、C₁≪C₂",
+      "meaning": "選択肢の式・単位",
+      "reading": "容量二を二つの容量の和で割る。容量一は容量二よりはるかに小さい。"
+    },
+    {
+      "literal": "C₂/(C₁+C₂)、C₁≫C₂",
+      "meaning": "選択肢の式・単位",
+      "reading": "容量二を二つの容量の和で割る。容量一は容量二よりはるかに大きい。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q14-source.png"
+    }
+  ]
+}
