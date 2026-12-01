@@ -1,0 +1,409 @@
+{
+  "question_id": "denko2-2025-first-gakka-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20250525_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20250525_co_second_a01.pdf",
+    "attribution": "出典：令和7年度上期第二種電気工事士学科試験 問42（電気技術者試験センター）。原本のイ・ロ・ハ・ニをア・イ・ウ・エに置換。",
+    "official_question_label": "問42"
+  },
+  "original": {
+    "prompt": "⑫で示すボックス内の接続をリングスリーブで圧着接続した場合のリングスリーブの種類，個数及び圧着接続後の刻印との組合せで，正しいものは。\nただし，使用する電線はすべて VVF1.6 とし，写真に示すリングスリーブ中央の○，小，中は刻印を表す。また，地下1階へ至る配線の電線本数（心線数）は最少とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "小スリーブ4個（刻印：上段 小・小／下段 ○・小）"
+      },
+      {
+        "label_official": "ロ",
+        "text": "小スリーブ4個（刻印：上段 ○・小／下段 ○・○）"
+      },
+      {
+        "label_official": "ハ",
+        "text": "小スリーブ4個（刻印：上段 小・小／下段 小・小）"
+      },
+      {
+        "label_official": "ニ",
+        "text": "中スリーブ1個（刻印：中）と小スリーブ3個（刻印：小・小・小）"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "配線図について、正しい記述はいくつですか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q42.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。配線図。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "12で示すボックス内の接続をリングスリーブで圧着接続した場合のリングスリーブの種類、個数及び圧着接続後の刻印との組合せで、正しいものは。ただし、使用する電線はすべて、ブイブイエフ1.6、とし、写真に示すリングスリーブ中央のまる、小、中は刻印を表す。また、地下1階へ至る配線の電線本数、心線数、は最少とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "12は地下1階と1階の3路スイッチにつながる接続箱です。照明アはそれぞれの階にあり、1階側の接続箱は17です。",
+      "transform_codes": [
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。小スリーブ4個、刻印、上段、小、小、下段、まる、小。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。小スリーブ4個、刻印、上段、まる、小、下段、まる、まる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。小スリーブ4個、刻印、上段、小、小、下段、小、小。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q42.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。中スリーブ1個、刻印、中、と小スリーブ3個、刻印、小、小、小。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q42.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配線図について、正しい記述はいくつですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。小スリーブ4個、刻印、上段、まる、小、下段、まる、まる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.reason1",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、小スリーブ4個、刻印、上段、まる、小、下段、まる、まる、という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "渡り線2箇所とエヌが各2本接続でまる刻印、灯アの点滅線が3本接続で小刻印となり、図と一致する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.reason3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、小スリーブ4個、刻印、上段、小、小、下段、まる、小、という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.reason4",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "刻印パターンが小3箇所、まる1箇所となっているが、これは3から4本の接続点が3つあることを意味し、実際には3から4本の接続点は1箇所のみであるため、ボックス内の実際の接続構成と矛盾し誤り。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.reason5",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、小スリーブ4個、刻印、上段、小、小、下段、小、小、という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q42.reason6",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "4個とも、小、刻印でありまる刻印箇所がないため、電線2本接続箇所が存在するボックス内の実際の刻印パターンと一致せず誤り。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q42.reason7",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、中スリーブ1個、刻印、中、と小スリーブ3個、刻印、小、小、小、という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q42.reason8",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "5から6本の接続点はないため中スリーブは使用せず、また4箇所の接続点の心線数構成、2本かける3箇所、3本かける1箇所、は中スリーブ1個、小スリーブ3個という構成とは一致しないため誤り。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q42.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "したがって小スリーブ4個、まる3箇所、小1箇所のロが正しい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "小スリーブ4個（刻印：上段 小・小／下段 ○・小）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason4"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "小スリーブ4個（刻印：上段 ○・小／下段 ○・○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "小スリーブ4個（刻印：上段 小・小／下段 小・小）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason6"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "中スリーブ1個（刻印：中）と小スリーブ3個（刻印：小・小・小）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.reason8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⑫",
+      "meaning": "原文の記号",
+      "reading": "12"
+    },
+    {
+      "literal": "○",
+      "meaning": "記号の読み",
+      "reading": "まる"
+    },
+    {
+      "literal": "VVF1",
+      "meaning": "英字・記号",
+      "reading": "ブイブイエフ1"
+    },
+    {
+      "literal": "・",
+      "meaning": "記号の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    },
+    {
+      "id": "choice-figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null,
+      "choice_label": "イ",
+      "imageUrl": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-i.png"
+    },
+    {
+      "id": "choice-figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null,
+      "choice_label": "ロ",
+      "imageUrl": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ro.png"
+    },
+    {
+      "id": "choice-figure-3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null,
+      "choice_label": "ハ",
+      "imageUrl": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ha.png"
+    },
+    {
+      "id": "choice-figure-4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null,
+      "choice_label": "ニ",
+      "imageUrl": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ni.png"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denko2/2025-first/wiring-main.png"
+  ],
+  "choiceImageUrls": {
+    "イ": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-i.png",
+    "ロ": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ro.png",
+    "ハ": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ha.png",
+    "ニ": "https://www.kakomon-ai.jp/images/denko2/2025-first/q42-ni.png"
+  },
+  "evidence": [
+    {
+      "claim": "設問を判断するための公式資料",
+      "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.reason2"
+      ],
+      "kind": "table",
+      "title": "配線図",
+      "rows": [
+        [
+          "ロ",
+          "渡り線2箇所とNが各2本接続で○刻印、灯アの点滅線が3本接続で小刻印となり、図と一致する"
+        ],
+        [
+          "ハ",
+          "4個とも「小」刻印であり○刻印箇所がないため、電線2本接続箇所が存在するボックス内の実際の刻印パターンと一致せず誤り"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と判断の根拠"
+    }
+  ],
+  "display_title": "問42。配線図。"
+}
