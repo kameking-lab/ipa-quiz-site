@@ -1,0 +1,312 @@
+{
+  "question_id": "shinryo-hoshasengishi-2022-annual-am-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "MRI のSN 比が高くなるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "TR を短くする。"
+      },
+      {
+        "label_official": "2",
+        "text": "加算回数を増やす。"
+      },
+      {
+        "label_official": "3",
+        "text": "スライス厚を薄くする。"
+      },
+      {
+        "label_official": "4",
+        "text": "受信バンド幅を広くする。"
+      },
+      {
+        "label_official": "5",
+        "text": "位相エンコード数を増やす。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "MRI のSN 比が高くなるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。MRI のSN 比が高くなるの。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムアールアイのエスエヌ比が高くなるのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ティーアールを短くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加算回数を増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スライス厚を薄くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。受信バンド幅を広くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。位相エンコード数を増やす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムアールアイのエスエヌ比が高くなるのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、加算回数を増やすです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「加算回数を増やす」という内容でした。信号を繰り返して加算・平均することでランダムノイズが相対的に減り、エスエヌ比が高くなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ティーアールを短くする」という内容でした。ティーアールを短くすると縦磁化の回復が不十分になりやすく、エスエヌ比を高める条件ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「スライス厚を薄くする」という内容でした。スライスを薄くすると信号に寄与する体積が減り、エスエヌ比は低下する方向となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「受信バンド幅を広くする」という内容でした。受信バンド幅を広げると受け入れるノイズが増え、エスエヌ比は低下する方向となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「位相エンコード数を増やす」という内容でした。ほかの条件が同じなら位相方向の細分化で画素が小さくなり、エスエヌ比を高める条件とはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加算回数を増やすと、同じ信号を繰り返して平均することでランダムノイズの影響を減らし、エスエヌ比を改善できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "TR を短くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "加算回数を増やす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "スライス厚を薄くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "受信バンド幅を広くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "位相エンコード数を増やす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.10",
+        "q24.11",
+        "q24.12",
+        "q24.13",
+        "q24.14"
+      ],
+      "kind": "compare",
+      "title": "MRI のSN 比が高くなるの",
+      "rows": [
+        [
+          "2番",
+          "信号を繰り返して加算・平均することでランダムノイズが相対的に減り、エスエヌ比が高くなる"
+        ],
+        [
+          "1番",
+          "ティーアールを短くすると縦磁化の回復が不十分になりやすく、エスエヌ比を高める条件ではない"
+        ],
+        [
+          "3番",
+          "スライスを薄くすると信号に寄与する体積が減り、エスエヌ比は低下する方向となる"
+        ],
+        [
+          "4番",
+          "受信バンド幅を広げると受け入れるノイズが増え、エスエヌ比は低下する方向となる"
+        ],
+        [
+          "5番",
+          "ほかの条件が同じなら位相方向の細分化で画素が小さくなり、エスエヌ比を高める条件とはならない"
+        ]
+      ],
+      "active": {
+        "q24.10": 0,
+        "q24.11": 1,
+        "q24.12": 2,
+        "q24.13": 3,
+        "q24.14": 4
+      }
+    }
+  ]
+}
