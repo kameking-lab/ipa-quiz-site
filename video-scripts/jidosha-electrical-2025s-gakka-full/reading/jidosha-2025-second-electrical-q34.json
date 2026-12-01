@@ -1,0 +1,216 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "エアコンディショナの冷凍サイクルに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コンプレッサで約1.7MPaに圧縮された冷媒は、約80℃の高温の気体の状態となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "コンデンサで冷却された冷媒は、液体と気体の混合状態であるので、これをレシーバに送り、気液分離する。"
+      },
+      {
+        "label_official": "3",
+        "text": "エキスパンションバルブは、レシーバを通ってきた低温・高圧の液冷媒を急激に膨張させて、高温・低圧の霧状の冷媒にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "感熱筒はパイプに密着されており、パイプの温度によりエキスパンションバルブの絞りを自動的に調整している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エアコンの冷凍サイクルについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問34。エアコンの冷凍サイクル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エアコンディショナの冷凍サイクルに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。コンプレッサで約1.7メガパスカルに圧縮された冷媒は、約80度の高温の気体の状態となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コンデンサで冷却された冷媒は、液体と気体の混合状態であるので、これをレシーバに送り、気液分離する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エキスパンションバルブは、レシーバを通ってきた低温、高圧の液冷媒を急激に膨張させて、高温、低圧の霧状の冷媒にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。感熱筒はパイプに密着されており、パイプの温度によりエキスパンションバルブの絞りを自動的に調整している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エアコンの冷凍サイクルについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。エキスパンションバルブは、レシーバを通ってきた低温、高圧の液冷媒を急激に膨張させて、高温、低圧の霧状の冷媒にするという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "膨張で圧力と温度は下がる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、圧縮後の冷媒は高温高圧ガスとなる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、凝縮後にレシーバで気液分離する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、感熱筒は出口側温度を検知し絞りを調整する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エアコンの冷凍サイクルの条件と用語の対応を確認しましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "コンプレッサで約1.7MPaに圧縮された冷媒は、約80℃の高温の気体の状態となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "コンデンサで冷却された冷媒は、液体と気体の混合状態であるので、これをレシーバに送り、気液分離する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "エキスパンションバルブは、レシーバを通ってきた低温・高圧の液冷媒を急激に膨張させて、高温・低圧の霧状の冷媒にする。",
+      "error_span": "エキスパンションバルブは、レシーバを通ってきた低温・高圧の液冷媒を急激に膨張させて、高温・低圧の霧状の冷媒にする。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "感熱筒はパイプに密着されており、パイプの温度によりエキスパンションバルブの絞りを自動的に調整している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

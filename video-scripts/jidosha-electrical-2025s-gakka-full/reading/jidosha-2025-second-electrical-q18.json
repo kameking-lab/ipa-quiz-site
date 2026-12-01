@@ -1,0 +1,197 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "電子式点火時期制御に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エンジン始動時は、エンジン回転速度の変化が大きいため、点火時期は固定進角度に固定されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "フューエルカット復帰時は、点火時期を遅角してショックを軽減している。"
+      },
+      {
+        "label_official": "3",
+        "text": "エンジンの冷却水温が低い時は、点火時期を遅角して運転性を向上させている。"
+      },
+      {
+        "label_official": "4",
+        "text": "走行中にノッキングが発生したときは、点火時期を遅角する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "電子式点火時期制御について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問18。電子式点火時期制御。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子式点火時期制御に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エンジン始動時は、エンジン回転速度の変化が大きいため、点火時期は固定進角度に固定されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フューエルカット復帰時は、点火時期を遅角してショックを軽減している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エンジンの冷却水温が低い時は、点火時期を遅角して運転性を向上させている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。走行中にノッキングが発生したときは、点火時期を遅角する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子式点火時期制御について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。エンジンの冷却水温が低い時は、点火時期を遅角して運転性を向上させているです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "冷却水温が低いときの運転性補正は進角する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、始動時は回転変動が大きく、所定の固定進角を用いる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、燃料カット復帰時のトルク変動を遅角で和らげる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ノッキング時は遅角して異常燃焼を抑える。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "冷却水温が低いときの運転性補正は進角する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "エンジン始動時は、エンジン回転速度の変化が大きいため、点火時期は固定進角度に固定されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "フューエルカット復帰時は、点火時期を遅角してショックを軽減している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "エンジンの冷却水温が低い時は、点火時期を遅角して運転性を向上させている。",
+      "error_span": "エンジンの冷却水温が低い時は、点火時期を遅角して運転性を向上させている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "走行中にノッキングが発生したときは、点火時期を遅角する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ]
+}

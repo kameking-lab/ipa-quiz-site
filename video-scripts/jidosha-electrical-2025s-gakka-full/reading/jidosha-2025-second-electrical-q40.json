@@ -1,0 +1,228 @@
+{
+  "question_id": "jidosha-2025-second-electrical-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_el.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、最高速度が100km/hの四輪の小型自動車の昼間走行灯の基準として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "昼間走行灯の光度は、1,440cd以下であること。"
+      },
+      {
+        "label_official": "2",
+        "text": "昼間走行灯の数は、2個又は4個であること。"
+      },
+      {
+        "label_official": "3",
+        "text": "昼間走行灯の灯光の色は、白色であること。"
+      },
+      {
+        "label_official": "4",
+        "text": "昼間走行灯は、点滅するものでないこと。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示の昼間走行灯の適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問40。昼間走行灯の基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、最高速度が100キロメートル毎時の四輪の小型自動車の昼間走行灯の基準として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。昼間走行灯の光度は、1440カンデラ以下であること。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。昼間走行灯の数は、2個又は4個であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。昼間走行灯の灯光の色は、白色であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。昼間走行灯は、点滅するものでないこと。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準及び道路運送車両の保安基準の細目を定める告示の昼間走行灯の適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、2番。昼間走行灯の数は、2個又は4個であることという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "四輪小型自動車の昼間走行灯を4個とする基準ではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、光度上限は1、440カンデラである。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、灯光の色は白色とする。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、点滅しない灯火とする。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "四輪小型自動車の昼間走行灯を4個とする基準ではない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "昼間走行灯の光度は、1,440cd以下であること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "昼間走行灯の数は、2個又は4個であること。",
+      "error_span": "昼間走行灯の数は、2個又は4個であること。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "昼間走行灯の灯光の色は、白色であること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "昼間走行灯は、点滅するものでないこと。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "昼間走行灯の基準の解説に関係する規定・資料",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "cd",
+      "meaning": "単位",
+      "reading": "カンデラ"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字・変数",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "km",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    }
+  ]
+}
