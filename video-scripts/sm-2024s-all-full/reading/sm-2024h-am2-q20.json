@@ -1,0 +1,268 @@
+{
+  "question_id": "sm-2024h-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(最終成果物に含まれる誤りの件数) ÷ (最終成果物の量)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(修正時間の合計)÷(修正件数)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(変更が必要となるソースコードの行数) ÷ (移植するソースコードの行数)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(利用者からの改良要求件数)÷(出荷後の経過月数)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ITサービスマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。かっこ、最終成果物に含まれる誤りの件数、かっことじ  割る  かっこ、最終成果物の量、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。かっこ、修正時間の合計、かっことじ 割る かっこ、修正件数、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。かっこ、変更が必要となるソースコードの行数、かっことじ  割る  かっこ、移植するソースコードの行数、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。かっこ、利用者からの改良要求件数、かっことじ 割る かっこ、出荷後の経過月数、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質の定量的評価の指標のうち、ソフトウェアの保守性の評価指標になるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ。「かっこ、修正時間の合計、かっことじ 割る かっこ、修正件数、かっことじ」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「かっこ、修正時間の合計、かっことじ 割る かっこ、修正件数、かっことじ」という内容でした。正しいです。修正時間の合計を修正件数で割ると一件当たりの平均修正時間となり、不具合を修正しやすいかという保守性を評価できます。保守性は不具合の修正や変更がどれだけ容易かを示します。欠陥の密度や別環境への移しやすさと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「かっこ、最終成果物に含まれる誤りの件数、かっことじ  割る  かっこ、最終成果物の量、かっことじ」という内容でした。誤りです。成果物の量当たりの誤り件数は欠陥密度であり、不具合を直すためにどれほどの手間や時間が必要かを直接表しません。保守性は不具合の修正や変更がどれだけ容易かを示します。欠陥の密度や別環境への移しやすさと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「かっこ、変更が必要となるソースコードの行数、かっことじ  割る  かっこ、移植するソースコードの行数、かっことじ」という内容でした。誤りです。移植に伴い変更するコードの割合は別の環境への移しやすさを評価する指標であり、ここでは移植性の側面に対応します。保守性は不具合の修正や変更がどれだけ容易かを示します。欠陥の密度や別環境への移しやすさと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「かっこ、利用者からの改良要求件数、かっことじ 割る かっこ、出荷後の経過月数、かっことじ」という内容でした。誤りです。月当たりの改良要求数は利用者からの要望の発生状況であり、要求に応じた修正をどれほど容易に行えるかを直接測りません。保守性は不具合の修正や変更がどれだけ容易かを示します。欠陥の密度や別環境への移しやすさと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "欠陥の密度や別環境への移しやすさと区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(最終成果物に含まれる誤りの件数) ÷ (最終成果物の量)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(修正時間の合計)÷(修正件数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(変更が必要となるソースコードの行数) ÷ (移植するソースコードの行数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(利用者からの改良要求件数)÷(出荷後の経過月数)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.10",
+        "q20.11",
+        "q20.12"
+      ],
+      "kind": "compare",
+      "title": "ITサービスマネジメント",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "成果物の量当たりの誤り件数は欠陥密度であり、不具合を直すためにどれほどの手間や時間が必要かを直接表しません"
+        ],
+        [
+          "ウ",
+          "移植に伴い変更するコードの割合は別の環境への移しやすさを評価する指標であり、ここでは移植性の側面に対応します"
+        ],
+        [
+          "エ",
+          "月当たりの改良要求数は利用者からの要望の発生状況であり、要求に応じた修正をどれほど容易に行えるかを直接測りません"
+        ]
+      ],
+      "active": {
+        "q20.09": 0,
+        "q20.10": 1,
+        "q20.11": 2,
+        "q20.12": 3
+      }
+    }
+  ]
+}
