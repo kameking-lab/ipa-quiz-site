@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。バリュー、イコール、31です。",
+      "say": "正解は3番。バリュー、イコール、三十一と表示されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "変数は5から始まり、プラスイコールで26を加えて31になります。その数値を、バリュー、イコール、という文字列の後ろに付けて、指定された要素に表示します。",
+      "say": "3番は、計算結果の31を、文字列のあとにつないだ表示です。条件は、最初の値が5で、それに26を足すことです。まず足し算を行って31にします。その数字を、バリュー、イコール、の後につないで、指定した場所の文字にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "変数valは評価されるため、名前そのものは表示されません。",
+      "say": "1番は変数の名前をそのまま表示しました。プログラムは名前が指す値を取り出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "加算は式として実行され、5足す26という文字列にはなりません。",
+      "say": "2番は足し算を文字で表示しました。実際には、文字を作る前に計算が終わっています。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "outputは要素のidであり、表示文字列には加わりません。",
+      "say": "4番は先頭にアウトプットを付けました。この名前は表示場所を選ぶ目印で、出す文字列には入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "数値への加算を終えてから、結果を文字列に連結しています。",
+      "say": "数の足し算をしてから、その結果を表示する文字列につなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "value = val",
       "error_span": "value = val",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "value = 5+26",
       "error_span": "value = 5+26",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "output value = 31",
       "error_span": "output value = 31",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -243,6 +243,35 @@
       "literal": "+",
       "meaning": "演算子",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "値を更新して表示する",
+      "rows": [
+        [
+          "数値を更新",
+          "5 ＋ 26 ＝ 31"
+        ],
+        [
+          "画面に表示",
+          "value = 31"
+        ]
+      ],
+      "caption": "場所を示すIDは表示文字列に含めない",
+      "pinned_numbers": [
+        [
+          "最初の値",
+          "5"
+        ],
+        [
+          "加える値",
+          "26"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

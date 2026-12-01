@@ -138,7 +138,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ウェアでプライスが500以下、オーダー バイでプライスをデスク、つまり降順にする文という選択肢です。",
+      "say": "正解は1番。価格が500以下の行を選び、価格の高い順に並べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ウェアは価格が500以下の行だけを残します。オーダー バイ、プライス、デスクで価格の降順になるので、ぶどう、りんご、みかんの順です。",
+      "say": "1番は、商品名の列を選び、ウェアで価格が500以下という条件を付け、デスクで大きい順にします。表では、480のぶどう、150のりんご、90のみかんがこの順で残ります。1200のメロンは条件から外れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー エスシーでは価格の低い順になり、指定と逆です。",
+      "say": "2番は選ぶ価格の範囲は合いますが、エーエスシーは小さい値から並べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "大なりイコールでは500以上の商品を選び、条件が逆です。",
+      "say": "3番は、五百以上の条件になり、値段の高い側の品が残ります。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "個々の行を抽出する条件にはダブリュー エイチイー アールイーを使います。エイチエー ブイアイエヌジーは集約後の条件のために使います。",
+      "say": "4番は、個々の商品を先に絞る場所にハビングを置きます。ハビングは集計したグループに条件を付ける句です。この設問で商品の行を選ぶのはウェアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "行の抽出にはウェア、価格の高い順の並べ替えにはオーダー バイとデスクを使います。",
+      "say": "ウェアで条件に合う行を選び、オーダーバイで並べる向きを決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "SELECT name FROM product WHERE price <= 500 ORDER BY price DESC;",
+      "judgement_span": "WHERE price <= 500 ORDER BY price DESC",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -212,7 +212,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "SELECT name FROM product WHERE price <= 500 ORDER BY price ASC;",
+      "judgement_span": "ORDER BY price ASC",
       "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-11"
@@ -220,7 +220,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "SELECT name FROM product WHERE price >= 500 ORDER BY price DESC;",
+      "judgement_span": "WHERE price >= 500",
       "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-12"
@@ -228,7 +228,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "SELECT name FROM product HAVING price <= 500 ORDER BY price DESC;",
+      "judgement_span": "HAVING price",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -297,6 +297,28 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "価格500以下の商品を降順で選ぶ",
+      "rows": [
+        [
+          "SELECT",
+          "商品名を表示"
+        ],
+        [
+          "WHERE",
+          "価格が500以下の行"
+        ],
+        [
+          "ORDER BY DESC",
+          "ぶどう → りんご → みかん"
+        ]
+      ],
+      "caption": "条件で絞ってから価格で並べる"
     }
   ]
 }

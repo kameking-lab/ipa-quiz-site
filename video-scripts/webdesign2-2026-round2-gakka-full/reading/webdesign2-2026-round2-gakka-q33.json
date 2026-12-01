@@ -121,7 +121,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シャープ、イー、イー、7、8、0、0です。",
+      "say": "正解は3番。シャープ、イーイー、七八、ゼロゼロがオレンジ色に近い指定です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "6桁の色指定は先頭から2桁ずつ、赤、緑、青の量を示します。イー イーは強い赤、7 8は緑を混ぜ、末尾のゼロゼロは青を含まないことを示します。",
+      "say": "3番は、赤が強く、緑がほどよく混ざり、青がゼロです。色番号は二文字ずつ、赤、緑、青の強さを示します。赤が強いところに緑を混ぜると、オレンジ色に近づきます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "赤と青の成分が中心で、紫系の色です。",
+      "say": "1番は、中央のゼロゼロで緑がなく、終わりのエフエフで青が強いため、紫系です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "緑の成分が強く、緑系の色です。",
+      "say": "2番は、中央のエフエフで緑が強く、緑色に見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "赤、緑、青が同じ値なので、無彩色の明るい灰色です。",
+      "say": "4番は、赤、緑、青が同じ強さです。同じ割合で混ざると、色味のない灰色になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "赤の成分が大きく、緑もあり、青がない組合せがオレンジに近くなります。",
+      "say": "六桁の色番号は、二桁ずつ赤、緑、青に分けて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "#cccccc",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -225,6 +225,37 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "6桁の色番号の成分",
+      "rows": [
+        [
+          "#ee7800",
+          "赤が強く緑を含む・オレンジ"
+        ],
+        [
+          "#6600ff",
+          "青が強く赤を含む・紫系"
+        ],
+        [
+          "#00ff66",
+          "緑が強い"
+        ],
+        [
+          "#cccccc",
+          "3色が同じ・灰色"
+        ]
+      ],
+      "caption": "左から赤・緑・青の順"
     }
   ]
 }

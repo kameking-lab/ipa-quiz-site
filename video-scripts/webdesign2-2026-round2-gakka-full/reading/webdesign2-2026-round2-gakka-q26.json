@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。横にあるテキストです。",
+      "say": "正解は4番。画像の横のテキストで伝えている内容は、代替テキストで繰り返しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "周囲のテキストに同じ内容があれば、代替テキストで重複して伝えないようにします。",
+      "say": "4番は、画像のすぐそばの文章で、同じ情報がもう伝わっている場合です。読み上げでは、画像の代わりの文字と周囲の文章が順に読まれます。同じ内容の繰り返しを避け、足りない情報を補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "title属性だけとの重複を禁じる説明ではありません。",
+      "say": "1番は、タイトル属性だけとの重なりを指しました。問題が聞くのは、そばの文章で既に提供されている内容です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "この空欄は画像内の文字を指すものではありません。",
+      "say": "2番は、画像の中の文字の話になります。ここでは、画像とは別に置かれた文章に注目しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直前の画像に限った規則ではありません。",
+      "say": "3番は、直前の画像に限る話です。問われるのは、画像に隣接する文章との重なりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "周囲のテキストに同じ内容があれば、代替テキストで重複して伝えないようにします。",
+      "say": "代替テキストを書く前に、周囲の文章だけで既に伝わる情報を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "title 属性",
       "error_span": "title 属性",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "テキスト画像",
       "error_span": "テキスト画像",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "直前のimg 要素",
       "error_span": "直前のimg 要素",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -211,6 +211,24 @@
     {
       "claim": "周囲のテキストに同じ内容があれば、代替テキストで重複して伝えないようにします",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "画像と周囲の文章の役割",
+      "rows": [
+        [
+          "周囲の文章にある内容",
+          "繰り返さない"
+        ],
+        [
+          "画像で初めて伝わる内容",
+          "必要に応じて補う"
+        ]
+      ],
+      "caption": "同じ情報を何度も読まない工夫"
     }
   ]
 }

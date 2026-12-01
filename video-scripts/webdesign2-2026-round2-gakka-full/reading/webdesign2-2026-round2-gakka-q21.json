@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アドイベントリスナーです。",
+      "say": "正解は2番。アドイベントリスナーで、ボタンがクリックされたときの処理を登録します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "addEventListenerはイベント名と処理を受け取り、click時の処理を登録します。",
+      "say": "2番は、クリックという出来事に、文字を表示する処理を結び付ける命令です。実行する内容を登録しておくと、ブラウザがクリックを検知したときに、その内容を動かします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "attachEventは現在の標準ディー オー エムの登録方法ではありません。",
+      "say": "1番のアタッチイベントは、現行の標準の登録方法ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "addEventという標準の要素メソッドではありません。",
+      "say": "3番のアドイベントは、標準の要素に用意されている登録の名前ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "setEventHandlerという標準の要素メソッドではありません。",
+      "say": "4番のセットイベントハンドラーは処理を登録しそうな名前ですが、このとき呼び出す標準の方法はアドイベントリスナーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "イベントを登録するときは、イベント名と呼び出したい関数を渡します。",
+      "say": "操作に反応させるには、何が起きたときに何をするかをアドイベントリスナーに渡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "setEventHandler",
       "error_span": "setEventHandler",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -240,6 +240,28 @@
       "literal": "DOM",
       "meaning": "英字または略称",
       "reading": "ディー オー エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "ボタンを押すと文字が出るまで",
+      "rows": [
+        [
+          "登録",
+          "addEventListenerでclick時の処理を登録"
+        ],
+        [
+          "操作",
+          "利用者がボタンを押す"
+        ],
+        [
+          "結果",
+          "登録した処理が文字を表示"
+        ]
+      ],
+      "caption": "出来事と処理を先に結び付ける"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。修正パッチが提供されたら、速やかにアップデートを適用するという選択肢です。",
+      "say": "正解は2番。シーエムエスの修正が提供されたら、速やかに更新を適用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "修正パッチを適用して脆弱性を解消することが基本です。",
+      "say": "2番は、ウェブサイトを管理するシーエムエスに見つかった弱点を、提供された修正で直す方法です。修正を適用するまで、その弱点は残ります。運用への影響を確認し、速やかに修正版へ更新します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "既知の脆弱性を長期間残すと攻撃される危険が続きます。",
+      "say": "1番は、修正せず何か月か待つ話でした。その間は直せる弱点が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "外見が変わらなくても、内部に攻撃可能な欠陥が残る場合があります。",
+      "say": "3番は、画面の見た目で修正が要るかを決めます。内部の不具合は外見だけでは分かりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "閉鎖だけを恒常的な対策とせず、修正を適用して安全に運用します。",
+      "say": "4番は、外から使えないようにする話でした。修正がある場合は、弱点そのものを解消する更新が基本です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "修正パッチを適用して脆弱性を解消することが基本です。",
+      "say": "見た目の変化で判断せず、公開されている修正情報を確かめて更新します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,33 +176,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "脆弱性情報が公開されてから、検証のために、数ヶ月様子を見る。",
-      "error_span": "脆弱性情報が公開されてから、検証のために、数ヶ月様子を見る。",
-      "reason_mode": "brief",
+      "judgement_span": "数ヶ月様子を見る",
+      "error_span": "数ヶ月様子を見る",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "修正パッチが提供されたら、速やかにアップデートを適用する。",
+      "judgement_span": "速やかにアップデートを適用",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "サイトの見た目に変化がなければ、対応する必要はない。",
-      "error_span": "サイトの見た目に変化がなければ、対応する必要はない。",
-      "reason_mode": "brief",
+      "judgement_span": "サイトの見た目に変化がなければ",
+      "error_span": "サイトの見た目に変化がなければ",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "外部からのアクセスを全て遮断し、サイトを閉鎖する。",
-      "error_span": "外部からのアクセスを全て遮断し、サイトを閉鎖する。",
-      "reason_mode": "brief",
+      "judgement_span": "サイトを閉鎖する",
+      "error_span": "サイトを閉鎖する",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,24 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "CMSに既知の脆弱性が見つかったとき",
+      "rows": [
+        [
+          "確認",
+          "対象の製品・版と修正情報"
+        ],
+        [
+          "対応",
+          "提供された修正を速やかに適用"
+        ]
+      ],
+      "caption": "見た目では判断できない内部の弱点"
     }
   ]
 }

@@ -96,7 +96,7 @@
       "id": "reveal-07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。間違っているです。",
+      "say": "正解は2番。オルト属性は、画像が伝えている内容の代わりになるテキストです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "reason-08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "altは画像の代わりとなる内容を示します。",
+      "say": "記述は、オルト属性に画像の説明を添えるキャプションを書くという話でした。オルトは、画像を見られない人が、代わりに内容を理解できるようにします。キャプションは画像と一緒に表示する説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "id": "summary-09",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "画像と併せて表示する補足説明であるキャプションとは用途が異なります。",
+      "say": "代替テキストは画像の役割を言葉にし、キャプションは画像に説明を添えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,9 +136,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "正しいものは1、間違っているものは2を選びなさい。\n\nimg 要素のalt 属性には、その画像のキャプションとしてふさわしい内容のテキストを指定すべきである。",
-      "error_span": "正しいものは1、間違っているものは2を選びなさい。\n\nimg 要素のalt 属性には、その画像のキャプションとしてふさわしい内容のテキストを指定すべきである。",
-      "reason_mode": "brief",
+      "judgement_span": "画像のキャプションとして",
+      "error_span": "画像のキャプションとして",
+      "reason_mode": "detailed",
       "covered_by": "reason-08"
     }
   ],
@@ -146,6 +146,24 @@
     {
       "claim": "altは画像の代わりとなる内容を示します",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-08",
+      "kind": "compare",
+      "title": "画像の代替テキストとキャプション",
+      "rows": [
+        [
+          "alt属性",
+          "画像の代わりに内容を伝える"
+        ],
+        [
+          "キャプション",
+          "画像と一緒に載せる説明"
+        ]
+      ],
+      "caption": "どのように情報を伝えるか"
     }
   ]
 }

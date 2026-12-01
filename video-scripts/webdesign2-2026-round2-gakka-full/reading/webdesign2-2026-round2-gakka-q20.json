@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。パスワードの複雑性要件を緩和するという選択肢です。",
+      "say": "正解は3番。パスワードの複雑性要件を緩めることは、総当たり攻撃への対策として不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "複雑性の要件を緩めると、推測しやすいパスワードが使われやすくなります。",
+      "say": "3番は、パスワードに求める条件を緩める話でした。総当たり攻撃は、候補を何度も試して合うものを見つけようとします。推測しやすいパスワードを防ぐことと、何度でも試せる状態を防ぐことが対策につながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自動化された大量試行を難しくするための対策です。",
+      "say": "1番は、キャプチャという確認を使い、自動で大量に入力されるのを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一定回数の失敗後にロックすることで、試行を続けにくくします。",
+      "say": "2番は、何度も失敗するとアカウントを止め、続けて試せる回数を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "短時間の大量試行を制限する対策です。",
+      "say": "4番は、受け付ける回数を絞り、短時間に何度も試されることを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "複雑性の要件を緩めると、推測しやすいパスワードが使われやすくなります。",
+      "say": "ログインの防御では、推測されにくさと、繰り返し試されにくさの両方を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "CAPTCHA の導入をする。",
+      "judgement_span": "CAPTCHA の導入",
       "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-10"
@@ -184,7 +184,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "複数回のログイン失敗でアカウントをロックする。",
+      "judgement_span": "アカウントをロック",
       "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-11"
@@ -192,15 +192,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "パスワードの複雑性要件を緩和する。",
-      "error_span": "パスワードの複雑性要件を緩和する。",
-      "reason_mode": "brief",
+      "judgement_span": "パスワードの複雑性要件を緩和",
+      "error_span": "パスワードの複雑性要件を緩和",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ログイン試行回数に制限を設ける。",
+      "judgement_span": "試行回数に制限",
       "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-12"
@@ -221,6 +221,33 @@
       "literal": "CAPTCHA",
       "meaning": "英字または略称",
       "reading": "シー エー ピー ティー シー エイチ エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "総当たり攻撃への防御",
+      "rows": [
+        [
+          "パスワード",
+          "推測しやすいものを避ける"
+        ],
+        [
+          "CAPTCHA",
+          "自動入力を抑える"
+        ],
+        [
+          "ロック・回数制限",
+          "連続試行を抑える"
+        ]
+      ],
+      "caption": "推測と繰り返し試行を抑える"
     }
   ]
 }

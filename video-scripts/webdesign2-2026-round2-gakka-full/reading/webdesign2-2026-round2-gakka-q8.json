@@ -96,7 +96,7 @@
       "id": "reveal-07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。送るメッセージを暗号化するときは、受信者の公開鍵を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "reason-08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "受信者の公開鍵で暗号化すると、その受信者の秘密鍵で復号できます。",
+      "say": "記述は、どちらの人のどの鍵を使うかを問うものでした。公開鍵と秘密鍵は、対になっています。受信者の公開鍵で読めない形にしたデータを、受信者が手元の秘密鍵で読める形に戻します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "id": "summary-09",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "送信者の秘密鍵を用いる署名の用途とは区別します。",
+      "say": "相手だけが読めるように送るときは、相手の公開鍵で暗号化します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,9 +128,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "正しいものは1、間違っているものは2を選びなさい。\n\n公開鍵暗号方式において、送信者がメッセージを暗号化するために使用するのは、受信者の「公開鍵」である。",
+      "judgement_span": "受信者の「公開鍵」",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-08"
     },
     {
@@ -152,6 +152,24 @@
       "literal": "」",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-08",
+      "kind": "steps",
+      "title": "公開鍵暗号でメッセージを送る",
+      "rows": [
+        [
+          "送信者",
+          "受信者の公開鍵で暗号化"
+        ],
+        [
+          "受信者",
+          "自分の秘密鍵で復号"
+        ]
+      ],
+      "caption": "受信者の鍵の組を使う"
     }
   ]
 }

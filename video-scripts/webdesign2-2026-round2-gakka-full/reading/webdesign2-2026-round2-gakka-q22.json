@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。他に適切な要素がない場合に最後の手段として使うことが推奨されているという選択肢です。",
+      "say": "正解は4番。合う意味をもつ要素が見当たらないときに、ディブを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "意味を持つ適切な要素がないときに、汎用のまとまりとしてdivを使います。",
+      "say": "4番は、ほかにふさわしい要素がないときの、汎用のまとまりを作る話でした。ディブ自体には、見出しや段落といった特定の意味がありません。意味が合う要素があれば、そちらを選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "divはフローコンテンツであり、フレージングコンテンツではありません。",
+      "say": "1番は、ディブを文中の要素の仲間としました。ディブは、文や画像などをまとめるフローコンテンツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "dl内でdtとddのグループを包むdivなど、仕様上認められる使い方があります。",
+      "say": "2番は、用語と説明のリスト内には置けないとしました。仕様では、用語と説明の組を包む使い方が認められています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "divの終了タグは省略できません。",
+      "say": "3番は、終わりを示すタグを書かなくてもよいとしました。ディブで作ったまとまりは、終わりのタグで閉じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "意味を持つ適切な要素がないときに、汎用のまとまりとしてdivを使います。",
+      "say": "意味が合う専用の要素を先に探し、必要なときに汎用のディブを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,33 +176,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "フレージングコンテンツである。",
-      "error_span": "フレージングコンテンツである。",
+      "judgement_span": "フレージングコンテンツ",
+      "error_span": "フレージングコンテンツ",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "dl 要素の内部には配置できない。",
-      "error_span": "dl 要素の内部には配置できない。",
+      "judgement_span": "dl 要素の内部には配置できない",
+      "error_span": "dl 要素の内部には配置できない",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "状況によっては終了タグを省略できる。",
-      "error_span": "状況によっては終了タグを省略できる。",
-      "reason_mode": "brief",
+      "judgement_span": "終了タグを省略できる",
+      "error_span": "終了タグを省略できる",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "他に適切な要素がない場合に最後の手段として使うことが推奨されている。",
+      "judgement_span": "最後の手段として使う",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -211,5 +211,6 @@
       "claim": "意味を持つ適切な要素がないときに、汎用のまとまりとしてdivを使います",
       "source": "https://html.spec.whatwg.org/multipage/"
     }
-  ]
+  ],
+  "visuals": []
 }

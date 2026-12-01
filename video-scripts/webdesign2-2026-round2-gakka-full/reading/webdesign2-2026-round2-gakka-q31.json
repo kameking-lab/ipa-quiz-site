@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。作品のタイトルです。",
+      "say": "正解は4番。サイト要素は、作品の題名を表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "citeは作品のタイトルを表します。",
+      "say": "4番は、本や論文などの作品についた名前を示すという説明です。サイト要素を使うと、文中でその部分が作品のタイトルだと分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "引用文そのものはqやblockquoteなどで示します。",
+      "say": "1番は、よその文章をそのまま引いた文です。その形にはキューやブロッククオートを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般的な言及すべてを表す要素ではありません。",
+      "say": "2番は、何かに触れただけでも使うという話でした。サイト要素が表すのは作品の題名です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "制作者の人名だけを表すための要素ではありません。",
+      "say": "3番は、人の名前を単独で示す話でした。作者の名前と、作品につけた題名は別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "citeは作品のタイトルを表します。",
+      "say": "引用元を紹介する文章では、作者名、作品名、引用した文章をそれぞれ識別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "引用文",
       "error_span": "引用文",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "言及や紹介",
       "error_span": "言及や紹介",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "制作者の名前",
       "error_span": "制作者の名前",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "作品のタイトル",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -210,6 +210,27 @@
     {
       "claim": "citeは作品のタイトルを表します",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "引用まわりのHTML要素",
+      "rows": [
+        [
+          "cite",
+          "作品の題名"
+        ],
+        [
+          "q・blockquote",
+          "引用した文"
+        ]
+      ],
+      "caption": "作品の題名と引用文を分ける"
     }
   ]
 }

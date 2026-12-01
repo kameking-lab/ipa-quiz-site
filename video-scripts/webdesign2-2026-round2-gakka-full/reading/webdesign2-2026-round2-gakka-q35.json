@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。指定される属性によってはインタラクティブコンテンツになるという選択肢です。",
+      "say": "正解は4番。画像に指定する属性によっては、利用者が操作できる要素になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "usemapが指定されたimgはインタラクティブコンテンツにも分類されます。",
+      "say": "4番は、アイエムジー要素にも操作できる使い方があるという説明です。ユーズマップという属性を指定すると、画像の中の領域ごとにリンクを設定する画像マップを使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "仕様に限定的な省略条件があり、常に省略不可能という説明ではありません。",
+      "say": "1番は、代替テキストの属性をどんな場合も省略できないとしました。代替テキストはふつう必要ですが、仕様に限られた省略条件があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "srcsetなどを使う場合があるため、srcが必ず不可欠とはいえません。",
+      "say": "2番は、エスアールシーを必ず書くとしました。仕様の条件を満たし、エスアールシーセットなどで画像を指定できる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "widthとheightは画像の寸法を指定する現行の属性です。",
+      "say": "3番は、幅と高さの属性が廃止されたとしました。どちらも画像の寸法を表すために使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "usemapが指定されたimgはインタラクティブコンテンツにも分類されます。",
+      "say": "画像の要素は表示だけでなく、画像内の場所ごとに操作を受け付ける使い方もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,31 +176,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "alt 属性は省略できない。",
-      "error_span": "alt 属性は省略できない。",
+      "judgement_span": "alt 属性は省略できない",
+      "error_span": "alt 属性は省略できない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "src 属性は省略できない。",
-      "error_span": "src 属性は省略できない。",
+      "judgement_span": "src 属性は省略できない",
+      "error_span": "src 属性は省略できない",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "width 属性とheight 属性は廃止された。",
-      "error_span": "width 属性とheight 属性は廃止された。",
-      "reason_mode": "brief",
+      "judgement_span": "width 属性とheight 属性は廃止",
+      "error_span": "width 属性とheight 属性は廃止",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "指定される属性によってはインタラクティブコンテンツになる。",
+      "judgement_span": "インタラクティブコンテンツになる",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -210,6 +210,37 @@
     {
       "claim": "usemapが指定されたimgはインタラクティブコンテンツにも分類されます",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "画像要素で使う属性",
+      "rows": [
+        [
+          "usemap",
+          "領域ごとの操作に関連付ける"
+        ],
+        [
+          "alt",
+          "画像の代替テキスト"
+        ],
+        [
+          "src・srcset",
+          "画像の取得先"
+        ],
+        [
+          "width・height",
+          "画像の寸法"
+        ]
+      ],
+      "caption": "属性ごとに役割がある"
     }
   ]
 }

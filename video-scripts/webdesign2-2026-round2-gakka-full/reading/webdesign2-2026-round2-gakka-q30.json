@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ディスプレイアンダースコアエラーズをオフ、ログアンダースコアエラーズをオンにして、エラーをログファイルに記録するという選択肢です。",
+      "say": "正解は2番。利用者にはエラーの詳細を表示せず、運用者が確認できる記録に残します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "利用者の画面には詳細を表示せず、管理者が調査できるログへ記録します。",
+      "say": "2番は、本番でエラーを画面に出す設定を切り、記録する設定を入れる組み合わせです。ログは、後で何が起きたかを調べるための記録です。画面に内部のファイル名などを出さず、運用側は原因をたどれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内部のパスや処理内容などが外部へ漏れるおそれがあります。",
+      "say": "1番は、詳細を誰にでも見せる話でした。画面から、内部の構造が利用者に伝わるおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記録も止めると障害や攻撃の調査に必要な情報を失います。",
+      "say": "3番は、画面も記録も止める話でした。それでは、運用側が原因を知る手がかりを失います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ログを残さず問い合わせだけに頼ると、把握や調査が遅れます。",
+      "say": "4番は、記録を切り、利用者から連絡が来るのを待つ話でした。運用側が記録を取れば、連絡が来る前にも問題に気付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "利用者の画面には詳細を表示せず、管理者が調査できるログへ記録します。",
+      "say": "公開環境では、見せる情報を絞り、調査に必要な情報は運用者向けに残します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,33 +180,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "display_errors をOn にして、エラーの詳細を利用者の画面に表示する。",
-      "error_span": "display_errors をOn にして、エラーの詳細を利用者の画面に表示する。",
-      "reason_mode": "brief",
+      "judgement_span": "エラーの詳細を利用者の画面に表示",
+      "error_span": "エラーの詳細を利用者の画面に表示",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "display_errors をOff、log_errors をOn にして、エラーをログファイルに記録する。",
+      "judgement_span": "display_errors をOff、log_errors をOn",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "error_reporting(0)を設定して、エラーを表示も記録もしないようにする。",
-      "error_span": "error_reporting(0)を設定して、エラーを表示も記録もしないようにする。",
-      "reason_mode": "brief",
+      "judgement_span": "エラーを表示も記録もしない",
+      "error_span": "エラーを表示も記録もしない",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "log_errors をOff にして、エラーは利用者からの問い合わせによって把握する。",
-      "error_span": "log_errors をOff にして、エラーは利用者からの問い合わせによって把握する。",
-      "reason_mode": "brief",
+      "judgement_span": "利用者からの問い合わせ",
+      "error_span": "利用者からの問い合わせ",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -231,6 +231,24 @@
     {
       "claim": "利用者の画面には詳細を表示せず、管理者が調査できるログへ記録します",
       "source": "https://www.php.net/manual/ja/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "公開環境のエラー設定",
+      "rows": [
+        [
+          "display_errors",
+          "Off"
+        ],
+        [
+          "log_errors",
+          "On"
+        ]
+      ],
+      "caption": "利用者への表示と運用者の記録を区別"
     }
   ]
 }

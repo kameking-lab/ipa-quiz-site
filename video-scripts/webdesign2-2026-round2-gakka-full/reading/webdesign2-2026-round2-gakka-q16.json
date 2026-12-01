@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ドル、アンダースコア、ポスト、角括弧、引用符の中はイーメール、角括弧閉じという選択肢です。",
+      "say": "正解は3番。ピーエイチピーのポストの変数から、イーメールの値を読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "フォームのメソッドはポストです。値は、ピーエイチピーがポストのフォームデータを格納する配列を、イーメールというキーで参照して取得します。",
+      "say": "3番では、入力欄のイーメールという名前で値を取り出します。フォームのメソッドにはポストが指定されています。サーバ側のピーエイチピーでは、ポストで届いたフォームの値を、入力欄の名前で探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ジー イー ティーで送られたクエリの値にアクセスする変数です。",
+      "say": "1番は、ジーイーティーで、通信先のアドレスに付いた照会の値を読む変数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "Cookieで送られた値にアクセスする変数です。",
+      "say": "2番は、ブラウザが保存したクッキーの値を読む変数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "セッションに保存した値を扱う変数です。",
+      "say": "4番は、その利用者とのやり取りのために、サーバのセッションに保存した値を扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "フォームが指定するメソッドと、受け取り側の変数を対応させます。",
+      "say": "送信された入力は、フォームのメソッドと入力欄の名前を確かめて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,6 +246,37 @@
     {
       "claim": "フォームのメソッドはポストです",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "PHPで値を受け取る場所",
+      "rows": [
+        [
+          "POST",
+          "POSTのフォームデータ"
+        ],
+        [
+          "GET",
+          "URLのクエリ"
+        ],
+        [
+          "COOKIE",
+          "クッキーの値"
+        ],
+        [
+          "SESSION",
+          "やり取りの間に保存した値"
+        ]
+      ],
+      "caption": "値がどこから届くかを確認"
     }
   ]
 }

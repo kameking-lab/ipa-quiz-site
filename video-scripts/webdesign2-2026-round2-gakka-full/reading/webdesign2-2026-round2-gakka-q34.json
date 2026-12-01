@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プレースホルダを用いたプリペアドステートメントでエスキュー エル文を組み立てるという選択肢です。",
+      "say": "正解は4番。プリペアドステートメントを使い、問い合わせの命令と入力値を分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プレースホルダを持つプリペアドステートメントを使い、利用者が入力した値を引数として渡します。",
+      "say": "4番は、利用者の入力を、問い合わせの文とは別に値として渡す方法です。プレースホルダは、値を入れる場所を示す印です。先に命令の形を決め、あとから値だけを渡すので、入力が命令に混ざるのを防げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クライアント側の制限は回避でき、エスキュー エルの構造とデータを分離できません。",
+      "say": "1番は、ブラウザの入力欄で文字数を抑えます。それだけでは、サーバやデータベースが入力を値として扱う仕組みになりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "名前を隠すだけでは入力値がエスキュー エルとして解釈される問題は残ります。",
+      "say": "2番は、表の名前を分かりにくくする話でした。名前を変えても、命令と入力が混ざる問題は残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ログに残しても、不正な文字列をエスキュー エルへ連結する危険は解消しません。",
+      "say": "3番は、命令に入力を直接つなげて記録します。記録だけでは、命令と入力を混ぜたまま実行する問題は解決しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "こうすると、構文を表す部分とデータとして扱う部分を分けられます。",
+      "say": "データベースに渡す命令の形を決め、利用者の入力は値として別に渡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,31 +176,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "入力欄に入力できる文字数をJavaScript で制限する。",
-      "error_span": "入力欄に入力できる文字数をJavaScript で制限する。",
+      "judgement_span": "文字数をJavaScript で制限",
+      "error_span": "文字数をJavaScript で制限",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "データベースのテーブル名を推測されにくい名前に変更する。",
-      "error_span": "データベースのテーブル名を推測されにくい名前に変更する。",
-      "reason_mode": "brief",
+      "judgement_span": "推測されにくい名前に変更",
+      "error_span": "推測されにくい名前に変更",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "利用者の入力値をそのままSQL 文に連結し、実行前にログへ記録する。",
-      "error_span": "利用者の入力値をそのままSQL 文に連結し、実行前にログへ記録する。",
-      "reason_mode": "brief",
+      "judgement_span": "そのままSQL 文に連結",
+      "error_span": "そのままSQL 文に連結",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "プレースホルダを用いたプリペアドステートメントでSQL 文を組み立てる。",
+      "judgement_span": "プレースホルダを用いたプリペアドステートメント",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -216,6 +216,24 @@
       "literal": "JavaScript",
       "meaning": "略称または固有名詞",
       "reading": "ジャバスクリプト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "SQLの命令と値を分ける",
+      "rows": [
+        [
+          "準備",
+          "命令の形と値を置く場所を決める"
+        ],
+        [
+          "実行",
+          "利用者入力を値として別に渡す"
+        ]
+      ],
+      "caption": "利用者入力を命令として解釈させない"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。サニタイジング、エスケープ処理です。",
+      "say": "正解は3番。動的に作るエイチティーエムエルには、出力先に合わせたエスケープ処理を行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "出力先の文脈に応じてエスケープし、不正なタグやスクリプトとして解釈されないようにします。",
+      "say": "3番は、入力をページに出すとき、その値がプログラムの命令として動かないようにする対策です。エスケープは、特別な意味を持つ文字を、表示用のデータとして扱える形にする処理です。書き出す場所に合った処理を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "圧縮は通信量を減らす処理で、スクリプトとしての解釈を防ぐ処理ではありません。",
+      "say": "1番の圧縮は、送るデータを小さくする処理です。ブラウザが出力をどう解釈するかは変えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "暗号化だけでは復号後のエイチティー エムエルへの埋め込み時の問題を防げません。",
+      "say": "2番の暗号化は、人に読めないようにする処理です。元に戻した値をページに出す場面では、やはり適切な出力処理が要ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "デジタル署名は真正性等の確認に用い、エイチティー エムエルへの不正な埋め込みを直接防ぎません。",
+      "say": "4番のデジタル署名は、作成した相手や改ざんの有無を調べるために使います。入力を表示用の文字として扱わせる対策は別に必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "出力先の文脈に応じてエスケープし、不正なタグやスクリプトとして解釈されないようにします。",
+      "say": "利用者の入力が表示用の文字として扱われるように、出力する場所ごとに処理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "データの暗号化",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -232,6 +232,37 @@
     {
       "claim": "出力先の文脈に応じてエスケープし、不正なタグやスクリプトとして解釈されないようにします",
       "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "ページの出力を守る処理",
+      "rows": [
+        [
+          "エスケープ",
+          "入力を表示用の文字として扱う"
+        ],
+        [
+          "圧縮",
+          "データを小さくする"
+        ],
+        [
+          "暗号化",
+          "内容を読めなくする"
+        ],
+        [
+          "署名",
+          "改ざんなどを検出する"
+        ]
+      ],
+      "caption": "各処理の目的を確認"
     }
   ]
 }

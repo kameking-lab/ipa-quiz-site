@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。定期的にバックアップデータからの復元テストを実施するという選択肢です。",
+      "say": "正解は3番。バックアップのデータから実際に復元できるか、定期的に試します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "取得できていても復元できなければ役立たないため、復元の確認を定期的に行います。",
+      "say": "3番は、保存したコピーを使ってサイトの状態を戻せるかを試すことでした。コピーの取得が成功しても、必要なファイルがそろっているとは限りません。定期的に戻してみると、本当に必要になったときに使えるか確かめられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "同じディスクの故障で本体とバックアップを同時に失うおそれがあります。",
+      "say": "1番は、元とコピーを同じ記憶装置に置く話でした。その装置が壊れると、両方を失うことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "自動化で取得漏れを減らせます。手動に限定する必要はありません。",
+      "say": "2番は、毎日手動で行う話でした。決めた間隔で自動化すると、忙しい日でも取得し忘れにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公開後の更新内容を失うので、初回の1回だけでは不十分です。",
+      "say": "4番は、完成したときだけ保存する話でした。その後に更新した内容を戻せないため、更新に応じて取得します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "取得できていても復元できなければ役立たないため、復元の確認を定期的に行います。",
+      "say": "バックアップは、取ることに加え、必要な状態へ戻せることまで確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,23 +178,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "バックアップデータは、常に本番サーバと同じハードディスク内に保存する。",
-      "error_span": "バックアップデータは、常に本番サーバと同じハードディスク内に保存する。",
-      "reason_mode": "brief",
+      "judgement_span": "同じハードディスク",
+      "error_span": "同じハードディスク",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "毎日手動で実行し、自動化は避けるべきである。",
-      "error_span": "毎日手動で実行し、自動化は避けるべきである。",
-      "reason_mode": "brief",
+      "judgement_span": "自動化は避ける",
+      "error_span": "自動化は避ける",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "定期的にバックアップデータからの復元テストを実施する。",
+      "judgement_span": "バックアップデータからの復元テスト",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -202,10 +202,37 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "サイトが完成した直後に1 回だけ取得すれば十分である。",
-      "error_span": "サイトが完成した直後に1 回だけ取得すれば十分である。",
-      "reason_mode": "brief",
+      "judgement_span": "1 回だけ取得",
+      "error_span": "1 回だけ取得",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "バックアップを復旧に使える状態にする",
+      "rows": [
+        [
+          "保存先",
+          "本番とは別の記憶装置など"
+        ],
+        [
+          "取得",
+          "更新に応じ定期的に行う"
+        ],
+        [
+          "確認",
+          "実際に復元を試す"
+        ]
+      ],
+      "caption": "保存と復元の両方を確認"
     }
   ]
 }

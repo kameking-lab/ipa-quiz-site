@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。301、ムーブドパーマネントリーです。",
+      "say": "正解は2番。301は、要求したページなどが恒久的に移動したことを表します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "301は恒久的な移動を表すリダイレクトです。",
+      "say": "2番の301は、ページの移転先が一時的な案内ではなく、新しい場所になったと伝える応答です。ブラウザは案内された新しいアドレスを開けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "200は要求の成功を表します。",
+      "say": "1番の200は、要求が正常に処理されたという応答です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "404はリソースが見つからないという応答です。",
+      "say": "3番の404は、求めたページなどが見つからないという応答です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "503はサービスを一時的に利用できないことを示します。",
+      "say": "4番の503は、サービスが一時的に要求に応えられないという応答です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "301は恒久的な移動を表すリダイレクトです。",
+      "say": "ページが今後も移転先にあることを示すなら、301を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +200,7 @@
       "verdict": "correct",
       "judgement_span": "301 Moved Permanently",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -230,6 +230,37 @@
       "literal": "SEO",
       "meaning": "英字または略称",
       "reading": "エス イー オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "HTTP応答が示す結果",
+      "rows": [
+        [
+          "200",
+          "成功"
+        ],
+        [
+          "301",
+          "恒久的な移動"
+        ],
+        [
+          "404",
+          "見つからない"
+        ],
+        [
+          "503",
+          "一時的にサービスを利用できない"
+        ]
+      ],
+      "caption": "3桁の番号で意味を区別"
     }
   ]
 }
