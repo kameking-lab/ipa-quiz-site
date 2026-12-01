@@ -100,7 +100,7 @@
       "id": "reveal-07",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。正常な運転です。",
+      "say": "正解は2番。過労によってできなくなるおそれがあるのは、正常な運転です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -112,17 +112,27 @@
       "id": "reason-08",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "過労により正常な運転ができないおそれがある状態という規定に対応する。",
+      "say": "2番の正常な運転とは、道路の状況に注意し、必要な判断や操作ができる運転です。過労でそれができなくなるおそれがある状態で運転すると、過労運転の禁止に当たります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番の運転の維持、継続とは、運転を続けられるかという意味です。続けられるとしても、安全に判断や操作ができないおそれがあれば問題です。"
+    },
+    {
       "id": "summary-09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "過労により正常な運転ができないおそれがある状態という規定に対応する。",
+      "say": "過労運転では、走り続けられるかより、正常な運転ができる状態かを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,8 +145,8 @@
       "verdict": "incorrect",
       "judgement_span": "運転の維持、継続",
       "error_span": "運転の維持、継続",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-08"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -192,6 +202,30 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-08",
+      "kind": "table",
+      "title": "過労運転の禁止が見る状態",
+      "rows": [
+        [
+          "対象",
+          "疲れで正常な判断や操作ができないおそれ"
+        ],
+        [
+          "基準",
+          "正常な運転ができるか"
+        ]
+      ],
+      "caption": "運転を続けられるというだけでは足りない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路交通法第66条の過労運転等の禁止。",
+      "source": "https://laws.e-gov.go.jp/law/335AC0000000105"
     }
   ]
 }

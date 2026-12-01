@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。運行管理者です。",
+      "say": "正解は2番。複数の管理者の仕事を統括するのも、運行管理者です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,17 +148,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "複数の運行管理者の業務を統括する運行管理者を選任するため、こちらが正しい。",
+      "say": "2番は、同じ営業所に運行管理者が複数いるとき、その仕事をまとめる役を担う運行管理者を選ぶということです。統括とは、担当が分かれた仕事の全体を取りまとめることです。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番の安全管理者は、この規定で複数の運行管理者を取りまとめる者を指す言葉ではありません。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "複数の運行管理者の業務を統括する運行管理者を選任するため、こちらが正しい。",
+      "say": "同じ営業所に運行管理者が複数いるときは、その業務を統括する運行管理者を選任します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +181,8 @@
       "verdict": "incorrect",
       "judgement_span": "安全管理者",
       "error_span": "安全管理者",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -228,6 +238,12 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "旅客自動車運送事業運輸規則の運行管理者の選任。",
+      "source": "https://laws.e-gov.go.jp/law/331M50000800044"
     }
   ]
 }

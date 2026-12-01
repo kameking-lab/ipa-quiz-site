@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。四輪以上の自動車です。",
+      "say": "正解は2番。改善基準の対象となる自動車は、四輪以上の自動車です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -124,17 +124,27 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "四輪以上の自動車という文言が原問の対象の定義に合うため、こちらが正しい。",
+      "say": "2番の四輪以上の自動車の運転を主な仕事とする労働者が、この告示でいう自動車運転者です。仕事として運転する内容と、車輪の数の両方を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番の二輪以上では二輪車を主に運転する人まで入りますが、この告示の対象を定める語句には合いません。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四輪以上の自動車という文言が原問の対象の定義に合うため、こちらが正しい。",
+      "say": "この改善基準では、主に四輪以上の自動車の運転業務に従事する労働者を対象とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,8 +157,8 @@
       "verdict": "incorrect",
       "judgement_span": "二輪以上の自動車",
       "error_span": "二輪以上の自動車",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -214,6 +224,12 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車運転者の労働時間等の改善のための基準第1条。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyosyu/roudoujouken05/index.html"
     }
   ]
 }

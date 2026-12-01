@@ -132,7 +132,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。18秒です。",
+      "say": "正解は2番。追越しに要する時間は、18秒です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "20キロメートル毎時イコール約5点56メートル毎秒。100割る5点56イコール18秒であり、300メートルを60キロメートル毎時で走る時間とも一致する。",
+      "say": "2番の18秒を求めます。条件は、エー車が時速60キロメートル、ビー車が時速40キロメートルで、車長はそれぞれ10メートルです。前後に40メートルずつの車間を取るので、相手に対して進む距離は100メートルです。二台の速度の差は時速20キロメートルです。これは秒速約5点56メートルです。100メートルをその速さで割ると18秒です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,10 +152,20 @@
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番は12秒です。二台の距離の差は、その時間では100メートルまでは変わりません。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "100割る5点56イコール18秒であり、300メートルを60キロメートル毎時で走る時間とも一致する。",
+      "say": "同じ向きに走る2台の位置の変化にかかる時間は、相対移動の距離を速度差で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,9 +178,9 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "12 秒",
-      "error_span": "12 秒",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -264,6 +274,34 @@
       "literal": "=",
       "meaning": "イコール",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "追越しに必要な時間",
+      "rows": [
+        [
+          "相対移動",
+          "40 ＋ 10 ＋ 10 ＋ 40 ＝ 100 m"
+        ],
+        [
+          "相対速度",
+          "20 km/h ÷ 3.6 ≒ 5.56 m/s"
+        ],
+        [
+          "時間",
+          "100 ÷ 5.56 ≒ 18 s"
+        ]
+      ],
+      "caption": "道路上の速さではなく、2台の速度差を使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "A車 60 km/h・10 m",
+        "B車 40 km/h・10 m",
+        "前後の車間 40 mずつ"
+      ]
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1日目は9時間、2日目は8時間、3日目は11時間、4日目は9時間、5日目は7時間。という記述です。",
+      "say": "正解は1番。1番は、3日目の前後どちらの平均でも9時間を超えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1日目は10時間、2日目は9時間、3日目は8時間、4日目は11時間、5日目は8時間。という記述です。",
+      "say": "正解は3番。3番は、4日目の前後どちらの平均でも9時間を超えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、3日目は前日との平均9点5時間、翌日との平均10時間で両方9時間超となり、違反があります。",
+      "say": "1番の3日目は11時間で、前日が8時間、翌日が9時間です。条件は2日平均で1日9時間までです。前日との平均は、8と11を足して2で割り、9点5時間です。翌日との平均は、11と9を足して2で割り、10時間です。どちらも9時間を超えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、4日目は前日、翌日との平均がいずれも9点5時間で、9時間を超えるため違反があります。",
+      "say": "3番の4日目は11時間です。その前後はどちらも8時間なので、どちらと組み合わせても、19を2で割って9点5時間になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、3日目は前日との平均が9時間なので、後側が9時間を超えても両側超過とはならず、この例は違反しない。",
+      "say": "2番の3日目は前日の8時間と足して18時間です。4日目も翌日の7時間と足せば18時間です。各日とも、前か後のどちらかの平均を9時間以内にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、3日目の前日との平均は9時間であり、両側が9時間を超えないので、この例は違反しない。",
+      "say": "4番の3日目は前日の7時間と合わせて18時間、4日目は翌日と合わせて17時間です。どちらの日にも平均9時間以内に収まる組があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3日目の前日との平均は9時間であり、両側が9時間を超えないので、この例は違反しない。",
+      "say": "特定日の前と後それぞれで平均を計算し、両方が9時間を超える日があるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "1日目は9時間、2日目は8時間、3日目は11時間、4日目は9時間、5日目は7時間",
-      "error_span": "1日目は9時間、2日目は8時間、3日目は11時間、4日目は9時間、5日目は7時間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "1日目は10時間、2日目は9時間、3日目は8時間、4日目は11時間、5日目は8時間",
-      "error_span": "1日目は10時間、2日目は9時間、3日目は8時間、4日目は11時間、5日目は8時間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -276,6 +276,44 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "貸切バスの2日平均を求める",
+      "rows": [
+        [
+          "1番｜3日目",
+          "(8 ＋ 11) ÷ 2 ＝ 9.5時間、(11 ＋ 9) ÷ 2 ＝ 10時間"
+        ],
+        [
+          "3番｜4日目",
+          "(8 ＋ 11) ÷ 2 ＝ 9.5時間、(11 ＋ 8) ÷ 2 ＝ 9.5時間"
+        ],
+        [
+          "2番",
+          "3日目・4日目とも、片方の2日合計は18時間"
+        ],
+        [
+          "4番",
+          "3日目・4日目とも、片方の2日合計は18時間以内"
+        ]
+      ],
+      "caption": "前の日との平均と、次の日との平均を別に出す",
+      "progressive": true,
+      "pinned_numbers": [
+        "上限 2日平均で1日9時間",
+        "合計18時間相当",
+        "2日ずつ前後を別に計算"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車運転者の労働時間等の改善のための基準の2日平均の運転時間。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyosyu/roudoujouken05/index.html"
     }
   ]
 }

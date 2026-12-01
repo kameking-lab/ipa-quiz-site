@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。使用者です。",
+      "say": "正解は2番。整備命令などに従わなかった場合、条文に入るのは使用者です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,17 +148,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "自動車の使用者が命令等に従わず不適合のとき、使用停止が可能という規定です。",
+      "say": "2番の使用者は、その車を実際に使用して管理する側です。命令や指示に従わず、車が保安基準に合わない状態なら、地方運輸局長は車の使用を止められます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "②"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "①",
+      "say": "1番の所有者は車を持つ人です。貸し借りなどで使用者と異なる場合があるので、条文の主体は区別します。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自動車の使用者が命令等に従わず不適合のとき、使用停止が可能という規定です。",
+      "say": "整備命令や指示に従う主体には、この条文では自動車の使用者を当てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +181,8 @@
       "verdict": "incorrect",
       "judgement_span": "所有者",
       "error_span": "所有者",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "②",
@@ -228,6 +238,30 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "自動車の所有者と使用者",
+      "rows": [
+        [
+          "所有者",
+          "その車を所有する人"
+        ],
+        [
+          "使用者",
+          "その車を使って管理する人"
+        ]
+      ],
+      "caption": "使用停止の条件で問うのは使用者"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送車両法の整備命令等と使用停止の規定。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
     }
   ]
 }

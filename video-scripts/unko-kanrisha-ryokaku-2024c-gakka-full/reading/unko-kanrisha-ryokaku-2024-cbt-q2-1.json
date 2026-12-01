@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。権限です。",
+      "say": "正解は1番。運行管理者に与えるものは、業務に必要な権限です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,17 +148,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "運行管理者には業務を行うために必要な権限を与える。役職名だけでは業務を実行できません。",
+      "say": "1番の権限とは、業務で判断や指導を実際に行うことができる力です。事業者は運行管理者が法令で決められた仕事を実施できるよう、その権限を与えます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番の地位は、組織の中での立場です。役職だけを用意しても、必要な判断や指導を行えるとは限りません。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要なのは権限であり、単に地位を与えるという文言では原問の規定に合わない。",
+      "say": "事業者は、運行管理者が仕事を実際に行えるよう、必要な権限を与えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +189,8 @@
       "verdict": "incorrect",
       "judgement_span": "地位",
       "error_span": "地位",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -228,6 +238,12 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "道路運送法の運行管理者に関する規定。",
+      "source": "https://laws.e-gov.go.jp/law/326AC0000000183"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。向上です。",
+      "say": "正解は1番。労働条件を下げないことに加え、その向上に努めます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -124,17 +124,27 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "基準の維持にとどめず、労働条件の向上に努めるとする文言が正しい。",
+      "say": "1番の向上には、今の条件をより良くするという意味があります。例えば休息をきちんと取れるように勤務を見直します。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "①"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②",
+      "say": "2番の維持は、今の状態を保つことです。告示は下げないだけでなく、さらに良くする努力も求めています。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ここでいう努力は労働条件の向上であり、維持と置き換えるのは誤り。",
+      "say": "労使には、労働条件を下げないことと、向上に努めることが求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,8 +165,8 @@
       "verdict": "incorrect",
       "judgement_span": "維持",
       "error_span": "維持",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     }
   ],
   "symbols": [
@@ -214,6 +224,30 @@
       "literal": "②",
       "meaning": "丸数字の記号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "改善基準と労働条件",
+      "rows": [
+        [
+          "してはならないこと",
+          "基準を理由に労働条件を引き下げる"
+        ],
+        [
+          "努めること",
+          "労働条件の向上"
+        ]
+      ],
+      "caption": "今の水準を守り、さらに良くする"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車運転者の労働時間等の改善のための基準第2条。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyosyu/roudoujouken05/index.html"
     }
   ]
 }

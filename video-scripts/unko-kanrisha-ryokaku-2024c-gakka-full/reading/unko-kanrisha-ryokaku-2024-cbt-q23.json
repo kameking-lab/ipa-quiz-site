@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1日目は11時間、2日目は8時間、3日目は13時間、4日目は12時間。という記述です。",
+      "say": "正解は2番。1日目から順に11時間、8時間、13時間、12時間の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "各日の始業から24時間で計算しフェリー乗船時間を除くと、順に11、8、13、12時間で正しい。",
+      "say": "2番は1日ごとに、その日の始業から24時間を取っています。条件は1日目が8時から18時、2日目が7時から20時で、フェリーに5時間乗ります。3日目は8時から19時、4日目は6時から21時で、フェリーに3時間乗ります。5日目は8時に始まります。1日目は10時間に、翌朝7時から8時までの1時間を加えて11時間です。2日目は13時間からフェリーの5時間を引き、8時間です。3日目は11時間に、翌朝6時から8時までの2時間を加え、13時間です。4日目は15時間からフェリーの3時間を引き、12時間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、始業から24時間内の翌日との重複を反映せず、1日目10時間等としている点が誤り。",
+      "say": "1番は、1日目の終業までの10時間だけを数えています。翌朝8時までは始業から24時間内なので、早く始まった翌日の1時間も含めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、2日目のフェリー乗船5時間の除外等を正しく反映せず、10時間としている点が誤り。",
+      "say": "3番の2日目は10時間としていますが、勤務の13時間から除くフェリーの時間は5時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、始業から24時間の重複及びフェリー時間の除外が正しく反映されておらず、この組合せは誤り。",
+      "say": "4番の4日目は15時間としていますが、フェリーに乗った13時から16時までの3時間を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "始業から24時間の重複及びフェリー時間の除外が正しく反映されておらず、この組合せは誤り。",
+      "say": "拘束時間はその日の始業から24時間で区切り、その中に入る翌日の勤務や、除くフェリー時間を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1日目は10時間、2日目は11時間、3日目は11時間、4日目は12時間",
-      "error_span": "1日目は10時間、2日目は11時間、3日目は11時間、4日目は12時間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -215,16 +215,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1日目は11時間、2日目は10時間、3日目は13時間、4日目は14時間",
-      "error_span": "1日目は11時間、2日目は10時間、3日目は13時間、4日目は14時間",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1日目は10時間、2日目は13時間、3日目は11時間、4日目は15時間",
-      "error_span": "1日目は10時間、2日目は13時間、3日目は11時間、4日目は15時間",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -266,6 +266,46 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "始業から24時間内の拘束を数える",
+      "rows": [
+        [
+          "1日目",
+          "10 ＋ 翌朝1 ＝ 11時間"
+        ],
+        [
+          "2日目",
+          "13 − フェリー5 ＝ 8時間"
+        ],
+        [
+          "3日目",
+          "11 ＋ 翌朝2 ＝ 13時間"
+        ],
+        [
+          "4日目",
+          "15 − フェリー3 ＝ 12時間"
+        ]
+      ],
+      "caption": "次の勤務の一部が24時間の範囲に入る場合がある",
+      "progressive": true,
+      "pinned_numbers": [
+        "1日目 8〜18時",
+        "2日目 7〜20時・フェリー5時間",
+        "3日目 8〜19時",
+        "4日目 6〜21時・フェリー3時間",
+        "5日目 始業8時"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自動車運転者の労働時間等の改善のための基準の拘束時間及びフェリー乗船時の取扱い。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/gyosyu/roudoujouken05/index.html"
     }
   ]
 }
