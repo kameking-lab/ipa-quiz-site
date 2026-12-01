@@ -1,0 +1,232 @@
+{
+  "question_id": "cg-engineer-expert-2025-late-04b",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/exp_cg_25b.pdf#page=14",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an03-exp_cg_25b.pdf"
+  },
+  "original": {
+    "prompt": "パラメトリック曲線の性質に関する説明のうち，ベジエ曲線は満たしていないが，Bスプライン曲線は満たしているものはどれか．",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "凸包性：曲線が制御点の構成する凸包の内部に存在すること．"
+      },
+      {
+        "label_official": "イ",
+        "text": "局所性：1つの制御点を移動したとき，曲線のなかで変形する部分が限定されること．"
+      },
+      {
+        "label_official": "ウ",
+        "text": "直線再現性：制御点を直線上に配置すると，得られる曲線が直線になること．"
+      },
+      {
+        "label_official": "エ",
+        "text": "アフィン不変性：曲線にアフィン変換を施した結果と，アフィン変換を施した制御点から得られる曲線が一致すること．"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ビースプライン曲線は満たしているものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。Bスプラインの局所性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パラメトリック曲線の性質に関する説明のうち、ベジエ曲線は満たしていないが、ビースプライン曲線は満たしているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。凸包性、曲線が制御点の構成する凸包の内部に存在すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。局所性、1つの制御点を移動したとき、曲線のなかで変形する部分が限定されること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。直線再現性、制御点を直線上に配置すると、得られる曲線が直線になること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.c06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。アフィン不変性、曲線にアフィン変換を施した結果と、アフィン変換を施した制御点から得られる曲線が一致すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビースプライン曲線は満たしているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。イは、局所性、1つの制御点を移動したとき、曲線のなかで変形する部分が限定されること。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.c09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの要点は、「局所性、1つの制御点を移動したとき、曲線のなかで変形する部分が限定されること」です。ビースプライン基底は影響する区間が限られるので、一つの制御点を動かしても曲線の一部だけが変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの要点は、「凸包性、曲線が制御点の構成する凸包の内部に存在すること」です。制御点の凸包に曲線が入る性質はベジエ曲線にもあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの要点は、「直線再現性、制御点を直線上に配置すると、得られる曲線が直線になること」です。制御点を直線上に置くとベジエ曲線もその直線上にできます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.c12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの要点は、「アフィン不変性、曲線にアフィン変換を施した結果と、アフィン変換を施した制御点から得られる曲線が一致すること」です。アフィン変換を曲線に施す結果と制御点に施す結果は、ベジエ曲線でも一致します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ビースプライン基底は影響する区間が限られるので、一つの制御点を動かしても曲線の一部だけが変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "凸包性：曲線が制御点の構成する凸包の内部に存在すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.c10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "局所性：1つの制御点を移動したとき，曲線のなかで変形する部分が限定されること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.c09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "直線再現性：制御点を直線上に配置すると，得られる曲線が直線になること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.c11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "アフィン不変性：曲線にアフィン変換を施した結果と，アフィン変換を施した制御点から得られる曲線が一致すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q14.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.c09",
+      "kind": "compare",
+      "title": "Bスプラインの局所性",
+      "rows": [
+        [
+          "選択肢 イ",
+          "局所性:1つの制御点を移動したとき,曲線のなかで変形する部分が限定されること"
+        ],
+        [
+          "判断の根拠",
+          "一つの制御点を動かしても曲線の一部だけが変わります"
+        ]
+      ]
+    }
+  ]
+}
