@@ -1,0 +1,274 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2022-annual-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/025/394/r4_zenhan.pdf#page=6",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/025/394/r4_seitou.pdf"
+  },
+  "original": {
+    "prompt": "小児等と医薬品に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小児は、大人に比べて身体の大きさに対して腸が長く、服用した医薬品の吸収率が相対的に高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "小児は、一般的に腎臓の機能が未発達であるため、医薬品の成分の排泄が大人よりも速い。"
+      },
+      {
+        "label_official": "3",
+        "text": "小児は、一般的に血液脳関門が未発達であるため、循環血液中の医薬品の成分が脳に達しやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "乳幼児は、医薬品が喉につかえると、大事に至らなくても咳き込んで吐き出し苦しむことになり、その体験から医薬品の服用に対する拒否意識を生じることがある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "小児等と医薬品に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。小児等と医薬品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小児等と医薬品に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。小児は、大人に比べて身体の大きさに対して腸が長く、服用した医薬品の吸収率が相対的に高い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。小児は、一般的に腎臓の機能が未発達であるため、医薬品の成分の排泄が大人よりも速い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。小児は、一般的に血液脳関門が未発達であるため、循環血液中の医薬品の成分が脳に達しやすい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。乳幼児は、医薬品が喉につかえると、大事に至らなくても咳き込んで吐き出し苦しむことになり、その体験から医薬品の服用に対する拒否意識を生じることがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小児等と医薬品に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、小児は、一般的に腎臓の機能が未発達であるため、医薬品の成分の排泄が大人よりも速いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「小児は、一般的に腎臓の機能が未発達であるため、医薬品の成分の排泄が大人よりも速い」という内容でした。小児では腎機能が未発達なため、医薬品成分の排泄に時間がかかることがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「小児は、大人に比べて身体の大きさに対して腸が長く、服用した医薬品の吸収率が相対的に高い」という内容でした。体格に比べた小児の腸は長く、薬の吸収率が相対的に高い場合がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「小児は、一般的に血液脳関門が未発達であるため、循環血液中の医薬品の成分が脳に達しやすい」という内容でした。小児の血液脳関門は発達途上であり、成分が脳に移行しやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「乳幼児は、医薬品が喉につかえると、大事に至らなくても咳き込んで吐き出し苦しむことになり、その体験から医薬品の服用に対する拒否意識を生じることがある」という内容でした。錠剤などが喉につかえた経験により、乳幼児が薬の服用を怖がったり嫌がったりすることがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小児では腎機能が未発達なため、医薬品成分の排泄に時間がかかることがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小児は、大人に比べて身体の大きさに対して腸が長く、服用した医薬品の吸収率が相対的に高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "小児は、一般的に腎臓の機能が未発達であるため、医薬品の成分の排泄が大人よりも速い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "小児は、一般的に血液脳関門が未発達であるため、循環血液中の医薬品の成分が脳に達しやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "乳幼児は、医薬品が喉につかえると、大事に至らなくても咳き込んで吐き出し苦しむことになり、その体験から医薬品の服用に対する拒否意識を生じることがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.09",
+        "q10.10",
+        "q10.11",
+        "q10.12"
+      ],
+      "kind": "compare",
+      "title": "小児等と医薬品",
+      "rows": [
+        [
+          "2番",
+          "小児では腎機能が未発達なため、医薬品成分の排泄に時間がかかることがある"
+        ],
+        [
+          "1番",
+          "体格に比べた小児の腸は長く、薬の吸収率が相対的に高い場合がある"
+        ],
+        [
+          "3番",
+          "小児の血液脳関門は発達途上であり、成分が脳に移行しやすい"
+        ],
+        [
+          "4番",
+          "錠剤などが喉につかえた経験により、乳幼児が薬の服用を怖がったり嫌がったりすることがある"
+        ]
+      ],
+      "active": {
+        "q10.09": 0,
+        "q10.10": 1,
+        "q10.11": 2,
+        "q10.12": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "小児等と医薬品の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001087177.pdf"
+    }
+  ]
+}
