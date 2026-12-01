@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ケース内にゴミが溜まっていないかです。",
+      "say": "正解はニ。ケース内にごみがたまっているかは、主にフィルタの点検です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ごみがケース内にたまることを調べるのはフィルタなどの点検項目で、設問の減圧弁の項目に当てはまりません。",
+      "say": "減圧弁は、出口側の空気を決まった圧力に調整します。ニのケースにごみがたまる話は、汚れを集めるフィルタの働きに関わります。減圧弁では、圧力を変えられるかや、空気が漏れないかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、圧力表示が正しくないと設定圧力を誤るので、点検内容に含まれます。",
+      "say": "イの圧力計にずれがあると、表示を信じて誤った圧力に合わせてしまいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、リリーフ部の漏れは二次圧力や空気消費に関係するため、点検対象です。",
+      "say": "ロのリリーフ弁は、余分な圧力を逃がす部分です。漏れがないかを確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、調圧できるかは減圧弁の主要な点検内容です。",
+      "say": "ハの圧力調整機能は、出口の圧力を予定どおりに合わせられるかを見る点検です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "減圧弁の点検が、この問の要点です。",
+      "say": "点検する場所は、汚れを取る装置か、圧力を調整する装置かで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧力調整機能は正常か。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "ケース内にゴミが溜まっていないか。",
-      "error_span": "ケース内にゴミが溜まっていないか。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "減圧弁とフィルタの点検",
+      "rows": [
+        [
+          "減圧弁",
+          "表示・圧力調整・リリーフの漏れ"
+        ],
+        [
+          "フィルタ",
+          "ケースにたまったごみなど"
+        ]
       ]
     }
   ]

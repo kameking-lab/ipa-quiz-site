@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。圧力調整、次に速度調整、最後にクッション調整です。",
+      "say": "正解はハ。圧力、速度、クッションの順です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "必要な推力の圧力を決め、速度を調整してから、終端の衝撃をクッションで調整します。",
+      "say": "最初に、荷を動かすのに必要な力が出るよう圧力を合わせます。次に空気の流れを調整して、動く速さを決めます。最後に、止まる直前の衝撃をやわらげるクッションを、その速さに合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "圧力で推力を決め、速度を決めてから終端の衝撃を調整します。",
+      "say": "止まるときの衝撃は速さで変わるので、クッションを合わせるのは最後です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "速度調整→圧力調整→クッション調整",
-      "error_span": "速度調整→圧力調整→クッション調整",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -152,7 +152,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "速度調整→クッション調整→圧力調整",
-      "error_span": "速度調整→クッション調整→圧力調整",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -172,7 +172,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "クッション調整→圧力調整→速度調整",
-      "error_span": "クッション調整→圧力調整→速度調整",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -184,6 +184,27 @@
       "literal": "→",
       "meaning": "作動調整の順を示す矢印",
       "reading": "次に、最後に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "空気圧シリンダの作動を調整する",
+      "rows": [
+        [
+          "1 圧力",
+          "必要な押す力を決める"
+        ],
+        [
+          "2 速度",
+          "動く速さを合わせる"
+        ],
+        [
+          "3 クッション",
+          "終端で受ける衝撃を調整"
+        ]
+      ]
     }
   ]
 }

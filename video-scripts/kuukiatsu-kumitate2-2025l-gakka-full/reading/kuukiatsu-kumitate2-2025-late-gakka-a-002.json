@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ゲージ圧力では、周囲の大気圧をゼロにします。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ゲージ圧力は周囲の大気圧を基準にした圧力です。",
+      "say": "大気圧は、私たちの周りの空気が物を押す圧力です。測る側も周囲と同じだけ押していれば、差はゼロです。この差を表示するのがゲージ圧力です。真空から数える絶対圧力とは、ゼロを置く場所が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大気に開放したときにゼロとなる表示で、絶対真空を基準とする絶対圧力とは異なります。",
+      "say": "ゲージ圧力は、普段の空気の圧力に対してどれだけ違うかを読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,18 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "空気圧システムにおけるゲージ圧力とは、大気圧を基準として表した圧力をいう。",
+      "judgement_span": "大気圧を基準",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "空気圧システムにおけるゲージ圧力とは、大気圧を基準として表した圧力をいう。",
+      "judgement_span": "大気圧を基準",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "ゲージ圧力計のゼロ",
+      "rows": [
+        [
+          "周囲の大気圧",
+          "ゲージ圧力では0"
+        ],
+        [
+          "圧力が大気圧より高い",
+          "正のゲージ圧力"
+        ]
+      ]
     }
   ]
 }

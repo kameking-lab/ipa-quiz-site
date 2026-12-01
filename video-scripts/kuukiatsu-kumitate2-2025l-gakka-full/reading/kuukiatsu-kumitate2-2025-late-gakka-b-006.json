@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エキゾーストセンタ形3位置です。",
+      "say": "正解はハ。電気を切ったときの動きは、エキゾーストセンタ形3位置です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "二つの3ポートエヌ・シー弁は非通電時に各シリンダ室を排気するため、エキゾーストセンタと同等です。",
+      "say": "ノーマルクローズは、電気を入れていないときに供給の通路が閉じることです。問題の3ポート弁では、その間、シリンダにつながる口が排気につながります。2個を使えば両室から空気が抜けます。中心位置で両室を排気する形と同じ働きです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、2位置弁の保持状態ではなく、両シリンダポートを排気する中立機能を考えます。",
+      "say": "イの2位置弁は中立の位置がありません。ここでは電気が入らないときの両室の排気を比べています。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、クローズドセンタは全ポート閉止なので、非通電時の排気状態とは異なります。",
+      "say": "ロのクローズドセンタは中央ですべての口を閉じます。空気を外へは逃がしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、プレッシャセンタは両室へ給気するため、非通電時に排気する構成と異なります。",
+      "say": "ニのプレッシャセンタは、中央で両室に空気を入れます。問題の弁では、逆に両室から抜きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "複動シリンダの電磁弁が、この問の要点です。",
+      "say": "無通電で両室を外へつなぐので、中心で排気する形です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ダブルソレノイド形2位置",
-      "error_span": "ダブルソレノイド形2位置",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -203,7 +203,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "クローズドセンタ形3位置",
-      "error_span": "クローズドセンタ形3位置",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -223,7 +223,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "プレッシャセンタ形3位置",
-      "error_span": "プレッシャセンタ形3位置",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s13"
@@ -240,6 +240,23 @@
       "literal": "NC",
       "meaning": "英字による略称・規格・記号",
       "reading": "エヌ・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "通電していないときの空気の流れ",
+      "rows": [
+        [
+          "3ポートNC弁を2個",
+          "それぞれ供給を閉じシリンダ側を排気"
+        ],
+        [
+          "同等の中立",
+          "エキゾーストセンタ形3位置"
+        ]
+      ]
     }
   ]
 }

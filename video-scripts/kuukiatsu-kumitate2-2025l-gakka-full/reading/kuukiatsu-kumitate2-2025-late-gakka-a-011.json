@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ブルドン管圧力計の圧力には、メガパスカルを使えます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "圧力のエス・アイ単位はパスカルで、メガパスカルはその100万倍を表す単位です。",
+      "say": "ブルドン管圧力計では、圧力がかかったときに管が変形し、その動きで針を動かします。示す値の単位としてパスカルを使います。メガパスカルは百万パスカルをまとめて表す単位で、空気圧の大きさを読みやすくできます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブルドン管圧力計でも、使用範囲に応じてメガパスカル表示を用います。",
+      "say": "メガパスカルは、圧力を百万パスカル単位で表す書き方です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -114,18 +114,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ブルドン管圧力計で使用する単位の一つとして、MPaがある。",
+      "judgement_span": "MPaがある",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "ブルドン管圧力計で使用する単位の一つとして、MPaがある。",
+      "judgement_span": "MPaがある",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -153,6 +152,23 @@
       "literal": "SI",
       "meaning": "英字による略称・規格・記号",
       "reading": "エス・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "圧力計に使う単位",
+      "rows": [
+        [
+          "パスカル",
+          "圧力の単位 Pa"
+        ],
+        [
+          "メガパスカル",
+          "1 MPa ＝ 1,000,000 Pa"
+        ]
+      ]
     }
   ]
 }

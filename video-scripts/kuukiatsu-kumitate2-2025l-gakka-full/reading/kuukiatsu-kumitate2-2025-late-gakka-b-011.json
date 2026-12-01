@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。シリンダゲージです。",
+      "say": "正解はイ。基準との差を測る比較測定器は、シリンダゲージです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "基準寸法に合わせてゼロを設定し、穴径と基準との差を測定する比較測定器です。",
+      "say": "シリンダゲージは、穴の内側の大きさを調べます。先に寸法が分かっている基準に合わせ、指示をゼロにします。次に調べたい穴へ入れて、基準からどれだけ大きいか、小さいかを読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、目盛から寸法を直接読み取る測定器です。",
+      "say": "ロの外側マイクロメータは、物の外側を挟み、目盛りで寸法を読み取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、内側寸法を目盛で直接読み取る測定器です。",
+      "say": "ハの棒形内側マイクロメータは、穴の両側に当てて内側の寸法を目盛りから読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、定盤からの高さを目盛で直接読み取る測定器です。",
+      "say": "ニのハイトゲージは、基準の台から上までの高さを目盛りで読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "比較測定器は、寸法そのものではなく基準との差を示します。",
+      "say": "基準でゼロを合わせてから差を読むのが、比較測定です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "外側マイクロメータ",
-      "error_span": "外側マイクロメータ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -191,8 +191,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "棒形内側マイクロメータ",
-      "error_span": "棒形内側マイクロメータ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ハイトゲージ",
-      "error_span": "ハイトゲージ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "基準と比べる器具と直接読む器具",
+      "rows": [
+        [
+          "シリンダゲージ",
+          "基準に合わせ、穴径との差を測る"
+        ],
+        [
+          "マイクロメータ・ハイトゲージ",
+          "目盛りから寸法を読む"
+        ]
       ]
     }
   ]

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。二つの入口と、一つの共通の出口を持つです。",
+      "say": "正解はロ。入り口二つと、共通の出口一つを持つのがシャトル弁です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "シャトル弁は二つの入力の一方を選び、一つの共通出口へ導きます。",
+      "say": "シャトル弁は、空気がどちらかの入口から来ると、その空気を共通の出口へ通します。例えば押しボタンが二つあり、どちらを押しても同じ機器を動かしたいときに使えます。どちらかが入れば出る、というオアの働きです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、これはチェック弁の基本機能の説明です。",
+      "say": "イの一方向だけに通す働きは、逆止弁の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、これは急速排気弁の排気動作を説明しています。",
+      "say": "ハの出口を排気口へつなぐ働きは、急速排気弁の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、シャトル弁の基本的な構成・機能を示す説明ではありません。",
+      "say": "ニのばねがあることは、二つの入力から一つの出力を選ぶシャトル弁を定義する条件ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "オア回路に使えます。",
+      "say": "入口を二つ、出口を一つにまとめるのがシャトル弁です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,8 +172,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "一方向にだけ流体の流れを許し、反対方向には流れを阻止する。",
-      "error_span": "一方向にだけ流体の流れを許し、反対方向には流れを阻止する。",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -185,16 +185,15 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "入口圧力が出口圧力より低下している間、出口ポートと排気ポートとを接続する。",
-      "error_span": "入口圧力が出口圧力より低下している間、出口ポートと排気ポートとを接続する。",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -203,8 +202,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "弁座や弁の耐久性を向上させるために、弁にばねが組み込まれている。",
-      "error_span": "弁座や弁の耐久性を向上させるために、弁にばねが組み込まれている。",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -215,6 +214,27 @@
       "literal": "OR",
       "meaning": "英字による略称・規格・記号",
       "reading": "オア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "シャトル弁の入口と出口",
+      "rows": [
+        [
+          "入口",
+          "2つ、どちらかから空気が入る"
+        ],
+        [
+          "出口",
+          "共通の1つ"
+        ],
+        [
+          "働き",
+          "空気圧のオア"
+        ]
+      ]
     }
   ]
 }

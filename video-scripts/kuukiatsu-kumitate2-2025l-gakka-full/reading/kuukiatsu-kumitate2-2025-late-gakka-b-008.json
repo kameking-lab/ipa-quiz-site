@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。プログラマブルロジックコントローラ、ピー・エル・シー、の出力ユニットは、交流及び直流のどちらでも使用できるものがあるです。",
+      "say": "正解はイ。交流と直流のどちらにも使える出力ユニットがあります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "リレー接点出力など、定格の範囲内で交流負荷と直流負荷の両方に対応する出力があります。",
+      "say": "ピーエルシーは、機器を動かす順番などを決める装置です。イの出力は、例えばリレーの接点なら、機械的に通路を開け閉めします。機器に決められた電圧や電流の範囲なら、交流と直流の両方で使えるものがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、溶接時の磁界が誤作動の原因になり得るため、一般の磁気近接スイッチを無条件に適するとしません。",
+      "say": "ロの磁気近接スイッチは磁気を感じます。溶接ロボットの強い磁気で誤作動することがあるので、環境を考えて選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、シリアル伝送は多数の信号をまとめて送り、省配線化に利用できます。",
+      "say": "ハは配線を減らせないとしていますが、シリアル伝送では複数の信号を順番に送って配線をまとめられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、シリアル方式でもサージやノイズへの対策は必要です。",
+      "say": "ニはサージに注意しなくてよいとしています。瞬間的に電圧が高くなるサージや、ノイズへの対策は必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空気圧制御機器が、この問の要点です。",
+      "say": "どちらの電源に対応するかは、出力の方式と定格を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "電気溶接ロボットを使用している環境での位置検出には、一般に、磁気近接スイッチが適している。",
-      "error_span": "電気溶接ロボットを使用している環境での位置検出には、一般に、磁気近接スイッチが適している。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -192,7 +192,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シリアル伝送方式の制御機器を使用しても、配線の省配線化はできない。",
-      "error_span": "シリアル伝送方式の制御機器を使用しても、配線の省配線化はできない。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -202,8 +202,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "シリアル伝送方式の制御機器はノイズに強いため、サージに注意する必要がない。",
-      "error_span": "シリアル伝送方式の制御機器はノイズに強いため、サージに注意する必要がない。",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -214,6 +214,27 @@
       "literal": "PLC",
       "meaning": "英字による略称・規格・記号",
       "reading": "ピー・エル・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "空気圧制御に使う出力や信号",
+      "rows": [
+        [
+          "リレー接点出力",
+          "定格内で交流と直流の両方に対応するものがある"
+        ],
+        [
+          "シリアル伝送",
+          "配線をまとめやすい"
+        ],
+        [
+          "環境への対策",
+          "ノイズやサージを考慮"
+        ]
+      ]
     }
   ]
 }

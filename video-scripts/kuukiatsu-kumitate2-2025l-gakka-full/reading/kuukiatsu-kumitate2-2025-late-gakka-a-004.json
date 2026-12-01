@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。一般に、ベーン形の方がねじ形より大きい角度を得られる、とはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ベーン形は内部の仕切りなどにより回転範囲が制限されます。",
+      "say": "揺動形アクチュエータは、一方向に回り続けるのではなく、決まった範囲で回る機器です。ベーンは空気に押される羽根で、内部の仕切りに当たると動けなくなります。したがって回れる角度は、羽根と仕切りの位置で限られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ねじ形は直線運動をねじで回転へ変換するので、より大きな揺動角度に対応できます。",
+      "say": "ベーン形では、羽根を止める仕切りが回転の範囲を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "揺動形アクチュエータにおいて、ベーン形は、ねじ形よりも大きい揺動角度を得ることができる。",
-      "error_span": "揺動形アクチュエータにおいて、ベーン形は、ねじ形よりも大きい揺動角度を得ることができる。",
+      "judgement_span": "ねじ形よりも大きい揺動角度",
+      "error_span": "ねじ形よりも大きい揺動角度",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "揺動形アクチュエータにおいて、ベーン形は、ねじ形よりも大きい揺動角度を得ることができる。",
+      "judgement_span": "ねじ形よりも大きい揺動角度",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "揺動アクチュエータが回る範囲",
+      "rows": [
+        [
+          "ベーン形",
+          "内部の羽根が仕切りで止まり角度が限られる"
+        ],
+        [
+          "ねじ形",
+          "ねじの動きでより大きい揺動角を得られる"
+        ]
+      ]
     }
   ]
 }

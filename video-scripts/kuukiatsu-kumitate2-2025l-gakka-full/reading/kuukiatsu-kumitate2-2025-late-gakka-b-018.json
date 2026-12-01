@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エレメントが目詰まりしたという記述です。",
+      "say": "正解はハ。フィルタの中のエレメントの目詰まりです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エレメントが詰まると通気抵抗と圧力損失が増し、二次側の流量が不足します。",
+      "say": "エレメントは、空気を通しながら汚れを止める部分です。集まった汚れが穴をふさぐと、空気が通る抵抗が増えます。二次側はフィルタを通った先なので、通る量が減って流量不足になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、シール不良はろ過性能を損ないますが、設問の流量不足に対応するのは目詰まりです。",
+      "say": "イのシールが悪いと、空気がエレメントをよけて流れることがあります。設問の詰まりによる流量低下とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、周囲温度の変化だけでは、フィルタの通過流量不足を説明する直接の原因になりません。",
+      "say": "ロの周囲の温度が変わっただけでは、フィルタに空気が通らなくなる直接の説明にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、使用頻度が減れば必要流量は減る方向であり、設問の原因ではありません。",
+      "say": "ニの機器の使用回数が減ると、必要とする空気の量はむしろ減る方向です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "フィルタの流量不足が、この問の要点です。",
+      "say": "フィルタの前後で空気の流れが弱くなったら、目詰まりを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "エレメントのシールが不良となっている。",
-      "error_span": "エレメントのシールが不良となっている。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "二次側で周囲温度が変化した。",
-      "error_span": "二次側で周囲温度が変化した。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -201,10 +201,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "二次側の機器の使用頻度が少なくなった。",
-      "error_span": "二次側の機器の使用頻度が少なくなった。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "フィルタの先で空気が不足する理由",
+      "rows": [
+        [
+          "エレメント",
+          "空気を通し汚れを止める部分"
+        ],
+        [
+          "目詰まり",
+          "通り道が狭くなり抵抗が増える"
+        ],
+        [
+          "二次側",
+          "フィルタの後ろで流量が低下"
+        ]
       ]
     }
   ]

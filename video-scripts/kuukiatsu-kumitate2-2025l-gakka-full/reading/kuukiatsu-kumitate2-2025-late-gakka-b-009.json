@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。所定の流量などの条件を満たして、弁が開き始める圧力です。",
+      "say": "正解はニ。弁が開き始めて、規定の流量などを確認できる圧力です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "クラッキング圧力は、規定された条件で弁が開き始めたと判定する圧力です。",
+      "say": "弁は閉じていると、空気や液体が通りません。入口の圧力を上げて、弁が動き始めると、少し流れが出ます。規定された流量などが確認できる圧力を、クラッキング圧力と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、実際に外壁が破壊する圧力は破壊圧力の説明です。",
+      "say": "イの外壁が実際に壊れる圧力は、破壊圧力です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、耐圧性能を確認する試験に関する圧力の説明で、開弁開始圧力ではありません。",
+      "say": "ロは高い圧力をかけ、戻した後に使えるかを確かめる、耐圧の試験の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、クッション作動で生じる圧力は、弁の開き始めを示すものではありません。",
+      "say": "ハのクッションは、シリンダを止まる手前で減速させます。そのとき生じる圧力は、弁が開き始める圧力とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "クラッキング圧力は、弁が開き始める側の基準です。",
+      "say": "最大まで開いた圧力とも壊れる圧力とも違い、開き始めを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,8 +174,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "機器又は配管の外壁が実際に破壊する内部圧力。",
-      "error_span": "機器又は配管の外壁が実際に破壊する内部圧力。",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -184,7 +184,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "定格圧力を超えた所定の圧力を所定の時間、機器又は配管に加えた後、最高使用圧力に復帰したとき、性能が保証されなければならない圧力。",
-      "error_span": "定格圧力を超えた所定の圧力を所定の時間、機器又は配管に加えた後、最高使用圧力に復帰したとき、性能が保証されなければならない圧力。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -194,7 +194,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シリンダクッションの全運動質量の減速時に発生する圧力。",
-      "error_span": "シリンダクッションの全運動質量の減速時に発生する圧力。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -216,6 +216,19 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "弁が開き始める圧力",
+      "rows": [
+        [
+          "クラッキング圧力",
+          "弁が開き始め、規定の小さな流量を確かめる圧力"
+        ]
+      ]
     }
   ]
 }

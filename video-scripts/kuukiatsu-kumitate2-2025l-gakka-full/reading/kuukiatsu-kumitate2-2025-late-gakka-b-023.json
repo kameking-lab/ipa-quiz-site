@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。200ミリアンペアです。",
+      "say": "正解はロ。電流は200ミリアンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "40オームを二つ並列にすると20オームです。直列の40オームを足すと60オームで、12ボルトを60オームで割ると、れいてんにアンペアです。",
+      "say": "条件は12ボルトで、40オームの抵抗が3つです。そのうち2つへ分かれる部分は並列です。同じ抵抗の道が二つなら、1つに置き換えた抵抗は半分の20オームです。合流した後の40オームを足すと60オームです。12を60で割ると0.2アンペアで、200ミリアンペアです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "れいてんにアンペアをミリアンペアに直すと、200ミリアンペアです。",
+      "say": "並列の2つを先にまとめ、その後に直列の分を足して電流を出します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "100mA",
-      "error_span": "100mA",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -190,7 +190,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "400mA",
-      "error_span": "400mA",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -200,7 +200,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "5000mA",
-      "error_span": "5000mA",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -225,6 +225,32 @@
       "literal": "I",
       "meaning": "英字による略称・規格・記号",
       "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "3つの抵抗をつないだ回路",
+      "rows": [
+        [
+          "同じ抵抗2つを並列",
+          "40 ÷ 2 ＝ 20 Ω"
+        ],
+        [
+          "直列の抵抗を足す",
+          "20 + 40 ＝ 60 Ω"
+        ],
+        [
+          "電流",
+          "12 ÷ 60 ＝ 0.2 A ＝ 200 mA"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電源 12 V",
+        "抵抗 40 Ωが3個"
+      ]
     }
   ]
 }

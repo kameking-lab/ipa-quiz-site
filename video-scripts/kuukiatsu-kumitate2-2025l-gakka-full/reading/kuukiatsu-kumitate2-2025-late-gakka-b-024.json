@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。リミットスイッチです。",
+      "say": "正解はハ。部品が直接押して動くのはリミットスイッチです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "リミットスイッチは対象物で操作部を機械的に押す接触形のスイッチです。",
+      "say": "非接触とは、部品に触れずに位置を知ることです。ハのリミットスイッチは、部品が端に到達すると操作部を押して、電気の信号が変わります。他の選択肢は、磁気や光などで位置にあることを知ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、磁気を検出するので、対象物に機械的に触れる必要はありません。",
+      "say": "イの磁気近接スイッチは、磁気の変化を感じて物が近付いたことを知ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、光の遮断や反射を検出する非接触方式です。",
+      "say": "ロの光電スイッチは、光が遮られたり反射したりするのを利用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、超音波の反射などで検出する非接触方式です。",
+      "say": "ニの超音波スイッチは、人に聞こえない高い音を使い、反射などを検出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "位置検出用スイッチが、この問の要点です。",
+      "say": "検出のために、対象がスイッチを物理的に押すかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "光電スイッチ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -191,7 +191,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "リミットスイッチ",
-      "error_span": "リミットスイッチ",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -202,9 +202,26 @@
       "verdict": "incorrect",
       "judgement_span": "超音波スイッチ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "位置を見つけるスイッチの方式",
+      "rows": [
+        [
+          "接触形",
+          "リミットスイッチを機械的に押す"
+        ],
+        [
+          "非接触形",
+          "磁気、光、超音波などを利用"
+        ]
       ]
     }
   ]

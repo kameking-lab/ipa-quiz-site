@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ピストンの両側への供給圧力を調整してバランスを取るという記述です。",
+      "say": "正解はニ。両側に空気を送り、圧力を調整して力を釣り合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "片ロッド形は受圧面積が異なるため、両側の推力が釣り合うよう圧力を調整する必要があります。",
+      "say": "片ロッド形では、ピストンの片側に棒があり、その棒の分だけ空気を受ける面積が小さくなります。同じ圧力の空気を送っても、広い方が強く押されます。ニでは、プレッシャセンタという中立で両側に空気を送る弁を使い、面積の違いに応じて圧力を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、両室へ給気するのはプレッシャセンタで、エキゾーストセンタではありません。",
+      "say": "イのエキゾーストセンタは、中心位置で両側に給気するのではなく、両側の空気を抜きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、両室を排気すると負荷を保持できず、垂直軸では落下の危険があります。",
+      "say": "ハのように上下に動くシリンダから両側の空気を抜くと、荷を支える力が失われ、落ちる危険があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "片ロッドシリンダでは、両側の受圧面積の差を考慮します。",
+      "say": "力を釣り合わせるには、圧力だけでなく、圧力を受ける面積も考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "エキゾーストセンタの切換弁は、ピストンの両側に空気を供給してシリンダを中間停止させる。",
-      "error_span": "エキゾーストセンタの切換弁は、ピストンの両側に空気を供給してシリンダを中間停止させる。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -170,7 +170,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "プレッシャセンタの切換弁は、ピストンの両側の空気を排気してシリンダを中間停止させる。",
-      "error_span": "プレッシャセンタの切換弁は、ピストンの両側の空気を排気してシリンダを中間停止させる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "エキゾーストセンタの切換弁は、シリンダを垂直方向に作動させる場合、中間停止時の安全性が高い。",
-      "error_span": "エキゾーストセンタの切換弁は、シリンダを垂直方向に作動させる場合、中間停止時の安全性が高い。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -194,6 +194,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "片ロッドシリンダを途中で止める条件",
+      "rows": [
+        [
+          "プレッシャセンタ",
+          "両室に空気を送る"
+        ],
+        [
+          "片ロッド",
+          "ロッド側は受圧面積が小さい"
+        ],
+        [
+          "釣合い",
+          "両側の圧力を調整"
+        ]
       ]
     }
   ]

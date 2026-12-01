@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。弁体の凍結です。",
+      "say": "正解はロ。弁体が凍り付くことは、この交流ソレノイドのうなりを調べる項目に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "弁体の凍結は、交流ソレノイド自体のうなりを調べる項目には入りません。うなりでは、交流で吸引する鉄心が安定して密着するかを確認します。",
+      "say": "ソレノイドは電気で磁力を作り、鉄の芯を引き付けます。交流では電気の向きや強さが変わります。このとき芯がしっかり付き続けないと、振動してうなりが出ます。ロの弁体の凍結より、磁力や芯の接触を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ごみで鉄心が密着しないと振動するため、点検項目です。",
+      "say": "イのごみが吸い付く面に挟まると、面同士が密着せずに振動します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、電圧低下は吸引力不足による振動の原因となるため、点検項目です。",
+      "say": "ハの電圧低下では磁力が足りず、鉄の芯を引き付け続けにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、くま取りコイルは交流磁束による吸引力の変動を緩和するので、破損や脱落を確認します。",
+      "say": "ニのくま取りコイルは、交流の途中で吸う力が弱まるのを和らげます。壊れたり外れたりしていないかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "鉄心の吸着面、供給電圧、くま取りコイルが点検対象です。",
+      "say": "うなりを調べるときは、芯ががたつかずに吸い付くかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソレノイド吸着面へのごみの噛み込み",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "弁体の凍結",
-      "error_span": "弁体の凍結",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -205,6 +205,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "交流ソレノイドのうなりの点検",
+      "rows": [
+        [
+          "吸着面",
+          "ごみがないか"
+        ],
+        [
+          "電源",
+          "電圧が下がっていないか"
+        ],
+        [
+          "くま取りコイル",
+          "破損や脱落がないか"
+        ]
       ]
     }
   ]

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。設定した絶対圧力が低いです。",
+      "say": "正解はロ。設定する絶対圧力が低いことは、吸い付かない原因になりません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "絶対圧力が低いほど真空の度合いは高くなります。",
+      "say": "絶対圧力は真空をゼロとした圧力です。パッドの外は大気圧です。ロのように内側の圧力を低くすると、外との差が大きくなり、物を押し付ける力が増えます。空気が入り込んで内外の差が小さくなる場合とは逆です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、亀裂から空気が漏れ込み、吸着力が不足する原因になります。",
+      "say": "イの亀裂から空気が入ると、真空を保てず吸着力が下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、配管の漏れは真空圧力を維持できなくなる原因です。",
+      "say": "ハの配管が漏れる場合も、パッドまでの経路に空気が入り、圧力差が小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、面の凹凸によって密着できないと、漏れが生じて吸着力が下がります。",
+      "say": "ニの面がでこぼこだと、パッドとのすき間から空気が入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "低い絶対圧力自体を吸着できない原因とはしません。",
+      "say": "真空パッドは、吸い付く力を内外の圧力差で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "パッドに亀裂が生じている。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,11 +181,10 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "設定した絶対圧力が低い。",
-      "error_span": "設定した絶対圧力が低い。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
@@ -193,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "パッドへの配管に漏れが生じている。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -206,6 +205,23 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "真空パッドの吸着力が下がる原因",
+      "rows": [
+        [
+          "絶対圧力が低い",
+          "外との圧力差が大きく吸着に有利"
+        ],
+        [
+          "亀裂・配管の漏れ・凹凸",
+          "空気が入り圧力差が小さくなる"
+        ]
       ]
     }
   ]
