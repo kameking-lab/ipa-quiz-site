@@ -383,10 +383,14 @@ function ScoredQuizPlayer({
     }
   };
 
-  const navigation = onPrevious && <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-    <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
-    <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{index + 1 >= total ? "結果を見る" : "次の問題"}</Button>
-  </nav>;
+  const isLastQuestion = index + 1 >= total;
+  const nextLabel = isLastQuestion ? "結果を見る" : "次の問題へ";
+  const renderNavigation = (showNext: boolean) => onPrevious && (
+    <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
+      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
+    </nav>
+  );
 
   if (total === 0) {
     return (
@@ -448,10 +452,10 @@ function ScoredQuizPlayer({
           question={question}
           defaultOpen={revealed}
           onReveal={open => updateAnswer({ revealed: open })}
-          onNext={onPrevious ? undefined : goNext}
-          nextLabel={index + 1 >= total ? "結果を見る" : "次の問題へ"}
+          onNext={!onPrevious || revealed ? goNext : undefined}
+          nextLabel={nextLabel}
         />}
-        {navigation}
+        {renderNavigation(!revealed)}
       </main>
     );
   }
@@ -467,9 +471,9 @@ function ScoredQuizPlayer({
         </div>
         <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
           <Markdown>{question.explanation}</Markdown>
-          {!onPrevious && <Button onClick={goNext} className="min-h-11">{index + 1 >= total ? "結果を見る" : "次の問題へ"}</Button>}
+          <Button onClick={goNext} className="min-h-11">{nextLabel}</Button>
         </section>
-        {navigation}
+        {renderNavigation(false)}
       </main>
     );
   }
@@ -627,8 +631,8 @@ function ScoredQuizPlayer({
                   nativeBResult={nativeBResult}
                   selected={selectionLabel}
                   isCorrect={isCorrect}
-                  onNext={onPrevious ? undefined : goNext}
-                  nextLabel={index + 1 >= total ? "結果を見る" : "次の問題へ"}
+                  onNext={goNext}
+                  nextLabel={nextLabel}
                 />
                 {revealed && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
                 <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />
@@ -646,7 +650,7 @@ function ScoredQuizPlayer({
       </div>
 
 
-      {navigation}
+      {renderNavigation(!revealed)}
 
       {!quiet && burst && <FireworksBurst
         active

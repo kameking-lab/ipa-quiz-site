@@ -19,7 +19,8 @@ const questions: Question[] = [1, 2, 3].map(n => ({
 }));
 const ids = questions.map(q => q.id);
 const access = { kind: "guest", remaining: 7, freeDaily: 10, resetAt: "2026-12-01T15:00:00Z", retryAfter: null };
-const next = () => fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
+const skip = () => fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
+const next = () => fireEvent.click(within(screen.getByLabelText("解答結果")).getByRole("button", { name: "次の問題へ" }));
 const previous = () => fireEvent.click(screen.getByRole("button", { name: "前の問題" }));
 const answer = () => fireEvent.click(screen.getAllByRole("radio")[0]);
 const shown = async (n: number) => {
@@ -52,6 +53,7 @@ describe("question navigation with the real player", () => {
     await shown(1);
     expect(screen.getByRole("button", { name: "前の問題" })).toBeDisabled();
     answer();
+    expect(screen.queryByRole("button", { name: "次の問題" })).toBeNull();
     const entries = createHistoryStore().getAllEntries();
     const actions = getLearningActions().filter(a => a.kind === "answer");
     next();
@@ -72,10 +74,10 @@ describe("question navigation with the real player", () => {
 
   it.each([false, true])("skips without recording, restores unanswered questions, and shows blanks at completion (gate %s)", async billingGateEnabled => {
     render(<QuizClient poolIds={ids} mode="year" backHref="/ap" billingGateEnabled={billingGateEnabled} />);
-    await shown(1); next(); await shown(2); previous(); await shown(1);
+    await shown(1); skip(); await shown(2); previous(); await shown(1);
     expect(screen.queryByRole("region", { name: "正解の解説" })).toBeNull();
     expect(createHistoryStore().getAllEntries()).toEqual([]);
-    next(); await shown(2); answer(); next(); await shown(3);
+    skip(); await shown(2); answer(); next(); await shown(3);
     expect(screen.queryByRole("button", { name: "次の問題" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "結果を見る" }));
     expect(screen.getByText("未回答 2問")).toBeInTheDocument();
@@ -89,7 +91,7 @@ describe("question navigation with the real player", () => {
     render(<QuizClient {...props} />);
     await shown(1); answer(); next(); await shown(2); previous();
     await screen.findByRole("region", { name: "正解の解説" });
-    next(); await shown(2); next(); await shown(3);
+    next(); await shown(2); skip(); await shown(3);
     fireEvent.click(screen.getByRole("button", { name: "結果を見る" }));
     expect(screen.getByText("未回答 2問")).toBeInTheDocument();
     expect(getLearningActions().filter(a => a.kind === "answer")).toHaveLength(1);
@@ -100,7 +102,7 @@ describe("question navigation with the real player", () => {
     window.history.replaceState(null, "", `/quiz?mode=year&exam=ap&question=${ids[1]}`);
     const props = { poolIds: ids, mode: "year" as const, backHref: "/ap", billingGateEnabled: true };
     const first = render(<QuizClient {...props} />);
-    await shown(2); previous(); await shown(1); next(); await shown(2);
+    await shown(2); previous(); await shown(1); skip(); await shown(2);
     first.unmount();
     render(<QuizClient {...props} />);
     await shown(2);
@@ -128,7 +130,7 @@ describe("question navigation with the real player", () => {
     const view = render(<QuizPlayer {...props} index={1} question={questions[1]} />);
     answer(); previous();
     view.rerender(<QuizPlayer {...props} index={0} question={questions[0]} />);
-    next();
+    skip();
     view.rerender(<QuizPlayer {...props} index={1} question={questions[1]} />);
     previous();
     expect(onReviewed).toHaveBeenCalledExactlyOnceWith(ids[1], true);
