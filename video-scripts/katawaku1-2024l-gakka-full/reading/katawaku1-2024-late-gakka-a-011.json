@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。横材一本を縦材二本で挟む形ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "抱き足場の部材の組み方を取り違えています。",
+      "say": "建地は足場の縦材で、布は横材です。抱き足場では一本の建地を二本の布が挟みます。記述は縦材と横材が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "1本の布を2本の建地ではさむという説明は、抱き足場の定義ではありません。",
+      "say": "抱き足場は、建地を両側から布で抱く組み方です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -120,8 +120,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "抱き足場とは、1本の布を2本の建地ではさんで組んだものをいう。",
-      "error_span": "抱き足場とは、1本の布を2本の建地ではさんで組んだものをいう。",
+      "judgement_span": "1本の布を2本の建地ではさんで",
+      "error_span": "1本の布を2本の建地ではさんで",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -132,6 +132,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "抱き足場の部材",
+      "caption": "挟まれるのは縦材",
+      "rows": [
+        [
+          "建地・縦材",
+          "1本"
+        ],
+        [
+          "布・横材",
+          "2本、建地の両側"
+        ]
+      ]
     }
   ]
 }

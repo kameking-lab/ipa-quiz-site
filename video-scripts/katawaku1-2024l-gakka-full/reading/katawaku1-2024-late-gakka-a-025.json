@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。単管足場の建地間の上限は四百キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "単管足場では、建地と建地の間の積載荷重は400キログラムを限度とします。",
+      "say": "建地は足場の縦の支柱です。荷重の上限は足場全体に一括して当てる数字ではなく、建地で区切られた一区間ごとに見ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -108,7 +108,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "600キログラムという値はこの上限を超えています。",
+      "say": "六百キログラムでは、建地と建地の間に認められた荷重を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -121,8 +121,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、単管足場用鋼管規格に適合する鋼管を用いて構成される鋼管足場のうち、単管足場における建地間の積載荷重の限度は、600kgである。",
-      "error_span": "労働安全衛生法関係法令によれば、単管足場用鋼管規格に適合する鋼管を用いて構成される鋼管足場のうち、単管足場における建地間の積載荷重の限度は、600kgである。",
+      "judgement_span": "600kgである",
+      "error_span": "600kg",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -146,6 +146,27 @@
     {
       "claim": "単管足場の建地間の積載荷重の限度は400キログラム。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_571"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "単管足場の積載荷重",
+      "caption": "建地は足場の縦の支柱",
+      "rows": [
+        [
+          "対象",
+          "建地と建地の間"
+        ],
+        [
+          "上限",
+          "400 kg"
+        ]
+      ]
     }
   ]
 }

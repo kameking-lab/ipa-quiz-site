@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。壁のせき板を二日で外せるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "この条件で最小存置期間を2日とする記述が誤りです。",
+      "say": "壁のせき板は、固まる前のコンクリートの形を保ちます。材齢で外す時期を決めるときは、セメントの種類と、存置中の平均気温をそろえて表を読みます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -108,7 +108,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "セメントの種類、部位、平均気温を組み合わせて判定します。",
+      "say": "普通ポルトランドセメントで平均気温十五度以上なら、材齢でみる最小存置期間は三日です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -120,8 +120,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "公共建築工事標準仕様書によれば、使用するセメントを普通ポルトランドセメントとしたコンクリートの壁のせき板の最小存置期間は、コンクリートの材齢による場合、存置期間中の平均気温が15℃以上のとき、2日とされている。",
-      "error_span": "公共建築工事標準仕様書によれば、使用するセメントを普通ポルトランドセメントとしたコンクリートの壁のせき板の最小存置期間は、コンクリートの材齢による場合、存置期間中の平均気温が15℃以上のとき、2日とされている。",
+      "judgement_span": "2日とされている",
+      "error_span": "2日",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -139,6 +139,27 @@
       "literal": "℃",
       "meaning": "原文の記号または技術表記",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "壁のせき板の最小存置期間",
+      "caption": "普通ポルトランドセメント・材齢による場合",
+      "rows": [
+        [
+          "平均気温",
+          "15 ℃以上"
+        ],
+        [
+          "最小存置期間",
+          "3日"
+        ]
+      ]
     }
   ]
 }

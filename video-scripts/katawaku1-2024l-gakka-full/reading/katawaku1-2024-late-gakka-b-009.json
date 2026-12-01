@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。木材加工用丸のこ盤又は帯のこ盤を使用する際には、原則として、手袋を使用する。",
+      "say": "正解はハ。のこ盤で原則として手袋を使う、という記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。加工材の反発を防ぐ装置を設けるという記述は適切です。",
+      "say": "イの反発予防装置は、木材が作業者側へ押し戻されるのを抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。回転する歯への接触を防ぐ装置を設ける記述は適切です。",
+      "say": "ロの接触予防装置は、丸のこの歯に手などが触れるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。切断に必要のない歯の部分を覆う記述は適切です。",
+      "say": "ニの帯のこ盤では、木材を切るのに使わない歯を覆うのが適切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "手袋は刃や回転部への巻込みにつながるおそれがあり。",
+      "say": "手袋が回る刃に引っ掛かると、手ごと引き込まれるおそれがあります。木材を切るときに手袋を一律に使うという考え方が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "原則使用するとする記述は不適切です。",
+      "say": "歯との接触や木材の跳ね返りを装置で防ぎ、手袋の巻込みにも注意します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,6 +211,33 @@
       "error_span": "木材加工用帯のこ盤の歯の切断に必要な部分以外の部分には、覆い等を設ける。",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "木材加工用のこ盤の安全",
+      "caption": "防ぐ危険と対策を対応させる",
+      "rows": [
+        [
+          "丸のこ盤",
+          "反発予防装置・接触予防装置"
+        ],
+        [
+          "帯のこ盤",
+          "切断に使わない歯を覆う"
+        ],
+        [
+          "手袋",
+          "刃への巻込みのおそれ"
+        ]
+      ]
     }
   ]
 }

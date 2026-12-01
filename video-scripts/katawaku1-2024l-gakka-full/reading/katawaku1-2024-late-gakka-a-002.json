@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。セパレータの間隔には側圧が関係します。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "セパレータは側圧に対して型枠の間隔を保つための部材です。",
+      "say": "打ち込んだコンクリートが型枠を横に押します。セパレータは型枠が開かないように引き止めます。側圧に応じて一本が受け持つ範囲を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "側圧の大きさを考慮し、荷重を支えられる配置間隔を決めます。",
+      "say": "同じ部材なら、横からの力が大きいほど配置を密にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -130,6 +130,24 @@
       "error_span": "セパレータの間隔は、型枠にかかる側圧により決められる。",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "側圧と配置",
+      "caption": "1本が受け持つ力を抑える",
+      "rows": [
+        [
+          "側圧が大きい",
+          "間隔を狭める"
+        ],
+        [
+          "間隔が広い",
+          "1本が受け持つ面積が大きい"
+        ]
+      ]
     }
   ]
 }

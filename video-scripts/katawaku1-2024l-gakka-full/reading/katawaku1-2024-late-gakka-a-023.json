@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。柱の主筋は断面積を合計して比べます。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "建築基準法施行令の鉄筋コンクリート造の柱では、主筋の断面積の合計をコンクリート断面積の0.8パーセント以上とします。",
+      "say": "柱を横向きに輪切りにしたと考えます。その断面に入る主筋すべての面積を足し、コンクリートの断面積に対する割合を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -108,7 +108,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "比較するのは主筋一本の断面積ではなく、合計です。",
+      "say": "主筋の合計は、コンクリート断面積の〇点八パーセント以上です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,6 +145,31 @@
     {
       "claim": "柱の主筋の断面積の合計はコンクリート断面積の0.8パーセント以上。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_77"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "柱の主筋量",
+      "caption": "鉄筋コンクリート造の柱",
+      "rows": [
+        [
+          "分子",
+          "主筋の断面積の合計"
+        ],
+        [
+          "分母",
+          "コンクリートの断面積"
+        ],
+        [
+          "下限",
+          "0.8 %"
+        ]
+      ]
     }
   ]
 }

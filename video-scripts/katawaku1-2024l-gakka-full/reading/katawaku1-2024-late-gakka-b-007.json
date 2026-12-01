@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。約40トンです。",
+      "say": "正解はロ。スラブを含めて、材料はおよそ四十トンです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "この設問で用いる目安は、一平方メートル当たり約40キログラムです。",
+      "say": "型枠千平方メートルに対し、一平方メートル当たり約四十キログラムを見込みます。千に四十を掛けると、四万キログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "1000平方メートル分なので約4万キログラム、すなわち約40トンです。",
+      "say": "四万キログラムを千で割って、約四十トンに換算します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,6 +203,33 @@
       "literal": "0m²",
       "meaning": "原文の記号または技術表記",
       "reading": "0平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "合板型枠の材料重量",
+      "caption": "スラブ型枠を含む見積り",
+      "pinned_numbers": [
+        "面積 1,000 m²",
+        "目安 40 kg/m²",
+        "1 t ＝ 1,000 kg"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "材料重量",
+          "1,000 × 40 ＝ 40,000 kg"
+        ],
+        [
+          "トン換算",
+          "40,000 ÷ 1,000 ＝ 40 t"
+        ]
+      ]
     }
   ]
 }

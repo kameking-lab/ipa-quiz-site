@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。圧接部のふくらみの直径は、鉄筋径の一点四倍以上です。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "圧接部のふくらみの直径を鉄筋径の2倍以上とする数値が誤りです。",
+      "say": "ガス圧接は加熱した鉄筋の端を押し合わせます。押し付けた部分にできるふくらみの太さを、鉄筋径と比べます。直径の下限は二倍ではなく一点四倍です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -108,7 +108,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "ふくらみの直径と長さの基準を区別して確認します。",
+      "say": "太さが違う鉄筋なら、細い方の径を基準にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -120,8 +120,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "公共建築工事標準仕様書によれば、鉄筋のガス圧接における圧接後の圧接部のふくらみの直径は、鉄筋径（径の異なる場合は細い方の鉄筋径）の2倍以上とする。",
-      "error_span": "公共建築工事標準仕様書によれば、鉄筋のガス圧接における圧接後の圧接部のふくらみの直径は、鉄筋径（径の異なる場合は細い方の鉄筋径）の2倍以上とする。",
+      "judgement_span": "2倍以上とする",
+      "error_span": "2倍",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -132,6 +132,20 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "圧接部のふくらみ",
+      "caption": "径が異なるときは細い鉄筋を基準にする",
+      "rows": [
+        [
+          "ふくらみの直径",
+          "鉄筋径の1.4倍以上"
+        ]
+      ]
     }
   ]
 }

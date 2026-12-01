@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。500万円です。",
+      "say": "正解はイ。型枠工事では、一件五百万円が境目です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "型枠工事のように建築一式以外の工事では、一件の請負代金が500万円未満なら軽微な建設工事に当たります。",
+      "say": "型枠工事のような建築一式以外の工事は、請負代金が一件五百万円未満なら軽微な建設工事です。五百万円ちょうどは許可が必要な側に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "この設問では500万円以上で、一つの都道府県の区域内だけに営業所を設けるため、その都道府県知事の許可を受けます。",
+      "say": "一つの都道府県だけに営業所を持ち、この金額以上なら知事の許可が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,6 +201,27 @@
     {
       "claim": "建築一式以外の工事の軽微な工事は請負代金500万円未満。",
       "source": "https://laws.e-gov.go.jp/law/331CO0000000273#Mp-At_1_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "型枠工事の建設業許可",
+      "caption": "都道府県をまたがずに営業所を設ける場合",
+      "rows": [
+        [
+          "500万円未満",
+          "軽微な建設工事"
+        ],
+        [
+          "500万円以上",
+          "都道府県知事の許可"
+        ]
+      ]
     }
   ]
 }

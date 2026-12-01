@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エー点200ニュートンビー点300ニュートンです。",
+      "say": "正解はハ。エーは二百ニュートン、ビーは三百ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "支点エー回りのモーメントを釣り合わせます。",
+      "say": "下向きの荷重は五百ニュートンで、エーから三メートルの位置です。ビーはエーから五メートル。まずエーを中心に回そうとする力を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ビーの反力に支点間距離5メートルを掛けた値は、500ニュートンに3メートルを掛けた値と等しいので、ビーは300ニュートンです。",
+      "say": "荷重による回す働きは五百掛ける三で、千五百です。ビーの反力はこれを五で割って三百ニュートン。残りの二百ニュートンをエーが受けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "上下の力を釣り合わせると、エーは残り200ニュートンです。",
+      "say": "荷重に近いビーの反力が大きく、二つの反力の合計は五百ニュートンです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -241,6 +241,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "単純梁の支点反力",
+      "caption": "Aまわりのモーメントと上下の力が釣り合う",
+      "pinned_numbers": [
+        "荷重 500 N",
+        "Aから荷重 3 m",
+        "AからB 5 m"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "荷重のモーメント",
+          "500 × 3 ＝ 1,500 N·m"
+        ],
+        [
+          "Bの反力",
+          "1,500 ÷ 5 ＝ 300 N"
+        ],
+        [
+          "Aの反力",
+          "500 − 300 ＝ 200 N"
+        ]
+      ]
     }
   ]
 }
