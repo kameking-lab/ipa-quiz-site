@@ -1,0 +1,305 @@
+{
+  "question_id": "jidosha-2023-second-2-diesel-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図の電動ファン回路の電圧計A・Bに関する記述として、適切なものはどれか。図は停止時を示し、配線抵抗は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "停止時、Aは12 V。"
+      },
+      {
+        "label_official": "2",
+        "text": "高速回転時、Aは12 V。"
+      },
+      {
+        "label_official": "3",
+        "text": "高速回転時、Bは12 V。"
+      },
+      {
+        "label_official": "4",
+        "text": "低速回転時、Bは0 V。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "図の電動ファン回路の電圧計A・Bに関する記述として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。冷却ファンの電圧。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の電動ファン回路の電圧計A、Bに関する記述として、適切なものはどれか。図は停止時を示し、配線抵抗は無視する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "冷却水の温度を受ける制御装置が2つのリレーを操作します。ファン、モータの端子間をAで測り、下流の抵抗を通る部分の端子間をBで測ります。電源は12ボルトです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、停止時、Aは12ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、高速回転時、Aは12ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、高速回転時、Bは12ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、低速回転時、Bは0ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の電動ファン回路の電圧計A、Bに関する記述として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。高速回転時、Aは12ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "条件は、電源12ボルト、配線抵抗0オームです。高速時は抵抗を迂回します。Aが測るモータの上端は12ボルト、下端はアースにつながるので0ボルトです。差は12ボルトです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高速回転時、Aは12ボルト、という内容でした。高速時はリレーが作動し、レジスタを経由せずモータが接地される。Aで測るモータ両端には12Vがかかる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、停止時、Aは12ボルト、という内容でした。停止時はファンへの電源側の回路が開いており、Aが測るモータ両端の電圧は0Vです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高速回転時、Bは12ボルト、という内容でした。高速時はレジスタを通らず、Bで測るレジスタ両端の電圧は0Vとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、低速回転時、Bは0ボルト、という内容でした。低速時はモータとレジスタが直列となる。レジスタに電流が流れるので、Bには電圧降下が現れる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q6.16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "Aで測るモータ両端には12Vがかかる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "停止時、Aは12 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "高速回転時、Aは12 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高速回転時、Bは12 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "低速回転時、Bは0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q6.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2023-second-2-diesel/q06.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2023-second-2-diesel/q06.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.11",
+        "q6.12"
+      ],
+      "kind": "calc",
+      "title": "冷却ファンの電圧",
+      "rows": [
+        [
+          "高速時のA",
+          "12 − 0 ＝ 12 V"
+        ],
+        [
+          "高速時のB",
+          "抵抗を迂回するので0 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源12 V",
+        "配線抵抗0 Ω"
+      ],
+      "progressive": true
+    }
+  ]
+}
