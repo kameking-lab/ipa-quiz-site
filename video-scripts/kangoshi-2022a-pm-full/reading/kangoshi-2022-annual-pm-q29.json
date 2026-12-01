@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "歯周病について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原因はウイルス感染が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "発症の直接因子として飲酒がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "真性ポケットが形成される歯周炎を含む。"
+      },
+      {
+        "label_official": "4",
+        "text": "破壊が歯槽骨まで及んでいるのは歯肉炎である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "歯周病について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問29。歯を支える組織の病気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "歯周病について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原因はウイルス感染が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発症の直接因子として飲酒がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。真性ポケットが形成される歯周炎を含む。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。破壊が歯槽骨まで及んでいるのは歯肉炎である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歯周病について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。真性ポケットが形成される歯周炎を含む。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "歯周病では、歯の周りにある歯肉や歯を支える骨に炎症が及びます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、真性ポケットが形成される歯周炎を含むという内容でした。歯周病には歯肉炎と歯周炎が含まれる。歯周炎では付着や歯槽骨が破壊され、真性ポケットが形成される。炎症が及ぶ範囲で区別する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、原因はウイルス感染が多いという内容でした。歯垢中の細菌による炎症が中心で、ウイルスが主な原因ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、発症の直接因子として飲酒があるという内容でした。直接の主な因子は歯垢であり、飲酒そのものではない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、破壊が歯槽骨まで及んでいるのは歯肉炎であるという内容でした。歯肉炎は炎症が歯肉に限局し、歯槽骨破壊を伴うものは歯周炎である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "歯周病には歯肉炎と歯周炎が含まれる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原因はウイルス感染が多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発症の直接因子として飲酒がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "真性ポケットが形成される歯周炎を含む。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "破壊が歯槽骨まで及んでいるのは歯肉炎である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "compare",
+      "title": "歯を支える組織の病気",
+      "rows": [
+        [
+          "歯周炎",
+          "歯を支える組織が壊れる"
+        ],
+        [
+          "現れる所見",
+          "真性ポケット"
+        ]
+      ]
+    }
+  ]
+}

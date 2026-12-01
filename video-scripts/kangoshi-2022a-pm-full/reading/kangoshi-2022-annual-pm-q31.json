@@ -1,0 +1,236 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html",
+      "https://www.mhlw.go.jp/toukei/list/dl/71-r02/07.pdf",
+      "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai20/dl/gaikyouR2.pdf",
+      "https://www.stat.go.jp/data/roudou/rireki/nen/ft/pdf/2020.pdf"
+    ]
+  },
+  "original": {
+    "prompt": "令和2年度(2020 年度)の家族に関する調査で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "人口動態調査では合計特殊出生率が1.54 である。"
+      },
+      {
+        "label_official": "2",
+        "text": "労働力調査では共働き世帯が専業主婦世帯より少ない。"
+      },
+      {
+        "label_official": "3",
+        "text": "人口動態調査では結婚後5年未満の離婚が約半数である。"
+      },
+      {
+        "label_official": "4",
+        "text": "雇用均等基本調査では男性の育児休業取得率が12.65 % である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "令和2年度、2020 年度、の家族に関する調査で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問31。家族に関する調査。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和2年度、2020 年度、の家族に関する調査で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。人口動態調査では合計特殊出生率が1.54 である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。労働力調査では共働き世帯が専業主婦世帯より少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。人口動態調査では結婚後5年未満の離婚が約半数である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。雇用均等基本調査では男性の育児休業取得率が12.65パーセント である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和2年度、2020 年度、の家族に関する調査で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。雇用均等基本調査では男性の育児休業取得率が12.65パーセント である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "家族についての統計は、設問が指定した調査年と世帯の区分を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、雇用均等基本調査では男性の育児休業取得率が12.65パーセント であるという内容でした。令和2年度雇用均等基本調査の男性育児休業取得率は12.65パーセント。統計ごとに調査対象と年を合わせ、ほかの年の出生率などと混同しない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、人口動態調査では合計特殊出生率が1.54 であるという内容でした。2020年の合計特殊出生率は1.54ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、労働力調査では共働き世帯が専業主婦世帯より少ないという内容でした。当該年は共働き世帯のほうが専業主婦世帯より多い。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、人口動態調査では結婚後5年未満の離婚が約半数であるという内容でした。結婚後5年未満の離婚が全体の約半数を占めるわけではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "令和2年度雇用均等基本調査の男性育児休業取得率は12.65パーセント。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "人口動態調査では合計特殊出生率が1.54 である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "労働力調査では共働き世帯が専業主婦世帯より少ない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "人口動態調査では結婚後5年未満の離婚が約半数である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "雇用均等基本調査では男性の育児休業取得率が12.65 % である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ]
+}

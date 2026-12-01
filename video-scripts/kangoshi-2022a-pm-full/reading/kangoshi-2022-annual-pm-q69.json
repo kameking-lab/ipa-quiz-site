@@ -1,0 +1,289 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q69",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "A 病院の組織図を示す。\n\n医療安全管理を担う部門が横断的に活動する位置はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①"
+      },
+      {
+        "label_official": "2",
+        "text": "②"
+      },
+      {
+        "label_official": "3",
+        "text": "③"
+      },
+      {
+        "label_official": "4",
+        "text": "④"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医療安全管理を担う部門が横断的に活動する位置はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問69。病院の医療安全管理部門。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー病院の組織図を示す。医療安全管理を担う部門が横断的に活動する位置はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "組織図の最上段に丸1があり、下に指揮命令の線が伸びます。線の脇に丸2があります。丸3はその下に分かれた中央の部門です。丸4は右の部門の下の部署です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。丸1。組織図の最上段。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。丸2。上から下に伸びる線の脇。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。丸3。下に分かれた中央の部門。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。丸4。右側の部門の下の部署。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療安全管理を担う部門が横断的に活動する位置はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。丸2。上から下に伸びる線の脇。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "横断的に活動する部門は、ひとつの診療部門に限らず病院全体に関わります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、丸2。上から下に伸びる線の脇という内容でした。医療安全部門は各部門へ横断的に働きかけるため、病院長等の直下のスタッフ部門に置く。図では縦の命令系統の脇にある丸2が該当する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、丸1。組織図の最上段という内容でした。丸1は組織の最高責任者の位置であり、医療安全部門そのものの位置ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、丸3。下に分かれた中央の部門という内容でした。丸3は特定のライン部門の位置であり、全組織を横断する配置ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "15-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、丸4。右側の部門の下の部署という内容でした。丸4は一つの部門の下位組織で、横断的な活動の位置ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "16-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "医療安全部門は各部門へ横断的に働きかけるため、病院長等の直下のスタッフ部門に置く。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "②",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "④",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "15-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kangoshi/2022-pm-q69.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "組織図の最上段に丸1があり、下に指揮命令の線が伸びます。線の脇に丸2があります。丸3はその下に分かれた中央の部門です。丸4は右の部門の下の部署です。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kangoshi/2022-pm-q69.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "16-summary"
+      ],
+      "kind": "compare",
+      "title": "病院の医療安全管理部門",
+      "rows": [
+        [
+          "最上位の管理者",
+          "すぐ下に置く"
+        ],
+        [
+          "医療安全部門",
+          "全部門と連携"
+        ]
+      ]
+    }
+  ]
+}

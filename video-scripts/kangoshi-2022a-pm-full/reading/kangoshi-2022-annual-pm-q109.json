@@ -1,0 +1,238 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q109",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=48",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=2",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "次の文を読み109〜111 の問いに答えよ。A さん(58 歳、男性)は、年金の給付を受けて生活している父親(82 歳)と2人暮らしで、母親は2年前に亡くなっている。20 歳のときに統合失調症と診断された。20歳代で何回か仕事に就いたが長続きはしなかった。40 歳からは無職で、デイケアへ通所していた。1年前にデイケアを中断してからは、ほとんどの時間を自宅で過ごしているが、月1回の外来通院は継続している。A さんが飲まなかった薬がたくさん残っていることを父親が発見し、主治医に相談した。この相談をきっかけに、週1回の精神科訪問看護を導入することになった。初回訪問時にA さんは｢薬は飲み忘れたんです。心配かけてごめんなさい｣と父親と訪問看護師に話した。\n\nこのときの訪問看護師の対応で優先度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "父親に薬の管理を依頼する。"
+      },
+      {
+        "label_official": "2",
+        "text": "薬を飲み忘れない方法を話し合う。"
+      },
+      {
+        "label_official": "3",
+        "text": "外来受診時に薬局の薬剤師に服薬指導を依頼する。"
+      },
+      {
+        "label_official": "4",
+        "text": "デイケアの再開を主治医と相談するように提案する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "このときの訪問看護師の対応で優先度が高いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問109。在宅で服薬を続ける方法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み109から111 の問いに答えよ。エーさん、58 歳、男性、は、年金の給付を受けて生活している父親、82 歳、と2人暮らしで、母親は2年前に亡くなっている。20 歳のときに統合失調症と診断された。20歳代で何回か仕事に就いたが長続きはしなかった。40 歳からは無職で、デイケアへ通所していた。1年前にデイケアを中断してからは、ほとんどの時間を自宅で過ごしているが、月1回の外来通院は継続している。エーさんが飲まなかった薬がたくさん残っていることを父親が発見し、主治医に相談した。この相談をきっかけに、週1回の精神科訪問看護を導入することになった。初回訪問時にA さんは薬は飲み忘れたんです。心配かけてごめんなさいと父親と訪問看護師に話した。このときの訪問看護師の対応で優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。父親に薬の管理を依頼する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。薬を飲み忘れない方法を話し合う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外来受診時に薬局の薬剤師に服薬指導を依頼する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デイケアの再開を主治医と相談するように提案する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このときの訪問看護師の対応で優先度が高いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。薬を飲み忘れない方法を話し合う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "内服を忘れる場面を本人から聴き、暮らしの中で続けられる方法を探ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、薬を飲み忘れない方法を話し合うという内容でした。飲み忘れを認めている本人と、生活の中で続けられる方法を話し合う。高齢の父親へ管理を任せる前に、本人の力を支える。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、父親に薬の管理を依頼するという内容でした。父親に任せるだけでは本人の服薬管理能力を育てられない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、外来受診時に薬局の薬剤師に服薬指導を依頼するという内容でした。薬剤師との連携も有用だが、まず今の飲み忘れへの対策を話し合う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、デイケアの再開を主治医と相談するように提案するという内容でした。デイケア再開よりも、訪問導入のきっかけとなった服薬の問題に対応する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "飲み忘れを認めている本人と、生活の中で続けられる方法を話し合う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "父親に薬の管理を依頼する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "薬を飲み忘れない方法を話し合う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外来受診時に薬局の薬剤師に服薬指導を依頼する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "デイケアの再開を主治医と相談するように提案する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ]
+}

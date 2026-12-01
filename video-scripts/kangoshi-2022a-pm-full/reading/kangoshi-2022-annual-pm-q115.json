@@ -1,0 +1,240 @@
+{
+  "question_id": "kangoshi-2022-annual-pm-q115",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05c_01.pdf#page=52",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-05seitou.pdf#page=2",
+    "law_reference_date": "2023-02-12",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp230524-03_04_05.html",
+      "https://laws.e-gov.go.jp/api/1/lawdata/426AC0000000050"
+    ]
+  },
+  "original": {
+    "prompt": "次の文を読み115〜117 の問いに答えよ。A さん(50 歳、男性、自営業)は妻(48 歳)、長男(23 歳、会社員)と3人で暮らしている。3年前から歩行時のふらつきを自覚していたが、日常生活動作〈ADL〉は自立していた。最近、転倒が多くなり医療機関を受診して頭部CT 検査を受けたところ、小脳と脳幹に萎縮を認め、遺伝性の脊髄小脳変性症と診 断された。A さんは｢母も同じ疾患で亡くなりました。妹が同じ敷地内に1人で暮らしていますが、妹も転ぶことが多くなり、医師の勧めで遺伝子診断を受ける予定です。明日、保健所に難病の医療費助成の申請に行くのですが、保健師に伝えた方がよいことはありますか｣と看護師に質問した。\n\nA さんから保健師に伝える内容で優先度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "長男の仕事内容"
+      },
+      {
+        "label_official": "2",
+        "text": "A さんの経済状況"
+      },
+      {
+        "label_official": "3",
+        "text": "母親の病状の経過"
+      },
+      {
+        "label_official": "4",
+        "text": "妹の遺伝子診断の予定"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エーさんから保健師に伝える内容で優先度が高いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問115。難病の医療費助成の相談。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み115から117 の問いに答えよ。エーさん、50 歳、男性、自営業、は妻、48 歳、長男、23 歳、会社員、と3人で暮らしている。3年前から歩行時のふらつきを自覚していたが、日常生活動作、ADL、は自立していた。最近、転倒が多くなり医療機関を受診して頭部CT 検査を受けたところ、小脳と脳幹に萎縮を認め、遺伝性の脊髄小脳変性症と診 断された。エーさんは母も同じ疾患で亡くなりました。妹が同じ敷地内に1人で暮らしていますが、妹も転ぶことが多くなり、医師の勧めで遺伝子診断を受ける予定です。明日、保健所に難病の医療費助成の申請に行くのですが、保健師に伝えた方がよいことはありますかと看護師に質問した。エーさんから保健師に伝える内容で優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。長男の仕事内容。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーさんの経済状況。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。母親の病状の経過。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。妹の遺伝子診断の予定。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんから保健師に伝える内容で優先度が高いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーさんの経済状況。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "指定難病の制度を利用するとき、医療費の自己負担の上限は所得などで変わります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーさんの経済状況という内容でした。指定難病の医療費助成では世帯の所得等によって自己負担上限が異なる。申請に向け、本人の経済状況を把握することが優先される。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、長男の仕事内容という内容でした。長男の仕事内容より、申請する本人の経済状況が直接関係する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、母親の病状の経過という内容でした。家族歴は診療上重要だが、今の助成申請の優先情報ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、妹の遺伝子診断の予定という内容でした。妹の検査予定は妹自身の情報であり、本人の医療費申請の最優先事項ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "指定難病の医療費助成では世帯の所得等によって自己負担上限が異なる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "長男の仕事内容",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A さんの経済状況",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "母親の病状の経過",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "妹の遺伝子診断の予定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "数値の範囲"
+    }
+  ]
+}
