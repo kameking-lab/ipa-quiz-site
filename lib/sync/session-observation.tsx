@@ -29,7 +29,7 @@ export function SyncSessionObservationProvider({ children }: { children: ReactNo
   }, []);
 
   useEffect(() => {
-    const invalidate = (event: Event) => {
+    const invalidate = (event?: Event) => {
       // History, pet and theme writes from another tab do not change auth.
       if (event instanceof StorageEvent && !affectsSyncIdentity(event)) return;
       current.current = null;

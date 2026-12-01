@@ -136,8 +136,14 @@ interface AccountRow {
 }
 export async function ensureRevenueCatAccount(userId: string) {
   const c = requireMobileReady(), appUserId = appUserIdentity(userId, c.identitySecret);
-  await prisma.$executeRawUnsafe('INSERT INTO "MobileRevenueCatAccount" ("userId", "appUserId") VALUES ($1,$2) ON CONFLICT ("userId") DO NOTHING', userId, appUserId);
-  const rows = await prisma.$queryRawUnsafe<AccountRow[]>('SELECT * FROM "MobileRevenueCatAccount" WHERE "userId"=$1', userId);
+  const read = () => prisma.$queryRawUnsafe<AccountRow[]>('SELECT * FROM "MobileRevenueCatAccount" WHERE "userId"=$1', userId);
+  // Practice revalidates the persisted snapshot on every check. Existing
+  // accounts need no write; the first creation remains safe across requests.
+  let rows = await read();
+  if (!rows[0]) {
+    await prisma.$executeRawUnsafe('INSERT INTO "MobileRevenueCatAccount" ("userId", "appUserId") VALUES ($1,$2) ON CONFLICT ("userId") DO NOTHING', userId, appUserId);
+    rows = await read();
+  }
   if (rows[0]?.appUserId !== appUserId) throw new BillingError("mobile_identity_conflict", 503);
   return rows[0];
 }
