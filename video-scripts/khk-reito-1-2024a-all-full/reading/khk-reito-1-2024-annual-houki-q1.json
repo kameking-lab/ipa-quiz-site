@@ -1,0 +1,321 @@
+{
+  "question_id": "khk-reito-1-2024-annual-houki-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6ACGX-W.pdf",
+    "answer_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6fy_kaitou.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次のイ、ロ、ハの記述のうち、正しいものはどれか。\nイ．第一種製造者である法人について合併があった場合、その合併後存続する法人は、第一種製\n造者の地位を承継する。\nロ．常用の温度40度において圧力が1メガパスカルとなる圧縮ガス（圧縮アセチレンガスを除\nく。）であって、現在の圧力が0.9メガパスカルのものは高圧ガスではない。\nハ．圧力が0.2メガパスカルとなる場合の温度が30度である液化ガスであって、常用の温度に\nおいて圧力が0.15メガパスカルであるものは高圧ガスではない。",
+    "conditions": [
+      "2024年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ハ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "4",
+        "text": "ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ロ、ハ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "高圧ガス保安法上正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。高圧ガスの製造区分。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2024年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のイ、ロ、ハの記述のうち、正しいものはどれか。記述イ。第一種製造者である法人について合併があった場合、その合併後存続する法人は、第一種製造者の地位を承継する。記述ロ。常用の温度40度において圧力が1メガパスカルとなる圧縮ガス、圧縮アセチレンガスを除く。であって、現在の圧力が0.9メガパスカルのものは高圧ガスではない。記述ハ。圧力が0.2メガパスカルとなる場合の温度が30度である液化ガスであって、常用の温度において圧力が0.15メガパスカルであるものは高圧ガスではない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、ロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ロ、ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イ、ロ、ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高圧ガス保安法上正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。イ、ロ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。イ、ロ。イは正しい記述です。第一種製造者である法人の合併では、合併後存続する法人が地位を承継する。ロも正しい。圧縮アセチレンガス以外の圧縮ガスは、常用温度で1メガパスカル以上となり、かつ現に1メガパスカル以上であるもの、又は35度で1メガパスカル以上となるものが高圧ガスに該当する、高圧ガス保安法第2条第1号。本問は現在圧が0.9メガパスカルで前者を満たさず、40度で1メガパスカルなので35度では1メガパスカル未満となり後者も満たさない。したがって高圧ガスではありません。ハは誤りです。液化ガスは0.2メガパスカルとなる温度が35度以下なら該当し、本問は30度なので、常用温度で0.15メガパスカルでも高圧ガスである、同条第3号。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。イ。記述ロが抜けています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。ハ。記述ハを含む組合せです。記述イ、ロが抜けています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。ロ、ハ。記述ハを含む組合せです。記述イが抜けています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。イ、ロ、ハ。記述ハを含む組合せです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第一種製造者である法人の合併では、合併後存続する法人が地位を承継する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "compare",
+      "title": "高圧ガスの製造区分",
+      "rows": [
+        [
+          "判断のポイント1",
+          "第1種製造者である法人の合併では、合併後存続する法人が地位を承継する"
+        ],
+        [
+          "判断のポイント2",
+          "したがって高圧ガスではない"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "圧力",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "温度",
+      "reading": "度"
+    }
+  ]
+}

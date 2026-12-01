@@ -1,0 +1,332 @@
+{
+  "question_id": "khk-kikai-kou-2024-annual-hoki-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6ACEX-W.pdf",
+    "answer_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6fy_kaitou.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次のイ、ロ、ハの記述のうち、正しいものはどれか。\n\n  イ.高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のために、高\n   圧ガスの製造、貯蔵、販売、移動その他の取扱及び消費の規制をすることを定めているが、容\n   器の製造及び取扱を規制することは定めていない。\n  ロ.現在の圧力が0.9 メガパスカルの圧縮ガス(圧縮アセチレンガスを除く。)であって、温度\n      35 度において圧力が1 メガパスカルとなるものは高圧ガスではない。\n  ハ.温度35 度において圧力が0.2 メガパスカル未満である液化ガスであっても、高圧ガスとな\n   るものがある。",
+    "conditions": [
+      "2024年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ハ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ、ロ"
+      },
+      {
+        "label_official": "4",
+        "text": "ロ、ハ"
+      },
+      {
+        "label_official": "5",
+        "text": "イ、ロ、ハ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "高圧ガス保安法上正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。高圧ガスの区分。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2024年4月1日現在施行されている高圧ガス保安法に係る法令に基づく。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のイ、ロ、ハの記述のうち、正しいものはどれか。記述イ。高圧ガス保安法は、高圧ガスによる災害を防止して公共の安全を確保する目的のために、高圧ガスの製造、貯蔵、販売、移動その他の取扱及び消費の規制をすることを定めているが、容器の製造及び取扱を規制することは定めていない。記述ロ。現在の圧力が0.9メガパスカルの圧縮ガス、圧縮アセチレンガスを除く。であって、温度35度において圧力が1メガパスカルとなるものは高圧ガスではない。記述ハ。温度35度において圧力が0.2メガパスカル未満である液化ガスであっても、高圧ガスとなるものがある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、ロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ロ、ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イ、ロ、ハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高圧ガス保安法上正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ハ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "圧縮ガスは、気体を押し縮めたものです。液化ガスは、冷却や加圧で液体にしたものです。法では種類ごとに異なる圧力の基準を使います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。ハ。記述イ。誤り。高圧ガス保安法は容器の製造と取扱いも規制する。記述ロ。誤り。圧縮アセチレン以外は35度で1メガパスカルとなる圧縮ガスも高圧ガスに該当する。記述ハ。正しい。液化シアン化水素等には別途指定があり、35度で0.2メガパスカル未満でも該当するものがあります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。イ。記述イを含む組合せです。記述ハが抜けています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。イ、ロ。記述イ、ロを含む組合せです。記述ハが抜けています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。ロ、ハ。記述ロを含む組合せです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。イ、ロ、ハ。記述イ、ロを含む組合せです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高圧ガス保安法は容器の製造と取扱いも規制する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ロ、ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "イ、ロ、ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "高圧ガスの区分",
+      "rows": [
+        [
+          "記述イ",
+          "高圧ガス保安法は容器の製造と取扱いも規制する"
+        ],
+        [
+          "記述ロ",
+          "圧縮アセチレン以外は35度で1 MPaとなる圧縮ガスも高圧ガスに該当する"
+        ],
+        [
+          "記述ハ",
+          "液化シアン化水素等には別途指定があり、35度で0.2 MPa未満でも該当するものがある"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "圧力",
+      "reading": "メガパスカル"
+    }
+  ]
+}

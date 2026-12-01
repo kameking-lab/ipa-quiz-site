@@ -1,0 +1,341 @@
+{
+  "question_id": "kenchikushi2-2023-annual-II-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2023-1st-gakka1_2-r.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2023-1st-gokakukijun-r.pdf",
+    "law_reference_date": "2023-01-01"
+  },
+  "original": {
+    "prompt": "次の行為のうち、建築基準法上、全国どの場所においても、確認済証の交付を受ける必要があるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨造平家建て、延べ面積300 m²の、鉄道のプラットホームの上家の新築"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄骨造2階建て、延べ面積100 m²の一戸建て住宅の新築"
+      },
+      {
+        "label_official": "3",
+        "text": "鉄筋コンクリート造、高さ2mの擁壁の築造"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄筋コンクリート造2階建て、延べ面積300 m²の共同住宅から事務所への用途の変更"
+      },
+      {
+        "label_official": "5",
+        "text": "木造3階建て、延べ面積210 m²、高さ9mの一戸建て住宅における、木造平家建て、床面積10 m²の倉庫の増築"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法の建築確認について、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。建築確認。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の行為のうち、建築基準法上、全国どの場所においても、確認済証の交付を受ける必要があるものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨造平家建て、延べ面積300平方メートルの、鉄道のプラットホームの上家の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鉄骨造2階建て、延べ面積100平方メートルの一戸建て住宅の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉄筋コンクリート造、高さ2メートルの擁壁の築造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄筋コンクリート造2階建て、延べ面積300平方メートルの共同住宅から事務所への用途の変更。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。木造3階建て、延べ面積210平方メートル、高さ9メートルの一戸建て住宅における、木造平家建て、床面積10平方メートルの倉庫の増築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法の建築確認について、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。鉄骨造2階建て、延べ面積100平方メートルの一戸建て住宅の新築。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "建築確認は、工事を始める前に、建築計画が法令に合うか確認する手続です。できあがった建物を調べる検査とは時期が違います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。鉄骨造2階建て、延べ面積100平方メートルの一戸建て住宅の新築。鉄骨造は木造以外で、2階建てなら面積100平方メートルでも当時の法第6条第1項第3号に該当します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。鉄骨造平家建て、延べ面積300平方メートルの、鉄道のプラットホームの上家の新築。鉄道のプラットホームの上家は、法第2条第1号の建築物の定義から除かれています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。鉄筋コンクリート造、高さ2メートルの擁壁の築造。工作物として確認が必要な擁壁は、高さが2メートルを超えるものです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。鉄筋コンクリート造2階建て、延べ面積300平方メートルの共同住宅から事務所への用途の変更。事務所への用途変更は、変更後の用途が法別表第一の対象用途に該当しません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。木造3階建て、延べ面積210平方メートル、高さ9メートルの一戸建て住宅における、木造平家建て、床面積10平方メートルの倉庫の増築。増築部分が10平方メートルで、防火地域・準防火地域外なら法第6条第2項による例外があります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題時の法第6条第1項第3号では、木造以外で2階以上の建築物の新築は確認の対象です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造平家建て、延べ面積300 m²の、鉄道のプラットホームの上家の新築",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "鉄骨造2階建て、延べ面積100 m²の一戸建て住宅の新築",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造、高さ2mの擁壁の築造",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造2階建て、延べ面積300 m²の共同住宅から事務所への用途の変更",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "木造3階建て、延べ面積210 m²、高さ9mの一戸建て住宅における、木造平家建て、床面積10 m²の倉庫の増築",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "建築確認",
+      "rows": [
+        [
+          "1番",
+          "鉄道のプラットホームの上家は、法第2条第1号の建築物の定義から除かれています"
+        ],
+        [
+          "2番",
+          "鉄骨造は木造以外で、2階建てなら面積100 m²でも当時の法第6条第1項第3号に該当します"
+        ],
+        [
+          "3番",
+          "工作物として確認が必要な擁壁は、高さが2 mを超えるものです"
+        ],
+        [
+          "4番",
+          "事務所への用途変更は、変更後の用途が法別表第一の対象用途に該当しません"
+        ],
+        [
+          "5番",
+          "増築部分が10 m²で、防火地域・準防火地域外なら法第6条第2項による例外があります"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "面積",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さ",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20220820_504AC0000000044"
+    },
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20221216_504CO0000000381"
+    }
+  ]
+}

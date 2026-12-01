@@ -1,0 +1,302 @@
+{
+  "question_id": "kenchikushi2-2025-annual-II-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2025-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2025-1st-gokakukijun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "次の建築物のうち、建築基準法上、新築することができるものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第一種低層住居専用地域内における延べ面積200m²の神社に附属する2階建て、延べ面積50m²の自動車車庫"
+      },
+      {
+        "label_official": "2",
+        "text": "第一種中高層住居専用地域内における2階建て、延べ面積500m²の旅館"
+      },
+      {
+        "label_official": "3",
+        "text": "準住居地域内における平家建て、延べ面積300m²、客席の床面積の合計150m²の演芸場"
+      },
+      {
+        "label_official": "4",
+        "text": "田園住居地域内における2階建て、延べ面積500m²の警察署"
+      },
+      {
+        "label_official": "5",
+        "text": "工業専用地域内における平家建て、延べ面積150m²の物品販売業を営む店舗"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法の用途制限について、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。用途制限。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の建築物のうち、建築基準法上、新築することができるものはどれか。ただし、特定行政庁の許可は受けないものとし、用途地域以外の地域、地区等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第一種低層住居専用地域内における延べ面積200平方メートルの神社に附属する2階建て、延べ面積50平方メートルの自動車車庫。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第一種中高層住居専用地域内における2階建て、延べ面積500平方メートルの旅館。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。準住居地域内における平家建て、延べ面積300平方メートル、客席の床面積の合計150平方メートルの演芸場。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。田園住居地域内における2階建て、延べ面積500平方メートルの警察署。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。工業専用地域内における平家建て、延べ面積150平方メートルの物品販売業を営む店舗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法の用途制限について、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。準住居地域内における平家建て、延べ面積300平方メートル、客席の床面積の合計150平方メートルの演芸場。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。準住居地域内における平家建て、延べ面積300平方メートル、客席の床面積の合計150平方メートルの演芸場。新築できます。準住居地域では客席床面積合計200平方メートル未満の演芸場等を許容する。客席150平方メートルはこの範囲内です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。第一種低層住居専用地域内における延べ面積200平方メートルの神社に附属する2階建て、延べ面積50平方メートルの自動車車庫。新築できません。第一種低層住居専用地域の附属自動車車庫は1階建て等の条件に限られる。小規模でも2階建ての車庫は認められない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。第一種中高層住居専用地域内における2階建て、延べ面積500平方メートルの旅館。新築できません。第一種中高層住居専用地域で旅館は認められる用途に含まれません。2階建て500平方メートルであっても用途制限に抵触する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。田園住居地域内における2階建て、延べ面積500平方メートルの警察署。新築できません。田園住居地域では、交番等の小規模な公益施設と一般の警察署を区別する。2階建て500平方メートルの警察署は許容用途の範囲を外れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。工業専用地域内における平家建て、延べ面積150平方メートルの物品販売業を営む店舗。新築できません。工業専用地域では一般の物品販売業の店舗は禁止用途。延べ面積150平方メートルという小規模さだけでは建築可能とはならない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "準住居地域では、客席部分の床面積合計が200平方メートル未満の劇場・演芸場等は建築できます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "第一種低層住居専用地域内における延べ面積200m²の神社に附属する2階建て、延べ面積50m²の自動車車庫",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "第一種中高層住居専用地域内における2階建て、延べ面積500m²の旅館",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "準住居地域内における平家建て、延べ面積300m²、客席の床面積の合計150m²の演芸場",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "田園住居地域内における2階建て、延べ面積500m²の警察署",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "工業専用地域内における平家建て、延べ面積150m²の物品販売業を営む店舗",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "面積",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20241101_506AC0000000053"
+    },
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20241101_506CO0000000312"
+    },
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20250401_504AC0000000069"
+    },
+    {
+      "claim": "判定根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20250401_506CO0000000172"
+    }
+  ]
+}

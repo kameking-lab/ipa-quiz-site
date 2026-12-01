@@ -1,0 +1,328 @@
+{
+  "question_id": "kenchikushi2-2023-annual-I-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2023-1st-gakka1_2-r.pdf#page=6",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2023-1st-gokakukijun-r.pdf"
+  },
+  "original": {
+    "prompt": "住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食器棚(幅1,800 mm、奥行450 mm)と6人掛けの食卓があるダイニングの広さを、内法面積で13 m²とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "寝室の気積を、1 人当たり6m³ とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "高齢者の使用する居室の作業領域の照度を、JISの照明設計基準の2倍程度とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "階段の昇り口の側壁に設ける足元灯の高さを、昇り口の1段目の踏面から上方に300 mmとした。"
+      },
+      {
+        "label_official": "5",
+        "text": "2階にあるバルコニーにおいて、バルコニーの床面からの高さが500 mmの腰壁の上部に設置する手摺の高さを、腰壁の上端から900 mmとした。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "住宅計画について、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。住宅計画。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食器棚、幅1800ミリメートル、奥行450ミリメートル、と6人掛けの食卓があるダイニングの広さを、内法面積で13平方メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。寝室の気積を、1人当たり6立方メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高齢者の使用する居室の作業領域の照度を、ジェーアイエスの照明設計基準の2倍程度とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。階段の昇り口の側壁に設ける足元灯の高さを、昇り口の1段目の踏面から上方に300ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2階にあるバルコニーにおいて、バルコニーの床面からの高さが500ミリメートルの腰壁の上部に設置する手摺の高さを、腰壁の上端から900ミリメートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅計画について、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。寝室の気積を、1人当たり6立方メートルとした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。寝室の気積を、1人当たり6立方メートルとした。床面積ではなく、天井高さを含んだ室容積を人数で割って確認します。6立方メートルは寝室の計画として過小です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。食器棚、幅1800ミリメートル、奥行450ミリメートル、と6人掛けの食卓があるダイニングの広さを、内法面積で13平方メートルとした。食器棚と6人掛け食卓を使うには、椅子を引く動作や背後の通路の広さを見込む必要があります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。高齢者の使用する居室の作業領域の照度を、ジェーアイエスの照明設計基準の2倍程度とした。高齢者の手元作業では必要な明るさが増えるため、作業範囲の照度を高くする計画に合理性があります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。階段の昇り口の側壁に設ける足元灯の高さを、昇り口の1段目の踏面から上方に300ミリメートルとした。足元灯を踏面近くに設けると、上り口で段の位置と高さを確認しやすくなります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。2階にあるバルコニーにおいて、バルコニーの床面からの高さが500ミリメートルの腰壁の上部に設置する手摺の高さを、腰壁の上端から900ミリメートルとした。腰壁が足掛かりになり得るため、床面だけでなく腰壁上端からも手すりの高さを確保します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "寝室では長時間にわたって空気環境を保つ必要があります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "食器棚(幅1,800 mm、奥行450 mm)と6人掛けの食卓があるダイニングの広さを、内法面積で13 m²とした",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "寝室の気積を、1 人当たり6m³ とした",
+      "error_span": "寝室の気積を、1 人当たり6m³ とした",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "高齢者の使用する居室の作業領域の照度を、JISの照明設計基準の2倍程度とした",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "階段の昇り口の側壁に設ける足元灯の高さを、昇り口の1段目の踏面から上方に300 mmとした",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2階にあるバルコニーにおいて、バルコニーの床面からの高さが500 mmの腰壁の上部に設置する手摺の高さを、腰壁の上端から900 mmとした",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "住宅計画",
+      "rows": [
+        [
+          "1番",
+          "食器棚と6人掛け食卓を使うには、椅子を引く動作や背後の通路の広さを見込む必要があります"
+        ],
+        [
+          "2番",
+          "床面積ではなく、天井高さを含んだ室容積を人数で割って確認します"
+        ],
+        [
+          "3番",
+          "高齢者の手元作業では必要な明るさが増えるため、作業範囲の照度を高くする計画に合理性があります"
+        ],
+        [
+          "4番",
+          "足元灯を踏面近くに設けると、上り口で段の位置と高さを確認しやすくなります"
+        ],
+        [
+          "5番",
+          "腰壁が足掛かりになり得るため、床面だけでなく腰壁上端からも手すりの高さを確保します"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "長さ",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "面積",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m3",
+      "meaning": "体積",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "原文の英字",
+      "reading": "ジェーアイエス"
+    }
+  ]
+}
