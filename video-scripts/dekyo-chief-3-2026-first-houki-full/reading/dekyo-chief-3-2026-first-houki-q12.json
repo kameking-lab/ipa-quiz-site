@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ワイヤレス固定電話用設備を2線式アナログ電話用設備に限った記述です。",
+      "say": "正解は1番。認定電気通信事業の役務とした定義が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ワイヤレス固定電話用設備の定義における設備の範囲を問うものです。1番の2線式アナログ電話用設備のうちという限定が誤りです。",
+      "say": "ワイヤレス固定電話は、固定電話の通信経路の一部に携帯電話の設備を使う仕組みです。一番は、認定電気通信事業に係るサービスを提供する設備としました。規則では、第一種適格電気通信事業者が第一号基礎的電気通信役務を提供するための設備です。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。携帯無線通信による役務に使われる事業用設備を示しています。",
+      "say": "二番の携帯電話用設備は、携帯無線通信によるサービス提供に使われる事業用設備です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。保留時間の総和を観測時間で割る、呼量の定義です。",
+      "say": "三番の呼量は、何件の通話があったかではなく、回線を使った時間の量です。一時間分の保留時間を合計し、一時間で割ります。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。集中による疎通能力の継続的で著しい低下が、異常ふくそうです。",
+      "say": "四番は、通信が一つの交換設備に集中し、通信を通す力が大きく落ち続ける異常ふくそうの定義です。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。パケット交換網へのアイピー接続と音声伝送携帯電話番号によって対象を定めています。",
+      "say": "五番のアイピー携帯電話用設備は、通信を小分けのデータで送る網へアイピーでつなぎ、規則で指定された番号を使います。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "呼量は呼の保留時間の総和を観測時間で割った量であり、異常ふくそうは通信集中による継続的で著しい疎通能力の低下です。",
+      "say": "ワイヤレス固定電話用設備の定義は、使う回線に加え、どのサービスを提供するかで決まります。",
       "transform_codes": [
         "format"
       ],
@@ -210,8 +210,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ワイヤレス固定電話用設備とは、２線式アナログ電話用設備のうち、第１種適格電気通信事業者が認定電気通信事業に係る電気通信役務を提供する電気通信事業の用に供する電気通信設備であって、その伝送路設備の一部に他の電気通信事業者が設置する携帯電話用設備を用いるものをいう。",
-      "error_span": "２線式アナログ電話用設備のうち",
+      "judgement_span": "認定電気通信事業に係る電気通信役務",
+      "error_span": "認定電気通信事業に係る電気通信役務",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -220,9 +220,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "携帯電話用設備とは、事業用電気通信設備のうち、無線設備規則に規定する携帯無線通信による電気通信役務の提供の用に供するものをいう。",
+      "judgement_span": "携帯無線通信",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -230,9 +230,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "呼量とは、１時間に発生した呼の保留時間の総和を１時間で除したものをいう。",
+      "judgement_span": "保留時間の総和",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -240,9 +240,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "異常ふくそうとは、特定の交換設備に対し通信が集中することにより、交換設備の通信の疎通能力が継続して著しく低下する現象をいう。",
+      "judgement_span": "継続して著しく低下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -250,9 +250,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "インターネットプロトコル携帯電話用設備とは、携帯電話用設備であって、端末設備等をインターネットプロトコルを使用してパケット交換網に接続するもののうち、電気通信番号規則別表に掲げる音声伝送携帯電話番号を使用するものをいう。",
+      "judgement_span": "音声伝送携帯電話番号",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -273,6 +273,44 @@
       "literal": "IP",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "term_list",
+      "title": "ワイヤレス固定電話用設備",
+      "rows": [
+        [
+          "対象サービス",
+          "第1号基礎的電気通信役務"
+        ],
+        [
+          "通信経路の一部",
+          "他事業者の携帯電話用設備"
+        ]
+      ]
+    },
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "呼量の求め方",
+      "rows": [
+        [
+          "分子",
+          "1時間に発生した呼の保留時間の合計"
+        ],
+        [
+          "分母",
+          "1時間"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "観測時間",
+          "1時間"
+        ]
+      ]
     }
   ]
 }

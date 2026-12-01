@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。受信設備が副次的に発する低周波雑音についての記述です。",
+      "say": "正解は2番。受信設備から出る低周波雑音を規定する、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "受信設備による妨害の条件は、副次的に発する電波又は高周波電流に関するものです。2番はこれを低周波雑音に置き換えています。",
+      "say": "受信機は電波を受ける装置ですが、内部の回路から電気の影響を外へ出す場合があります。二番は、その条件を電波または低周波雑音としました。電波法がここで規定するのは、意図せず出る電波または高周波電流です。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。周波数偏差、幅、高調波強度などに関する電波の質の条件です。",
+      "say": "一番は、送信周波数のずれや電波の幅、高調波を規定するという記述でした。周囲の通信へ悪影響を与えないよう、送る電波の質をそろえます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。人体や物件への危害、損傷を防ぐための安全施設が必要です。",
+      "say": "三番は、人や物を守るため、無線設備に安全施設を設ける記述でした。設備による危害や損傷を防ぐためです。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。対象の送信設備に備える測定装置は、誤差が許容偏差の2分の1以下です。",
+      "say": "四番は、対象の送信設備に、誤差が周波数の許容偏差の半分以下の計器を備える記述でした。ずれを十分細かく測れる計器が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "送信電波の質、安全施設、周波数測定装置の精度とは分けて確認します。",
+      "say": "受信設備の規定では、外へ出てほかの無線設備を妨げる電波や高周波電流を見ます。",
       "transform_codes": [
         "format"
       ],
@@ -188,9 +188,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "送信設備に使用する電波の周波数の偏差及び幅、高調波の強度等電波の質は、総務省令で定めるところに適合するものでなければならない。",
+      "judgement_span": "周波数の偏差及び幅",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -198,7 +198,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "受信設備は、その副次的に発する電波又は低周波雑音が、総務省令で定める限度をこえて他の無線設備の機能に支障を与えるものであってはならない。",
+      "judgement_span": "低周波雑音",
       "error_span": "低周波雑音",
       "reason_mode": "detailed",
       "covered_by": [
@@ -208,9 +208,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "無線設備には、人体に危害を及ぼし、又は物件に損傷を与えることがないように、総務省令で定める施設をしなければならない。",
+      "judgement_span": "人体に危害",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -218,9 +218,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "総務省令で定める送信設備には、その誤差が使用周波数の許容偏差の２分の１以下である周波数測定装置を備えつけなければならない。",
+      "judgement_span": "許容偏差の２分の１以下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -236,6 +236,23 @@
       "literal": "②",
       "meaning": "番号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "受信設備が副次的に出すもの",
+      "rows": [
+        [
+          "規定するもの",
+          "電波・高周波電流"
+        ],
+        [
+          "設問の誤り",
+          "低周波雑音"
+        ]
+      ]
     }
   ]
 }

@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。他の電気通信事業者との相互接続方法を要件とした記述です。",
+      "say": "正解は4番。他の事業者との相互接続方法を変更命令の要件とする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、他事業者の設備との相互接続の方法を要件にしている点が異なります。",
+      "say": "約款は、事業者が利用者との契約に使う共通の条件です。四番は、他の事業者と設備をつなぐ方法が不明確なら、約款の変更を命じられると述べました。問われたのは基礎的電気通信役務の利用者との契約です。他事業者との相互接続方法は、この変更命令の要件として挙げられていません。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。料金算定方法の適正さと明確さは約款で確認する事項です。",
+      "say": "一番は、料金の算出方法が適正で明確かという記述でした。利用者に請求する額をどう決めるかは変更命令の要件です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。回線の利用態様を不当に制限する約款は変更命令の対象です。",
+      "say": "二番は、回線設備の使い方を不当に制限する記述でした。そのような条件なら、変更を命じられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重要通信への配慮が適切でない約款は変更命令の対象です。",
+      "say": "三番は、重要通信への配慮が適切でない場合でした。災害時などの重要な連絡を守るため、この場合も要件に入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。責任と工事費負担の定めが不明確な約款も変更命令の対象です。",
+      "say": "五番は、双方の責任や工事費を分ける方法が不明確な場合でした。利用者と事業者の負担を決める取り決めなので、これも要件です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -193,7 +193,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "料金の算定方法、回線の利用制限、重要通信への配慮、責任や工事費の負担は、約款の内容として確認する事項です。",
+      "say": "利用者との契約条件を正す制度と、事業者同士をつなぐ制度を分けて読みます。",
       "transform_codes": [
         "format"
       ],
@@ -204,9 +204,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "料金の額の算出方法が適正かつ明確に定められていないとき。",
+      "judgement_span": "料金の額の算出方法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -214,9 +214,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "電気通信回線設備の使用の態様を不当に制限するものであるとき。",
+      "judgement_span": "使用の態様を不当に制限",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -224,9 +224,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "重要通信に関する事項について適切に配慮されているものでないとき。",
+      "judgement_span": "重要通信に関する事項",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -234,8 +234,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "他の電気通信事業者の電気通信設備と相互に接続する方法が適正かつ明確に定められていないものであり、その他社会的経済的事情に照らして著しく不適当であるため、利用者の利益を阻害するものであるとき。",
-      "error_span": "他の電気通信事業者の電気通信設備と相互に接続する方法",
+      "judgement_span": "相互に接続する方法",
+      "error_span": "相互に接続する方法",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -244,9 +244,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "電気通信事業者及びその利用者の責任に関する事項並びに電気通信設備の設置の工事その他の工事に関する費用の負担の方法が適正かつ明確に定められていないとき。",
+      "judgement_span": "費用の負担の方法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -262,6 +262,23 @@
       "literal": "④",
       "meaning": "番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "問われた制度の対象",
+      "rows": [
+        [
+          "届出契約約款",
+          "利用者との契約条件"
+        ],
+        [
+          "相互接続",
+          "事業者の設備どうしの接続"
+        ]
+      ]
     }
   ]
 }

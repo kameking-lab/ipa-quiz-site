@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。三者通話機能の解除を求める記述です。",
+      "say": "正解は2番。三者通話機能の解除は、この呼び返しの要件にありません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "緊急通報後の呼び返しを妨げないために、着信拒否の解除、一定時間の発着信の制限、優先通信としての取扱いなどを確保します。",
+      "say": "呼び返しは、緊急通報を受けた警察などが発信者へかけ直すことです。二番は、三人をつなぐ三者通話の解除を求めていました。この設備に定められた解除は、かけ直しを遮ってしまう着信拒否の解除です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。呼び返し元が緊急通報機関であることを端末側で扱うための番号送信機能です。",
+      "say": "一番は、通報した端末に緊急通報番号を送る機能でした。呼び返しに関わる番号を端末へ通知します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。呼び返し元の番号を拒否しないよう、着信拒否機能を解除します。",
+      "say": "三番は、ある番号からの着信を拒む機能を解除する記述でした。警察などからのかけ直しを受けられるようにします。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼び返しを確保するため、対象外の発着信を一定時間制限します。",
+      "say": "四番は、通報終了後、ほかの発信や着信を一定時間制限する機能でした。通報と、かけ直し自体は制限から除きます。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。呼び返し通信を災害時優先通信として扱う機能を確保します。",
+      "say": "五番は、かけ直しの通信を災害時優先通信として扱う機能でした。他の通信が混んでいるときでも優先して扱います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -197,7 +197,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "2番の三者通話機能を解除するという説明は、ここで定める転送等の解除の条件とは異なります。",
+      "say": "かけ直しのために解除するのは、三者通話ではなく、着信を拒む機能です。",
       "transform_codes": [
         "format",
         "label"
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "緊急通報を発信した端末設備等に当該緊急通報に係る電気通信番号規則別表に掲げる緊急通報番号を送信する機能を有すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -219,8 +219,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "緊急通報を発信した端末設備等が、当該端末設備等に係る着信を他の端末設備等と三者通話する機能を有する場合にあっては、当該機能を解除する機能を有すること。",
-      "error_span": "三者通話機能",
+      "judgement_span": "三者通話する機能",
+      "error_span": "三者通話する機能",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -229,9 +229,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "緊急通報を発信した端末設備等が、特定の電気通信番号を有する端末設備等からの着信を拒否する機能を有する場合にあっては、当該機能を解除する機能を有すること。",
+      "judgement_span": "着信を拒否する機能",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -241,7 +241,7 @@
       "verdict": "correct",
       "judgement_span": "緊急通報を発信した端末設備等からの発信(緊急通報に係るものを除く。)及び当該端末設備等への着信(呼び返しに係るものを除く。)を当該端末設備等からの当該緊急通報に係る終話信号の送出後一定の時間制限する機能を有すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -251,7 +251,7 @@
       "verdict": "correct",
       "judgement_span": "呼び返しに係る通信を災害時優先通信(緊急通報及び電気通信事業法に規定する重要通信のうち電気通信事業法施行規則に定める機関が発信する通信)として取り扱う機能を有すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -267,6 +267,26 @@
       "literal": "②",
       "meaning": "番号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "緊急通報後の呼び返し",
+      "rows": [
+        [
+          "解除を求める機能",
+          "着信拒否"
+        ],
+        [
+          "この条文で解除対象外",
+          "三者通話"
+        ]
+      ]
     }
   ]
 }

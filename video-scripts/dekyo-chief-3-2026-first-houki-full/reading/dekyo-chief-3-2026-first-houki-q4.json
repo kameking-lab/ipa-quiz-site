@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。接続条件が開示されていることを確保するという記述です。",
+      "say": "正解は5番。接続条件が開示されていることを技術基準で確保する、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "技術基準では、回線を損傷しないこと、他の利用者に迷惑を及ぼさないことに加え、事業者側設備と端末側設備の責任の分界を明確にすることを確保します。",
+      "say": "利用者の端末を事業者の回線につなぐときは、接続部分を境に責任を分けます。五番は、技術基準で接続条件の開示を確保すると述べました。この条文は、利用者と事業者がどこまで設備に責任を持つかを明らかにするよう求めます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。端末設備の範囲を、一端への接続と同一構内、建物内という条件で述べています。",
+      "say": "一番の端末設備は、事業者の回線の端につなぎ、同じ建物や構内に収まる設備という記述でした。場所も定義の一部です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。技術基準不適合などの例外を除き、接続請求を拒めないという原則です。",
+      "say": "二番は、技術基準に適合しない場合などを除き、接続の請求を拒めないという記述でした。利用者が基準を満たす端末をつなぐための原則です。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。回線設備を損傷せず、その機能に障害を与えないことを確保します。",
+      "say": "三番は、回線を傷つけたり働きを妨げたりしないという条件でした。端末による設備への悪影響を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。他の回線利用者に迷惑を及ぼさないことを確保します。",
+      "say": "四番は、回線を使うほかの利用者に迷惑をかけないという条件でした。つないだ端末が周りに与える影響も考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "5番の接続条件が開示されていることという表現とは区別します。",
+      "say": "技術基準が確保する三つは、回線の保護、他の利用者の保護、責任の分界です。",
       "transform_codes": [
         "format",
         "label"
@@ -211,9 +211,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "端末設備とは、電気通信回線設備の一端に接続される電気通信設備であって、一の部分の設置の場所が他の部分の設置の場所と同一の構内(これに準ずる区域内を含む。)又は同一の建物内であるものをいう。",
+      "judgement_span": "同一の建物内",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -221,9 +221,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "電気通信事業者は、利用者から端末設備をその電気通信回線設備(その損壊又は故障等による利用者の利益に及ぼす影響が軽微なものとして総務省令で定めるものを除く。)に接続すべき旨の請求を受けたときは、その接続が総務省令で定める技術基準に適合しない場合その他総務省令で定める場合を除き、その請求を拒むことができない。",
+      "judgement_span": "その請求を拒むことができない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -231,9 +231,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "端末設備の接続の技術基準は、電気通信回線設備を損傷し、又はその機能に障害を与えないようにすることが確保されるものとして定められなければならない。",
+      "judgement_span": "機能に障害",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -241,9 +241,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "端末設備の接続の技術基準は、電気通信回線設備を利用する他の利用者に迷惑を及ぼさないようにすることが確保されるものとして定められなければならない。",
+      "judgement_span": "迷惑を及ぼさない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -251,8 +251,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "端末設備の接続の技術基準は、電気通信事業者の設置する電気通信回線設備と利用者の接続する端末設備との接続条件が開示されていることが確保されるものとして定められなければならない。",
-      "error_span": "接続条件が開示されていること",
+      "judgement_span": "接続条件が開示",
+      "error_span": "接続条件が開示",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -269,6 +269,33 @@
       "literal": "⑤",
       "meaning": "番号",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "端末接続の技術基準",
+      "rows": [
+        [
+          "設備",
+          "回線を傷めない"
+        ],
+        [
+          "他の利用者",
+          "迷惑をかけない"
+        ],
+        [
+          "利用者と事業者",
+          "責任の境界を明確にする"
+        ]
+      ]
     }
   ]
 }

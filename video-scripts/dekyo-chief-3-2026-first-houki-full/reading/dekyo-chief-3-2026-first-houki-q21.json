@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。通信の終了を通知することです。",
+      "say": "正解は5番。通信の終了を通知するという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "この設備の基本機能には、通信の開始、応答に加え終了を認識することが含まれます。5番はそれを通知することに置き換えています。",
+      "say": "基本機能には、端末へ知らせる働きと、設備が通信の状態を認識する働きがあります。五番は、通信の終了を通知するとしていました。ここで定められるのは、通信が終わったことを認識する機能です。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電気通信番号の認識は基本機能に含まれます。",
+      "say": "一番は、電気通信番号を認識することでした。どの番号につなぐか判断するのに必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ファクシミリの正常な送受信は基本機能に含まれます。",
+      "say": "二番は、ファクシミリで正常に送受信できることでした。アナログ電話に相当する機能として求めています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。発信を認識して着信側へ通知する機能を持ちます。",
+      "say": "三番は、発信を認識して相手の端末へ通知することでした。電話をかけたことを、受ける側へ知らせます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -186,7 +186,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。応答を認識して発信側へ通知する機能を持ちます。",
+      "say": "四番は、着信側の応答を発信側へ知らせることでした。受ける側が応答したと分かるようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -194,7 +194,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "誰が認識し、誰に通知するのかを追うと、発信と応答の機能との違いも整理できます。",
+      "say": "規則の基本機能では、発信と応答を相手側へ通知し、終了は認識します。",
       "transform_codes": [
         "format"
       ],
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "電気通信番号を認識すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "correct",
       "judgement_span": "ファクシミリによる送受信が正常に行えること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -225,9 +225,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "発信側の端末設備等からの発信を認識し、着信側の端末設備等に通知すること。",
+      "judgement_span": "発信を認識",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -235,9 +235,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "着信側の端末設備等の応答を認識し、発信側の端末設備等に通知すること。",
+      "judgement_span": "応答を認識",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -245,8 +245,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "通信の終了を通知すること。",
-      "error_span": "通知すること",
+      "judgement_span": "終了を通知",
+      "error_span": "終了を通知",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -263,6 +263,33 @@
       "literal": "⑤",
       "meaning": "番号",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "steps",
+      "title": "電話の基本機能",
+      "rows": [
+        [
+          "発信",
+          "着信側に知らせる"
+        ],
+        [
+          "応答",
+          "発信側に知らせる"
+        ],
+        [
+          "終了",
+          "設備が認識する"
+        ]
+      ]
     }
   ]
 }

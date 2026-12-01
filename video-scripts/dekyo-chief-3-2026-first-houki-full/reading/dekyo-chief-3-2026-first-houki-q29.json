@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。架空地線と連接接地して等電位化するという記述です。",
+      "say": "正解は4番。架空地線と連接接地して等電位にするという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の接地方法が誤りです。架空地線に付随する光ファイバ線への接続では、架空地線との連接接地による等電位化を義務としているわけではありません。",
+      "say": "架空地線は、上空で雷の影響から電線を守るための線です。四番は、それに付く光ファイバ線へ接続する電線を、架空地線とまとめて接地し、同じ電位にするとしました。このケースで、架空地線と連接接地する義務を定める規定ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。導体が光ファイバの場合等を除く線路電圧の原則と、ケーブル等を用いる例外の記述です。",
+      "say": "一番は、光ファイバを除く線路電圧を原則百ボルト以下とする記述でした。ケーブルだけを使う場合などには例外があります。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。屋内電線の絶縁抵抗を、直流100ボルトの測定で1メグオーム以上とする規定です。",
+      "say": "二番は、屋内電線の絶縁抵抗を、直流百ボルトで測って一メグオーム以上としました。漏れにくさを確認する条件です。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。保安装置を原則とし、架空線とつながらない地中線や光ファイバを例外とする記述です。",
+      "say": "三番は、設備に保安装置を付ける原則でした。架空線につながらない地中線や光ファイバなどは除きます。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。金属製の台、きょう体、ちょう架用線の接地と、安全な場所に危険なく設置する例外の記述です。",
+      "say": "五番は、機器の金属の台やケース、線をつるす線を接地する規定でした。危険のない設置の場合は例外があります。",
       "transform_codes": [
         "format"
       ],
@@ -202,7 +202,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "雷や強電流電線から危険が及ばないようにする保安措置として、接地の対象と接続方法を区別します。",
+      "say": "一般の金属製のケースなどを接地する規定と、架空地線にまとめてつなぐ方法を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -213,9 +213,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "通信回線(導体が光ファイバであるものを除く。)の線路の電圧は、１００ボルト以下でなければならない。ただし、電線としてケーブルのみを使用するとき、又は人体に危害を及ぼし、若しくは物件に損傷を与えるおそれがないときは、この限りでない。",
+      "judgement_span": "１００ボルト以下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -223,9 +223,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "屋内電線(光ファイバを除く。)と大地との間及び屋内電線相互間の絶縁抵抗は、直流１００ボルトの電圧で測定した値で、１メグオーム以上でなければならない。",
+      "judgement_span": "１メグオーム以上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -233,9 +233,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "有線電気通信設備には、有線電気通信設備令施行規則に規定するところにより保安装置を設置しなければならない。ただし、その線路が地中電線であって、架空電線と接続しないものである場合、又は導体が光ファイバである場合は、この限りでない。",
+      "judgement_span": "保安装置を設置",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -243,8 +243,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "架空地線に内蔵又は外接して設置される光ファイバを導体とする架空電線に接続する電線は、架空地線(当該架空電線の金属製部分を含む。)と連接接地し等電位化しなければならない。ただし、雷又は強電流電線との混触により、人体に危害を及ぼし、若しくは物件に損傷を与えるおそれがない場合は、この限りでない。",
-      "error_span": "連接接地し等電位化しなければならない",
+      "judgement_span": "連接接地し等電位化",
+      "error_span": "連接接地し等電位化",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -253,7 +253,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "有線電気通信設備の機器の金属製の台及びきょう体並びに架空電線のちょう架用線は、接地しなければならない。ただし、安全な場所に危険のないように設置する場合は、この限りでない。",
+      "judgement_span": "金属製の台及びきょう体",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -271,6 +271,32 @@
       "literal": "④",
       "meaning": "番号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "有線設備の保護",
+      "rows": [
+        [
+          "線路電圧",
+          "原則100 V以下"
+        ],
+        [
+          "屋内電線の絶縁",
+          "直流100 V測定で1 MΩ以上"
+        ],
+        [
+          "保安装置・接地",
+          "対象と例外を確認"
+        ]
+      ]
     }
   ]
 }
