@@ -1,0 +1,261 @@
+{
+  "question_id": "riyoshi-2026-second-gakka-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54rhikki.pdf#page=22",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54rhikki.pdf#page=22"
+  },
+  "original": {
+    "prompt": "下図は、デザインヘアカットの毛髪を水平に引き出したときのカットラインを表したものである。アウトサイドグラデーションはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図(1) a > 45°"
+      },
+      {
+        "label_official": "2",
+        "text": "図(2) a = 90°"
+      },
+      {
+        "label_official": "3",
+        "text": "図(3) a < 45°"
+      },
+      {
+        "label_official": "4",
+        "text": "図(4) a = 45°"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "アウトサイドグラデーションのカットラインを1つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問48。デザインヘアカットのカットライン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "cutline-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デザインヘアカットの毛髪を水平に引き出したときのカットラインを表した図が、選択肢にあります。アウトサイドグラデーションはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "cutline-1",
+      "say": "各図には、横に引き出した毛髪とカットラインが描かれています。角度エーは、図の上辺とカットラインが交わる右上の角です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。図1。角度エーは45度より大きい。",
+      "transform_codes": [
+        "label",
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図2。角度エーは90度に等しい。",
+      "transform_codes": [
+        "label",
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図3。角度エーは45度より小さい。",
+      "transform_codes": [
+        "label",
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。図4。角度エーは45度に等しい。",
+      "transform_codes": [
+        "label",
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アウトサイドグラデーションのカットラインを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は1番。角度エーが45度より大きい図です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": null,
+      "say": "1番。角度エーは、各図の右上にある上辺とカットラインの間の角です。この問題でアウトサイドグラデーションに当たるのは、45度より大きい角度の1番です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "水平に引き出した毛髪のカットラインは、角度を基準に見分けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "図(1) a > 45°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図(2) a = 90°",
+      "error_span": "図(2) a = 90°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図(3) a < 45°",
+      "error_span": "図(3) a < 45°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図(4) a = 45°",
+      "error_span": "図(4) a = 45°",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "上辺とカットラインが交わる角度",
+      "reading": "角度エー"
+    },
+    {
+      "literal": ">",
+      "meaning": "厳密な大小関係",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "<",
+      "meaning": "厳密な大小関係",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度の単位",
+      "reading": "度"
+    }
+  ],
+  "figures": [
+    {
+      "id": "cutline-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    },
+    {
+      "id": "cutline-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    },
+    {
+      "id": "cutline-3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    },
+    {
+      "id": "cutline-4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ]
+}
