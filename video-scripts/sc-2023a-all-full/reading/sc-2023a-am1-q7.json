@@ -1,0 +1,333 @@
+{
+  "question_id": "sc-2023a-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "真理値表に示す3入力多数決回路はどれか。\n〔真理値表：ABC→Y〕000→0、001→0、010→0、011→1、100→0、101→1、110→1、111→1。",
+    "conditions": [
+      "〔真理値表：ABC→Y〕000→0、001→0、010→0、011→1、100→0、101→1、110→1、111→1。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AB、BC、ACをそれぞれANDで求め、その3出力をORする回路。"
+      },
+      {
+        "label_official": "イ",
+        "text": "A XOR B、B XOR C、A XOR Cの3出力をORする回路。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路。"
+      },
+      {
+        "label_official": "エ",
+        "text": "A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "真理値表に示す3入力多数決回路はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。3入力の多数決回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真理値表に示す3入力多数決回路はどれか。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q7.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "真理値表、ABC から次は Y、ゼロ、ゼロ、ゼロ から次は 0、ゼロ、ゼロ、いち から次は 0、ゼロ、いち、ゼロ から次は 0、ゼロ、いち、いち から次は 1、いち、ゼロ、ゼロ から次は 0、いち、ゼロ、いち から次は 1、いち、いち、ゼロ から次は 1、いち、いち、いち から次は 1。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "3つの入力の組合せごとに、出力が0か1かを真理値表に示しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。AB、BC、ACをそれぞれANDで求め、その3出力をORする回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。A XOR B、B XOR C、A XOR Cの3出力をORする回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真理値表に示す3入力多数決回路はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、AB、BC、ACをそれぞれANDで求め、その3出力をORする回路です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、AB、BC、ACをそれぞれANDで求め、その3出力をORする回路という内容でした。二つ以上の入力が1なら、AB、BC、ACのどれかが1になります。三つの積をORすれば、1が多数を占める場合だけ出力1という真理値表に一致します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、A XOR B、B XOR C、A XOR Cの3出力をORする回路という内容でした。一つだけ1でも二つのXORが1となり、ORの出力は1になります。例えばいち、ゼロ、ゼロで出力0という真理値表と合わず、三入力の多数決にはなりません。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路という内容でした。三つのORのANDは二つ以上が1のとき1ですが、最後に否定すると多数決の反対になります。例えば111で出力0となり、必要な出力1と一致しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路という内容でした。三入力が同じときXORは全て0で、最後の否定により1になります。ゼロ、ゼロ、ゼロでも1となるので、多数が0なら出力0にする真理値表と一致しません。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q7.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3入力の多数決では、A、B、Cのうち少なくとも2個が1のとき出力が1になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "AB、BC、ACをそれぞれANDで求め、その3出力をORする回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A XOR B、B XOR C、A XOR Cの3出力をORする回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "A OR B、B OR C、A OR Cの3出力のANDを取り、最後に否定する回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "A XOR B、B XOR C、A XOR Cの3出力のANDを取り、最後に否定する回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "000",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、ゼロ、ゼロ"
+    },
+    {
+      "literal": "001",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、ゼロ、いち"
+    },
+    {
+      "literal": "010",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、いち、ゼロ"
+    },
+    {
+      "literal": "011",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、いち、いち"
+    },
+    {
+      "literal": "100",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、ゼロ、ゼロ"
+    },
+    {
+      "literal": "101",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、ゼロ、いち"
+    },
+    {
+      "literal": "110",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、いち、ゼロ"
+    },
+    {
+      "literal": "111",
+      "meaning": "連続する2進数の桁",
+      "reading": "いち、いち、いち"
+    },
+    {
+      "literal": "→",
+      "meaning": "式の演算・関係",
+      "reading": "から次は"
+    },
+    {
+      "literal": "・",
+      "meaning": "数式の積または記号の区切り",
+      "reading": "、"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/55c51aa1ba9d0d-sc-2023a-am1-q7.png",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf#page=7"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "path": "figures/55c51aa1ba9d0d-sc-2023a-am1-q7.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.12",
+        "q7.16"
+      ],
+      "kind": "table",
+      "title": "3入力の多数決回路",
+      "rows": [
+        [
+          "正答 ア",
+          "AB、BC、ACをそれぞれANDで求め、その3出力をORする回路。"
+        ],
+        [
+          "判断の根拠",
+          "2つ以上の入力が１なら、AB、BC、ACのどれかが１になります"
+        ]
+      ]
+    }
+  ]
+}

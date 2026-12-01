@@ -1,0 +1,246 @@
+{
+  "question_id": "sc-2023a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "DHCP のクライアントが、サーバから配布された IPv4アドレスを、クライアント自身のホストアドレスとして設定する際に、そのアドレスが他のホストに使用されていないことを、クライアント自身でも確認することが推奨されている。この確認に使用するプロトコルとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ARP"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ICMP"
+      },
+      {
+        "label_official": "エ",
+        "text": "RARP"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "この確認に使用するプロトコルとして、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。DHCP のクライアント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "DHCP のクライアントが、サーバから配布された IPv 4アドレスを、クライアント自身のホストアドレスとして設定する際に、そのアドレスが他のホストに使用されていないことを、クライアント自身でも確認することが推奨されている。この確認に使用するプロトコルとして、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ARP。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。DNS。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ICMP。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。RARP。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この確認に使用するプロトコルとして、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、ARPです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ARPという内容でした。ARPを使って、設定予定のIPv 4アドレスを既に使う端末がないか同一リンク内で調べます。サーバによる割当てだけに依存せず、クライアント側でも競合を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、DNSという内容でした。DNSは名前とIPアドレスの対応を問い合わせる仕組みです。候補アドレスが同じリンク上で実際に使われているかを確認するARPの競合検出とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ICMPという内容でした。ICMPの応答が返らなくても、フィルタなどによって応答しない端末が存在し得ます。設問の設定時のIPv 4アドレス競合確認に用いる方式はARPです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、RARPという内容でした。RARPはMACアドレスから自分のIPアドレスを得るための仕組みです。DHCPで得たアドレスについて、同一リンクでの重複利用を確認するARPとは目的が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "DHCPクライアントがサーバから割り当てられたIPv 4アドレスの重複を確認する際には、ARP、Address Resolution Protocol、が使用されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ICMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "RARP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.10",
+        "q20.11",
+        "q20.12",
+        "q20.13"
+      ],
+      "kind": "compare",
+      "title": "DHCP のクライアント",
+      "rows": [
+        [
+          "ア",
+          "ARPを使って、設定予定のIPv4アドレスを既に使う端末がないか同一リンク内で調べます"
+        ],
+        [
+          "イ",
+          "DNSは名前とIPアドレスの対応を問い合わせる仕組みです"
+        ],
+        [
+          "ウ",
+          "ICMPの応答が返らなくても、フィルタなどによって応答しない端末が存在し得ます"
+        ],
+        [
+          "エ",
+          "RARPはMACアドレスから自分のIPアドレスを得るための仕組みです"
+        ]
+      ],
+      "active": {
+        "q20.09": 0,
+        "q20.10": 1,
+        "q20.11": 2,
+        "q20.12": 3
+      }
+    }
+  ]
+}

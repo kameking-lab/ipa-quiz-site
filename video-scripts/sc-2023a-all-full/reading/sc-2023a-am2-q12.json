@@ -1,0 +1,253 @@
+{
+  "question_id": "sc-2023a-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "脆弱性管理,測定,評価を自動化するために NIST が策定した基準はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FIPS (Federal Information Processing Standards)"
+      },
+      {
+        "label_official": "イ",
+        "text": "SCAP (Security Content Automation Protocol)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SIEM (Security Information and Event Management)"
+      },
+      {
+        "label_official": "エ",
+        "text": "SOAR (Security Orchestration, Automation and Response)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "脆弱性管理、測定、評価を自動化するために NIST が策定した基準はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。セキュリティ管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脆弱性管理、測定、評価を自動化するために NIST が策定した基準はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。FIPS、Federal Information Processing Standards。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。SCAP、Security Content Automation Protocol。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。SIEM、Security Information and Event Management。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。SOAR、Security Orchestration、Automation and Response。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脆弱性管理、測定、評価を自動化するために NIST が策定した基準はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、SCAP、Security Content Automation Protocol、です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、SCAP、Security Content Automation Protocol、という内容でした。脆弱性。攻撃や事故につながり得る弱点です。SCAPは脆弱性管理や設定確認、測定・評価の自動化に用いる共通の仕様群です。情報の識別や表現を標準化し、異なるツール間でも機械的に扱えるようにします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、FIPS、Federal Information Processing Standards、という内容でした。脆弱性。攻撃や事故につながり得る弱点です。FIPSは連邦情報処理標準を表す名称であり、複数の標準を含みます。脆弱性や設定の情報を共通形式で扱い、評価を自動化するためのSCAPそのものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、SIEM、Security Information and Event Management、という内容でした。SIEMは機器などのログを集約・分析し、セキュリティ事象を検知する仕組みです。NISTが策定した脆弱性評価などの自動化の基準であるSCAPとは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、SOAR、Security Orchestration、Automation and Response、という内容でした。SOARはセキュリティ運用で複数のツールや対応手順を連携・自動化する仕組みです。脆弱性や設定情報を共通形式で扱うSCAPとは、自動化する対象と役割が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "SCAP、Security Content Automation Protocol、は、NISTが策定した、情報システムの脆弱性管理、セキュリティ設定の測定、評価プロセスを自動化するための標準規格群です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FIPS (Federal Information Processing Standards)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "SCAP (Security Content Automation Protocol)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SIEM (Security Information and Event Management)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SOAR (Security Orchestration, Automation and Response)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.10",
+        "q12.09",
+        "q12.11",
+        "q12.12",
+        "q12.13"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ管理",
+      "rows": [
+        [
+          "ア",
+          "FIPSは連邦情報処理標準を表す名称であり、複数の標準を含みます"
+        ],
+        [
+          "イ",
+          "SCAPは脆弱性管理や設定確認、測定・評価の自動化に用いる共通の仕様群です"
+        ],
+        [
+          "ウ",
+          "SIEMは機器などのログを集約・分析し、セキュリティ事象を検知する仕組みです"
+        ],
+        [
+          "エ",
+          "SOARはセキュリティ運用で複数のツールや対応手順を連携・自動化する仕組みです"
+        ]
+      ],
+      "active": {
+        "q12.10": 0,
+        "q12.09": 1,
+        "q12.11": 2,
+        "q12.12": 3
+      }
+    }
+  ]
+}

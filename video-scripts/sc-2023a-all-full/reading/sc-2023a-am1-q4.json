@@ -1,0 +1,242 @@
+{
+  "question_id": "sc-2023a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "パイプラインの性能を向上させるための技法の一つで、分岐条件の結果が決定する前に、分岐先を予測して命令を実行するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アウトオブオーダー実行"
+      },
+      {
+        "label_official": "イ",
+        "text": "遅延分岐"
+      },
+      {
+        "label_official": "ウ",
+        "text": "投機実行"
+      },
+      {
+        "label_official": "エ",
+        "text": "レジスタリネーミング"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "パイプラインの性能を向上させるための技法について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。パイプラインの性能を向上させるための技法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パイプラインの性能を向上させるための技法の一つで、分岐条件の結果が決定する前に、分岐先を予測して命令を実行するものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。アウトオブオーダー実行。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。遅延分岐。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。投機実行。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。レジスタリネーミング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パイプラインの性能を向上させるための技法について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ、投機実行です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、投機実行という内容でした。分岐が確定する前に行き先を予測し、その経路の命令を実行します。予測が当たれば待ち時間を減らし、外れた場合は先行した結果を取り消します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、アウトオブオーダー実行という内容でした。アウトオブオーダー実行は、依存関係が許す命令から元の順序を変えて実行する技法です。未確定の分岐先を予測して実行するという意味ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、遅延分岐という内容でした。遅延分岐は分岐が有効になるまでの命令枠を有用な処理で埋める技法です。分岐結果を予測して、その先の命令を先行実行する投機実行とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、レジスタリネーミングという内容でした。レジスタリネーミングは同じレジスタ名による見掛け上の依存を解消する技法です。分岐先を予測して命令を先に実行すること自体を指す言葉ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パイプラインの性能向上技法のうち、分岐条件の結果が決定する前に、分岐先を予測して命令を実行する、ものは投機実行と呼ばれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アウトオブオーダー実行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "遅延分岐",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "投機実行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "レジスタリネーミング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.11",
+        "q4.09",
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "パイプラインの性能を向上させるための技法",
+      "rows": [
+        [
+          "ア",
+          "アウトオブオーダー実行は、依存関係が許す命令から元の順序を変えて実行する技法です"
+        ],
+        [
+          "イ",
+          "遅延分岐は分岐が有効になるまでの命令枠を有用な処理で埋める技法です"
+        ],
+        [
+          "ウ",
+          "分岐が確定する前に行き先を予測し、その経路の命令を実行します"
+        ],
+        [
+          "エ",
+          "レジスタリネーミングは同じレジスタ名による見掛け上の依存を解消する技法です"
+        ]
+      ],
+      "active": {
+        "q4.10": 0,
+        "q4.11": 1,
+        "q4.09": 2,
+        "q4.12": 3
+      }
+    }
+  ]
+}

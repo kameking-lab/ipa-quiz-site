@@ -1,0 +1,248 @@
+{
+  "question_id": "sc-2023a-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "XML デジタル署名の特徴として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "XML 文書中のエレメントに対するデタッチ署名 (Detached Signature) を作成し、同じ XML 文書に含めることができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "エンベローピング署名 (Enveloping Signature) では一つの署名対象に複数の署名を付与する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "署名の書式として、CMS (Cryptographic Message Syntax) を用いる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "デジタル署名では、署名対象と署名アルゴリズムをASN.1によって記述する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "XML デジタル署名の特徴として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。XML デジタル署名の特徴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "XML デジタル署名の特徴として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。XML 文書中のエレメントに対するデタッチ署名、Detached Signature、を作成し、同じ XML 文書に含めることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。エンベローピング署名、Enveloping Signature、では一つの署名対象に複数の署名を付与する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。署名の書式として、CMS、Cryptographic Message Syntax、を用いる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。デジタル署名では、署名対象と署名アルゴリズムをASN.1によって記述する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "XML デジタル署名の特徴として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、XML 文書中のエレメントに対するデタッチ署名、Detached Signature、を作成し、同じ XML 文書に含めることができる。です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、XML 文書中のエレメントに対するデタッチ署名、Detached Signature、を作成し、同じ XML 文書に含めることができるという内容でした。デタッチ署名では署名要素と署名対象を分離し、参照によって対象を指定できます。文書全体に限らず、文書中の任意のエレメントを署名対象にできます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、エンベローピング署名、Enveloping Signature、では一つの署名対象に複数の署名を付与するという内容でした。エンベローピング署名は、署名要素の内側に署名対象を含める形式です。名称が表すのは署名と対象の包含関係であり、必ず複数署名を付けるという意味ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、署名の書式として、CMS、Cryptographic Message Syntax、を用いるという内容でした。XMLディジタル署名はXMLの要素で署名情報を表現します。CMSを署名形式として使うという記述は、XMLで署名の構造を表す方式の説明とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、デジタル署名では、署名対象と署名アルゴリズムをASN.1によって記述するという内容でした。XML署名では署名対象への参照や署名アルゴリズムをXMLの要素や属性で記述します。ASN.1で記述するという点が、XML署名の表現方法と異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "XML署名のデタッチ署名では、署名要素と署名対象が包含関係にない形で分離しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "XML 文書中のエレメントに対するデタッチ署名 (Detached Signature) を作成し、同じ XML 文書に含めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "エンベローピング署名 (Enveloping Signature) では一つの署名対象に複数の署名を付与する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "署名の書式として、CMS (Cryptographic Message Syntax) を用いる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "デジタル署名では、署名対象と署名アルゴリズムをASN.1によって記述する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10",
+        "q4.11",
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "XML デジタル署名の特徴",
+      "rows": [
+        [
+          "ア",
+          "デタッチ署名では署名要素と署名対象を分離し、参照によって対象を指定できます"
+        ],
+        [
+          "イ",
+          "エンベローピング署名は、署名要素の内側に署名対象を含める形式です"
+        ],
+        [
+          "ウ",
+          "XMLディジタル署名はXMLの要素で署名情報を表現します"
+        ],
+        [
+          "エ",
+          "XML署名では署名対象への参照や署名アルゴリズムをXMLの要素や属性で記述します"
+        ]
+      ],
+      "active": {
+        "q4.09": 0,
+        "q4.10": 1,
+        "q4.11": 2,
+        "q4.12": 3
+      }
+    }
+  ]
+}

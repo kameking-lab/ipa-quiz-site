@@ -1,0 +1,251 @@
+{
+  "question_id": "sc-2023a-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "TLS 1.3の暗号スイートに関する説明のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AEAD (Authenticated Encryption with Associated Data) とハッシュアルゴリズムの組みで構成されている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "TLS 1.2で規定されている共通鍵暗号 AES-CBC をサポート必須の暗号アルゴリズムとして継続利用できるようにしている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Wi-Fi アライアンスにおいて規格化されている。"
+      },
+      {
+        "label_official": "エ",
+        "text": "サーバとクライアントのそれぞれがお互いに別の暗号アルゴリズムを選択できる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "TLS 1.3の暗号スイートに関する説明のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。TLS 13の暗号スイート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "TLS 1.3の暗号スイートに関する説明のうち、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。AEAD、Authenticated Encryption with Associated Data、とハッシュアルゴリズムの組みで構成されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。TLS 1.2で規定されている共通鍵暗号 AES ハイフン CBC をサポート必須の暗号アルゴリズムとして継続利用できるようにしている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。Wi ハイフン Fi アライアンスにおいて規格化されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。サーバとクライアントのそれぞれがお互いに別の暗号アルゴリズムを選択できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "TLS 1.3の暗号スイートに関する説明のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、AEAD、Authenticated Encryption with Associated Data、とハッシュアルゴリズムの組みで構成されている。です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、AEAD、Authenticated Encryption with Associated Data、とハッシュアルゴリズムの組みで構成されているという内容でした。認証。相手が本当に本人かを確かめることです。TLS 1.3の暗号スイートは、認証暗号アルゴリズムとハッシュアルゴリズムの組です。鍵交換や署名方式などの選択は暗号スイートから分離されています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、TLS 1.2で規定されている共通鍵暗号 AES ハイフン CBC をサポート必須の暗号アルゴリズムとして継続利用できるようにしているという内容でした。認証。相手が本当に本人かを確かめることです。TLS 1.3ではAES ハイフン CBCを必須として継続利用するという説明は不適切です。暗号スイートでは認証暗号を用い、従来のCBC方式との違いを区別します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、Wi ハイフン Fi アライアンスにおいて規格化されているという内容でした。TLSを規定するのはIETFであり、Wi ハイフン Fiアライアンスではありません。Wi ハイフン Fiに関わる認証・暗号化方式と、TLSの標準化主体を混同しています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、サーバとクライアントのそれぞれがお互いに別の暗号アルゴリズムを選択できるという内容でした。双方が合意した暗号スイートで通信を行うので、互いに無関係なアルゴリズムを選ぶ方式ではありません。通信を成立させるため共通に利用可能な組を選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "TLS 1.3の暗号スイートは、通信データの暗号化と完全性保護を行うAEADと、鍵導出などに使うハッシュアルゴリズムの組を表すため、アが正解です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "AEAD (Authenticated Encryption with Associated Data) とハッシュアルゴリズムの組みで構成されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "TLS 1.2で規定されている共通鍵暗号 AES-CBC をサポート必須の暗号アルゴリズムとして継続利用できるようにしている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Wi-Fi アライアンスにおいて規格化されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバとクライアントのそれぞれがお互いに別の暗号アルゴリズムを選択できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.09",
+        "q2.10",
+        "q2.11",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "TLS 13の暗号スイート",
+      "rows": [
+        [
+          "ア",
+          "TLS 1.3の暗号スイートは、認証暗号アルゴリズムとハッシュアルゴリズムの組です"
+        ],
+        [
+          "イ",
+          "TLS 1.3ではAES-CBCを必須として継続利用するという説明は不適切です"
+        ],
+        [
+          "ウ",
+          "TLSを規定するのはIETFであり、Wi-Fiアライアンスではありません"
+        ]
+      ],
+      "active": {
+        "q2.09": 0,
+        "q2.10": 1,
+        "q2.11": 2
+      }
+    }
+  ]
+}
