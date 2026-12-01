@@ -1,0 +1,277 @@
+{
+  "question_id": "caremanager-2023-annual-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.saitama.lg.jp/documents/19829/kaigoshienr5.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/koufuku/kaigohoken/service/documents/r5seitoubangou.pdf",
+    "law_reference_date": "2023-10-08"
+  },
+  "original": {
+    "prompt": "社会保険について正しいものはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "雇用保険は、含まれない。"
+      },
+      {
+        "label_official": "2",
+        "text": "自営業者は、介護保険の被保険者にならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "年金保険は、基本的に任意加入である。"
+      },
+      {
+        "label_official": "5",
+        "text": "財源は、加入者や事業主が払う保険料が中心であるが、国・地方公共団体や利用者も負担している。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "正しいものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。社会保険。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社会保険について正しいものはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。雇用保険は、含まれない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自営業者は、介護保険の被保険者にならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。年金保険は、基本的に任意加入である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。財源は、加入者や事業主が払う保険料が中心であるが、国・地方公共団体や利用者も負担している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]",
+        "choices[5]"
+      ],
+      "say": "正解は、3番、5番。3番は、医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする。5番は、財源は、加入者や事業主が払う保険料が中心であるが、国・地方公共団体や利用者も負担している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "q3.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする」です。社会保険は、保険料を出し合い、必要になった人を支える仕組みです。業務災害の疾病や負傷は労災保険が担い、医療保険は業務外の疾病・負傷等を対象とするという基本的な区分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.c11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の要点は、「財源は、加入者や事業主が払う保険料が中心であるが、国・地方公共団体や利用者も負担している」です。保険料が中心的な財源ですが、制度に応じて国・地方公共団体の公費や利用時の自己負担も組み合わされています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「雇用保険は、含まれない」です。雇用保険は、失業等に対して給付を行う社会保険の一つです。社会保険を医療・年金・介護だけに限定しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「自営業者は、介護保険の被保険者にならない」です。介護保険の被保険者は年齢や医療保険への加入等で定められます。自営業者であること自体は除外理由になりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「年金保険は、基本的に任意加入である」です。公的年金は原則として要件に該当する者が加入する制度です。任意加入の制度もありますが、それが基本ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.c15",
+      "role": "summary",
+      "source_ref": null,
+      "say": "社会保険には医療・年金・介護のほか、雇用保険や労災保険も含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "雇用保険は、含まれない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自営業者は、介護保険の被保険者にならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "年金保険は、基本的に任意加入である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "財源は、加入者や事業主が払う保険料が中心であるが、国・地方公共団体や利用者も負担している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.c11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.c10",
+      "kind": "compare",
+      "title": "社会保険",
+      "rows": [
+        [
+          "選択肢 3",
+          "医療保険は、労働者災害補償保険法の業務災害以外の疾病、負傷等を保険事故とする"
+        ],
+        [
+          "判断の根拠",
+          "医療保険は業務外の疾病・負傷等を対象とするという基本的な区分です"
+        ]
+      ]
+    }
+  ]
+}
