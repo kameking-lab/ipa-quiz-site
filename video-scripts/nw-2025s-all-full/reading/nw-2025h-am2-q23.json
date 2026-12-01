@@ -1,0 +1,265 @@
+{
+  "question_id": "nw-2025h-am2-q23",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。問題文・選択肢・正答欄は origin/main の問題データを保持。読みと解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "MTBF を長くするよりも、MTTR を短くするのに役立つものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "エラーログ取得機能"
+      },
+      {
+        "label_official": "イ",
+        "text": "記憶装置のビット誤り訂正機能"
+      },
+      {
+        "label_official": "ウ",
+        "text": "命令再試行機能"
+      },
+      {
+        "label_official": "エ",
+        "text": "予防保全"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "MTBF を長くするよりも、MTTR を短くするのに役立つものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問23。修復時間を短くする機能。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムティービーエフを長くするよりも、エムティーティーアールを短くするのに役立つものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エラーログ取得機能",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。記憶装置のビット誤り訂正機能",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。命令再試行機能",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。予防保全",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムティービーエフを長くするよりも、エムティーティーアールを短くするのに役立つものはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エラーログ取得機能です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エラーログがあれば、障害の発生箇所や状況を調べやすくなります。原因特定を速めて復旧作業を短縮できるので、平均修復時間を短くするのに役立ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのビット誤り訂正は、誤りが故障として表面化するのを防ぐ側の機能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの命令再試行は、一時的な誤りから処理を回復させ、動作の継続に役立ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの予防保全は、故障が起きる前に保守して故障を防ぐための活動です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "障害が起きた後の調査と復旧を速める機能は、平均修復時間の短縮につながります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "エラーログ取得機能",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "記憶装置のビット誤り訂正機能",
+      "error_span": "記憶装置のビット誤り訂正機能",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "命令再試行機能",
+      "error_span": "命令再試行機能",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "予防保全",
+      "error_span": "予防保全",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MTBF",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "エムティービーエフ"
+    },
+    {
+      "literal": "MTTR",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "エムティーティーアール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件、選択肢と計算の出発点",
+      "source": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ]
+}

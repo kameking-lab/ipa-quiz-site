@@ -1,0 +1,247 @@
+{
+  "question_id": "nw-2025h-am2-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。問題文・選択肢・正答欄は origin/main の問題データを保持。読みと解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "平均ビット誤り率が1×10⁻⁵の回線を用いて,200,000 バイトのデータを100バイトずつの電文に分けて送信する。送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2"
+      },
+      {
+        "label_official": "イ",
+        "text": "4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "8"
+      },
+      {
+        "label_official": "エ",
+        "text": "16"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問3。ビット誤りと電文。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均ビット誤り率が1掛ける10のマイナス5乗の回線を用いて、200000バイトのデータを100バイトずつの電文に分けて送信する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。8",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。16",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送信電文のうち、誤りが発生する電文の個数は平均して幾つか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。16個です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "データ全体は20万バイト、つまり160万ビットです。これにビット誤り率の10のマイナス5乗を掛けると、平均16ビットの誤りに相当します。1電文は800ビットで、誤りを含む確率は約0.008と小さいため、同じ電文に複数の誤りが重なる分を無視した近似で、誤り電文は平均16個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤り率が十分小さいときは、総ビット数とビット誤り率の積で誤り電文数を近似できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "⁻⁵",
+      "meaning": "負の指数",
+      "reading": "のマイナス5乗"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件、選択肢と計算の出発点",
+      "source": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    }
+  ]
+}

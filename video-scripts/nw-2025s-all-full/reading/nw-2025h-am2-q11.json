@@ -1,0 +1,288 @@
+{
+  "question_id": "nw-2025h-am2-q11",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。問題文・選択肢・正答欄は origin/main の問題データを保持。読みと解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "TCP の通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いた TCP コネクションを確立するとき、サーバが SYN フラグの付いたパケットを受け付けるのはどの状態のときか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "LISTEN"
+      },
+      {
+        "label_official": "イ",
+        "text": "SYN-RECEIVED"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SYN-SENT"
+      },
+      {
+        "label_official": "エ",
+        "text": "TIME-WAIT"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "TCP の通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いた TCP コネクションを確立するとき、サーバが SYN フラグの付いたパケットを受け付けるのはどの状態のときか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問11。接続確立時の状態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティーシーピーの通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いたティーシーピーコネクションを確立するとき、サーバがシンフラグの付いたパケットを受け付けるのはどの状態のときか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。リッスン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シンリシーブド",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シンセント",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。タイムウェイト",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ティーシーピーの通信において、サーバがクライアントから要求を受けて3ウェイハンドシェイクを用いたティーシーピーコネクションを確立するとき、サーバがシンフラグの付いたパケットを受け付けるのはどの状態のときか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正本データの正答欄はイ、シンリシーブドですが、公式解答と一致しません。公式解答はア、リッスンです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サーバが最初のシンを受け付ける前は、接続を待つリッスン状態です。受信してシンアックを返すと、シンリシーブドへ移ります。アイピーエー公式解答はアですが、正本データの正答欄はイで食い違っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのシンセントは、自分から接続を要求し、シンを送った側の状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのタイムウェイトは、接続の終了時に残存パケットなどを考慮して待つ状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の接続要求を受け付ける待受け状態と、要求を受けた後の状態を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "LISTEN",
+      "error_span": "LISTEN",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "SYN-RECEIVED",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SYN-SENT",
+      "error_span": "SYN-SENT",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "TIME-WAIT",
+      "error_span": "TIME-WAIT",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SYN-RECEIVED",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "シンリシーブド"
+    },
+    {
+      "literal": "SYN-SENT",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "シンセント"
+    },
+    {
+      "literal": "TIME-WAIT",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "タイムウェイト"
+    },
+    {
+      "literal": "LISTEN",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "リッスン"
+    },
+    {
+      "literal": "AI",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "エーアイ"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "SYN",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "シン"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別子の区切り",
+      "reading": "ハイフン"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件、選択肢と計算の出発点",
+      "source": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_nw_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答。正本データと異なる2問はcheck.jsonに記録。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_nw_am2_ans.pdf"
+    },
+    {
+      "claim": "解説で補足した用語・仕様・判断基準",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2"
+    }
+  ]
+}
