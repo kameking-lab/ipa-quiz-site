@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アールアールエヌエーの中には、ペプチド転移反応を触媒するものがある、という選択肢です。",
+      "say": "正解は2番。ペプチド結合を作る働きのあるアールアールエヌエーがあります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ティーアールエヌエーは、アールアールエヌエーやエムアールエヌエーに比べると塩基長が短いです。",
+      "say": "3番も正解です。ティーアールエヌエーは短い分子です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アールアールエヌエーにはリボザイムとして働き、ペプチド転移反応を触媒するものがあります。ティーアールエヌエーは約70から90塩基と短く、アールアールエヌエーやエムアールエヌエーより短い分子です。",
+      "say": "アールエヌエーにはいくつか種類があります。エムアールエヌエーは作る順番を伝えます。ティーアールエヌエーは材料を運びます。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "大サブユニットのアールアールエヌエーがペプチジルトランスフェラーゼ活性を持ちます。",
+      "say": "2番のアールアールエヌエーの一部には、運ばれたアミノ酸同士をつなぐ反応を助ける働きがあります。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ティーアールエヌエーは約70から90塩基と短い分子です。",
+      "say": "3番のティーアールエヌエーは、一般に七十から九十塩基ほどの短い分子です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、原核細胞と真核細胞ではアールアールエヌエーの長さも配列も異なります。例えば、リボソームのサイズは70エスと80エスで異なります。",
+      "say": "1番は細菌などの原核細胞と真核細胞で全く同じとしています。配列も長さも異なります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、キャップ構造が付加されるのは5'末端です。3'末端にはポリエー尾部が付加されます。",
+      "say": "4番のキャップは、真核生物のエムアールエヌエーの五プライム末端に付きます。反対の末端にはふつうアデニンが並びます。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、アールエヌエーの塩基はウラシルで、チミンはディーエヌエーの塩基です。",
+      "say": "5番のチミンの代わりに、アールエヌエーはウラシルを使います。",
       "transform_codes": [
         "format",
         "label"
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この2つが正しい記述です。",
+      "say": "タンパク質作りでは、設計図を読む分子、材料を運ぶ分子、材料をつなぐ分子が分担します。",
       "transform_codes": []
     }
   ],
@@ -220,8 +220,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "rRNA は、原核細胞と真核細胞の間で長さと配列が全く同じである。",
-      "error_span": "rRNA は、原核細胞と真核細胞の間で長さと配列が全く同じである。",
+      "judgement_span": "全く同じ",
+      "error_span": "全く同じ",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -245,15 +245,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "mRNA の 3' 末端には、キャップ構造が付加されている。",
-      "error_span": "mRNA の 3' 末端には、キャップ構造が付加されている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "mRNA は、構成塩基としてチミンを含む。",
-      "error_span": "mRNA は、構成塩基としてチミンを含む。",
+      "judgement_span": "チミン",
+      "error_span": "チミン",
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -308,6 +308,34 @@
       "literal": "DNA",
       "meaning": "文字、略号または型番",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "タンパク質合成で使うRNA",
+      "rows": [
+        [
+          "mRNA",
+          "アミノ酸を並べる順番を伝える"
+        ],
+        [
+          "tRNA",
+          "アミノ酸を運ぶ・短い"
+        ],
+        [
+          "rRNA",
+          "アミノ酸同士をつなぐ反応に関与"
+        ]
+      ]
     }
   ]
 }

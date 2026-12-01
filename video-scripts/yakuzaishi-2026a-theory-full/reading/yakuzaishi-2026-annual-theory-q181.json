@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。黒点は約4時間で濃度6、ゼロは約16時間です。黒点の後も曲線はなだらかに低下します、という選択肢です。",
+      "say": "正解は5番。一時間から減り、四時間で半分、十六時間でゼロになるグラフです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ストークス式では、一定距離を沈む時間は粒子径の二乗に反比例します。最大径60マイクロメートルが1時間、半分の粒子が含まれる30マイクロメートルでは4時間、最小径15マイクロメートルでは16時間です。",
+      "say": "最も大きい粒は直径六十マイクロメートルで、一時間で測定面を通り過ぎます。三十マイクロメートルは直径が半分なので、四時間かかります。その時点で全質量の半分が残り、濃度は十ミリリットル当たり六ミリグラムです。十五マイクロメートルは直径が四分の一です。時間は十六倍で、十六時間で残りも通過します。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "半分の濃度となる黒点は4時間で、粒子が測定面を通過し終えるのは16時間です。",
+      "say": "大きい粒ほど速く沈み、粒の直径が半分ならかかる時間は四倍です。",
       "transform_codes": [
         "format"
       ]
@@ -207,7 +207,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -215,7 +215,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -223,7 +223,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -231,7 +231,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     }
@@ -278,5 +278,38 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q181-graph-original-3.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "粒の直径から沈降時間を求める",
+      "rows": [
+        [
+          "最大径60 μm",
+          "1 hで減り始める"
+        ],
+        [
+          "30 μm",
+          "1 × (60 ÷ 30)² = 4 h"
+        ],
+        [
+          "最小径15 μm",
+          "1 × (60 ÷ 15)² = 16 h"
+        ]
+      ],
+      "pinned_numbers": [
+        "初期濃度12 mg/10 mL",
+        "4 hで6 mg/10 mL",
+        "16 hで0 mg/10 mL"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q181-graph-original-1.png",
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q181-graph-original-2.png",
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q181-graph-original-3.png"
   ]
 }

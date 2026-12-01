@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アでは、薬物はすべて溶解しており、液は澄明である、という選択肢です。",
+      "say": "正解は2番。アでは全量が溶けています。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イでは、液相の薬物は過飽和溶解している、という選択肢です。",
+      "say": "4番も正解です。イでは、結晶が普通に溶ける限度を超えています。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "結晶の曲線が平坦となる約6マイクログラム毎ミリリットルが結晶の飽和溶解度です。仕込み量25ミリグラム、1.0リットルイコール25マイクログラム毎ミリリットルであり、アでは仕込み量すべてが溶解している。この濃度は結晶の飽和溶解度を超える過飽和状態です。イでは濃度が低下しており、過飽和の液相から結晶が析出している。",
+      "say": "薬は二十五ミリグラムで、水は一リットルです。全部溶ければ、濃度は一ミリリットル当たり二十五マイクログラムです。結晶だけの曲線は、約六で落ち着きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アの約25マイクログラム毎ミリリットルは仕込み量25ミリグラム、1.0リットルと一致し、薬物はすべて溶解している。",
+      "say": "2番のアは一ミリリットル当たり約二十五マイクログラムです。最初に入れた薬がすべて水に溶けた値です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イの濃度、約16マイクログラム毎ミリリットルは結晶の飽和溶解度、約6マイクログラム毎ミリリットル、より高く、液相は過飽和状態です。",
+      "say": "4番のイでは約十六で、結晶の限界の約六より高い値です。まだ過飽和と判断できます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、薬物結晶の飽和溶解度は結晶曲線の平坦部から約6マイクログラム毎ミリリットルと読める。約25マイクログラム毎ミリリットルは仕込み量全量が溶解した濃度であり、これだけでは非晶質の飽和溶解度を確定できない。",
+      "say": "1番の二十五は、全量が溶けた濃度です。結晶を入れた曲線が落ち着く濃度とは異なります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -218,7 +218,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、アで仕込み量のすべてが溶解した後、イでは過飽和溶液から結晶が析出して濃度が下がっている。結晶多形がないという条件だけから非晶質の有無を判断するのではなく、全量溶解後の結晶化過程として読む。",
+      "say": "3番のイでは濃度が下がっています。アで全量が溶けた後、部分的に再び結晶が出る流れです。",
       "transform_codes": [
         "format"
       ],
@@ -228,7 +228,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、ウは約6マイクログラム毎ミリリットルなので溶解量は約6ミリグラム、結晶として存在するのは25から6イコール約19ミリグラムです。",
+      "say": "5番のウでは、水一リットルに約六ミリグラムが溶けています。最初の二十五から六を引くと、結晶は約十九ミリグラムです。",
       "transform_codes": [
         "format",
         "formula",
@@ -241,7 +241,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウでは濃度が約6マイクログラム毎ミリリットルに収束し、溶解は約6ミリグラム、結晶として残るのは約19ミリグラムとなります。",
+      "say": "結晶での限界と、グラフのその時点の濃度と、最初に入れた量を比べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -253,8 +253,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "薬物結晶の飽和溶解度は約25 μg/mLである。",
-      "error_span": "薬物結晶の飽和溶解度は約25 μg/mLである。",
+      "judgement_span": "約25 μg/mL",
+      "error_span": "約25 μg/mL",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -270,7 +270,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イでは、固相の薬物は一部非晶質として存在している。",
-      "error_span": "イでは、固相の薬物は一部非晶質として存在している。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
@@ -285,8 +285,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ウでは、薬物結晶が約5 mg存在している。",
-      "error_span": "ウでは、薬物結晶が約5 mg存在している。",
+      "judgement_span": "約5 mg",
+      "error_span": "約5 mg",
       "reason_mode": "detailed",
       "covered_by": "s18"
     }
@@ -370,5 +370,41 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q178-graph-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "溶けた量と残った結晶",
+      "rows": [
+        [
+          "全量が溶ける",
+          "25 mg ÷ 1.0 L = 25 μg/mL"
+        ],
+        [
+          "イ",
+          "約16 μg/mLで結晶の限度を超える"
+        ],
+        [
+          "ウの結晶",
+          "25 − 6 ≈ 19 mg"
+        ]
+      ],
+      "pinned_numbers": [
+        "25 mg",
+        "1.0 L",
+        "結晶の溶解度 約6 μg/mL"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q178-graph-original-1.png"
   ]
 }

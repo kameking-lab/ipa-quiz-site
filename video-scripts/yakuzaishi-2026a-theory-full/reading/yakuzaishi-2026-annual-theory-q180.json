@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは可溶化量を、ビーは表面張力を示している、という選択肢です。",
+      "say": "正解は2番。エーは可溶化量、ビーは表面張力です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。濃度エックスよりも高い濃度では、溶液表面への界面活性剤の吸着量が一定となる、という選択肢です。",
+      "say": "4番も正解です。エックスより上では、表面に付く量がほぼ一定になります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "濃度エックスは臨界ミセル濃度、シーエムシー、に相当する。エーは濃度エックスを超えると増加するので可溶化量、ビーは濃度とともに低下しエックスを超えると一定になるので表面張力です。",
+      "say": "エックスはミセルができ始める濃度です。ミセルは界面活性剤が集まった小さな粒で、内側に油になじむ部分があります。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは濃度エックスを超えて増加するので可溶化量、ビーは低下後に一定になるので表面張力を表す。",
+      "say": "2番のエーはエックスを超えて増え、ミセルで溶ける薬の量です。ビーは下がったあと一定になり、表面張力です。",
       "transform_codes": [
         "format",
         "label"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "シーエムシー以上では表面への吸着が飽和して表面張力が一定となり、吸着量も一定となります。",
+      "say": "4番のエックスより上では液の表面が界面活性剤でほぼ埋まり、表面に付く量も張力もほぼ一定になります。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、濃度とともに表面張力が低下しているので、界面活性剤は表面に濃縮する正吸着を示します。",
+      "say": "1番は負吸着としています。表面張力を下げるのは、界面活性剤が表面に集まる正吸着です。",
       "transform_codes": [
         "format"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、濃度エックスはミセルがシーエムシーで形成され始める濃度で、大部分は単分子として存在する。全てがミセルとなるわけではない。",
+      "say": "3番のエックスはミセルができ始める濃度です。全てが集まった状態ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、水溶液中のミセルは、親水基を外側、水側、に、疎水基を内側に向けて形成される。",
+      "say": "5番は水を避ける部分が外側としています。水中では水となじむ部分が外側で、水を避ける部分は内側です。",
       "transform_codes": [
         "format"
       ],
@@ -228,7 +228,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シーエムシーを超えると表面吸着は飽和して一定となり、追加した界面活性剤はミセルを形成する。",
+      "say": "水の表面が埋まると、加えた界面活性剤は主に水の中で集まり、溶けにくい薬を取り込みます。",
       "transform_codes": [
         "format",
         "label"
@@ -239,8 +239,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "この界面活性剤は、負吸着を示す。",
-      "error_span": "この界面活性剤は、負吸着を示す。",
+      "judgement_span": "負吸着",
+      "error_span": "負吸着",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -255,8 +255,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "濃度Xでは、界面活性剤は全てミセルとして存在している。",
-      "error_span": "濃度Xでは、界面活性剤は全てミセルとして存在している。",
+      "judgement_span": "全てミセル",
+      "error_span": "全てミセル",
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
@@ -271,8 +271,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "濃度Yでは、疎水基を外側に、親水基を内側としたミセルが形成される。",
-      "error_span": "濃度Yでは、疎水基を外側に、親水基を内側としたミセルが形成される。",
+      "judgement_span": "疎水基を外側",
+      "error_span": "疎水基を外側",
       "reason_mode": "detailed",
       "covered_by": "s18"
     }
@@ -321,5 +321,36 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q180-graph-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "steps",
+      "title": "界面活性剤の濃度と作用",
+      "rows": [
+        [
+          "Xより低い",
+          "表面に集まり表面張力が下がる"
+        ],
+        [
+          "X",
+          "ミセルができ始める"
+        ],
+        [
+          "Xより高い",
+          "吸着量はほぼ一定・可溶化量は増える"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q180-graph-original-1.png"
   ]
 }

@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。生活環境の保全に関する環境基準において、湖沼及び海域ではシーオーディー、河川ではビーオーディーがそれぞれ定められている、という選択肢です。",
+      "say": "正解は1番。湖や海はシーオーディー、川はビーオーディーです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウィンクラー法を用いてビーオーディーを測定する際に植種水を加えるのは、好気性微生物を補給するためである、という選択肢です。",
+      "say": "4番も正解です。植種水で好気性の微生物を補います。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "公式の正答は1と4です。環境基準は湖沼、海域がシーオーディー、河川がビーオーディーです。",
+      "say": "シーオーディーは薬品で酸化するために必要な酸素の量です。ビーオーディーは、微生物が分解するときに使う酸素の量です。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "湖沼と海域にはシーオーディー、河川にはビーオーディーの環境基準が定められています。",
+      "say": "1番の生活環境を守る基準では、湖沼と海域にシーオーディー、河川にビーオーディーを使います。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "試料中の微生物が少ない場合に、好気性微生物を補給するため植種水を加えます。",
+      "say": "4番の植種水には、酸素を使って有機物を分解する微生物を補う働きがあります。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、湖沼は環境基準の達成率が低い水域です。",
+      "say": "2番では湖沼が最も基準を満たすとしています。湖沼は、ほかの水域より達成率が低い傾向にあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、硝酸銀は、シーエルが過マンガン酸カリウムで酸化されて測定値に影響するのを防ぐために加えます。シーエルを汚濁として評価するためではありません。",
+      "say": "3番の硝酸銀を加えるのは、塩化物イオンが測定の邪魔をしないようにするためです。",
       "transform_codes": [
         "format",
         "label"
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、シーオーディーとビーオーディーの関係は有機物の種類、生分解性などによって変わるため、常に比例するとはいえません。",
+      "say": "5番は二つの値がいつも比例するとしています。有機物が微生物に分解されやすいかで関係は変わります。",
       "transform_codes": [
         "format",
         "label"
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "植種水は分解を行う好気性微生物の補給のために加えます。",
+      "say": "水の汚れは、薬品で分解する場合と、微生物が分解する場合で測り方が違います。",
       "transform_codes": []
     }
   ],
@@ -228,16 +228,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "公共用水域（湖沼、海域、河川）のうち、COD 又は BOD の環境基準達成率が最も高いのは湖沼である。",
-      "error_span": "公共用水域（湖沼、海域、河川）のうち、COD 又は BOD の環境基準達成率が最も高いのは湖沼である。",
+      "judgement_span": "最も高い",
+      "error_span": "最も高い",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "酸性高温過マンガン酸法により COD を測定する際に硝酸銀を加えるのは、水中の Cl－ を汚濁として評価するためである。",
-      "error_span": "酸性高温過マンガン酸法により COD を測定する際に硝酸銀を加えるのは、水中の Cl－ を汚濁として評価するためである。",
+      "judgement_span": "Cl－ を汚濁として評価",
+      "error_span": "Cl－ を汚濁として評価",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -252,8 +252,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "水中の有機物の種類によらず、COD と BOD の間には、比例関係が認められる。",
-      "error_span": "水中の有機物の種類によらず、COD と BOD の間には、比例関係が認められる。",
+      "judgement_span": "比例関係",
+      "error_span": "比例関係",
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -288,6 +288,34 @@
       "literal": "Cl",
       "meaning": "文字、略号または型番",
       "reading": "シーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "水の汚れを測る指標",
+      "rows": [
+        [
+          "COD",
+          "化学的に酸化・湖沼と海域"
+        ],
+        [
+          "BOD",
+          "微生物が分解・河川"
+        ],
+        [
+          "植種水",
+          "好気性微生物を補給"
+        ]
+      ]
     }
   ]
 }

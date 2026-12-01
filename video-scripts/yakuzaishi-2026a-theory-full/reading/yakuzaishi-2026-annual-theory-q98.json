@@ -132,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エムとエルとの間で形成される配位結合は、共有結合の一種である、という選択肢です。",
+      "say": "正解は1番。配位結合は電子対を共有する結合です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。最終反応生成物の錯体エムエル、エルの添字はエヌ、は、エルが単座配位子であるより、多座配位子である方が錯体としての安定度が高い、という選択肢です。",
+      "say": "5番も正解です。複数の場所でつかむ配位子は、錯体を安定にします。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "配位結合は、配位子が電子対を出して金属イオンと共有する結合です。また、多座配位子は金属イオンに複数か所で結合し、キレート効果によって錯体が安定になります。",
+      "say": "1番の配位結合では、配位子が二つの電子を出し、金属と共有します。5番の多座配位子は一分子で金属を何か所もつかむため、外れにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ケー1の式では、生成物であるエムエルの濃度が分子、エムとエルの濃度の積が分母です。",
+      "say": "2番の式は上下が逆です。最初の安定度定数では、できたエムエルが分子です。元のエムとエルの濃度の積が分母です。3番の全安定度定数は、各段階の定数を掛け合わせます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、電子対を受け取る金属イオンエムはルイス酸、電子対を供与する配位子エルはルイス塩基です。",
+      "say": "4番では酸と塩基が逆です。ルイス酸の金属は電子対を受け取り、ルイス塩基の配位子は電子対を出します。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "段階ごとの結合を考えると、全安定度定数は逐次安定度定数の積になります。",
+      "say": "金属に電子対を渡す向きと、何か所で結び付くかを押さえましょう。",
       "transform_codes": [
         "format"
       ]
@@ -201,23 +201,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "K1 は、K1 ＝ ［M］［L］／［ML］ によって表される。",
-      "error_span": "K1 は、K1 ＝ ［M］［L］／［ML］ によって表される。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "全安定度定数 βn は、βn ＝ K1 ＋ K2 ＋ … ＋ Kn によって表される。",
-      "error_span": "全安定度定数 βn は、βn ＝ K1 ＋ K2 ＋ … ＋ Kn によって表される。",
+      "judgement_span": "K1 ＋ K2 ＋ … ＋ Kn",
+      "error_span": "K1 ＋ K2 ＋ … ＋ Kn",
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "M はルイス塩基、L はルイス酸である。",
-      "error_span": "M はルイス塩基、L はルイス酸である。",
+      "judgement_span": "M はルイス塩基、L はルイス酸",
+      "error_span": "M はルイス塩基、L はルイス酸",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -250,6 +250,31 @@
       "literal": "K",
       "meaning": "文字、略号または型番",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "錯体ができるとき",
+      "rows": [
+        [
+          "金属M",
+          "電子対を受け取る"
+        ],
+        [
+          "配位子L",
+          "電子対を出す"
+        ],
+        [
+          "全安定度定数",
+          "各段階の定数の積"
+        ]
+      ]
     }
   ]
 }

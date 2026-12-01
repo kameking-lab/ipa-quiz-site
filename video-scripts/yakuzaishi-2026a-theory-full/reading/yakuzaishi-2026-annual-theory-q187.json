@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アルコール離脱症状を改善するために、ロラゼパムを投与する、という選択肢です。",
+      "say": "正解は5番。離脱症状の改善にロラゼパムを使います。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アルコール離脱症状、不安、振戦、けいれんなど、にはベンゾジアゼピン系薬のロラゼパムなどが用いられます。",
+      "say": "アルコールを急に減らすと、強い不安や手の震え、けいれんなどが起きる場合があります。ロラゼパムなどは、神経の過剰な興奮を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、アルデヒド脱水素酵素を阻害し、飲酒時にアセトアルデヒドを蓄積させて不快症状を起こすことで飲酒を抑えます。飲酒欲求を直接抑える薬ではありません。",
+      "say": "1番のシアナミドは、酒を飲むと気分が悪くなる作用で飲酒を避ける助けにします。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、アカンプロサートは飲酒欲求を抑え、断酒の維持を助ける薬です。飲酒時に不快症状を誘発する薬ではありません。不快症状を誘発するのはシアナミドやジスルフィラムです。",
+      "say": "2番のアカンプロサートは、飲みたい気持ちを軽くし、断酒を続けられるように使います。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、メタノールは毒性が強く、失明や代謝性アシドーシスを起こします。治療薬として投与することはありません。",
+      "say": "3番のメタノールは体に有害で、アルコール依存症の治療には使いません。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ナルメフェンは飲酒量の低減を目的とする薬です。断酒の維持の補助ではなく、飲酒量を減らす治療に用いられます。この記述は不適切で、誤りです。",
+      "say": "4番のナルメフェンは、飲酒量を減らすことを目的に用います。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため5が正しいです。",
+      "say": "酒をやめた直後に現れる症状への治療と、その後に飲酒を減らす支援は目的が違います。",
       "transform_codes": []
     }
   ],
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "飲酒欲求を直接的に抑制するために、シアナミドを投与する。",
-      "error_span": "飲酒欲求を直接的に抑制するために、シアナミドを投与する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -201,15 +201,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "飲酒時に不快症状を誘発するために、アカンプロサートを投与する。",
-      "error_span": "飲酒時に不快症状を誘発するために、アカンプロサートを投与する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アルコール依存症の症状を緩和するために、メタノールを投与する。",
-      "error_span": "アルコール依存症の症状を緩和するために、メタノールを投与する。",
+      "judgement_span": "メタノール",
+      "error_span": "メタノール",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "断酒の維持を補助するために、ナルメフェンを投与する。",
-      "error_span": "断酒の維持を補助するために、ナルメフェンを投与する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -240,6 +240,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "アルコール依存症に使う薬の目的",
+      "rows": [
+        [
+          "ロラゼパム",
+          "離脱症状の改善"
+        ],
+        [
+          "アカンプロサート",
+          "断酒の維持"
+        ],
+        [
+          "ナルメフェン",
+          "飲酒量を減らす"
+        ]
+      ]
     }
   ]
 }

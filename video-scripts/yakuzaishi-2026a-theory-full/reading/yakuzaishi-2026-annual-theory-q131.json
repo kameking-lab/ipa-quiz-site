@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ディーは、アミノ酸合成を阻害し、除草作用を示す、という選択肢です。",
+      "say": "正解は4番。ディーは植物のアミノ酸合成を妨げます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イーは、スーパーオキシドアニオンを生成し、細胞に障害を与えるです。",
+      "say": "5番も正解です。イーは活性酸素を生じ、細胞を傷つけます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図から、エーはパラチオン、ビーはシペルメトリン、シーはカルバリル、ディーはグリホサート、イーはパラコートです。",
+      "say": "図のディーはグリホサート、イーはパラコートです。アミノ酸合成の阻害と、活性酸素による障害に分けて考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ディーはグリホサートで、芳香族アミノ酸合成経路、イーピーエスピーエスを阻害して除草作用を示します。",
+      "say": "4番のグリホサートは、植物が一部のアミノ酸を作る経路を妨げ、成長を抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イーはパラコートで、細胞内で還元されたのち酸素と反応してスーパーオキシドアニオンを生成し、細胞を障害します。",
+      "say": "5番のパラコートは、細胞の中で反応性の高い酸素の仲間を生じさせます。そのため細胞に障害が出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、エーは有機リン系殺虫剤のパラチオンで、ピー450によるチオン体からオキソン体への酸化で活性化します。ただし作用はアセチルコリンエステラーゼの阻害で、活性化ではありません。",
+      "say": "1番のパラチオンでは、神経の信号を切る酵素の働きは高まらず、抑えられます。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ビーはピレスロイド系のシペルメトリンです。エステルの加水分解は解毒の経路で、毒性が強まるわけではありません。",
+      "say": "2番のシペルメトリンの構造にあるエステルが分解されると、毒性は強まらず弱まります。",
       "transform_codes": [
         "format",
         "label"
@@ -219,7 +219,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、シーはカルバメート系のカルバリルで、エーシーエイチイーをカルバモイル化して阻害します。しかしこの阻害は可逆的で、比較的速やかに回復します。",
+      "say": "3番のカルバリルも神経の信号を切る酵素を抑えます。この阻害は回復する可逆的なものです。",
       "transform_codes": [
         "format",
         "label"
@@ -230,7 +230,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は4と5です。",
+      "say": "農薬の種類によって、植物が必要とする物質の合成を止めたり、細胞を傷つけたりします。",
       "transform_codes": []
     }
   ],
@@ -238,24 +238,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａは、シトクロムP450により代謝され、アセチルコリンエステラーゼを活性化する。",
-      "error_span": "Ａは、シトクロムP450により代謝され、アセチルコリンエステラーゼを活性化する。",
+      "judgement_span": "活性化",
+      "error_span": "活性化",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ｂは、エステルが加水分解され、毒性が強い活性代謝物となる。",
-      "error_span": "Ｂは、エステルが加水分解され、毒性が強い活性代謝物となる。",
+      "judgement_span": "毒性が強い",
+      "error_span": "毒性が強い",
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ｃは、アセチルコリンエステラーゼをカルバモイル化し、不可逆的に阻害する。",
-      "error_span": "Ｃは、アセチルコリンエステラーゼをカルバモイル化し、不可逆的に阻害する。",
+      "judgement_span": "不可逆的",
+      "error_span": "不可逆的",
       "reason_mode": "detailed",
       "covered_by": "s18"
     },
@@ -340,5 +340,36 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/2026/theory-q131-figure-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "農薬と主な作用",
+      "rows": [
+        [
+          "D グリホサート",
+          "植物のアミノ酸合成を抑える"
+        ],
+        [
+          "E パラコート",
+          "活性酸素で細胞を障害"
+        ],
+        [
+          "C カルバリル",
+          "酵素の可逆的な阻害"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/2026/theory-q131-figure-1.png"
   ]
 }

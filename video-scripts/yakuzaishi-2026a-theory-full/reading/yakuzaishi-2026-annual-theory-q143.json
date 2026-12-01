@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。医療計画には、医療従事者の確保に関する事項が含まれる、という選択肢です。",
+      "say": "正解は3番。医療従事者を確保する事項が医療計画に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。二次医療圏とは、特殊な医療を除く入院医療を提供する地域的単位である、という選択肢です。",
+      "say": "5番も正解です。二次医療圏は、一般的な入院医療を提供するための範囲です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正解は3と5です。医療計画の記載事項には医療従事者の確保が含まれます。",
+      "say": "医療計画は、地域で必要な医療を受けられるように、医療機関や働く人、地域の範囲を整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "医療従事者の確保に関する事項は医療計画に含まれます。",
+      "say": "3番では、地域の医療を維持するため、医療にかかわる人材を確保することが計画に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二次医療圏の説明として適切です。",
+      "say": "5番の二次医療圏は、特に高度で特殊な医療を除き、一般の入院医療が受けられる範囲です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、基本方針を定めるときに意見を聴くのは薬事審議会ではなく、社会保障審議会などです。",
+      "say": "1番の国の基本方針については、社会保障審議会の意見を聴きます。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、医療計画を定めるのは市町村ではなく都道府県です。",
+      "say": "2番の医療計画を定めるのは、市町村ではなく都道府県です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、医療計画に、人口に応じた薬局数が定められているわけではありません。",
+      "say": "4番のように、人口に応じた薬局の数を決める計画ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二次医療圏は、特殊な医療を除く一般的な入院医療を提供する地域単位です。",
+      "say": "医療法では、国の方針を受けて都道府県が地域の医療の計画を作ります。",
       "transform_codes": []
     }
   ],
@@ -215,16 +215,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "厚生労働大臣は、基本方針を定めるにあたって、薬事審議会の意見を聴かなければならない。",
-      "error_span": "厚生労働大臣は、基本方針を定めるにあたって、薬事審議会の意見を聴かなければならない。",
+      "judgement_span": "薬事審議会",
+      "error_span": "薬事審議会",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "市町村は、基本方針に則し、地域の実情に応じ、医療計画を定める。",
-      "error_span": "市町村は、基本方針に則し、地域の実情に応じ、医療計画を定める。",
+      "judgement_span": "市町村",
+      "error_span": "市町村",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -239,8 +239,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "医療計画には、地域の人口に応じた薬局数が定められている。",
-      "error_span": "医療計画には、地域の人口に応じた薬局数が定められている。",
+      "judgement_span": "薬局数",
+      "error_span": "薬局数",
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -251,6 +251,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "医療法に基づく医療の計画",
+      "rows": [
+        [
+          "作成する主体",
+          "都道府県"
+        ],
+        [
+          "計画の内容",
+          "医療従事者の確保"
+        ],
+        [
+          "二次医療圏",
+          "一般的な入院医療の範囲"
+        ]
+      ]
     }
   ]
 }

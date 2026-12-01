@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2次反応では、半減期がエー0に反比例する、という選択肢です。",
+      "say": "正解は4番。二次反応の半減期は、最初の濃度に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。反応次数によらず、半減期はケーに反比例する、という選択肢です。",
+      "say": "5番も正解です。どの次数でも、速度定数に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ゼロ次反応の半減期は、初期濃度を、2かける速度定数で割った値です。一次反応では、2の自然対数を速度定数で割ります。二次反応では、1を、速度定数と初期濃度の積で割ります。これで4番の、二次反応では初期濃度に反比例する、が成り立ちます。",
+      "say": "半減期は濃度が最初の半分になる時間です。ゼロ次は初期濃度を二倍の速度定数で割ります。一次は二の自然対数を速度定数で割ります。二次は一を初期濃度と速度定数の積で割ります。4番の二次では、初期濃度が高いほど半減期は短くなります。5番は、三つとも速度定数が大きいほど短くなるので正しいです。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、一次反応では、濃度は時間に対して指数関数的に減少します。",
+      "say": "2番の直線的な減少はゼロ次反応です。一次反応では一定時間に同じ割合が減ります。1番と3番も、半減期が初期濃度に比例するのはゼロ次で、一次は初期濃度で変わらない点から外れます。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どの次数でも速度定数が分母に入るので、半減期は速度定数に反比例します。",
+      "say": "最初の濃度が半分になるまでの時間を比べると、速度定数はすべて分母にあります。",
       "transform_codes": [
         "format"
       ]
@@ -178,24 +178,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "0次反応では、半減期は A0 によらず一定である。",
-      "error_span": "0次反応では、半減期は A0 によらず一定である。",
+      "judgement_span": "A0 によらず一定",
+      "error_span": "A0 によらず一定",
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1次反応では、Ａの濃度は時間に比例して減少する。",
-      "error_span": "1次反応では、Ａの濃度は時間に比例して減少する。",
+      "judgement_span": "時間に比例",
+      "error_span": "時間に比例",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "1次反応では、半減期が A0 に比例する。",
-      "error_span": "1次反応では、半減期が A0 に比例する。",
+      "judgement_span": "A0 に比例",
+      "error_span": "A0 に比例",
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -231,6 +231,30 @@
       "literal": "k",
       "meaning": "文字、略号または型番",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "反応次数と半減期",
+      "rows": [
+        [
+          "0次",
+          "A₀ ÷ (2k)"
+        ],
+        [
+          "1次",
+          "ln 2 ÷ k"
+        ],
+        [
+          "2次",
+          "1 ÷ (kA₀)"
+        ]
+      ]
     }
   ]
 }

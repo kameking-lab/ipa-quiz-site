@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。観念奔逸です。",
+      "say": "正解は1番。考えが次々に飛ぶ観念奔逸です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誇大妄想です。",
+      "say": "2番も正解です。自分に特別な力があるという誇大妄想です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "患者は話の内容が次々と脱線してまとまらず、これは観念奔逸にあたります。",
+      "say": "この人はほとんど寝なくても疲れを感じず、夜中に電話をかけています。行動や考えが大きく変わった時期です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "話が次々と脱線してまとまらない状態は、観念奔逸と判断できます。",
+      "say": "1番の観念奔逸では、考えが次々に浮かび、話が別の内容へ移ってまとまりにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "偉大な発見をした、特別な才能がある、という発言は、誇大妄想にあたります。",
+      "say": "2番の誇大妄想では、実際を超えて、自分には特別な才能や偉大な実績があると確信します。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、心気妄想は、重い病気にかかっていると確信する妄想です。問題文にそのような記述はありません。",
+      "say": "3番の心気妄想は、重い病気にかかっているなどと確信することです。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、罪業妄想は、自分は罪深いと確信する妄想です。問題文にそのような記述はありません。",
+      "say": "4番の罪業妄想は、自分は重大な罪を犯したという考えにとらわれることです。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、貧困妄想は、自分は財産がなく貧しいと確信する妄想です。問題文では家や車の購入を計画しており、該当しません。",
+      "say": "5番の貧困妄想は、お金がまったくないと考えることです。この人は家や車を買う計画を話しています。",
       "transform_codes": [
         "format"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "また、偉大な発見をしたので、自分には特別な才能がある、という発言は誇大妄想にあたります。",
+      "say": "双極性障害の躁状態では、話の進み方と、自信が極端に強くなった内容の両方を見ます。",
       "transform_codes": [
         "format"
       ]
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "心気妄想",
-      "error_span": "心気妄想",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "罪業妄想",
-      "error_span": "罪業妄想",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "貧困妄想",
-      "error_span": "貧困妄想",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -270,6 +270,30 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "躁状態で見る2つの症状",
+      "rows": [
+        [
+          "観念奔逸",
+          "考えが次々に移り話がまとまりにくい"
+        ],
+        [
+          "誇大妄想",
+          "自分に特別な才能があると確信"
+        ]
+      ]
     }
   ]
 }

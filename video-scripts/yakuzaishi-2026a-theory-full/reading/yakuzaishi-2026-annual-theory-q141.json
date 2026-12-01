@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。宣言の対象となる医学研究には、本人を特定できるヒトの試料やデータを用いる研究も含まれる、という選択肢です。",
+      "say": "正解は1番。人を見分けられる試料やデータを使う研究も対象です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解は1です。",
+      "say": "本人から試料を取る場合に加え、名前などから本人を特定できる試料やデータを使う医学研究も、守るべき倫理の対象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、資金源、利益相反などの情報は研究計画書に明示する必要があります。",
+      "say": "2番の研究の資金源は、利益の衝突などを判断できるよう、計画書にはっきり示します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、同意能力のない者も、特別な要件を満たし、代諾者の同意などの保護策をとれば対象にできる場合があります。",
+      "say": "3番の本人が同意できない場合でも、特別な条件を満たし、代理人の同意などで守れる研究では対象になることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、倫理審査委員会の審査は研究開始前に受け、承認を得る必要があります。",
+      "say": "4番の倫理審査は研究が始まる前に受け、承認を得ます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、被験者の福利や安全が、科学的、社会的な利益より常に優先されます。",
+      "say": "5番の研究で得られる経済的な利益より、対象者の生命や健康、安全を優先します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヘルシンキ宣言は、本人を特定できるヒト由来の試料やデータを用いる研究も医学研究の対象としています。",
+      "say": "ヘルシンキ宣言では、医学研究に関わる人の安全、権利、個人情報を守ります。",
       "transform_codes": []
     }
   ],
@@ -200,8 +200,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "資金源の情報は、研究計画書に明示してはならない。",
-      "error_span": "資金源の情報は、研究計画書に明示してはならない。",
+      "judgement_span": "明示してはならない",
+      "error_span": "明示してはならない",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -209,15 +209,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "インフォームド・コンセントを行う能力がない者を対象者にしてはならない。",
-      "error_span": "インフォームド・コンセントを行う能力がない者を対象者にしてはならない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "研究開始後、すみやかに倫理審査委員会の審査を受けなければならない。",
-      "error_span": "研究開始後、すみやかに倫理審査委員会の審査を受けなければならない。",
+      "judgement_span": "開始後",
+      "error_span": "開始後",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,9 +225,36 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "研究の対象となる患者の生命のリスクよりも、研究から得られる経済的利益を優先しなければならない。",
-      "error_span": "研究の対象となる患者の生命のリスクよりも、研究から得られる経済的利益を優先しなければならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "ヘルシンキ宣言と研究参加者",
+      "rows": [
+        [
+          "対象",
+          "本人を特定できる試料・データを含む"
+        ],
+        [
+          "開始前",
+          "倫理審査"
+        ],
+        [
+          "優先",
+          "参加者の安全と権利"
+        ]
+      ]
     }
   ]
 }

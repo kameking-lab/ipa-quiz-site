@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。下線ア、0.5モル毎リットル硫酸の標定について、日本薬局方では、この標準液と0.5モル毎リットル塩酸の標定に用いられる標準試薬は同じである、という選択肢です。",
+      "say": "正解は1番。硫酸も塩酸も、標準試薬は炭酸ナトリウムです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。下線イ、液の赤色が消える時点では、本品の量が異なっても第一中和点となるペーハーの値は変化しない、という選択肢です。",
+      "say": "2番も正解です。第一中和点のペーハーは、試料の量では実質的に変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "0.5モル毎リットルの硫酸と塩酸は、どちらも炭酸ナトリウムを標準試薬として標定します。第一中和点では炭酸ナトリウムが炭酸水素ナトリウムとなり、その両性電解質としての性質でペーハーがほぼ決まります。",
+      "say": "1番の標定は、炭酸ナトリウムを使って酸の濃さを確かめます。2番の第一中和点では炭酸水素イオンが主に残ります。酸にも塩基にもなるその性質でペーハーがほぼ決まります。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、同じモル濃度で比較すると、硫酸は1分子につき二つ、塩酸は一つのプロトンを供給するため、滴定量は同じになりません。",
+      "say": "3番はどちらも一リットル当たり零点五モルなので同量としています。硫酸一分子は水素イオンを二つ出せますが、塩酸は一つです。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、第二中和点での淡赤色は、メチルオレンジの構造がエーからビーへ変わったときの色です。",
+      "say": "4番は構造ビーからエーに変わるとしています。酸を加えて淡赤色になるときは、エーが水素イオンを受け取り、ビーに変わります。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、0.5モル毎リットル硫酸1ミリリットルが中和する水酸化ナトリウムは1ミリモル、40.00ミリグラムです。",
+      "say": "5番の換算では、一リットル当たり零点五モルの硫酸一ミリリットルは零点五ミリモルです。水酸化ナトリウム一ミリモルを中和します。式量は四十なので、四十ミリグラムです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第一中和点のペーハーは、試料量を変えてもほとんど変化しません。",
+      "say": "酸が出す水素イオンの数と、中和の途中に残る物質を確認します。",
       "transform_codes": [
         "format"
       ]
@@ -241,24 +241,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "0.5 mol/L 硫酸の代わりに 0.5 mol/L 硫酸とファクターが同じ 0.5 mol/L 塩酸を用いても、滴定量は下線部ウの液量と変わらない。",
-      "error_span": "0.5 mol/L 硫酸の代わりに 0.5 mol/L 硫酸とファクターが同じ 0.5 mol/L 塩酸を用いても、滴定量は下線部ウの液量と変わらない。",
+      "judgement_span": "滴定量は下線部ウの液量と変わらない",
+      "error_span": "滴定量は下線部ウの液量と変わらない",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "下線部エは、メチルオレンジのほとんどが化学構造ｂからａに変化した結果である。",
-      "error_span": "下線部エは、メチルオレンジのほとんどが化学構造ｂからａに変化した結果である。",
+      "judgement_span": "化学構造ｂからａ",
+      "error_span": "化学構造ｂからａ",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "空欄 オ に入れるべき数字は、80.00 である。",
-      "error_span": "空欄 オ に入れるべき数字は、80.00 である。",
+      "judgement_span": "80.00",
+      "error_span": "80.00",
       "reason_mode": "detailed",
       "covered_by": "s17"
     }
@@ -276,5 +276,40 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q096-physical-formulation-2.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "硫酸1 mLで中和するNaOH",
+      "rows": [
+        [
+          "硫酸",
+          "0.5 mol/L × 1 mL = 0.5 mmol"
+        ],
+        [
+          "NaOHの量",
+          "0.5 × 2 = 1 mmol"
+        ],
+        [
+          "NaOHの質量",
+          "1 × 40.00 = 40.00 mg"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.5 mol/L",
+        "1 mL",
+        "40.00 mg"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q096-physical-formulation-1.png",
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q096-physical-formulation-2.png"
   ]
 }

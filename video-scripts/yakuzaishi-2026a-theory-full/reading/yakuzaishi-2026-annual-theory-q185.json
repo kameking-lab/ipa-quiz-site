@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。微小変化群です。",
+      "say": "正解は2番の微小変化群です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。糖尿病性腎症です。",
+      "say": "5番の糖尿病性腎症も正解です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "微小変化群と糖尿病性腎症は、糸球体上皮細胞、足細胞、障害や糸球体硬化などによってタンパク尿が主体となり、血尿、尿潜血、を伴いにくい疾患です。",
+      "say": "腎臓の糸球体は血液をこす部分です。こす膜が傷むと、タンパク質が尿へ漏れることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "微小変化群はネフローゼ症候群の原因となり、高度のタンパク尿を呈する一方、血尿は伴いにくいため正しい選択肢です。",
+      "say": "2番の微小変化群では、膜を支える細胞の働きが弱まります。強いタンパク尿が主で、血尿は目立ちにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "糖尿病性腎症は糸球体の硬化性変化によるタンパク尿が特徴で、血尿は目立たないため正しい選択肢です。",
+      "say": "5番の糖尿病性腎症は、高血糖の影響で糸球体が傷む病気です。進行すると、血尿よりタンパク尿が目立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、腎盂腎炎は尿路の感染症で、膿尿や細菌尿に加え、尿潜血を伴うことが多い疾患です。",
+      "say": "1番の腎盂腎炎は細菌感染で、尿の白血球や細菌に加え、血が混じる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ループス腎炎は糸球体の炎症性病変で、タンパク尿とともに血尿を伴いやすい疾患です。",
+      "say": "3番のループス腎炎では、免疫による炎症でタンパク質だけでなく赤血球も尿に出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、半月体形成性糸球体腎炎は急速進行性の糸球体腎炎で、血尿を伴うのが一般的です。",
+      "say": "4番の半月体形成性糸球体腎炎では、炎症が強く、血尿を伴うのが一般的です。",
       "transform_codes": [
         "format"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "微小変化群と糖尿病性腎症は、糸球体上皮細胞、足細胞、障害や糸球体硬化などによってタンパク尿が主体となり、血尿、尿潜血、を伴いにくい疾患です。",
+      "say": "血が混じるかと、タンパク質が多く漏れるかは別の手がかりです。",
       "transform_codes": [
         "format"
       ]
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "腎盂腎炎",
-      "error_span": "腎盂腎炎",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ループス腎炎",
-      "error_span": "ループス腎炎",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "半月体形成性糸球体腎炎",
-      "error_span": "半月体形成性糸球体腎炎",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -260,6 +260,30 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "尿の検査で見える腎臓の病気",
+      "rows": [
+        [
+          "微小変化群・糖尿病性腎症",
+          "タンパク尿が主"
+        ],
+        [
+          "ループス腎炎など",
+          "タンパク尿に血尿を伴いうる"
+        ]
+      ]
     }
   ]
 }

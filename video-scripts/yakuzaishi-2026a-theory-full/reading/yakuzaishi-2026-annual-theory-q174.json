@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。35ミリグラム毎時です。",
+      "say": "正解は5番。約三十五ミリグラム毎時です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "追加投与を始める前は、2時間の濃度10.0が4時間では5.0なので、半減期は2時間です。消失速度定数は2の自然対数を2時間で割った値です。2時間時点の濃度を2倍して求めた初期濃度は20ミリグラム毎リットルです。投与量400ミリグラムをその値で割ると分布容積は20リットルになります。",
+      "say": "最初に四百ミリグラムを急速に入れます。二時間の十から四時間の五へ半分になり、半減期は二時間です。零点六九三を二で割ると、消失速度定数は毎時約零点三四六五です。最初の濃度を二十と見積もり、四百を二十で割ると、分布容積は二十リットルです。その後は濃度が一リットル当たり五で一定です。消失速度定数、二十、五を掛けると、毎時約三十五ミリグラムです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定速投与速度は、消失速度定数と分布容積と定常状態濃度5ミリグラム毎リットルの積で、約35ミリグラム毎時です。",
+      "say": "一定に保つには、体から毎時消える量と同じ量を補います。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -184,7 +184,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "25",
-      "error_span": "25",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -257,5 +257,41 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q174-model-original.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "定速静脈内投与の速度",
+      "rows": [
+        [
+          "半減期",
+          "2 h（濃度10 → 5）"
+        ],
+        [
+          "消失速度定数",
+          "0.693 ÷ 2 ≈ 0.3465 h⁻¹"
+        ],
+        [
+          "分布容積",
+          "400 ÷ 20 = 20 L"
+        ],
+        [
+          "投与速度",
+          "0.3465 × 20 × 5 ≈ 35 mg/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "400 mg",
+        "2 h",
+        "5 mg/L",
+        "35 mg/h"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q174-model-original.png"
   ]
 }

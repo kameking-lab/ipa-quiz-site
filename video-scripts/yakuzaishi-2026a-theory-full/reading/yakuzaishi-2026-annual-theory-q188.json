@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ニフェジピンです。",
+      "say": "正解は1番。追加する降圧薬はニフェジピンです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "妊娠中の高血圧では、メチルドパに加えて、妊娠中に使用できる降圧薬を選びます。選択肢のなかでは、ジヒドロピリジン系シーエー拮抗薬のニフェジピンが適切です。エーシーイー阻害薬とエーアールビーは胎児毒性があるため避けます。",
+      "say": "妊娠二十三週で血圧が百八十の百十です。メチルドパだけでは下がっていません。ニフェジピンは血管の筋を緩める薬で、この時期の妊娠中の降圧に使えます。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ジルチアゼムはシーエー拮抗薬ですが、妊婦への投与には注意が必要です。この場面で追加する薬として適切とはいえません。",
+      "say": "2番のジルチアゼムもカルシウム拮抗薬ですが、妊婦に投与できる薬としてこの症例では選べません。",
       "transform_codes": [
         "format",
         "label"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、エナラプリルはエーシーイー阻害薬です。妊娠中期以降の使用で胎児の腎障害や羊水過少などを起こすおそれがあり、妊婦には禁忌です。",
+      "say": "3番のエナラプリルはエーシーイー阻害薬です。胎児の腎臓などに影響するため、妊娠中は禁忌です。",
       "transform_codes": [
         "format",
         "label"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、テルミサルタンはエーアールビーです。エーシーイー阻害薬と同様に胎児毒性があり、妊婦には禁忌です。",
+      "say": "4番のテルミサルタンも同じホルモン系に作用します。胎児への影響から妊娠中は禁忌です。",
       "transform_codes": [
         "format",
         "label"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、レナリドミドは多発性骨髄腫などに用いる薬で、降圧薬ではありません。催奇形性があるため妊婦には禁忌です。",
+      "say": "5番のレナリドミドは多発性骨髄腫などの薬です。胎児の発育に影響し、血圧を下げる薬でもありません。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レナリドミドは降圧薬ではありません。",
+      "say": "妊娠中に血圧が高い場合は、血圧を下げることに加え、胎児への影響を考えます。",
       "transform_codes": []
     }
   ],
@@ -202,7 +202,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ジルチアゼム塩酸塩",
-      "error_span": "ジルチアゼム塩酸塩",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "エナラプリルマレイン酸塩",
-      "error_span": "エナラプリルマレイン酸塩",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "テルミサルタン",
-      "error_span": "テルミサルタン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "レナリドミド",
-      "error_span": "レナリドミド",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -261,6 +261,33 @@
       "literal": "ARB",
       "meaning": "文字、略号または型番",
       "reading": "エーアールビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "妊娠中の高血圧への対応",
+      "rows": [
+        [
+          "所見",
+          "妊娠23週・180/110 mmHg"
+        ],
+        [
+          "追加候補",
+          "ニフェジピン"
+        ],
+        [
+          "禁忌の例",
+          "ACE阻害薬・ARB"
+        ]
+      ]
     }
   ]
 }

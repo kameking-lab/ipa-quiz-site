@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エリキシル剤です。",
+      "say": "正解は3番。甘みとエタノールを含むエリキシル剤です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "この製剤は、有効成分に加えて白糖、甘味、エタノール、香料、着色剤を含み、澄明な経口液剤です。",
+      "say": "エリキシル剤は、薬を水とエタノールを含む液に溶かし、味を調整した飲み薬です。この組成には白糖、香料、エタノールが入っています。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、チンキ剤は、生薬などをエタノールまたはエタノールと水の混液で浸出した液剤です。この組成は成分を浸出したものではなく、白糖や香料などの矯味、着色を目的とした添加物を含むため当てはまりません。",
+      "say": "1番のチンキ剤は、生薬などの成分をエタノールを含む液で取り出した製剤です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ローション剤は、外用液剤で、皮膚に塗布して用います。本品は経口液剤なので誤りです。",
+      "say": "2番のローション剤は、皮膚に塗る外用剤です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、リニメント剤は、皮膚にすり込んで用いる外用液剤です。経口液剤ではないので誤りです。",
+      "say": "4番のリニメント剤は、皮膚にすり込んで使う外用剤です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、シロップ剤は糖類や甘味剤を含む粘稠性のある経口液剤です。本品はエタノールを含み、澄明な液で、エリキシル剤の組成、性状に合致するため選べません。",
+      "say": "5番のシロップ剤も甘い飲み薬です。この設問では、甘味とエタノールを含む澄んだ液という組み合わせを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "甘味と芳香のあるエタノール含有の澄明な経口液剤は、エリキシル剤に該当します。",
+      "say": "飲むための澄んだ液で、糖や香りに加えてエタノールが入っていることが手がかりです。",
       "transform_codes": []
     }
   ],
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "チンキ剤",
-      "error_span": "チンキ剤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ローション剤",
-      "error_span": "ローション剤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "リニメント剤",
-      "error_span": "リニメント剤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "シロップ剤",
-      "error_span": "シロップ剤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -252,6 +252,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "液剤の区別",
+      "rows": [
+        [
+          "エリキシル剤",
+          "エタノールを含む甘い経口液"
+        ],
+        [
+          "シロップ剤",
+          "甘みが強い経口液"
+        ],
+        [
+          "ローション・リニメント",
+          "皮膚に使う"
+        ]
+      ]
     }
   ]
 }

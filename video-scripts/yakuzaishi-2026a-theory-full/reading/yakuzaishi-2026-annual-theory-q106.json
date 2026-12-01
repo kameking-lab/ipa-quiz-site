@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ロイシンとバリンの間です。",
+      "say": "正解は4番。ロイシンとバリンをつなぐ結合を切ります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アリスキレンの中央部、アのヒドロキシ基、アミノ基は、切断されるペプチド結合の遷移状態を模倣している。原図のイはイソプロピル基でバリン、ブイエーエルの側鎖に、ウは隣接するメチレンを含めたイソブチル基でロイシン、エルイーユーの側鎖に対応する。したがって、エルイーユーとブイエーエルの間、原図の矢印4が切断部位です。",
+      "say": "薬の中央は、酵素が結合を切る途中の形に似せてあります。その隣で、イはバリンの枝分かれ、ウはロイシンの少し長い枝分かれに対応します。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、矢印1はティーワイアールとアイエルイーの間です。ティーワイアールは芳香族側鎖を持ち、原図のイ、ウが示すブイエーエルとエルイーユーの側鎖の組合せに合わない。",
+      "say": "1番はチロシンとイソロイシンの間です。チロシンは大きな環を持ち、形が異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、矢印2はエイチアイエスとピーアールオーの間です。エイチアイエスのイミダゾール環とピーアールオーの環状構造は、原図の分岐したアルキル側鎖の組合せに合わない。",
+      "say": "2番はヒスチジンとプロリンの間です。両方の環の形が、薬の枝分かれとは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、矢印3はピーエイチイーとエイチアイエスの間です。これらの芳香族、複素環の側鎖は、原図のイ、ウが模倣するブイエーエルとエルイーユーの側鎖に合わない。",
+      "say": "3番はフェニルアラニンとヒスチジンの間です。こちらにも環があります。",
       "transform_codes": [
         "format",
         "label"
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、矢印5はアイエルイーとエイチアイエスの間です。ブイエーエル、エルイーユーの組合せの結合ではなく、原図の側鎖構造に合わない。",
+      "say": "5番はイソロイシンとヒスチジンの間です。バリンとロイシンがそろう四番を選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "矢印4は、ピーエイチイーとエイチアイエスとエルイーユーのエルイーユーとその次のブイエーエルの間に位置している。",
+      "say": "薬がまねている二つの側鎖を見つけると、元のタンパク質での切れ目がわかります。",
       "transform_codes": [
         "format",
         "label"
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "原図の矢印1の位置",
-      "error_span": "原図の矢印1の位置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "原図の矢印2の位置",
-      "error_span": "原図の矢印2の位置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -234,7 +234,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "原図の矢印3の位置",
-      "error_span": "原図の矢印3の位置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "原図の矢印5の位置",
-      "error_span": "原図の矢印5の位置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -329,5 +329,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/2026/theory-q106-figure.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "阻害薬から切断位置を読む",
+      "rows": [
+        [
+          "端のイ",
+          "バリンの側鎖に対応"
+        ],
+        [
+          "端のウ",
+          "ロイシンの側鎖に対応"
+        ],
+        [
+          "切断",
+          "LeuとValの間"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/2026/theory-q106-figure.png"
   ]
 }

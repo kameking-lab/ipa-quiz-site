@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2ブロモブタンにヨウ化物イオンを加え、臭素のあった向きとは逆向きにヨウ素が結合する反応、という選択肢です。",
+      "say": "正解は2番。臭素が外れ、ヨウ素が反対側から結合します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "反応が実際に進行し、かつ立体化学を含めた主生成物が正しく描かれているのは2です。第二級臭化アルキルにヨウ化物イオン、良好な求核剤を作用させるとエスエヌ2反応が進行し、背面攻撃により立体配置が反転する。",
+      "say": "2番ではヨウ化物イオンが、二級の炭素へ臭素の反対側から近づきます。臭素が外れるのと同時に結び付き、向きが反対になります。これをエスエヌツーと呼びます。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、第三級臭化アルキルを水で処理する反応はエスエヌ1型で進行する。中間体は平面状のカルボカチオンであり、水は両面から攻撃するので、主生成物はほぼラセミ体になる。図は立体配置が保持された単一のエナンチオマーとして描かれているため、誤り。",
+      "say": "1番の三級の炭素では、臭素が先に離れると平らな中間体ができます。両側から水が反応でき、元の向きだけの生成物にはなりません。",
       "transform_codes": [
         "format",
         "label"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、第三級ハロゲン化アルキルに強塩基、強求核剤であるメトキシドを作用させると、エスエヌ2は立体障害のため起こらず、イー2脱離が優先する。主生成物は2、メチルプロペンであり、エーテルは主生成物ではないため誤り。",
+      "say": "3番では三級の炭素の周りが混み合い、置換が進みにくくなります。強い塩基が水素を取り、二重結合ができやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、第一級臭化アルキルに弱い求核剤であるメタノールを作用させても、エスエヌ2は極めて遅く、エスエヌ1も第一級では起こらない。実際にはほとんど進行しないため誤り。",
+      "say": "4番のメタノールは、電子対を出して攻撃する力が弱く、この条件では置換がほとんど進みません。",
       "transform_codes": [
         "format",
         "label"
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、第二級臭化アルキルに嵩高い強塩基ティーイーアールティー、ブトキシドを作用させると、置換ではなくイー2脱離が主となります。主生成物はプロペンであり、エーテルは主生成物ではないため誤り。",
+      "say": "5番はかさ高い塩基を使います。炭素へ近づくより近くの水素を取って、二重結合を作る反応が優先します。",
       "transform_codes": [
         "format",
         "label"
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原料ではビーアールが楔形結合、生成物ではアイが破線結合で描かれており、反転が正しく表現されている。",
+      "say": "炭素の周りが混み合っていなければ、入ってくるイオンが裏側から入って立体配置を反転させます。",
       "transform_codes": [
         "format",
         "label"
@@ -217,7 +217,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -233,7 +233,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -241,7 +241,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -249,7 +249,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -313,5 +313,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q103-organic-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "置換反応の立体配置",
+      "rows": [
+        [
+          "SN2",
+          "裏側から近づき反転"
+        ],
+        [
+          "SN1",
+          "平らな中間体へ両側から接近"
+        ],
+        [
+          "強塩基で脱離",
+          "二重結合を作る"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q103-organic-original-1.png"
   ]
 }

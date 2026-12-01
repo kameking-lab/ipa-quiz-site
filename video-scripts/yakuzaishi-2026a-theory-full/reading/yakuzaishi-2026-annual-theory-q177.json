@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。肝クリアランスは肝血流量の変動の影響を顕著に受けるです。",
+      "say": "正解は1番。肝臓に流れる血液の量が変わると影響を強く受けます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。肝クリアランスは80リットル毎時である、という選択肢です。",
+      "say": "4番も正解です。肝クリアランスは一時間当たり八十リットルです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "肝クリアランスは肝血流量に肝抽出率をかけた値です。100リットル毎時に0.8をかけ、80リットル毎時になります。このように抽出率が高い薬物の肝クリアランスは、肝血流量の影響を強く受けます。",
+      "say": "肝臓の血流は一時間当たり百リットルです。抽出率は零点八なので、百に零点八を掛けると八十です。4番の値です。八割を取り除く薬では、1番の血流の変化の影響が特に大きくなります。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、このモデルで求める固有クリアランスは、非結合率を考慮するため、400ではなく4000リットル毎時です。",
+      "say": "2番の肝臓自体の処理能力と、3番のタンパク質への結合は、高い抽出率では血流ほど影響しません。5番の固有クリアランスは、モデルの式を使い、血流百に零点八を掛け、零点二と非結合率零点一で割ると四千です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血中タンパク結合率0.9は、非結合率が0.1であることを表します。",
+      "say": "肝臓が血液から多くの薬を取り除く場合は、血液を届ける速さが大きく影響します。",
       "transform_codes": [
         "format"
       ]
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "肝クリアランスは肝固有クリアランスの変動の影響を顕著に受ける。",
-      "error_span": "肝クリアランスは肝固有クリアランスの変動の影響を顕著に受ける。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肝クリアランスは血中タンパク結合率の変動の影響を顕著に受ける。",
-      "error_span": "肝クリアランスは血中タンパク結合率の変動の影響を顕著に受ける。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -213,8 +213,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "肝固有クリアランスは8 L/hである。",
-      "error_span": "肝固有クリアランスは8 L/hである。",
+      "judgement_span": "8 L/h",
+      "error_span": "8 L/h",
       "reason_mode": "detailed",
       "covered_by": "s12"
     }
@@ -239,6 +239,35 @@
       "literal": "8 L/h",
       "meaning": "数値と単位",
       "reading": "8リットル毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "抽出率と肝クリアランス",
+      "rows": [
+        [
+          "肝クリアランス",
+          "100 × 0.8 = 80 L/h"
+        ],
+        [
+          "非結合率",
+          "1 − 0.9 = 0.1"
+        ],
+        [
+          "固有クリアランス",
+          "80 ÷ (0.2 × 0.1) = 4,000 L/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "肝血流100 L/h",
+        "抽出率0.8",
+        "タンパク結合率0.9"
+      ]
     }
   ]
 }

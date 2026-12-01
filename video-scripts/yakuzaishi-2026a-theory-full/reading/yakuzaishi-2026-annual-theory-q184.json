@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。薬物は0次放出される、という選択肢です。",
+      "say": "正解は2番。一定の速さで薬が出るゼロ次放出です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。球形粒子の場合では、エスは粒子半径の2乗に比例する、という選択肢です。",
+      "say": "5番も正解です。球の表面積は半径の二乗に比例します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "膜の内側には固体の薬物が残っており、溶けた薬物の濃度は飽和濃度付近で保たれます。外液の濃度が十分低く、膜と面積が一定なら、膜を通る速度は時間で変わらずゼロ次放出となります。",
+      "say": "内側には固体が残り、溶けた分が外に出ると固体が新しく溶けます。外側は濃度が十分低いので、2番の放出の速さは一定です。3番の内側の濃度もほぼ一定です。5番の球の面積は半径の二乗に比例します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、薬物の層を膜で包む構造なので、薬物を基剤全体に分散させるマトリックス型とは構造が異なります。",
+      "say": "1番のマトリックス型は、薬を材料全体に散らします。ここでは薬の層を膜で包む形です。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、膜厚は式の分母にあるため、厚くなると単位面積当たりの透過速度は下がります。",
+      "say": "4番の膜の厚みは式の分母にあります。厚くすると、通り抜ける速さは下がります。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球形粒子の表面積は半径の二乗に比例するので、面積エスも半径の二乗に比例します。",
+      "say": "膜の内外の濃度差が保たれると、同じ膜から出ていく薬の量は時間当たりで一定になります。",
       "transform_codes": [
         "format"
       ]
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "マトリックス型製剤である。",
-      "error_span": "マトリックス型製剤である。",
+      "judgement_span": "マトリックス型",
+      "error_span": "マトリックス型",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -220,16 +220,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Cinは経時的に減少する。",
-      "error_span": "Cinは経時的に減少する。",
+      "judgement_span": "経時的に減少",
+      "error_span": "経時的に減少",
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "薬物放出速度は放出制御膜の厚みに比例する。",
-      "error_span": "薬物放出速度は放出制御膜の厚みに比例する。",
+      "judgement_span": "厚みに比例",
+      "error_span": "厚みに比例",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -256,5 +256,37 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q184-graph-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "膜で薬の放出を制御",
+      "rows": [
+        [
+          "内側",
+          "固体が残る間は濃度が一定"
+        ],
+        [
+          "放出",
+          "一定速度の0次放出"
+        ],
+        [
+          "膜厚",
+          "厚くすると遅くなる"
+        ],
+        [
+          "球の面積",
+          "半径の2乗に比例"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q184-graph-original-1.png"
   ]
 }

@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。保険調剤を受けるには、保険医等が交付した処方箋が必要である、という選択肢です。",
+      "say": "正解は3番。保険調剤には保険医などの処方箋が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。健康保険は、被用者保険である、という選択肢です。",
+      "say": "5番も正解です。健康保険は勤務する人などのための被用者保険です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答は3と5です。保険調剤には保険医等が交付した処方箋が必要です。",
+      "say": "公的医療保険では、受ける医療に保険を使える条件と、加入する制度が決まっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しい記述です。保険調剤は、保険医等が交付した処方箋に基づいて行われます。",
+      "say": "3番の保険調剤では、保険医などが発行した処方箋を使って薬を受け取ります。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正しい記述です。健康保険は、会社などに勤務する被用者が加入する被用者保険です。",
+      "say": "5番の健康保険は、会社などに勤める人が加入する被用者保険です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、保険料は保険者や制度ごとに異なり、全国一律ではありません。",
+      "say": "1番の保険料は、加入先や所得などにより変わり、全国一律ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、療養の給付は現物給付が原則で、窓口では自己負担分のみを支払います。",
+      "say": "2番の窓口では原則として自己負担分だけを払います。残りは保険が医療機関へ支払います。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、療養の給付の範囲は、健康保険と国民健康保険で基本的に同じです。",
+      "say": "4番の健康保険と国民健康保険で、療養の給付の範囲は基本的に共通です。",
       "transform_codes": [
         "format"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康保険は被用者保険に当たります。",
+      "say": "薬局での保険の利用条件と、どの保険に入るかを分けて考えます。",
       "transform_codes": []
     }
   ],
@@ -215,16 +215,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "保険料は、保険の種類に関わらず全国で統一された同じ金額である。",
-      "error_span": "保険料は、保険の種類に関わらず全国で統一された同じ金額である。",
+      "judgement_span": "全国で統一",
+      "error_span": "全国で統一",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "加入者が療養の給付を受けた際、一旦、全額を支払い、保険給付分は申請して受け取る。",
-      "error_span": "加入者が療養の給付を受けた際、一旦、全額を支払い、保険給付分は申請して受け取る。",
+      "judgement_span": "一旦、全額を支払い",
+      "error_span": "一旦、全額を支払い",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -239,8 +239,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "療養の給付の範囲は、健康保険と国民健康保険では異なる。",
-      "error_span": "療養の給付の範囲は、健康保険と国民健康保険では異なる。",
+      "judgement_span": "異なる",
+      "error_span": "異なる",
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -251,6 +251,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "公的医療保険の基本",
+      "rows": [
+        [
+          "保険調剤",
+          "保険医などの処方箋"
+        ],
+        [
+          "健康保険",
+          "被用者保険"
+        ],
+        [
+          "窓口",
+          "原則は自己負担分のみ"
+        ]
+      ]
     }
   ]
 }

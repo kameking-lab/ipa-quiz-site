@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アルカリホスファターゼ、エーエルピー、高値です。",
+      "say": "正解は4番。アルカリホスファターゼが高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。抗ティーエスエイチ受容体抗体陽性です。",
+      "say": "5番も正解です。抗ティーエスエイチ受容体抗体が陽性になりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "動悸、発汗、手の振戦、体重減少、びまん性甲状腺腫大があり、エフティー4が高値です。甲状腺ホルモン過剰の病態です。",
+      "say": "甲状腺のホルモンが多いと、代謝が活発になり、脈が速く、汗が出やすくなります。この人は遊離チロキシンが高い値です。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正しい所見です。骨代謝の亢進などにより、エーエルピーは高値になることが多いです。",
+      "say": "4番のアルカリホスファターゼは、骨の作り替えが速くなることで上がることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正しい所見です。甲状腺ホルモン過剰を示す本症例では、抗ティーエスエイチ受容体抗体が陽性になることが多いです。",
+      "say": "5番の抗体は、甲状腺にホルモンを作らせる受容体を刺激します。バセドウ病を見分ける手がかりです。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、甲状腺ホルモン過剰ではコレステロール代謝が亢進するため、エルディーエルコレステロールは低下します。",
+      "say": "1番のエルディーエルコレステロールは、甲状腺ホルモンが多いと、使われる量が増えて低くなりやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エフティー4が高値のため、負のフィードバックによりティーエスエイチは低値になります。",
+      "say": "2番のティーエスエイチは、甲状腺ホルモンが多いと、下垂体から出る量が抑えられ低くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、甲状腺ホルモン過剰では、シーケーはむしろ低下しやすいです。高値は甲状腺機能低下症でみられやすい所見で、誤りです。",
+      "say": "3番のクレアチンキナーゼは、甲状腺機能が低いときに高くなることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この病態でみられることが多い検査所見は、エーエルピー高値と抗ティーエスエイチ受容体抗体陽性です。",
+      "say": "動悸や体重減少と、高い甲状腺ホルモンの値を合わせ、バセドウ病を考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -226,16 +226,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "LDL コレステロール高値",
-      "error_span": "LDL コレステロール高値",
+      "judgement_span": "高値",
+      "error_span": "高値",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "甲状腺刺激ホルモン（TSH）高値",
-      "error_span": "甲状腺刺激ホルモン（TSH）高値",
+      "judgement_span": "高値",
+      "error_span": "高値",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -243,7 +243,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "クレアチンキナーゼ（CK）高値",
-      "error_span": "クレアチンキナーゼ（CK）高値",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -314,6 +314,38 @@
       "literal": "ALP",
       "meaning": "文字、略号または型番",
       "reading": "エーエルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "バセドウ病を疑う検査所見",
+      "rows": [
+        [
+          "FT4",
+          "高値"
+        ],
+        [
+          "TSH",
+          "低値"
+        ],
+        [
+          "ALP",
+          "骨代謝が活発で高値になりうる"
+        ],
+        [
+          "抗TSH受容体抗体",
+          "陽性になりやすい"
+        ]
+      ]
     }
   ]
 }

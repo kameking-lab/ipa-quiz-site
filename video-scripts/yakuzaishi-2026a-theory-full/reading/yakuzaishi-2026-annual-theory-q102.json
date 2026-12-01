@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プロピオニル基とエチル基を酸素で結んだエステルです。",
+      "say": "正解は4番。プロピオン酸のエチルエステルです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "求核アシル置換の反応性は、脱離基の脱離しやすさ、脱離基の共役酸の酸性度が強いほど反応しやすい、で決まる。酸塩化物、酸無水物、活性エステル類、エステルの順になる。",
+      "say": "アシル置換では、炭素に新しい相手が付き、元の一部が離れます。エチルエステルではその部分が離れにくく、五つの中で反応性が最も低くなります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、オー、アシルイソ尿素、ディーシーシーで活性化したカルボン酸、で、脱離基がジシクロヘキシル尿素となるため非常に反応性が高い。",
+      "say": "1番のアシルイソ尿素は、元の酸から反応しやすくなった形です。反応の後に尿素の仲間が離れます。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、酸無水物で、脱離基はカルボキシラート。反応性が高く、最も低くない。",
+      "say": "2番の酸無水物では、比較的安定なカルボン酸イオンが離れます。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、フェニルエステルで、脱離基のフェノキシドはエトキシドより安定、フェノールのほうが強い酸。エチルエステルより反応性が高い。",
+      "say": "3番のフェニルエステルでは、離れた部分の電荷が環に広がれます。エチルエステルより離れやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、酸塩化物で、塩化物イオンが優れた脱離基となります。反応性は最も高く、最も低くない。",
+      "say": "5番の酸塩化物では、塩化物イオンが離れやすいため、反応が進みやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原本の画像では、選択肢4がエチルエステルで脱離基がエトキシドであり、最も脱離しにくく反応性が最も低い。",
+      "say": "置換が起きやすいかは、反応の途中で分子の一部がどれだけ離れやすいかで考えます。",
       "transform_codes": []
     }
   ],
@@ -210,7 +210,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -218,7 +218,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -291,5 +291,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q102-organic-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "アシル置換の進みやすさ",
+      "rows": [
+        [
+          "酸塩化物・酸無水物",
+          "離れる部分が安定"
+        ],
+        [
+          "フェニルエステル",
+          "電荷を環に広げられる"
+        ],
+        [
+          "エチルエステル",
+          "選択肢の中で最も反応しにくい"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q102-organic-original-1.png"
   ]
 }

@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。法律や条例等に基づいて、国及び地方自治体が医療に関する給付を行う、という選択肢です。",
+      "say": "正解は2番。国や自治体が法令に基づき医療費を支えます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。感染症の予防及び感染症の患者に対する医療に関する法律に基づく特定の感染症に罹患した患者に対する公費負担医療がある、という選択肢です。",
+      "say": "3番も正解です。感染症法に基づく公費負担もあります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正答は2と3です。公費負担医療は、法律や条例に基づいて国や地方自治体が医療の給付を行う制度です。",
+      "say": "公費は税金などから出るお金です。法律や条例に沿って、必要な医療を受けられるよう費用を負担します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正しい記述です。公費負担医療の基本的な説明です。",
+      "say": "2番の国や自治体は、対象者に医療費などを給付します。誰が対象かは法令によります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しい記述です。感染症法に基づき、特定の感染症の患者への医療に公費負担があります。",
+      "say": "3番では、感染症の予防及び感染症の患者に対する医療に関する法律に基づき、対象の感染症で医療費を負担する制度があります。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、費用の全額が公費で賄われる制度もあります。したがって、全額公費負担となるものはない、とはいえません。",
+      "say": "1番の費用を全額公費で負担する制度もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、生活保護法の医療扶助は、公費負担医療の代表的なものです。",
+      "say": "4番の生活保護法による医療扶助は、代表的な公費負担医療です。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、国立、公立病院に限られません。制度ごとに指定された医療機関で受診します。",
+      "say": "5番のように国立、公立の病院だけと決まっていません。利用できる医療機関は制度によります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感染症法に基づく公費負担医療もあります。",
+      "say": "公費負担医療では、対象となる人や医療の範囲が、制度ごとに決まっています。",
       "transform_codes": []
     }
   ],
@@ -215,8 +215,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "医療に要した費用の全額が公費負担となるものはない。",
-      "error_span": "医療に要した費用の全額が公費負担となるものはない。",
+      "judgement_span": "全額が公費負担となるものはない",
+      "error_span": "全額が公費負担となるものはない",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -239,8 +239,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "生活保護法における医療扶助は、公費負担医療に該当しない。",
-      "error_span": "生活保護法における医療扶助は、公費負担医療に該当しない。",
+      "judgement_span": "該当しない",
+      "error_span": "該当しない",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "公費負担医療を受ける場合、国立病院又は公立病院で受診する必要がある。",
-      "error_span": "公費負担医療を受ける場合、国立病院又は公立病院で受診する必要がある。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -263,6 +263,34 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "公費負担医療",
+      "rows": [
+        [
+          "根拠",
+          "法律や条例"
+        ],
+        [
+          "実施",
+          "国・地方自治体"
+        ],
+        [
+          "例",
+          "感染症法の医療・生活保護の医療扶助"
+        ]
+      ]
     }
   ]
 }

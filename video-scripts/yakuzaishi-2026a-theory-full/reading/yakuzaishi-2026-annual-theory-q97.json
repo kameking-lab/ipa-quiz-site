@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1.8パーセントです。",
+      "say": "正解は2番。約一点八パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "第二中和点まで追加した硫酸0.25ミリリットルは、0.25ミリモルの水素イオンを供給します。第一中和点で生成した炭酸水素イオン一つに水素イオン一つが対応するので、もとの炭酸ナトリウムも0.25ミリモルです。質量は約26.5ミリグラムで、試料1.5000グラムに対して約1.77パーセントです。",
+      "say": "試料は一点五グラムです。二回目に加えた硫酸は一リットル当たり零点五モルで、零点二五ミリリットルです。硫酸は零点一二五ミリモルで、水素イオンはその二倍です。炭酸ナトリウムも零点二五ミリモルに当たります。式量百五点九九を掛けると約二十六点五ミリグラムです。千五百ミリグラムに占める割合は約一点七七パーセントです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第二中和点までの追加滴定量から炭酸ナトリウムの量を求めると、最も近い含量は1.8パーセントです。",
+      "say": "二回目に加えた酸の量から、不純物の炭酸ナトリウムの量を求めます。",
       "transform_codes": [
         "format"
       ]
@@ -159,7 +159,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.9％",
-      "error_span": "0.9％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2.5％",
-      "error_span": "2.5％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -183,7 +183,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3.6％",
-      "error_span": "3.6％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -191,7 +191,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5.0％",
-      "error_span": "5.0％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -221,6 +221,39 @@
       "literal": "5.0%",
       "meaning": "数値と単位",
       "reading": "5.0パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "不純物の炭酸ナトリウムの割合",
+      "rows": [
+        [
+          "硫酸",
+          "0.5 × 0.25 = 0.125 mmol"
+        ],
+        [
+          "炭酸ナトリウム",
+          "0.125 × 2 = 0.25 mmol"
+        ],
+        [
+          "質量",
+          "0.25 × 105.99 ≈ 26.5 mg"
+        ],
+        [
+          "割合",
+          "26.5 ÷ 1,500 × 100 ≈ 1.77%"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.5 mol/L",
+        "0.25 mL",
+        "1.5000 g",
+        "1.8%"
+      ]
     }
   ]
 }

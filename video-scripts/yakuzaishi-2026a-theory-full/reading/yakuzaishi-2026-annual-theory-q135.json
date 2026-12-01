@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。晩発性障害は、低放射線量や長期間被曝した場合や顕著な急性障害が見られなかった場合でも発症することがある、という選択肢です。",
+      "say": "正解は4番。急性障害が目立たなくても遅れて障害が出ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。食品中の放射性物質については、放射性セシウムの基準値が設定されているです。",
+      "say": "5番も正解です。食品には放射性セシウムの基準値があります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公式の正答は4と5です。晩発性障害は急性障害がなくても起こることがあります。",
+      "say": "放射線の影響がすぐに見えるとは限りません。時間がたって出る影響を晩発性障害と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "がんや白内障などの晩発性障害は、低線量や長期被曝、また顕著な急性障害がなかった場合でも発症することがあります。",
+      "say": "4番の低線量や長く続く被ばくでも、すぐに目立つ障害がなく、後から影響が現れることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "食品中の放射性物質には、放射性セシウムの基準値が設定されています。",
+      "say": "5番の放射性セシウムには、食品を通じた被ばくを抑えるため、食品の区分ごとの基準があります。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、甲状腺に集積しやすいのはヨウ素です。32ピーと90エスアールは主に骨に集積します。",
+      "say": "1番の甲状腺に集まりやすい元素はヨウ素です。放射性リンやストロンチウムは、骨への分布に関係します。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、222アールエヌの生体影響は、主に吸入による内部被曝、肺への影響、です。",
+      "say": "2番のラドンによる主な影響は、空気と一緒に吸い込むことによる内部被ばくです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、一般に神経組織や筋肉組織は放射線感受性が低い組織です。3つの中で神経組織が最も高いとはいえません。",
+      "say": "3番の神経や筋肉の細胞は、一般に増える勢いが強い細胞より放射線への感受性が低くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品中の放射性セシウムには基準値が設けられています。",
+      "say": "すぐに現れる影響と、時間がたって現れる影響を分けて考えます。",
       "transform_codes": []
     }
   ],
@@ -220,16 +220,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "32P 及び 90Sr は、甲状腺に集積しやすい。",
-      "error_span": "32P 及び 90Sr は、甲状腺に集積しやすい。",
+      "judgement_span": "甲状腺",
+      "error_span": "甲状腺",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "大気中に存在する 222Rn による生体影響は、ほとんど外部被曝によるものである。",
-      "error_span": "大気中に存在する 222Rn による生体影響は、ほとんど外部被曝によるものである。",
+      "judgement_span": "外部被曝",
+      "error_span": "外部被曝",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "神経組織、筋肉組織及び皮膚のうち、電離放射線による感受性が最も高いのは、神経組織である。",
-      "error_span": "神経組織、筋肉組織及び皮膚のうち、電離放射線による感受性が最も高いのは、神経組織である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -283,6 +283,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "放射線の影響と管理",
+      "rows": [
+        [
+          "晩発性障害",
+          "急性障害がなくても起こりうる"
+        ],
+        [
+          "ラドン",
+          "吸入による内部被ばく"
+        ],
+        [
+          "食品",
+          "放射性セシウムの基準値"
+        ]
+      ]
     }
   ]
 }

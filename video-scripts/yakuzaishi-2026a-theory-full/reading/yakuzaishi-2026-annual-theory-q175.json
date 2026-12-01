@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー群は消失半減期。ビー群は定速静脈内投与時に定常状態血中濃度の50パーセントに到達するまでの時間、という選択肢です。",
+      "say": "正解は3番。半減期が二倍なら、定常濃度の半分までの時間も二倍です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー群は消化管吸収率。ビー群は等間隔、同投与量で繰り返し経口投与時の定常状態平均血中濃度、という選択肢です。",
+      "say": "5番も正解です。吸収率が二倍なら、定常状態の平均濃度は二倍です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "定速静脈内投与で定常状態濃度の半分に達するまでの時間は、消失半減期に等しくなります。また、同じ量を同じ間隔で反復経口投与する場合、他の条件が同じなら、定常状態の平均濃度は消化管吸収率に比例します。",
+      "say": "3番の定速投与では、一定になる濃度の半分に達する時間が半減期と等しくなります。5番の飲み薬を同じ量、同じ間隔で続ける場合、吸収率が二倍なら、体に入る量も平均濃度も二倍です。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、単回急速静脈内投与の曲線下面積は投与量をクリアランスで割った値であり、分布容積の変化では変わりません。",
+      "say": "1番の血中濃度の曲線の面積は、静脈注射の量をクリアランスで割ります。分布容積を二倍にしても変わりません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、一定の速度で静脈内投与すると、定常状態濃度はクリアランスに反比例します。",
+      "say": "2番の定速投与の定常濃度は、投与速度をクリアランスで割ります。クリアランスが二倍なら濃度は半分です。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、吸収速度定数は最高血中濃度や到達時刻に影響しますが、血中濃度時間曲線下面積は変わりません。",
+      "say": "4番で吸収が速くなっても、取り込む総量が同じなら、血中濃度の曲線の面積は変わりません。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消失半減期と消化管吸収率で、対応するビー群の値がそれぞれ2倍になります。",
+      "say": "何を二倍にしたとき、対応する値も同じ割合で変わるかを考えます。",
       "transform_codes": [
         "format"
       ]
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -281,5 +281,39 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q175-model-original.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "パラメータを2倍にしたとき",
+      "rows": [
+        [
+          "3番＝半減期",
+          "定常濃度の50%に達する時間も2倍"
+        ],
+        [
+          "5番＝吸収率",
+          "定常時の平均濃度も2倍"
+        ],
+        [
+          "2番＝クリアランス",
+          "定常濃度は1/2"
+        ]
+      ],
+      "pinned_numbers": [
+        "変化させる条件 2倍",
+        "定常濃度の50%",
+        "他の条件は一定"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q175-model-original.png"
   ]
 }

@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アンチトロンビンガンマです。",
+      "say": "正解は1番のアンチトロンビンガンマです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ヘパリンです。",
+      "say": "3番のヘパリンも、血液が固まり過ぎるのを抑える薬です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正解は1と3です。この患者は敗血症性ディーアイシーと診断されています。ディーアイシーでは凝固系が活性化しているため、抗凝固療法としてアンチトロンビン製剤、アンチトロンビンガンマ、やヘパリン類を用います。",
+      "say": "ディーアイシーでは血管の中で凝固が進み、小さな血栓ができます。このとき血小板が消費され、血液検査で急に減ります。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切。アンチトロンビンガンマは凝固亢進を抑える抗凝固薬で、ディーアイシーの治療に用いられます。",
+      "say": "1番のアンチトロンビンガンマは、血液を固める酵素の働きを抑えるタンパク質を補います。",
       "transform_codes": [
         "format",
         "label"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。ヘパリンはアンチトロンビンを介して凝固を抑え、ディーアイシーの抗凝固療法に用いられます。",
+      "say": "3番のヘパリンは、アンチトロンビンの働きを強めて凝固を抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ワルファリンは効果の発現が遅く、作用の調節も難しい経口薬です。急性のディーアイシーの抗凝固療法には向きません。",
+      "say": "2番のワルファリンは飲み薬で、凝固因子を作る過程に働きます。急に起こったこの状態には効き始めが遅い薬です。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ペグフィルグラスチムは好中球減少に対するジーとシーエスエフ製剤です。ディーアイシーに対する抗凝固薬ではないため、ディーアイシーの治療薬としては選びません。",
+      "say": "4番のペグフィルグラスチムは好中球を増やす薬です。ここで問う凝固への作用とは別です。",
       "transform_codes": [
         "format",
         "label"
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、アスピリンは抗血小板薬です。血小板数が急激に低下しているディーアイシーの治療に用いる薬ではありません。",
+      "say": "5番のアスピリンは血小板が集まるのを抑えます。血小板がすでに急減したこのディーアイシーへの薬には選びません。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "いずれもトロンビンなどの凝固因子の抑制に関わる薬です。",
+      "say": "この設問で治療するのは、新たに起きた敗血症によるディーアイシーです。",
       "transform_codes": []
     }
   ],
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ワルファリン",
-      "error_span": "ワルファリン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -244,7 +244,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ペグフィルグラスチム",
-      "error_span": "ペグフィルグラスチム",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "アスピリン",
-      "error_span": "アスピリン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -312,6 +312,34 @@
       "literal": "CSF",
       "meaning": "文字、略号または型番",
       "reading": "シーエスエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "敗血症性DICの薬",
+      "rows": [
+        [
+          "アンチトロンビン ガンマ",
+          "凝固を抑えるタンパク質を補う"
+        ],
+        [
+          "ヘパリン",
+          "アンチトロンビンの働きを強める"
+        ],
+        [
+          "別の目的",
+          "好中球を増やす薬"
+        ]
+      ]
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アドレナリン、産生器官は副腎、血糖値は上昇です。",
+      "say": "正解は1番。副腎のアドレナリンは血糖を上げます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。インスリン、産生器官は膵臓、血糖値は低下です。",
+      "say": "3番も正解です。膵臓のインスリンは血糖を下げます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アドレナリンは副腎髄質から分泌され、血糖値を上昇させます。インスリンは膵臓のベータ細胞から分泌され、血糖値を低下させます。",
+      "say": "血糖値は、血液に含まれるブドウ糖の濃さです。血液へ糖を出せば上がり、細胞に取り込ませると下がります。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アドレナリンは副腎髄質のホルモンで、グリコーゲン分解などにより血糖値を上昇させます。",
+      "say": "1番のアドレナリンは副腎の内側から出ます。蓄えた糖を取り出すよう働き、血糖を上げます。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "インスリンは膵臓のランゲルハンス島ベータ細胞で産生され、血糖値を低下させます。",
+      "say": "3番のインスリンは膵臓のベータ細胞から出ます。筋肉などにブドウ糖を取り込ませ、血糖を下げます。",
       "transform_codes": [
         "format"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、インクレチン、ジーエルピー、1、ジーアイピーなどは消化管で産生されます。インスリン分泌を促進して血糖値を低下させる方向に働きます。",
+      "say": "2番のインクレチンは、食事の後に消化管から出て、インスリンの分泌を促します。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、グルカゴンは血糖値を上昇させますが、産生器官は副腎ではなく膵臓、アルファ細胞、です。",
+      "say": "4番のグルカゴンは血糖を上げます。作るのは副腎ではなく膵臓のアルファ細胞です。",
       "transform_codes": [
         "format"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、コルチゾールは副腎皮質で産生されますが、糖新生を促進して血糖値を上昇させます。",
+      "say": "5番のコルチゾールは副腎の外側で作られます。肝臓で糖を作る働きを促すため、血糖は上がります。",
       "transform_codes": [
         "format"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "よって1と3が正解です。",
+      "say": "血糖を上げ下げする働きと、ホルモンを出す場所を別々に確認します。",
       "transform_codes": []
     }
   ],
@@ -241,7 +241,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "インクレチン ― 膵臓 ― 上昇",
-      "error_span": "インクレチン ― 膵臓 ― 上昇",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -256,16 +256,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "グルカゴン ― 副腎 ― 上昇",
-      "error_span": "グルカゴン ― 副腎 ― 上昇",
+      "judgement_span": "副腎",
+      "error_span": "副腎",
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "コルチゾール ― 副腎 ― 低下",
-      "error_span": "コルチゾール ― 副腎 ― 低下",
+      "judgement_span": "低下",
+      "error_span": "低下",
       "reason_mode": "detailed",
       "covered_by": "s18"
     }
@@ -324,5 +324,40 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q113-biological-science-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "血糖を調節するホルモン",
+      "rows": [
+        [
+          "アドレナリン",
+          "副腎髄質・上昇"
+        ],
+        [
+          "インスリン",
+          "膵臓β細胞・低下"
+        ],
+        [
+          "グルカゴン",
+          "膵臓α細胞・上昇"
+        ],
+        [
+          "コルチゾール",
+          "副腎皮質・上昇"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q113-biological-science-1.png"
   ]
 }

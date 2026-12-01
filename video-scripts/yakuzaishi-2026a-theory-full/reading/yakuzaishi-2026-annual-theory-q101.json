@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。五員環の3位に臭素、2位に正電荷がある構造、という選択肢です。",
+      "say": "正解は2番。三位に臭素が付き、二位に正電荷がある中間体です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "インドールの求電子置換は、ピロール環のシー3位で起こる。ビーアールプラスがシー3に付加すると、正電荷はシー2に生じ、窒素原子の非共有電子対で安定化される、イミニウム型の共鳴構造をとれる。",
+      "say": "インドールの小さい環には窒素が入っています。三位に臭素が付くと、二位の正電荷の隣に窒素があり、窒素の電子で電荷の偏りを和らげられます。",
       "transform_codes": [
         "format",
         "formula",
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、シー2にビーアールが付きシー3にプラスがある構造で、シー2付加に相当する。シー3の正電荷は窒素の非共有電子対と直接共役できず、安定でないため不適切。",
+      "say": "1番は二位に臭素が付き、三位に正電荷がある形です。この電荷は窒素の電子で直接補いにくくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ベンゼン環との縮合位、シー3エー、にビーアールが付く構造で、通常の主経路ではない。ピロール環のシー3付加より安定性が劣るため不適切。",
+      "say": "3番は二つの環がつながる位置に臭素が付いています。小さい環の三位に付く場合ほど安定な中間体になりません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ベンゼン環側の位置にビーアールが付く構造です。インドールではピロール環のほうが反応性が高く、主生成物の中間体とならないため不適切。",
+      "say": "4番は六員環の側に臭素が付く形です。選ぶ主経路は窒素のある小さい環の三位です。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、ベンゼン環側の別の位置にビーアールが付く構造です。ピロール環のシー3付加が優先するため、主生成物の中間体として不適切。",
+      "say": "5番も六員環の別の位置に臭素が付く形です。三位に付くときのように、隣の窒素を使って安定にできません。",
       "transform_codes": [
         "format",
         "label"
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原本の画像では、選択肢2がシー3にビーアールをもちシー2にプラスをもつ構造であり、これが適切です。",
+      "say": "先に、正電荷を隣の窒素で安定させやすい位置を探します。",
       "transform_codes": [
         "format",
         "formula",
@@ -222,7 +222,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -246,7 +246,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -254,7 +254,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -313,5 +313,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q101-organic-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "インドールの置換で安定な中間体",
+      "rows": [
+        [
+          "付加位置",
+          "小さい環の3位"
+        ],
+        [
+          "正電荷",
+          "2位"
+        ],
+        [
+          "安定化",
+          "隣の窒素の電子対"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q101-organic-original-1.png"
   ]
 }

@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アンモニアから尿素を合成する、という選択肢です。",
+      "say": "正解は1番。アンモニアを尿素に変えます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3、ヒドロキシ、3、メチルグルタリルシーオーエー、エイチエムジーとシーオーエー、還元酵素の作用によりコレステロールを合成する、という選択肢です。",
+      "say": "3番も正解です。この還元酵素を使ってコレステロールを作ります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "肝臓は尿素回路でアンモニアを尿素に変換します。また、エイチエムジーとシーオーエー還元酵素が律速するコレステロール合成の主な場です。",
+      "say": "この問題では、何を材料にして、何を作るかを区別します。肝臓ではアンモニアの処理と、脂質の合成が行われます。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "肝臓の尿素回路で、有害なアンモニアが尿素に変換されます。",
+      "say": "1番のアンモニアは体に有害です。肝臓の尿素回路で、尿に出しやすい尿素へ変わります。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチエムジーとシーオーエー還元酵素は、コレステロール生合成の律速段階を触媒します。肝臓はその主要な合成部位です。",
+      "say": "3番のエイチエムジーコーエー還元酵素は、コレステロールを作る速さを決める重要な段階に働きます。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、コール酸とケノデオキシコール酸、一次胆汁酸、は、脂肪酸ではなくコレステロールから合成されます。",
+      "say": "2番の二つの胆汁酸は、脂肪酸ではなく、コレステロールから作られます。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ベータ酸化は脂肪酸の分解経路です。グリコーゲンはグリコーゲン分解でグルコースになります。",
+      "say": "4番のベータ酸化で分解されるのは脂肪酸です。グリコーゲンからは別の経路で糖を取り出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、キロミクロンは小腸上皮細胞で合成されます。肝臓が合成するのはブイエルディーエルです。",
+      "say": "5番のキロミクロンは小腸で作られ、食事から吸収された脂質を運びます。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "よって1と3が正解です。",
+      "say": "肝臓は、有害な物質を処理する働きと、体に必要な脂質を作る働きを持ちます。",
       "transform_codes": []
     }
   ],
@@ -226,7 +226,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "脂肪酸からコール酸とケノデオキシコール酸を合成する。",
-      "error_span": "脂肪酸からコール酸とケノデオキシコール酸を合成する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -242,7 +242,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "グリコーゲンのβ酸化によりグルコースを産生する。",
-      "error_span": "グリコーゲンのβ酸化によりグルコースを産生する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "キロミクロンを合成して血中に分泌する。",
-      "error_span": "キロミクロンを合成して血中に分泌する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -295,6 +295,34 @@
       "literal": "VLDL",
       "meaning": "文字、略号または型番",
       "reading": "ブイエルディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "肝臓と小腸の働き",
+      "rows": [
+        [
+          "肝臓",
+          "アンモニアから尿素"
+        ],
+        [
+          "肝臓",
+          "コレステロールを合成"
+        ],
+        [
+          "小腸",
+          "キロミクロンを合成"
+        ]
+      ]
     }
   ]
 }

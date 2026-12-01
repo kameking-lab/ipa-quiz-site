@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。刺激薬エーのピーディー2値は、約7である、という選択肢です。",
+      "say": "正解は1番。ピー・ディーツーはおよそ七です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。薬物ワイは、刺激薬エーに対する非競合的拮抗薬である、という選択肢です。",
+      "say": "4番も正解です。最大反応が下がるワイは非競合的な拮抗薬です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "刺激薬エー単独で50パーセント反応を起こす濃度は約10のマイナス7乗モル毎リットルで、負の常用対数を取るとピー、ディー、ツーは約7です。薬物ワイを加えると、刺激薬を増やしても最大反応が約50パーセントにとどまるので、非競合的拮抗の型です。",
+      "say": "エックスとワイの濃度は十のマイナス七乗モル毎リットルです。エー単独の反応が半分になる濃度も、グラフでは約十のマイナス七乗です。十を底とする対数の符号を反転すると七です。ワイでは刺激薬を増やしても、最大反応は約半分です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エックス併用時に必要な刺激薬濃度は単独時の数十倍で、ピー、エー、ツーは7より大きいと推定できます。",
+      "say": "2番のエックスでは、同じ収縮を起こすのにエーが数十倍必要です。半分の反応に必要な濃度を二倍にするだけなら、エックスは図の濃度より少なくて足ります。従ってピー・エーツーは七より大きくなります。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、刺激薬の濃度が10のマイナス5乗モル毎リットルのところで、エックス併用時の反応は単独の半分より高い値です。",
+      "say": "3番の刺激薬が十のマイナス五乗モル毎リットルの位置では、エックスを入れた反応も単独の半分より上にあります。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、ワイ単独に収縮作用はなく、併用時に反応が半分になることはワイの内活性を意味しません。",
+      "say": "5番の内活性は、薬自体が反応を起こす力です。ワイだけでは収縮がないため、併用時の反応が半分でも、内活性が零点五とはいえません。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エックスを加えた場合は最大反応が保たれ、曲線が右へずれる競合的拮抗の型になります。",
+      "say": "グラフで右にずれるか、上限そのものが下がるかを分けて読みます。",
       "transform_codes": [
         "format"
       ]
@@ -227,16 +227,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "薬物Xの pA2 値は、7より小さいと推定できる。",
-      "error_span": "薬物Xの pA2 値は、7より小さいと推定できる。",
+      "judgement_span": "7より小さい",
+      "error_span": "7より小さい",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "10^-5 mol/L の刺激薬Aによる収縮反応は、薬物X（10^-7 mol/L）の併用により約50％抑制される。",
-      "error_span": "10^-5 mol/L の刺激薬Aによる収縮反応は、薬物X（10^-7 mol/L）の併用により約50％抑制される。",
+      "judgement_span": "約50％抑制",
+      "error_span": "約50％抑制",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -251,8 +251,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "薬物Yの内活性は、0.5である。",
-      "error_span": "薬物Yの内活性は、0.5である。",
+      "judgement_span": "0.5",
+      "error_span": "0.5",
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -326,5 +326,39 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q151-calculation-figure-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "濃度と反応の曲線を読む",
+      "rows": [
+        [
+          "A単独の50%反応",
+          "約10⁻⁷ mol/L"
+        ],
+        [
+          "pD₂",
+          "−log₁₀(10⁻⁷) = 7"
+        ],
+        [
+          "Yを併用",
+          "最大反応が約50%"
+        ]
+      ],
+      "pinned_numbers": [
+        "X・Y 10⁻⁷ mol/L",
+        "Aの50%反応 約10⁻⁷ mol/L",
+        "pD₂ 約7"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-theory-q151-calculation-figure-original-1.png"
   ]
 }
