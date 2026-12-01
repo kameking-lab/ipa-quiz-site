@@ -1,0 +1,526 @@
+{
+  "question_id": "kogai-12-2023-annual-kogai-wastewater-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R05_08.pdf#page=8",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR05_20231019.pdf",
+    "law_reference_date": "2023-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20240724172954/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R05_08.pdf#page=8",
+    "answer_archive_url": "https://web.archive.org/web/20240724173311/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR05_20231019.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すような標準活性汚泥法で以下の条件で処理している。汚泥滞留時間を10 日で運転するための余剰汚泥引き抜き量（m³/日）はいくらか。\n\n運転条件\n流入水量：200 m³/日\n曝気槽容積：50 m³\n曝気槽MLSS：2000 mg/L\n返送汚泥率：0.5\n沈殿池と配管内の汚泥量：40 kg\n処理水SS：5 mg/L",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.8"
+      },
+      {
+        "label_official": "2",
+        "text": "1.0"
+      },
+      {
+        "label_official": "3",
+        "text": "1.6"
+      },
+      {
+        "label_official": "4",
+        "text": "2.2"
+      },
+      {
+        "label_official": "5",
+        "text": "2.8"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "汚泥滞留時間を10 日で運転するための余剰汚泥引き抜き量（m³/日）はいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。汚泥滞留時間と引き抜き。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下図に示すような標準活性汚泥法で以下の条件で処理している。汚泥滞留時間を10日で運転するための余剰汚泥引き抜き量、立方メートル毎日、はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "運転条件。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "流入水量、200立方メートル毎日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "曝気槽容積、50立方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "曝気槽エムエルエスエス、2000ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "返送汚泥率、0.5。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "沈殿池と配管内の汚泥量、40キログラム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "処理水エスエス、5ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.11",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "流入水が曝気槽から沈殿池へ進む。沈殿汚泥の一部は曝気槽へ返送され、残りが余剰汚泥として引き抜かれる。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.12",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.8立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.13",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.0立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.14",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.6立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.15",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.2立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.16",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.8立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "汚泥滞留時間を10日で運転するための余剰汚泥引き抜き量、立方メートル毎日、はいくらか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.18",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。2.2立方メートル毎日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "活性汚泥は、排水中の汚れを分解する微生物の集まりです。余剰汚泥は、増えた汚泥のうち処理施設の外へ取り出す分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.20",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、汚泥滞留時間は10日。流入量は200立方メートル毎日。曝気槽容積は50立方メートル。曝気槽エムエルエスエスは2000ミリグラム毎リットル。返送汚泥率は0.5。配管と沈殿池の汚泥は40キログラム。処理水エスエスは5ミリグラム毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2.2立方メートル毎日、という内容でした。系内の汚泥は50、かける、2、足す、40、イコール、140キログラムで、処理水への約1キログラム毎日を除くと13キログラム毎日の引き抜きが必要です。返送汚泥の濃度は約6キログラム毎立方メートルなので、必要流量は6分の13およそ等しい、2.2立方メートル毎日となります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.22",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "返送汚泥の濃度は約6キログラム毎立方メートルなので、必要流量は6分の13およそ等しい、2.2立方メートル毎日となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.21"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.21"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.21"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.21"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q11.21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³/日",
+      "meaning": "立方メートル毎日",
+      "reading": "立方メートル毎日"
+    },
+    {
+      "literal": "200 m³/日",
+      "meaning": "200立方メートル毎日",
+      "reading": "200立方メートル毎日"
+    },
+    {
+      "literal": "50 m³",
+      "meaning": "50立方メートル",
+      "reading": "50立方メートル"
+    },
+    {
+      "literal": "2000 mg/L",
+      "meaning": "2000ミリグラム毎リットル",
+      "reading": "2000ミリグラム毎リットル"
+    },
+    {
+      "literal": "MLSS",
+      "meaning": "エムエルエスエス",
+      "reading": "エムエルエスエス"
+    },
+    {
+      "literal": "40 kg",
+      "meaning": "40キログラム",
+      "reading": "40キログラム"
+    },
+    {
+      "literal": "5 mg/L",
+      "meaning": "5ミリグラム毎リットル",
+      "reading": "5ミリグラム毎リットル"
+    },
+    {
+      "literal": "SS",
+      "meaning": "エスエス",
+      "reading": "エスエス"
+    },
+    {
+      "literal": "2,000 mg/L",
+      "meaning": "2000ミリグラム毎リットル",
+      "reading": "2000ミリグラム毎リットル"
+    },
+    {
+      "literal": "13/6",
+      "meaning": "6分の13",
+      "reading": "6分の13"
+    },
+    {
+      "literal": "140 kg",
+      "meaning": "140キログラム",
+      "reading": "140キログラム"
+    },
+    {
+      "literal": "1 kg/日",
+      "meaning": "1キログラム毎日",
+      "reading": "1キログラム毎日"
+    },
+    {
+      "literal": "13 kg/日",
+      "meaning": "13キログラム毎日",
+      "reading": "13キログラム毎日"
+    },
+    {
+      "literal": "6 kg/m³",
+      "meaning": "6キログラム毎立方メートル",
+      "reading": "6キログラム毎立方メートル"
+    },
+    {
+      "literal": "2.2 m³/日",
+      "meaning": "2.2立方メートル毎日",
+      "reading": "2.2立方メートル毎日"
+    },
+    {
+      "literal": "50×2+40=140",
+      "meaning": "50、かける、2、足す、40、イコール、140",
+      "reading": "50、かける、2、足す、40、イコール、140"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kogai-12/2023-wastewater-q11.png"
+  ],
+  "pinned_numbers": [
+    [
+      "汚泥滞留時間",
+      "10 日"
+    ],
+    [
+      "流入量",
+      "200 m³/日"
+    ],
+    [
+      "曝気槽容積",
+      "50 m³"
+    ],
+    [
+      "曝気槽MLSS",
+      "2,000 mg/L"
+    ],
+    [
+      "返送汚泥率",
+      "0.5"
+    ],
+    [
+      "配管と沈殿池の汚泥",
+      "40 kg"
+    ],
+    [
+      "処理水SS",
+      "5 mg/L"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.21",
+      "kind": "calc",
+      "title": "汚泥滞留時間と引き抜き",
+      "rows": [
+        [
+          "条件",
+          "10 日 / 200 m³/日 / 50 m³ / 2,000 mg/L"
+        ],
+        [
+          "計算 1",
+          "系内の汚泥は50×2＋40＝140 kgで、処理水への約1 kg/日を除くと13 kg/日の引き抜きが必要である"
+        ],
+        [
+          "計算 2",
+          "返送汚泥の濃度は約6 kg/m³なので、必要流量は13/6≒2.2 m³/日となる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "返送汚泥の濃度は約6 kg/m³なので",
+      "pinned_numbers": [
+        [
+          "汚泥滞留時間",
+          "10 日"
+        ],
+        [
+          "流入量",
+          "200 m³/日"
+        ],
+        [
+          "曝気槽容積",
+          "50 m³"
+        ],
+        [
+          "曝気槽MLSS",
+          "2,000 mg/L"
+        ],
+        [
+          "返送汚泥率",
+          "0.5"
+        ],
+        [
+          "配管と沈殿池の汚泥",
+          "40 kg"
+        ],
+        [
+          "処理水SS",
+          "5 mg/L"
+        ]
+      ]
+    }
+  ]
+}
