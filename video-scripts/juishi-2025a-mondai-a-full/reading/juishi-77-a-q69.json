@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。局面と膿疱は、皮膚の病気で初めから現れる原発疹です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "局面と膿疱は原発疹に分類される。びらん、鱗屑、潰瘍は病変の進行や外傷などで生じる続発疹である。",
+      "say": "3番のビーは広がった盛り上がりの局面、シーは膿をためた膿疱です。どちらも原発疹として分類します。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。びらんは表皮の欠損であり続発疹に分類される。",
+      "say": "エーのびらんは皮膚の最も外側の表皮が失われた浅い傷です。続発疹に分類します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。局面は隆起した平坦な病変で、原発疹である。",
+      "say": "ビーの局面は、皮膚が広い範囲で平たく盛り上がった病変です。皮膚に直接できる原発疹の一つです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。膿疱は膿を含む限局性隆起で、原発疹である。",
+      "say": "シーの膿疱は、小さな盛り上がりの中に膿がある病変です。初めに現れる形として原発疹に分類します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。鱗屑は角質の剝離、蓄積による続発疹である。",
+      "say": "ディーの鱗屑は、皮膚の表面が薄いかけらになってはがれたものです。皮膚に起きた変化に続く所見です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。潰瘍は真皮に達する皮膚欠損で、続発疹である。",
+      "say": "イーの潰瘍は、表皮より深い真皮などまで欠けた傷です。続発疹に入り、浅いびらんと深さが違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "びらん、鱗屑、潰瘍は病変の進行や外傷などで生じる続発疹である。",
+      "say": "原発疹は病気が直接作る皮膚の変化です。皮膚が後からはがれたり傷になったりした変化は続発疹に分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,29 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "初めに現れる皮疹と後の変化",
+      "rows": [
+        [
+          "原発疹",
+          "局面・膿疱"
+        ],
+        [
+          "続発疹",
+          "びらん・潰瘍・鱗屑"
+        ]
+      ],
+      "caption": "病変が直接できたか、皮膚が欠けたか"
     }
   ]
 }

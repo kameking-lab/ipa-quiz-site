@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。タモキシフェンとエストロジェン受容体、トセラニブとシーキットが正しい組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "抗腫瘍薬の作用機序は、アルキル化、メルファラン、トポイソメラーゼ阻害、ドキソルビシン、微小管阻害、ビンカアルカロイド、タキサン、ホルモン、タモキシフェン、分子標的、トセラニブ、に整理できる。",
+      "say": "2番のエーはタモキシフェンがホルモンの受け口に作用する説明です。イーはトセラニブが細胞の増殖を伝える酵素を抑える説明です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。タモキシフェンは選択的エストロジェン受容体モジュレーターで、乳腺などでエストロジェン受容体を遮断する。",
+      "say": "エーのタモキシフェンはエストロジェン受容体に結びつきます。乳腺などでは、エストロジェンの合図を妨げます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。ドキソルビシンはディーエヌエーへのインターカレーションとトポイソメラーゼアイアイの阻害により作用する。微小管重合を阻害するのはビンクリスチンなどである。",
+      "say": "ビーはドキソルビシンが微小管を作らせないとしています。この薬は遺伝情報を処理する酵素などに作用します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。メルファランはアルキル化薬で、ディーエヌエーをアルキル化して架橋を形成する。",
+      "say": "シーはメルファランが反応しやすい分子を作るという説明です。主な作用はディーエヌエーの鎖に結合を作り、複製を妨げることです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。パクリタキセルは微小管を安定化して脱重合を阻害する。",
+      "say": "ディーはパクリタキセルがディーエヌエーをつなぐとしています。この薬は微小管を固定して、細胞分裂に必要な変化を妨げます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。トセラニブはcハイフンkitなどの受容体型チロシンキナーゼを阻害し、犬の肥満細胞腫の治療に用いられる。",
+      "say": "イーのトセラニブは、シーキットなどのチロシンキナーゼを抑えます。細胞の増殖を促す合図が伝わりにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "抗腫瘍薬の作用機序は、アルキル化、メルファラン、トポイソメラーゼ阻害、ドキソルビシン、微小管阻害、ビンカアルカロイド、タキサン、ホルモン、タモキシフェン、分子標的、トセラニブ、に整理できる。",
+      "say": "抗腫瘍薬は、細胞が増えるときに使う別々の仕組みを妨げます。ホルモンの合図、細胞分裂、遺伝情報への作用を比べます。",
       "transform_codes": [
         "format"
       ],
@@ -249,8 +249,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -265,24 +265,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -340,6 +340,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "抗腫瘍薬が妨げる仕組み",
+      "rows": [
+        [
+          "タモキシフェン",
+          "エストロジェン受容体"
+        ],
+        [
+          "パクリタキセル",
+          "微小管を安定化"
+        ],
+        [
+          "トセラニブ",
+          "c-kitなどの酵素"
+        ]
+      ],
+      "caption": "薬ごとに標的が違う"
     }
   ]
 }

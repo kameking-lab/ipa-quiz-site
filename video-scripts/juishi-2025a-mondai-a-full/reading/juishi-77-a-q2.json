@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、骨盤は恥骨結合をもたないです。",
+      "say": "正解は1番。鶏では左右の恥骨が腹側で結合していません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "鳥類の骨盤は左右の恥骨が腹側で結合しない開放骨盤で、大きな卵の通過を可能にしている。",
+      "say": "1番は恥骨結合がないとしています。左右の恥骨が腹側で合わさらない構造は、卵が通るのに役立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。尾腺、尾脂腺、は全分泌腺で、汗腺ではない。鳥類は汗腺をもたない。",
+      "say": "2番では尾腺を汗腺としています。尾腺は羽の手入れに使う脂を出す腺で、細胞が崩れて中の成分を出す全分泌腺です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。筋胃の粘膜は硬いケラチン様の層、コイリン層、で覆われる。乳頭状の隆起に富むのは腺胃である。",
+      "say": "3番は筋胃に乳頭状の突起が多いとしています。鶏が食べ物をすりつぶす筋胃は硬い層で覆われ、乳頭状の隆起は腺胃にあります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。ファブリキウス嚢は肛門道の背壁に連絡する。",
+      "say": "4番はファブリキウス嚢を肛門道の腹側に置いています。免疫細胞の発達に関わるこの器官は、背側につながります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。鶏卵は卵黄が多い端黄卵で、胚盤だけが分裂する盤割、不等、部分卵割、を行う。",
+      "say": "5番は受精卵が均等に分かれるとしています。鶏卵は卵黄の量が多く、卵黄全体ではなく表面の小さな胚盤の部分が分裂します。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "尾腺は全分泌腺、ファブリキウス嚢は肛門道背側の一次リンパ器官、鶏卵は盤割を行う。",
+      "say": "鶏の骨盤は腹側が開いています。左右をつなぐ恥骨結合がないため、卵が通る空間を確保できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "尾腺はアポクリン汗腺に分類される。",
       "error_span": "尾腺はアポクリン汗腺に分類される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋胃（砂囊）の粘膜は乳頭状の隆起に富む。",
       "error_span": "筋胃（砂囊）の粘膜は乳頭状の隆起に富む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -221,8 +221,29 @@
       "verdict": "incorrect",
       "judgement_span": "受精卵は均等卵割する。",
       "error_span": "受精卵は均等卵割する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "鶏の消化器と免疫器官",
+      "rows": [
+        [
+          "筋胃",
+          "硬い層で覆われる"
+        ],
+        [
+          "ファブリキウス嚢",
+          "肛門道の背壁につながる"
+        ]
+      ],
+      "caption": "特徴が見える場所で区別"
     }
   ]
 }

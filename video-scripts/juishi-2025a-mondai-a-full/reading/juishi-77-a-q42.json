@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。アポクリン腺が由来なのは肛門嚢腺がんと耳垢腺がんです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "肛門囊腺と耳垢腺はアポクリン腺である。マイボーム腺と肝様腺は皮脂腺系に分類される。",
+      "say": "2番のエーは肛門嚢にある分泌腺のがん、イーは耳の中で耳あかの成分を出す腺のがんです。両方がアポクリン腺由来です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。肛門囊腺はアポクリン腺で、その上皮から腺癌が発生する。",
+      "say": "エーの肛門嚢腺がんは、肛門の横にある袋に分泌物を送る腺にできます。その腺はアポクリン腺です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。マイボーム腺は眼瞼の特殊化した皮脂腺である。",
+      "say": "ビーのマイボーム腺は、まぶたの内側の縁で油を出します。この腺の腫瘍は皮脂腺の仲間に由来します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。肝様腺は肛門周囲の特殊化した皮脂腺である。",
+      "say": "シーの肝様腺は、肛門の周りなどにある皮脂腺の仲間です。肝臓に似た見え方から付いた名前です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。肺腺癌は肺の上皮に由来し、アポクリン腺由来ではない。",
+      "say": "ディーの肺腺がんは、肺の気道などの上皮から生じます。アポクリン腺の腫瘍ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。耳垢腺は外耳道にある特殊化したアポクリン腺である。",
+      "say": "イーの耳垢腺は外耳道で耳あかの成分を出します。形や働きが変わったアポクリン腺の一種です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "マイボーム腺と肝様腺は皮脂腺系に分類される。",
+      "say": "アポクリン腺は、分泌物を出す腺の一種です。部位を確認し、油を出す腺や肺の上皮とは分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,28 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "場所で分ける分泌腺の由来",
+      "rows": [
+        [
+          "肛門嚢の腺・耳垢腺",
+          "アポクリン腺"
+        ],
+        [
+          "マイボーム腺",
+          "皮脂腺の仲間"
+        ]
+      ],
+      "caption": "分泌する部位を確認"
     }
   ]
 }

@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。てんかん発作と一定方向への旋回は、大脳に障害があるときに見られます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大脳病変ではてんかん発作や旋回運動がみられる。測定障害は小脳、眼振は前庭系の障害を考える手掛かりとなる。",
+      "say": "1番は発作のエーと旋回運動のビーです。異常な電気の活動や動き方の偏りは、大脳の障害を考える手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。てんかん発作は大脳の異常な電気活動によって生じる。",
+      "say": "エーのてんかん発作は、脳の神経細胞が一時的に異常な電気活動をすることで起きます。活動が起こる場所は大脳です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。一定方向への旋回は大脳病変でみられる徴候の一つである。",
+      "say": "ビーの旋回運動は、一定の方向へぐるぐる回る動きです。大脳に病変がある場合に見られることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。測定障害は運動の大きさを調整できない徴候で、主に小脳病変を示す。",
+      "say": "シーの測定障害は、狙った距離や大きさに動作を合わせにくいことです。主に小脳に障害があるときの徴候です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。嚥下障害は関連脳神経や脳幹、神経筋の障害を考える。",
+      "say": "ディーの嚥下障害は、飲み込むのが難しいことです。飲み込む筋や神経、脳幹などを確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。眼振は主に前庭系の障害を示す。",
+      "say": "イーの眼振は、目が繰り返し動く所見です。主に平衡を保つ前庭系の異常が手がかりになります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "測定障害は小脳、眼振は前庭系の障害を考える手掛かりとなる。",
+      "say": "神経のどこに異常があるかを、体に表れる徴候から推定します。発作は大脳、動きのずれは小脳、眼振は主に平衡の働きが手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -254,32 +254,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,33 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "神経の異常を示す徴候",
+      "rows": [
+        [
+          "発作・旋回",
+          "大脳に障害がある場合に見られる"
+        ],
+        [
+          "測定障害",
+          "小脳の障害を考える"
+        ],
+        [
+          "眼振",
+          "主に前庭系の障害を考える"
+        ]
+      ],
+      "caption": "動きから関わる神経の場所を考える"
     }
   ]
 }

@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。大腿動脈の内弾性膜と、脾静脈から肝門脈への流れが正しい記述です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "腱索は房室弁にのみつながる。脾静脈は門脈系に属する。胸管は左頸静脈角付近で静脈に合流し、動脈管は胎子期に肺動脈から大動脈へ血液を流す。",
+      "say": "3番のビーは大腿動脈の壁、シーは脾臓から出る血液の流れです。どちらも合い、弁や胎子の血流を誤った記述を含みません。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。腱索がつながるのは房室弁、三尖弁、僧帽弁、であり、肺動脈弁などの半月弁にはつながらない。",
+      "say": "エーは肺動脈弁に腱索がつくとしています。弁を支える糸状の腱索がつくのは、心房と心室の間にある弁です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。大腿動脈のような筋型動脈では、内膜の最外層に内弾性膜がある。",
+      "say": "ビーの大腿動脈は発達した筋の層を持つ動脈です。内膜の外側には弾力のある薄い内弾性膜があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。脾静脈は胃、腸からの静脈とともに肝門脈に流入する。",
+      "say": "シーの脾静脈は、脾臓から血液を集めます。その血液は肝門脈につながり、肝臓へ向かいます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。胸管は通常、左の頸静脈角付近で静脈に注ぐ。",
+      "say": "ディーでは胸管が右の首で静脈につながります。リンパ液を集める胸管は、通常は左の頸静脈角付近で静脈に入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。胎子の動脈管は肺動脈の血液を大動脈へ流し、肺を迂回させる。",
+      "say": "イーは胎子の動脈管で血液が大動脈から肺動脈へ流れるとしています。胎子では逆向きで、肺を通らず大動脈に向かいます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "胸管は左頸静脈角付近で静脈に合流し、動脈管は胎子期に肺動脈から大動脈へ血液を流す。",
+      "say": "血管の壁には複数の層があります。また、脾臓の血液は心臓へ直接戻る前に、肝門脈を通って肝臓に入ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "心臓と血管の構造",
+      "rows": [
+        [
+          "大腿動脈",
+          "内膜の最外層に内弾性膜"
+        ],
+        [
+          "脾静脈",
+          "肝門脈へ"
+        ],
+        [
+          "胎子の動脈管",
+          "肺動脈から大動脈へ"
+        ]
+      ],
+      "caption": "弾性膜の位置と血液の向きを確認"
     }
   ]
 }

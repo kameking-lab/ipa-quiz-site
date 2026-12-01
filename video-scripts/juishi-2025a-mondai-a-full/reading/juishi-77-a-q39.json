@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シーとディーです。",
+      "say": "正解は4番。脂肪の鹸化と、横紋筋線維の凝固壊死の記述が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "壊死は凝固壊死、融解壊死、脳軟化など、乾酪壊死、結核、脂肪壊死などに分類される。壊疽のうち捻髪音を伴うのはガス壊疽である。",
+      "say": "4番のシーは脂肪壊死、ディーは筋線維の壊死です。どちらも死んだ組織に起きる変化を正しく表しています。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。捻髪音を伴うのはガス産生菌による気腫性、ガス、壊疽である。湿性壊疽は腐敗菌の作用で組織が湿潤、腐敗した状態である。",
+      "say": "エーは湿性壊疽でパチパチした音がするとしています。この音は組織にガスがたまったときの所見で、ガス壊疽で見られます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。脳軟化は融解、液化、壊死に分類される。",
+      "say": "ビーは脳軟化を凝固壊死としています。脳では壊れた組織が溶け、液化する融解壊死が起こりやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。脂肪壊死ではリパーゼで遊離した脂肪酸がカルシウムと結合して鹸化が起こる。",
+      "say": "シーの脂肪壊死では脂肪酸が外に出ます。カルシウムなどと結びついて、石けんに似た固まりになることを鹸化と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。蝋様変性、ツェンカー変性、は横紋筋線維の凝固壊死で、筋線維が均質で光沢のある硝子様にみえる。",
+      "say": "ディーの蝋様変性では、横紋筋の線維が固まったように見えます。筋線維の凝固壊死に当たります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -229,7 +229,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。結核結節の中心部にみられるのは乾酪壊死である。",
+      "say": "イーは結核結節の中心が液化壊死としています。典型的には、チーズ状に見える乾酪壊死です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -237,7 +237,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "壊疽のうち捻髪音を伴うのはガス壊疽である。",
+      "say": "壊死は組織の細胞が死んだ状態です。組織が溶ける、形が残る、脂肪が変化するなど、見え方が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -248,24 +248,24 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
@@ -280,8 +280,8 @@
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -334,6 +334,37 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "組織の壊死の見え方",
+      "rows": [
+        [
+          "脳軟化",
+          "融解壊死"
+        ],
+        [
+          "脂肪壊死",
+          "脂肪酸の鹸化"
+        ],
+        [
+          "横紋筋の蝋様変性",
+          "凝固壊死"
+        ],
+        [
+          "結核結節",
+          "典型的には乾酪壊死"
+        ]
+      ],
+      "caption": "どの組織がどう変わるかを確認"
     }
   ]
 }

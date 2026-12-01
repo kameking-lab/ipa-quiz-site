@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。舌咽神経と顔面神経が味の情報を伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "味覚は顔面神経、舌の前方、舌咽神経、舌の後方、迷走神経、咽頭、喉頭蓋、によって伝えられる。",
+      "say": "3番のビーは舌咽神経、シーは顔面神経です。舌の後ろの味は舌咽神経、前の味は顔面神経が伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。滑車神経は上斜筋を支配する運動神経である。",
+      "say": "エーの滑車神経は、目を動かす筋肉の一つに合図を送ります。味の信号を運ぶ神経ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。舌咽神経は舌の後方3分の1の味覚を伝える。",
+      "say": "ビーの舌咽神経は、主に舌の後ろ3分の1から味覚を伝えます。名前にあるように、のどにも関わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。顔面神経、鼓索神経、は舌の前方3分の2の味覚を伝える。",
+      "say": "シーの顔面神経の枝は、舌の前3分の2の味を伝えます。顔の表情などを動かす働きも持ちます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。外転神経は外側直筋などを支配する運動神経である。",
+      "say": "ディーの外転神経は、目を外側へ向ける筋肉に合図を通します。舌から味覚を運びません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。舌下神経は舌筋を支配する運動神経で、味覚は伝えない。",
+      "say": "イーの舌下神経は舌の筋肉を動かします。舌に関わる神経でも、味を感じて伝える神経とは役割が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "味覚は顔面神経、舌の前方、舌咽神経、舌の後方、迷走神経、咽頭、喉頭蓋、によって伝えられる。",
+      "say": "舌の表面で感じた味は、神経を通って脳へ届きます。舌の前と後ろで、主に使う神経が違います。",
       "transform_codes": [
         "format"
       ],
@@ -248,16 +248,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -272,16 +272,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -334,6 +334,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "舌の味覚と運動を担う神経",
+      "rows": [
+        [
+          "舌咽神経",
+          "後ろ1/3の味覚"
+        ],
+        [
+          "顔面神経",
+          "前2/3の味覚"
+        ],
+        [
+          "舌下神経",
+          "舌を動かす"
+        ]
+      ],
+      "caption": "感覚を伝えるか筋を動かすか"
     }
   ]
 }

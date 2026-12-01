@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、視細胞の情報伝達物質は主としてグルタミン酸であるです。",
+      "say": "正解は2番。目で受けた光の情報を、視細胞は主にグルタミン酸で次の細胞に伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "視細胞は双極細胞などにグルタミン酸を放出して情報を伝える。暗所で放出が多く、光で減る。",
+      "say": "2番のグルタミン酸は細胞どうしの合図になる物質です。視細胞は光を受けると、この物質を放出する量を減らします。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。杆体は暗い環境での視覚、暗所視、に働く。明所視を担うのは錐体である。",
+      "say": "1番は杆体が明るい所で働くとしています。杆体は暗い所のわずかな光に敏感で、明るい所では主に錐体が働きます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。ロドプシンは杆体の視物質である。錐体はオプシンの異なる視物質、錐体視物質、をもつ。",
+      "say": "3番では錐体にロドプシンがあるとしています。光を受け取る色素のうち、ロドプシンは杆体に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。犬は2種類の錐体をもつ2色型色覚である。",
+      "say": "4番は犬に3種類の色を感じる錐体があるとしています。犬は錐体の種類が2つなので、2色型色覚です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。光刺激によりホスホジエステラーゼが活性化され、視細胞内のcGMP濃度は低下する。その結果陽イオンチャネルが閉じて過分極する。",
+      "say": "5番は光で細胞内のサイクリックジーエムピーが増えるとしています。光でこれが減り、イオンが通る穴が閉じます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "杆体は暗所視とロドプシン、錐体は明所視と色覚を担い、犬は2色型色覚である。",
+      "say": "視細胞には、暗い所で働く杆体と、明るい所で色などを感じる錐体があります。どちらもグルタミン酸で情報を伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "杆体は明るい状態での視覚（明所視）に働く。",
       "error_span": "杆体は明るい状態での視覚（明所視）に働く。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "錐体は視物質としてロドプシンを含んでいる。",
       "error_span": "錐体は視物質としてロドプシンを含んでいる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,8 +219,34 @@
       "verdict": "incorrect",
       "judgement_span": "光刺激により視細胞内のcGMP濃度は上昇する。",
       "error_span": "光刺激により視細胞内のcGMP濃度は上昇する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "杆体と錐体の働き",
+      "rows": [
+        [
+          "杆体",
+          "暗い所。ロドプシンを持つ"
+        ],
+        [
+          "錐体",
+          "明るい所。色を見分ける"
+        ],
+        [
+          "犬",
+          "錐体が2種類"
+        ]
+      ],
+      "caption": "光の強さと色の識別を確認"
     }
   ]
 }

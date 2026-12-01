@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。犬と猫では、生まれた後に精巣が陰嚢まで下がります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "犬と猫では出生後に精巣が陰囊内へ下降する。牛、豚、羊では通常、出生前に下降する。",
+      "say": "5番のディーは犬、イーは猫です。どちらも生まれた後に陰嚢まで下がる組なので、問題の条件に合います。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。牛の正常な精巣下降は出生前に起こる。",
+      "say": "エーの牛では、精巣が陰嚢に下がるのは通常、生まれる前です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。豚の正常な精巣下降は出生前に起こる。",
+      "say": "ビーの豚も、陰嚢への精巣の移動は通常、胎子のうちに起こります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。羊の正常な精巣下降は出生前に起こる。",
+      "say": "シーの羊は、出生前に陰嚢まで精巣が下がります。犬や猫とは時期が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。犬では出生後に精巣が陰囊内へ下降する。",
+      "say": "ディーの犬では、一般に生まれた後に精巣が陰嚢に到達します。下がる途中では体の奥にあることもあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。猫では出生後に精巣が陰囊内へ下降する。",
+      "say": "イーの猫も、生まれた後に陰嚢への下降が起こる動物に入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "牛、豚、羊では通常、出生前に下降する。",
+      "say": "精巣は発生の初めにはお腹の中にあります。陰嚢まで移動する時期は動物種で違い、出生前の場合と出生後の場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,32 +246,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -332,6 +332,28 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "精巣が陰嚢に下がる時期",
+      "rows": [
+        [
+          "出生前",
+          "牛・豚・羊"
+        ],
+        [
+          "出生後",
+          "犬・猫"
+        ]
+      ],
+      "caption": "出生前か出生後かを動物種で区別"
     }
   ]
 }

@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。犬の頸静脈孔は舌咽神経を、牛の眼窩正円孔は上顎神経を通します。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "頭蓋の孔と通過する脳神経の対応を整理する。三叉神経のうち上顎神経は正円孔、反芻動物、豚では眼窩正円孔、下顎神経は卵円孔を通る。第アイエックスからエックスアイ脳神経は頸静脈孔を通る。",
+      "say": "1番のエーは犬の舌咽神経、ビーは牛の上顎神経の出口です。どちらも骨の孔の名前と、通る神経が一致します。",
       "transform_codes": [
         "format",
         "label"
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。頸静脈孔は舌咽神経、迷走神経、副神経を通す。",
+      "say": "エーの頸静脈孔は頭蓋骨の下側にあります。犬では舌やのどの感覚などに関わる舌咽神経が通ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。反芻動物などでは眼窩裂と正円孔が合わさった眼窩正円孔があり、上顎神経などを通す。",
+      "say": "ビーの牛の眼窩正円孔は、目のくぼみに開く孔です。顔の上あごの感覚などを伝える上顎神経が通ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。迷走神経は頸静脈孔を通る。",
+      "say": "シーは豚の迷走神経が破裂孔を通るとしています。この神経が通るのは、通常、頸静脈孔です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。前庭神経は内耳道を通る。眼窩裂は動眼神経、滑車神経、外転神経、眼神経を通す。",
+      "say": "ディーでは前庭神経を眼窩裂に通します。平衡感覚を伝える前庭神経は、内耳につながる内耳道を通ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。卵円孔は下顎神経を通す。滑車神経は眼窩裂を通る。",
+      "say": "イーでは滑車神経が卵円孔を通ります。滑車神経は目の筋を動かすため眼窩裂を通り、卵円孔は下顎神経が通ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第アイエックスからエックスアイ脳神経は頸静脈孔を通る。",
+      "say": "脳から出る神経は、頭蓋骨にある孔を通ります。神経が向かう場所から、舌やのど、目、あごのどの近くかを考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -258,32 +258,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -351,6 +351,32 @@
       "literal": "~",
       "meaning": "原文の記号または識別子",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s19"
+      ],
+      "kind": "table",
+      "title": "頭蓋骨の出口と神経",
+      "rows": [
+        [
+          "頸静脈孔",
+          "舌咽神経など"
+        ],
+        [
+          "眼窩正円孔",
+          "牛では上顎神経など"
+        ],
+        [
+          "内耳道",
+          "前庭神経など"
+        ]
+      ],
+      "caption": "行き先と孔の名前を結びつける"
     }
   ]
 }

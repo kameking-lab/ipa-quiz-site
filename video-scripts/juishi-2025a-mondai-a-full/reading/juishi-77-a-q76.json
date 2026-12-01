@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、踏み直り反応です。",
+      "say": "正解は1番。触覚で調べる踏み直り反応では、動物が足元を見ないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "触覚性の踏み直り反応では視覚を遮断し、足背への接触刺激で肢を台上へ戻す反応を調べる。",
+      "say": "1番の踏み直り反応では、足が台に触れた刺激で足を上に載せ直すかをみます。触覚で調べるときは、台を見えないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。後肢を接地させた際の伸展と後方への踏み直しをみる検査で、視覚遮断を必須としない。",
+      "say": "2番の姿勢性伸筋突伸反応では、後ろ脚が床に触れたときの伸びなどをみます。視覚を遮ることが必須ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。肢端を不自然な位置に置き正常位置へ戻す反応を調べ、通常は視覚遮断を必須としない。",
+      "say": "3番の固有位置感覚では、脚の置き方を変えて正しい位置に戻せるかをみます。通常は視覚を遮りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。後躯を支えて前肢で歩行させる検査で、視覚遮断を必須としない。",
+      "say": "4番の手押し車歩行は、体の後ろを支えて前脚で歩かせる検査です。視覚の遮断が必要な検査ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。一肢で支持させ側方へ動かしたときの跳躍を調べ、視覚遮断を必須としない。",
+      "say": "5番の跳び直り反応は、体を横にずらすと脚を跳ねて支え直すかをみます。目を隠すことが前提ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "足背が台の縁に触れたとき、肢を持ち上げて台上に置く反応を評価する。",
+      "say": "足の置き直しには、見ることと触れることの両方が使われます。触れた感覚だけを調べる場合は、視覚の影響を取り除きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "姿勢性伸筋突伸反応",
       "error_span": "姿勢性伸筋突伸反応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "固有位置感覚",
       "error_span": "固有位置感覚",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "手押し車歩行",
       "error_span": "手押し車歩行",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,8 +214,29 @@
       "verdict": "incorrect",
       "judgement_span": "跳び直り反応",
       "error_span": "跳び直り反応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "触覚の踏み直りと跳び直り",
+      "rows": [
+        [
+          "触覚の踏み直り",
+          "見る情報を遮って触れる"
+        ],
+        [
+          "跳び直り",
+          "横に動かしたときの支え直し"
+        ]
+      ],
+      "caption": "調べたい感覚に合わせて検査する"
     }
   ]
 }

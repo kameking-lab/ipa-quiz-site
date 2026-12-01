@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。腎細胞がんと多血症、肝細胞がんと低血糖症が適切な組です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "腫瘍随伴症候群は腫瘍が産生する物質によって起こる全身症状である。腎細胞癌の多血症、肛門嚢アポクリン腺癌の高カルシウム血症、セルトリ細胞腫の高エストロジェン症、胸腺腫の重症筋無力症などが代表例である。",
+      "say": "2番のエーは赤血球が増える多血症と腎細胞がんです。イーは血液中の糖が減る低血糖と肝細胞がんです。どちらも腫瘍の影響で起こりえます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。腎細胞癌はエリスロポエチンを産生して多血症を起こすことがある。",
+      "say": "エーの腎細胞がんは、赤血球を増やす合図を出すことがあります。赤血球が増えすぎる多血症につながります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。高カルシウム血症の原因として重要なのは肛門嚢アポクリン腺癌やリンパ腫で、肛門周囲腺腫ではない。",
+      "say": "ビーは肛門周囲の腺腫と血中カルシウムの増加です。代表的なのは、別の組織から生じる肛門嚢のアポクリン腺がんです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。セルトリ細胞腫はエストロジェンを産生して高エストロジェン症、雌性化、を起こす。",
+      "say": "シーはセルトリ細胞腫で雄性ホルモンが増えるとしています。この腫瘍では、逆にエストロジェンが増えて雌性化することがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。重症筋無力症を伴う腫瘍は胸腺腫である。",
+      "say": "ディーは血管肉腫と重症筋無力症です。筋に神経の合図が伝わりにくいこの病気には、胸腺腫が関係することがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。肝細胞癌などの大型腫瘍はインスリン様成長因子の産生などにより低血糖症を起こすことがある。",
+      "say": "イーの肝細胞がんでは、腫瘍の代謝や腫瘍が出す物質などの影響で、血糖値が下がることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腎細胞癌の多血症、肛門嚢アポクリン腺癌の高カルシウム血症、セルトリ細胞腫の高エストロジェン症、胸腺腫の重症筋無力症などが代表例である。",
+      "say": "腫瘍随伴症候群は、腫瘍が出す物質などの影響で、腫瘍から離れた場所にも変化が起こることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,8 +192,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s12"
     },
     {
       "choice_label": "2",
@@ -208,24 +208,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -253,6 +253,37 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "腫瘍の影響で起きる全身の変化",
+      "rows": [
+        [
+          "腎細胞がん",
+          "多血症"
+        ],
+        [
+          "肛門嚢のアポクリン腺がん",
+          "高カルシウム血症"
+        ],
+        [
+          "胸腺腫",
+          "重症筋無力症"
+        ],
+        [
+          "肝細胞がん",
+          "低血糖症"
+        ]
+      ],
+      "caption": "症状と関連する腫瘍を結びつける"
     }
   ]
 }

@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。低エルイーティーに分類される代表例はエックス線とベータ線です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "代表的な低エルイーティー放射線はエックス線とベータ線である。エルイーティーは単位飛程当たりに付与するエネルギーで、粒子の種類やエネルギーに依存する。",
+      "say": "2番のエーはエックス線、イーはベータ線です。どちらも、進んだ距離当たりに渡すエネルギーが比較的小さい放射線です。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。エックス線は低エルイーティー放射線で、二次電子を介して比較的疎な電離を起こす。",
+      "say": "エーのエックス線は、物質の中に電子を生じさせます。エネルギーを渡す場所が比較的疎になる低エルイーティーの例です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。中性子線は反跳粒子などを介し、本問では高エルイーティー放射線として扱う。",
+      "say": "ビーの中性子線は、物質中で原子核をはじき、その粒子を通じてエネルギーを渡します。この分類では高い側として扱います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。陽子線は荷電粒子線で、エックス線、ベータ線のような代表的低エルイーティー放射線の組には入らない。エルイーティーはエネルギーによって変化する。",
+      "say": "シーの陽子線は、電荷を持つ陽子の流れです。エネルギーや進んだ位置で値が変わるので、選ぶべき代表的な組には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -222,7 +222,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。アルファ線は短い飛程に密にエネルギーを与える高エルイーティー放射線である。",
+      "say": "ディーのアルファ線は、短い距離の内に多くのエネルギーを渡します。高エルイーティーの代表例です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -230,7 +230,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。ベータ線は電子または陽電子からなり低エルイーティー放射線に分類される。",
+      "say": "イーのベータ線は、電子や陽電子の流れです。エネルギーを比較的まばらに渡す低エルイーティーに入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -238,7 +238,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エルイーティーは単位飛程当たりに付与するエネルギーで、粒子の種類やエネルギーに依存する。",
+      "say": "エルイーティーは、放射線が進む距離当たりに物質へ渡すエネルギーを表します。一か所に集中しにくい放射線を低エルイーティーと呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -251,8 +251,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -267,24 +267,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -357,6 +357,28 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "放射線がエネルギーを渡す密度",
+      "rows": [
+        [
+          "低LETの代表例",
+          "X線・β線"
+        ],
+        [
+          "高LETの代表例",
+          "α線"
+        ]
+      ],
+      "caption": "進む距離当たりの量を比べる"
     }
   ]
 }

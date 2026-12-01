@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、腕神経叢ブロック ― 肩甲骨を含む断脚術です。",
+      "say": "正解は2番。腕神経叢ブロックだけでは、肩甲骨を含めた断脚術の痛みを十分に抑えられません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤り、これが正答。腕神経叢ブロックだけでは肩甲骨周囲を含む近位部全体の感覚を十分に遮断できず、追加の鎮痛が必要である。",
+      "say": "2番の腕神経叢ブロックは前脚へ向かう神経の束を対象にします。肩甲骨を含む広い範囲を、この方法だけでは覆えません。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適切。眼窩下神経ブロックは鼻部の感覚を遮断し、狭窄性鼻孔手術の鎮痛に利用できる。",
+      "say": "1番の眼窩下神経は、鼻の周りの感覚を伝えます。鼻の入口の狭い部分の手術には、鎮痛に使えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。適切。硬膜外鎮痛は後肢手術の疼痛管理に利用できる。",
+      "say": "3番の硬膜外鎮痛は、脊髄を包む膜の外側から痛みを抑えます。後ろ脚の大腿骨の手術で利用できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。適切。肋間神経ブロックは胸壁の鎮痛に用い、開胸部と周囲の分節を遮断する。",
+      "say": "4番の肋間神経は、肋骨の間の胸の壁を担当します。その間を開く手術で、周囲の痛みを抑えるために使えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。適切。下顎神経ブロックは下顎歯の知覚を遮断し、下顎犬歯の抜歯に利用できる。",
+      "say": "5番の下顎神経から出る枝が下あごの歯の感覚を伝えます。下顎犬歯の抜歯の鎮痛に利用できます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "神経の支配領域と手術範囲を対応させ、他の鎮痛法や全身麻酔を併用する。",
+      "say": "神経ブロックは、一部の神経の痛みの信号を一時的に止めます。手術で触れる範囲を、対象の神経が担当するか確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "眼窩下神経ブロック ― 狭窄性鼻孔切除術",
       "error_span": "眼窩下神経ブロック ― 狭窄性鼻孔切除術",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "肋間神経ブロック ― 第3肋間開胸術",
       "error_span": "肋間神経ブロック ― 第3肋間開胸術",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -216,8 +216,34 @@
       "verdict": "incorrect",
       "judgement_span": "下顎神経ブロック ― 下顎犬歯の抜歯術",
       "error_span": "下顎神経ブロック ― 下顎犬歯の抜歯術",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s10",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "局所麻酔で覆える範囲",
+      "rows": [
+        [
+          "眼窩下神経",
+          "鼻周辺"
+        ],
+        [
+          "腕神経叢",
+          "前脚。肩甲骨周囲全体は覆えない"
+        ],
+        [
+          "肋間神経",
+          "胸壁"
+        ]
+      ],
+      "caption": "手術範囲と神経の担当を照合"
     }
   ]
 }

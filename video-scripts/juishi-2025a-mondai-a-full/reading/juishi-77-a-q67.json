@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、カルバペネム系です。",
+      "say": "正解は3番。カルバペネム系は人の医療で重要で、動物への使用は原則として控えます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "カルバペネム系はヒト医療で重要な抗菌薬で、動物では原則として使用を控える対象である。",
+      "say": "3番のカルバペネム系は人の重い細菌感染で重要です。耐性菌が増えるのを抑える観点から、動物への使用は原則として控えます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。ペニシリン系には動物用に承認された薬剤がある。",
+      "say": "1番のペニシリン系には動物用に承認された薬があります。系統全体が人だけに承認されているわけではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。フルオロキノロン系には動物用製剤があり、慎重使用が求められる。",
+      "say": "2番のフルオロキノロン系にも動物用の薬があります。耐性を抑えるため慎重に使いますが、この問題の人用のみという条件には合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。テトラサイクリン系には動物用に承認された薬剤がある。",
+      "say": "4番のテトラサイクリン系には動物用に承認された薬もあります。人用だけの系統を選ぶこの設問には当てはまりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。ポリペプチド系には動物用薬があり、系統全体がヒト専用ではない。",
+      "say": "5番のポリペプチド系にも動物用の薬があります。系統すべてを人専用として扱うことはできません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "薬剤耐性は、細菌に薬が効きにくくなることです。人の重い感染症に使う薬を将来も使えるよう、動物での使用を慎重に判断します。",
       "transform_codes": [
         "format"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "フルオロキノロン系",
       "error_span": "フルオロキノロン系",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -217,8 +217,29 @@
       "verdict": "incorrect",
       "judgement_span": "ポリペプチド系",
       "error_span": "ポリペプチド系",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "動物への抗菌薬の慎重使用",
+      "rows": [
+        [
+          "フルオロキノロン系",
+          "動物用もある。慎重に使う"
+        ],
+        [
+          "カルバペネム系",
+          "動物には原則使用を控える"
+        ]
+      ],
+      "caption": "承認と耐性対策を両方確認"
     }
   ]
 }

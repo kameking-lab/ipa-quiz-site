@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、細胞内ホスホジエステラーゼ活性の上昇です。",
+      "say": "正解は4番。ホスホジエステラーゼがよく働くと、心筋の収縮を強める合図が減ります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤り、これが正答。ホスホジエステラーゼ活性が上がるとcAMPが分解されて減るため、収縮力は弱まる。ピーディーイー阻害薬、ピモベンダンなど、が強心作用を示すのはこの逆の機序である。",
+      "say": "4番はホスホジエステラーゼの活性が上がる場合です。この酵素が合図の分子を分解するため、収縮は強まりません。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。増強させる。電位依存性カルシウムイオンチャネルからの流入が増えると細胞内カルシウムイオンが増え、収縮力が強まる。",
+      "say": "1番のカルシウムチャネルは、膜の電気状態が変わると開きます。開口が増えるとカルシウムが入り、収縮が強まります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。増強させる。ホスホランバンがリン酸化されると筋小胞体へのカルシウムイオン取り込みが促進され、次の収縮で放出されるカルシウムイオン量が増える。",
+      "say": "2番のホスホランバンにリン酸が付くと、筋小胞体がカルシウムを蓄えやすくなります。次の収縮で使える量が増えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。増強させる。cAMPはプロテインキナーゼエーを介してカルシウムイオンチャネルなどをリン酸化し、収縮力を高める。",
+      "say": "3番のサイクリックエーエムピーは細胞内の合図です。増えるとカルシウムの通り道を活性化し、収縮が強まります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。増強させる。ナトリウムイオン、カリウムイオン、ATPaseを抑制すると細胞内ナトリウムイオンが増え、ナトリウムイオン、カルシウムイオン交換が抑えられて細胞内カルシウムイオンが増える、ジゴキシンの作用機序。",
+      "say": "5番はナトリウムとカリウムを運ぶポンプを抑えます。細胞からカルシウムを出しにくくなり、収縮が強まります。",
       "transform_codes": [
         "format",
         "label",
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ホスホジエステラーゼはcAMPを分解するため、その活性上昇は収縮力を弱める。",
+      "say": "心筋ではカルシウムが収縮の引き金です。サイクリックエーエムピーはこの働きを強める合図で、分解が進むと合図が弱まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "電位依存性Ca²⁺チャネルの開口促進",
       "error_span": "電位依存性Ca²⁺チャネルの開口促進",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋小胞体ホスホランバンのリン酸化増加",
       "error_span": "筋小胞体ホスホランバンのリン酸化増加",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "細胞内cAMP濃度の増加",
       "error_span": "細胞内cAMP濃度の増加",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "Na⁺，K⁺－ATPase活性の抑制",
       "error_span": "Na⁺，K⁺－ATPase活性の抑制",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -263,6 +263,32 @@
       "literal": "/",
       "meaning": "原文の記号または識別子",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "心筋収縮を強める合図",
+      "rows": [
+        [
+          "Ca²⁺の流入",
+          "収縮が強まる"
+        ],
+        [
+          "cAMPの増加",
+          "収縮に使う合図が強まる"
+        ],
+        [
+          "ホスホジエステラーゼ",
+          "cAMPを分解する"
+        ]
+      ],
+      "caption": "細胞内のカルシウムに注目"
     }
   ]
 }

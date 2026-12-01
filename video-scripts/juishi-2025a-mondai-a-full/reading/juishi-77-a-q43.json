@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。膿瘍と蜂窩織炎は、膿を伴う炎症です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "化膿性炎では好中球と壊死組織からなる膿が形成される。限局性の膿瘍と、びまん性の蜂窩織炎を区別する。",
+      "say": "1番のエーは膿瘍、ビーは蜂窩織炎です。膿が限られた場所にたまるか、組織の隙間に広がるかという違いがあります。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。膿瘍は好中球を主体とする膿が限局して貯留した化膿性炎である。",
+      "say": "エーの膿瘍は、組織の中にできた空間に膿がたまったものです。化膿性炎の形の一つです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。蜂窩織炎は疎性結合組織などへびまん性に広がる化膿性炎である。",
+      "say": "ビーの蜂窩織炎は、皮膚の下などの組織の間に炎症が広がります。膿瘍のような限られた袋を作りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。ジフテリー性炎は組織壊死を伴う線維素性炎で、偽膜が強く付着する。",
+      "say": "シーのジフテリー性炎では、死んだ粘膜にフィブリンなどが付いて膜になります。膜は強く付着します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。漿液性カタルは粘膜で水分に富む滲出液が増える炎症である。",
+      "say": "ディーの漿液性カタルは、粘膜から水っぽい分泌物が増える炎症です。膿が主な所見ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。クルップ性炎は表層の線維素性炎で、剝がれやすい偽膜を形成する。",
+      "say": "イーのクルップ性炎では、粘膜の表面にフィブリンなどの膜ができます。膿がたまる炎症とは分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "限局性の膿瘍と、びまん性の蜂窩織炎を区別する。",
+      "say": "膿には、細菌などに反応して集まった好中球や壊れた組織が含まれます。膿が集まる場合と、組織に広がる場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -254,32 +254,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "膿がたまるか炎症が広がるか",
+      "rows": [
+        [
+          "膿瘍",
+          "限られた空間に膿がたまる"
+        ],
+        [
+          "蜂窩織炎",
+          "組織の間へ広がる"
+        ],
+        [
+          "ジフテリー性炎",
+          "粘膜に膜が強く付着"
+        ]
+      ],
+      "caption": "炎症で何が目立つかを確認"
     }
   ]
 }

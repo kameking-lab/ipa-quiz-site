@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ラクターゼです。",
+      "say": "正解は5番。ラクターゼは膵液ではなく、小腸の表面にある酵素です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "含まれない、正答。ラクターゼは小腸上皮の刷子縁膜にある二糖類分解酵素で、膵液には含まれない。",
+      "say": "5番のラクターゼは乳糖を分解します。膵液に混じって流れる酵素ではなく、小腸の細胞の表面にあります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。含まれる。リパーゼは膵液に含まれる脂肪分解酵素である。",
+      "say": "1番のリパーゼは脂肪を分解する酵素です。膵液に含まれ、小腸に流れ込んだ後に働きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。含まれる。プロエステラーゼ、コレステロールエステラーゼなどの前駆体、は膵液に含まれる。",
+      "say": "2番のプロエステラーゼは、エステルの結合を切る酵素の前段階の形です。膵液に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。含まれる。アルファアミラーゼはデンプンを分解する膵液の主要な酵素である。",
+      "say": "3番のアルファアミラーゼはデンプンを細かく分解します。膵液に入って腸に運ばれます。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。含まれる。トリプシノーゲンは膵液中に不活性型で分泌され、腸でトリプシンになる。",
+      "say": "4番のトリプシノーゲンは、タンパク質分解酵素の働く前の形です。膵液に含まれ、腸に入るとトリプシンに変わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ラクターゼやマルターゼなどの二糖類分解酵素は小腸の刷子縁にある膜消化酵素である。",
+      "say": "膵液は膵臓から腸に流れ、脂肪などを分解します。乳糖を分解するラクターゼは、小腸の細胞の表面で働きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "プロエステラーゼ",
       "error_span": "プロエステラーゼ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "α－アミラーゼ",
       "error_span": "α－アミラーゼ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "トリプシノーゲン",
       "error_span": "トリプシノーゲン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -229,6 +229,32 @@
       "literal": "α",
       "meaning": "原文の記号または識別子",
       "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "消化酵素が働く場所",
+      "rows": [
+        [
+          "アルファアミラーゼ",
+          "膵液に含まれデンプンを分解"
+        ],
+        [
+          "トリプシノーゲン",
+          "膵液に含まれる酵素の前段階"
+        ],
+        [
+          "ラクターゼ",
+          "小腸の表面で乳糖を分解"
+        ]
+      ],
+      "caption": "膵臓から出る酵素と小腸表面の酵素"
     }
   ]
 }

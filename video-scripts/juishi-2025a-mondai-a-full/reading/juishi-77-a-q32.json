@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、ストレプトゾトシンは副腎皮質の萎縮を生じるです。",
+      "say": "正解は4番。この試験で誤りとされたのは、ストレプトゾトシンで副腎皮質が萎縮するという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤り、これが正答。ストレプトゾトシンは膵島のベータ細胞を選択的に破壊し、実験的糖尿病の作出に用いられる。副腎皮質の萎縮は起こさない。",
+      "say": "4番はストレプトゾトシンが副腎皮質を萎縮させるとしています。代表的な作用は膵臓でインスリンを作るベータ細胞を傷つけることです。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい記述。シスプラチンは腎尿細管を傷害し、腎毒性が主要な副作用である。",
+      "say": "1番のシスプラチンによる腎尿細管の毒性は知られています。尿細管は腎臓で水分などを調節する細い管です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい記述。ピーシービーの中毒、油症、では塩素ざ瘡などの皮膚症状がみられる。",
+      "say": "2番のピーシービーでは、皮膚ににきびのような病変が起こることがあります。塩素ざ瘡と呼ばれる皮膚症状です。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい記述。チクロはラットで膀胱腫瘍との関連が報告され、我が国では食品添加物としての使用が認められていない。",
+      "say": "3番のチクロと発がん性は、過去の動物試験が背景です。その結果だけで人への発がん性が確立しているとは判断できません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。正しい記述。シクロホスファミドの代謝物アクロレインが膀胱を傷害し、出血性膀胱炎を起こす。",
+      "say": "5番のシクロホスファミドでは、膀胱の粘膜が刺激されて、出血を伴う膀胱炎が起こることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ストレプトゾトシンは膵ベータ細胞、シスプラチンは腎尿細管、シクロホスファミドは膀胱が主な標的である。",
+      "say": "薬や化学物質によって、傷つく臓器は異なります。ストレプトゾトシンで代表的に傷つくのは、膵臓でインスリンを作る細胞です。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "シスプラチンは腎尿細管毒性を生じる。",
       "error_span": "シスプラチンは腎尿細管毒性を生じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリ塩化ビフェニル（PCBs）は皮膚のざ瘡を生じる。",
       "error_span": "ポリ塩化ビフェニル（PCBs）は皮膚のざ瘡を生じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "チクロ（シクラミン酸ナトリウム）は発がん性を示す。",
       "error_span": "チクロ（シクラミン酸ナトリウム）は発がん性を示す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "シクロホスファミドは出血性膀胱炎を生じる。",
       "error_span": "シクロホスファミドは出血性膀胱炎を生じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -236,6 +236,32 @@
       "literal": "PCB",
       "meaning": "原文の記号または識別子",
       "reading": "ピーシービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s10",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "薬の有害作用を臓器で整理",
+      "rows": [
+        [
+          "シスプラチン",
+          "腎尿細管"
+        ],
+        [
+          "ストレプトゾトシン",
+          "膵臓のβ細胞"
+        ],
+        [
+          "シクロホスファミド",
+          "膀胱の粘膜"
+        ]
+      ],
+      "caption": "どの組織が傷みやすいかを確認"
     }
   ]
 }

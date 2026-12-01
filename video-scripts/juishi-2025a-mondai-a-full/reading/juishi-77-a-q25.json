@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、クロピドグレルです。",
+      "say": "正解は4番。クロピドグレルは血小板のエーディーピー受容体を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "クロピドグレルは血小板のエーディーピー受容体、ピー2ワイ12、を阻害し、血小板凝集を抑える。",
+      "say": "4番のクロピドグレルは、エーディーピーが血小板に合図するのを妨げます。その結果、血小板が集まりにくくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。ワルファリンはビタミンケーに拮抗し、肝臓での凝固因子の生成を抑える抗凝固薬である。",
+      "say": "1番のワルファリンは、ビタミンケーの再利用を妨げます。血を固めるタンパク質が働ける形になるのを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。ヘパリンはアンチトロンビンの作用を増強する抗凝固薬である。",
+      "say": "2番のヘパリンは、血液の凝固を抑える体内のタンパク質の働きを強めます。血小板のエーディーピー受容体には作用しません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。ダビガトランは直接トロンビン阻害薬である。",
+      "say": "3番のダビガトランは、凝固で働くトロンビンを直接抑えます。血小板がエーディーピーを受け取る場所とは別の標的です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。組織プラスミノゲンアクチベーターはプラスミンを生成させて血栓を溶かす血栓溶解薬である。",
+      "say": "5番の組織プラスミノゲンアクチベーターは、血のかたまりの線維を分解する反応を進めます。できた血栓を溶かす側の作用です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "抗血栓薬は抗血小板薬、クロピドグレル、アスピリン、抗凝固薬、ワルファリン、ヘパリン、ダビガトラン、血栓溶解薬、t、ピーエー、に分けられる。",
+      "say": "血小板は合図を受けると集まって血のかたまりを作り始めます。クロピドグレルは、その合図の受け口を抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワルファリン",
       "error_span": "ワルファリン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘパリン",
       "error_span": "ヘパリン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "組織プラスミノゲンアクチベーター",
       "error_span": "組織プラスミノゲンアクチベーター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -252,6 +252,32 @@
       "literal": "PA",
       "meaning": "原文の記号または識別子",
       "reading": "ピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s10",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "血栓に関わる薬の標的",
+      "rows": [
+        [
+          "ダビガトラン",
+          "トロンビンを抑える"
+        ],
+        [
+          "クロピドグレル",
+          "血小板のADP受容体を抑える"
+        ],
+        [
+          "tPA",
+          "血栓の線維を分解する反応を進める"
+        ]
+      ],
+      "caption": "血小板・凝固・線溶を区別"
     }
   ]
 }

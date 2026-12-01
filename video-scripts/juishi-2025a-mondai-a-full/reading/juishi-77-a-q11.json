@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。犬の子宮円索は鼠径管を通り、ウサギでは左右の子宮がそれぞれ腟につながります。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "子宮はミュラー管由来であり、卵巣動脈は大動脈から出る。雌犬の子宮円索は鼡径管を通り、ウサギは重複子宮をもつ。",
+      "say": "5番のディーは犬の子宮円索が通る場所、イーはウサギの子宮の出口です。動物種ごとの構造に一致する組です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。卵巣動脈は腹大動脈から分岐する。",
+      "say": "エーは卵巣動脈が内腸骨動脈から分かれるとしています。卵巣に向かうこの動脈は、腹部の大動脈から直接分かれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。卵管の粘膜上皮は線毛、運動毛、をもつ線毛細胞と分泌細胞からなる。不動毛をもつのは精巣上体管などである。",
+      "say": "ビーは卵管の上皮に不動毛があるとしています。卵を運ぶのを助ける毛は、動いて液を送る線毛です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。子宮は中腎傍管、ミュラー管、から発生する。中腎管は雄の精管などになる。",
+      "say": "シーの中腎管は、雄で精管などになる構造です。子宮はそれと並んで発生する中腎傍管からできます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。犬では子宮円索が腹膜鞘状突起に包まれて鼡径管を通過する。",
+      "say": "ディーの子宮円索は、子宮から脚の付け根へ向かう組織です。犬では鼠径管という腹壁の通路を通過します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。ウサギは重複子宮で、左右の子宮がそれぞれ子宮頸をもち別々に腟に開口する。",
+      "say": "イーのウサギでは、左右の子宮がそれぞれ子宮頸を持ちます。二つの出口がそれぞれ腟に開きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "雌犬の子宮円索は鼡径管を通り、ウサギは重複子宮をもつ。",
+      "say": "犬では子宮を支える組織の経路、ウサギでは子宮の出口の数が特徴です。発生の由来と成体での位置を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -247,32 +247,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -333,6 +333,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "雌の生殖器の由来と通り道",
+      "rows": [
+        [
+          "子宮の由来",
+          "中腎傍管"
+        ],
+        [
+          "犬の子宮円索",
+          "鼠径管を通過"
+        ],
+        [
+          "ウサギ",
+          "左右の子宮が別々に腟へ開く"
+        ]
+      ],
+      "caption": "由来と動物種による違いを確認"
     }
   ]
 }

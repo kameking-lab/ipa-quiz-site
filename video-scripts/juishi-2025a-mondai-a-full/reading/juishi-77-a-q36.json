@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、奇形腫です。",
+      "say": "正解は3番。奇形腫は、体が作られるときの3つの層に由来する組織を含みます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "奇形腫は胚細胞由来の腫瘍で、外胚葉、中胚葉、内胚葉の3胚葉に由来する組織、皮膚、毛、軟骨、腺など、を含む。",
+      "say": "3番の奇形腫は、いろいろな体の組織へ発達できる細胞からできます。皮膚や軟骨など、起源の異なる組織が混じります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。癌肉腫は上皮性と非上皮性の悪性成分が混在する腫瘍で、3胚葉成分を含むものではない。",
+      "say": "1番の癌肉腫には、上皮性のがんの部分と、結合組織などに似た肉腫の部分があります。3つの胚葉を含む腫瘍という定義ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。複合癌、複合腺癌、は上皮成分と筋上皮成分などからなる腫瘍で、3胚葉成分は含まない。",
+      "say": "2番の複合癌は、異なる種類の腫瘍細胞の成分が混じるがんです。3胚葉に由来する組織を含むという分類とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。脊索腫は脊索の遺残組織から発生する腫瘍である。",
+      "say": "4番の脊索腫は、発生の途中で体の軸を作る脊索の細胞に由来します。3胚葉の組織が混じる腫瘍ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。未分化肉腫は非上皮性の未分化な悪性腫瘍で、3胚葉成分は含まない。",
+      "say": "5番の未分化肉腫は、元の組織の特徴がよく分からない肉腫です。発生の3つの層の成分があるとは限りません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "卵巣や精巣に発生することが多い。",
+      "say": "体は発生の初めにできる外胚葉、中胚葉、内胚葉から作られます。奇形腫では、異なる層に由来する組織が一つの腫瘍に混じります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "癌肉腫",
       "error_span": "癌肉腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "複合癌",
       "error_span": "複合癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,8 +218,29 @@
       "verdict": "incorrect",
       "judgement_span": "未分化肉腫",
       "error_span": "未分化肉腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "腫瘍に含まれる組織の由来",
+      "rows": [
+        [
+          "奇形腫",
+          "複数の胚葉に由来する組織が混在"
+        ],
+        [
+          "脊索腫",
+          "発生時の脊索細胞に由来"
+        ]
+      ],
+      "caption": "発生のどこから生じるかで区別"
     }
   ]
 }

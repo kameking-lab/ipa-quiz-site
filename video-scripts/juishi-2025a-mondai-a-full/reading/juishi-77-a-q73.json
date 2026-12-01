@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ジーエム計数管です。",
+      "say": "正解は1番。ジーエム計数管は、放射線が気体に起こす変化を電気信号として検出します。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ジーエム計数管は放射線による気体の電離と放電を電気信号として検出する。",
+      "say": "1番のジーエム計数管の中には気体があります。放射線で電離が起きると生じる電気のパルスを数えます。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。ガラス蛍光線量計は照射で生じた蛍光中心を利用する。",
+      "say": "2番のガラス蛍光線量計は、放射線を受けたガラスが光を出す性質を利用します。気体の変化は使いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。オーエスエル線量計は捕獲電荷を光刺激で解放したときの発光を利用する。",
+      "say": "3番のオーエスエル線量計は、放射線を受けた固体にとらえられた電荷を光で解放します。そのときに出る光を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。NaIシンチレーターは結晶が放射線を受けて発する光を検出する。",
+      "say": "4番のヨウ化ナトリウムシンチレーターは、放射線を受けた結晶が出す光を検出します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。熱ルミネッセンス線量計は照射後に加熱したときの発光を利用する。",
+      "say": "5番の熱ルミネッセンス線量計は、放射線を受けた材料を加熱します。そのときに出る光から線量を見積もります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "他の選択肢は固体内の発光や捕獲電荷を利用する。",
+      "say": "電離とは、原子や分子から電子が外れることです。気体が電離すると電気が流れやすくなり、放射線が通ったことが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "OSL線量計",
       "error_span": "OSL線量計",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "NaIシンチレーター",
       "error_span": "NaIシンチレーター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱ルミネッセンス線量計",
       "error_span": "熱ルミネッセンス線量計",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -231,6 +231,32 @@
       "literal": "OSL",
       "meaning": "原文の記号または識別子",
       "reading": "オーエスエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "放射線を検出する信号",
+      "rows": [
+        [
+          "GM計数管",
+          "気体の電離による電気信号"
+        ],
+        [
+          "OSL線量計",
+          "光を当てたときの発光"
+        ],
+        [
+          "熱ルミネッセンス線量計",
+          "加熱したときの発光"
+        ]
+      ],
+      "caption": "何を刺激して何を測るか"
     }
   ]
 }

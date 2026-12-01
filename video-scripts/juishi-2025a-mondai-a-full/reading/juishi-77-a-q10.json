@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。犬では十二指腸結腸ヒダが腸をつなぎ、網嚢孔が網嚢と腹膜腔をつなぎます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "犬の消化管と腹膜の構造の要点である。胃憩室や膵輪は豚などにみられる構造で犬にはない。犬では膵管と副膵管の両方が十二指腸に開口するのが一般的である。",
+      "say": "3番のビーは十二指腸と結腸をつなぐひだ、シーは網嚢と腹膜腔をつなぐ孔です。どちらもお腹を覆う膜に関係する構造です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。胃憩室は豚の胃の噴門部にみられ、犬にはない。",
+      "say": "エーは胃の入り口の近くに胃憩室という出っ張りがあるとしています。胃憩室は豚では見られますが、犬の特徴には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。十二指腸結腸ヒダは十二指腸上行部と下行結腸をつなぐ腹膜ヒダである。",
+      "say": "ビーの十二指腸結腸ヒダは腹膜のひだです。十二指腸が上へ戻る部分と、下へ向かう結腸を結びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。網嚢は網嚢前庭の網嚢孔を介して腹膜腔の他の部分と連絡する。",
+      "say": "シーの網嚢は胃の近くの袋状の空間です。網嚢前庭にある網嚢孔を通り、腹膜腔のほかの部分につながります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。膵臓が門脈の周囲を輪状に囲む膵輪は豚や馬でみられ、犬では形成されない。",
+      "say": "ディーは膵臓に膵輪ができるとしています。膵輪は血管を膵臓が輪のように囲む構造で、犬にはありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。犬は通常、膵管と副膵管の両方をもつ。副膵管だけをもつのは牛などである。",
+      "say": "イーは犬が副膵管しか持たないとしています。犬では膵管と副膵管の両方が十二指腸に開くのが一般的です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "犬では膵管と副膵管の両方が十二指腸に開口するのが一般的である。",
+      "say": "腹膜はお腹の内側や臓器を覆う膜です。膜のひだで臓器同士がつながる所や、膜に囲まれた空間が孔でつながる所があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "犬の腹部でつながる場所",
+      "rows": [
+        [
+          "十二指腸結腸ヒダ",
+          "十二指腸上行部と下行結腸"
+        ],
+        [
+          "網嚢孔",
+          "網嚢と腹膜腔"
+        ],
+        [
+          "膵管・副膵管",
+          "十二指腸へ"
+        ]
+      ],
+      "caption": "ひだ・孔・管の役割を区別"
     }
   ]
 }

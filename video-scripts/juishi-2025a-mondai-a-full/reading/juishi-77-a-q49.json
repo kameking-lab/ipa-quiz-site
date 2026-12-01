@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、形質導入です。",
+      "say": "正解は4番。細菌に感染するウイルスが仲立ちする遺伝子の移動を、形質導入と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "形質導入はファージが細菌のディーエヌエーを別の細菌へ運ぶ現象である。",
+      "say": "4番の形質導入は、細菌に感染するウイルスであるファージが介在する場合です。この問題では仲立ちするものが手がかりです。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。相変異は遺伝子発現などが切り替わり表現型が変化する現象である。",
+      "say": "1番の相変異は、細菌が表面の性質などの現れ方を切り替える現象です。他の細菌から遺伝情報が渡ることを指しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。形質転換は遊離ディーエヌエーを細菌が取り込む遺伝子伝達である。",
+      "say": "2番の形質転換では、細菌の外にあるディーエヌエーが取り込まれます。ファージが仲立ちするかどうかで区別します。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。接合は細菌同士の接触を介するディーエヌエー伝達である。",
+      "say": "3番の接合では、細菌同士の接触に伴って遺伝情報が渡ります。ウイルスを間に置く形質導入とは経路が違います。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。偶発変異は自発的な遺伝情報の変化で、ファージによる伝達ではない。",
+      "say": "5番の偶発変異は、細菌自身の遺伝情報が偶然変わることです。別の細菌との間で情報が移る現象とは異なります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "遊離ディーエヌエーを介する形質転換、細胞接触を介する接合と区別する。",
+      "say": "細菌間で遺伝情報が動く現象は、どうやって情報が渡ったかで名前が変わります。ファージが仲立ちする場合は形質導入です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "相変異",
       "error_span": "相変異",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "偶発変異",
       "error_span": "偶発変異",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -230,6 +230,32 @@
       "literal": "DNA",
       "meaning": "原文の記号または識別子",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "細菌間で遺伝情報が移る現象",
+      "rows": [
+        [
+          "形質転換",
+          "細胞の外にあるDNAの取り込み"
+        ],
+        [
+          "接合",
+          "細菌同士の接触"
+        ],
+        [
+          "形質導入",
+          "ファージの介在"
+        ]
+      ],
+      "caption": "仲立ちするものを見分ける"
     }
   ]
 }

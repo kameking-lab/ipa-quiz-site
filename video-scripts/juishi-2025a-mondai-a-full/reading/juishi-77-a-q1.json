@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。犬などの前肢の静脈のつながりと、馬の鎖骨下筋を述べたディー、イーです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "前肢の伸筋群は橈骨神経が支配すること、橈側皮静脈が外頸静脈に注ぐこと、鎖骨頭筋の区分や鎖骨下筋の有無に動物種差があることが要点である。",
+      "say": "5番のディーは前脚から戻る血液の道、イーは馬の肩の筋です。この2つだけが合います。ほかの組には、骨のつながりや神経の割り当てが違う記述が入ります。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。ウサギの橈骨と尺骨は密接に並ぶが、骨結合で一本に癒合しているわけではない。",
+      "say": "エーはウサギの橈骨と尺骨が一本に癒合するとしています。前腕で2本は近くにありますが、骨の並びとして区別できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。鎖骨頭筋に後頭部、後頭骨から起こる部分、がみられるのは反芻動物や豚などで、犬では鎖骨乳突部と鎖骨頸部に分けられる。",
+      "say": "ビーは犬の鎖骨頭筋に後頭部があるとしています。犬では乳突部と頸部に分け、後頭部は反芻動物などで呼ぶ区分です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。尺側手根伸筋、外側尺骨筋、は橈骨神経に支配される。",
+      "say": "シーは尺側手根伸筋を尺骨神経が動かすという内容です。筋が尺骨寄りにあっても、担当するのは橈骨神経です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。橈側皮静脈は前腕、上腕の外側を上行し、前肢の基部で外頸静脈に注ぐ。",
+      "say": "ディーの橈側皮静脈は、前腕の表面近くを通る静脈です。前脚の付け根で首の外頸静脈につながります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。馬は鎖骨下筋をもち、肩の前方に発達している。",
+      "say": "イーの鎖骨下筋は、馬で肩の前方に見られます。筋の名前が鎖骨下でも、馬に鎖骨があるという意味ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "前肢の伸筋群は橈骨神経が支配すること、橈側皮静脈が外頸静脈に注ぐこと、鎖骨頭筋の区分や鎖骨下筋の有無に動物種差があることが要点である。",
+      "say": "前脚の筋の名前にある骨と、その筋を動かす神経の名前は別です。骨、神経、血管のつながりを分けて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,32 +246,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "前肢の筋・神経・血管",
+      "rows": [
+        [
+          "尺側手根伸筋",
+          "橈骨神経が支配"
+        ],
+        [
+          "橈側皮静脈",
+          "外頸静脈につながる"
+        ],
+        [
+          "馬",
+          "鎖骨下筋がある"
+        ]
+      ],
+      "caption": "似た名前だけでつながりを判断しない"
     }
   ]
 }

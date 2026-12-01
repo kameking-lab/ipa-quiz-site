@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、エイチエムジー、CoAからメバロン酸への合成です。",
+      "say": "正解は3番。合成全体の速さを調節するのは、エイチエムジーコエーからメバロン酸ができる段階です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチエムジー、CoA還元酵素がエイチエムジー、CoAをメバロン酸に変える反応が律速段階で、スタチン系薬剤の標的である。",
+      "say": "3番はエイチエムジーコエーをメバロン酸に変える反応です。ここを担う還元酵素が合成量の調節点になります。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。アセチルCoAからアセトアセチルCoAへの反応は律速段階ではない。",
+      "say": "1番はアセチルコエーをつないでアセトアセチルコエーを作ります。合成の入り口ですが、主に速さを調節する段階はその後です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。エイチエムジー、CoA合成酵素の反応は律速段階ではない。",
+      "say": "2番はアセトアセチルコエーからエイチエムジーコエーを作ります。この段階で作った物質が、次の律速反応の材料です。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。メバロン酸からイソペンテニルピロリン酸への反応は律速段階ではない。",
+      "say": "4番はメバロン酸から、あとでつなぎ合わされるイソペンテニルピロリン酸を作ります。律速段階を通った後の反応です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。スクアレンの合成は律速段階ではない。",
+      "say": "5番はイソペンテニルピロリン酸からスクアレンを作る流れです。コレステロールの形に近づく後半の反応です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "コレステロール生合成の律速酵素はエイチエムジー、CoA還元酵素で、細胞内コレステロールによるフィードバック阻害やホルモンによる調節を受ける。",
+      "say": "コレステロールはいくつもの反応を通じてできます。全体の流れを調節する律速段階は、メバロン酸ができる反応です。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "アセチルCoAからアセトアセチルCoAへの合成",
       "error_span": "アセチルCoAからアセトアセチルCoAへの合成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "メバロン酸からイソペンテニルピロリン酸への合成",
       "error_span": "メバロン酸からイソペンテニルピロリン酸への合成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -232,6 +232,32 @@
       "literal": "HMG",
       "meaning": "原文の記号または識別子",
       "reading": "エイチエムジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "コレステロール合成の調節点",
+      "rows": [
+        [
+          "直前",
+          "HMG-CoAを作る"
+        ],
+        [
+          "律速段階",
+          "HMG-CoAからメバロン酸へ"
+        ],
+        [
+          "その後",
+          "小さい部品から長い分子を作る"
+        ]
+      ],
+      "caption": "メバロン酸を作る反応で合成量を調節"
     }
   ]
 }

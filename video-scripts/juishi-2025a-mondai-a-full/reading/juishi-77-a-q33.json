@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シーとディーです。",
+      "say": "正解は4番。ノーエーイーエルは有害影響が出ない最大の用量、エーディーアイは毎日の摂取の目安です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エヌオーエーイーエルに安全係数、通常100、を適用してエーディーアイやティーディーアイが求められる。エーディーアイは意図的に使用する物質、ティーディーアイは意図せず混入する汚染物質に用いる。",
+      "say": "4番のシーは試験で害が出なかった最大の用量、ディーは人が毎日摂取する量の目安です。観察結果と、それを使った評価を区別します。",
       "transform_codes": [
         "format",
         "label"
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。TLm、半数生存限界濃度、は一定時間に供試魚の50パーセントが生存する濃度であり、死に至らない最大耐量ではない。",
+      "say": "エーのティーエルエムは魚が全く死なない最大量としています。一定時間の試験で半数が生き残る濃度を指します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。エヌオーイーエル、無影響量、は何の影響も認められない最大の用量である。",
+      "say": "ビーのノーイーエルは死亡が出た最小量としています。試験で影響が認められなかった用量を示す指標です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。エヌオーエーイーエル、無毒性量、は有害な影響が認められない最大の用量である。",
+      "say": "シーのノーエーイーエルは、試験で有害と判断される影響が見られなかった最大の用量です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。エーディーアイ、一日摂取許容量、はヒトが毎日一生涯摂取しても健康への悪影響がないと推定される量で、食品添加物や農薬などに設定される。",
+      "say": "ディーのエーディーアイは、一生にわたって毎日摂取しても、健康への悪影響がないと推定される1日当たりの量です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。ティーディーアイ、耐容一日摂取量、は汚染物質などを毎日一生涯摂取しても健康影響がないと推定される量で、長期曝露を対象とする。",
+      "say": "イーのティーディーアイは短期だけの目安としていません。食品に混入することがある物質などについて、長期の摂取を考えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エーディーアイは意図的に使用する物質、ティーディーアイは意図せず混入する汚染物質に用いる。",
+      "say": "毒性の指標は、試験で観察した量か、人が摂取してよい量を見積もった値かで分けられます。",
       "transform_codes": [
         "label"
       ],
@@ -249,24 +249,24 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
@@ -281,8 +281,8 @@
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -355,6 +355,37 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "食品などの安全性に使う指標",
+      "rows": [
+        [
+          "NOEL",
+          "影響が見られない用量"
+        ],
+        [
+          "NOAEL",
+          "有害な影響のない最大用量"
+        ],
+        [
+          "ADI",
+          "毎日摂取してもよいと推定される量"
+        ],
+        [
+          "TDI",
+          "長期の摂取を想定した耐容摂取量"
+        ]
+      ],
+      "caption": "試験の用量と摂取の目安を区別"
     }
   ]
 }

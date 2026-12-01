@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、健康な牛では乳酸産生菌よりも酢酸産生菌が優勢であるです。",
+      "say": "正解は3番。健康な牛の第一胃では、乳酸を作る菌より酢酸を作る菌が優勢です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切、正答。正常な第一胃では酢酸などの揮発性脂肪酸を産生する発酵が主体である。",
+      "say": "3番の酢酸を作る菌が優勢という説明は合っています。酢酸などは、牛が吸収してエネルギー源として使います。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。不適切。唾液混入が問題となるのは主に経口採取で、第一胃穿刺では回避しやすい。",
+      "say": "1番は第一胃を直接穿刺すると、唾液が混ざるとしています。唾液の混入が問題になりやすいのは、口から管を入れて採る方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適切。第一胃液は採食後の時間で性状が変わり、この時間帯を一律に最適とはしない。検査目的に応じて採取時刻を選ぶ。",
+      "say": "2番は食後30分から1時間が適切と決めています。発酵の進み具合で液の成分が変わるため、検査の目的に合わせて時刻を決めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。濃厚飼料多給では発酵酸の増加によりpHが低下しやすく、6点0から7点0と一律にはいえない。",
+      "say": "4番は濃厚飼料を多く食べる牛のピーエイチを6から7としています。発酵で酸が増えやすく、この範囲と決められません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不適切。原虫数は飼料や第一胃内環境の影響を受け、蠕動の強弱を直接示す指標ではない。",
+      "say": "5番は原虫の数が胃を動かす力を直接示すとしています。その数は飼料や胃の中の環境でも変わり、運動の強さとは別に評価します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "検査では飼料、採食後の時間、採取法の影響を考慮する。",
+      "say": "牛の第一胃は、食べ物を微生物に発酵させる場所です。健康な状態では、酢酸など牛が使える脂肪酸を作る発酵が主体です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "穿刺による検体採取は唾液の混入が問題となる。",
       "error_span": "穿刺による検体採取は唾液の混入が問題となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "飼料摂取30分～1時間後の採取が好ましい。",
       "error_span": "飼料摂取30分～1時間後の採取が好ましい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "濃厚飼料多給の牛のpHは6.0～7.0である。",
       "error_span": "濃厚飼料多給の牛のpHは6.0～7.0である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "原虫数は第一胃蠕動運動の強弱を反映する。",
       "error_span": "原虫数は第一胃蠕動運動の強弱を反映する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -239,6 +239,32 @@
       "literal": ".",
       "meaning": "数値または単位",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s10",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "牛の第一胃液を評価する視点",
+      "rows": [
+        [
+          "口から採取",
+          "唾液が混ざることがある"
+        ],
+        [
+          "健康な第一胃",
+          "酢酸などの生成が主"
+        ],
+        [
+          "濃厚飼料が多い",
+          "酸が増えてpHが下がりやすい"
+        ]
+      ],
+      "caption": "採取方法と採食の影響を確認"
     }
   ]
 }

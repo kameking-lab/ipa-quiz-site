@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。犬の腎盤陥凹と、猫の星状静脈の記述です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "腎臓の形態には動物種差があり、牛は分葉腎、犬などは腎稜をもつ単乳頭腎である。傍糸球体細胞は輸入細動脈にあり、弓状血管は皮質と髄質の境界を走る。猫は被膜下の星状静脈が特徴的である。",
+      "say": "2番のエーは犬で尿を集める腎盤のくぼみ、イーは猫の腎臓の表面に近い静脈です。どちらもその動物で見られます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。犬の腎盤には腎稜の両側に腎盤陥凹がみられる。",
+      "say": "エーの腎盤は、腎臓で作られた尿を受ける空間です。犬では尿を出す腎稜の両側に腎盤のくぼみがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。牛の腎臓は分葉腎で、腎乳頭は葉ごとに独立しており腎稜をつくらない。腎稜は犬、馬、羊などでみられる。",
+      "say": "ビーは牛の腎乳頭がつながって腎稜になるとしています。牛は腎臓が分かれ、それぞれの葉に独立した乳頭があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。糸球体傍細胞、傍糸球体細胞、は輸入細動脈の壁に存在し、レニンを分泌する。",
+      "say": "シーは糸球体傍細胞を、血液が出ていく輸出細動脈に置きます。レニンを出すこの細胞は主に入ってくる輸入細動脈の壁にあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。弓状動静脈は腎皮質と腎髄質の境界に位置する。",
+      "say": "ディーの弓状動静脈は、髄質の外帯と内帯の間としています。実際には、外の皮質と内の髄質の境目を走ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。猫では腎被膜下に星状静脈がよく発達し、肉眼でも観察できる。",
+      "say": "イーの星状静脈は腎臓の被膜のすぐ下にあります。猫ではこの静脈がよく発達し、表面近くで見えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "猫は被膜下の星状静脈が特徴的である。",
+      "say": "尿を集める腎臓の形や表面の血管には動物種による違いがあります。犬のくぼみと猫の静脈がこの組の特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "犬・牛・猫の腎臓",
+      "rows": [
+        [
+          "犬",
+          "腎盤陥凹が見られる"
+        ],
+        [
+          "牛",
+          "葉ごとに腎乳頭がある"
+        ],
+        [
+          "猫",
+          "被膜下の星状静脈が発達"
+        ]
+      ],
+      "caption": "尿を受ける形や血管に種差がある"
     }
   ]
 }

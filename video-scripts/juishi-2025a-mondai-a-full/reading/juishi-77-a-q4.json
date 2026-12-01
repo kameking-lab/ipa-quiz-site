@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。神経堤から生じるのは、クモ膜細胞とシュワン細胞です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "神経堤細胞からは、末梢神経の神経節細胞やシュワン細胞、メラノサイト、副腎髄質細胞、髄膜の一部、頭部の骨、軟骨、歯の象牙芽細胞などが生じる。",
+      "say": "1番はクモ膜細胞のエーとシュワン細胞のビーです。どちらも神経堤に由来します。ほかの組には、口の外胚葉や神経管に由来する細胞が入ります。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。クモ膜や軟膜、髄膜の一部、の細胞は神経堤細胞に由来する。",
+      "say": "エーのクモ膜は脳を包む膜の一つです。その細胞には、発生の途中で神経堤から移動してきたものがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。末梢神経の鞘細胞、シュワン細胞、は神経堤細胞に由来する。",
+      "say": "ビーのシュワン細胞は末梢神経を包む細胞です。移動してきた神経堤細胞から発生します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。下垂体前葉は口腔外胚葉が陥入したラトケ嚢から発生する。",
+      "say": "シーの下垂体前葉は、口の表面を作る外胚葉が袋のようにくぼんでできます。その中に塩基好性細胞ができます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。エナメル芽細胞は口腔外胚葉に由来する。象牙芽細胞が神経堤由来である。",
+      "say": "ディーのエナメル芽細胞は歯のいちばん外の硬い層を作ります。これは口の外胚葉に由来し、歯の象牙質を作る細胞とは由来が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。星状膠細胞は神経管の神経上皮から発生する。",
+      "say": "イーの星状膠細胞は脳や脊髄で神経を支えます。神経管の内側にある神経上皮から生じます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "神経堤細胞からは、末梢神経の神経節細胞やシュワン細胞、メラノサイト、副腎髄質細胞、髄膜の一部、頭部の骨、軟骨、歯の象牙芽細胞などが生じる。",
+      "say": "神経堤は体が作られる初めのころにできる細胞の集まりです。細胞は各所へ移動し、末梢神経を包む細胞などになります。",
       "transform_codes": [
         "format"
       ],
@@ -257,32 +257,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -335,6 +335,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "発生時の細胞の出発点",
+      "rows": [
+        [
+          "神経堤",
+          "シュワン細胞など"
+        ],
+        [
+          "口腔外胚葉",
+          "下垂体前葉・エナメル芽細胞"
+        ],
+        [
+          "神経管",
+          "星状膠細胞"
+        ]
+      ],
+      "caption": "同じ外胚葉でも分かれてからの経路が違う"
     }
   ]
 }

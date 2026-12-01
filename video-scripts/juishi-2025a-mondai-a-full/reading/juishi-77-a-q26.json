@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。三環系抗うつ薬はノルアドレナリンとセロトニンの再取り込みを妨げます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "三環系抗うつ薬、クロミプラミンなど、はノルアドレナリンとセロトニンの再取り込みを阻害する。抗コリン作用や抗ヒスタミン作用は受容体遮断による副作用である。",
+      "say": "2番のエーはノルアドレナリン、イーはセロトニンです。三環系抗うつ薬が、放出後の回収を抑える2種類です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。三環系抗うつ薬はノルアドレナリンの再取り込みを阻害する。",
+      "say": "エーのノルアドレナリンは神経が出す合図です。三環系抗うつ薬で回収されにくくなり、細胞の間に残ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。アセチルコリンはコリンエステラーゼで分解され、三環系抗うつ薬の再取り込み阻害の対象ではない。抗コリン作用は受容体遮断による副作用である。",
+      "say": "ビーのアセチルコリンは、筋肉や自律神経などの合図です。三環系抗うつ薬の主な再取り込みの標的には当たりません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。三環系抗うつ薬はエイチ1受容体を遮断するが、ヒスタミンの再取り込みは阻害しない。",
+      "say": "シーのヒスタミンも体や脳で合図に使われます。一部の薬が受容体に作用しますが、ここで問う回収の阻害とは違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。グルタミン酸の再取り込みは阻害しない。",
+      "say": "ディーのグルタミン酸は、脳で細胞の活動を促す主な合図です。三環系抗うつ薬の再取り込み阻害の対象ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。三環系抗うつ薬はセロトニンの再取り込みを阻害する。",
+      "say": "イーのセロトニンは気分などの調節に関わります。三環系抗うつ薬は、放出したセロトニンを回収する働きを抑えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "抗コリン作用や抗ヒスタミン作用は受容体遮断による副作用である。",
+      "say": "神経は分子を放出して次の細胞に合図します。放出した分子を回収する再取り込みを抑えると、合図が続きやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "三環系抗うつ薬の働き",
+      "rows": [
+        [
+          "ノルアドレナリン",
+          "再取り込みを抑える"
+        ],
+        [
+          "セロトニン",
+          "再取り込みを抑える"
+        ],
+        [
+          "ヒスタミン",
+          "ここで問う回収阻害の対象外"
+        ]
+      ],
+      "caption": "分子の回収と受容体への作用を区別"
     }
   ]
 }
