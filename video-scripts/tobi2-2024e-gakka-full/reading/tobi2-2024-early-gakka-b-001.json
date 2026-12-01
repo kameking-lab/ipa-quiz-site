@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。地上第一の布の高さは、2.15メートル以下とする、という記述です。",
+      "say": "正解はハ。地上で最初に付ける横の部材を、2.15メートル以下にするという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "脚部をジャッキ型ベース金具で支持し、固定する方法は適切です。ロは、建地の桁行方向とはり間方向の間隔として適切です。ハは、地上第一の布を2.15メートル以下とする寸法が不適切です。",
+      "say": "ハの「地上第一の布が2.15メートル以下」は、設問の足場の寸法条件に合いません。布は作業床に沿う横の部材です。最初の布の高さは、地面のすぐ上で足場を組むための条件です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。脚部をジャッキ型ベース金具で支持し、固定する方法は適切です。",
+      "say": "イの「脚部にジャッキ型ベース金具」は適切です。調整できる台で足場の柱を受け、くさびなどで留めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。建地の桁行方向とはり間方向の間隔として適切です。",
+      "say": "ロの「桁行は1.85メートル以下、はり間は1.5メートル以下」は、長さ方向と幅方向の間隔です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。筋かいを概ね45度に取り付ける方法は適切です。",
+      "say": "ニの「筋かいをおおむね45度に付ける」は適切です。斜めの補強材が横への変形を抑えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ニは、筋かいを概ね45度に取り付ける方法は適切です。",
+      "say": "最初の横の部材の高さと、柱を並べる水平の間隔は別の寸法です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "脚部には、ジャッキ型ベース金具を使用して、くさびなどで固定する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -183,8 +183,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "地上第一の布の高さは、2.15m以下とする。",
-      "error_span": "地上第一の布の高さは、2.15m以下とする。",
+      "judgement_span": "地上第一の布の高さは、2.15m以下",
+      "error_span": "地上第一の布の高さは、2.15m以下",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋かいは、概ね45°になるように取り付ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -212,6 +212,31 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "足場で区別する方向",
+      "rows": [
+        [
+          "地上第一の布",
+          "地面からの高さ"
+        ],
+        [
+          "建地の桁行",
+          "長さ方向、1.85 m以下"
+        ],
+        [
+          "建地のはり間",
+          "幅方向、1.5 m以下"
+        ],
+        [
+          "筋かい",
+          "おおむね45°"
+        ]
+      ]
     }
   ]
 }

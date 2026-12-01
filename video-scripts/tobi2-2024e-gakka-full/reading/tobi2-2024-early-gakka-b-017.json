@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。5です。",
+      "say": "正解はイ。重い荷をつる玉掛け用フックの安全係数は5以上です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この設問の玉掛け用フックの安全係数は5以上です。ロは、ワイヤロープの安全係数6とフックの基準を混同しないようにします。ハは、フックに規定された基準値は7ではありません。",
+      "say": "イの「5」がフックに定められた下限です。安全係数は、壊れるほどの力に対して普段の使用時に余裕を持たせる値です。荷をつなぐフックは5以上で、荷を支えるワイヤロープの基準は6以上です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ニは、フックに規定された基準値は8ではありません。",
+      "say": "同じ玉掛け用具でも、フックとワイヤロープで基準の下限は違います。",
       "transform_codes": [
         "label"
       ],
@@ -182,6 +182,23 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "玉掛け用具の安全係数",
+      "rows": [
+        [
+          "フック",
+          "5以上"
+        ],
+        [
+          "ワイヤロープ",
+          "6以上"
+        ]
+      ]
     }
   ]
 }

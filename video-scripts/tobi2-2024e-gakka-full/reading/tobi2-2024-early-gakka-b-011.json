@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。タワークレーンです。",
+      "say": "正解はイ。現場に設置するタワークレーンです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "タワークレーンがこの設問で移動式クレーンに含まれないものです。ロは、トラッククレーンは移動式クレーンです。ハは、ホイールクレーンは移動式クレーンです。",
+      "say": "イの「タワークレーン」は、工事現場に立てた塔の上で荷をつるクレーンです。移動のための車輪や履帯を持つクレーンとは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。トラッククレーンは移動式クレーンです。",
+      "say": "ロの「トラッククレーン」は、トラックの車体にクレーンを載せて移動できます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。ホイールクレーンは移動式クレーンです。",
+      "say": "ハの「ホイールクレーン」は、車輪を使って移動します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。クローラクレーンは移動式クレーンです。",
+      "say": "ニの「クローラクレーン」は、帯状の履帯を回して地面を進みます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ニは、クローラクレーンは移動式クレーンです。",
+      "say": "設置した塔で使うか、車輪や履帯で機械ごと移動できるかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -198,6 +198,27 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "クレーンの設置と移動",
+      "rows": [
+        [
+          "タワー",
+          "現場に立てた塔で使う"
+        ],
+        [
+          "トラック・ホイール",
+          "車輪で移動"
+        ],
+        [
+          "クローラ",
+          "履帯で移動"
+        ]
+      ]
     }
   ]
 }

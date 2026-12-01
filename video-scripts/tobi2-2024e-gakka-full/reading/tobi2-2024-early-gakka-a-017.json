@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。一般に、荷を動かし始める直前の最大静止摩擦力の方が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "動き出す直前の最大静止摩擦力は、一般に運動摩擦力より大きくなります。",
+      "say": "「動き出すまでの摩擦力は動いた後より小さい」とありました。止まっている荷を引くと、摩擦力も引く力に合わせて大きくなり、限界を超えると動きます。その限界は、滑り続けるときの摩擦力より一般に大きくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動き始めに必要な力と、動き続けるときの力を区別します。",
+      "say": "止まった荷を動かし始めるときは、動き続けるときより大きな力が要ります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,15 +103,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "荷を横引きする場合、荷が動き出すまでの静止の摩擦力は、荷が動き出した後の運動の摩擦力よりも小さい。",
-      "error_span": "荷を横引きする場合、荷が動き出すまでの静止の摩擦力は、荷が動き出した後の運動の摩擦力よりも小さい。",
+      "judgement_span": "運動の摩擦力よりも小さい",
+      "error_span": "運動の摩擦力よりも小さい",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "荷を横引きする場合、荷が動き出すまでの静止の摩擦力は、荷が動き出した後の運動の摩擦力よりも小さい。",
+      "judgement_span": "運動の摩擦力よりも小さい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "荷を横に引くときの摩擦",
+      "rows": [
+        [
+          "動き出す直前",
+          "最大静止摩擦力"
+        ],
+        [
+          "滑り始めた後",
+          "運動摩擦力"
+        ]
+      ]
     }
   ]
 }

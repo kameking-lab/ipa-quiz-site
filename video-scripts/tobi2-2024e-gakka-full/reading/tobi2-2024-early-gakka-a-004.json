@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。ディープウェル工法は地下水をくみ上げ、掘る場所の水位を下げます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディープウェルは地下水をくみ上げて地下水位を低下させる工法です。",
+      "say": "「止水壁の内側の地下水を排水して掘りやすくする」とありました。止水壁は、外から水が入り込むのを抑える壁です。内側の深い井戸から水をくみ上げると、地下水の面が下がり、掘る場所に水が出にくくなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掘削場所の排水という目的を押さえます。",
+      "say": "井戸で地下水を先にくみ上げ、掘削する場所を乾かしやすくする工法です。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ディープウェル工法は、止水壁の内側の地下水を排水し、水位を下げて掘削作業をしやすくする工法である。",
+      "judgement_span": "地下水を排水し、水位を下げて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "ディープウェル工法は、止水壁の内側の地下水を排水し、水位を下げて掘削作業をしやすくする工法である。",
+      "judgement_span": "地下水を排水し、水位を下げて",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,27 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "ディープウェルによる水位の低下",
+      "rows": [
+        [
+          "深い井戸",
+          "地下水を集める"
+        ],
+        [
+          "くみ上げ",
+          "掘る場所の水位を下げる"
+        ],
+        [
+          "掘削",
+          "水の影響を抑えて作業"
+        ]
+      ]
     }
   ]
 }

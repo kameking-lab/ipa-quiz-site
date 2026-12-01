@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。75です。",
+      "say": "正解はロ。設問の掘削面の勾配は75度以下です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "90度では、出題された条件のこう配の上限を超えます。ロは、堅い粘土、高さ5メートル以上、手掘りという条件では75度以下です。ハは、この条件に対する規定の上限値は60度ではありません。",
+      "say": "ロの「75度」が、この地山を手で掘るときの上限です。地山とは掘る前の自然の地盤です。堅い粘土でも、掘った面が高さ5メートル以上なら、直角の90度まで立てず、75度以下にします。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ニは、この条件に対する規定の上限値は30度ではありません。",
+      "say": "上限を見る前に、土の種類、手掘りかどうか、掘削面の高さを確認します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,6 +195,27 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "手掘りの掘削面の条件",
+      "rows": [
+        [
+          "地山",
+          "堅い粘土"
+        ],
+        [
+          "掘削面の高さ",
+          "5 m以上"
+        ],
+        [
+          "勾配",
+          "75°以下"
+        ]
+      ]
     }
   ]
 }

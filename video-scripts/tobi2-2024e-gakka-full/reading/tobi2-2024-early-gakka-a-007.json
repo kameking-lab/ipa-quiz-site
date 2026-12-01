@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。準備、腰組、あげ方、ひき方、定着の順に進めます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "建物を補強して持ち上げてから移動し、移動先へ定着させる流れです。",
+      "say": "「建物を移す工事は準備と腰組の後、上げ、引いて、定着させる」とありました。腰組は、建物の下の部分を組んで補強することです。移動する前に建物を支えて持ち上げます。持ち上げた建物を引き、新しい場所で固定します。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腰組とあげ方が移動に先行します。",
+      "say": "建物を移すには、先に下を支え、持ち上げた後に引きます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "建築物のひき方工事は、ひき方準備、腰組、あげ方、ひき方及び定着の順に行う。",
+      "judgement_span": "ひき方準備、腰組、あげ方、ひき方及び定着の順",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "建築物のひき方工事は、ひき方準備、腰組、あげ方、ひき方及び定着の順に行う。",
+      "judgement_span": "ひき方準備、腰組、あげ方、ひき方及び定着の順",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,31 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "建物を移す順番",
+      "rows": [
+        [
+          "準備・腰組",
+          "建物の下部を支える"
+        ],
+        [
+          "あげ方",
+          "建物を持ち上げる"
+        ],
+        [
+          "ひき方",
+          "新しい場所へ引く"
+        ],
+        [
+          "定着",
+          "新しい位置で固定"
+        ]
+      ]
     }
   ]
 }

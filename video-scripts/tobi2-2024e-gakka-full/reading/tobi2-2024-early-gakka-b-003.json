@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。上のコンクリート表面から帯筋の上端までの距離です。",
+      "say": "正解はロ。コンクリートの表面から、すぐ内側の帯筋の表面までです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "かぶり厚さは、コンクリート表面から、最も外側にある鉄筋の表面までの最短距離です。この断面では、主筋を囲む帯筋の表面までを測ります。",
+      "say": "ロは「コンクリートの外側から、手前にある帯筋の表面まで」を測っています。帯筋とは、太い主筋を囲む細い鉄筋です。かぶり厚さは、いちばん外側の鉄筋を覆うコンクリートの厚さです。鉄筋の中心や、さらに内側の主筋までは測りません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "鉄筋の中心ではなく、一番外側の鉄筋の表面が測定の終点です。",
+      "say": "かぶり厚さは、コンクリートの外側から最も近い鉄筋の表面までです。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -188,6 +188,23 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "かぶり厚さを測る",
+      "rows": [
+        [
+          "起点",
+          "コンクリート表面"
+        ],
+        [
+          "終点",
+          "最も外にある帯筋の表面"
+        ]
+      ]
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。定滑車を使用した場合、荷のつり上げ速さは、ロープを引っ張る速さと同じである、という記述です。",
+      "say": "正解はニ。摩擦などを無視した定滑車では、荷が上がる速さはロープを引く速さと同じです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "理想的な定滑車では力の向きが変わり、必要な力は荷の重さと同じです。ロは、動滑車では荷を支えるロープが分担するため、荷の速さは引く速さより小さくなります。ハは、動滑車では必要な力を軽減できるので、荷の重さと同じではありません。",
+      "say": "ニの「定滑車では2つの速さが同じ」が正しいです。定滑車は、軸を固定した滑車です。ロープを引いた長さだけ、反対側の荷が上がります。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。理想的な定滑車では力の向きが変わり、必要な力は荷の重さと同じです。",
+      "say": "イの「定滑車なら力は半分」は誤りです。定滑車が変えるのは力の向きで、荷の重さと同じ力が要ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。動滑車では荷を支えるロープが分担するため、荷の速さは引く速さより小さくなります。",
+      "say": "ロの「動滑車でも速さが同じ」は誤りです。荷と一緒に動く滑車を2本分のロープが支えると、荷が上がる長さは引いた長さより短くなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。動滑車では必要な力を軽減できるので、荷の重さと同じではありません。",
+      "say": "ハの「動滑車で力が荷の重さと同じ」も誤りです。2本分で支えるので、必要な力は小さくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ニは、定滑車は力の向きを変えますが、ロープと荷の移動速さは同じです。",
+      "say": "定滑車は力の向きを変え、動滑車は引く力を小さくする代わりに長く引く必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "定滑車を使用した場合、荷のつり上げ速さは、ロープを引っ張る速さと同じである。",
+      "judgement_span": "荷のつり上げ速さは、ロープを引っ張る速さと同じ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -200,6 +200,23 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "摩擦などを無視した滑車",
+      "rows": [
+        [
+          "定滑車",
+          "向きを変える、荷とロープの速さは同じ"
+        ],
+        [
+          "動滑車",
+          "荷を複数のロープで支える"
+        ]
+      ]
     }
   ]
 }

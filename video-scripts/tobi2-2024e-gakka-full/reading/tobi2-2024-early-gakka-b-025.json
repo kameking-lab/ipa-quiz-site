@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。10です。",
+      "say": "正解はハ。作業床を上げられる高さが10メートル以上の場合、運転には技能講習の修了が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "技能講習の修了を要する作業床高さの境界は3メートルではありません。ロは、その境界は6メートルではありません。ハは、この設問では作業床の高さ10メートル以上が技能講習の対象です。",
+      "say": "ハの「10」が法令の境界です。高所作業車は、人が乗る作業床を上げる機械です。運転に必要な講習は、作業するその日の高さだけではなく、車が上げられる作業床の高さで決まります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ニは、15メートルでは、技能講習が必要となる境界を高く見積もっています。",
+      "say": "作業床の高さが10メートルちょうどの車も、技能講習が必要な区分です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,6 +190,23 @@
       "literal": "m",
       "meaning": "数値に付く単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "高所作業車の運転に必要な講習",
+      "rows": [
+        [
+          "判定する高さ",
+          "車の作業床の高さ"
+        ],
+        [
+          "技能講習が必要",
+          "10 m以上"
+        ]
+      ]
     }
   ]
 }
