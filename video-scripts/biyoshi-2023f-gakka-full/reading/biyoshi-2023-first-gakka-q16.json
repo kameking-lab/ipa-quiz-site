@@ -1,0 +1,275 @@
+{
+  "question_id": "biyoshi-2023-first-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2023/03/47bhikki.pdf#page=9",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2023/03/47bhikki.pdf#page=9"
+  },
+  "original": {
+    "prompt": "次の感染症のうち、美容師が感染している場合、感染症法に基づき、美容の業務に従事できないものの正しい組合せはどれか。\na 後天性免疫不全症候群（エイズ）\nb 結核\nc エボラ出血熱\nd 梅毒",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "aとb"
+      },
+      {
+        "label_official": "2",
+        "text": "bとc"
+      },
+      {
+        "label_official": "3",
+        "text": "cとd"
+      },
+      {
+        "label_official": "4",
+        "text": "aとd"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "感染症法と就業制限。正しい組合せはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。感染症法と就業制限。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の感染症のうち、美容師が感染している場合、感染症法に基づき、美容の業務に従事できないものの正しい組合せはどれか。記述エー、後天性免疫不全症候群、エイズ、記述ビー、結核。記述シー、エボラ出血熱。記述ディー、梅毒。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーとビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、シーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "感染症法と就業制限。正しい組合せはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番は、ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーとシーという内容でした。結核は二類、エボラ出血熱は一類感染症です。いずれも同法による就業制限の対象となり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーとビーという内容でした。結核は該当する。エイズは感染症法上の五類感染症で、同法の就業制限の対象ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーとディーという内容でした。エボラ出血熱は該当するが、梅毒は五類感染症であり、同法の就業制限の対象ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーとディーという内容でした。エイズと梅毒は五類感染症で、どちらも感染症法第18条による就業制限の対象ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "結核は二類、エボラ出血熱は一類感染症です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "aとb",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "bとc",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "cとd",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "aとd",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字または英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字または英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字または英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字または英字ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.c09",
+        "q16.c10",
+        "q16.c11",
+        "q16.c12"
+      ],
+      "kind": "compare",
+      "title": "感染症法と就業制限",
+      "rows": [
+        [
+          "2番",
+          "結核は二類、エボラ出血熱は一類感染症です"
+        ],
+        [
+          "1番",
+          "結核は該当する。エイズは感染症法上の五類感染症で、同法の就業制限の対象ではない"
+        ],
+        [
+          "3番",
+          "エボラ出血熱は該当するが、梅毒は五類感染症であり、同法の就業制限の対象ではない"
+        ],
+        [
+          "4番",
+          "エイズと梅毒は五類感染症で、どちらも感染症法第18条による就業制限の対象ではない"
+        ]
+      ],
+      "active": {
+        "q16.c09": 0,
+        "q16.c10": 1,
+        "q16.c11": 2,
+        "q16.c12": 3
+      }
+    }
+  ]
+}
