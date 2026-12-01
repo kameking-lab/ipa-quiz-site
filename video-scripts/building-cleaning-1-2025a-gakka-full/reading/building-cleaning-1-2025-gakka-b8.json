@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。試験に使用する床は施工直後のものを選ぶです。",
+      "say": "正解は、ウ。試験に使用する床は施工直後のものを選ぶです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "施工直後の床は状態が安定していないことがあり、下地の変化がポリッシュの評価に影響します。",
+      "say": "ウの「施工直後の床を試験に使う」が不適切です。フロアーポリッシュは、床を保護して仕上げる剤です。施工直後は床自体の状態が変わり、仕上げ剤の効果を比べにくくなります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "下地の色調をそろえると、仕上げ後の外観を比較しやすくなります。",
+      "say": "イは「タイルの色調を1色にする」です。下地が同じ色なら、仕上がりの違いを比べやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ポリッシュの性能を比べるときは、試験前の床の条件をそろえます。",
+      "say": "床用仕上げ剤を比べるときは、下地の状態や見え方をそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "床面に対する照明の良いところを選ぶ",
-      "error_span": "床面に対する照明の良いところを選ぶ",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,8 +155,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "タイルの色調は単一色調を選ぶ",
-      "error_span": "タイルの色調は単一色調を選ぶ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -164,16 +164,41 @@
       "verdict": "correct",
       "judgement_span": "試験に使用する床は施工直後のものを選ぶ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "試験期間は最低１か月程度を予定する",
-      "error_span": "試験期間は最低１か月程度を予定する",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "床用仕上げ剤の試験条件",
+      "rows": [
+        [
+          "下地",
+          "状態が安定した床"
+        ],
+        [
+          "色調",
+          "そろえて比較"
+        ],
+        [
+          "照明",
+          "違いが見える条件"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

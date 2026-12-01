@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。アルカリや酸にも侵されない。",
+      "say": "正解は、ウ。アルカリや酸にも侵されない。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "アルミニウムは酸やアルカリの影響を受けるため、どちらにも侵されないという記述が不適切です。",
+      "say": "ウの「酸やアルカリに侵されない」が不適切です。アルミニウムは、酸にもアルカリにも影響を受けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "塗膜で金属表面を保護し、屋外などでの耐候性を高める製品があります。",
+      "say": "エは「耐候性を持たせる塗膜処理がある」です。耐候性とは屋外の天候に耐える性質で、塗膜には表面を守る役割があります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "アルミ面の清掃では、薬剤がその表面処理に適合するかも確認します。",
+      "say": "アルミニウムの清掃では、酸やアルカリの影響を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "純アルミニウムは加工しやすい金属である",
-      "error_span": "純アルミニウムは加工しやすい金属である",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,7 +155,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "多くは表面処理加工を施す",
-      "error_span": "多くは表面処理加工を施す",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -171,9 +171,30 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "耐候性を持たせるために塗膜処理されたものがある",
-      "error_span": "耐候性を持たせるために塗膜処理されたものがある",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "アルミニウムの性質",
+      "rows": [
+        [
+          "酸・アルカリ",
+          "影響を受ける"
+        ],
+        [
+          "塗膜処理",
+          "表面を保護し耐候性を高める製品がある"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

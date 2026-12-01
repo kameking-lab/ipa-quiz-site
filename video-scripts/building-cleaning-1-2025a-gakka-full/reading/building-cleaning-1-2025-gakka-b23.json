@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。経路感染です。",
+      "say": "正解は、ウ。経路感染です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "空気感染、飛沫感染、接触感染は、伝わり方が定まった名前です。経路感染は、この設問が挙げる三つの感染経路の名称に該当しません。",
+      "say": "ウの「経路感染」は、設問の感染経路の名称に当たりません。アの空気感染は空中を漂う粒子、イの飛沫感染はしぶき、エの接触感染は接触による伝わり方です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "何を介して感染するかが、それぞれの経路名に表れています。",
+      "say": "感染経路の名称は、何を通って伝わるかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "空気感染",
-      "error_span": "空気感染",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "飛沫感染",
-      "error_span": "飛沫感染",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -163,9 +163,31 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "接触感染",
-      "error_span": "接触感染",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "感染経路の名称",
+      "rows": [
+        [
+          "空気感染",
+          "空中の粒子"
+        ],
+        [
+          "飛沫感染",
+          "しぶき"
+        ],
+        [
+          "接触感染",
+          "人や物に触れる"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

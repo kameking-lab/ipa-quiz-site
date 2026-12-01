@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。避難設備には、避難用はしご、ゴンドラ、救助袋、避難ロープ等がある。",
+      "say": "正解は、ウ。避難設備には、避難用はしご、ゴンドラ、救助袋、避難ロープ等がある。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ゴンドラは窓の清掃などに用いる作業設備です。この設問では避難設備に含めている点が不適切です。",
+      "say": "ウの「避難設備にゴンドラを含む」が不適切です。ゴンドラは高所作業などで人が乗る台です。設問では避難設備として扱いません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "消火栓やスプリンクラーは水を使う消火設備です。",
+      "say": "アは「消火栓やスプリンクラーは消火設備」です。水などを使って火を消します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "挙げられた三つはいずれも異常や火災を知らせる設備です。",
+      "say": "イは「自動火災報知設備などは警報設備」です。火災や異常が起きたことを知らせます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "監視カメラやセンサーは警備に使われます。",
+      "say": "エは「監視カメラやセンサーは警備用」です。異常の検知や監視に使います。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "消火、警報、避難、監視はそれぞれ設備の目的が異なります。",
+      "say": "ゴンドラは窓の清掃などの作業に使う設備として区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "消火設備には、屋内消火栓、スプリンクラ設備、ドレンチャ設備等がある",
-      "error_span": "消火設備には、屋内消火栓、スプリンクラ設備、ドレンチャ設備等がある",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -172,7 +172,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "警報設備には、自動火災報知設備、漏電火災警報設備、非常警報設備等がある",
-      "error_span": "警報設備には、自動火災報知設備、漏電火災警報設備、非常警報設備等がある",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -181,14 +181,14 @@
       "verdict": "correct",
       "judgement_span": "避難設備には、避難用はしご、ゴンドラ、救助袋、避難ロープ等がある",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "警備用設備には、ITV や高感度のセンサーを用いた監視装置等がある",
-      "error_span": "警備用設備には、ITV や高感度のセンサーを用いた監視装置等がある",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -198,6 +198,37 @@
       "literal": "ITV",
       "meaning": "監視用テレビの略語",
       "reading": "アイティーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "建物の設備と役割",
+      "rows": [
+        [
+          "消火設備",
+          "火を消す"
+        ],
+        [
+          "警報設備",
+          "火災などを知らせる"
+        ],
+        [
+          "避難設備の例",
+          "避難用はしご・救助袋"
+        ],
+        [
+          "警備用設備",
+          "カメラ・センサーなど"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

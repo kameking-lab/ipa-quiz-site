@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。平面図は、床面から五十センチメートル程度高い水平面で切断し、垂直に真上から下を見たものです。",
+      "say": "正解は、イ。平面図は、床面から五十センチメートル程度高い水平面で切断し、垂直に真上から下を見たものです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "平面図は建築物を水平に切って上から見た図ですが、設問の床面から五十センチメートル程度という切断高さが不適切です。",
+      "say": "イの「平面図は床から50センチメートル程度で切る」が不適切です。平面図は建物を横に切って上から見た形ですが、ここで示された高さが不適切です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "配置図では敷地内での建築物の位置を確認できます。",
+      "say": "アは「配置図は敷地内の建物の位置」です。建物が敷地のどこにあるかを示します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "建物を切断したときの高さ方向の構成などを表します。",
+      "say": "ウは「断面図は建物の切断面」です。切った面で床や天井の高さなどが分かります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "仕上げ表では部位ごとの仕上げの仕様を確認できます。",
+      "say": "エは「仕上げ表は引き渡す状態を示す」です。部位ごとの仕上げ材料や仕様を確認できます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "平面図は、壁や開口部などを把握できる水平断面として読みます。",
+      "say": "設計図面は、建物の位置、間取り、縦方向の構成、仕上げを別々に示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "配置図は、敷地のどこに建築物を位置させるかを示したもの",
-      "error_span": "配置図は、敷地のどこに建築物を位置させるかを示したもの",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "断面図は、建築物の切断面を図面化したもの",
-      "error_span": "断面図は、建築物の切断面を図面化したもの",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -188,7 +188,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "仕上げ表は、建築主（施主）に引き渡す最終的な完成状態を示したもの",
-      "error_span": "仕上げ表は、建築主（施主）に引き渡す最終的な完成状態を示したもの",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -198,6 +198,37 @@
       "literal": "cm",
       "meaning": "長さの単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "4種類の設計資料",
+      "rows": [
+        [
+          "配置図",
+          "敷地内の位置"
+        ],
+        [
+          "平面図",
+          "水平に切って上から見る"
+        ],
+        [
+          "断面図",
+          "切断面の高さ方向など"
+        ],
+        [
+          "仕上げ表",
+          "部位ごとの仕上げ"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

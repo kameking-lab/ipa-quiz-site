@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。資的基準です。",
+      "say": "正解は、ウ。資的基準です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "機器や設備の物的基準、監督者や従事者の人的基準、作業方法などの質的基準があります。資本に関する資的基準は、その分類に含まれません。",
+      "say": "ウの「資的基準」が不適切です。アの物的基準は機器など、イの人的基準は監督者や従事者、エの質的基準は作業方法などに関わります。設問の分類に資本の基準はありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "清掃業の登録基準は、清掃のための設備、人員、作業の質を確認します。",
+      "say": "清掃業の登録基準は、道具、人、作業の質に分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "物的基準",
-      "error_span": "物的基準",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "人的基準",
-      "error_span": "人的基準",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -156,14 +156,14 @@
       "verdict": "correct",
       "judgement_span": "資的基準",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "質的基準",
-      "error_span": "質的基準",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -172,6 +172,28 @@
     {
       "claim": "機器や設備の物的基準、監督者や従事者の人的基準、作業方法などの質的基準があります。資本に関する資的基準は、その分類に含まれません。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta5392&dataType=1&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "建築物清掃業の登録基準",
+      "rows": [
+        [
+          "物的",
+          "機器など"
+        ],
+        [
+          "人的",
+          "監督者・従事者"
+        ],
+        [
+          "質的",
+          "作業方法など"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

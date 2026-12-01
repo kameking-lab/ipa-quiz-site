@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。収支報告書の作成です。",
+      "say": "正解は、イ。収支報告書の作成です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "建築物環境衛生管理技術者は、衛生上の維持管理の監督を担います。業務計画の立案や指揮監督、検査結果の評価は職務に関わりますが、収支報告書の作成は該当しません。",
+      "say": "イの「収支報告書の作成」が不適切です。収支報告書はお金の出入りをまとめる書類です。建物の環境衛生を管理する技術者は、アの計画、ウの指揮監督、エの検査結果の評価を担います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "衛生管理の監督と、事業の会計を分けて考えます。",
+      "say": "環境衛生管理技術者の中心業務は、建物の衛生を保つ計画、監督、検査の評価です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "業務計画の立案",
-      "error_span": "業務計画の立案",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,7 +155,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "業務の指揮監督",
-      "error_span": "業務の指揮監督",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -163,7 +163,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "管理基準に関する検査の評価",
-      "error_span": "管理基準に関する検査の評価",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -172,6 +172,24 @@
     {
       "claim": "建築物環境衛生管理技術者は、衛生上の維持管理の監督を担います。業務計画の立案や指揮監督、検査結果の評価は職務に関わりますが、収支報告書の作成は該当しません。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei11/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "環境衛生管理技術者の主要業務",
+      "rows": [
+        [
+          "衛生の維持管理",
+          "計画・指揮監督・検査結果の評価"
+        ],
+        [
+          "経理の書類",
+          "この設問の主要業務に含まれない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

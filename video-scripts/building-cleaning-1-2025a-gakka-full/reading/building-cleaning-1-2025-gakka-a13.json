@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はご。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "洗浄力は汚れの種類、洗剤、機器の条件で変わるので、エクストラクション方式が一律に強いとはいえません。",
+      "say": "「エクストラクション方式はポリッシャー方式より洗浄力が高い」が誤りです。エクストラクションは洗浄液と汚れを吸い取る方式です。ポリッシャーは回転する部品で洗います。どちらが強いかは、汚れや道具の条件で変わります。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[誤]",
-      "say": "方式は、汚れの状態と、洗浄液を回収する方法に合わせて選びます。",
+      "say": "洗浄方式は、汚れや対象材に合わせて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "エクストラクション方式は、ポリッシャー方式に比べると洗浄力が高い。",
-      "error_span": "ポリッシャー方式に比べると洗浄力が高い",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -115,9 +115,27 @@
       "choice_label": "誤",
       "verdict": "correct",
       "judgement_span": "エクストラクション方式は、ポリッシャー方式に比べると洗浄力が高い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "2つの洗浄方式",
+      "rows": [
+        [
+          "エクストラクション",
+          "洗浄液と汚れを吸い取る"
+        ],
+        [
+          "ポリッシャー",
+          "回転する部品で洗う"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

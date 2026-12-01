@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。天然資源。次に、生産過程。次に、生物学的諸活動。次に、廃棄物の処理過程です。",
+      "say": "正解は、イ。天然資源。次に、生産過程。次に、生物学的諸活動。次に、廃棄物の処理過程です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "天然資源を使って生産し、生物学的な諸活動を経て、廃棄物を処理します。生産が先に来るのは、資源を活動で利用するためです。",
+      "say": "イは「天然資源、生産、生物学的な活動、廃棄物の処理」の順です。まず資源を使って生産します。それを生活などの活動で利用し、出た廃棄物を処理します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "資源の流れは、生産、活動での利用、廃棄物の処理の順に追います。",
+      "say": "資源を製品などに変え、活動に使った後、廃棄物として処理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "correct",
       "judgement_span": "天然資源 → 生産過程 → 生物学的諸活動 → 廃棄物の処理過程",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -177,6 +177,24 @@
       "literal": "→",
       "meaning": "工程の順序",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "環境サイクルの順序",
+      "rows": [
+        [
+          "最初",
+          "天然資源 → 生産過程"
+        ],
+        [
+          "その後",
+          "生物学的諸活動 → 廃棄物の処理"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

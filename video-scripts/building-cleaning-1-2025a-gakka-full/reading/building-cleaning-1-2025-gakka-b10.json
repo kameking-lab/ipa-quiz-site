@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。落着した微細なほこりを、タオルやダスタークロスで拭く場合よりもよく取れるです。",
+      "say": "正解は、イ。落着した微細なほこりを、タオルやダスタークロスで拭く場合よりもよく取れるです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "床などに落ち着いた微細なほこりは、ダスタークロスなどで拭く方が取りやすい場合があります。掃除機が常によく取れるとはいえません。",
+      "say": "イの「落ち着いた微細なほこりは掃除機の方がよく取れる」が不適切です。床の細かなほこりは、布で拭く方が取りやすい場合があります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "吸引は、布が届きにくい繊維の間や狭い隙間の除じんに使えます。",
+      "say": "アは「繊維の間や狭い隙間のほこりを吸える」です。布が届きにくい隙間に吸引を使えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "捕集できる粒子の大きさはフィルターの性能で変わります。",
+      "say": "エは「一般のフィルターは微細なほこりなどを通すことがある」です。捕まえられる粒の大きさはフィルターの性能で変わります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "吸い取りと拭き取りは、ほこりが付いている場所や状態で使い分けます。",
+      "say": "細かいほこりは付着した場所に合わせ、吸うか拭くかを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,8 +155,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "繊維の間や狭い隙間に入っているほこりを吸引除去できる",
-      "error_span": "繊維の間や狭い隙間に入っているほこりを吸引除去できる",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -171,7 +171,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "除去したごみやほこりの処置が簡便である",
-      "error_span": "除去したごみやほこりの処置が簡便である",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -179,9 +179,31 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "一般の機種では、微細なほこりや細菌がフィルターを通過するものがある",
-      "error_span": "一般の機種では、微細なほこりや細菌がフィルターを通過するものがある",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ほこりの場所と清掃方法",
+      "rows": [
+        [
+          "狭い隙間や繊維の間",
+          "吸引が役立つ"
+        ],
+        [
+          "床に落ちた細かなほこり",
+          "布で取りやすい場合がある"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

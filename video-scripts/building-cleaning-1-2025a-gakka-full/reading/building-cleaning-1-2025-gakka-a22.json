@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はせい。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "接触感染では人や物に触れ、飛沫感染ではせきなどで生じた飛沫を浴び、空気感染では空中を漂う粒子を吸い込むことで伝わります。",
+      "say": "「重要な感染経路に接触、飛沫、空気の3つがある」が正しいです。接触は人や物に触れることで伝わります。飛沫はせきなどのしぶき、空気は空中に漂う小さな粒子を吸うことで伝わります。",
       "transform_codes": [],
       "choice_label": "正"
     },
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[正]",
-      "say": "感染経路は、感染源から人への伝わり方で分けます。",
+      "say": "接触・飛沫・空気の3つは、病原体が人に届く道筋で区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,15 +109,15 @@
       "choice_label": "正",
       "verdict": "correct",
       "judgement_span": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の３つがある。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の３つがある。",
-      "error_span": "誤",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -126,6 +126,28 @@
     {
       "claim": "感染経路別予防策の区分",
       "source": "https://www.mhlw.go.jp/content/000500646.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "感染経路の3つの例",
+      "rows": [
+        [
+          "接触",
+          "人や物に触れる"
+        ],
+        [
+          "飛沫",
+          "せきなどのしぶき"
+        ],
+        [
+          "空気",
+          "空中を漂う小さな粒子"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

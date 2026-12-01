@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。プラスチック類の粉末です。",
+      "say": "正解は、イ。プラスチック類の粉末です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "プラスチック類の粉末は有機質の汚れです。土砂、灰、金属などの鉱物粉は、この分類では無機質として扱います。",
+      "say": "イは「プラスチック類の粉末」です。プラスチックは炭素を骨組みに持つ有機質に分類されます。アの土砂、ウの灰、エの鉱物粉は、この分類では無機質です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "粉末という見た目より、粉末をつくる材料で分類します。",
+      "say": "設問ではプラスチックの粉を有機質、土砂や金属粉などを無機質として分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "verdict": "correct",
       "judgement_span": "プラスチック類の粉末",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -166,6 +166,24 @@
       "error_span": "金属などの鉱物粉",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "汚れの材質による分類",
+      "rows": [
+        [
+          "有機質",
+          "プラスチック類の粉末"
+        ],
+        [
+          "無機質",
+          "土砂・灰・鉱物粉"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はご。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "建築物における衛生的環境の確保に関する法律施行規則では、大掃除は六か月以内ごとに一回、定期かつ統一的に行うと定めています。",
+      "say": "「大掃除は1年に1回」が誤りです。建築物における衛生的環境の確保に関する法律の施行規則では、6か月以内ごとに1回です。建物を衛生的に保つため、定期的にまとめて清掃します。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[誤]",
-      "say": "一年に一回では、六か月以内ごとという間隔を満たしません。",
+      "say": "定期の大掃除は、年1回ではなく6か月以内ごとに1回です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,7 +111,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "「建築物環境衛生管理基準」では、定期清掃（大掃除）を1年に1回、定期に統一的に行う。",
-      "error_span": "1年に1回",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -119,8 +119,8 @@
       "choice_label": "誤",
       "verdict": "correct",
       "judgement_span": "「建築物環境衛生管理基準」では、定期清掃（大掃除）を1年に1回、定期に統一的に行う。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -128,6 +128,24 @@
     {
       "claim": "建築物における衛生的環境の確保に関する法律施行規則では、大掃除は六か月以内ごとに一回、定期かつ統一的に行うと定めています。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=79073000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "定期の大掃除の間隔",
+      "rows": [
+        [
+          "頻度",
+          "6か月以内ごとに1回"
+        ],
+        [
+          "方法",
+          "定期かつ統一的に実施"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

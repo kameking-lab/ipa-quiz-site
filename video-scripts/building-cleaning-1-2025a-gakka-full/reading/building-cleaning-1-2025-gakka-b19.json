@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。計画。次に、準備。次に、点検。次に、評価。次に、改善。次に、再点検。次に、再評価です。",
+      "say": "正解は、ア。計画。次に、準備。次に、点検。次に、評価。次に、改善。次に、再点検。次に、再評価です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "計画と準備の後、点検して評価します。改善策を実施してから再点検と再評価をすると、改善の効果を確認できます。",
+      "say": "アは「計画、準備、点検、評価、改善、再点検、再評価」です。品質インスペクションとは、清掃の仕上がりを確かめる点検です。最初に計画を立てて準備します。評価して改善したら、再点検と再評価で効果を確かめます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "再点検は改善後、準備は計画後です。",
+      "say": "再点検は、改善策を実施してから効果を確認するために行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -144,7 +144,7 @@
       "verdict": "correct",
       "judgement_span": "計画 → 準備 → 点検 → 評価 → 改善 → 再点検 → 再評価",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -177,6 +177,24 @@
       "literal": "→",
       "meaning": "工程の順序",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "品質インスペクション",
+      "rows": [
+        [
+          "前半",
+          "計画 → 準備 → 点検 → 評価"
+        ],
+        [
+          "後半",
+          "改善 → 再点検 → 再評価"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

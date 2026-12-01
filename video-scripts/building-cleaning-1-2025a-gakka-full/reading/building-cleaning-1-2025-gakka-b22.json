@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。主に行動面の対策を対象とする。",
+      "say": "正解は、イ。主に行動面の対策を対象とする。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "危険の原因には、人の行動だけでなく、設備や作業環境も含まれます。行動面の対策を主な対象とするという記述が不適切です。",
+      "say": "イの「主に行動面の対策を対象とする」が不適切です。リスクアセスメントとは、作業で起きうる危険を見つけ、どれほど問題になるかを見積もることです。設備や作業環境も見ます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "数値化する場合は、危害の重篤度と発生可能性を組み合わせてリスクを見積もります。",
+      "say": "エは「リスクを数値化することが多い」です。数値を使う場合、けがなどの重大さと起こりやすさを組み合わせます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "原因を洗い出し、危害の重さと起こりやすさから対策の優先度を決めます。",
+      "say": "リスクを見るときは、行動とともに設備や現場の危険も調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "毎年の安全衛生計画を作成する前に行う",
-      "error_span": "毎年の安全衛生計画を作成する前に行う",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -156,14 +156,14 @@
       "verdict": "correct",
       "judgement_span": "主に行動面の対策を対象とする",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "作業手順に従って実行する",
-      "error_span": "作業手順に従って実行する",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -171,9 +171,30 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "リスクを見積もりし、数値化することが多い",
-      "error_span": "リスクを見積もりし、数値化することが多い",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "作業のリスクを見積もる",
+      "rows": [
+        [
+          "危険の例",
+          "行動・設備・作業環境"
+        ],
+        [
+          "見積もる要素",
+          "重大さ・起こりやすさ"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

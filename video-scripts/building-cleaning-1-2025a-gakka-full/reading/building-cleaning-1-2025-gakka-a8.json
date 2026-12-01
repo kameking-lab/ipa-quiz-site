@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はせい。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "助剤は、界面活性剤による洗浄作用を補います。設問はその機能の一つを挙げています。",
+      "say": "「助剤には界面活性剤の効果を高める働きがある」は正しいです。界面活性剤は汚れを水で取り除きやすくする成分です。助剤は、その洗浄の働きを補います。",
       "transform_codes": [],
       "choice_label": "正"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[正]",
-      "say": "洗剤では、個々の成分が異なる役割を担います。",
+      "say": "洗浄を主に担う成分と、それを助ける成分を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,17 +107,35 @@
       "choice_label": "正",
       "verdict": "correct",
       "judgement_span": "助剤の働きの一つとして、界面活性剤の効果を高める働きがある。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "助剤の働きの一つとして、界面活性剤の効果を高める働きがある。",
-      "error_span": "誤",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "洗剤の成分と働き",
+      "rows": [
+        [
+          "界面活性剤",
+          "汚れを水で落としやすくする"
+        ],
+        [
+          "助剤",
+          "洗浄作用を補う"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

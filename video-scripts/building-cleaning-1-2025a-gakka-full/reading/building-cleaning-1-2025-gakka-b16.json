@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。医学的根拠を伴わない清掃です。",
+      "say": "正解は、エ。医学的根拠を伴わない清掃です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "病院の清掃は、感染を広げない方法を根拠に基づいて選び、患者の療養と安全に配慮します。医学的根拠を伴わない清掃が原則、という記述が不適切です。",
+      "say": "エの「医学的根拠を伴わない清掃」が不適切です。病院では、感染を広げない方法を根拠に基づいて選びます。アの静かさ、イの患者優先、ウのほこりを立てないことも大切です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "清掃の質には、衛生だけでなく患者への配慮も含まれます。",
+      "say": "病院の清掃は、静かさや患者への配慮に加え、感染対策の根拠に従います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -141,7 +141,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "静粛な清掃",
-      "error_span": "静粛な清掃",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -149,7 +149,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "患者優先",
-      "error_span": "患者優先",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -157,7 +157,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "ほこりを立てない清掃",
-      "error_span": "ほこりを立てない清掃",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -166,8 +166,26 @@
       "verdict": "correct",
       "judgement_span": "医学的根拠を伴わない清掃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "病院清掃の原則",
+      "rows": [
+        [
+          "患者への配慮",
+          "静かに作業し患者を優先"
+        ],
+        [
+          "感染対策",
+          "ほこりを立てず医学的根拠に従う"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

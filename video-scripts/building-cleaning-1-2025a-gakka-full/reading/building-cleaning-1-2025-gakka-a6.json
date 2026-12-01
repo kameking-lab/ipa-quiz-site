@@ -82,7 +82,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はせい。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "軟質繊維板や岩綿を使ったロックウール吸音板は、吸音を考慮した天井仕上げに用いられます。",
+      "say": "「軟質繊維板とロックウール吸音板は天井材に使う」が正しいです。吸音は、音を吸収して反射を抑えることです。ロックウールは岩を原料にした繊維で、音を吸う天井板などに使われます。",
       "transform_codes": [],
       "choice_label": "正"
     },
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[正]",
-      "say": "天井仕上げ材の選定では、音を吸収する性能も考慮します。",
+      "say": "音を吸収する天井の仕上げ材には、軟質繊維板や岩綿の板があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,17 +110,35 @@
       "choice_label": "正",
       "verdict": "correct",
       "judgement_span": "天井仕上げ材料としては、軟質繊維板やロックウール（岩綿）吸音板がある。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "天井仕上げ材料としては、軟質繊維板やロックウール（岩綿）吸音板がある。",
-      "error_span": "誤",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "吸音に使う天井材",
+      "rows": [
+        [
+          "軟質繊維板",
+          "やわらかい繊維の板"
+        ],
+        [
+          "ロックウール吸音板",
+          "岩綿を用いる板"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

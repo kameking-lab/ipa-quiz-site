@@ -84,7 +84,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はせい。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "対象の数に、一単位の作業にかかる標準時間を掛けると、一回分の時間になります。それに、一日または月間の作業回数を掛けます。",
+      "say": "「対象の数、標準作業時間、作業回数を掛ける」は正しいです。条件は、対象の数、対象1つの時間、1日または1か月の回数です。まず対象の数に1つ当たりの時間を掛けます。最後に期間中の回数を掛けます。",
       "transform_codes": [],
       "choice_label": "正"
     },
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[正]",
-      "say": "作業回数の期間をそろえると、日単位や月単位の時間が求められます。",
+      "say": "1回分の時間を出し、求めたい期間の作業回数を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,15 +112,15 @@
       "choice_label": "正",
       "verdict": "correct",
       "judgement_span": "単位作業時間は、作業量要因数×標準作業時間×1日(月間)作業回数で求めることができる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "単位作業時間は、作業量要因数×標準作業時間×1日(月間)作業回数で求めることができる。",
-      "error_span": "誤",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "乗算",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "単位作業時間の求め方",
+      "rows": [
+        [
+          "1回分",
+          "対象の数 × 対象1つの標準時間"
+        ],
+        [
+          "期間の合計",
+          "1回分の時間 × 作業回数"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "対象1つ当たりの標準時間",
+        "1日または1か月の回数"
+      ]
     }
   ]
 }

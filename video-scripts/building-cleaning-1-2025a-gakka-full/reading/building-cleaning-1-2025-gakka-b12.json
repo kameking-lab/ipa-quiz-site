@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。綿、合成繊維を使用しもっとも丈夫で耐久力がある。",
+      "say": "正解は、エ。綿、合成繊維を使用しもっとも丈夫で耐久力がある。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "帆布糸は綿や合成繊維を用い、丈夫で耐久力がある種類です。",
+      "say": "エは「綿や合成繊維を使い、丈夫で耐久力がある」です。房糸はモップの先にたれる糸です。その中で帆布糸は丈夫な種類です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "細いポリエステルやポリアミドで微細な汚れを取る説明は、マイクロファイバーの特徴です。",
+      "say": "ウは「ポリエステルなどで微細な汚れを除く」です。細い繊維を使うマイクロファイバーの特徴です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "モップの房糸は、繊維の細かさや耐久性を見て選びます。",
+      "say": "モップの帆布糸は耐久性、マイクロファイバーは細かな汚れを取る性質が特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリエステルとポリアミドを使用し、微細な汚れも除去できる",
       "error_span": "ポリエステルとポリアミドを使用し、微細な汚れも除去できる",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -172,8 +172,29 @@
       "verdict": "correct",
       "judgement_span": "綿・合成繊維を使用しもっとも丈夫で耐久力がある",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "モップの房糸",
+      "rows": [
+        [
+          "帆布糸",
+          "綿・合成繊維を用い丈夫"
+        ],
+        [
+          "マイクロファイバー",
+          "細い繊維で細かな汚れを取る"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
