@@ -1,0 +1,204 @@
+{
+  "question_id": "yobi-tanto-2026-annual-criminal-procedure-q16-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466959.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001467796.pdf",
+    "law_reference_date": "2026-07-19"
+  },
+  "original": {
+    "prompt": "次の【事例】における【Ｖの証人尋問】中の①から⑤までの下線部分にそれぞれ対応する後記アからオまでの【記述】のうち、正しいものには１を、誤っているものには２を選びなさい。",
+    "conditions": [
+      "【事例・Ｖの証人尋問】甲は、令和７年９月１９日午後１１時頃、自宅で、妻である被害者Ｖに対し、頭部をガラス製の灰皿で１回殴る暴行を加えてけがを負わせた傷害事件で公判請求された。\n甲は、第１回公判期日において、「公訴事実記載の日時場所においてＶと一緒にいたことは間違いない。もっとも、Ｖに暴行を加えてけがを負わせたことはなく、Ｖが自分で転んでけがを負ったものである。」旨を述べて犯行を否認した。\n甲の弁護人は、同期日において、被告人は無罪である旨を主張するとともに、検察官請求証拠として開示を受けていた(a)灰皿及び(b)Ｖの検察官に対する供述調書について、(a)は異議あり、(b)は不同意の意見を述べたが、甲が公訴事実記載の日時場所においてＶと一緒にいた事実については争わない旨を述べた。\n検察官は、第２回公判期日において、立証趣旨を「本件被害状況等」として、Ｖの証人尋問を請求し、裁判所の証拠調べをする決定を経て、次のとおりＶの証人尋問を行った。\nなお、同証人尋問の段階では、前記(a)及び(b)の証拠調べをする決定及び証拠調べはなされていない。\n【Ｖの証人尋問】\n検察官　①あなたは、被告人甲の妻ですね。\nＶ　はい。\n検察官　②あなたは、令和７年９月１９日午後１１時頃、自宅で、甲と一緒にいましたね。\nＶ　はい。\n検察官　自宅で、何が起こりましたか。\nＶ　甲と口論になりました。\n検察官　③そのとき、甲は、どのようにあなたを殴ってきたのですか。\nＶ　甲は、ソファーに座っていた私の正面に立って、私の頭のてっぺん辺りを、テーブルに置いてあった灰皿で１回殴ってきました。\n検察官　その灰皿は、どういった特徴のものでしたか。\nＶ　ガラス製の四角い形をした灰皿で、事件後に刑事さんに提出しました。\n検察官　④同一性を確認するために、弁護人に開示済みの灰皿を示します。\nこれは、あなたが証言した灰皿と同じものですか。\nＶ　はい。私が証言した灰皿です。\n検察官　甲から灰皿で１回殴られた後、どうなりましたか。\nＶ　どうだったかな。\n検察官　捜査段階で、その点について、検察官に話をしたことはありませんか。\nＶ　したと思います。ただ、そのとき検察官にどのような話をしたか思い出せません。\n検察官　⑤証人が思い出せないようなので、記憶喚起のために、弁護人に開示済みのＶの検察官に対する供述調書の供述部分を示します。\n（以下省略）",
+      "【記述】ウ．下線部③の尋問は、Ｖがいまだ供述していない殴打の事実を前提としているので、許されない誘導尋問である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "この証人尋問の記述が正しいなら1番、誤っているなら2番。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16の3。証人尋問と証拠の提示。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の事例における、ブイの証人尋問、中の1番から5番までの下線部分にそれぞれ対応する後記アからオまでの記述のうち、正しいものには1を、誤っているものには2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "甲は妻である被害者ブイへの傷害事件で公判請求され、暴行は加えていないと主張した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "口論になったと証言したブイに対し、検察官は主尋問の尋問3番で、甲がどのように殴ったのか質問した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ウ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "尋問3番の尋問は、ブイがいまだ供述していない殴打の事実を前提としているので、許されない誘導尋問である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この証人尋問の記述が正しいなら1番、誤っているなら2番。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "正しい。3番は、ブイが口論になったとしか述べていない段階で、甲がブイを殴ったという争いのある核心的事実を前提として尋ねており、尋問者の望む答えを暗示する誘導尋問に当たります。主尋問における誘導尋問は原則として禁止され、刑事訴訟規則199条の3第3項、例外事由にも当たらないので許されない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "主尋問の例外と、物や供述を証人に示す手続は別々に判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "③",
+      "meaning": "原文の項目番号または記号",
+      "reading": "3番"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字の記号または略語",
+      "reading": "ブイ"
+    }
+  ]
+}

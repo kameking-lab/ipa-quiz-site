@@ -1,0 +1,533 @@
+{
+  "question_id": "yobi-tanto-2026-annual-criminal-procedure-q16-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466959.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001467796.pdf",
+    "law_reference_date": "2026-07-19"
+  },
+  "original": {
+    "prompt": "次の【事例】における【Ｖの証人尋問】中の①から⑤までの下線部分にそれぞれ対応する後記アからオまでの【記述】のうち、正しいものには１を、誤っているものには２を選びなさい。",
+    "conditions": [
+      "【事例】甲は、令和７年９月１９日午後１１時頃、自宅で、妻である被害者Ｖに対し、頭部をガラス製の灰皿で１回殴る暴行を加えてけがを負わせた傷害事件で公判請求された。\n甲は、第１回公判期日において、「公訴事実記載の日時場所においてＶと一緒にいたことは間違いない。もっとも、Ｖに暴行を加えてけがを負わせたことはなく、Ｖが自分で転んでけがを負ったものである。」旨を述べて犯行を否認した。\n甲の弁護人は、同期日において、被告人は無罪である旨を主張するとともに、検察官請求証拠として開示を受けていた(a)灰皿及び(b)Ｖの検察官に対する供述調書について、(a)は異議あり、(b)は不同意の意見を述べたが、甲が公訴事実記載の日時場所においてＶと一緒にいた事実については争わない旨を述べた。\n検察官は、第２回公判期日において、立証趣旨を「本件被害状況等」として、Ｖの証人尋問を請求し、裁判所の証拠調べをする決定を経て、次のとおりＶの証人尋問を行った。\nなお、同証人尋問の段階では、前記(a)及び(b)の証拠調べをする決定及び証拠調べはなされていない。\n【Ｖの証人尋問】\n検察官　①あなたは、被告人甲の妻ですね。\nＶ　はい。\n検察官　②あなたは、令和７年９月１９日午後１１時頃、自宅で、甲と一緒にいましたね。\nＶ　はい。\n検察官　自宅で、何が起こりましたか。\nＶ　甲と口論になりました。\n検察官　③そのとき、甲は、どのようにあなたを殴ってきたのですか。\nＶ　甲は、ソファーに座っていた私の正面に立って、私の頭のてっぺん辺りを、テーブルに置いてあった灰皿で１回殴ってきました。\n検察官　その灰皿は、どういった特徴のものでしたか。\nＶ　ガラス製の四角い形をした灰皿で、事件後に刑事さんに提出しました。\n検察官　④同一性を確認するために、弁護人に開示済みの灰皿を示します。\nこれは、あなたが証言した灰皿と同じものですか。\nＶ　はい。私が証言した灰皿です。\n検察官　甲から灰皿で１回殴られた後、どうなりましたか。\nＶ　どうだったかな。\n検察官　捜査段階で、その点について、検察官に話をしたことはありませんか。\nＶ　したと思います。ただ、そのとき検察官にどのような話をしたか思い出せません。\n検察官　⑤証人が思い出せないようなので、記憶喚起のために、弁護人に開示済みのＶの検察官に対する供述調書の供述部分を示します。\n（以下省略）",
+      "【記述】\nア．下線部①の尋問は、主尋問における誘導尋問であるが、証人の身分等で実質的な尋問に入るに先立って明らかにする必要のある準備的な事項に関するものであるので許される。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "この証人尋問の記述が正しいなら1番、誤っているなら2番。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16の1。証人尋問と証拠の提示。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の、事例、における、ブイの証人尋問、中の1番から5番までの下線部分にそれぞれ対応する後記アからオまでの、記述のうち、正しいものには1を、誤っているものには2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "事例、甲は、令和7年9月19日午後11時頃、自宅で、妻である被害者ブイに対し、頭部をガラス製の灰皿で1回殴る暴行を加えてけがを負わせた傷害事件で公判請求された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "甲は、第1回公判期日において、公訴事実記載の日時場所においてブイと一緒にいたことは間違いない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "もっとも、ブイに暴行を加えてけがを負わせたことはなく、ブイが自分で転んでけがを負ったものである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "旨を述べて犯行を否認した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "甲の弁護人は、同期日において、被告人は無罪である旨を主張するとともに、検察官請求証拠として開示を受けていた項目エー灰皿及び項目ビーブイの検察官に対する供述調書について、項目エーは異議あり、項目ビーは不同意の意見を述べたが、甲が公訴事実記載の日時場所においてブイと一緒にいた事実については争わない旨を述べた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官は、第2回公判期日において、立証趣旨を、本件被害状況等、として、ブイの証人尋問を請求し、裁判所の証拠調べをする決定を経て、次のとおりブイの証人尋問を行った。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、同証人尋問の段階では、前記項目エー及び項目ビーの証拠調べをする決定及び証拠調べはなされていない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイの証人尋問。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官1番あなたは、被告人甲の妻ですね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイはい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官2番あなたは、令和7年9月19日午後11時頃、自宅で、甲と一緒にいましたね。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイはい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官自宅で、何が起こりましたか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイ甲と口論になりました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官3番そのとき、甲は、どのようにあなたを殴ってきたのですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイ甲は、ソファーに座っていた私の正面に立って、私の頭のてっぺん辺りを、テーブルに置いてあった灰皿で1回殴ってきました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-17",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官その灰皿は、どういった特徴のものでしたか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-18",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイガラス製の四角い形をした灰皿で、事件後に刑事さんに提出しました。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-19",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官4番同一性を確認するために、弁護人に開示済みの灰皿を示します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-20",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "これは、あなたが証言した灰皿と同じものですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-21",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイはい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-22",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "私が証言した灰皿です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-23",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官甲から灰皿で1回殴られた後、どうなりましたか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-24",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイどうだったかな。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-25",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官捜査段階で、その点について、検察官に話をしたことはありませんか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-26",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイしたと思います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-27",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただ、そのとき検察官にどのような話をしたか思い出せません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-28",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検察官5番証人が思い出せないようなので、記憶喚起のために、弁護人に開示済みのブイの検察官に対する供述調書の供述部分を示します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-29",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "、以下省略。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-30",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ア。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-31",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "尋問1番の尋問は、主尋問における誘導尋問であるが、証人の身分等で実質的な尋問に入るに先立って明らかにする必要のある準備的な事項に関するものであるので許される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この証人尋問の記述が正しいなら1番、誤っているなら2番。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "正しい。主尋問では原則として誘導尋問は許されないが、証人の身分、経歴、交友関係等で、実質的な尋問に入るに先立って明らかにする必要のある準備的な事項に関するときは例外的に許される、刑事訴訟規則199条の3第3項ただし書1号。被告人の妻であるかという身分の確認はこれに当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "主尋問の例外と、物や供述を証人に示す手続は別々に判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "原文の項目番号または記号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "原文の項目番号または記号",
+      "reading": "5番"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字の記号または略語",
+      "reading": "ブイ"
+    }
+  ]
+}
