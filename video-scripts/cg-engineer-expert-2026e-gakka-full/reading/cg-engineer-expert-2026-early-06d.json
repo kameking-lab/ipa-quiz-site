@@ -1,0 +1,276 @@
+{
+  "question_id": "cg-engineer-expert-2026-early-06d",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2026/a/exp_cg_26a.pdf#page=22",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2026/a/an03-exp_cg_26a.pdf",
+    "attribution": "出典：公益財団法人画像情報教育振興協会（CG-ARTS）2026年前期 CGエンジニア検定 エキスパート。"
+  },
+  "original": {
+    "prompt": "Zバッファ法では，可視面の奥行値をZバッファに格納することで隠面消去を行う．直方体，円錐，球，および円柱の4つの物体をZバッファ法を用いて隠面消去した結果，図４の画像が得られた．隠面消去後のZバッファを，値が大きいほど明るく表示したとき，適切なものはどれか．",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アの深度画像"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの深度画像"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ウの深度画像"
+      },
+      {
+        "label_official": "エ",
+        "text": "エの深度画像"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_label": "第6問d"
+  },
+  "ask": {
+    "text": "適切ものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ゼットバッファの可視化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ゼットバッファ法では、可視面の奥行値をゼットバッファに格納することで隠面消去を行う。直方体、円錐、球、および円柱の4つの物体をゼットバッファ法を用いて隠面消去した結果、図4の画像が得られた。隠面消去後のゼットバッファを、値が大きいほど明るく表示したとき、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "元のシーンでは平たい台の手前に円錐、その後ろの左に球、さらに後ろに円柱があります。候補では台とそれぞれの物体の明るさの分布が違います。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。手前の床と円錐が明るく、奥の円柱と床が暗い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。手前の床は灰色で、球と円柱に光源由来のような明るい縁がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。手前の床は灰色で、球と円錐は中央が暗く縁が明るい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。手前の床と円錐が暗く、奥へ向かって床と円柱が明るくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切ものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。手前の床と円錐が暗く、奥へ向かって床と円柱が明るくなるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "カメラに近い床と円錐が暗く、奥の円柱や床に向かうほど明るく、深度の大小に対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。近い円錐が明るく、奥の円柱が暗いので、深度が大きいほど明るい条件と逆です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。球の縁の明るさが照明のように変化し、手前から奥への距離を一貫して表していません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。円柱の近い面と奥へ行く床の明るさが、深度だけから決まる図と異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "カメラに近い床と円錐が暗く、奥の円柱や床に向かうほど明るく、深度の大小に対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの深度画像",
+      "error_span": "アの深度画像",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの深度画像",
+      "error_span": "イの深度画像",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ウの深度画像",
+      "error_span": "ウの深度画像",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "エの深度画像",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Z",
+      "meaning": "文字のラベル",
+      "reading": "ゼット"
+    },
+    {
+      "literal": ",",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
