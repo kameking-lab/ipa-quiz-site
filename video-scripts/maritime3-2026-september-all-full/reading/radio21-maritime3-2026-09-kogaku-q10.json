@@ -1,0 +1,306 @@
+{
+  "question_id": "radio21-maritime3-2026-09-kogaku-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime3/2026-09/kaijyo-tu-3-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime3/2026-09/kaijyo-tu-3-kogaku-kaito.pdf",
+    "question_data_path": "data/questions/maritime3/two-sittings.json"
+  },
+  "original": {
+    "prompt": "次の記述は、給電線と送信アンテナのインピーダンスの整合について述べたものである。空欄に入れるべき字句の正しい組合せを番号から選べ。ただし、給電線は無損失とし、送信機と給電線は整合しているものとする。",
+    "conditions": [
+      "(1) 整合しているとき、給電線上に［A］。",
+      "(2) 整合しているとき、電圧定在波比（VSWR）の値は［B］である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "定在波が生じる　0"
+      },
+      {
+        "label_official": "2",
+        "text": "定在波が生じる　1"
+      },
+      {
+        "label_official": "3",
+        "text": "定在波は生じない　0"
+      },
+      {
+        "label_official": "4",
+        "text": "定在波は生じない　1"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "給電線と送信アンテナが整合するときの正しい組合せはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。給電線とアンテナの整合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、給電線と送信アンテナのインピーダンスの整合について述べたものである。空欄に入れるべき字句の正しい組合せを番号から選べ。ただし、給電線は無損失とし、送信機と給電線は整合しているものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1番。整合しているとき、給電線上に空欄エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "2番。整合しているとき、電圧定在波比、ブイエスダブリューアール、の値は空欄ビーである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、定在波が生じる。空欄ビー、0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、定在波が生じる。空欄ビー、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、定在波は生じない。空欄ビー、0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、定在波は生じない。空欄ビー、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給電線と送信アンテナが整合するときの正しい組合せはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、4番。空欄エー、定在波は生じない。空欄ビー、1です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "整合時は反射係数が0で定在波は生じない。ブイエスダブリューアールイコールかっこ、1プラス、大文字のガンマ、かっこ閉じ割るかっこ、1マイナス、大文字のガンマ、かっこ閉じに、大文字のガンマ、イコール0を代入すると1となる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、整合時には反射波がないため定在波は生じず、またブイエスダブリューアールの最小値は0ではなく1である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ブイエスダブリューアールイコール1は正しいが、整合時には反射波がないため定在波が生じるというエーが誤りである。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーは正しいが、ブイエスダブリューアールイコールブイエムエーエックス割るブイエムアイエヌであり、整合時にはブイエムエーエックスイコールブイエムアイエヌなので値は1であって0ではない。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "整合して反射がなくなると、給電線に定在波が生じず、電圧定在波比は1になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "定在波が生じる　0",
+      "error_span": "定在波が生じる　0",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "定在波が生じる　1",
+      "error_span": "定在波が生じる　1",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "定在波は生じない　0",
+      "error_span": "定在波は生じない　0",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "定在波は生じない　1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "記述のラベル",
+      "reading": "1番。"
+    },
+    {
+      "literal": "(1プラス|大文字のガンマ|)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1プラス|大文字のガンマ|、かっこ閉じ"
+    },
+    {
+      "literal": "(1マイナス|大文字のガンマ|)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1マイナス|大文字のガンマ|、かっこ閉じ"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "記述のラベル",
+      "reading": "2番。"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・表記の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "VSWR",
+      "meaning": "英字・変数",
+      "reading": "ブイエスダブリューアール"
+    },
+    {
+      "literal": "Vmax",
+      "meaning": "英字・変数",
+      "reading": "ブイエムエーエックス"
+    },
+    {
+      "literal": "Vmin",
+      "meaning": "英字・変数",
+      "reading": "ブイエムアイエヌ"
+    },
+    {
+      "literal": "Γ",
+      "meaning": "式の記号",
+      "reading": "大文字のガンマ"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "［A］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "［B］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ビー"
+    }
+  ]
+}
