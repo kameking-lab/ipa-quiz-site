@@ -1,0 +1,313 @@
+{
+  "question_id": "civil2-2026-early-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608d_mondai.pdf#page=4",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図の単純梁に等分布荷重 w が作用した場合の曲げモーメント図として，適当なものはどれか。ただし，梁の自重は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図⑴：左端で正、右端で負の直線状の曲げモーメント図"
+      },
+      {
+        "label_official": "2",
+        "text": "図⑵：両端で負、中央で正の折れ線状の曲げモーメント図"
+      },
+      {
+        "label_official": "3",
+        "text": "図⑶：両端で零、中央が正で一定区間をもつ折れ線状の図"
+      },
+      {
+        "label_official": "4",
+        "text": "図⑷：両端で零、中央が正の放物線状の曲げモーメント図"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "問題の図の単純梁に等分布荷重、wが作用した場合の曲げモーメント図として、適当なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。構造力学と曲げモーメント図。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図の単純梁に等分布荷重、wが作用した場合の曲げモーメント図として、適当なものはどれか。ただし、梁の自重は考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "単純梁の左端は支点エー、右端は支点ビーです。梁の全長に、同じ強さの下向きの荷重ダブリューがかかっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、左端が正、右端が負の直線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、両端が負、中央が正の折れ線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、両端がゼロ、中央に正で一定の区間がある折れ線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、両端がゼロで中央が正の放物線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の図の単純梁に等分布荷重、wが作用した場合の曲げモーメント図として、適当なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。両端がゼロで中央が正の放物線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "梁は、支点に載せて上からの力を受ける部材です。曲げモーメントは、部材を曲げようとする力の効果です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、両端がゼロで中央が正の放物線という内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "等分布荷重では、せん断力図が直線で変わり、それを積分した曲げモーメント図は放物線になります。両端で0、中央で最大の正値となる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、左端が正、右端が負の直線という内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "単純梁の支点は回転を拘束しないので、端部の曲げモーメントは0になります。端部に値をもつ直線状の図は、端部にモーメントが作用する場合などの形です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、両端が負、中央が正の折れ線という内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "両端で負の曲げモーメントが生じるのは、固定端や連続梁の中間支点のように回転が拘束される場合です。単純梁ではこの形にならない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、両端がゼロ、中央に正で一定の区間がある折れ線という内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "一定区間で値が一定の台形状の折れ線図は、対称な2点の集中荷重が作用する場合の形です。等分布荷重では、せん断力が位置に比例して変わるため曲線になります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-20",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "等分布荷重wが全長に作用する単純梁では、両端の支点で曲げモーメントが0になり、中央で最大、wLの二乗または8、となる二次曲線、放物線、の図になります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図⑴：左端で正、右端で負の直線状の曲げモーメント図",
+      "error_span": "図⑴：左端で正、右端で負の直線状の曲げモーメント図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図⑵：両端で負、中央で正の折れ線状の曲げモーメント図",
+      "error_span": "図⑵：両端で負、中央で正の折れ線状の曲げモーメント図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図⑶：両端で零、中央が正で一定区間をもつ折れ線状の図",
+      "error_span": "図⑶：両端で零、中央が正で一定区間をもつ折れ線状の図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18",
+        "reason-19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図⑷：両端で零、中央が正の放物線状の曲げモーメント図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "併記",
+      "reading": "または"
+    },
+    {
+      "literal": "²",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "の二乗"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "単純梁の左端は支点エー、右端は支点ビーです。梁の全長に、同じ強さの下向きの荷重ダブリューがかかっています",
+      "imageUrls": [
+        "/questions/civil2/2026-early/q3-official-figure.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/civil2/2026-early/q3-official-figure.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "steps",
+      "title": "構造力学と曲げモーメント図",
+      "rows": [
+        [
+          "両端",
+          "曲げモーメント 0"
+        ],
+        [
+          "中央",
+          "正の最大値 wL²/8"
+        ],
+        [
+          "全体",
+          "放物線"
+        ]
+      ],
+      "caption": "解答の着目点"
+    }
+  ]
+}
