@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。糸引き納豆は蒸した大豆に納豆菌を作用させ発酵させたものである。",
+      "say": "正解は2番。蒸した大豆を納豆菌で発酵させると、糸引き納豆ができます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "糸引き納豆は蒸した大豆を納豆菌で発酵させて作る。",
+      "say": "2番は、蒸した大豆に納豆菌を作用させる方法です。発酵で生じた粘りのある成分が、混ぜると糸を引きます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。米みそは大豆に米こうじを加えて仕込む。",
+      "say": "1番は、米みそを麦こうじで作るとしています。米みそには米こうじを使います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。絹ごし豆腐は豆乳全体を凝固させるため、なめらかに仕上がる。",
+      "say": "3番は、絹でしぼると絹ごし豆腐になるとしています。絹ごしは豆乳を型の中で固め、なめらかさが絹にたとえられます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一般的なしょうゆは大豆と小麦からこうじを作り、食塩水を加えて発酵、熟成させる。",
+      "say": "4番は、しょうゆを酢酸菌で仕込むとしています。しょうゆでは大豆と小麦などを原料に、こうじ菌を使ってこうじを作ります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大豆の加工品は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "大豆が同じでも、使う微生物や、しぼるか固めるかで加工品が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "米味噌は大豆を原料に、発酵には小麦で作った麦麹を使用してつくる。",
       "error_span": "米味噌は大豆を原料に、発酵には小麦で作った麦麹を使用してつくる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "糸引き納豆は蒸した大豆に納豆菌を作用させ発酵させたものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大豆の加工品と作り方",
+      "rows": [
+        [
+          "糸引き納豆",
+          "蒸した大豆を納豆菌で発酵"
+        ],
+        [
+          "米みそ",
+          "大豆に米こうじを使う"
+        ],
+        [
+          "絹ごし豆腐",
+          "豆乳を型の中で凝固"
+        ]
+      ],
+      "caption": "何を加えるか、どう固めるかを比べる"
     }
   ]
 }

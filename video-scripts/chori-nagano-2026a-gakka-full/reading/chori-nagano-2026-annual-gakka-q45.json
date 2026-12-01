@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。米のビタミンビー1は、洗米で50から80パーセント流出する。",
+      "say": "正解は4番。設問では、米のビタミンビーワンが洗米で50から80パーセント流出する説明です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "米の水溶性ビタミンビー1は洗米で流出しやすい。損失量は精白の程度や洗い方で変わる。",
+      "say": "4番は、洗米でビタミンビーワンが流れ出るとしています。ビタミンビーワンは水に溶けやすく、流出の程度は米や洗い方でも変わります。",
       "transform_codes": [
         "formula",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。卵などに砂糖を加えると熱凝固が遅くなり、仕上がりが軟らかくなる場合があります。",
+      "say": "2番は、砂糖を加えるとたんぱく質が固まりやすいとしています。卵液などへの砂糖の添加は、一般に熱による凝固を遅らせます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビタミンシーなどの水溶性ビタミンは、ゆで汁などに溶出して失われることがあります。",
+      "say": "3番は、脂溶性ビタミンのほうが損失が多いとしています。水溶性ビタミンは、洗い水やゆで汁に流出する場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水を含んだでんぷんを加熱して粘りが出る変化は糊化です。",
+      "say": "水と加熱したでん粉は糊化します。冷えたり時間がたったりして状態が戻る方向の変化は老化です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "judgement_span": "でんぷんを水とともに加熱調理した際の変化は老化である。",
       "error_span": "でんぷんを水とともに加熱調理した際の変化は老化である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "米のビタミンB1は、洗米で50～80％流出する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -242,6 +242,28 @@
       "literal": "C",
       "meaning": "英字の略語またはラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理で起きる成分の変化",
+      "rows": [
+        [
+          "洗米",
+          "ビタミンB₁などが流出"
+        ],
+        [
+          "でん粉を水と加熱",
+          "糊化"
+        ],
+        [
+          "卵液に砂糖",
+          "熱凝固が遅くなる"
+        ]
+      ],
+      "caption": "操作と対象になる成分を確認する"
     }
   ]
 }

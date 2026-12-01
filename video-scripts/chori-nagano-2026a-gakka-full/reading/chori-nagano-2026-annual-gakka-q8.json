@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。介護保険から給付を受けるためには、市区町村の窓口へ要介護認定の申請を行い、要介護状態の判定は市区町村に設置される介護認定審査会において要介護認定を受けなければならない。",
+      "say": "正解は4番。介護を必要とする状態の認定は、市区町村に申請します。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "認定は市区町村に申請する。",
+      "say": "4番は、市区町村への申請と介護認定審査会の判定です。調査と主治医の意見書をもとに審査会が判定し、市区町村が認定します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高齢者では慢性疾患の有病率が高く、急性疾患でも自覚症状がはっきりしないことがあります。",
+      "say": "1番は、高齢者では急性疾患の有病率が特に高いとしています。長く治療を続ける慢性疾患も、高齢者保健で重要です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。平成12年に施行されたのは介護保険法です。",
+      "say": "2番は、平成12年に始まった介護サービスの仕組みを高齢者医療確保法としています。介護保険の制度が始まった根拠は介護保険法です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。医療保険者による特定健診や特定保健指導の根拠は高齢者の医療の確保に関する法律です。",
+      "say": "3番は、特定健診と保健指導を介護保険法の義務としています。医療保険者が実施する特定健診などの根拠は高齢者医療確保法です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "介護認定審査会の審査、判定に基づき市区町村が要介護認定を行う。",
+      "say": "特定健診は医療保険者です。介護給付の認定は市区町村の手続です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "高齢者介護対策の充実を図るため、平成12年には高齢者医療確保法が施行され、安定的に適切な介護サービス実施の基盤整備が行われてきた。",
       "error_span": "高齢者介護対策の充実を図るため、平成12年には高齢者医療確保法が施行され、安定的に適切な介護サービス実施の基盤整備が行われてきた。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "介護保険から給付を受けるためには、市区町村の窓口へ要介護認定の申請を行い、要介護状態の判定は市区町村に設置される介護認定審査会において要介護認定を受けなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -241,6 +241,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "介護保険の認定の流れ",
+      "rows": [
+        [
+          "申請",
+          "市区町村へ"
+        ],
+        [
+          "資料",
+          "認定調査と主治医の意見書"
+        ],
+        [
+          "審査",
+          "介護認定審査会"
+        ]
+      ],
+      "caption": "審査会の判定に基づいて市区町村が認定する"
     }
   ]
 }

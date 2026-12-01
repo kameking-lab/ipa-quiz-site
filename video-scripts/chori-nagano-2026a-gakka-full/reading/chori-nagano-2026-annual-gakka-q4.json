@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。環境基本法によると、公害とは、事業活動そのほか人の活動に伴って、相当範囲にわたり大気汚染、水質汚濁、土壌の汚染、騒音、振動、地盤沈下、悪臭、典型7公害、によって人の健康、生活環境に被害を生ずることをいうです。",
+      "say": "正解は4番。環境基本法の公害の定義が正しい説明です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "環境基本法は人の活動に伴う典型7公害による健康や生活環境の被害を、公害と定義する。",
+      "say": "4番は、大気、水、土壌の汚染、騒音、振動、地盤沈下、悪臭を挙げています。人の活動に伴って、相当な範囲に健康や生活環境の被害が起きるものです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水の硬度はカルシウムやマグネシウムの量に関係し、硬度の低い水が軟水です。",
+      "say": "1番は、カルシウムやマグネシウムが多い水を軟水としています。これらの成分が多いほど硬度が高くなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。日本では全国の下水道普及率は水道普及率を下回る。",
+      "say": "2番は、上水道より下水道のほうがよく普及しているとしています。日本では、水道のほうが下水道より普及率が高いです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。産業廃棄物の種類は廃棄物処理法と政令により20種類に分類される。",
+      "say": "3番は、産業廃棄物を52種類としています。法令上は、燃えがら、汚泥、廃油などを含む20種類に区分します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "環境基本法の公害の定義には、悪臭などの典型七公害が列挙されています。",
+      "say": "公害の典型は7種類です。産業廃棄物の区分数と混同しないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本は上水道と比較して下水道普及率は高い。",
       "error_span": "日本は上水道と比較して下水道普及率は高い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "環境基本法によると、公害とは、事業活動そのほか人の活動に伴って、相当範囲にわたり大気汚染、水質汚濁、土壌の汚染、騒音、振動、地盤沈下、悪臭（典型7公害）によって人の健康、生活環境に被害を生ずることをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -252,6 +252,24 @@
     {
       "claim": "環境基本法は人の活動に伴う典型7公害による健康や生活環境の被害を、公害と定義する。",
       "source": "https://laws.e-gov.go.jp/law/405AC0000000091"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "環境法令で数えるもの",
+      "rows": [
+        [
+          "典型公害",
+          "7種類"
+        ],
+        [
+          "産業廃棄物",
+          "20種類"
+        ]
+      ],
+      "caption": "何の区分かを区別する"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。食品添加物の安全性は様々な毒性試験により実証されなければならない。",
+      "say": "正解は2番。食品添加物の安全性は、毒性試験などの資料を用いて確認されます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品添加物は使用を認める前に毒性試験などの科学的データを用いて安全性を評価する。",
+      "say": "2番は、さまざまな毒性試験を挙げています。どれほどの量を取ると影響が出るかなどを調べ、安全性を評価します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。指定済み添加物でも、新たな知見などに基づいて安全性が再評価されることがあります。",
+      "say": "1番は、一度指定された添加物は再評価しないとしています。新たな知見などが出れば、安全性をあらためて評価することがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。添加物の種類によって、使用できる食品や使用量などが定められる。",
+      "say": "3番は、安全性が確認されていれば使用に制限がないとしています。添加物によって、使える食品や量などに基準があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。物質名と用途名の併記が必要なのは保存料や甘味料など、定められた用途に限られる。",
+      "say": "4番は、用途と物質名を常に両方表示するとしています。併記する用途が定められていて、すべての添加物が同じ表示方法ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品添加物の安全性は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "安全性の評価、使用の条件、表示のルールは、それぞれ別の段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "食品添加物の安全性は様々な毒性試験により実証されなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "食品添加物の安全性と使用",
+      "rows": [
+        [
+          "評価",
+          "毒性試験などを調べる"
+        ],
+        [
+          "使用",
+          "対象食品や使用量の基準を確認"
+        ],
+        [
+          "表示",
+          "用途名を併記するかを確認"
+        ]
+      ],
+      "caption": "安全性が評価されても使用基準を確認する"
     }
   ]
 }

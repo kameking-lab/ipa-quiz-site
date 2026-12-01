@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。炭素鎖に二重結合のない脂肪酸を不飽和脂肪酸という。",
+      "say": "正解は2番。二重結合がない脂肪酸を不飽和とした説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "炭素間の二重結合がない脂肪酸は飽和脂肪酸です。",
+      "say": "2番は、炭素の鎖の二重結合がないものを不飽和としています。二重結合がないものは飽和、あるものは不飽和です。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エヌマイナス3系とエヌマイナス6系には多価不飽和脂肪酸があり、アルファ、リノレン酸やリノール酸など食事からとる必須脂肪酸を含む。",
+      "say": "1番は、エヌスリー系とエヌシックス系の多価不飽和脂肪酸です。それぞれの系統に、食事から取る必要がある必須脂肪酸が含まれます。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脂質を含む食事は脂溶性ビタミンエー、ディー、イー、ケーの吸収に役立つ。",
+      "say": "4番は、脂質が脂溶性ビタミンの吸収を助けるとしています。ビタミンエー、ディー、イー、ケーは脂に溶けやすい性質です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イーピーエーとディーエイチエーは、魚油などに含まれるエヌマイナス3系の多価不飽和脂肪酸です。",
+      "say": "イーピーエーやディーエイチエーもエヌスリー系です。二重結合の有無が、飽和か不飽和かを分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "炭素鎖に二重結合のない脂肪酸を不飽和脂肪酸という。",
       "error_span": "炭素鎖に二重結合のない脂肪酸を不飽和脂肪酸という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "ＥＰA、DＨAは、ｎ－3系脂肪酸（オメガスリー）である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -276,6 +276,24 @@
       "literal": "-",
       "meaning": "項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "脂肪酸と炭素鎖の二重結合",
+      "rows": [
+        [
+          "飽和脂肪酸",
+          "二重結合なし"
+        ],
+        [
+          "不飽和脂肪酸",
+          "二重結合あり"
+        ]
+      ],
+      "caption": "結合の種類で区別する"
     }
   ]
 }

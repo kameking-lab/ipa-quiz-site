@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは、スペイン。空欄ビーは、ガスパチョです。",
+      "say": "正解は3番。国はスペイン、もう一つの料理はガスパチョです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "スペインではオリーブ油などを用いる料理が多く、パエリアや冷製スープのガスパチョが知られる。",
+      "say": "3番は、スペインとガスパチョです。ガスパチョはトマトや野菜などを用いる冷たいスープで、パエリアとともにスペインの料理です。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ザウアークラウトはドイツなどで食べられる発酵キャベツであり、設問の国の料理には当てはまらない。",
+      "say": "2番は、ドイツとザウアークラウトです。これは発酵させたキャベツの料理で、パエリアの国という手がかりとは合いません。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ラクレットはスイスなどのチーズ料理であり、パエリアやガスパチョはスペインの料理です。",
+      "say": "4番は、スイスとラクレットです。チーズを溶かして食べるラクレットはスイスの料理ですが、設問の米料理と冷たいスープには合いません。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "英国ではビスケットが食べられるが、パエリアはスペインの米料理です。",
+      "say": "パエリアで国を見分けたら、オリーブ油やトマトを用いるガスパチョもその国と結びつけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "judgement_span": "イギリス ― ビスケット",
       "error_span": "イギリス ― ビスケット",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "スペイン ― ガスパチョ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -241,6 +241,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "スペインの代表的な料理",
+      "rows": [
+        [
+          "パエリア",
+          "米を使う料理"
+        ],
+        [
+          "ガスパチョ",
+          "トマトなどの冷たいスープ"
+        ]
+      ],
+      "caption": "材料と料理の形を覚える"
     }
   ]
 }

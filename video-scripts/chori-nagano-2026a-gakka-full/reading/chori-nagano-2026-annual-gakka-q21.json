@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ほとんどの栄養素は大腸から吸収されるです。",
+      "say": "正解は3番。ほとんどの栄養素を吸収するのは小腸です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "消化された栄養素の大部分は小腸で吸収される。大腸は水分などを吸収する。",
+      "say": "3番は、大腸でほとんどの栄養を吸収するとしています。消化した栄養素は主に小腸で吸収し、大腸では残った水分などを吸収します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。口腔では、だ液アミラーゼがでんぷんの分解を始める。",
+      "say": "1番は、だ液アミラーゼが口の中ででん粉を分けるという説明です。かんでいるときから消化が始まります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。胃液に含まれるペプシンは酸性の環境でたんぱく質を分解する。",
+      "say": "2番は、胃のペプシンがたんぱく質を消化する働きです。強い酸性の胃液の中でペプシンが働きます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肝臓はグリコーゲンの貯蔵、代謝や解毒、胆汁の生成などを行う。",
+      "say": "4番は、肝臓の貯蔵、代謝、解毒、胆汁の生成です。胆汁は小腸に送られ、脂質の消化を助けます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消化器官の働きは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "口や胃で消化が始まり、小腸で多くの栄養を吸収するという順で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "口腔では、唾液中のアミラーゼによりでんぷんの加水分解が行われる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "ほとんどの栄養素は大腸から吸収される。",
       "error_span": "ほとんどの栄養素は大腸から吸収される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "消化器官ごとの働き",
+      "rows": [
+        [
+          "口",
+          "唾液アミラーゼででん粉を消化"
+        ],
+        [
+          "胃",
+          "ペプシンでたんぱく質を消化"
+        ],
+        [
+          "小腸",
+          "多くの栄養素を吸収"
+        ],
+        [
+          "大腸",
+          "残った水分などを吸収"
+        ]
+      ],
+      "caption": "消化と吸収を分けて考える"
     }
   ]
 }

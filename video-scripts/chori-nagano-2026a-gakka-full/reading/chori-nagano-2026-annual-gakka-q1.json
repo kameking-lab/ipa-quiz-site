@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいうです。",
+      "say": "正解は4番。介護などが必要な期間を含めた健康寿命の説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "健康寿命は健康上の問題で日常生活が制限されず暮らせる期間をいう。",
+      "say": "4番は、介護などを必要としながら自立している期間としています。健康寿命は、健康上の問題で日常生活が制限されずに暮らせる期間を表します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ウィンスロウは社会の組織的な取り組みによる疾病予防、寿命の延伸、健康の増進を公衆衛生の目的に挙げた。",
+      "say": "1番は、地域社会が組織的に病気を予防するという定義です。ウィンスロウは、寿命を延ばし、体と心の健康を高めることも含めました。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。憲法第25条は生存権と、社会福祉、社会保障及び公衆衛生の向上に努める国の責務を定める。",
+      "say": "2番は、憲法第25条です。健康で文化的な最低限度の生活を送る権利と、公衆衛生などを向上させる国の責務を示します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。公衆衛生活動は住民全体の健康増進や疾病の予防を目的とする。",
+      "say": "3番は、人々の健康の維持増進と病気の予防です。個人への治療に限らず、住民全体に関わる活動です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公衆衛生と健康は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "平均寿命は0歳の平均余命です。健康寿命では生活の制限がない期間を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。",
       "error_span": "健康寿命とは、日常生活に介護等を必要としながら、心身ともに自立した活動的な状態で生活できる期間をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -246,6 +246,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "平均寿命と健康寿命",
+      "rows": [
+        [
+          "平均寿命",
+          "0歳の平均余命"
+        ],
+        [
+          "健康寿命",
+          "健康上の制限なく日常生活を送れる期間"
+        ]
+      ],
+      "caption": "何の期間を数えるかを見分ける"
     }
   ]
 }

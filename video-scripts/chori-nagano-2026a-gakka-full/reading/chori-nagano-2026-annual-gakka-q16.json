@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビタミンの多くは体内合成ができないので、食物などから摂取することが大切である。",
+      "say": "正解は3番。多くのビタミンは食事などから取る必要があります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "多くのビタミンは体内で必要量を作れないため、食事などからとる必要があります。",
+      "say": "3番は、多くのビタミンを体内で合成できないという説明です。少量でも体の働きに必要で、必要な量を食物などから補います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。成人の体の成分で最も多いのは水で、おおむね体重の6割を占める。",
+      "say": "2番は、成人の体は水分よりたんぱく質の割合が多いとしています。一般的な成人では水分が体重の半分以上を占めます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エネルギーを産生する三大栄養素は炭水化物、たんぱく質、脂質です。",
+      "say": "4番は、ビタミンをエネルギー産生栄養素に入れています。エネルギーを生む三大栄養素は、炭水化物、たんぱく質、脂質です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "炭水化物の一般的な換算係数は1グラム当たり約4キロカロリーで、9キロカロリー毎グラムは脂質の値です。",
+      "say": "糖質1グラムのエネルギーは約4キロカロリーで、約9キロカロリーは脂質です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "judgement_span": "炭水化物（糖質）は主要なエネルギー源で、1グラムあたり9キロカロリーである。",
       "error_span": "炭水化物（糖質）は主要なエネルギー源で、1グラムあたり9キロカロリーである。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "ビタミンの多くは体内合成ができないので、食物などから摂取することが大切である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -251,6 +251,28 @@
       "literal": "g",
       "meaning": "単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "エネルギー産生栄養素",
+      "rows": [
+        [
+          "糖質",
+          "約4 kcal/g"
+        ],
+        [
+          "たんぱく質",
+          "約4 kcal/g"
+        ],
+        [
+          "脂質",
+          "約9 kcal/g"
+        ]
+      ],
+      "caption": "ビタミンは体の働きを支える"
     }
   ]
 }

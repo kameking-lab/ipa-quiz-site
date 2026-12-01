@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。こしょう、メントールです。",
+      "say": "正解は3番。こしょうの辛味をメントールとした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "こしょうの主な辛味成分はピペリンで、メントールはハッカの清涼感に関わる。",
+      "say": "3番は、こしょうとメントールです。こしょうの辛味は主にピペリンで、メントールはハッカの清涼感と関わる成分です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。とうがらしの辛味にはカプサイシン類が関わる。",
+      "say": "1番は、とうがらしとカプサイシンです。とうがらしを口にしたときの熱いような刺激を生じます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。わさびのシニグリンが分解されると、辛味成分のアリルイソチオシアネートなどが生じる。",
+      "say": "2番は、わさびとシニグリンです。すりおろすと、シニグリンなどから辛味を持つ成分が生じます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。しょうがの辛味や香りにはジンゲロンやショウガオールなどが関わる。",
+      "say": "4番は、しょうがとジンゲロン、ショウガオールです。加工や加熱などで生じる辛味成分が挙げられています。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "香辛料の成分は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "辛さと清涼感を区別すると、こしょうとメントールの取り違えに気づけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "とうがらし ― カプサイシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "こしょう ― メントール",
       "error_span": "こしょう ― メントール",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "香辛料の辛味に関わる成分",
+      "rows": [
+        [
+          "とうがらし",
+          "カプサイシン"
+        ],
+        [
+          "こしょう",
+          "ピペリン"
+        ],
+        [
+          "わさび",
+          "シニグリンなど"
+        ],
+        [
+          "しょうが",
+          "ジンゲロン、ショウガオールなど"
+        ]
+      ],
+      "caption": "シニグリンは辛味成分のもとになる"
     }
   ]
 }

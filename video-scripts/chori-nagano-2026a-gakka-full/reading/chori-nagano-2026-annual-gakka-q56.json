@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。精進だしは、かつお削りのみで取っただしをいうです。",
+      "say": "正解は4番。精進だしをかつお削りだけで取る、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "精進だしは昆布や干ししいたけなど植物性の食材からとる。かつお節は魚由来です。",
+      "say": "4番は、動物性のかつお削りだけを使うとしています。精進だしには、昆布や干ししいたけなど、植物やきのこの材料を使います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。一番だしは香りやうま味が繊細で、吸い物に適している。",
+      "say": "1番は、一番だしと吸い物です。香りがよく澄んだだしを、だしの味が主になる吸い物に合わせます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。二番だしは調味をする煮物やみそ汁などに向く。",
+      "say": "2番は、二番だしと煮物やみそ汁です。味を調える料理の土台に使います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。煮干しのだしはふたをしないで煮ると、魚のにおいがこもりにくい。",
+      "say": "3番は、煮干しのだしを取るときにふたをしない方法です。煮るときに出るにおいがこもりにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "だし汁の種類は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "だしは材料と料理の用途を分けて覚えます。精進だしでは魚を使いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "一番だしは、吸物に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "二番だしは、煮物、味噌汁に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "精進だしは、かつお削りのみで取っただしをいう。",
       "error_span": "精進だしは、かつお削りのみで取っただしをいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "だしの材料と用途",
+      "rows": [
+        [
+          "1番だし",
+          "吸い物など"
+        ],
+        [
+          "2番だし",
+          "煮物、みそ汁など"
+        ],
+        [
+          "精進だし",
+          "昆布、干ししいたけなど"
+        ]
+      ],
+      "caption": "精進だしではかつおや煮干しを使わない"
     }
   ]
 }

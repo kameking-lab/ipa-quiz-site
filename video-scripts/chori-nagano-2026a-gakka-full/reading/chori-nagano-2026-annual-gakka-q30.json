@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。調理に使用する水は、水道事業者により供給される水でなければならない。",
+      "say": "正解は2番。調理水を水道事業者から供給された水に限定した点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水道水以外でも、飲用に適する水を使い、必要な検査や殺菌などを行うことで使用できます。",
+      "say": "2番は、水道事業者の水だけを使うとしています。必要なのは飲用に適した水で、ほかの水源を使う場合も水質の確認などが求められます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食品の種類や調理状態に応じて適切な温度を維持すると、微生物の増殖などを抑えられる。",
+      "say": "1番は、食品の種類に合った温度で保管することです。温度を管理し、細菌などが増えにくい状態を保ちます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。専用の手洗い設備と石けん、手指を乾かすための用品などを備える。",
+      "say": "3番は、専用の手洗い設備と石けんなどの備品です。手から食品への汚染を防ぐため、適切に洗って乾かせるようにします。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。調理場への関係者以外や動物の立入りを管理し、汚染の持ち込みを防ぎます。",
+      "say": "4番は、調理従事者以外やペットを入れないという説明です。汚れや病原体を持ち込む経路を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理における衛生管理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "水は供給元だけで判断せず、飲用に適した水質かを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "調理に使用する水は、水道事業者により供給される水でなければならない。",
       "error_span": "調理に使用する水は、水道事業者により供給される水でなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,12 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "使用水と調理施設の衛生管理",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
     }
   ]
 }

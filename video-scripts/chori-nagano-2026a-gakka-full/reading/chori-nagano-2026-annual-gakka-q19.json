@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。亜鉛の欠乏症として、皮膚障害、慢性下痢、味覚障害が知られている。",
+      "say": "正解は3番。亜鉛が不足すると、味覚や皮膚などに不調が出ることがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "亜鉛が不足すると味覚障害、皮膚症状や下痢などが現れることがあります。",
+      "say": "3番は、亜鉛の不足による皮膚障害、下痢、味覚障害です。亜鉛は細胞の働きや味を感じるしくみに関わります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。体内に最も多い無機質はカルシウムであり、大部分は骨や歯に存在する。",
+      "say": "1番は、体に最も多い無機質をリンとしています。最も多いのは骨や歯に多く含まれるカルシウムです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。カリウムの摂取は余分なナトリウムの排せつを助け、血圧を管理するうえで役立つ。",
+      "say": "2番は、カリウムの不足が血圧を下げるとしています。カリウムの適切な摂取はナトリウムの排出を助けるので、不足で血圧が下がるとはいえません。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一般に肉や魚のヘム鉄は植物性食品などの非ヘム鉄より吸収されやすい。",
+      "say": "4番は、非ヘム鉄のほうが吸収されやすいとしています。一般に肉などに多いヘム鉄のほうが吸収されやすいです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無機質の働きは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "体内で量が多い無機質と、不足すると目立つ症状が出る無機質は分けて覚えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "亜鉛の欠乏症として、皮膚障害、慢性下痢、味覚障害が知られている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,6 +246,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "無機質ごとの手がかり",
+      "rows": [
+        [
+          "カルシウム",
+          "体内で最も多い無機質"
+        ],
+        [
+          "亜鉛の不足",
+          "味覚障害など"
+        ],
+        [
+          "鉄の吸収",
+          "一般にヘム鉄のほうが良い"
+        ]
+      ],
+      "caption": "量、欠乏症、吸収率は別の指標"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。衛生管理計画のとおり実施されていれば、点検記録や実施記録は残さなくてもよいです。",
+      "say": "正解は4番。計画どおりに実施していても、衛生管理の記録を残します。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "実施した衛生管理や点検の内容は、検証や見直しに使えるよう記録する。",
+      "say": "4番は、点検や実施の記録が不要としています。記録があると、決めた手順が守られたか、問題が起きたときに何があったかを後から確かめられます。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。コーデックス委員会の一般原則にはハサップシステムとその適用の指針が含まれます。",
+      "say": "1番は、コーデックス委員会がガイドラインを採択したという説明です。国際的な食品規格を扱う委員会が、ハサップの導入を勧めました。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食品を取り扱う従業者が50人未満の事業場などは、ハサップの考え方を取り入れた衛生管理の対象に含まれます。",
+      "say": "2番は、食品の取扱い従事者が50人未満の事業所の衛生管理です。対象となる小規模な事業者は、ハサップの考え方を取り入れた衛生管理を行います。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般衛生管理では、清掃や人の衛生など、扱う食品に共通する項目を定める。",
+      "say": "3番は、一般衛生管理を共通事項としています。手洗いや清掃などは、さまざまな食品に共通します。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ハサップの衛生管理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "計画は作って終わりではありません。実施した内容を記録し、後で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "衛生管理計画のとおり実施されていれば、点検記録や実施記録は残さなくてもよい。",
       "error_span": "衛生管理計画のとおり実施されていれば、点検記録や実施記録は残さなくてもよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -250,6 +250,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "衛生管理の計画と記録",
+      "rows": [
+        [
+          "計画",
+          "手洗い、加熱などの手順を定める"
+        ],
+        [
+          "実施",
+          "決めた手順に沿って作業する"
+        ],
+        [
+          "記録",
+          "点検結果を残す"
+        ]
+      ],
+      "caption": "実施内容を後から確認できるようにする"
     }
   ]
 }

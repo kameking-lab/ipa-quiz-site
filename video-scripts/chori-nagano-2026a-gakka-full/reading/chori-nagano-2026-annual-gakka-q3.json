@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。妊娠満22週以後の死産と、生後1ヶ月未満の新生児死亡、これを早期新生児死亡という、を合わせたものを周産期死亡という。",
+      "say": "正解は2番。早期新生児死亡を生後1か月未満とした説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "周産期死亡は妊娠満22週以後の死産と、生後7日未満の早期新生児死亡の合計です。",
+      "say": "2番は、妊娠22週以後の死産に、生後1か月未満の死亡を合わせています。周産期死亡で合わせるのは、生後1週未満の早期新生児死亡です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。平均寿命は0歳時点での平均余命を指します。",
+      "say": "3番は、0歳の平均余命を平均寿命としています。今の死亡の状況をもとに、0歳から何年生きるかを推計します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。国民生活基礎調査は昭和61年に始まり、3年ごとに大規模な調査を行う。",
+      "say": "4番は、国民生活基礎調査の大規模調査を3年ごととしています。毎年の調査と、3年ごとの大規模調査を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "出生、死亡、婚姻、離婚、死産の届出が人口動態統計の資料になります。",
+      "say": "人口動態統計は出生などの届出がもとです。早期新生児死亡では、生後7日未満が境目になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "人口動態統計は、戸籍法に基づく出生届、死亡届、婚姻届、離婚届と死産の届出に関する規定に基づく死産届をもとにしてつくられる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "妊娠満22週以後の死産と、生後1ヶ月未満の新生児死亡（これを早期新生児死亡という）を合わせたものを周産期死亡という。",
       "error_span": "妊娠満22週以後の死産と、生後1ヶ月未満の新生児死亡（これを早期新生児死亡という）を合わせたものを周産期死亡という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "0歳の平均余命を平均寿命という（平均寿命とは0歳の人が今後平均で何年生きられるかを示したもの）。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -226,6 +226,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "周産期死亡に含まれる出来事",
+      "rows": [
+        [
+          "出生前",
+          "妊娠満22週以後の死産"
+        ],
+        [
+          "出生後",
+          "生後7日未満の早期新生児死亡"
+        ]
+      ],
+      "caption": "生後1か月未満は新生児死亡の範囲"
     }
   ]
 }

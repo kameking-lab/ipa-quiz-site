@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。うど、れんこんは、酢水に浸したり、酢を加えて茹でると酸化による褐色を防ぐことができるです。",
+      "say": "正解は3番。うどやれんこんは、酢水で褐変を抑えられます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "うどやれんこんを酢水に浸すか酢を加えてゆでると、酵素による褐変を抑えられる。",
+      "say": "3番は、酢水に浸すか、酢を加えてゆでる方法です。酸性にすると、切り口で茶色を作る反応が進みにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。わらびやぜんまいのあく抜きには、重曹や灰などを使う方法があります。",
+      "say": "1番は、わらびやぜんまいを米のとぎ汁でゆでる方法です。一般にこれらの山菜のあく抜きに使われるのは重曹などです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大根の下ゆでには米のとぎ汁を用いる方法などがあります。",
+      "say": "2番は、大根のあく抜きに重曹や酒を使うとしています。大根の下ゆでには、米のとぎ汁を用いる方法があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ほうれん草の葉緑素は酸に弱く、通常はたっぷりの湯で短時間ゆでる。",
+      "say": "4番は、ほうれん草に酢を加えると緑が鮮やかになるとしています。酸は、緑色のクロロフィルを黄褐色に変えやすくします。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "野菜のあく抜きは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "酢で切り口の褐変は抑えられますが、緑の葉の色を保つ場合には向きません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "大根は、重曹または酒などを加えて茹でると辛味や苦みが除去できる。",
       "error_span": "大根は、重曹または酒などを加えて茹でると辛味や苦みが除去できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "うど、れんこんは、酢水に浸したり、酢を加えて茹でると酸化による褐色を防ぐことができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "野菜の下処理で用いるもの",
+      "rows": [
+        [
+          "うど、れんこん",
+          "酢水で褐変を抑える"
+        ],
+        [
+          "大根",
+          "米のとぎ汁で下ゆで"
+        ],
+        [
+          "ほうれん草",
+          "酢で緑色がくすみやすい"
+        ]
+      ],
+      "caption": "白い切り口の褐変と緑色の変化を区別する"
     }
   ]
 }

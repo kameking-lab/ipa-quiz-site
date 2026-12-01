@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。甘味料、砂糖の代替品として使用されることが多く、全ての甘味料に使用基準が定められていない。",
+      "say": "正解は2番。すべての甘味料に使用基準がない、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "甘味料には使用対象や最大使用量などの基準が設定されているものがあります。",
+      "say": "2番は、砂糖の代わりに使う甘味料には使用基準がないとしています。甘味料によっては、使用できる食品や量の基準があります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。防かび剤は対象となるかんきつ類やバナナなどのかびの発生を抑える。",
+      "say": "1番は、防かび剤をかんきつ類やバナナのかび防止に使う説明です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。着色料は食品に色を付ける目的で用いる。",
+      "say": "3番は、食品に色をつける着色料です。主な用途は見た目の色を整えることです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。保存料は微生物の繁殖を抑制し、食品の劣化を遅らせる。",
+      "say": "4番は、保存料が微生物の増殖を抑える説明です。食品が傷むまでの時間を延ばします。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品添加物の分類は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "用途名でどんな働きかがわかり、使用基準で使える条件がわかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "甘味料 ― 砂糖の代替品として使用されることが多く、全ての甘味料に使用基準が定められていない。",
       "error_span": "甘味料 ― 砂糖の代替品として使用されることが多く、全ての甘味料に使用基準が定められていない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "着色料 ― 食品を着色する目的で使用される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "保存料 ― 食品に付着する微生物の繁殖を抑制して食品の劣化する時間を延ばす。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

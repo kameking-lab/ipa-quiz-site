@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
+      "say": "正解は4番。乳幼児期の主な原因食品を鶏卵、牛乳、大豆とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "乳幼児で多い原因食品には鶏卵、牛乳、小麦が挙げられる。",
+      "say": "4番は、原因食品3つの中に大豆を入れています。乳幼児期の代表的な組合せとして、この設問では鶏卵、牛乳、小麦を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食物アレルギーは、食品に含まれる特定の成分に対する免疫反応によって起こる。",
+      "say": "1番は、アレルゲンとなる食品で反応が起こるという説明です。食品に含まれる成分に免疫が過剰に反応します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。遅延型反応では数時間以上たって症状が現れる場合があります。",
+      "say": "2番は、遅延型で重い症状があまり起きないとしています。発症までの時間による分類で、個々の症状の重さは症例によります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。血圧の低下や意識障害を伴うアナフィラキシーショックは、迅速な対応を要する。",
+      "say": "3番は、血圧低下や意識障害を伴うショックです。アナフィラキシーがこの状態に進むと、生命に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食物アレルギーは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "原因食品の順位は年齢や調査の対象で変わります。症状が急に全身に及ぶ場合の危険性も覚えておきます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "アレルギー症状のうち、食事後数時間から数日後、あるいは数週間後に発症する「遅延型」は、重篤な症状にはあまりならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
       "error_span": "現在の乳幼児期の食物アレルギー3大原因食品は、鶏卵、牛乳、大豆である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -252,6 +252,24 @@
     {
       "claim": "乳幼児で多い原因食品には鶏卵、牛乳、小麦が挙げられる。",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食物アレルギーの設問で見る違い",
+      "rows": [
+        [
+          "乳幼児の代表的な原因食品",
+          "鶏卵、牛乳、小麦"
+        ],
+        [
+          "アナフィラキシーショック",
+          "血圧低下、意識障害など"
+        ]
+      ],
+      "caption": "原因食品と症状の分類を分ける"
     }
   ]
 }

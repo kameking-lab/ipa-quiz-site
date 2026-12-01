@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。牛乳を冷却すると、熱変性により表面に皮膜ができるです。",
+      "say": "正解は3番。牛乳の表面の膜は、冷やすときの熱変性ではなく、主に加熱中にできます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "牛乳の表面に膜ができるのは、主に加熱時の水分蒸発と表面への成分の濃縮による。",
+      "say": "3番は、牛乳を冷却すると熱変性で膜ができるとしています。加熱で表面の水分が蒸発し、たんぱく質や脂肪などが集まって膜ができます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。牛乳に含まれるたんぱく質や脂肪などが臭いの成分の一部を吸着し、臭みを弱める。",
+      "say": "1番は、牛乳で魚やレバーのにおいを弱める説明です。牛乳の成分がにおいのもとを吸着する作用を利用します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。牛乳のカルシウムなどは、条件によって卵たんぱく質の凝固を促す。",
+      "say": "2番は、カルシウムが卵のたんぱく質の凝固を促す説明です。牛乳を加えると、卵の固まり方が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。カゼインは牛乳の主なたんぱく質で、酸を加えると凝集する。",
+      "say": "4番は、カゼインが酸で固まるという説明です。乳の主なたんぱく質のカゼインは、酸を加えると集まって固まります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "牛乳の調理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "牛乳の成分は、加熱で膜を作る場合と、酸で固まる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "牛乳を冷却すると、熱変性により表面に皮膜ができる。",
       "error_span": "牛乳を冷却すると、熱変性により表面に皮膜ができる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "牛乳中のたんぱく質の大部分はカゼインで、カゼインは酸で凝固する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "牛乳の成分と調理の変化",
+      "rows": [
+        [
+          "表面の膜",
+          "加熱と水分の蒸発"
+        ],
+        [
+          "カゼインの凝固",
+          "酸を加える"
+        ],
+        [
+          "臭みの軽減",
+          "牛乳の成分がにおいを吸着"
+        ]
+      ],
+      "caption": "どの操作で変化が起きるかを確認する"
     }
   ]
 }

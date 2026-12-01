@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。肥満は、脂質異常症や糖尿病、脳出血、心臓病などの原因ともなる。",
+      "say": "正解は2番。肥満は糖尿病などの生活習慣病のリスクを高めます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "肥満は脂質異常症や2型糖尿病、脳、心血管疾患などの危険因子です。",
+      "say": "2番は、脂質異常症や糖尿病、心臓病などを挙げています。特に内臓脂肪が多いと、血糖や脂質の調節に影響します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。適正なエネルギー摂取は重要だが、欠食や一律の水分制限は一般的な対策ではありません。",
+      "say": "3番は、欠食や水分制限も治療に含めています。食事の量と内容を整えることが出発点で、食事や水分を一律に抜く方法ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。内臓脂肪の蓄積は、性別を問わず生活習慣病のリスクを高める。",
+      "say": "4番は、内臓脂肪型肥満の生活習慣病リスクは低いとしています。内臓のまわりに脂肪がたまると、生活習慣病が起こりやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "日本の成人の判定ではビーエムアイ25以上を肥満とし、ビーエムアイ22は標準体重の目安です。",
+      "say": "国内の成人で肥満の目安はビーエムアイ25以上です。22は標準体重を求めるときに使われる値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "成人の肥満の指標はBＭＩ（体格指数）が22以上である。",
       "error_span": "成人の肥満の指標はBＭＩ（体格指数）が22以上である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "肥満は、脂質異常症や糖尿病、脳出血、心臓病などの原因ともなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "BMIで見分ける2つの数字",
+      "rows": [
+        [
+          "22",
+          "標準体重の算定に用いる値"
+        ],
+        [
+          "25以上",
+          "肥満の判定"
+        ]
+      ],
+      "caption": "日本の成人で使う目安"
     }
   ]
 }

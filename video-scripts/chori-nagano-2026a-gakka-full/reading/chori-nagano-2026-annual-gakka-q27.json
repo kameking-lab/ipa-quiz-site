@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。次亜塩素酸ナトリウムは、生野菜、果実の消毒の際は100から200ピーピーエムの有効塩素濃度が必要である。",
+      "say": "正解は1番。生野菜や果物の消毒に使う有効塩素濃度として、100から200ピーピーエムが合っています。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大量調理施設などで生食用の野菜や果物に次亜塩素酸ナトリウムを用いる場合は、濃度と浸す時間を定めて殺菌し、その後に流水で十分すすぎます。",
+      "say": "1番は、次亜塩素酸ナトリウムの有効塩素濃度です。設問は原液の量ではなく、処理に使う液中の有効塩素の濃度を問うています。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。消毒対象に余分な水が付いているとエタノールが希釈され、効果が低下することがあります。",
+      "say": "2番は、水分が残ってもアルコールの効果が変わらないとしています。ぬれた面ではアルコールが薄まり、効果が落ちることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。紫外線による殺菌と、ガンマ線を用いる放射線照射は異なる。",
+      "say": "3番は、紫外線とガンマ線を同じものとしています。紫外線殺菌で用いる光と、ガンマ線などによる食品照射は区別します。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。煮沸消毒は沸騰した湯を用います。器具の加熱殺菌条件は素材や適用基準に応じて設定する。",
+      "say": "4番は、65度の湯に5分で熱湯消毒としています。熱湯で煮る方法としては温度条件が合いません。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "次亜塩素酸ナトリウムの殺菌条件は、濃度だけでなく時間とすすぎも確認します。",
+      "say": "消毒法では、濃度、温度、時間のどの条件が問われているかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "次亜塩素酸ナトリウムは、生野菜・果実の消毒の際は100～200ｐｐｍの有効塩素濃度が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "紫外線殺菌法は、γ線の照射による殺菌方法であり、日本では食品の殺菌に用いることはできない。",
       "error_span": "紫外線殺菌法は、γ線の照射による殺菌方法であり、日本では食品の殺菌に用いることはできない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -261,8 +261,30 @@
   ],
   "evidence": [
     {
-      "claim": "大量調理施設などで生食用の野菜や果物に次亜塩素酸ナトリウムを用いる場合は、濃度と浸す時間を定めて殺菌し、その後に流水で十分すすぎます。",
-      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
+      "claim": "生野菜・果物の洗浄と殺菌",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "消毒法の条件を確認する",
+      "rows": [
+        [
+          "生野菜・果実の消毒の設問",
+          "有効塩素100〜200 ppm"
+        ],
+        [
+          "アルコール",
+          "ぬれた面で薄まる"
+        ],
+        [
+          "紫外線",
+          "ガンマ線とは異なる"
+        ]
+      ],
+      "caption": "製品や施設の手順に従って管理する"
     }
   ]
 }

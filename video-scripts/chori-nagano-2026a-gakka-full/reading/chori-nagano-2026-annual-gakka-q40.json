@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ゼラチン液は、キウイフルーツを加えると分解し固まらなくなる。",
+      "say": "正解は4番。生のキウイフルーツを加えると、ゼラチンが固まりにくくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "生のキウイフルーツのたんぱく質分解酵素は、ゼラチンを分解してゲル化を妨げる。",
+      "say": "4番は、キウイを加えるとゼラチンが分解される説明です。生のキウイにはたんぱく質を分解する酵素があり、ゼラチンの網目を作りにくくします。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ゼラチンは一般に40度より低い温度まで冷やすとゲル化する。",
+      "say": "1番は、ゼラチンの凝固温度を40度としています。ゼラチン液は、そこからさらに冷やされて固まります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般に液に加えるゼラチンの濃度を高くすると、ゲルの強度が増す。",
+      "say": "3番は、ゼラチンの濃度が高いほど崩れやすいとしています。同じ材料や冷却条件であれば、濃いほうが一般にしっかり固まります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ゼラチンは動物のコラーゲンに由来するたんぱく質です。",
+      "say": "ゼラチンはたんぱく質です。たんぱく質を分解する生の果物を加えるときは、固まり方が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "judgement_span": "ゼラチンの主成分は、炭水化物である。",
       "error_span": "ゼラチンの主成分は、炭水化物である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "ゼラチン液は、キウイフルーツを加えると分解し固まらなくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ゼラチンを固める条件",
+      "rows": [
+        [
+          "冷やす",
+          "網目ができ、水分を抱える"
+        ],
+        [
+          "生のキウイを加える",
+          "酵素がゼラチンを分解する"
+        ]
+      ],
+      "caption": "ゼラチンはたんぱく質でできている"
     }
   ]
 }

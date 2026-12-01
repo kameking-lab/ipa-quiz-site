@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ヒンズー教、牛肉、食用可です。",
+      "say": "正解は1番。ヒンズー教で牛肉を食用可とした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ヒンズー教では牛を神聖視し、牛肉を避ける習慣があります。",
+      "say": "1番は、ヒンズー教で牛肉が食べられるという説明です。牛を大切にする教えがあり、一般に牛肉を避けます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イスラム教ではアルコール飲料を禁じる。",
+      "say": "2番は、イスラム教とアルコールの飲用不可です。イスラム教の食事の規範では、飲酒を避けます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イスラム教の食規定では血液を摂取しない。",
+      "say": "3番は、イスラム教と血液の食用不可です。血液を食品として取ることも禁忌に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ユダヤ教の食規定では、ひれとうろこの両方を持つ魚は食用が認められる。",
+      "say": "4番は、ユダヤ教でうろことひれのある魚を食べられるという説明です。伝統的な食規範では、その両方が魚を選ぶ条件です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "宗教と食物禁忌は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "設問では一般的な食規範を問います。実際の食事を提供するときは、本人が必要とする配慮を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "ヒンズー教 ― 牛肉 ― 食用可",
       "error_span": "ヒンズー教 ― 牛肉 ― 食用可",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "イスラム教 ― アルコール ― 飲用不可",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "イスラム教 ― 血液 ― 食用不可",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "宗教と食事の規範の例",
+      "rows": [
+        [
+          "ヒンズー教",
+          "一般に牛肉を避ける"
+        ],
+        [
+          "イスラム教",
+          "アルコールや血液などを避ける"
+        ],
+        [
+          "ユダヤ教",
+          "うろことひれがある魚は可"
+        ]
+      ],
+      "caption": "料理を出す場合は必要な配慮を本人に確認する"
     }
   ]
 }

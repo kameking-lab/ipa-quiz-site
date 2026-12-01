@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。調理後直ちに提供される食品以外の食品は、10度以下または65度以上で保管する。",
+      "say": "正解は1番。すぐ提供しない調理済み食品は10度以下、または65度以上で保管します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加熱調理した食品をすぐに提供しない場合、微生物が増殖しやすい温度帯を避けて管理する。",
+      "say": "1番は、冷たい状態か温かい状態で保管するとしています。微生物が増えやすい中間の温度に長く置かないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ノロウイルスの検査は、マニュアルでは流行期に必要に応じて行うことが望ましいとされる。",
+      "say": "2番は、ノロウイルスの検便を年間通じて毎月としています。マニュアルでは月1回以上の一般の検便と、10月から3月にノロウイルスの検査に努める扱いを分けています。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。通常の加熱調理食品については中心75度で1分以上、または同等以上の加熱を確認する。",
+      "say": "3番は、1か所で65度1分を確認としています。加熱の管理は原則として中心部を3か所以上で測り、75度で1分以上などの条件を確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。検食は調理済み食品だけでなく原材料も食品ごとに採取し、所定の条件で保存する。",
+      "say": "4番は、検食を調理済み食品だけに限っています。原材料と調理済み食品を、それぞれ食品ごとに保存します。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大量調理施設の衛生管理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "保管温度、加熱の温度、検食の保存温度は目的が違うので、数字を入れ替えないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "調理後直ちに提供される食品以外の食品は、10℃以下または65℃以上で保管する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,8 +246,30 @@
   ],
   "evidence": [
     {
-      "claim": "加熱調理した食品をすぐに提供しない場合、微生物が増殖しやすい温度帯を避けて管理する。",
-      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
+      "claim": "調理済み食品の保管、加熱、検便、検食",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理の温度管理と検食",
+      "rows": [
+        [
+          "すぐに提供しない食品",
+          "10℃以下または65℃以上"
+        ],
+        [
+          "中心加熱の目安",
+          "75℃で1分以上"
+        ],
+        [
+          "検食",
+          "原材料と調理済み食品を各50 g、−20℃以下で2週間以上"
+        ]
+      ],
+      "caption": "保管と加熱と検食の数値を区別する"
     }
   ]
 }

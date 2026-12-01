@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アニサキスは低温に弱いため、10度以下で24時間以上冷蔵すると死滅する。",
+      "say": "正解は3番。10度以下で冷蔵するだけでは、アニサキスの予防になりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アニサキス幼虫は通常の冷蔵では死滅しない。",
+      "say": "3番は、10度以下で24時間冷蔵すれば死ぬとしています。厚生労働省の冷凍の目安は、マイナス20度で24時間以上です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。魚介類などの十分な加熱は、食品に寄生する幼虫による健康被害を防ぐために役立つ。",
+      "say": "1番は、魚介類を加熱する方法です。食べる部分に十分な熱を通すと、寄生虫による食中毒を防げます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。生野菜は飲用に適した水で洗い、表面の汚染を減らす。",
+      "say": "2番は、生野菜を飲用できる水で洗う方法です。土などとともに付着した汚れを洗い流します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。魚の内臓を新鮮なうちに取り除くと、そこから幼虫が筋肉へ移動する危険を低減できます。",
+      "say": "4番は、鮮魚の内臓を早く除くという説明です。魚が死んだ後に、内臓の幼虫が身へ移る場合があるためです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "十分な加熱や所定の冷凍処理が必要です。",
+      "say": "ここでの数字は冷凍温度です。冷蔵の温度と取り違えないことが大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "生野菜は、飲用に適する水でよく洗う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "アニサキスは低温に弱いため、10℃以下で24時間以上冷蔵すると死滅する。",
       "error_span": "アニサキスは低温に弱いため、10℃以下で24時間以上冷蔵すると死滅する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -235,8 +235,26 @@
   ],
   "evidence": [
     {
-      "claim": "アニサキス幼虫は通常の冷蔵では死滅しない。",
+      "claim": "アニサキスによる食中毒を予防する方法",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "アニサキスと低温処理",
+      "rows": [
+        [
+          "10℃以下の冷蔵",
+          "死滅を保証しない"
+        ],
+        [
+          "−20℃で24時間以上の冷凍",
+          "予防の目安"
+        ]
+      ],
+      "caption": "予防に用いるのは規定の温度と時間を満たす冷凍"
     }
   ]
 }

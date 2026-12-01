@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。細菌性食中毒、感染型、感染侵入型、腸管出血性大腸菌、ブイティー産生、です。",
+      "say": "正解は1番。腸管出血性大腸菌を感染侵入型に入れた組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "腸管出血性大腸菌は体内でベロ毒素を産生するため、感染毒素型に分類される。",
+      "say": "1番は、腸管出血性大腸菌を感染侵入型としています。この菌は腸管内でベロ毒素を作るため、組織へ侵入する型として選ぶのは適切ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。黄色ブドウ球菌は食品中で毒素を作り、その毒素を摂取して発症する。",
+      "say": "2番は、黄色ブドウ球菌と毒素型です。食品の中で作られた毒素を食べることで症状が起こります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食品中に蓄積したヒスタミンを摂ると、アレルギーに似た症状を引き起こすことがあります。",
+      "say": "4番は、ヒスタミンによる化学物質食中毒です。細菌の働きで魚などにたまったヒスタミンを摂取すると、アレルギーに似た症状が出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "イー型肝炎ウイルスは加熱不十分な肉などを通じて感染し得るウイルス性の病因物質です。",
+      "say": "食品にすでに毒素がある場合と、菌が体内に入って毒素を作る場合を分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "細菌性食中毒 － 感染型－感染侵入型－腸管出血性大腸菌（ＶＴ産生）",
       "error_span": "細菌性食中毒 － 感染型－感染侵入型－腸管出血性大腸菌（ＶＴ産生）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "ウイルス性食中毒－ Ｅ型肝炎ウイルス",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -251,6 +251,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食中毒で問題になるもの",
+      "rows": [
+        [
+          "腸管出血性大腸菌",
+          "腸管内でベロ毒素を作る"
+        ],
+        [
+          "黄色ブドウ球菌",
+          "食品中で作った毒素"
+        ],
+        [
+          "ヒスタミン",
+          "化学物質による食中毒"
+        ]
+      ],
+      "caption": "毒素ができる場所や原因物質を見る"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。バージンオリーブオイルは何度も精製して加工されるです。",
+      "say": "正解は4番。バージンオリーブオイルを繰り返し精製する、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バージンオリーブオイルは果実から機械的、物理的な方法で得るもので、精製を繰り返す製品ではありません。",
+      "say": "4番は、何度も精製して作るとしています。バージンは、オリーブの実から物理的な方法で得る油です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不飽和脂肪酸を多く含む植物油には融点が低く、常温で液体のものが多いです。",
+      "say": "1番は、不飽和脂肪酸の多い植物油が常温で液体になりやすいことです。脂肪酸の二重結合があると、一般に低い温度でも固まりにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。豚脂や牛脂は比較的融点が高い脂肪酸を含み、常温で固体や半固体となるものが多いです。",
+      "say": "2番は、豚脂や牛脂が常温で固体になりやすいことです。飽和脂肪酸の多い脂は、比較的高い温度で溶けます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脱ろう処理で低温時に析出しやすい成分を除くと、サラダ油の濁りを抑えられる。",
+      "say": "3番は、サラダ油の脱ろう処理です。冷やしたときに固まりやすく濁りの原因となる成分を除きます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食用油の種類は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "植物油かどうかと、油をどの工程で作るかは、別の見方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "バージンオリーブオイルは何度も精製して加工される。",
       "error_span": "バージンオリーブオイルは何度も精製して加工される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "油脂の性質と加工",
+      "rows": [
+        [
+          "バージンオリーブオイル",
+          "実から物理的な方法で得る"
+        ],
+        [
+          "サラダ油の脱ろう",
+          "冷やしたときの濁りを抑える"
+        ]
+      ],
+      "caption": "温度での状態と製法を区別する"
     }
   ]
 }

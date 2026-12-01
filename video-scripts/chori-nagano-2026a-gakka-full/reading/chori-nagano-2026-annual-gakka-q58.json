@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。インドネシア、タンドリーチキンです。",
+      "say": "正解は4番。タンドリーチキンをインドネシアと結びつけた点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "タンドリーチキンはインドなど南アジアの料理で、インドネシアの代表例にはナシゴレンなどがあります。",
+      "say": "4番は、インドネシアとタンドリーチキンです。タンドールという窯で焼く鶏料理で、インドなど南アジアの料理として知られます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ヌクマムはベトナムの魚醤です。",
+      "say": "1番は、ベトナムとヌクマムです。魚を発酵させた魚醤で、味付けなどに用います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ナンプラーはタイの魚醤です。",
+      "say": "2番は、タイとナンプラーです。これも魚醤で、料理の塩味やうま味をつけます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。パティスはフィリピンの魚醤です。",
+      "say": "3番は、フィリピンとパティスです。同じ魚醤でも、国によってよく使われる名前が違います。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "東南アジアの食文化は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "前の3つは東南アジアの魚醤です。最後は、インドなどで知られる焼き料理です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベトナム ― ヌクマム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイ ― ナンプラー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "フィリピン ― パティス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "インドネシア ― タンドリーチキン",
       "error_span": "インドネシア ― タンドリーチキン",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "東南アジアの魚醤と料理名",
+      "rows": [
+        [
+          "ベトナム",
+          "ヌクマム"
+        ],
+        [
+          "タイ",
+          "ナンプラー"
+        ],
+        [
+          "フィリピン",
+          "パティス"
+        ]
+      ],
+      "caption": "タンドリーチキンは南アジアの料理"
     }
   ]
 }

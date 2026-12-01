@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。卓袱料理です。",
+      "say": "正解は2番。長崎で外国の料理の影響を受けて生まれたのは卓袱料理です。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "卓袱料理は長崎で中国料理や西洋料理などの影響を受けて成立した和洋中折衷の料理です。",
+      "say": "2番は、卓袱料理です。中国やオランダなどの食文化と長崎の料理が合わさり、大皿を囲んで取り分ける形式が知られています。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。懐石料理は茶事において茶を飲む前に供する料理です。",
+      "say": "3番は、懐石料理です。茶の湯の前に出す食事がもとで、長崎の折衷料理という説明には当てはまりません。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。普茶料理は中国から伝わった様式をもつ精進料理です。",
+      "say": "4番は、普茶料理です。中国から伝わった仏教の一派と結びついた精進料理です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "本膳料理は室町時代の武家社会で発達した日本料理の形式です。",
+      "say": "卓袱料理は長崎の国際交流、懐石は茶の湯、普茶は仏教という背景で見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,14 +166,14 @@
       "judgement_span": "本膳料理",
       "error_span": "本膳料理",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "卓袱料理",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "懐石料理",
       "error_span": "懐石料理",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "普茶料理",
       "error_span": "普茶料理",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -228,6 +228,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "料理様式を背景で見分ける",
+      "rows": [
+        [
+          "卓袱料理",
+          "長崎で外国の料理の影響を受けた"
+        ],
+        [
+          "懐石料理",
+          "茶の湯"
+        ],
+        [
+          "普茶料理",
+          "仏教と結びついた精進料理"
+        ]
+      ],
+      "caption": "見た目より成立した場面を確認する"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録、保管し、問題発生時には商品を特定、迅速に回収できるシステムである。",
+      "say": "正解は4番。食品を流通の各段階でたどれる仕組みがトレーサビリティです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "流通過程を記録して移動を追跡できれば、食品事故時の対象品の特定や回収に役立つ。",
+      "say": "4番は、生産から販売までの情報を記録するとしています。原材料や出荷先を追えるため、問題が起きたときに対象を絞って回収できます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。競りや入札は卸売市場で価格を決める取引方法の例です。",
+      "say": "2番は、小売市場を競りや入札の場としています。競りなどで事業者にまとめて売るのは卸売市場の特徴です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。フード、マイレージは食料の輸送量と輸送距離を掛け合わせた指標です。",
+      "say": "3番は、フード・マイレージを調理場の大きさとしています。食品の輸送量と輸送距離をもとに、食料輸送の規模を捉える指標です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "卸売市場は生産者などから品物を集めて卸売し、買い手に分荷する場です。",
+      "say": "回収に必要な流通記録はトレーサビリティです。輸送の距離や量を見る指標とは目的が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "卸売市場は消費者が直接商品を購入する市場のことである。",
       "error_span": "卸売市場は消費者が直接商品を購入する市場のことである。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。",
       "error_span": "小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録・保管し、問題発生時には商品を特定、迅速に回収できるシステムである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -221,6 +221,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "食品の流通に関する用語",
+      "rows": [
+        [
+          "トレーサビリティ",
+          "ロットや出荷先などを追跡"
+        ],
+        [
+          "フード・マイレージ",
+          "輸送量と輸送距離で見る指標"
+        ]
+      ],
+      "caption": "流通をたどることと輸送規模を測ることを区別する"
     }
   ]
 }

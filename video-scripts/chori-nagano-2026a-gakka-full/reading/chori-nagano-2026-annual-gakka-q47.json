@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ティルティングパン、深い槽内でフライ、焼き物、炒め物などを行う、回転機能のない加熱器具です。",
+      "say": "正解は2番。ティルティングパンに傾ける機能がない、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ティルティングパンには、槽を傾けて内容物を取り出す機能があります。",
+      "say": "2番は、フライや炒め物を作る槽が動かないとしています。ティルティングパンは槽を傾けられ、できた料理などを取り出しやすい器具です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。スチームコンベクションオーブンは熱風と蒸気を使い分け、組み合わせて加熱できます。",
+      "say": "1番は、スチームコンベクションオーブンで熱風と蒸気を利用する説明です。焼く機能と蒸す機能を組み合わせられます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。タンブルチラーは、袋に入れた料理などを循環する冷水を用いて急速に冷やす。",
+      "say": "3番は、タンブルチラーで袋詰めの料理を冷却水中で回しながら冷やす説明です。冷却水に触れさせ、急速に温度を下げます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ブラストチラーは冷風を当てて加熱済み食品を急速に冷却する装置です。",
+      "say": "冷風で急速に冷却するのはブラストチラーです。加熱器具か冷却器具かを先に分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "ティルティングパン ― 深い槽内でフライ、焼き物、炒め物などを行う、回転機能のない加熱器具。",
       "error_span": "ティルティングパン ― 深い槽内でフライ、焼き物、炒め物などを行う、回転機能のない加熱器具。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -193,7 +193,7 @@
       "judgement_span": "ブラストチラー ― 冷風で急速冷却する装置。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -221,6 +221,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理機器の働き",
+      "rows": [
+        [
+          "ティルティングパン",
+          "加熱する槽が傾く"
+        ],
+        [
+          "スチームコンベクションオーブン",
+          "熱風と蒸気で加熱"
+        ],
+        [
+          "タンブルチラー",
+          "冷却水で急速冷却"
+        ],
+        [
+          "ブラストチラー",
+          "冷風で急速冷却"
+        ]
+      ],
+      "caption": "動かすのは槽、空気、水のどれかを見る"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。冷蔵法では細菌の増殖を抑制するが、細菌を殺すことはできない。",
+      "say": "正解は1番。冷蔵は細菌の増殖を抑える方法です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "冷蔵は微生物の活動を抑制するが、冷蔵だけで食品の殺菌はできません。",
+      "say": "1番は、冷蔵では細菌を殺せないとしています。冷やすと増殖は遅くなりますが、もとの食品に付いた菌は残りえます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。天日乾燥は日照や天候、作業場所に左右される。",
+      "say": "2番は、天日乾燥のほうが機械乾燥より費用がかかるとしています。天日乾燥は日光や風を使うため広さや天候の制約がありますが、機械の運転経費はかかりません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。糖蔵法では砂糖を加えて水分活性を下げる。",
+      "say": "3番は、糖蔵に食塩を使うとしています。糖蔵に使うのは砂糖で、食塩を使う方法は塩蔵です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。燻煙は煙の成分や乾燥の効果で食品の風味や保存性を高める。",
+      "say": "4番は、煙が栄養素を燃やすため保存できるとしています。燻煙では乾燥や煙に含まれる成分の作用が保存性に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の貯蔵方法は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "増殖を遅らせる方法と、細菌を殺す方法は役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "冷蔵法では細菌の増殖を抑制するが、細菌を殺すことはできない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "天日乾燥は狭い場所でも乾燥可能だが、機械乾燥に比べ経費がかさむ。",
       "error_span": "天日乾燥は狭い場所でも乾燥可能だが、機械乾燥に比べ経費がかさむ。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖蔵法は食塩によって微生物の発育を防ぐ。",
       "error_span": "糖蔵法は食塩によって微生物の発育を防ぐ。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "燻煙法は食品を煙で燻すことにより食品中の栄養素を燃焼させることで保存性が高まる。",
       "error_span": "燻煙法は食品を煙で燻すことにより食品中の栄養素を燃焼させることで保存性が高まる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品の保存方法と働き",
+      "rows": [
+        [
+          "冷蔵",
+          "増殖を遅らせる"
+        ],
+        [
+          "糖蔵",
+          "砂糖で利用できる水を減らす"
+        ],
+        [
+          "燻煙",
+          "乾燥と煙の成分の作用"
+        ]
+      ],
+      "caption": "食品側のどの条件を変えるかを考える"
     }
   ]
 }

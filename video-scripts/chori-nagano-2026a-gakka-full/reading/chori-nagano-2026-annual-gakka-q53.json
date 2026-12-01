@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。レア、中心部40度、表面は鮮やかな赤色である。",
+      "say": "正解は1番。レアの肉で鮮やかな赤色が残る場所を、表面とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "レアでも表面は焼き色が付き、赤色を残すのは主に内部です。",
+      "say": "1番は、レアの表面を鮮やかな赤色としています。鉄板で熱せられた表面には焼き色が付き、赤みが残るのは中心部です。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ミディアムでは内部に淡い赤みが残る。",
+      "say": "2番は、ミディアムの中心を65度から70度で淡い紅色とする、設問の焼き加減です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ウェルダンは中心まで加熱が進み、赤い色素が変性して灰褐色に近づく。",
+      "say": "3番は、ウェルダンの中心を77度で灰褐色としています。熱で色素たんぱく質が変化し、赤みが減ります。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。さらに加熱を続けると筋繊維が強く収縮し、肉の食感も変わる。",
+      "say": "4番は、ベリーウェルダンの中心を90度から95度としています。加熱が強くなると水分が減り、筋繊維がほぐれやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験の加熱度合いは安全な加熱条件の指標とは別です。",
+      "say": "これは焼き加減の設問です。食品の安全性は色だけでは判断せず、必要な加熱条件を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "レア ― 中心部40℃ ― 表面は鮮やかな赤色である。",
       "error_span": "レア ― 中心部40℃ ― 表面は鮮やかな赤色である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミディアム ― 中心部65～70℃ ― 内部は淡い紅色である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -261,6 +261,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ステーキの焼き加減の設問",
+      "rows": [
+        [
+          "レア",
+          "赤色が残るのは中心部"
+        ],
+        [
+          "ミディアム",
+          "設問の目安は65〜70℃、淡い紅色"
+        ],
+        [
+          "ウェルダン",
+          "設問の目安は77℃、灰褐色"
+        ]
+      ],
+      "caption": "表面の焼き色と中心の色を区別する"
     }
   ]
 }

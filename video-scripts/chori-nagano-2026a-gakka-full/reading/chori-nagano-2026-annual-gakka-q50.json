@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。食品名は切り干し大根。重量は4点ゴ倍。戻し方は、水に約15分浸すです。",
+      "say": "正解は1番。切り干し大根を約15分水につけ、重量が約4.5倍に戻る組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "切り干し大根は水に約15分浸すと吸水し、重量は約4点ゴ倍が目安です。",
+      "say": "1番は、切り干し大根を水に約15分つける方法です。水を吸って柔らかくなり、戻した後の重さを乾物の重さと比べると約4.5倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。干ししいたけは一般に、十分に吸水させるため冷水に数時間浸すなどの方法を用います。",
+      "say": "2番は、干ししいたけをぬるま湯で10分、10倍としています。短時間で戻すという条件と倍率は、この設問の組合せに合いません。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。凍り豆腐の戻し方や吸水量は製品によって差があり、この条件は一般的な目安として当てはまらない。",
+      "say": "3番は、凍り豆腐を水に30分つけて3倍としています。戻し方や重さは乾物の種類によって異なり、これは設問の目安に合いません。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "乾燥大豆は通常、時間をかけて十分に吸水させ、重量は約2から2点ゴ倍になります。",
+      "say": "戻し倍率は乾いたときの重さが基準です。例えば20グラムの切り干し大根が4.5倍なら約90グラムです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "切り干し大根 ― 4．5 ― 水に約15分浸す",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -198,7 +198,7 @@
       "judgement_span": "大豆 ― 5 ― 水に3時間浸す",
       "error_span": "大豆 ― 5 ― 水に3時間浸す",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -251,6 +251,33 @@
       "literal": "2.5",
       "meaning": "小数",
       "reading": "2点ゴ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "切り干し大根の戻し重量",
+      "rows": [
+        [
+          "乾物",
+          "20 g"
+        ],
+        [
+          "倍率",
+          "4.5倍"
+        ],
+        [
+          "戻し重量",
+          "20 × 4.5 ＝ 約90 g"
+        ]
+      ],
+      "caption": "水に浸す目安は約15分",
+      "pinned_numbers": [
+        "乾物 20 g",
+        "戻し倍率 4.5倍",
+        "戻し時間 約15分"
+      ]
     }
   ]
 }

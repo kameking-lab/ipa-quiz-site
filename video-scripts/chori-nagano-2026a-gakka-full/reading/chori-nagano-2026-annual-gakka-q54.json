@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。調理の種類はコロッケ。油温は190から200度。時間は40秒から1分です。",
+      "say": "正解は4番。設問で正しいのは、コロッケを190度から200度で40秒から1分揚げる組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "加熱済みの具を使うコロッケは比較的高温で短時間揚げ、衣を色よく仕上げる方法があります。",
+      "say": "4番は、火を通した中身を持つコロッケを高めの温度で短く揚げる例です。主に表面の衣に色をつけます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。れんこんの揚げ物では形や厚さに合わせ温度と時間を調整する。設問の温度と時間は一般的な組合せとして当てはまらない。",
+      "say": "1番は、れんこんを130度から150度で1分としています。低めの温度と短い時間の組合せは、この設問のれんこんの条件に合いません。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アジフライに190から200度で5分を一律に適用すると衣が焦げる場合があり、身の厚さなどで調節する。",
+      "say": "2番は、アジフライを190度から200度で5分としています。魚の中まで加熱する時間が必要で、高温で長く揚げるとその前に衣が色づきすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。かき揚げは具材や衣の厚みに応じて加熱する。油温が低いと衣が油を吸って重い仕上がりになりやすい。",
+      "say": "3番は、かき揚げを140度から150度で2分としています。具材をまとめる衣を固める設問の温度としては低めです。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "揚げ物の温度と時間は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "温度と時間は、火を通すのが衣だけか、中の具材も含むかで考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "コロッケ ― 190～200℃ ― 40秒～1分",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -269,6 +269,24 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "揚げ物の温度と時間の見方",
+      "rows": [
+        [
+          "コロッケ",
+          "190〜200℃、40秒〜1分"
+        ],
+        [
+          "アジフライ",
+          "衣とともに魚の中心まで加熱"
+        ]
+      ],
+      "caption": "コロッケの数値は中身を加熱済みとした設問の例"
     }
   ]
 }

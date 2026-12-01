@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビタミンシーは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
+      "say": "正解は4番。脚気はビタミンシーの不足ではなく、ビタミンビーワンの不足で起こります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビタミンシーの欠乏は壊血病の原因になります。脚気はビタミンビー1不足で起こる。",
+      "say": "4番は、ビタミンシーの欠乏症を脚気としています。ビタミンシーが不足すると、出血しやすくなる壊血病につながります。",
       "transform_codes": [
         "formula",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビタミンビー群の多くは、酵素の働きを助ける補酵素の成分として代謝に関わる。",
+      "say": "1番は、代謝を助ける補酵素の働きです。ビタミンの中には、酵素が反応を進めるのを手助けするものがあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビタミンは水に溶けやすいものと脂質に溶けやすいものに分けられる。",
+      "say": "2番は、水溶性と脂溶性の分類です。水に溶けやすいか脂に溶けやすいかで分けます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脂溶性ビタミンは体内に蓄積しやすく、摂りすぎで過剰症が起こることがあります。",
+      "say": "3番は、脂溶性ビタミンの過剰症です。種類によっては体内に蓄積するため、取り過ぎにも注意が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビタミンと欠乏症は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "脚気はビーワン、壊血病はシーです。食品の例が正しくても、欠乏症の組合せを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "ビタミンCは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
       "error_span": "ビタミンCは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -240,6 +240,24 @@
       "literal": "B",
       "meaning": "英字の略語またはラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ビタミン欠乏で起きる病気",
+      "rows": [
+        [
+          "ビタミンB₁",
+          "脚気"
+        ],
+        [
+          "ビタミンC",
+          "壊血病"
+        ]
+      ],
+      "caption": "不足したビタミンと病名を対応させる"
     }
   ]
 }
