@@ -36,6 +36,7 @@ import { EmergencyBanner } from "@/components/EmergencyBanner";
 import { SITE_BASE_URL } from "@/lib/seo/config";
 import { FeedbackAccountClaim } from "@/components/quiz/FeedbackAccountClaim";
 import { appStoreItunesMetadata } from "@/lib/app-store";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -277,6 +278,7 @@ export default function RootLayout({
 
                 </HomeFooterNavigation>
 
+                <AppStorePromo className="print:hidden mt-4" hideOnHome />
                 <SourceRelationshipFooter />
               </div>
             </footer>

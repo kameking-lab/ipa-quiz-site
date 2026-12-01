@@ -26,6 +26,7 @@ import { NotificationSettings } from "@/app/account/notifications/NotificationSe
 import { CloudSyncPanel } from "@/components/account/CloudSyncPanel";
 import { AccountNavigationLink } from "@/components/account/AccountNavigation";
 import { MobileInstallControl } from "@/components/pwa/MobileInstallControl";
+import { AppStorePromo } from "@/components/app-store/AppStorePromo";
 
 type Theme = "light" | "dark" | "system";
 
@@ -298,6 +299,7 @@ export default function SettingsPage() {
             <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">ホーム画面に追加</summary>
             <MobileInstallControl />
           </details>
+          <AppStorePromo className="print:hidden" />
           <details className="rounded-xl border border-border px-4 pb-2">
             <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">その他の設定</summary>
             <a id="exam-schedule" href="https://tsugino-shikaku.jp/calendar" target="_blank" rel="noopener noreferrer" className="block py-3 text-sm underline">次の資格で日程を見る</a>
