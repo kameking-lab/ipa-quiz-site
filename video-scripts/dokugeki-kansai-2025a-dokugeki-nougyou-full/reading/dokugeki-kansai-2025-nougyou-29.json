@@ -1,0 +1,257 @@
+{
+  "question_id": "dokugeki-kansai-2025-nougyou-29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/02_R7dokugekishiken_nougyo.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R7dokugeki_kaitou.pdf",
+    "law_reference_date": "2025-12-06"
+  },
+  "original": {
+    "prompt": "次の電気分解に関する記述のａ～ｃの下線部の字句の正誤について、正しい組合せを選べ。水酸化ナトリウム水溶液に２本の白金電極を入れ、直流電源に接続すると各電極で化学反応が起こる。これを電気分解という。電気分解は、電池とは逆に、電気エネルギーを使って化学変化を起こす操作といえる。電源の負極に接続した陰極の表面では、負極から流れ込む電子を受け取る【ａ：還元】 反応が起こり、 【ｂ：水素】 が発生する。一方、電源の正極に接続した陽極の表面からは 【ｃ：酸素】 が発生する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ：正 ／ ｂ：正 ／ ｃ：正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ：正 ／ ｂ：誤 ／ ｃ：正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ：正 ／ ｂ：誤 ／ ｃ：誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ：誤 ／ ｂ：正 ／ ｃ：誤"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ：誤 ／ ｂ：誤 ／ ｃ：正"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "電気分解の説明で、エーからシーまでの指定された語句の正誤の組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。電気分解の電極反応。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の電気分解に関する記述のエーからシーの下線部の字句の正誤について、正しい組合せを選べ。水酸化ナトリウム水溶液に2本の白金電極を入れ、直流電源に接続すると各電極で化学反応が起こる。これを電気分解という。電気分解は、電池とは逆に、電気エネルギーを使って化学変化を起こす操作といえる。電源の負極に接続した陰極の表面では、負極から流れ込む電子を受け取る、エーの語句、還元、反応が起こり、ビーの語句、水素、が発生する。一方、電源の正極に接続した陽極の表面からは、シーの語句、酸素、が発生する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、正、ビー、正、シー、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、正、ビー、誤、シー、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、正、ビー、誤、シー、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エー、誤、ビー、正、シー、誤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エー、誤、ビー、誤、シー、正。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気分解の説明で、エーからシーまでの指定された語句の正誤の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エー、正、ビー、正、シー、正です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーは正、陰極では電子を受け取る還元が進む。ビーは正、陰極で水素が発生する。シーは正、陽極で酸素が発生する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "陰極では還元で水素が生じ、陽極では酸化で酸素が生じる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤",
+      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[a:還元]",
+      "meaning": "下線のラベルと語句",
+      "reading": "、エーの語句、還元、"
+    },
+    {
+      "literal": "[b:水素]",
+      "meaning": "下線のラベルと語句",
+      "reading": "、ビーの語句、水素、"
+    },
+    {
+      "literal": "[c:酸素]",
+      "meaning": "下線のラベルと語句",
+      "reading": "、シーの語句、酸素、"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列する項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    }
+  ]
+}
