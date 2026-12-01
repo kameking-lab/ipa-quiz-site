@@ -1,0 +1,297 @@
+{
+  "question_id": "cg-creator-expert-2025-late-02d",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/exp_cc_25b.pdf#page=11",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an01-exp_cc_25b.pdf"
+  },
+  "original": {
+    "prompt": "図１４のようにシーンにスパナ，ボルト，ヌルオブジェクトのモデルを配置した．図１５はそれぞれのモデルのローカル座標系を表している．モデルに階層構造を設定し，図１６のように矢印方向にオブジェクトを回転させ，スパナがボルトを締める動きを表現したい．階層構造の組み方と適用する操作の組み合わせのうち，図１６の結果を得るのに適切なものはどれか．なお，図１４，図１５，図１６の透視ビュー，および図１４と図１６の平面ビューでは，カメラのパラメータについては変更されていないものとし，ヌルオブジェクトは通常はレンダリングされないものとする．また，子は親の移動値を引き継ぐものとする．透視ビュー平面ビュー図１４透視ビューボルト近辺の拡大図図１５透視ビュー平面ビュー",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "スパナ→ヌル→ボルト。スパナのY軸回り"
+      },
+      {
+        "label_official": "イ",
+        "text": "ヌル→スパナ→ボルト。ヌルのY軸回り"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ヌル→ボルト→スパナ。ボルトのY軸回り"
+      },
+      {
+        "label_official": "エ",
+        "text": "ヌルの子にボルトとスパナ。ヌルのX軸回り"
+      },
+      {
+        "label_official": "オ",
+        "text": "ボルト→ヌル→スパナ。ボルトのY軸回り"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。回転中心と階層。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図14のようにシーンにスパナ、ボルト、ヌルオブジェクトのモデルを配置した。図15はそれぞれのモデルのローカル座標系を表している。モデルに階層構造を設定し、図16のように矢印方向にオブジェクトを回転させ、スパナがボルトを締める動きを表現したい。階層構造の組み方と適用する操作の組み合わせのうち、図16の結果を得るのに適切なものはどれか。なお、図14、図15、図16の透視ビュー、および図14と図16の平面ビューでは、カメラのパラメータについては変更されていないものとし、ヌルオブジェクトは通常はレンダリングされないものとする。また、子は親の移動値を引き継ぐものとする。透視ビュー平面ビュー図14透視ビューボルト近辺の拡大図図15透視ビュー平面ビュー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図14のようにシーンにスパナ、ボルト、ヌルオブジェクトのモデルを配置した。図15はそれぞれのモデルの。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。スパナ、続いて、ヌル、続いて、ボルト。スパナのY軸回り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ヌル、続いて、スパナ、続いて、ボルト。ヌルのY軸回り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ヌル、続いて、ボルト、続いて、スパナ。ボルトのY軸回り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ヌルの子にボルトとスパナ。ヌルのX軸回り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ボルト、続いて、ヌル、続いて、スパナ。ボルトのY軸回り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q8.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c11",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。イは、ヌル、続いて、スパナ、続いて、ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの要点は、「ヌル、続いて、スパナ、続いて、ボルト」です。レンダリングは、形や照明などのデータから、見える画像を作る処理です。ボルト付近にヌルを置いて親にし、そのY軸回りに回すと、スパナとボルトが指定の中心を共有します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの要点は、「スパナ、続いて、ヌル、続いて、ボルト」です。スパナ自身のY軸は柄の中央側にあり、ボルトにかかった先端を中心とする回転になりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.c14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの要点は、「ヌル、続いて、ボルト、続いて、スパナ」です。ボルトのローカルY軸は図の締め付けに必要な軸と一致せず、子のスパナの動きも不適切になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.c15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの要点は、「ヌルの子にボルトとスパナ」です。親の位置は適しますが、ヌルのX軸ではボルトを締める平面上の回転になりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q8.c16",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オの要点は、「ボルト、続いて、ヌル、続いて、スパナ」です。ボルトのY軸を使うと、軸の向きが図16の平面上で示された円弧の回転に合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q8.c17",
+      "role": "summary",
+      "source_ref": null,
+      "say": "ボルト付近にヌルを置いて親にし、そのY軸回りに回すと、スパナとボルトが指定の中心を共有します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "スパナ→ヌル→ボルト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.c13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ヌル→スパナ→ボルト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.c12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ヌル→ボルト→スパナ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.c14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ヌルの子にボルトとスパナ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.c15"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "ボルト→ヌル→スパナ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q8.c16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図１４のようにシーンにスパナ，ボルト，ヌルオブジェクトのモデルを配置した．図１５はそれぞれのモデルの。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/cg-creator-expert/2025-late/02d-1.webp",
+    "https://www.kakomon-ai.jp/images/cg-creator-expert/2025-late/02d-2.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.c12",
+      "kind": "compare",
+      "title": "回転中心と階層",
+      "rows": [
+        [
+          "選択肢 イ",
+          "ヌル→スパナ→ボルト"
+        ],
+        [
+          "判断の根拠",
+          "スパナとボルトが指定の中心を共有します"
+        ]
+      ]
+    }
+  ]
+}
