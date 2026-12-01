@@ -1,0 +1,169 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=13",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf",
+    "law_reference_date": "2025-12-07"
+  },
+  "original": {
+    "prompt": "取引に関する記述について、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "現金取引は、商品やサービスの提供と引き換えに現金を支払うので、現金を受け取った人が金融機関に預け入れる前に紛失する恐れがあり、商品やサービスを提供した側の債権が回収不能となるリスクがある取引である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "信用取引は、商品やサービスを先に提供して、後で代金を受け取る取引であり、あらかじめ信用する前提で行われるので、提供する前に不動産などの資産や借金など債務の状況の調査を売掛金の大きさにかかわらず省いてよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "電子記録債権は、債権を電子債権記録機関に電子的に記録した金銭債権であり、紙の手形や小切手に比べて、作成・保管のコスト、盗難・紛失などのリスクが軽減され、他人への権利譲渡が容易であるといったメリットがある。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "取引に関する記述で、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。取引と債権。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "取引に関する記述について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。現金取引は、商品やサービスの提供と引き換えに現金を支払うので、現金を受け取った人が金融機関に預け入れる前に紛失する恐れがあり、商品やサービスを提供した側の債権が回収不能となるリスクがある取引である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。信用取引は、商品やサービスを先に提供して、後で代金を受け取る取引であり、あらかじめ信用する前提で行われるので、提供する前に不動産などの資産や借金など債務の状況の調査を売掛金の大きさにかかわらず省いてよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。電子記録債権は、債権を電子債権記録機関に電子的に記録した金銭債権であり、紙の手形や小切手に比べて、作成、保管のコスト、盗難、紛失などのリスクが軽減され、他人への権利譲渡が容易であるといったメリットがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "取引に関する記述で、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ウ]"
+      ],
+      "say": "正解はウです。電子記録債権の利点についての記述。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "受け取った現金を後からなくすことと、取引先から代金を回収できないことは別です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "信用取引では支払いが後になるため、取引先の支払能力を確認する与信管理が重要です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "電子記録債権は電子債権記録機関の記録による金銭債権です。紙の書類を保管する負担や紛失の心配が減り、譲渡も記録によって行えます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "取引手段ごとに、代金回収と債権管理のリスクを考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "現金取引は、商品やサービスの提供と引き換えに現金を支払うので、現金を受け取った人が金融機関に預け入れる前に紛失する恐れがあり、商品やサービスを提供した側の債権が回収不能となるリスクがある取引である。",
+      "error_span": "現金取引は、商品やサービスの提供と引き換えに現金を支払うので、現金を受け取った人が金融機関に預け入れる前に紛失する恐れがあり、商品やサービスを提供した側の債権が回収不能となるリスクがある取引である。",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "信用取引は、商品やサービスを先に提供して、後で代金を受け取る取引であり、あらかじめ信用する前提で行われるので、提供する前に不動産などの資産や借金など債務の状況の調査を売掛金の大きさにかかわらず省いてよい。",
+      "error_span": "信用取引は、商品やサービスを先に提供して、後で代金を受け取る取引であり、あらかじめ信用する前提で行われるので、提供する前に不動産などの資産や借金など債務の状況の調査を売掛金の大きさにかかわらず省いてよい。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "電子記録債権は、債権を電子債権記録機関に電子的に記録した金銭債権であり、紙の手形や小切手に比べて、作成・保管のコスト、盗難・紛失などのリスクが軽減され、他人への権利譲渡が容易であるといったメリットがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "電子記録債権の発生及び譲渡",
+      "source": "https://laws.e-gov.go.jp/law/419AC0000000102"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=9",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の議事録の に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "令和８年１月 23 日\nＸ社への熱中症対策新商品販売検討会議議事録\n① 営業部 鈴木\n１．日時：令和８年１月 20 日（火）16:00 〜 16:45\n２．場所：本社 第一会議室\n３．出席者：開発部 大田課長、高岡 / 営業部 田中課長、鈴木\n４．議題\n・熱中症対策新商品の有望な取引先の１つであるドラッグストアＸ社を訪問\nした内容の報告\n・今後の課題の明確化\n５．内容\n・Ｘ社訪問報告（鈴木）新商品の特徴、導入効果を説明。Ｘ社の社長Ａ氏\n「サンプルが欲しい」、営業部長Ｂ氏「早急に取引交渉したい」と発言。\n・Ｘ社提供課題（大田）Ｘ社が前向きであることは承知したが、新商品の\n安定生産のために提供開始まで少なくとも３ヵ月は欲しい。\n６． ②\n・早急にＸ社に新商品を持参し、提供開始時期を５月 20 日以降にできない\nか交渉する。（担当：鈴木）\n・新商品の生産を安定化させる。（担当：高岡）\n７．次回の会議日時\n・令和８年２月９日（月）16:00 〜 16:45\n８． ③\n・Ｘ社新商品販売計画一覧表\n以上"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "承認者／決定事項／添付資料"
+      },
+      {
+        "label_official": "イ",
+        "text": "作成者／決定事項／添付資料"
+      },
+      {
+        "label_official": "ウ",
+        "text": "作成者／経過と結論／今後の予定"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "議事録の空欄に入れる語句の組み合わせとして、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。会議の議事録。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "令和8年1月23日。エックス社への熱中症対策新商品販売検討会議議事録。空欄1、営業部、鈴木。項目1、日時。令和8年1月20日、火曜日、16時から16時45分。項目2、場所。本社、第一会議室。項目3、出席者。開発部の大田課長と高岡。営業部の田中課長と鈴木。項目4、議題。熱中症対策新商品の有望な取引先の1つであるドラッグストア、エックス社を訪問した内容の報告。今後の課題の明確化。項目5、内容。エックス社訪問報告、鈴木。新商品の特徴、導入効果を説明。エックス社の社長エー氏は、サンプルが欲しい。営業部長ビー氏は、早急に取引交渉したい、と発言。エックス社提供課題、大田。エックス社が前向きであることは承知したが、新商品の安定生産のために提供開始まで少なくとも3ヵ月は欲しい。項目6、空欄2。早急にエックス社に新商品を持参し、提供開始時期を5月20日以降にできないか交渉する。担当は鈴木。新商品の生産を安定化させる。担当は高岡。項目7、次回の会議日時。令和8年2月9日、月曜日、16時から16時45分。項目8、空欄3。エックス社新商品販売計画一覧表。以上。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の議事録の空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1は承認者。空欄2は決定事項。空欄3は添付資料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は作成者。空欄2は決定事項。空欄3は添付資料。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1は作成者。空欄2は経過と結論。空欄3は今後の予定。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "議事録の空欄に入れる語句の組み合わせとして、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[イ]"
+      ],
+      "say": "正解はイです。作成者、決定事項、添付資料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "鈴木さんが議事録の内容を承認したという記載はありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "日付と営業部の鈴木さんの氏名は作成者の情報です。二つの対応には担当者まで定められているので決定事項で、販売計画一覧表は添付資料です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "次回会議の予定は別の項目です。計画一覧表は参照用の添付資料です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "議事録には、経過と、決定した行動や担当者を分けて残します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "承認者／決定事項／添付資料",
+      "error_span": "承認者／決定事項／添付資料",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "作成者／決定事項／添付資料",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "作成者／経過と結論／今後の予定",
+      "error_span": "作成者／経過と結論／今後の予定",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ]
+}

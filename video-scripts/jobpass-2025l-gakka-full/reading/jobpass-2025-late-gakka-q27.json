@@ -1,0 +1,245 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=19",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "メリット、デメリットの表の空欄①～④に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "その日の午後、杉原、中野との定例ミーティングで、笠井が杉原にスマイルマッサージ社から問い合わせがあったことを報告した。報告を受けた杉原は、２人に紙版、ＷＥＢ版双方のメリットやデメリットをまとめるよう指示を出した。定例ミーティング終了後、早速、笠井と中野は杉原の指示に沿って紙版、ＷＥＢ版のメリット、デメリットを紙版とウェブ版を比較する表に整理した。",
+      "紙版               ＷＥＢ版\n      ・長年の歴史に基づく信頼感がある ・安価で広範囲に発信できる\n      ・   ① によりターゲット層が ・必要な情報を検索しやすい\n メリット\n        明確             ・Ｓ Ｎ Ｓなどで情報を ②   さ\n      ・偶然目にする人が多い       せやすい\n\n      ・情報の更新が遅い         ・インターネットに親しみが薄い\nデメリット ・読後廃棄され易く  ③  が低い    ④  などに届きにくい\n      ・紙で配布するためコストが高い   ・誰でも簡単に作れるため競合が多い"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "地域密着／拡散／有効性／若年層"
+      },
+      {
+        "label_official": "イ",
+        "text": "地域密着／拡散／保存性／高齢層"
+      },
+      {
+        "label_official": "ウ",
+        "text": "地域密着／集中／保存性／若年層"
+      },
+      {
+        "label_official": "エ",
+        "text": "全国展開／集中／有効性／高齢層"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "表の空欄に入れる語句の組み合わせとして、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。紙版とウェブ版の特性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "その日の午後、杉原、中野との定例ミーティングで、笠井が杉原にスマイルマッサージ社から問い合わせがあったことを報告した。報告を受けた杉原は、2人に紙版、ウェブ版双方のメリットやデメリットをまとめるよう指示を出した。定例ミーティング終了後、早速、笠井と中野は杉原の指示に沿って紙版、ウェブ版のメリット、デメリットを紙版とウェブ版を比較する表に整理した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": [
+        "conditions[1]",
+        "figure-1"
+      ],
+      "say": "紙版のメリット。長年の歴史に基づく信頼感がある。空欄1によりターゲット層が明確。偶然目にする人が多い。紙版のデメリット。情報の更新が遅い。読後廃棄され易く空欄3が低い。紙で配布するためコストが高い。ウェブ版のメリット。安価で広範囲に発信できる。必要な情報を検索しやすい。エスエヌエスなどで情報を空欄2させやすい。ウェブ版のデメリット。インターネットに親しみが薄い空欄4などに届きにくい。誰でも簡単に作れるため競合が多い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メリット、デメリットの表の空欄1から空欄4に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1は地域密着。空欄2は拡散。空欄3は有効性。空欄4は若年層。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は地域密着。空欄2は拡散。空欄3は保存性。空欄4は高齢層。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1は地域密着。空欄2は集中。空欄3は保存性。空欄4は若年層。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄1は全国展開。空欄2は集中。空欄3は有効性。空欄4は高齢層。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "表の空欄に入れる語句の組み合わせとして、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": [
+        "choices[イ]"
+      ],
+      "say": "正解はイです。地域密着、拡散、保存性、高齢層。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "紙版は地域密着で対象が明確ですが、廃棄されると残りにくくなります。ウェブ版はエスエヌエスなどで情報を拡散しやすい一方、インターネットになじみの薄い高齢層などに届きにくい場合があります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "情報を届けたい相手と、媒体ごとの届き方を合わせて考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "地域密着／拡散／有効性／若年層",
+      "error_span": "地域密着／拡散／有効性／若年層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "地域密着／拡散／保存性／高齢層",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "地域密着／集中／保存性／若年層",
+      "error_span": "地域密着／集中／保存性／若年層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "全国展開／集中／有効性／高齢層",
+      "error_span": "全国展開／集中／有効性／高齢層",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WEB",
+      "meaning": "設問にある略語",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "記述3"
+    },
+    {
+      "literal": "④",
+      "meaning": "記述の番号",
+      "reading": "記述4"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1から空欄4",
+      "meaning": "連続した空欄",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

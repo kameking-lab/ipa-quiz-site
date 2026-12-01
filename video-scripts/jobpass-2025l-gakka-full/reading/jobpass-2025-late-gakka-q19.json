@@ -1,0 +1,275 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=13",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf",
+    "law_reference_date": "2025-12-07"
+  },
+  "original": {
+    "prompt": "労働に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "① 労働時間とは労働開始時間から終了時間の間まで、休憩時間を含んだ拘束時間のことで、労働基準法により上限時間が定められており、これを超える時間外労働には割増賃金が発生する定めがある。",
+      "② 裁量労働制は、１週間、１ヵ月、３ヵ月などの一定期間の総労働時間をあらかじめ定めておき、日々の出社・退社の時刻を労働者本人の裁量に任せる制度である。",
+      "③ ワークライフバランスは、仕事よりも個人の趣味や家族との時間を優先する働き方であり、労働者の価値観は仕事よりも個人の時間を楽しむことを優先する考えに変化している。",
+      "④ 労働者の休日・休暇には、法定休日、祝日、正月休みなどの休日と年次有給休暇があるが、働き方改革関連法改正により、年次有給休暇は年間に定められた日数の取得が義務化されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "誤／誤／誤／正"
+      },
+      {
+        "label_official": "イ",
+        "text": "正／正／誤／誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "誤／正／正／誤"
+      },
+      {
+        "label_official": "エ",
+        "text": "正／誤／正／正"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "労働について、正誤の組み合わせで適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。労働時間と休暇。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述1。労働時間とは労働開始時間から終了時間の間まで、休憩時間を含んだ拘束時間のことで、労働基準法により上限時間が定められており、これを超える時間外労働には割増賃金が発生する定めがある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述2。裁量労働制は、1週間、1ヵ月、3ヵ月などの一定期間の総労働時間をあらかじめ定めておき、日々の出社、退社の時刻を労働者本人の裁量に任せる制度である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述3。ワークライフバランスは、仕事よりも個人の趣味や家族との時間を優先する働き方であり、労働者の価値観は仕事よりも個人の時間を楽しむことを優先する考えに変化している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述4。労働者の休日、休暇には、法定休日、祝日、正月休みなどの休日と年次有給休暇があるが、働き方改革関連法改正により、年次有給休暇は年間に定められた日数の取得が義務化されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。記述1は誤り。記述2は誤り。記述3は誤り。記述4は正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。記述1は正しい。記述2は正しい。記述3は誤り。記述4は誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。記述1は誤り。記述2は正しい。記述3は正しい。記述4は誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。記述1は正しい。記述2は誤り。記述3は正しい。記述4は正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働について、正誤の組み合わせで適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ア]"
+      ],
+      "say": "正解はアです。記述1、2、3は誤り、4は正しい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "年次有給休暇が10日以上付与される労働者については、使用者は基準日から1年以内に5日を取得させる必要があります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "労働時間は使用者の指揮命令下にある時間です。休憩時間を含む拘束時間とは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "始業と終業の時刻を自分で決めるのはフレックスタイム制の説明です。裁量労働制では、対象業務について定めた時間を働いたものとみなします。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "ワークライフバランスは、仕事と生活の調和を図る考え方です。生活の一方だけを常に優先する趣旨ではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "労働時間、勤務時刻、休暇の取得義務は、それぞれ別のルールです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "誤／誤／誤／正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "正／正／誤／誤",
+      "error_span": "正／正／誤／誤",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "誤／正／正／誤",
+      "error_span": "誤／正／正／誤",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "正／誤／正／正",
+      "error_span": "正／誤／正／正",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "記述3"
+    },
+    {
+      "literal": "④",
+      "meaning": "記述の番号",
+      "reading": "記述4"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "年次有給休暇とフレックスタイム制",
+      "source": "https://laws.e-gov.go.jp/law/322AC0000000049"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=4",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "製造業の職位階層間や部門間の業務の流れに関する記述について、最も適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "会社全体の方針として利益率の向上を掲げ、消費者向けの製品から法人向けの製品に事業を注力する中長期計画を立案して、経営資源であるヒト、モノ、カネ、情報を各部門に分配することは、中間管理職の役割である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "取引先や競合他社への対応などの組織内で伝達される情報は、経営管理者から指示・命令として一般社員に伝達されることにより効率的に組織が運営できるが、一般社員から経営管理者に情報を上げると、組織運営が非効率になる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ライン部門とは、生産部門や営業部門など直接的に利益を上げる活動を行う部門のことで、例えば、生産部門が必要な品質と利益を確保できるコストで生産し、営業部門が販売計画を満たすよう取引先から受注するなどの役割がある。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "製造業の職位や部門間の業務について、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。製造業の部門と職位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製造業の職位階層間や部門間の業務の流れに関する記述について、最も適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。会社全体の方針として利益率の向上を掲げ、消費者向けの製品から法人向けの製品に事業を注力する中長期計画を立案して、経営資源であるヒト、モノ、カネ、情報を各部門に分配することは、中間管理職の役割である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。取引先や競合他社への対応などの組織内で伝達される情報は、経営管理者から指示、命令として一般社員に伝達されることにより効率的に組織が運営できるが、一般社員から経営管理者に情報を上げると、組織運営が非効率になる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ライン部門とは、生産部門や営業部門など直接的に利益を上げる活動を行う部門のことで、例えば、生産部門が必要な品質と利益を確保できるコストで生産し、営業部門が販売計画を満たすよう取引先から受注するなどの役割がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製造業の職位や部門間の業務について、最も適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ウ]"
+      ],
+      "say": "正解はウです。生産部門や営業部門がライン部門に当たるという記述。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "会社全体の方針や経営資源の配分は経営層の役割です。中間管理職はその方針を担当部門の計画や運営に落とし込みます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "現場の情報を上に届けることで、経営管理者は実情を踏まえて判断できます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "生産部門が製品を作り、営業部門が受注するように、主な事業の遂行に直接関わる部門がライン部門です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "組織では、事業を直接進める機能と、その活動を支える機能を分けて考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "会社全体の方針として利益率の向上を掲げ、消費者向けの製品から法人向けの製品に事業を注力する中長期計画を立案して、経営資源であるヒト、モノ、カネ、情報を各部門に分配することは、中間管理職の役割である。",
+      "error_span": "会社全体の方針として利益率の向上を掲げ、消費者向けの製品から法人向けの製品に事業を注力する中長期計画を立案して、経営資源であるヒト、モノ、カネ、情報を各部門に分配することは、中間管理職の役割である。",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "取引先や競合他社への対応などの組織内で伝達される情報は、経営管理者から指示・命令として一般社員に伝達されることにより効率的に組織が運営できるが、一般社員から経営管理者に情報を上げると、組織運営が非効率になる。",
+      "error_span": "取引先や競合他社への対応などの組織内で伝達される情報は、経営管理者から指示・命令として一般社員に伝達されることにより効率的に組織が運営できるが、一般社員から経営管理者に情報を上げると、組織運営が非効率になる。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ライン部門とは、生産部門や営業部門など直接的に利益を上げる活動を行う部門のことで、例えば、生産部門が必要な品質と利益を確保できるコストで生産し、営業部門が販売計画を満たすよう取引先から受注するなどの役割がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}

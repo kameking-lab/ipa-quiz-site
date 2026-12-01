@@ -1,0 +1,208 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=5",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "ユニバーサルサービスに関する記述について、下記の に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "国籍、年齢、性別、障がいの有無にかかわらず、 ① サービスを提供する仕組みや考え方のこと。例えば、スロープや手すりの設置、段差などの障害物を撤去するといったハード面の対応である ② だけでなく、情報提供や人的対応といったソフト面も含まれる。事例として以下のようなものがある。例１） ③ へのサービス：はっきりとした口調で、ゆっくりと話し、複雑な説明や案内などはメモを書いてお渡しする。例２）外国人へのサービス：外国語への対応や図・記号を使用した案内、異文化に対する社員教育など、事前に対応の準備をする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "既存の障害物を取り除いて／ユニバーサルデザイン／高齢者"
+      },
+      {
+        "label_official": "イ",
+        "text": "既存の障害物を取り除いて／バリアフリー／耳の不自由な人"
+      },
+      {
+        "label_official": "ウ",
+        "text": "あらかじめ、すべての人を想定して／ユニバーサルデザイン／耳の不自由な人"
+      },
+      {
+        "label_official": "エ",
+        "text": "あらかじめ、すべての人を想定して／バリアフリー／高齢者"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "空欄に入れるべき語句の組み合わせとして、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ユニバーサルサービス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "国籍、年齢、性別、障がいの有無にかかわらず、空欄1 サービスを提供する仕組みや考え方のこと。例えば、スロープや手すりの設置、段差などの障害物を撤去するといったハード面の対応である空欄2 だけでなく、情報提供や人的対応といったソフト面も含まれる。事例として次のようなものがある。例1。空欄3 へのサービス、はっきりとした口調で、ゆっくりと話し、複雑な説明や案内などはメモを書いてお渡しする。例2。外国人へのサービス、外国語への対応や図、記号を使用した案内、異文化に対する社員教育など、事前に対応の準備をする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ユニバーサルサービスに関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1は既存の障害物を取り除いて。空欄2はユニバーサルデザイン。空欄3は高齢者。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は既存の障害物を取り除いて。空欄2はバリアフリー。空欄3は耳の不自由な人。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1はあらかじめ、すべての人を想定して。空欄2はユニバーサルデザイン。空欄3は耳の不自由な人。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄1はあらかじめ、すべての人を想定して。空欄2はバリアフリー。空欄3は高齢者。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入れるべき語句の組み合わせとして、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[エ]"
+      ],
+      "say": "正解はエです。あらかじめ、すべての人を想定して。バリアフリー。高齢者。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ユニバーサルデザインは、初めからできるだけ多くの人が使えるよう設計する考え方です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "ユニバーサルサービスは、利用者の多様性をあらかじめ想定します。段差などを除く対策はバリアフリーです。ゆっくり話し、複雑な情報をメモで補うのは、設問では高齢者への配慮に当たります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設備と、情報や人による支援の両方が、使いやすさにつながります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "既存の障害物を取り除いて／ユニバーサルデザイン／高齢者",
+      "error_span": "既存の障害物を取り除いて／ユニバーサルデザイン／高齢者",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "既存の障害物を取り除いて／バリアフリー／耳の不自由な人",
+      "error_span": "既存の障害物を取り除いて／バリアフリー／耳の不自由な人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "あらかじめ、すべての人を想定して／ユニバーサルデザイン／耳の不自由な人",
+      "error_span": "あらかじめ、すべての人を想定して／ユニバーサルデザイン／耳の不自由な人",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "あらかじめ、すべての人を想定して／バリアフリー／高齢者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "記述3"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=11",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf",
+    "law_reference_date": "2025-12-07"
+  },
+  "original": {
+    "prompt": "所得税に関する記述について、下線部の語句のうち適切なものを選択肢から選べ。",
+    "conditions": [
+      "会社は、従業員に１年間に支払った給与から給与の金額に応じた給与所得控除を差し引き、さらに配偶者や扶養親族等の状況に応じた雑損控除などを差し引いて課税所得金額を計算する。この課税所得金額に超過累進税率を掛けた金額が所得税であり、その額とその１年間に月々の給与等から天引きされた源泉所得税額の差額を精算することを確定申告という。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "給与所得控除"
+      },
+      {
+        "label_official": "イ",
+        "text": "雑損控除"
+      },
+      {
+        "label_official": "ウ",
+        "text": "確定申告"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "所得税に関する語句のうち、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。給与にかかる所得税。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "会社は、従業員に1年間に支払った給与から給与の金額に応じた給与所得控除を差し引き、さらに配偶者や扶養親族等の状況に応じた雑損控除などを差し引いて課税所得金額を計算する。この課税所得金額に超過累進税率を掛けた金額が所得税であり、その額とその1年間に月々の給与等から天引きされた源泉所得税額の差額を精算することを確定申告という。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "所得税に関する記述について、選択肢に挙げた語句のうち適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。給与所得控除。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。雑損控除。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。確定申告。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "所得税に関する語句のうち、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ア]"
+      ],
+      "say": "正解はアです。給与所得控除。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "給与の収入金額から給与所得控除を差し引いて給与所得を求めます。その後で所得控除を差し引き、課税所得を計算します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "雑損控除は災害や盗難などによる損失が対象です。配偶者や扶養親族の状況には配偶者控除や扶養控除などが関わります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "会社が給与から源泉徴収した所得税の過不足を精算する手続きは、年末調整です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "給与所得控除と、その後に差し引く各種の所得控除は、計算の段階が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "給与所得控除",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "雑損控除",
+      "error_span": "雑損控除",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "確定申告",
+      "error_span": "確定申告",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "給与所得控除",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+    },
+    {
+      "claim": "雑損控除",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm"
+    },
+    {
+      "claim": "年末調整",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2662.htm"
+    }
+  ]
+}

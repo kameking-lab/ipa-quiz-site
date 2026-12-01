@@ -1,0 +1,208 @@
+{
+  "question_id": "jobpass-2025-late-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-2.pdf#page=2",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf"
+  },
+  "original": {
+    "prompt": "コーポレートガバナンスに関する記述について、下記の に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+    "conditions": [
+      "① の勝手な暴走を食い止めるために、株主をはじめ、顧客、従業員、取引先、金融機関、 ② など、企業を取り巻く ③ のさまざまな意見を踏まえ、相互の利害関係を調整しながら経営を行おうという考え方である。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "経営者／地域社会／ステークホルダー"
+      },
+      {
+        "label_official": "イ",
+        "text": "経営者／競合他社／インフルエンサー"
+      },
+      {
+        "label_official": "ウ",
+        "text": "管理職／地域社会／インフルエンサー"
+      },
+      {
+        "label_official": "エ",
+        "text": "管理職／競合他社／ステークホルダー"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "空欄に入れるべき語句の組み合わせとして、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。コーポレートガバナンス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄1 の勝手な暴走を食い止めるために、株主をはじめ、顧客、従業員、取引先、金融機関、空欄2 など、企業を取り巻く空欄3 のさまざまな意見を踏まえ、相互の利害関係を調整しながら経営を行おうという考え方である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コーポレートガバナンスに関する記述について、空欄に入れるべき語句の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄1は経営者。空欄2は地域社会。空欄3はステークホルダー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は経営者。空欄2は競合他社。空欄3はインフルエンサー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄1は管理職。空欄2は地域社会。空欄3はインフルエンサー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄1は管理職。空欄2は競合他社。空欄3はステークホルダー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入れるべき語句の組み合わせとして、適切なものはどれですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[ア]"
+      ],
+      "say": "正解はアです。経営者、地域社会、ステークホルダー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "経営を監督して経営者の独断を抑えます。利害を調整する相手には、株主や顧客だけでなく、事業の影響を受ける地域社会も含まれます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "インフルエンサーは他者の行動に影響力を持つ人を指します。企業を取り巻く利害関係者の総称はステークホルダーです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ステークホルダーは、企業を取り巻く利害関係者です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "経営者／地域社会／ステークホルダー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "経営者／競合他社／インフルエンサー",
+      "error_span": "経営者／競合他社／インフルエンサー",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "管理職／地域社会／インフルエンサー",
+      "error_span": "管理職／地域社会／インフルエンサー",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "管理職／競合他社／ステークホルダー",
+      "error_span": "管理職／競合他社／ステークホルダー",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "記述1"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "記述2"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "記述3"
+    }
+  ]
+}
