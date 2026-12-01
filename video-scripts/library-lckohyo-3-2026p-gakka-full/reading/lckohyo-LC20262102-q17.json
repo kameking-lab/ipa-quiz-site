@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。水溶液の水素イオン濃度を水素イオン濃度を表すエイチプラスで表したとき、この水溶液のピーエイチは、水素イオン濃度の常用対数となる、という記述です。",
+      "say": "正解は1番。ピーエイチを水素イオン濃度の対数だけで表す式が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水素イオン濃度の常用対数にマイナスを付けた値がピーエイチです。1番の式にはマイナスがありません。",
+      "say": "1番の式にはマイナスがありません。ピーエイチは、簡単には、水素イオン濃度の常用対数にマイナスを付けた値です。常用対数は、10を何乗した値かを示します。水素イオンが多くなるとピーエイチは小さくなるので、符号が大切です。2番はカルシウムの量を炭酸カルシウムに換算した硬度です。3番は細かな粒が浮いた水の濁り、4番は薬品の色の変化で酸消費量を調べる方法です。5番の電気伝導率は水に溶けた成分のおおよその量を知る手がかりです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水素イオン濃度が高くなると、ピーエイチは小さくなります。",
+      "say": "ピーエイチの式では負の符号を確認し、水素イオンが多いほど値が小さくなると押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,8 +153,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "水溶液の水素イオン濃度を[H⁺]で表したとき、この水溶液のpＨは、log[H⁺]となる",
-      "error_span": null,
+      "judgement_span": "log[H⁺]",
+      "error_span": "log[H⁺]",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -162,7 +162,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "カルシウム硬度は、水中のカルシウムイオンの量を、これに対応する炭酸カルシウムの量に換算して試料１リットル中のmg数で表す",
-      "error_span": "カルシウム硬度は、水中のカルシウムイオンの量を、これに対応する炭酸カルシウムの量に換算して試料１リットル中のmg数で表す",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "濁度は、水中に懸濁する不純物によって水が濁る程度を示すもので、濁度１度(カオリン)は、水１リットル中に白陶土(カオリン)１㎎を含む濁りである",
-      "error_span": "濁度は、水中に懸濁する不純物によって水が濁る程度を示すもので、濁度１度(カオリン)は、水１リットル中に白陶土(カオリン)１㎎を含む濁りである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "酸消費量(pＨ4.8)を滴定する場合は、メチルレッド溶液を指示薬として用いる",
-      "error_span": "酸消費量(pＨ4.8)を滴定する場合は、メチルレッド溶液を指示薬として用いる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "水の電気伝導率は、ｍＳ/ｍ、µＳ/ｍなどで表され、ボイラー水の電気伝導率を測定することで、水中の電解質の濃度の概略値を知ることができる",
-      "error_span": "水の電気伝導率は、ｍＳ/ｍ、µＳ/ｍなどで表され、ボイラー水の電気伝導率を測定することで、水中の電解質の濃度の概略値を知ることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -236,6 +236,32 @@
       "literal": "S",
       "meaning": "変数・略語・ラベル",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "水質を表す指標",
+      "rows": [
+        [
+          "pH",
+          "水素イオンが多いほど低い"
+        ],
+        [
+          "硬度",
+          "水に溶けたカルシウムなどの量"
+        ],
+        [
+          "濁度",
+          "水中に浮く粒による濁り"
+        ],
+        [
+          "電気伝導率",
+          "電気の通しやすさ"
+        ]
+      ],
+      "caption": "水の何を測る指標かで見分ける"
     }
   ]
 }

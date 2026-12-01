@@ -180,7 +180,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビーです。",
+      "say": "正解は1番。安全弁の個数のエーと、取り付け方のビーが規定に合います。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー・ビーが規定に合う。過熱器の安全弁は出口付近に設け、温度ではなく圧力を制限する。",
+      "say": "1番のエーは、安全弁は原則二つ以上で、伝熱面積が50平方メートル以下なら一つにできるという規定です。安全弁は、圧力が上がりすぎたときに開く弁です。ビーは、点検しやすい所に直接付け、弁軸を垂直にする規定です。シーは過熱器の入口付近としていますが、規格は出口付近です。ディーは100度を超える温水ボイラーに安全弁を備えるとしていますが、その境目は120度を超える場合です。",
       "transform_codes": [
         "label",
         "format"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "温水ボイラーに必要な逃がし弁と蒸気ボイラーの安全弁を区別する。",
+      "say": "安全弁の法令問題では、個数、取り付ける位置、温水ボイラーで必要となる温度を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,7 +219,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -302,8 +302,34 @@
   ],
   "evidence": [
     {
-      "claim": "Ａ・Ｂが規定に合う。 過熱器の安全弁は出口付近に設け、温度ではなく圧力を制限する。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "ボイラー構造規格第62条、第63条、第65条。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "安全弁の規定で比べる条件",
+      "rows": [
+        [
+          "蒸気ボイラー",
+          "原則2個以上、伝熱面積50 m²以下なら1個可"
+        ],
+        [
+          "取付け",
+          "点検しやすい位置に直接、弁軸は鉛直"
+        ],
+        [
+          "過熱器",
+          "出口付近に安全弁"
+        ],
+        [
+          "温水ボイラー",
+          "水温120 ℃超では安全弁"
+        ]
+      ],
+      "caption": "入口・出口、以下・超を取り違えない"
     }
   ]
 }

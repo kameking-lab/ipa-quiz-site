@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ガラス水面計でない他の水面測定装置として験水コックを設ける場合にはという記述です。",
+      "say": "正解は2番。験水コックを3個以上付けるという定めはありません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "験水コックは所定の高さの範囲に2個以上設ける。3個以上という数量が規定と異なる。",
+      "say": "2番は、鋳鉄製ボイラーで、験水コックを3個以上付けるとしています。験水コックは、開けたときに出るのが水か蒸気かで、水位を調べるための弁です。この規格では、ガラスの水面計に相当する高さの範囲に2個以上です。1番の吹出し管は、底にたまるものを排出するために備えます。3番は一定の圧力を超える温水用の温度制御、4番は圧力のある給水源の管を返り管につなぐ規定です。5番は蒸気用の水圧試験の条件です。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "鋳鉄製ボイラーの圧力・温度制限は鋼製と区別する。",
+      "say": "鋳鉄製ボイラーの験水コックは、所定の高さの範囲に2個以上です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,14 +156,14 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "蒸気ボイラーには、スケールその他の沈殿物を排出することができる吹出し管であって吹出し弁又は吹出しコックを取り付けたものを備えなければならない",
-      "error_span": "蒸気ボイラーには、スケールその他の沈殿物を排出することができる吹出し管であって吹出し弁又は吹出しコックを取り付けたものを備えなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ガラス水面計でない他の水面測定装置として験水コックを設ける場合には、ガラス水面計のガラス管取付位置と同等の高さの範囲において３個以上取り付けなければならない",
+      "judgement_span": "３個以上取り付けなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -172,7 +172,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "温水ボイラーで圧力が0.3ＭPaを超えるものには、温水温度が120℃を超えないように温水温度自動制御装置を設けなければならない",
-      "error_span": "温水ボイラーで圧力が0.3ＭPaを超えるものには、温水温度が120℃を超えないように温水温度自動制御装置を設けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "給水が水道その他圧力を有する水源から供給される場合には、当該水源に係る管を返り管に取り付けなければならない",
-      "error_span": "給水が水道その他圧力を有する水源から供給される場合には、当該水源に係る管を返り管に取り付けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "蒸気ボイラーにあっては、0.2ＭPaの圧力により水圧試験を行い、異状のないものでなければならない",
-      "error_span": "蒸気ボイラーにあっては、0.2ＭPaの圧力により水圧試験を行い、異状のないものでなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -207,8 +207,18 @@
   ],
   "evidence": [
     {
-      "claim": "験水コックは所定の高さの範囲に２個以上設ける。 ３個以上という数量が規定と異なる。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "ボイラー構造規格第93条・第97条から第100条。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "鋳鉄製ボイラーの験水コックは2個以上",
+      "error_span": "３個以上取り付けなければならない"
     }
   ]
 }

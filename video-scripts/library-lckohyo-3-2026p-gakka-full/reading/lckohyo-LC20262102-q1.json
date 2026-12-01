@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ボイラーの運転圧力が低いほど蒸気の比体積が大きくなるため、循環比を小さくし、水管内で蒸気が占める体積割合を抑える必要があるです。",
+      "say": "正解は5番。低圧では循環比を小さくする、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "低圧ほど蒸気の比体積が大きいため、循環比を大きくして管内の蒸気体積割合を抑える。",
+      "say": "5番は、圧力が低いと蒸気の比体積が大きいので、循環比を小さくするとしています。比体積とは、同じ重さのものが占める体積です。低圧の蒸気は同じ重さでも大きく広がります。水管内が蒸気でいっぱいにならないよう、蒸気になる分に対して、回る水の割合を大きくします。1番のように蒸気が管にとどまると、水ほど壁から熱を受け取れず、壁が熱くなります。2番の蒸気ドラムは、水と蒸気を分けます。3番のように水が多く流れるほど流れにくさも増します。4番の自然循環を起こすのは、水だけの下降管と、蒸気が混じる上昇管の密度差です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "循環比を小さくするという記述が逆である。",
+      "say": "低圧ほど同じ重さの蒸気が広がるため、循環比を大きくして水管内の蒸気の体積割合を抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,7 +146,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "水管内に蒸気が停滞すると、蒸気と水管表面との間の熱伝達率は、沸騰水と水管表面との間の熱伝達率に比べてはるかに小さいので、管壁温度を著しく上昇させる",
-      "error_span": "水管内に蒸気が停滞すると、蒸気と水管表面との間の熱伝達率は、沸騰水と水管表面との間の熱伝達率に比べてはるかに小さいので、管壁温度を著しく上昇させる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -154,7 +154,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "上昇管を上昇した蒸気は、蒸気ドラムで水分が分離された後に外部に供給され、その分の給水が蒸気ドラムに供給される",
-      "error_span": "上昇管を上昇した蒸気は、蒸気ドラムで水分が分離された後に外部に供給され、その分の給水が蒸気ドラムに供給される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -162,7 +162,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ボイラー圧力にかかわらず、熱負荷を増すと、上昇管内の蒸気割合が増大し、循環力は増大するが、循環量の増加に伴って流動抵抗も増大する",
-      "error_span": "ボイラー圧力にかかわらず、熱負荷を増すと、上昇管内の蒸気割合が増大し、循環力は増大するが、循環量の増加に伴って流動抵抗も増大する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -170,17 +170,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "下降管内の水と上昇管内の気水混合物の密度の差により循環力が生じる",
-      "error_span": "下降管内の水と上昇管内の気水混合物の密度の差により循環力が生じる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ボイラーの運転圧力が低いほど蒸気の比体積が大きくなるため、循環比を小さくし、水管内で蒸気が占める体積割合を抑える必要がある",
-      "error_span": null,
+      "judgement_span": "循環比を小さくし",
+      "error_span": "循環比を小さくし",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "水管ボイラーで水が循環する理由",
+      "rows": [
+        [
+          "下降管",
+          "水の密度が大きい"
+        ],
+        [
+          "上昇管",
+          "蒸気が混ざって密度が小さい"
+        ],
+        [
+          "低圧での対策",
+          "循環比を大きくする"
+        ]
+      ],
+      "caption": "蒸気が広がるときは、水の循環を確保する"
     }
   ]
 }

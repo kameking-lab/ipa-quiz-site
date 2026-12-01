@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。スートブローが終了したら、蒸気の元弁及びドレン弁を確実に閉止する、という記述です。",
+      "say": "正解は3番。終わったら蒸気の元弁とドレン弁を両方閉める、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "終了後は蒸気元弁を閉め、ドレン弁を開いて凝縮水を排出する。ドレン弁まで閉じると次回の湿った蒸気噴射や腐食の原因になる。",
+      "say": "3番は、すすを吹き払った後で、蒸気の元弁とドレン弁を両方閉じるとしています。元弁は蒸気の供給を止める弁です。ドレン弁は、冷えた蒸気が水になったものを外に出す弁です。作業後に水を残さないため、元弁を閉じ、ドレン弁は開いて排出します。1番は、燃焼ガスが通る側のすすを落とす目的です。2番の乾いた蒸気は水滴の混じりを減らした蒸気です。4番では流れに沿って上流から順にすすを落とし、5番では休止中に噴射口などの変形を確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "蒸気を止める操作と、水を排出する操作を分けて判断します。",
+      "say": "すすを落とした後は、蒸気の供給は止め、水になった分を排出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "スートブローの目的は、主としてボイラーの伝熱面の外面に付着したすすの除去である",
-      "error_span": "スートブローの目的は、主としてボイラーの伝熱面の外面に付着したすすの除去である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,15 +156,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "スートブローの蒸気は、ドレンを十分に切って乾燥した蒸気を用いる",
-      "error_span": "スートブローの蒸気は、ドレンを十分に切って乾燥した蒸気を用いる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "スートブローが終了したら、蒸気の元弁及びドレン弁を確実に閉止する",
-      "error_span": null,
+      "judgement_span": "蒸気の元弁及びドレン弁を確実に閉止する",
+      "error_span": "蒸気の元弁及びドレン弁を確実に閉止する",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "スートブロワが複数の場合は、原則として燃焼ガスの流れに沿って、上流側からスートブローを行う",
-      "error_span": "スートブロワが複数の場合は、原則として燃焼ガスの流れに沿って、上流側からスートブローを行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "スートブロワのエレメントとノズルの位置及び穴の変形の有無は、ボイラー休止中に必ず点検する",
-      "error_span": "スートブロワのエレメントとノズルの位置及び穴の変形の有無は、ボイラー休止中に必ず点検する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "蒸気元弁を閉じ、ドレン弁を開けて凝縮水を排出する",
+      "error_span": "蒸気の元弁及びドレン弁を確実に閉止する"
     }
   ]
 }

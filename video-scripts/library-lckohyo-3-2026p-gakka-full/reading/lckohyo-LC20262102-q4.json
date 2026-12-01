@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。超臨界圧ボイラーでは、ボイラー水が水の状態から加熱され、沸騰状態を経て連続的に高温高圧蒸気の状態になる、という記述です。",
+      "say": "正解は4番。超臨界圧では沸騰状態を経る、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "臨界圧を超えると水と蒸気の相境界がなく、通常の沸騰過程を経ない。",
+      "say": "4番は、水が沸騰してから高温高圧の蒸気になるとしています。ふだんの沸騰では、液体の水と気体の蒸気が区別でき、泡が見えます。臨界圧を超える圧力では、加熱したときに液体と気体の境目が現れず、性質が連続して変わります。1番は、水を一方から送り、管を通って蒸気を反対側で取り出す構造です。2番は、細い管に成分がたまらないよう、給水を処理する話です。3番は、水と燃料の割合が変わると出口の温度なども変わることです。5番のように用途には大型と小型があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "給水量と燃料量の釣合いが出口温度を左右する。",
+      "say": "超臨界圧では水と蒸気のはっきりした境目が現れず、通常の沸騰の段階を経ません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,7 +146,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一連の長い管系で構成され、給水ポンプによって一端から押し込まれた水が順次、予熱、蒸発、過熱され、他端から過熱蒸気となって取り出される形式のものである",
-      "error_span": "一連の長い管系で構成され、給水ポンプによって一端から押し込まれた水が順次、予熱、蒸発、過熱され、他端から過熱蒸気となって取り出される形式のものである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -154,7 +154,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "細い管内で給水のほとんどが蒸発するので、十分な処理を行った水を使用しなければならない",
-      "error_span": "細い管内で給水のほとんどが蒸発するので、十分な処理を行った水を使用しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -162,15 +162,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "給水量と燃料量の比が変化すると、ボイラー出口の蒸気温度が激しく変化するか、蒸発管出口状態の大きい変化となって現れる",
-      "error_span": "給水量と燃料量の比が変化すると、ボイラー出口の蒸気温度が激しく変化するか、蒸発管出口状態の大きい変化となって現れる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "超臨界圧ボイラーでは、ボイラー水が水の状態から加熱され、沸騰状態を経て連続的に高温高圧蒸気の状態になる",
-      "error_span": null,
+      "judgement_span": "沸騰状態を経て",
+      "error_span": "沸騰状態を経て",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -178,9 +178,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "高圧大容量用としても、また、急速起動を必要とする小形低圧用としても用いられる",
-      "error_span": "高圧大容量用としても、また、急速起動を必要とする小形低圧用としても用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "圧力と沸騰の違い",
+      "rows": [
+        [
+          "臨界圧より低い",
+          "沸騰時に液体と蒸気が分かれる"
+        ],
+        [
+          "臨界圧より高い",
+          "加熱による性質の変化が連続する"
+        ]
+      ],
+      "caption": "超臨界圧では液体と蒸気の境目がない"
     }
   ]
 }

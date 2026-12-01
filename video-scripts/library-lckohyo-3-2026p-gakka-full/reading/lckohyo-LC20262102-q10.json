@@ -184,7 +184,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは、ビーエス1。ビーは、アール1。シーは、開。ディーは、ビーエス2。イーは、アール2です。",
+      "say": "正解は4番。ビーエス1、アール1、開、ビーエス2、アール2の順です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビーエス1を押すと、1番地のコイル、アール1に通電します。アール1が作動すると2番地の常閉接点、アール1の1が開くため、ビーエス2を押しても2番地のアール2には電流が流れません。",
+      "say": "4番は、最初にビーエス1を押す組み合わせです。電磁リレーは、コイルに電気が流れると接点を切り替える部品です。ビーエス1によって1番地のアール1が働くと、2番地のアール1の1という常閉接点が開きます。常閉とは、リレーが働く前は回路がつながっていることです。開くと電気の道が切れ、ビーエス2を押してもアール2には電気が流れません。1番と2番は最初をビーエス2とします。3番は最初のリレーをアール2とし、5番は接点が閉じるとしています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "先に働いたリレーが、もう一方の枝の回路を開く仕組みです。",
+      "say": "優先回路では、先に働いたアール1が次の回路を開き、アール2への通電を止めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ＢＳ₂、Ｒ₂、閉、ＢＳ₁、Ｒ₁",
-      "error_span": "ＢＳ₂、Ｒ₂、閉、ＢＳ₁、Ｒ₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -220,7 +220,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＢＳ₂、Ｒ₂、開、ＢＳ₁、Ｒ₁",
-      "error_span": "ＢＳ₂、Ｒ₂、開、ＢＳ₁、Ｒ₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＢＳ₁、Ｒ₂、閉、ＢＳ₂、Ｒ₁",
-      "error_span": "ＢＳ₁、Ｒ₂、閉、ＢＳ₂、Ｒ₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -244,7 +244,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ＢＳ₁、Ｒ₁、閉、ＢＳ₂、Ｒ₂",
-      "error_span": "ＢＳ₁、Ｒ₁、閉、ＢＳ₂、Ｒ₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -340,6 +340,28 @@
       "source_images": [
         "/exam-library/lckohyo-LC20262102/text-q10-p6-fig1.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "優先回路の順序",
+      "rows": [
+        [
+          "1",
+          "BS₁を押してR₁が作動"
+        ],
+        [
+          "2",
+          "2番地の常閉接点R₁₋₁が開く"
+        ],
+        [
+          "3",
+          "BS₂を押してもR₂は作動しない"
+        ]
+      ],
+      "caption": "接点が開くと電流の道が切れる"
     }
   ]
 }

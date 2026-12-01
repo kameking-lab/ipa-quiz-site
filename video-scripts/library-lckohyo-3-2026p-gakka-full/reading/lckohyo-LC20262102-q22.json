@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。天然ガスのうち乾性ガスは、可燃性成分のほとんどがメタンで、その発熱量は湿性ガスより大きいです。",
+      "say": "正解は3番。乾性ガスの方が湿性ガスより発熱量が大きい、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ標準体積で比較すると、重い炭化水素を含む湿性ガスの発熱量が乾性ガスより大きい。乾性ガスはメタンを主成分とする。",
+      "say": "3番は、メタンが中心の乾性ガスの方が、湿性ガスより多く熱を出すとしています。この問題では、同じ温度と圧力で、同じ体積のガスを比べます。湿性ガスにはメタンより重い炭化水素も含まれるので、この比べ方では湿性ガスの方が大きい発熱量になります。1番は気体を送る配管の太さ、2番は火の明るさと熱の伝わり方の違いです。4番は液化天然ガス、5番は液化石油ガスの特徴です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ここでは発熱量を同じ標準体積当たりで比較している点が条件です。",
+      "say": "天然ガスの発熱量は、同じ標準体積で比べると湿性ガスの方が乾性ガスより大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "気体燃料は、配管口径が液体燃料に比べて太くなるので、配管費、制御機器費などが高くなる",
-      "error_span": "気体燃料は、配管口径が液体燃料に比べて太くなるので、配管費、制御機器費などが高くなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -172,15 +172,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガス火炎は、油火炎に比べて輝度が低く、燃焼室での輝炎による放射伝熱量は減るが、接触伝熱面での対流伝熱量は増す",
-      "error_span": "ガス火炎は、油火炎に比べて輝度が低く、燃焼室での輝炎による放射伝熱量は減るが、接触伝熱面での対流伝熱量は増す",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "天然ガスのうち乾性ガスは、可燃性成分のほとんどがメタンで、その発熱量は湿性ガスより大きい",
-      "error_span": null,
+      "judgement_span": "その発熱量は湿性ガスより大きい",
+      "error_span": "その発熱量は湿性ガスより大きい",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＬＮＧは、天然ガスを脱硫・脱炭酸プロセスで精製した後、－162℃に冷却し、液化したものである",
-      "error_span": "ＬＮＧは、天然ガスを脱硫・脱炭酸プロセスで精製した後、－162℃に冷却し、液化したものである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ＬＰＧは、硫黄分がほとんどなく、かつ、空気より重く、その発熱量は天然ガスより大きい",
-      "error_span": "ＬＰＧは、硫黄分がほとんどなく、かつ、空気より重く、その発熱量は天然ガスより大きい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -221,6 +221,16 @@
       "literal": "LPG",
       "meaning": "変数・略語・ラベル",
       "reading": "エルピージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "同じ標準体積では湿性ガスの方が大きい",
+      "error_span": "その発熱量は湿性ガスより大きい"
     }
   ]
 }

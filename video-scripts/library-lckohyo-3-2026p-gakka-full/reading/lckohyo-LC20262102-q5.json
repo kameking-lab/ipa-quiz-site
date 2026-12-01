@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。73キログラム毎時です。",
+      "say": "正解は1番。重油の消費量は、毎時73キログラムに最も近くなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "給水が持つ比エンタルピは、24度に水の比熱4.187を掛けて、約100.5キロジュール毎キログラムです。2780からこれを引き、毎時1000キログラムを掛けると、蒸気に渡す熱は毎時約268万キロジュールです。効率0.90と、重油1キログラム当たり41000キロジュールで順に割ると、毎時約72.6キログラムになります。",
+      "say": "1番の毎時73キログラムを、蒸気に必要な熱から求めます。条件は毎時1000キログラムの蒸気、効率90パーセントです。蒸気は1キログラム当たり2780キロジュールの熱を持ち、給水は24度です。水の比熱は4点187、重油の発熱量は1キログラム当たり41メガジュールです。比熱は水1キログラムを1度上げるのに必要な熱の量です。最初に24に4点187をかけ、給水が持つ熱を約100点5キロジュールとします。2780から引き、毎時1000キログラム分をかけると、蒸気に渡す熱は毎時約268万キロジュールです。燃料の熱のうち使えるのは90パーセントなので、0点9で割ります。さらに、重油1キログラムの4万1000キロジュールで割ると、毎時約72点6キログラムです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -162,7 +162,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "蒸気の比エンタルピから給水の分を引いた熱量に、ボイラー効率を反映させます。",
+      "say": "給水がすでに持っている熱を引き、必要な熱を効率と燃料1キログラム当たりの発熱量で順に割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "78kg/h",
-      "error_span": "78kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "726kg/h",
-      "error_span": "726kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1221kg/h",
-      "error_span": "1221kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1312kg/h",
-      "error_span": "1312kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -244,6 +244,36 @@
       "literal": "kg/h",
       "meaning": "単位・略語・記号",
       "reading": "キログラム毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "蒸気の熱から重油の使用量へ",
+      "rows": [
+        [
+          "給水の熱",
+          "24 × 4.187 ≒ 100.5 kJ/kg"
+        ],
+        [
+          "蒸気に渡す熱",
+          "(2,780 − 100.5) × 1,000 ≒ 2,679,500 kJ/h"
+        ],
+        [
+          "重油使用量",
+          "2,679,500 ÷ 0.90 ÷ 41,000 ≒ 72.6 kg/h"
+        ]
+      ],
+      "caption": "毎時73 kgに最も近い",
+      "progressive": true,
+      "pinned_numbers": [
+        "蒸発量 1,000 kg/h",
+        "効率 90%",
+        "重油 41 MJ/kg",
+        "蒸気 2,780 kJ/kg",
+        "給水 24 ℃・比熱 4.187 kJ/(kg·K)"
+      ]
     }
   ]
 }

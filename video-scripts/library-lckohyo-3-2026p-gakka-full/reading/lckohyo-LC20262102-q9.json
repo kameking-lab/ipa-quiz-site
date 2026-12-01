@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電子式圧力検出器です。",
+      "say": "正解は2番。ピエゾ抵抗式を使う機器は、電子式圧力検出器です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "圧力による素子の抵抗変化を利用するのがピエゾ抵抗式圧力検出器である。バイメタルは熱膨張差、測温抵抗体は温度による抵抗変化、熱電対は熱起電力を利用する。",
+      "say": "2番の電子式圧力検出器は、圧力による電気抵抗の変化を使います。物を押すとわずかに形が変わり、電気の流れにくさが変わる性質をピエゾ抵抗と呼びます。その変化が圧力を知る手がかりです。1番のバイメタルは、二つの金属の熱による伸びの違いを使います。3番の測温抵抗体は温度による抵抗の変化、4番の熱電対は温度差による電圧を使います。5番のフォトダイオードセルは光を電気信号に変えます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "同じ抵抗変化でも、圧力による変化と温度による変化を分けて考えます。",
+      "say": "同じ抵抗の測定でも、押す力による変化を使うのがピエゾ抵抗式です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "バイメタル式温度検出器",
-      "error_span": "バイメタル式温度検出器",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -169,7 +169,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "測温抵抗体",
-      "error_span": "測温抵抗体",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "熱電対",
-      "error_span": "熱電対",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -185,9 +185,35 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "フォトダイオードセル",
-      "error_span": "フォトダイオードセル",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "検出器と信号の変わる原因",
+      "rows": [
+        [
+          "ピエゾ抵抗式",
+          "圧力で抵抗が変化"
+        ],
+        [
+          "測温抵抗体",
+          "温度で抵抗が変化"
+        ],
+        [
+          "熱電対",
+          "温度差で電圧が発生"
+        ],
+        [
+          "フォトダイオードセル",
+          "光を電気信号に変える"
+        ]
+      ],
+      "caption": "何が変化を起こすかに注目"
     }
   ]
 }

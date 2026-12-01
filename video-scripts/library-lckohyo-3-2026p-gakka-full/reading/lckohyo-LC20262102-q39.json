@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。水柱管とボイラーを結ぶ蒸気側連絡管を水柱管及びボイラーに取り付ける口は、水面計で見ることができる最高水位より上であってはならない、という記述です。",
+      "say": "正解は5番。蒸気側連絡管の取付口を最高水位より上にしてはならない、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "蒸気側連絡管の取付口は、可視最高水位より上に設ける。",
+      "say": "5番は、蒸気が通る管の取付口を、見える最高水位より上にしてはいけないとしています。第71条の表現は、最高水位より下であってはならない、です。蒸気側の管を水のところにつながないためです。1番は遠隔で水位を示す装置を二つ設ける場合の例外です。2番はガラス管の下端と安全な最低水位を合わせる規定です。3番は高い圧力で使う水柱管の材質、4番は水柱管を詰まりにくくする構造の規定です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "水側と蒸気側を適切に連絡して水面計に正しい水位を示す必要がある。",
+      "say": "蒸気側の取付口は最高水位以上、水側の取付口は最低水位以下です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ボイラーには、ガラス水面計を２個以上取り付けなければならないが、遠隔指示水面測定装置を２個取り付けたボイラーでは、そのうちの１個をガラス水面計でない水面測定装置とすることができる",
-      "error_span": "ボイラーには、ガラス水面計を２個以上取り付けなければならないが、遠隔指示水面測定装置を２個取り付けたボイラーでは、そのうちの１個をガラス水面計でない水面測定装置とすることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -160,7 +160,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガラス水面計は、そのガラス管の最下部が安全低水面を指示する位置に取り付けなければならない",
-      "error_span": "ガラス水面計は、そのガラス管の最下部が安全低水面を指示する位置に取り付けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "最高使用圧力1.6ＭPaを超えるボイラーの水柱管は、鋳鉄製としてはならない",
-      "error_span": "最高使用圧力1.6ＭPaを超えるボイラーの水柱管は、鋳鉄製としてはならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,15 +176,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水柱管は、容易に閉そくしない構造としなけなければならない",
-      "error_span": "水柱管は、容易に閉そくしない構造としなけなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "水柱管とボイラーを結ぶ蒸気側連絡管を水柱管及びボイラーに取り付ける口は、水面計で見ることができる最高水位より上であってはならない",
-      "error_span": null,
+      "judgement_span": "最高水位より上であってはならない",
+      "error_span": "最高水位より上であってはならない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -198,8 +198,26 @@
   ],
   "evidence": [
     {
-      "claim": "蒸気側連絡管の取付口は、可視最高水位より上に設ける。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "ボイラー構造規格第69条、第70条、第71条。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "水柱管につながる管の高さ",
+      "rows": [
+        [
+          "蒸気側",
+          "見える最高水位より下であってはならない"
+        ],
+        [
+          "水側",
+          "見える最低水位より上であってはならない"
+        ]
+      ],
+      "caption": "蒸気側は上、水側は下"
     }
   ]
 }

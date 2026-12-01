@@ -156,7 +156,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。10.4キログラム毎時です。",
+      "say": "正解は2番。必要な連続吹出し量は、毎時10点4キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "吹出し水と蒸発水を合わせた量を補給します。塩化物イオンは蒸気に移らないものとし、補給水が持ち込む量と吹出し水で出る量を等しく置きます。毎日の蒸発量5000キログラムに補給水の濃度18を掛け、濃度差の380引く18で割ると、1日約249キログラムです。24で割ると、毎時約10.4キログラムになります。",
+      "say": "2番の毎時10点4キログラムを、塩化物イオンの出入りから求めます。条件は1日5000キログラムが蒸発し、給水の濃度は1リットル当たり18ミリグラム、ボイラー水は380ミリグラムです。蒸発した量と吹き出して捨てた量を、給水で補います。塩化物イオンは蒸気にほぼ移らず、吹出し水だけで外に出ると考えます。吹き出す量を1キログラム増やすたびに、380の濃さの水が出ますが、18の濃さの水も補われます。差の362で、蒸発分の5000に18をかけた量を割ります。1日約249キログラムになり、24で割ると毎時約10点4キログラムです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "吹出し量は、補給水と吹出し水の塩化物イオンの収支から求めます。",
+      "say": "蒸発分の給水が持ち込む塩化物イオンを、吹出し水と給水の濃度差で割る計算です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "9.9kg/h",
-      "error_span": "9.9kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "13.5kg/h",
-      "error_span": "13.5kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "128.4kg/h",
-      "error_span": "128.4kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "248.6kg/h",
-      "error_span": "248.6kg/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -246,6 +246,35 @@
       "literal": "kg/h",
       "meaning": "単位・略語・記号",
       "reading": "キログラム毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "塩化物イオンの収支から吹出し量を求める",
+      "rows": [
+        [
+          "濃度差",
+          "380 − 18 ＝ 362 mg/L"
+        ],
+        [
+          "1日当たり",
+          "5,000 × 18 ÷ 362 ≒ 249 kg/日"
+        ],
+        [
+          "1時間当たり",
+          "249 ÷ 24 ≒ 10.4 kg/h"
+        ]
+      ],
+      "caption": "給水は蒸発量と吹出し量の両方を補う",
+      "progressive": true,
+      "pinned_numbers": [
+        "蒸発量 5,000 kg/日",
+        "ボイラー水 380 mg/L",
+        "給水 18 mg/L",
+        "1日 24時間"
+      ]
     }
   ]
 }

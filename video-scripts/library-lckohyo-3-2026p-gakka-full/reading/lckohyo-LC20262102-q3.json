@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。炉筒の後部に煙室を設け、その煙室を胴の外部に置きその周囲を水で囲んだ構造をウェットバック式というです。",
+      "say": "正解は2番。後部の煙室を胴の外に置くのがウェットバック式、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウェットバック式の後部煙室は胴の内部に置き、水で囲む。胴の外部に置くという位置の説明が誤っている。",
+      "say": "2番は、燃焼ガスが向きを変える後ろの煙室を、胴の外に置くとしています。ウェットバック式では、煙室を胴の内側に収めて、水で囲む構造です。水で囲むからウェットと覚えられます。1番の炉筒煙管ボイラーは、大きな炉筒と、煙が通る細い管を組み合わせます。3番は煙室が水で囲まれないドライバック式の構造の違いです。4番は燃焼ガスが後ろで向きを変えて戻る話です。5番の給水加熱器や空気予熱器は、排ガスに残った熱を回収します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "水に囲まれる煙室が胴の内側にあることを、構造の名称と結び付けます。",
+      "say": "ウェットバック式では、胴の内側の後部煙室を水で囲みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,15 +151,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ボイラー胴中に、一般に径の大きい波形炉筒１本と煙管群を組み合わせてできている",
-      "error_span": "ボイラー胴中に、一般に径の大きい波形炉筒１本と煙管群を組み合わせてできている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "炉筒の後部に煙室を設け、その煙室を胴の外部に置きその周囲を水で囲んだ構造をウェットバック式という",
-      "error_span": null,
+      "judgement_span": "その煙室を胴の外部に置き",
+      "error_span": "その煙室を胴の外部に置き",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -167,7 +167,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ドライバック式には、炉筒後部を鏡板に直接つないだものと、炉筒後面と鏡板を煙管群でつないだものがある",
-      "error_span": "ドライバック式には、炉筒後部を鏡板に直接つないだものと、炉筒後面と鏡板を煙管群でつないだものがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "戻り燃焼方式の燃焼ガスは、炉筒前部から炉筒後部へ流れ、そして炉筒後部で反転して前方に戻る",
-      "error_span": "戻り燃焼方式の燃焼ガスは、炉筒前部から炉筒後部へ流れ、そして炉筒後部で反転して前方に戻る",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -183,7 +183,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エコノマイザや空気予熱器を設けることにより、ボイラー効率が90％以上となるものがある",
-      "error_span": "エコノマイザや空気予熱器を設けることにより、ボイラー効率が90％以上となるものがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -193,6 +193,16 @@
       "literal": "%",
       "meaning": "単位・演算・記号",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "後部煙室を胴の内部に置き、水で囲む",
+      "error_span": "その煙室を胴の外部に置き"
     }
   ]
 }

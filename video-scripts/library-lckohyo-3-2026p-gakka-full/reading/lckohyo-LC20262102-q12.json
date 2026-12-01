@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。他のボイラーの蒸気が共通の蒸気だめに連絡しているときは、蒸気だめ側の蒸気止め弁は必ず閉じて、蒸気を主蒸気管に逆送させて、暖管する、という記述です。",
+      "say": "正解は3番。蒸気だめ側の弁を閉じて蒸気を逆送する、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "共通蒸気だめ側から逆送して暖管する場合、蒸気だめ側の弁を開く必要がある。閉じたままでは蒸気を逆送できない。",
+      "say": "3番は、蒸気をためる共通の容器から管に蒸気を送るのに、その容器側の弁を閉めるとしています。弁を閉じれば通り道が切れるので、逆向きにも蒸気は送れません。1番のドレンは、冷えた蒸気が水になったものです。2番のバイパス弁は蒸気を少しずつ通す別の道です。4番の暖管は、蒸気を送る前に管を少しずつ温めることです。5番は全開後に弁を少し戻し、熱で弁の軸が動かなくなるのを防ぐ話です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ドレンを排出し、急激な送気を避ける。",
+      "say": "管を温める蒸気がどこから来るかをたどると、閉じた弁を通れないことが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "主蒸気管、蒸気だめなどにあるドレン弁を全開し、ドレンを完全に排出する",
-      "error_span": "主蒸気管、蒸気だめなどにあるドレン弁を全開し、ドレンを完全に排出する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,15 +156,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "主蒸気弁にバイパス弁が設けられているときは、バイパス弁を開いて蒸気を少しずつ時間をかけて送り、暖管する",
-      "error_span": "主蒸気弁にバイパス弁が設けられているときは、バイパス弁を開いて蒸気を少しずつ時間をかけて送り、暖管する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "他のボイラーの蒸気が共通の蒸気だめに連絡しているときは、蒸気だめ側の蒸気止め弁は必ず閉じて、蒸気を主蒸気管に逆送させて、暖管する",
-      "error_span": null,
+      "judgement_span": "蒸気だめ側の蒸気止め弁は必ず閉じて",
+      "error_span": "蒸気だめ側の蒸気止め弁は必ず閉じて",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "暖管をよく行った後、主蒸気弁を初めはわずかに開き、次に時間をかけて段階的に開いていく",
-      "error_span": "暖管をよく行った後、主蒸気弁を初めはわずかに開き、次に時間をかけて段階的に開いていく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "主蒸気弁は、特別な場合を除き、全開状態となったら、熱膨張による弁棒の固着を防ぐため、必ず少し戻しておく",
-      "error_span": "主蒸気弁は、特別な場合を除き、全開状態となったら、熱膨張による弁棒の固着を防ぐため、必ず少し戻しておく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "逆送には蒸気だめ側からの通り道が必要",
+      "error_span": "蒸気だめ側の蒸気止め弁は必ず閉じて"
     }
   ]
 }

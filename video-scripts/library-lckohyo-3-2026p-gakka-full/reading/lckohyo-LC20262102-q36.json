@@ -186,7 +186,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビー、ディーです。",
+      "say": "正解は2番。立入禁止のエー、予備品のビー、移動式の検査証のディーが規定に合います。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー・ビー・ディーが規定に合う。表示する職名・氏名はボイラー取扱作業主任者のものであり、ボイラー室管理責任者、ではない。",
+      "say": "2番はエー、ビー、ディーの組み合わせです。エーは、扱いに関係のない人の立入りを禁じ、分かる場所に表示する規定です。ビーは、水面計のガラス管など、交換用の部品と修理道具を備える規定です。ディーは、移動式で検査証かその写しを、仕事を指揮する取扱作業主任者に持たせる規定です。シーの掲示は、ボイラー室管理責任者の職名としています。掲示するのは、検査証と、ボイラー取扱作業主任者の資格と氏名です。",
       "transform_codes": [
         "label",
         "format"
@@ -207,7 +207,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "移動式では検査証又は写しを所持させる。",
+      "say": "掲示するのは取扱作業主任者の資格と氏名で、移動式では主任者が検査証か写しを持ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ，Ｂ",
-      "error_span": "Ａ，Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -233,7 +233,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -241,7 +241,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -249,7 +249,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -293,8 +293,34 @@
   ],
   "evidence": [
     {
-      "claim": "Ａ・Ｂ・Ｄが規定に合う。 表示する職名・氏名はボイラー取扱作業主任者のものであり、「ボイラー室管理責任者」ではない。",
+      "claim": "ボイラー及び圧力容器安全規則第29条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "ボイラー室の管理と検査証",
+      "rows": [
+        [
+          "立入禁止",
+          "関係者以外への禁止を見やすく表示"
+        ],
+        [
+          "備品",
+          "必要な予備品と修理道具"
+        ],
+        [
+          "掲示",
+          "検査証・取扱作業主任者の資格と氏名"
+        ],
+        [
+          "移動式",
+          "主任者が検査証または写しを所持"
+        ]
+      ],
+      "caption": "掲示する情報と携帯する書類を区別する"
     }
   ]
 }

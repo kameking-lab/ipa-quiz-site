@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。圧力計の目もりには、ボイラーの常用圧力を示す位置に、見やすい表示をしなければならない、という記述です。",
+      "say": "正解は4番。圧力計に常用圧力の位置を表示する、という定めはありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "圧力計に表示するのは最高使用圧力である。日常の常用圧力と法令上の許容限度を混同しない。",
+      "say": "4番は、圧力計に、ふだんの運転で使う常用圧力を表示するという内容です。圧力計に目印を付けるのは、使ってよい限度である最高使用圧力の位置です。2番では、水面計の近くに常用水位、つまりふだんの水の高さを表示します。1番は、燃焼ガスに触れる管を熱に強い材料で守る話です。3番の逃がし管と5番の返り管では、水が凍らないように保温などを行います。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "燃焼ガスや凍結から附属配管を保護する規定も確認する。",
+      "say": "圧力計は最高使用圧力、水面計の近くには常用水位を表示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "燃焼ガスに触れる給水管、吹出管及び水面測定装置の連絡管は、耐熱材料で防護しなければならない",
-      "error_span": "燃焼ガスに触れる給水管、吹出管及び水面測定装置の連絡管は、耐熱材料で防護しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -159,7 +159,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "蒸気ボイラーの常用水位は、ガラス水面計又はこれに接近した位置に、現在水位と比較することができるように表示しなければならない",
-      "error_span": "蒸気ボイラーの常用水位は、ガラス水面計又はこれに接近した位置に、現在水位と比較することができるように表示しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -167,14 +167,14 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "逃がし管は、凍結しないように保温その他の措置を講じなければならない",
-      "error_span": "逃がし管は、凍結しないように保温その他の措置を講じなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "圧力計の目もりには、ボイラーの常用圧力を示す位置に、見やすい表示をしなければならない",
+      "judgement_span": "常用圧力を示す位置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -183,15 +183,33 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "温水ボイラーの返り管については、凍結しないように保温その他の措置を講じなければならない",
-      "error_span": "温水ボイラーの返り管については、凍結しないように保温その他の措置を講じなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "圧力計に表示するのは最高使用圧力である。 日常の常用圧力と法令上の許容限度を混同しない。",
+      "claim": "ボイラー及び圧力容器安全規則第28条第1項第5号・第6号。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "計器に表示する値",
+      "rows": [
+        [
+          "圧力計・水高計",
+          "最高使用圧力"
+        ],
+        [
+          "ガラス水面計またはその付近",
+          "常用水位"
+        ]
+      ],
+      "caption": "最高使用圧力と常用水位を区別する"
     }
   ]
 }

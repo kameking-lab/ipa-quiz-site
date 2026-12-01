@@ -192,7 +192,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ディー添字ティーの二乗に円周率パイを掛けて、4で割った式です。",
+      "say": "正解は4番。円周率にのど部の径の二乗をかけ、4で割る式です。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "全量式で使うのは、のど部の円の断面積です。円の半径は、のど部の径であるディー添字ティーの半分です。この半径を二乗して円周率パイを掛けるので、径の二乗に円周率を掛け、4で割ります。",
+      "say": "4番は、のど部という最も狭い部分の円の面積です。条件の記号は、ディーが弁体側の穴の径、ディー添字ティーがのど部の径、エルが弁の上がる高さです。全量式では、のど部の径を使います。円の半径は直径の半分で、円の面積は円周率に半径の二乗をかけます。半分を二乗すると4分の1なので、円周率にのど部の径の二乗をかけて4で割ります。5番は別の径を使っています。1番から3番は弁の上がる高さを入れています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -210,7 +210,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "全量式の吹出し面積には、弁体側弁座口の径や弁体のリフトを使いません。",
+      "say": "全量式安全弁の吹出し面積は、のど部の径から求めた円の面積です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "dL/dt",
-      "error_span": "dL/dt",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "πdL",
-      "error_span": "πdL",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "π(dt)L",
-      "error_span": "π(dt)L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "πd²/4",
-      "error_span": "πd²/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -302,6 +302,31 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262102/text-q6-p4-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "calc",
+      "title": "全量式安全弁の吹出し面積",
+      "rows": [
+        [
+          "のど部の半径",
+          "dₜ ÷ 2"
+        ],
+        [
+          "円の面積",
+          "π × (dₜ ÷ 2)² ＝ πdₜ²/4"
+        ]
+      ],
+      "caption": "円の直径にはのど部の径を使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "d：弁体側弁座口の内径",
+        "dₜ：のど部の径",
+        "L：リフト",
+        "半径＝直径 ÷ 2"
       ]
     }
   ]

@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。貫流ボイラーには、低水位警報装置及び低水位燃料遮断装置を設けなければならない、という記述です。",
+      "say": "正解は5番。貫流ボイラーに低水位警報装置と低水位燃料遮断装置の両方を求める、という定めはありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "貫流ボイラーは水位が明確でないため、一般のドラム式と同じ低水位警報・遮断装置の設置を一律に要求する記述は該当しない。",
+      "say": "5番は、貫流ボイラーに低水位の警報と遮断の両方を設けなければならないとしています。貫流ボイラーでは、ボイラー水が不足したときに燃料を自動で止める装置、またはそれに代わる安全装置を設けます。2番の警報装置は、安全な最低水位を下回る場合などに知らせるものです。3番と4番には、すぐ停止させるのに適さない状況や、構造などで燃料を急に止められない場合に、警報装置に代えられる条件があります。1番は、蒸気ボイラーごとの自動給水調整装置の規定です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "給水の状態に応じた安全装置を区別する。",
+      "say": "貫流ボイラーでは水が不足したときに燃料を止める装置か、代わりとなる安全装置を設けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "自動給水調整装置は、ボイラーごとに設けなければならない",
-      "error_span": "自動給水調整装置は、ボイラーごとに設けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "低水位警報装置とは、水位が安全低水面以下の場合に、警報を発する装置をいう",
-      "error_span": "低水位警報装置とは、水位が安全低水面以下の場合に、警報を発する装置をいう",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ボイラーの使用条件により運転を緊急停止することが適さないボイラーには、低水位燃料遮断装置に代えて、低水位警報装置を設けることができる",
-      "error_span": "ボイラーの使用条件により運転を緊急停止することが適さないボイラーには、低水位燃料遮断装置に代えて、低水位警報装置を設けることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,14 +173,14 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "燃料の性質又は燃焼装置の構造により、緊急遮断が不可能なボイラーには、低水位燃料遮断装置に代えて、低水位警報装置を設けることができる",
-      "error_span": "燃料の性質又は燃焼装置の構造により、緊急遮断が不可能なボイラーには、低水位燃料遮断装置に代えて、低水位警報装置を設けることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "貫流ボイラーには、低水位警報装置及び低水位燃料遮断装置を設けなければならない",
+      "judgement_span": "低水位警報装置及び低水位燃料遮断装置を設けなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -188,8 +188,18 @@
   ],
   "evidence": [
     {
-      "claim": "貫流ボイラーは水位が明確でないため、一般のドラム式と同じ低水位警報・遮断装置の設置を一律に要求する記述は該当しない。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "ボイラー構造規格第84条。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "水不足で燃料を止める装置か、それに代わる安全装置を設ける",
+      "error_span": "低水位警報装置及び低水位燃料遮断装置を設けなければならない"
     }
   ]
 }

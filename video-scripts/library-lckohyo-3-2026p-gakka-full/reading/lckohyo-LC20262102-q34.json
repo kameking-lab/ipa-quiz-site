@@ -193,7 +193,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、ディーです。",
+      "say": "正解は4番。一級ボイラー技士を選任できるのは、ビー、シー、ディーです。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一級を選任できるのはビー・シー・ディー。廃熱ボイラーエーは180掛ける6イコール1080平方メートルで500平方メートル以上となる。",
+      "say": "4番のビー、シー、ディーを、規則で数える伝熱面積で確かめます。伝熱面積とは、ガスから水などへ熱を伝える面の広さです。今回は自動で安全停止する装置による除外はありません。エーは180平方メートルの廃熱ボイラーが6基です。1基分を半分と数えても、540平方メートルです。500平方メートル以上なので、特級が必要です。ビーは500キロワットの電気ボイラーが20基です。60キロワットを1平方メートルと見なすので、全部で約167平方メートルです。シーは245平方メートルの蒸気ボイラーが2基で490平方メートルです。14平方メートル以下の温水ボイラーは選任の計算に入れません。ディーは165平方メートルが3基で495平方メートルです。気水分離器のない30平方メートルの貫流ボイラーは、この計算に入れません。ビー、シー、ディーはいずれも500平方メートル未満です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -216,7 +216,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビーは電力設備容量の換算、シーの温水ボイラーとディーの所定の貫流ボイラーは面積の特例を適用すると500平方メートル未満となる。",
+      "say": "伝熱面積をただ足す前に、ボイラーの種類ごとの換算と、算入しない条件を確認しましょう。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -231,7 +231,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -239,7 +239,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -263,7 +263,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｂ，Ｄ",
-      "error_span": "Ｂ，Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -337,8 +337,42 @@
   ],
   "evidence": [
     {
-      "claim": "一級を選任できるのはＢ・Ｃ・Ｄ。 廃熱ボイラーＡは180×6=1080 m²で500 m²以上となる。",
+      "claim": "ボイラー及び圧力容器安全規則第2条・第24条、労働安全衛生法施行令第20条第5号。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "calc",
+      "title": "選任に使う伝熱面積の合計",
+      "rows": [
+        [
+          "A｜廃熱",
+          "180 × 1/2 × 6 ＝ 540 m²"
+        ],
+        [
+          "B｜電気",
+          "500 ÷ 60 × 20 ≒ 167 m²"
+        ],
+        [
+          "C｜蒸気・温水",
+          "245 × 2 ＝ 490 m²、温水 14 m²は算入しない"
+        ],
+        [
+          "D｜蒸気・貫流",
+          "165 × 3 ＝ 495 m²、貫流 30 m²は算入しない"
+        ]
+      ],
+      "caption": "この設問では500 m²未満のB・C・Dが該当",
+      "progressive": true,
+      "pinned_numbers": [
+        "特級の境界 500 m²",
+        "電気設備 60 kW＝1 m²",
+        "廃熱の換算 1/2",
+        "温水の除外 14 m²以下",
+        "条件を満たす貫流の除外 30 m²以下"
+      ]
     }
   ]
 }

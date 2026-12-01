@@ -182,7 +182,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビーです。",
+      "say": "正解は1番。ボイラー室の設置条件のエーと、出入口のビーが規定に合います。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー・ビーが規定に合う。可燃物の被覆は金属材料というだけでは足りず不燃材料による防護を考える。",
+      "say": "1番はエーとビーです。エーの伝熱面積とは、燃焼ガスから水などへ熱が伝わる面の広さです。3平方メートルを超えると、専用の建物か、壁で区切った場所に設置します。ビーは、いざという時に逃げられるよう、原則として出入口を二つ以上にする規定です。シーは煙道などに近い燃えやすい物を金属で覆うとしていますが、規定は金属以外の燃えない材料です。ディーは重油を1点2メートル離すとしていますが、対策のない場合、重油のような液体燃料は2メートル以上です。1点2メートルは固体燃料の基準です。",
       "transform_codes": [
         "label",
         "format"
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "防火措置なしの燃料貯蔵はボイラー外側から2メートル以上離す。",
+      "say": "設置場所の規定では、専用の区画、避難口、防火の材料、燃料と本体の距離を区別します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -224,7 +224,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,7 +240,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -302,8 +302,34 @@
   ],
   "evidence": [
     {
-      "claim": "Ａ・Ｂが規定に合う。 可燃物の被覆は金属材料というだけでは足りず不燃材料による防護を考える。",
+      "claim": "ボイラー及び圧力容器安全規則第18条、第19条、第21条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "ボイラー室の主な設置条件",
+      "rows": [
+        [
+          "伝熱面積 3 m²超",
+          "専用建物または障壁で区画"
+        ],
+        [
+          "出入口",
+          "原則2か所以上"
+        ],
+        [
+          "煙道などの付近の可燃物",
+          "金属以外の不燃材料で被覆"
+        ],
+        [
+          "防火措置なしの貯蔵",
+          "重油 2 m以上、固体燃料 1.2 m以上"
+        ]
+      ],
+      "caption": "燃料の種類で必要な距離が変わる"
     }
   ]
 }

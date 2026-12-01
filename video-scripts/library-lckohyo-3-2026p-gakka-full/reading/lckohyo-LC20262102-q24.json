@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。粘度の低い重油は、加熱により粘度を上げて、噴霧に適した油の微粒化を図るです。",
+      "say": "正解は1番。重油を加熱して粘度を上げる、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加熱すると重油の粘度は下がる。高粘度の油を噴霧に適した粘度まで加熱するのであり、粘度を上げるためではない。加熱の目的は、噴霧しやすい状態に整えることです。",
+      "say": "1番は、重油を温めると粘度が上がって油が細かい粒になるとしています。粘度は、液体の流れにくさです。冷たい油はどろっとし、適度に温めると粘度が下がって流れやすくなります。細かい粒にするには、この変化を使います。2番は油滴が温まって気体になり、火を作る話です。3番は油の種類によって霧にしやすい温度が違うことです。4番は加熱しすぎて炭化物ができる話で、5番は強すぎる通風が燃え方に影響する話です。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "粘度が変化する方向を逆に覚えないようにします。",
+      "say": "重油を適度に温めると粘度が下がり、霧にしやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,8 +149,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "粘度の低い重油は、加熱により粘度を上げて、噴霧に適した油の微粒化を図る",
-      "error_span": null,
+      "judgement_span": "加熱により粘度を上げて",
+      "error_span": "加熱により粘度を上げて",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -158,7 +158,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "バーナで噴霧された油滴は、送入された空気と混合し、バーナタイルなどの放射熱により加熱されて徐々に気化し、温度が上昇して火炎を形成する",
-      "error_span": "バーナで噴霧された油滴は、送入された空気と混合し、バーナタイルなどの放射熱により加熱されて徐々に気化し、温度が上昇して火炎を形成する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "バーナで油を良好に霧化するには、Ｂ重油で50～60℃、Ｃ重油で80～105℃程度の油温に加熱する",
-      "error_span": "バーナで油を良好に霧化するには、Ｂ重油で50～60℃、Ｃ重油で80～105℃程度の油温に加熱する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "重油の加熱温度が高すぎると、炭化物生成の原因となる",
-      "error_span": "重油の加熱温度が高すぎると、炭化物生成の原因となる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -182,7 +182,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "通風が強すぎる場合は、火炎に火花が生じやすい燃焼となる",
-      "error_span": "通風が強すぎる場合は、火炎に火花が生じやすい燃焼となる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -207,6 +207,16 @@
       "literal": "C",
       "meaning": "変数・略語・ラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "加熱して粘度を下げ、油を細かい粒にしやすくする",
+      "error_span": "加熱により粘度を上げて"
     }
   ]
 }

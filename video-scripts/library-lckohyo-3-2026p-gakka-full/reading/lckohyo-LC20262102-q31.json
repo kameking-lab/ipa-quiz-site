@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。落成検査を受ける者は、水圧試験の準備をしておかなければならない、という記述です。",
+      "say": "正解は3番。落成検査を受ける人に水圧試験の準備を義務付ける、という定めはありません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "落成検査は据付け後の設備・附属品等を確認する検査で、水圧試験の準備を必須とする記述は該当しない。構造検査などの段階と区別する。",
+      "say": "3番は、ボイラーを据え付けた後の落成検査には、水圧試験の準備が必要だとしています。落成検査で確認するのは、ボイラー室、配管の配置、設備を支える基礎などです。14条には水圧試験の準備をするとの定めはありません。1番の輸入時は使用検査です。2番のように、落成検査の前には構造検査または使用検査に合格します。4番は検査証が切れるまで休止した設備を再び使うときの検査です。5番は性能検査の結果に応じて検査証を更新する話です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "据付け後の確認と、ボイラーの構造に対する検査を混同しないことが判断点です。",
+      "say": "落成検査は機器を設置した状態を確かめる検査で、構造検査や使用検査の後に受けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ボイラーを輸入した者は、原則として、使用検査を受けなければならない",
-      "error_span": "ボイラーを輸入した者は、原則として、使用検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -160,14 +160,14 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "落成検査は、構造検査又は使用検査に合格した後でなければ、受けることができない",
-      "error_span": "落成検査は、構造検査又は使用検査に合格した後でなければ、受けることができない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "落成検査を受ける者は、水圧試験の準備をしておかなければならない",
+      "judgement_span": "水圧試験の準備をしておかなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ボイラー検査証の有効期間を超えて使用を休止したボイラーを再び使用しようとする者は、使用再開検査を受けなければならない",
-      "error_span": "ボイラー検査証の有効期間を超えて使用を休止したボイラーを再び使用しようとする者は、使用再開検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,15 +184,41 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ボイラー検査証の有効期間は、原則として１年であるが、登録性能検査機関は、性能検査の結果により１年未満又は１年を超え２年以内の期間を定めて更新することができる",
-      "error_span": "ボイラー検査証の有効期間は、原則として１年であるが、登録性能検査機関は、性能検査の結果により１年未満又は１年を超え２年以内の期間を定めて更新することができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "落成検査は据付け後の設備・附属品等を確認する検査で、水圧試験の準備を必須とする記述は該当しない。 構造検査などの段階と区別する。",
+      "claim": "ボイラー及び圧力容器安全規則第14条の落成検査。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "検査を受ける場面",
+      "rows": [
+        [
+          "輸入時",
+          "使用検査"
+        ],
+        [
+          "設置後",
+          "落成検査"
+        ],
+        [
+          "検査証の有効期間を超えた休止後",
+          "使用再開検査"
+        ],
+        [
+          "検査証を更新するとき",
+          "性能検査"
+        ]
+      ],
+      "caption": "落成検査では基礎や配管の配置を確認"
     }
   ]
 }

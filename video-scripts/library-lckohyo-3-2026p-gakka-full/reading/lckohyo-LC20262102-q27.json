@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。347立方メートルです。",
+      "say": "正解は3番。実際に必要な空気量は、約347立方メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "炭素30キログラムを12で割ると、2.5キロモルです。完全燃焼には同じ2.5キロモルの酸素が必要です。標準状態では体積が56立方メートルになるので、空気中の酸素の割合0.21で割り、空気比1.3を掛けると、約347立方メートルになります。",
+      "say": "3番の347立方メートルを求めます。条件は、炭素30キログラム、炭素の原子量12、空気中の酸素21パーセント、空気比1点3です。標準状態では、気体1キロモルの体積を約22点4立方メートルとします。まず30を12で割ると、炭素は2点5キロモルです。キロモルは粒の数を数える単位です。炭素1粒が完全に燃えるには酸素の分子1個が必要なので、酸素も2点5キロモルです。22点4をかけると、酸素は56立方メートルになります。空気のうち酸素は21パーセントなので、56を0点21で割って理論上の空気量を求めます。実際はその1点3倍を入れるので、約347立方メートルです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "理論空気量に空気比を掛けると、実際空気量が求められます。",
+      "say": "酸素の量を空気の量に直すときは酸素の割合で割り、実際の量を求めるときは空気比をかけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "236ｍ³",
-      "error_span": "236ｍ³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "285ｍ³",
-      "error_span": "285ｍ³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "419ｍ³",
-      "error_span": "419ｍ³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "508ｍ³",
-      "error_span": "508ｍ³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -250,6 +250,40 @@
       "literal": "³",
       "meaning": "単位・演算・記号",
       "reading": "の三乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "完全燃焼に使う空気の体積",
+      "rows": [
+        [
+          "炭素と酸素の量",
+          "30 ÷ 12 ＝ 2.5 kmol"
+        ],
+        [
+          "酸素の体積",
+          "2.5 × 22.4 ＝ 56 m³"
+        ],
+        [
+          "理論空気量",
+          "56 ÷ 0.21 ≒ 266.7 m³"
+        ],
+        [
+          "実際空気量",
+          "266.7 × 1.3 ≒ 347 m³"
+        ]
+      ],
+      "caption": "酸素量を空気量に直してから空気比をかける",
+      "progressive": true,
+      "pinned_numbers": [
+        "炭素 30 kg・原子量 12",
+        "酸素 21%",
+        "空気比 1.3",
+        "標準状態 0 ℃・101.325 kPa",
+        "気体 22.4 m³/kmol"
+      ]
     }
   ]
 }

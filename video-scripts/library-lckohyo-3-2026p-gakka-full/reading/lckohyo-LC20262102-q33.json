@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。貫流ボイラーの伝熱面積は、燃焼室入口から過熱器出口までの水管の燃焼ガス等に触れる面の面積で算定する、という記述です。",
+      "say": "正解は2番。貫流ボイラーで過熱器の出口までを数える、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器入口までの水管の燃焼ガス等に触れる面で算定する。",
+      "say": "2番では、燃焼室の入口から過熱器の出口までを伝熱面積に含めています。規則では、燃焼室の入口から過熱器の入口までです。過熱器の内部まで数えないので、二つの入口という言葉に注目しましょう。1番の水管と3番の横管は、ガスが触れる管の外側を数えます。4番のスタッドは、燃焼ガスに触れる面から突き出た部品で、規定の式で面積に含めます。5番の煙管は、煙が管の内側を通るので内側の面を数えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "過熱器出口まで含めるという範囲が誤り。",
+      "say": "伝熱面積は燃焼ガスが触れる面が基本で、貫流ボイラーでは過熱器の入口までが範囲です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,15 +149,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "水管ボイラーの水管(ひれ、スタッド等がなく、耐火れんが等でおおわれた部分がないものに限る｡)の伝熱面積は、水管の外径側の面積で算定する",
-      "error_span": "水管ボイラーの水管(ひれ、スタッド等がなく、耐火れんが等でおおわれた部分がないものに限る｡)の伝熱面積は、水管の外径側の面積で算定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器出口までの水管の燃焼ガス等に触れる面の面積で算定する",
-      "error_span": null,
+      "judgement_span": "過熱器出口まで",
+      "error_span": "過熱器出口まで",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "立てボイラー(横管式)の横管の伝熱面積は、横管の外径側の面積で算定する",
-      "error_span": "立てボイラー(横管式)の横管の伝熱面積は、横管の外径側の面積で算定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "鋳鉄製ボイラーの伝熱面積には、燃焼ガス等に触れるセクションのスタッドも、所定の算式で算定した面積を算入する",
-      "error_span": "鋳鉄製ボイラーの伝熱面積には、燃焼ガス等に触れるセクションのスタッドも、所定の算式で算定した面積を算入する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,15 +181,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "煙管ボイラーの煙管の伝熱面積は、煙管の内径側の面積で算定する",
-      "error_span": "煙管ボイラーの煙管の伝熱面積は、煙管の内径側の面積で算定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "貫流ボイラーの伝熱面積は、燃焼室入口から過熱器入口までの水管の燃焼ガス等に触れる面で算定する。",
+      "claim": "ボイラー及び圧力容器安全規則第2条の伝熱面積。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "伝熱面積に数える範囲",
+      "rows": [
+        [
+          "貫流ボイラー",
+          "燃焼室入口から過熱器入口まで"
+        ],
+        [
+          "水管・横管",
+          "燃焼ガスに接する管の外側"
+        ],
+        [
+          "煙管",
+          "燃焼ガスに接する管の内側"
+        ]
+      ],
+      "caption": "ガスが管のどちら側を通るかを確かめる"
     }
   ]
 }

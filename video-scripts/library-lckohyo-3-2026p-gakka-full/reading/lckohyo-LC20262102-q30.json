@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シー重油の燃焼ガスの露点は、一般に200度前後である、という記述です。",
+      "say": "正解は1番。シー重油の燃焼ガスの露点を200度前後とする記述が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "シー重油の燃焼ガスの酸露点は一般に約130から150度程度で、200度前後という値は高すぎる。",
+      "say": "1番は、シー重油の燃焼ガスの露点を200度前後としています。露点とは、気体が冷えて液ができ始める温度です。排ガスの酸露点は硫黄分などで変わりますが、この問で一般的な値として200度前後を挙げるのは高すぎます。2番は、硫酸のもとになる成分を減らす考え方です。3番は戻ってくる水の熱で給水を温め、4番は温めた空気を一部戻して、金属が冷えすぎるのを防ぎます。5番は酸で傷みにくい材料を使う対策です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "硫黄分や過剰空気により酸露点が変わり、伝熱面を露点以上に保つ対策をとる。",
+      "say": "低温腐食の対策には、酸ができにくくする、表面を冷やしすぎない、傷みにくい材料を使う方法があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,8 +152,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "Ｃ重油の燃焼ガスの露点は、一般に200℃前後である",
-      "error_span": null,
+      "judgement_span": "一般に200℃前後",
+      "error_span": "一般に200℃前後",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -161,7 +161,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "低空気比燃焼は、ＳＯ₂からＳＯ₃への転換を抑制して燃焼ガスの露点を下げるので、低温腐食の抑制に効果がある",
-      "error_span": "低空気比燃焼は、ＳＯ₂からＳＯ₃への転換を抑制して燃焼ガスの露点を下げるので、低温腐食の抑制に効果がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -169,7 +169,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "エコノマイザの低温腐食防止対策として、ドレン、復水を回収して給水温度を高める方法がある",
-      "error_span": "エコノマイザの低温腐食防止対策として、ドレン、復水を回収して給水温度を高める方法がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "空気予熱器の低温腐食防止対策として、予熱された空気の一部を空気予熱器に再循環させる方法がある",
-      "error_span": "空気予熱器の低温腐食防止対策として、予熱された空気の一部を空気予熱器に再循環させる方法がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "空気予熱器の低温腐食防止対策として、空気予熱器の伝熱板の材料に、セラミックスやエナメル被覆鋼を使用する方法がある",
-      "error_span": "空気予熱器の低温腐食防止対策として、空気予熱器の伝熱板の材料に、セラミックスやエナメル被覆鋼を使用する方法がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -215,6 +215,28 @@
       "literal": "~",
       "meaning": "単位・演算・記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "低温腐食への3つの対策",
+      "rows": [
+        [
+          "排ガス",
+          "硫酸のもとになる成分を減らす"
+        ],
+        [
+          "温度",
+          "給水や空気を温め、表面の冷えを抑える"
+        ],
+        [
+          "材料",
+          "腐食しにくいセラミックスや被覆材を選ぶ"
+        ]
+      ],
+      "caption": "燃焼ガスが冷えて酸が凝縮すると腐食する"
     }
   ]
 }
