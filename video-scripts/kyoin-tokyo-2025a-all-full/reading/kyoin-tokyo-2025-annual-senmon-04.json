@@ -1,0 +1,245 @@
+{
+  "question_id": "kyoin-tokyo-2025-annual-senmon-04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/mondai01.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/seito01.pdf"
+  },
+  "original": {
+    "prompt": "我が国の山脈に関する記述として適切なものは、次の1～4のうちのどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "赤石山脈は、南アルプスともいい、静岡県、山梨県、長野県の3県にまたがってのびている山脈である。標高は北岳で最高に達している。"
+      },
+      {
+        "label_official": "2",
+        "text": "鈴鹿山脈は、岩手県、秋田県、宮城県、山形県の各県境をつくりながら約500kmにわたってのびている山脈である。"
+      },
+      {
+        "label_official": "3",
+        "text": "奥羽山脈は、北海道中央部に南北に連なる山脈である。山頂付近にカールをもつものが見られる。"
+      },
+      {
+        "label_official": "4",
+        "text": "日高山脈は、三重県と滋賀県の県境をほぼ南北方向に走る山脈である。標高は御池岳で最高に達している。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "我が国の山脈について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。我が国の山脈。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の山脈に関する記述として適切なものは、次の1から4のうちのどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。赤石山脈は、南アルプスともいい、静岡県、山梨県、長野県の3県にまたがってのびている山脈である。標高は北岳で最高に達している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鈴鹿山脈は、岩手県、秋田県、宮城県、山形県の各県境をつくりながら約500キロメートルにわたってのびている山脈である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。奥羽山脈は、北海道中央部に南北に連なる山脈である。山頂付近にカールをもつものが見られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。日高山脈は、三重県と滋賀県の県境をほぼ南北方向に走る山脈である。標高は御池岳で最高に達している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の山脈について、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。赤石山脈は、南アルプスともいい、静岡県、山梨県、長野県の3県にまたがってのびている山脈である。標高は北岳で最高に達している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の文を振り返ります。赤石山脈は、南アルプスともいい、静岡県、山梨県、長野県の3県にまたがってのびている山脈である。標高は北岳で最高に達している。赤石山脈は南アルプスとも呼ばれ、静岡県、山梨県、長野県にまたがる。最高峰は山梨県の北岳です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の文を振り返ります。鈴鹿山脈は、岩手県、秋田県、宮城県、山形県の各県境をつくりながら約500キロメートルにわたってのびている山脈である。鈴鹿山脈はおもに三重県と滋賀県の県境に沿う。東北地方を南北に長く走るのは奥羽山脈です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の文を振り返ります。奥羽山脈は、北海道中央部に南北に連なる山脈である。山頂付近にカールをもつものが見られる。奥羽山脈は東北地方の中央部を南北に走る。北海道を南北に走りカールが見られる山脈としては日高山脈があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の文を振り返ります。日高山脈は、三重県と滋賀県の県境をほぼ南北方向に走る山脈である。標高は御池岳で最高に達している。御池岳は鈴鹿山脈の山です。日高山脈は北海道にあり、三重県と滋賀県の間にあるのは鈴鹿山脈です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最高峰は山梨県の北岳です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "赤石山脈は、南アルプスともいい、静岡県、山梨県、長野県の3県にまたがってのびている山脈である。標高は北岳で最高に達している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鈴鹿山脈は、岩手県、秋田県、宮城県、山形県の各県境をつくりながら約500kmにわたってのびている山脈である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "奥羽山脈は、北海道中央部に南北に連なる山脈である。山頂付近にカールをもつものが見られる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "日高山脈は、三重県と滋賀県の県境をほぼ南北方向に走る山脈である。標高は御池岳で最高に達している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "km",
+      "meaning": "数値の単位",
+      "reading": "キロメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "我が国の山脈",
+      "rows": [
+        [
+          "対象の選択肢",
+          "1番 南アルプスともいい"
+        ],
+        [
+          "判断のポイント",
+          "赤石山脈は南アルプスとも呼ばれ、静岡県、山梨県、長野県にまたがる。最高峰は山梨県の北岳です"
+        ]
+      ]
+    }
+  ]
+}

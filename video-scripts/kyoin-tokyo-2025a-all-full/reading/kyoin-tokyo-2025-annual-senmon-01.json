@@ -1,0 +1,257 @@
+{
+  "question_id": "kyoin-tokyo-2025-annual-senmon-01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/mondai01.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/seito01.pdf"
+  },
+  "original": {
+    "prompt": "次の文中のカタカナを漢字に直したとき、傍線部に使用される漢字と同じ漢字を波線部に含むものとして適切なもので、後の1～4のうちのどれか。原本の傍線部と波線部は【　】で示す。\n\n野球の試合で、【シンパン】員を務める。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "勝利を【カクシン】する。"
+      },
+      {
+        "label_official": "2",
+        "text": "産業の【シンコウ】を図る。"
+      },
+      {
+        "label_official": "3",
+        "text": "国会で【シンギ】する。"
+      },
+      {
+        "label_official": "4",
+        "text": "【シンチョウ】に対応する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "シンパンの漢字と同じ漢字を、印の部分に含む選択肢を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。同じ漢字を使う熟語。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文中のカタカナを漢字に直したとき、傍線部に使用される漢字と同じ漢字を波線部に含むものとして適切なもので、後の1から4のうちのどれか。印の付いた部分は、読み上げの最後にもう一度言います。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "野球の試合で、シンパン員を務める。印のあるのは、シンパン、です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。勝利をカクシンする。印のあるのは、カクシン、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。産業のシンコウを図る。印のあるのは、シンコウ、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。国会でシンギする。印のあるのは、シンギ、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シンチョウに対応する。印のあるのは、シンチョウ、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シンパンの漢字と同じ漢字を、印の部分に含む選択肢を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。国会でシンギする。印のあるのは、シンギ、です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、国会でシンギする。印のあるのは、シンギ、ですと述べていました。野球の判定を担当するのは、審判員、で、国会で議案を調べて話し合うのは、審議、です。二つの熟語に、審、が共通する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、勝利をカクシンする。印のあるのは、カクシン、ですと述べていました。カクシン、は、確信、で、シンに当たる漢字は、信、です。審判、の、審、とは別の字です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、産業のシンコウを図る。印のあるのは、シンコウ、ですと述べていました。産業を盛んにする意味の、シンコウ、は、振興、です。審判、と同じ、審、の字は含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、シンチョウに対応する。印のあるのは、シンチョウ、ですと述べていました。シンチョウに対応する、は、慎重に対応する、と書く。シンは、慎、であり、審判員の、審、と異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二つの熟語に、審、が共通する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "勝利を【カクシン】する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "産業の【シンコウ】を図る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "国会で【シンギ】する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "【シンチョウ】に対応する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.14"
+      ],
+      "kind": "compare",
+      "title": "同じ漢字を使う熟語",
+      "rows": [
+        [
+          "判断のポイント",
+          "野球の判定を担当するのは「審判員」で、国会で議案を調べて話し合うのは「審議」です。2つの熟語に「審」が共通する"
+        ],
+        [
+          "該当する選択肢",
+          "3番 国会で【シンギ】する"
+        ]
+      ]
+    }
+  ]
+}

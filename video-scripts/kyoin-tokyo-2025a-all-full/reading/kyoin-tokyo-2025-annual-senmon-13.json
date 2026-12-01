@@ -1,0 +1,275 @@
+{
+  "question_id": "kyoin-tokyo-2025-annual-senmon-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/mondai01.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r7/seito01.pdf"
+  },
+  "original": {
+    "prompt": "次の表は、気温と飽和水蒸気量との関係を表したものである。気温20℃、湿度70％の空気を25℃にしたときの湿度の値［％］として最も適切なものは、下の1～4のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "52.4"
+      },
+      {
+        "label_official": "2",
+        "text": "64.2"
+      },
+      {
+        "label_official": "3",
+        "text": "74.9"
+      },
+      {
+        "label_official": "4",
+        "text": "75.8"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "気温20度で湿度70パーセントの空気を25度にしたときの湿度を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。気温と湿度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、気温と飽和水蒸気量との関係を表したものである。気温20度、湿度70パーセントの空気を25度にしたときの湿度の値、パーセント、として最も適切なものは、下の1から4のうちではどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "飽和水蒸気量の単位は、1立方メートル当たりのグラムです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "気温10度では9.4グラム、15度では12.8グラム、20度では17.3グラム、25度では23.1グラム、30度では30.4グラムです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。52.4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。64.2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。74.9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75.8。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "気温20度で湿度70パーセントの空気を25度にしたときの湿度を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。52.4。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、52.4です。条件は20度で湿度70パーセント、温めた後は25度です。飽和水蒸気量は、その温度で空気に含める水蒸気の上限です。20度の上限は1立方メートル当たり17.3グラムです。その70パーセントなので、実際の量は12.11グラムです。温めても、ここでは水蒸気の量は同じです。25度の上限23.1グラムで割って100を掛けると、約52.4パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "25度の上限23.1グラムで割って100を掛けると、約52.4パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "52.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "64.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "74.9",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "飽和水蒸気量の単位は、1立方メートル当たりのグラムです。気温10度では9.4グラム、15度では12.8グラム、20度では17.3グラム、25度では23.1グラム、30度では30.4グラムです。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2025/senmon-13.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2025/senmon-13.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13.12",
+      "kind": "calc",
+      "title": "気温と湿度",
+      "rows": [
+        [
+          "実際の水蒸気量",
+          "17.3 × 0.70 ＝ 12.11 g/m³"
+        ],
+        [
+          "25℃の湿度",
+          "12.11 ÷ 23.1 × 100 ≈ 52.4%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "元の気温と湿度",
+          "20℃、70%"
+        ],
+        [
+          "20℃の飽和水蒸気量",
+          "17.3 g/m³"
+        ],
+        [
+          "25℃の飽和水蒸気量",
+          "23.1 g/m³"
+        ]
+      ]
+    }
+  ]
+}
