@@ -1,0 +1,231 @@
+{
+  "question_id": "fp2-202501-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_q.pdf#page=7",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_a.pdf",
+    "law_reference_date": "2024-10-01"
+  },
+  "original": {
+    "prompt": "法人を契約者(=保険料負担者)とする生命保険等に係る保険料の経理処理に関する次の記述のうち、最も適切なものはどれか。なお、いずれの保険契約も保険料は年払いかつ全期払いで、2024年10月に締結したものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "被保険者が特定の役員、死亡保険金受取人が法人である終身保険の支払保険料は、その全額を損金の額に算入することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "被保険者が役員および従業員全員、死亡保険金受取人が被保険者の遺族、満期保険金受取人が被保険者である養老保険の支払保険料は、その全額を資産に計上する。"
+      },
+      {
+        "label_official": "3",
+        "text": "被保険者が特定の役員、死亡保険金受取人が被保険者の遺族である定期保険の支払保険料は、その役員に対する給与となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "被保険者が特定の役員、保険金受取人が法人である解約返戻金のない終身払いのがん保険(保険期間:終身、年払保険料:80万円)の支払保険料は、保険期間満了年齢を116歳として計算した保険期間の前半4割相当期間においては、その60%相当額を資産に計上し、残額を損金の額に算入することができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "法人契約の保険料に関する記述のうち、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。法人契約の保険料。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "法人を契約者、イコール保険料負担者、とする生命保険等に係る保険料の経理処理に関する次の記述のうち、最も適切なものはどれか。なお、いずれの保険契約も保険料は年払いかつ全期払いで、2024年10月に締結したものとする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。被保険者が特定の役員、死亡保険金受取人が法人である終身保険の支払保険料は、その全額を損金の額に算入することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。被保険者が役員および従業員全員、死亡保険金受取人が被保険者の遺族、満期保険金受取人が被保険者である養老保険の支払保険料は、その全額を資産に計上する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。被保険者が特定の役員、死亡保険金受取人が被保険者の遺族である定期保険の支払保険料は、その役員に対する給与となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。被保険者が特定の役員、保険金受取人が法人である解約返戻金のない終身払いのがん保険、保険期間、終身、年払保険料、80万円、の支払保険料は、保険期間満了年齢を116歳として計算した保険期間の前半4割相当期間においては、その60パーセント相当額を資産に計上し、残額を損金の額に算入することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "法人契約の保険料に関する記述のうち、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。被保険者が特定の役員、死亡保険金受取人が被保険者の遺族である定期保険の支払保険料は、その役員に対する給与となるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "被保険者を特定の役員に限定し、死亡保険金受取人が遺族の定期保険料はその役員への給与となり適切。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "死亡保険金受取人が法人である終身保険の保険料は資産計上が必要で、全額損金算入はできず不適切。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "受取人が本人・遺族となる普遍的養老保険の保険料は原則給与となり、全額資産計上は不適切。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "解約返戻金のないがん保険は最高解約返戻率50パーセント以下の区分に該当し全額損金算入でき、資産計上ルールの記述は不適切。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "死亡保険金の受取人と、対象となる被保険者の範囲を確認します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "被保険者が特定の役員、死亡保険金受取人が法人である終身保険の支払保険料は、その全額を損金の額に算入することができる。",
+      "error_span": "被保険者が特定の役員、死亡保険金受取人が法人である終身保険の支払保険料は、その全額を損金の額に算入することができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "被保険者が役員および従業員全員、死亡保険金受取人が被保険者の遺族、満期保険金受取人が被保険者である養老保険の支払保険料は、その全額を資産に計上する。",
+      "error_span": "被保険者が役員および従業員全員、死亡保険金受取人が被保険者の遺族、満期保険金受取人が被保険者である養老保険の支払保険料は、その全額を資産に計上する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "被保険者が特定の役員、死亡保険金受取人が被保険者の遺族である定期保険の支払保険料は、その役員に対する給与となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "被保険者が特定の役員、保険金受取人が法人である解約返戻金のない終身払いのがん保険(保険期間:終身、年払保険料:80万円)の支払保険料は、保険期間満了年齢を116歳として計算した保険期間の前半4割相当期間においては、その60%相当額を資産に計上し、残額を損金の額に算入することができる。",
+      "error_span": "被保険者が特定の役員、保険金受取人が法人である解約返戻金のない終身払いのがん保険(保険期間:終身、年払保険料:80万円)の支払保険料は、保険期間満了年齢を116歳として計算した保険期間の前半4割相当期間においては、その60%相当額を資産に計上し、残額を損金の額に算入することができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": ":",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ]
+}

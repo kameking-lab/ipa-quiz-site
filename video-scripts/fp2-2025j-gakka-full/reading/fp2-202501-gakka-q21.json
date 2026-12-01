@@ -1,0 +1,237 @@
+{
+  "question_id": "fp2-202501-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_q.pdf#page=8",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_a.pdf",
+    "law_reference_date": "2024-10-01"
+  },
+  "original": {
+    "prompt": "内閣府が公表する景気動向指数に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "景気動向指数は、景気の現状把握および将来予測に資するために作成された指標であり、コンポジット・インデックス(CI)を中心として公表される。"
+      },
+      {
+        "label_official": "2",
+        "text": "消費者物価指数は、全国の世帯が購入する家計に係る財およびサービスの価格等を総合した物価の変動を時系列的に測定した指標であり、そのうち生鮮食品を除く総合指数は、景気動向指数の遅行系列に採用されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "コンポジット・インデックス(CI)は、主として景気拡張の動きの各経済部門への波及度合いを測定することを目的としており、景気の拡張局面では50%を上回り、景気の後退局面では50%を下回る傾向がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "景気転換点の判定には、一致指数を構成する個別指標ごとに統計的手法を用いて景気の山と谷を設定し、谷から山に向かう局面にある指標の割合を算出したヒストリカル・ディフュージョン・インデックス(ヒストリカルDI)が用いられている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "景気動向指数に関する記述のうち、最も不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。景気動向指数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内閣府が公表する景気動向指数に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。景気動向指数は、景気の現状把握および将来予測に資するために作成された指標であり、コンポジット・インデックス、シー・アイ、を中心として公表される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。消費者物価指数は、全国の世帯が購入する家計に係る財およびサービスの価格等を総合した物価の変動を時系列的に測定した指標であり、そのうち生鮮食品を除く総合指数は、景気動向指数の遅行系列に採用されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コンポジット・インデックス、シー・アイ、は、主として景気拡張の動きの各経済部門への波及度合いを測定することを目的としており、景気の拡張局面では50パーセントを上回り、景気の後退局面では50パーセントを下回る傾向がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。景気転換点の判定には、一致指数を構成する個別指標ごとに統計的手法を用いて景気の山と谷を設定し、谷から山に向かう局面にある指標の割合を算出したヒストリカル・ディフュージョン・インデックス、ヒストリカルディー・アイ、が用いられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "景気動向指数に関する記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。コンポジット・インデックス、シー・アイ、は、主として景気拡張の動きの各経済部門への波及度合いを測定することを目的としており、景気の拡張局面では50パーセントを上回り、景気の後退局面では50パーセントを下回る傾向があるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "50パーセントを基準に景気拡張・後退の波及度合いを測定するのはディー・アイ、ディフュージョン・インデックス、の説明で、シー・アイは変動の大きさ・テンポを測る指標であり誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "景気動向指数は2008年4月以降コンポジット・インデックス、シー・アイ、を中心に公表されており、記述は正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "生鮮食品を除く総合消費者物価指数は景気動向指数の遅行系列に採用されており、記述は正しい。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ヒストリカルディー・アイは一致指数構成指標ごとに山谷を設定し、谷から山への局面にある指標割合を示す手法であり、記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "シーアイは変化の大きさ、ディーアイは改善した指標の割合を示します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "景気動向指数は、景気の現状把握および将来予測に資するために作成された指標であり、コンポジット・インデックス(CI)を中心として公表される。",
+      "error_span": "景気動向指数は、景気の現状把握および将来予測に資するために作成された指標であり、コンポジット・インデックス(CI)を中心として公表される。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "消費者物価指数は、全国の世帯が購入する家計に係る財およびサービスの価格等を総合した物価の変動を時系列的に測定した指標であり、そのうち生鮮食品を除く総合指数は、景気動向指数の遅行系列に採用されている。",
+      "error_span": "消費者物価指数は、全国の世帯が購入する家計に係る財およびサービスの価格等を総合した物価の変動を時系列的に測定した指標であり、そのうち生鮮食品を除く総合指数は、景気動向指数の遅行系列に採用されている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "コンポジット・インデックス(CI)は、主として景気拡張の動きの各経済部門への波及度合いを測定することを目的としており、景気の拡張局面では50%を上回り、景気の後退局面では50%を下回る傾向がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "景気転換点の判定には、一致指数を構成する個別指標ごとに統計的手法を用いて景気の山と谷を設定し、谷から山に向かう局面にある指標の割合を算出したヒストリカル・ディフュージョン・インデックス(ヒストリカルDI)が用いられている。",
+      "error_span": "景気転換点の判定には、一致指数を構成する個別指標ごとに統計的手法を用いて景気の山と谷を設定し、谷から山に向かう局面にある指標の割合を算出したヒストリカル・ディフュージョン・インデックス(ヒストリカルDI)が用いられている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CI",
+      "reading": "シー・アイ",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "0%",
+      "reading": "0パーセント",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "DI",
+      "reading": "ディー・アイ",
+      "meaning": "アルファベット表記"
+    }
+  ]
+}

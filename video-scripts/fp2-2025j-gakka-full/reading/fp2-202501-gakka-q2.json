@@ -1,0 +1,218 @@
+{
+  "question_id": "fp2-202501-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_q.pdf#page=2",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_a.pdf",
+    "law_reference_date": "2024-10-01"
+  },
+  "original": {
+    "prompt": "全国健康保険協会管掌健康保険(協会けんぽ)に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般保険料率は都道府県ごとに定められているのに対して、40歳以上65歳未満の被保険者の介護保険料率は全国一律に定められている。"
+      },
+      {
+        "label_official": "2",
+        "text": "療養の給付を受けた被保険者が医療機関に支払った額のうち、差額ベッド代や入院時の食事代は、高額療養費の支給の対象とならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "退職により被保険者資格を喪失した者は、所定の要件を満たせば、最長で2年間、任意継続被保険者となることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "夫婦がともに被保険者である場合において、妻が出産したときは、所定の手続きにより、夫婦に対して出産育児一時金および家族出産育児一時金が支給される。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "協会けんぽに関する記述のうち、最も不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。協会けんぽ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "全国健康保険協会管掌健康保険、協会けんぽ、に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般保険料率は都道府県ごとに定められているのに対して、40歳以上65歳未満の被保険者の介護保険料率は全国一律に定められている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。療養の給付を受けた被保険者が医療機関に支払った額のうち、差額ベッド代や入院時の食事代は、高額療養費の支給の対象とならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。退職により被保険者資格を喪失した者は、所定の要件を満たせば、最長で2年間、任意継続被保険者となることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。夫婦がともに被保険者である場合において、妻が出産したときは、所定の手続きにより、夫婦に対して出産育児一時金および家族出産育児一時金が支給される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "協会けんぽに関する記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。夫婦がともに被保険者である場合において、妻が出産したときは、所定の手続きにより、夫婦に対して出産育児一時金および家族出産育児一時金が支給されるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "妻自身が被保険者であるため妻には出産育児一時金が支給されるが、被扶養者ではないため夫への家族出産育児一時金は支給されない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一般保険料率は協会けんぽの都道府県支部ごとに設定されるが、40から65歳の介護保険料率は全国一律の率が適用される。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "差額ベッド代や入院時食事代の標準負担額は保険給付の対象外の実費部分であり、高額療養費の算定基礎に含まれない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "資格喪失日の前日まで継続2ヵ月以上被保険者であった者は、申出により最長2年間、任意継続被保険者となれる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "出産給付は、出産した人が被保険者本人か、被扶養者かで区別します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般保険料率は都道府県ごとに定められているのに対して、40歳以上65歳未満の被保険者の介護保険料率は全国一律に定められている。",
+      "error_span": "一般保険料率は都道府県ごとに定められているのに対して、40歳以上65歳未満の被保険者の介護保険料率は全国一律に定められている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "療養の給付を受けた被保険者が医療機関に支払った額のうち、差額ベッド代や入院時の食事代は、高額療養費の支給の対象とならない。",
+      "error_span": "療養の給付を受けた被保険者が医療機関に支払った額のうち、差額ベッド代や入院時の食事代は、高額療養費の支給の対象とならない。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "退職により被保険者資格を喪失した者は、所定の要件を満たせば、最長で2年間、任意継続被保険者となることができる。",
+      "error_span": "退職により被保険者資格を喪失した者は、所定の要件を満たせば、最長で2年間、任意継続被保険者となることができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "夫婦がともに被保険者である場合において、妻が出産したときは、所定の手続きにより、夫婦に対して出産育児一時金および家族出産育児一時金が支給される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "〜",
+      "reading": "から",
+      "meaning": "範囲"
+    }
+  ]
+}

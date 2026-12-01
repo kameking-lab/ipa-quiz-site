@@ -1,0 +1,197 @@
+{
+  "question_id": "fp2-202501-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_q.pdf#page=13",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/g2_202501_a.pdf",
+    "law_reference_date": "2024-10-01"
+  },
+  "original": {
+    "prompt": "所得税の各種所得の金額の計算上生じた次の損失の金額のうち、他の所得の金額と損益通算できるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "不動産所得の金額の計算上生じた損失の金額のうち、不動産所得を生ずべき業務の用に供する土地の取得に要した負債の利子に相当する部分の金額"
+      },
+      {
+        "label_official": "2",
+        "text": "業務用車両を売却したことによる譲渡所得の金額の計算上生じた損失の金額"
+      },
+      {
+        "label_official": "3",
+        "text": "終身保険の解約返戻金を受け取ったことによる一時所得の金額の計算上生じた損失の金額"
+      },
+      {
+        "label_official": "4",
+        "text": "ゴルフ会員権を売却したことによる譲渡所得の金額の計算上生じた損失の金額"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "所得税の各種所得の損失のうち、他の所得の金額と損益通算できるものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。所得税の損益通算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "所得税の各種所得の金額の計算上生じた次の損失の金額のうち、他の所得の金額と損益通算できるものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。不動産所得の金額の計算上生じた損失の金額のうち、不動産所得を生ずべき業務の用に供する土地の取得に要した負債の利子に相当する部分の金額。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。業務用車両を売却したことによる譲渡所得の金額の計算上生じた損失の金額。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。終身保険の解約返戻金を受け取ったことによる一時所得の金額の計算上生じた損失の金額。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゴルフ会員権を売却したことによる譲渡所得の金額の計算上生じた損失の金額。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "所得税の各種所得の損失のうち、他の所得の金額と損益通算できるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。業務用車両を売却したことによる譲渡所得の金額の計算上生じた損失の金額です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "業務用車両は生活に通常必要でない資産に当たらない。その売却損は総合課税の譲渡所得の損失となります。譲渡所得は損益通算できる4所得の一つで、除外規定にも該当しないため、他の所得の金額と損益通算できます。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "不動産所得の計算上生じた損失のうち、不動産所得を生ずべき業務の用に供する土地の取得に要した負債の利子に相当する部分の金額は、損益通算の対象から除かれている。このため、他の所得の金額と通算することはできません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "損益通算できるのは、不動産所得・事業所得・山林所得・譲渡所得の4つの損失に限られる。一時所得はこれに含まれない。このため、終身保険の解約返戻金による一時所得の損失は、他の所得の金額と損益通算できません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ゴルフ会員権は、主に趣味や娯楽のために持つ、生活に通常必要でない資産に当たります。その売却による譲渡所得の損失は、損益通算の対象から除外されているため、他の所得の金額と通算することはできません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "損益通算の対象は所得の種類だけでなく、損失が生じた原因でも確認します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "不動産所得の金額の計算上生じた損失の金額のうち、不動産所得を生ずべき業務の用に供する土地の取得に要した負債の利子に相当する部分の金額",
+      "error_span": "不動産所得の金額の計算上生じた損失の金額のうち、不動産所得を生ずべき業務の用に供する土地の取得に要した負債の利子に相当する部分の金額",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "業務用車両を売却したことによる譲渡所得の金額の計算上生じた損失の金額",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "終身保険の解約返戻金を受け取ったことによる一時所得の金額の計算上生じた損失の金額",
+      "error_span": "終身保険の解約返戻金を受け取ったことによる一時所得の金額の計算上生じた損失の金額",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ゴルフ会員権を売却したことによる譲渡所得の金額の計算上生じた損失の金額",
+      "error_span": "ゴルフ会員権を売却したことによる譲渡所得の金額の計算上生じた損失の金額",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}
