@@ -1,0 +1,138 @@
+{
+  "question_id": "kai-toku3-2023-february-kogaku-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-3-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "船舶に設置されるレーダーは、自船の周囲360 度の範囲を探知できるよう、全\n方向性(無指向性)アンテナを使用する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。船舶レーダーのアンテナ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "船舶に設置されるレーダーは、自船の周囲360度の範囲を探知できるよう、全方向性、つまり無指向性のアンテナを使用する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。いずれか一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "船舶用レーダーは、方向を絞る指向性アンテナを回転させ、自船の周囲３６０度を走査します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "広い範囲の探知は、指向性アンテナを回転させて行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "全方向性(無指向性)アンテナ",
+      "error_span": "全方向性(無指向性)アンテナ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "全方向性(無指向性)アンテナ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "命題が正しいという解答",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "命題が誤っているという解答",
+      "reading": "ばつ"
+    }
+  ]
+}
