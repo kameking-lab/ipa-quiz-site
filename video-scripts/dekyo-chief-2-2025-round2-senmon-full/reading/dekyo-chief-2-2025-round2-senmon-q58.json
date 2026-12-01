@@ -1,0 +1,704 @@
+{
+  "question_id": "dekyo-chief-2-2025-round2-senmon-q58",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files2543697945e97531c.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files2543697946f6223d1.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は、迷惑メール対策技術について述べたものである。",
+    "conditions": [
+      "空欄内の(ア)~(エ)に最も適したものを、下記の解答群から選び、その番号を記せ。",
+      "ただし、空欄内の同じ記号は、同じ解答を示す。",
+      "迷惑メール対策には大別して、迷惑メールの送信を防止するための送信側での対策と、迷惑メールの受信を防止するための受信側での対策がある。",
+      "送信側での対策には、他人になりすました送信者が迷惑メールを送信することを送信者認証技術を用いて防止する方法があり、送信者認証技術の一つである (ア) では、送信側メールサーバにおいてアカウント及びパスワードにより送信者の認証を行い、認証に成功した場合のみメール送信を可能としている。",
+      "受信側での対策には、受信時にDKIM、 (イ) などの送信ドメイン認証技術を用いて送信元ドメインの詐称を検出する方法がある。",
+      "DKIMでは、送信側メールサーバは送信メールに (ウ) を付加して送信する。",
+      "受信側メールサーバは受信メールで通知された送信元ドメインに対応した公開鍵をDNSに問い合わせて取得し、この公開鍵を用いて (ウ) を検証することにより認証を行う。",
+      "また、 (イ) では、受信側メールサーバは受信メールで通知された送信元ドメインに対応する送信側メールサーバのIPアドレスをDNSに問い合わせて取得し、これと受信メールの送信元IPアドレスを突合することにより認証を行う。",
+      "さらに、DKIMや (イ) の認証結果を利用して、総合的に送信ドメイン認証を行う技術である (エ) では、認証に失敗したメールの取扱いを送信側でポリシーとして宣言することなどを可能にしている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "RADIUS"
+      },
+      {
+        "label_official": "2",
+        "text": "デジタル署名"
+      },
+      {
+        "label_official": "3",
+        "text": "ポート番号"
+      },
+      {
+        "label_official": "4",
+        "text": "APOP"
+      },
+      {
+        "label_official": "5",
+        "text": "IP25B"
+      },
+      {
+        "label_official": "6",
+        "text": "S/MIME"
+      },
+      {
+        "label_official": "7",
+        "text": "OP25B"
+      },
+      {
+        "label_official": "8",
+        "text": "SPF"
+      },
+      {
+        "label_official": "9",
+        "text": "スパムフィルタ"
+      },
+      {
+        "label_official": "10",
+        "text": "チェックサム"
+      },
+      {
+        "label_official": "11",
+        "text": "DMARC"
+      },
+      {
+        "label_official": "12",
+        "text": "PGP"
+      },
+      {
+        "label_official": "13",
+        "text": "ネットワークアドレス"
+      },
+      {
+        "label_official": "14",
+        "text": "SMTPAUTH"
+      },
+      {
+        "label_official": "15",
+        "text": "IMAPoverTLS"
+      },
+      {
+        "label_official": "16",
+        "text": "SMTPoverTLS"
+      }
+    ],
+    "answer_official_label": "11"
+  },
+  "ask": {
+    "text": "迷惑メール対策について、空欄エに最も適したものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "58.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。迷惑メール対策。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、迷惑メール対策技術について述べたものである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄内の空欄アから空欄エに最も適したものを、下記の解答群から選び、その番号を記せ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ただし、空欄内の同じ記号は、同じ解答を示す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "迷惑メール対策には大別して、迷惑メールの送信を防止するための送信側での対策と、迷惑メールの受信を防止するための受信側での対策がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "送信側での対策には、他人になりすました送信者が迷惑メールを送信することを送信者認証技術を用いて防止する方法があり、送信者認証技術の一つである空欄アでは、送信側メールサーバにおいてアカウント及びパスワードにより送信者の認証を行い、認証に成功した場合のみメール送信を可能としている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "受信側での対策には、受信時にディーケーアイエム、空欄イなどの送信ドメイン認証技術を用いて送信元ドメインの詐称を検出する方法がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ディーケーアイエムでは、送信側メールサーバは送信メールに空欄ウを付加して送信する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "受信側メールサーバは受信メールで通知された送信元ドメインに対応した公開鍵をディーエヌエスに問い合わせて取得し、この公開鍵を用いて空欄ウを検証することにより認証を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "また、空欄イでは、受信側メールサーバは受信メールで通知された送信元ドメインに対応する送信側メールサーバのアイピーアドレスをディーエヌエスに問い合わせて取得し、これと受信メールの送信元アイピーアドレスを突合することにより認証を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "さらに、ディーケーアイエムや空欄イの認証結果を利用して、総合的に送信ドメイン認証を行う技術である空欄エでは、認証に失敗したメールの取扱いを送信側でポリシーとして宣言することなどを可能にしている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.12",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アールエーディーアイユーエス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "58.13",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。デジタル署名。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "58.14",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ポート番号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "58.15",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーピーオーピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "58.16",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アイピー25ビー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "58.17",
+      "role": "choice",
+      "source_ref": "choices[6]",
+      "say": "6番。エス、エムアイエムイー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "6"
+    },
+    {
+      "id": "58.18",
+      "role": "choice",
+      "source_ref": "choices[7]",
+      "say": "7番。オーピー25ビー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "7"
+    },
+    {
+      "id": "58.19",
+      "role": "choice",
+      "source_ref": "choices[8]",
+      "say": "8番。エスピーエフ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "8"
+    },
+    {
+      "id": "58.20",
+      "role": "choice",
+      "source_ref": "choices[9]",
+      "say": "9番。スパムフィルタ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "9"
+    },
+    {
+      "id": "58.21",
+      "role": "choice",
+      "source_ref": "choices[10]",
+      "say": "10番。チェックサム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "10"
+    },
+    {
+      "id": "58.22",
+      "role": "choice",
+      "source_ref": "choices[11]",
+      "say": "11番。ディーマーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "11"
+    },
+    {
+      "id": "58.23",
+      "role": "choice",
+      "source_ref": "choices[12]",
+      "say": "12番。ピージーピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "12"
+    },
+    {
+      "id": "58.24",
+      "role": "choice",
+      "source_ref": "choices[13]",
+      "say": "13番。ネットワークアドレス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "13"
+    },
+    {
+      "id": "58.25",
+      "role": "choice",
+      "source_ref": "choices[14]",
+      "say": "14番。エスエムティーピー認証。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "14"
+    },
+    {
+      "id": "58.26",
+      "role": "choice",
+      "source_ref": "choices[15]",
+      "say": "15番。アイエムエーピーオーブイイーアールティーエルエス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "15"
+    },
+    {
+      "id": "58.27",
+      "role": "choice",
+      "source_ref": "choices[16]",
+      "say": "16番。エスエムティーピーオーブイイーアールティーエルエス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "16"
+    },
+    {
+      "id": "58.28",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "迷惑メール対策について、空欄エに最も適したものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "58.29",
+      "role": "reveal",
+      "source_ref": "choices[11]",
+      "say": "正解は11番です。「ディーマーク」という内容です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "11"
+    },
+    {
+      "id": "58.30",
+      "role": "reason",
+      "source_ref": "choices[11]",
+      "say": "11番は、「ディーマーク」という内容でした。ディーマークはエスピーエフやディーケーアイエムの結果と送信元ドメインの整合を用い、認証失敗時の取扱いを送信側がポリシーとして示す仕組みである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "11"
+    },
+    {
+      "id": "58.31",
+      "role": "summary",
+      "source_ref": "choices[11]",
+      "say": "ディーマークはエスピーエフやディーケーアイエムの結果と送信元ドメインの整合を用い、認証失敗時の取扱いを送信側がポリシーとして示す仕組みである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "11"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "RADIUS",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "デジタル署名",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ポート番号",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "APOP",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "IP25B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "6",
+      "verdict": "incorrect",
+      "judgement_span": "S/MIME",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "7",
+      "verdict": "incorrect",
+      "judgement_span": "OP25B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "8",
+      "verdict": "incorrect",
+      "judgement_span": "SPF",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "9",
+      "verdict": "incorrect",
+      "judgement_span": "スパムフィルタ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "10",
+      "verdict": "incorrect",
+      "judgement_span": "チェックサム",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "11",
+      "verdict": "correct",
+      "judgement_span": "DMARC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "12",
+      "verdict": "incorrect",
+      "judgement_span": "PGP",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "13",
+      "verdict": "incorrect",
+      "judgement_span": "ネットワークアドレス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "14",
+      "verdict": "incorrect",
+      "judgement_span": "SMTPAUTH",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "15",
+      "verdict": "incorrect",
+      "judgement_span": "IMAPoverTLS",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    },
+    {
+      "choice_label": "16",
+      "verdict": "incorrect",
+      "judgement_span": "SMTPoverTLS",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "58.30"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "58.30",
+      "kind": "term_list",
+      "title": "迷惑メール対策",
+      "rows": [
+        [
+          "該当する記述",
+          "DMARC"
+        ],
+        [
+          "判断の根拠",
+          "DMARCはSPFやDKIMの結果と送信元ドメインの整合を用い、認証失敗時の取扱いを送信側がポリシーとして示す仕組みである"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DKIM",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーケーアイエム"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "記号、単位または略称",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "RADIUS",
+      "meaning": "記号、単位または略称",
+      "reading": "アールエーディーアイユーエス"
+    },
+    {
+      "literal": "APOP",
+      "meaning": "記号、単位または略称",
+      "reading": "エーピーオーピー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "S",
+      "meaning": "記号、単位または略称",
+      "reading": "エス"
+    },
+    {
+      "literal": "MIME",
+      "meaning": "記号、単位または略称",
+      "reading": "エムアイエムイー"
+    },
+    {
+      "literal": "OP",
+      "meaning": "記号、単位または略称",
+      "reading": "オーピー"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "記号、単位または略称",
+      "reading": "エスピーエフ"
+    },
+    {
+      "literal": "DMARC",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーマーク"
+    },
+    {
+      "literal": "PGP",
+      "meaning": "記号、単位または略称",
+      "reading": "ピージーピー"
+    },
+    {
+      "literal": "SMTPAUTH",
+      "meaning": "記号、単位または略称",
+      "reading": "エスエムティーピー認証"
+    },
+    {
+      "literal": "IMAPoverTLS",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエムエーピーオーブイイーアールティーエルエス"
+    },
+    {
+      "literal": "SMTPoverTLS",
+      "meaning": "記号、単位または略称",
+      "reading": "エスエムティーピーオーブイイーアールティーエルエス"
+    }
+  ]
+}
