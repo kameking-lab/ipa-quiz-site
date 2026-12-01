@@ -162,7 +162,7 @@
       "id": "q16-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。600ボルトポリエチレン絶縁耐燃性ポリエチレンシースケーブル平形です。",
+      "say": "正解は、に。ポリエチレンで絶縁し、耐燃性ポリエチレンで覆った600ボルト用の平形ケーブルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "q16-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "シースの印字は、イーエム、600ボルト、イーイーエフ、スラッシュ、エフです。平形の外観と合わせ、ポリエチレン絶縁、耐燃性ポリエチレンシースの平形ケーブルと判断します。ビニルを使うブイブイエフとは材料が違います。",
+      "say": "ニは、ポリエチレン絶縁、耐燃性ポリエチレンシースの平形ケーブルでした。シースはケーブル全体の外側を覆う材料です。表面にイーエムとイーイーエフの印字があり、形は平たいので、ニに当たります。イの無機絶縁ケーブルとは、絶縁物の種類が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "q16-12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロはブイブイエフの名称で、ビニル絶縁、ビニルシースです。",
+      "say": "ロは、絶縁もシースもビニルでできた平形ケーブルでした。平たい形は同じでも、材料が違います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -197,7 +197,7 @@
       "id": "q16-13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハはシーブイの名称で、架橋ポリエチレン絶縁、ビニルシースです。絶縁物とシースの両方を比べましょう。",
+      "say": "ハは、架橋ポリエチレン絶縁にビニルシースを合わせたものです。設問の品は、外側もビニルではなく、耐燃性ポリエチレンです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -209,7 +209,7 @@
       "id": "q16-14-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ケーブルの外観に加え、シースの印字で絶縁材料を確認します。",
+      "say": "ケーブルは、平らか丸いかだけでなく、印字で内側の絶縁と外側のシースを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "無機絶縁ケーブル",
       "error_span": "無機絶縁ケーブル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q16-11-reason"
       ]
@@ -289,5 +289,34 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q16.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16-11-reason",
+        "q16-12-reason",
+        "q16-13-reason"
+      ],
+      "kind": "compare",
+      "title": "平形ケーブルの材料を比べる",
+      "rows": [
+        [
+          "EM-EEF",
+          "ポリエチレン絶縁・耐燃性ポリエチレンシース"
+        ],
+        [
+          "VVF",
+          "ビニル絶縁・ビニルシース"
+        ],
+        [
+          "CV",
+          "架橋ポリエチレン絶縁・ビニルシース"
+        ]
+      ],
+      "caption": "形が似ていても印字で材料を確認する"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q16-figure.png"
   ]
 }

@@ -259,7 +259,7 @@
       "id": "q50-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。ピーエフ管用のコネクタです。",
+      "say": "正解は、ろ。この配線工事で使われないのは、ピーエフ管用のコネクタです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q50-18-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "共通条件は原則としてブイブイエフのケーブル工事です。地中部分にはエフイーピーの指定がありますが、ピーエフ管の指定はありません。そのため、ピーエフ管用コネクタは使用されることのない材料です。",
+      "say": "ロは、ピーエフ管用コネクタでした。コネクタは、管と箱などをつなぐ部品です。設問の共通条件では基本がブイブイエフのケーブル工事で、地中にはエフイーピー管の指定があります。ピーエフ管の指定はありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q50-19-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのエフイーピー用コネクタは、地中部分の防護管に使います。",
+      "say": "イは、エフイーピー管用のコネクタでした。地中に使う波形の防護管をつなぐ部品です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -294,7 +294,7 @@
       "id": "q50-20-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハのゴムブッシングは、金属ボックスの引込み孔でケーブルを保護するために使います。",
+      "say": "ハはゴムブッシングでした。金属の箱の穴の縁などに取り付け、通るケーブルの外皮を守ります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -306,7 +306,7 @@
       "id": "q50-21-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの透明な保護カバーも、図の器具に使う材料に含まれます。",
+      "say": "ニは透明な保護カバーでした。配線図にある器具を保護するために使います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -318,7 +318,7 @@
       "id": "q50-22-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "使用材料は原則の工事方法と、図面の特記を合わせて判断します。",
+      "say": "管用コネクタを選ぶときは、配線の共通条件と、個々の場所に指定された管の種類を確認します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -373,7 +373,7 @@
       "verdict": "correct",
       "judgement_span": "透明な保護カバー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q50-21-reason"
       ]
@@ -437,5 +437,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q50.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q50-18-reason",
+        "q50-19-reason",
+        "q50-20-reason",
+        "q50-21-reason"
+      ],
+      "kind": "compare",
+      "title": "配線図に指定された材料",
+      "rows": [
+        [
+          "通常の屋内配線",
+          "原則としてVVFケーブル"
+        ],
+        [
+          "地中の防護管",
+          "FEP。FEP用コネクタを使用"
+        ],
+        [
+          "PF管",
+          "指定がないためPF管用コネクタは使わない"
+        ]
+      ],
+      "caption": "管の略記と対応するコネクタを見る"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

@@ -143,7 +143,7 @@
       "id": "q22-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。水気のある場所で30ミリアンペアの漏電遮断器を取り付け、接地工事を省略した施工です。",
+      "say": "正解は、は。水気のある場所で、30ミリアンペアの漏電遮断器を理由に接地を省略する方法です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "q22-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "水気のある場所に設置するので、漏電遮断器を付けたことだけを理由に接地工事を省略することはできません。また、この省略条件の感度電流は15ミリアンペア以下です。ハは30ミリアンペアなので、その条件も満たしていません。",
+      "say": "ハは、水気のある場所で、30ミリアンペアの漏電遮断器を付ければ接地を省ける、でした。接地は、機器から漏れた電気を大地へ流す措置です。設問では水気の条件も、省略に必要な感度15ミリアンペア以下の条件も満たしません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "q22-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの移動して使う機器では、所定の多心キャブタイヤケーブルの1心で、断面積0.75平方ミリメートル以上のものを接地線に使えます。",
+      "say": "イは、移動する機器で、多心ケーブルの断面積0点75平方ミリメートルの1心を接地に使う、でした。設問の所定のケーブルでは使えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -178,7 +178,7 @@
       "id": "q22-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは0.5秒以内に自動遮断する装置があります。この場合のディー種接地抵抗は500オーム以下とでき、300オームは条件内です。",
+      "say": "ロは、地絡を0点5秒以内に遮断でき、接地抵抗が300オーム、でした。この条件なら上限は500オームで、300オームは範囲内です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -190,7 +190,7 @@
       "id": "q22-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの直径1.6ミリメートルの軟銅線は、この機器のディー種接地線として使えます。",
+      "say": "ニは、100ボルトのエアコンの接地線に、直径1点6ミリメートルの軟銅線を使う、でした。この機器のディー種接地線として使えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -202,7 +202,7 @@
       "id": "q22-13-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "漏電遮断器があるだけで接地を省略できるとは限りません。",
+      "say": "遮断器があっても、設置場所と遮断器の条件を確認してから、接地を省略できるか判断します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -248,7 +248,7 @@
       "verdict": "correct",
       "judgement_span": "単相100 V のルームエアコンの接地線として，直径1.6 mm の軟銅線を使用した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q22-12-reason"
       ]
@@ -299,6 +299,33 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q22.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22-09-reason",
+        "q22-10-reason",
+        "q22-11-reason",
+        "q22-12-reason"
+      ],
+      "kind": "table",
+      "title": "D種接地に関わる3つの判断",
+      "rows": [
+        [
+          "水気のある場所で30 mA",
+          "設問の機器は接地を省略できない"
+        ],
+        [
+          "0.5秒以内に地絡を自動遮断",
+          "設問では接地抵抗500 Ω以下"
+        ],
+        [
+          "100 Vのエアコン",
+          "直径1.6 mmの軟銅線を接地に使用可"
+        ]
+      ],
+      "caption": "接地の省略と接地抵抗の上限は別の判断"
     }
   ]
 }

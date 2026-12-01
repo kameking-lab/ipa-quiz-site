@@ -166,7 +166,7 @@
       "id": "q26-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。イー、エス、エイチの順に一直線で、間隔はそれぞれ10メートルです。",
+      "say": "正解は、ろ。測る接地極イー、電圧用のエス、電流用のエイチの順に10メートルずつ離します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q26-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "被測定接地極イーから、電圧用のエス、電流用のエイチの順に、ほぼ一直線に配置します。電圧用の補助極が中間です。ロはイーとエスの間が10メートル、エスとエイチの間も10メートルとなり、この配置に合います。",
+      "say": "ロは、接地極イーと電流用エイチの間に、電圧用エスを置く、でした。接地抵抗は、接地極から大地へ電気が流れるときの抵抗です。試験用に電流を流す補助極を遠くに置き、電圧を測る補助極を途中に置きます。設問の配置は、同じ線上にイー、エス、エイチの順で並べ、隣同士を10メートル離します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "q26-12-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "接地極は、被測定極、電圧用、電流用の順に並べます。",
+      "say": "三つの極をほぼ一直線に並べ、電圧用の補助極を間に置きます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -301,6 +301,28 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q26.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q26-11-reason",
+      "kind": "steps",
+      "title": "接地抵抗を測る3つの極",
+      "rows": [
+        [
+          "E",
+          "測る接地極"
+        ],
+        [
+          "S",
+          "電圧用。Eから10 m"
+        ],
+        [
+          "H",
+          "電流用。Sからさらに10 m"
+        ]
+      ],
+      "caption": "E・S・Hの順にほぼ一直線"
     }
   ]
 }

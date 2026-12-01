@@ -166,7 +166,7 @@
       "id": "q21-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。表示灯を白色の接地側と赤色の負荷線の間につなぐ回路です。",
+      "say": "正解は、ろ。表示灯を、白色の接地側と、スイッチを通った赤色の負荷線の間につなぐ回路です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q21-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "負荷と表示灯に、同じイの表示があります。負荷が点灯したときに表示灯も点灯するよう、100ボルト用の表示灯を負荷と並列につなぎます。負荷の一端は接地側に直接つながっているので、表示灯も白色の接地側と、スイッチを通った赤色の負荷線の間につなぐロが該当します。",
+      "say": "ロは、表示灯を接地側と、スイッチを通った負荷側の間に入れる、でした。負荷は、照明など電気を使うものです。設問では、表示灯と負荷を同時に点灯させます。表示灯を負荷と同じ二つの点につなぐと、スイッチを入れたときだけ、両方に100ボルトがかかります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "q21-12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは表示灯を電源の非接地側と接地側に直接つなぐので、スイッチにかかわらず常時点灯する回路です。",
+      "say": "ハは、表示灯を黒色の電源線と白色の接地側の間につなぐ、でした。これはスイッチを通らないため、負荷を消しても表示灯は点灯します。イとニも、負荷と同じ二つの点につなぐ形になっていません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q21-13-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "負荷と同時点灯させる表示灯は、負荷と並列に接続します。",
+      "say": "同時点灯させる表示灯には、負荷と同じタイミングで電圧がかかるようにします。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -300,5 +300,29 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q21.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21-11-reason",
+        "q21-12-reason"
+      ],
+      "kind": "compare",
+      "title": "表示灯が点灯する条件",
+      "rows": [
+        [
+          "表示灯を負荷と並列",
+          "スイッチを入れたときだけ負荷と一緒に点灯"
+        ],
+        [
+          "表示灯を電源に直接接続",
+          "スイッチを切っても点灯"
+        ]
+      ],
+      "caption": "同時点灯する表示灯では負荷と同じ両端につなぐ"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q21-figure.png"
   ]
 }

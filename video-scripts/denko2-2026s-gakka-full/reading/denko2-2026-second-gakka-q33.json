@@ -259,7 +259,7 @@
       "id": "q33-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。ティー形及び横長の刃受と接地極です。",
+      "say": "正解は、に。ティー形の刃受、横長の刃受、接地極があるものです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q33-18-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "図の指定は20アンペア、250ボルト、接地極付きです。ティー形の刃受と横長の刃受、接地極を備えるニが合います。ティー形があるという点だけで決めず、もう一方の刃受の向きまで比べます。",
+      "say": "ニは、ティー形と横長の差込口、それに接地極を持つ形でした。差込口を刃受と呼びます。指定は20アンペア、250ボルトの接地極付きです。イは二つとも横長ですが、指定の形にはティー形の差込口が一つあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q33-19-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの円弧状の刃受は引掛形です。本問の写真は一般形という共通条件にも合いません。",
+      "say": "ロは、弧を描く形の差込口でした。これはひねって接続する引掛形です。設問の指定は一般形です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -294,7 +294,7 @@
       "id": "q33-20-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハはティー形と縦長の刃受の組合せで、125ボルト用の形状です。250ボルト用と向きを区別します。",
+      "say": "ハは、ティー形と縦長の差込口でした。これは125ボルト用の形で、250ボルト用とは片方の差込口の向きが違います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -306,7 +306,7 @@
       "id": "q33-21-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "コンセントは定格電圧と刃受の向きを対応させます。",
+      "say": "コンセントは、接地極の有無と、二つの差込口の形と向きを合わせて判定します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -319,7 +319,7 @@
       "verdict": "incorrect",
       "judgement_span": "横長の刃受2個と接地極",
       "error_span": "横長の刃受2個と接地極",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q33-18-reason"
       ]
@@ -416,5 +416,35 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q33.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33-18-reason",
+        "q33-19-reason",
+        "q33-20-reason"
+      ],
+      "kind": "compare",
+      "title": "接地極付きコンセントの刃受",
+      "rows": [
+        [
+          "20 A・250 V",
+          "T形と横長"
+        ],
+        [
+          "125 V用の選択肢",
+          "T形と縦長"
+        ],
+        [
+          "引掛形の選択肢",
+          "円弧状"
+        ]
+      ],
+      "caption": "T形の隣にある刃受の向きまで見る"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

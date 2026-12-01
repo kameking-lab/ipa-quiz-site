@@ -255,7 +255,7 @@
       "id": "q40-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。床隠ぺい配線です。",
+      "say": "正解は、は。床の中などに隠して通す、床隠ぺい配線です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -267,7 +267,7 @@
       "id": "q40-18-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "丸数字の10が指している配線は破線です。この線種は床隠ぺい配線を表します。実線で表す天井隠ぺい配線と、線の引き方を区別します。",
+      "say": "ハは、床隠ぺい配線でした。隠ぺいは、仕上がった部屋から配線が見えないように通すことです。設問で指された線は、短い線の間が空いた破線です。この線種が床に隠す配線を表します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -278,7 +278,7 @@
       "id": "q40-19-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの天井隠ぺい配線は実線で表します。",
+      "say": "ニは、天井隠ぺい配線でした。同じ隠ぺい配線でも、天井側は途切れない実線で描きます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -290,7 +290,7 @@
       "id": "q40-20-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "配線方法は、実線や破線などの線種で読み分けます。",
+      "say": "隠ぺい配線の図記号は、床なら破線、天井なら実線で見分けます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -391,5 +391,30 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q40.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q40-18-reason",
+        "q40-19-reason"
+      ],
+      "kind": "compare",
+      "title": "隠ぺい配線の線種",
+      "rows": [
+        [
+          "床隠ぺい",
+          "破線"
+        ],
+        [
+          "天井隠ぺい",
+          "実線"
+        ]
+      ],
+      "caption": "配線が見えない場所と図の線種を対応させる"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

@@ -143,7 +143,7 @@
       "id": "q8-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。19アンペアです。",
+      "say": "正解は、は。選択肢では、電線1本の許容電流は19アンペアです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "q8-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "直径2.0ミリメートルのビニル絶縁電線の基準許容電流は35アンペアです。これに、問題で指定された電流減少係数0.56を掛けると19.6アンペアになります。選択肢では19アンペアです。",
+      "say": "条件は、直径2点0ミリメートルのビニル絶縁電線が管の中に5本、電流減少係数が0点56です。許容電流とは、電線が熱くなり過ぎないように流せる上限です。基準の35アンペアに0点56を掛けると19点6アンペアです。選択肢で当てはまるのは、ハの19アンペアです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "q8-10-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "許容電流は、電線の太さに合う基準値に減少係数を掛けます。",
+      "say": "管に入れた電線の許容電流は、基準の値に、設問で指定された減少係数を掛けて求めます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -253,6 +253,34 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q8.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8-09-reason",
+      "kind": "calc",
+      "title": "管内の電線1本の許容電流",
+      "rows": [
+        [
+          "基準値",
+          "直径2.0 mmのビニル絶縁電線は35 A"
+        ],
+        [
+          "係数で調整",
+          "35 × 0.56 ＝ 19.6 A"
+        ],
+        [
+          "選択肢",
+          "19 A"
+        ]
+      ],
+      "caption": "熱が逃げにくい条件で上限を下げる",
+      "pinned_numbers": [
+        "電線 直径2.0 mm・5本",
+        "減少係数 0.56",
+        "周囲温度 30℃以下"
+      ],
+      "progressive": true
     }
   ]
 }

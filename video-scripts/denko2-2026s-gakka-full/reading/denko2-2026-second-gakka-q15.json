@@ -143,7 +143,7 @@
       "id": "q15-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。2分です。",
+      "say": "正解は、ろ。遮断器が動作するまでの時間の限度は2分です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "q15-09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "まず、流れる電流を定格の何倍かに直します。60アンペアは30アンペアの2倍です。定格電流30アンペア以下の区分で、定格の2倍が継続して流れた場合、動作時間の限度は2分です。30アンペアちょうどは、30アンペア以下に含まれます。",
+      "say": "条件は、遮断器の定格が30アンペアで、実際には60アンペアが流れ続けます。60を30で割ると、定格の2倍です。次に定格が30アンペア以下という区分を見ます。この区分で定格の2倍が流れる場合、動作の上限はロの2分です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "q15-10-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの4分は、定格電流が30アンペアを超え50アンペア以下の場合に、定格の2倍を流す区分です。30アンペアちょうどを、この区分に入れないことが要点です。",
+      "say": "ニの4分は、定格が30アンペアを超え50アンペア以下の場合の値です。30アンペアちょうどは、超える区分ではなく、30アンペア以下に入ります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -178,7 +178,7 @@
       "id": "q15-11-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "遮断器は定格の区分と、流れる電流の倍率の両方を確認します。",
+      "say": "実際の電流が定格の何倍かを求め、定格が入る区分の上限時間を確認します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -250,6 +250,36 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q15.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15-09-reason",
+        "q15-10-reason"
+      ],
+      "kind": "calc",
+      "title": "遮断器が動作する時間の上限",
+      "rows": [
+        [
+          "定格に対する倍率",
+          "60 ÷ 30 ＝ 2倍"
+        ],
+        [
+          "定格30 A以下",
+          "設問の条件では2分以内"
+        ],
+        [
+          "30 A超～50 A以下",
+          "同じ2倍でも4分以内"
+        ]
+      ],
+      "caption": "30 Aちょうどは30 A以下",
+      "pinned_numbers": [
+        "定格電流 30 A",
+        "継続電流 60 A"
+      ],
+      "progressive": true
     }
   ]
 }

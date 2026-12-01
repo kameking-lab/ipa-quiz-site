@@ -163,7 +163,7 @@
       "id": "q29-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。かっこピーエス、かっことじ、イーを、輸入した特定電気用品の表示とする記述です。",
+      "say": "正解は、は。かっこピーエス、かっことじ、イーが、輸入した特定電気用品を示す、という説明です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q29-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "電気用品の表示は、輸入品か国産品かを区別するものではありません。ひし形のピーエスイーは特定電気用品、丸形は特定電気用品以外です。かっこピーエス、かっことじ、イーは、丸形ピーエスイーの簡易表示です。表示スペースの小さい部品などに使われるもので、輸入した特定電気用品の表示とするハは誤りです。",
+      "say": "ハは、かっこピーエス、かっことじ、イーを、輸入した特定電気用品の印だとしていました。この印は、ニに出る丸形ピーエスイーの簡易表示です。丸形は特定電気用品以外を示します。ロのひし形は特定電気用品を示します。輸入品かどうかを示す分類ではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "q29-12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは法の適用を受ける電気用品について、所定の表示があるものを工事に使う義務を述べており、正しい記述です。",
+      "say": "イは、所定の表示が付いている電気用品を工事に使わなければならない、でした。電気用品安全法の適用を受けるものには、この条件があります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -198,7 +198,7 @@
       "id": "q29-13-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ピーエスイー表示は、輸入品かどうかを示すものではありません。",
+      "say": "ピーエスイーの形は、特定電気用品に当たるかを示し、国産と輸入を分ける印ではありません。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -222,7 +222,7 @@
       "verdict": "correct",
       "judgement_span": "ひし形のPSEの記号は，電気用品のうち特定電気用品を示す。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "q29-11-reason"
       ]
@@ -244,7 +244,7 @@
       "verdict": "correct",
       "judgement_span": "丸形のPSEの記号は，電気用品のうち特定電気用品以外の電気用品を示す。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "q29-11-reason"
       ]
@@ -291,5 +291,33 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q29.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29-11-reason",
+        "q29-12-reason"
+      ],
+      "kind": "compare",
+      "title": "PSE表示の意味",
+      "rows": [
+        [
+          "ひし形PSE",
+          "特定電気用品"
+        ],
+        [
+          "丸形PSE",
+          "特定電気用品以外"
+        ],
+        [
+          "(PS)E",
+          "丸形PSEに対応する簡易表示"
+        ]
+      ],
+      "caption": "形は輸入品かどうかを示していない"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q29-marks.png"
   ]
 }

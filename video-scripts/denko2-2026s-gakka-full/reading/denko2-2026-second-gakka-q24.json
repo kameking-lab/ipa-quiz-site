@@ -142,7 +142,7 @@
       "id": "q24-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。読んだ指示値を倍率で割るという記述です。",
+      "say": "正解は、に。抵抗の目盛から読んだ値を、レンジの倍率で割るという説明です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q24-09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "抵抗レンジの倍率は、目盛から読んだ値に掛けます。倍率で割る、としたニが誤りです。例えば、目盛が20で倍率が100なら、測定値は2000オームになります。",
+      "say": "ニは、測定器の目盛から読んだ数を倍率で割る、でした。抵抗を測るレンジは、測れる値の範囲です。倍率が表示されているなら、目盛の数に倍率を掛けます。たとえば目盛が20で100倍の範囲なら、2000オームです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "q24-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イでは、測定前に機械的な零位を確認しています。",
+      "say": "イは電源を切った状態で針の零の位置を確認する、でした。ロのように、測りたい抵抗がどれぐらいかに合わせて測定範囲も選びます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q24-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハの短絡時のゼロオーム調整は、電圧目盛の零位確認とは別の操作です。",
+      "say": "ハは、測定用の二つの端子をつないで、抵抗の零に針を合わせる、でした。この調整で端子同士を直接つないだときの抵抗を零として、測定を始めます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -189,7 +189,7 @@
       "id": "q24-12-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "抵抗計の目盛の読み値には、レンジの倍率を掛けます。",
+      "say": "倍率付きの抵抗レンジでは、針が示した目盛の値に、倍率を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "測定レンジをOFF にして，指針が電圧表示の零の位置と一致しているか確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q24-10-reason"
       ]
@@ -213,9 +213,9 @@
       "verdict": "correct",
       "judgement_span": "抵抗測定レンジに切り換える。被測定物の概略値が想定される場合は，測定レンジの倍率を適正なものにする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q24-09-reason"
+        "q24-10-reason"
       ]
     },
     {
@@ -262,6 +262,37 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q24.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24-09-reason",
+        "q24-10-reason",
+        "q24-11-reason"
+      ],
+      "kind": "calc",
+      "title": "目盛と倍率で実際の抵抗を読む",
+      "rows": [
+        [
+          "例の目盛",
+          "20"
+        ],
+        [
+          "レンジ",
+          "100倍"
+        ],
+        [
+          "測定値",
+          "20 × 100 ＝ 2,000 Ω"
+        ]
+      ],
+      "caption": "倍率は割らずに掛ける",
+      "pinned_numbers": [
+        "例：目盛20",
+        "例：レンジ100倍"
+      ],
+      "progressive": true
     }
   ]
 }

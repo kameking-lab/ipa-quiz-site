@@ -166,7 +166,7 @@
       "id": "q42-10-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。ツーピー、ツーイー、20アンペア、100、200ボルトの配線用遮断器です。",
+      "say": "正解は、い。2極とも過電流を検出する、20アンペアの配線用遮断器です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q42-11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "丸数字の12は、単相200ボルトの分岐回路に使う配線用遮断器です。両方の電線が非接地側なので、2極とも過電流を検出するツーピー、ツーイーが必要です。イは20アンペア、100、200ボルト用で条件に合います。",
+      "say": "イは、ツーピー、ツーイーと表示された20アンペアの配線用遮断器でした。ツーピーは二つの線を切り、ツーイーは両方で過電流を検知することを表します。設問の単相200ボルトでは、両方の線が非接地側です。両方で過電流を検知します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "q42-12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロはツーピー、ツーイーでも漏電遮断器です。図で指定される配線用遮断器とは器具の種類が違います。",
+      "say": "ロは、両方で過電流を検知する形式ですが、漏電遮断器でした。設問の記号が示すのは配線用遮断器です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q42-13-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニのツーピー、ワンイーでは、過電流を検出する素子が1極だけです。本問の200ボルト回路では両極の保護が必要です。",
+      "say": "ハとニのツーピー、ワンイーでは、過電流を検知する部分が片方だけです。この200ボルト分岐回路の条件を満たしません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -213,7 +213,7 @@
       "id": "q42-14-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "200ボルト回路では、両極を保護する遮断器かを確認します。",
+      "say": "遮断器を見分けるときは、器具の種類と、何本の線で過電流を検知するかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -248,9 +248,9 @@
       "verdict": "incorrect",
       "judgement_span": "2P1E・20 A・30 mA・100 Vの漏電遮断器",
       "error_span": "2P1E・20 A・30 mA・100 Vの漏電遮断器",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q42-11-reason"
+        "q42-13-reason"
       ]
     },
     {
@@ -342,5 +342,34 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q42.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42-11-reason",
+        "q42-12-reason",
+        "q42-13-reason"
+      ],
+      "kind": "compare",
+      "title": "遮断器の極数と検出素子",
+      "rows": [
+        [
+          "2P2E",
+          "2本を遮断し、両方で過電流を検出"
+        ],
+        [
+          "2P1E",
+          "2本を遮断し、片方で過電流を検出"
+        ],
+        [
+          "設問",
+          "単相200 V。2P2Eの配線用遮断器"
+        ]
+      ],
+      "caption": "器具が配線用か漏電用かも見る"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png"
   ]
 }

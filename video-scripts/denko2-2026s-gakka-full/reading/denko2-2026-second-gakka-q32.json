@@ -256,7 +256,7 @@
       "id": "q32-17-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。0.1メガオームです。",
+      "say": "正解は、い。電路と大地の間に必要な最小の絶縁抵抗は、0点1メガオームです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -268,7 +268,7 @@
       "id": "q32-18-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "丸数字の2は単相3線式の100、200ボルト回路です。線間電圧は200ボルトでも、対地電圧は100ボルトです。使用電圧300ボルト以下で、対地電圧150ボルト以下の区分となり、絶縁抵抗の許容最小値は0.1メガオームです。",
+      "say": "イは、絶縁抵抗の最小値が0点1メガオームでした。条件は、単相3線式の100、200ボルトです。絶縁抵抗は、電気が別の場所へ漏れにくいかを表します。両側の線の間は200ボルトでも、線1本と大地の間は100ボルトです。使用電圧300ボルト以下で、対地電圧150ボルト以下の区分になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -279,7 +279,7 @@
       "id": "q32-19-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの0.2メガオームは、使用電圧300ボルト以下のうち、対地電圧150ボルト以下に当たらない区分です。",
+      "say": "ロの0点2メガオームは、使用電圧300ボルト以下で、対地電圧が150ボルトを超える場合の値です。200ボルトという線同士の電圧を、そのまま対地電圧にしないようにします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -291,7 +291,7 @@
       "id": "q32-20-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハの0.4メガオームは、使用電圧300ボルトを超える低圧電路の区分です。",
+      "say": "ハの0点4メガオームは、使用電圧が300ボルトを超える低圧の区分です。設問は線同士でも200ボルトなので、この区分に入りません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -303,7 +303,7 @@
       "id": "q32-21-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "絶縁抵抗の区分は、線間電圧に加えて対地電圧を確認します。",
+      "say": "絶縁抵抗の最小値は、線同士の電圧だけでなく、線と大地の間の電圧を確認して決めます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -413,5 +413,35 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q32.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32-18-reason",
+        "q32-19-reason",
+        "q32-20-reason"
+      ],
+      "kind": "table",
+      "title": "低圧電路の絶縁抵抗の最小値",
+      "rows": [
+        [
+          "使用300 V以下・対地150 V以下",
+          "0.1 MΩ"
+        ],
+        [
+          "使用300 V以下・対地150 V超",
+          "0.2 MΩ"
+        ],
+        [
+          "使用300 V超の低圧",
+          "0.4 MΩ"
+        ]
+      ],
+      "caption": "設問の対地電圧は100 V"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

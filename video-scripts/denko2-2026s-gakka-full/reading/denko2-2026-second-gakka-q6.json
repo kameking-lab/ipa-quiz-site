@@ -162,7 +162,7 @@
       "id": "q6-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。50ワットです。",
+      "say": "正解は、ろ。配線の電力損失は50ワットです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "q6-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "往路と復路の抵抗を合わせると0.5オームです。電源105ボルトと負荷100ボルトとの差、5ボルトが配線で失われています。5を0.5で割ると電流は10アンペア。配線の損失は、10の2乗かける0.5で50ワットです。",
+      "say": "条件は、電源105ボルト、負荷100ボルト、電線1本につき0点25オームです。電流は往復2本を通るので、抵抗を足すと0点5オームです。配線で下がる電圧は105から100を引いた5ボルト。5を0点5で割って、電流は10アンペアです。配線に使われる電力は、5ボルトに10アンペアを掛けた、ロの50ワットです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "q6-12-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "配線損失は往路と復路を合わせた抵抗で計算します。",
+      "say": "配線の損失には、電源と負荷の電圧の差と、往復の電線を流れる電流を使います。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -280,5 +280,40 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q6.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q6-11-reason",
+      "kind": "calc",
+      "title": "往復の電線で失われる電力",
+      "rows": [
+        [
+          "配線の抵抗",
+          "0.25 × 2 ＝ 0.50 Ω"
+        ],
+        [
+          "配線の電圧降下",
+          "105 − 100 ＝ 5 V"
+        ],
+        [
+          "回路の電流",
+          "5 ÷ 0.50 ＝ 10 A"
+        ],
+        [
+          "配線の損失",
+          "5 × 10 ＝ 50 W"
+        ]
+      ],
+      "caption": "負荷の100 Vを損失の式に入れない",
+      "pinned_numbers": [
+        "電源 105 V",
+        "負荷 100 V",
+        "電線1本 0.25 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q6-figure.png"
   ]
 }

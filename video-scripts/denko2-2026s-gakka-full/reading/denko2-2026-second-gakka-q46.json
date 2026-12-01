@@ -259,7 +259,7 @@
       "id": "q46-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。3心ケーブル1本です。",
+      "say": "正解は、は。3心ケーブルを1本使います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q46-18-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "片切スイッチが2個あるので、それぞれの照明への戻り線が1本ずつ必要です。一方、電源の非接地側は共通の1本を使えます。共通線1本と戻り線2本、合計3心なので、3心ケーブル1本が最少です。",
+      "say": "ハは、3心ケーブル1本でした。条件は、独立して照明を入切する片切スイッチが二つです。心線とは、1本のケーブルの中にある電気を通す線です。電源からの線は二つのスイッチで1本を共用できます。それぞれの照明に戻る線は、1本ずつで2本です。合わせて3本が必要なので、3心のケーブルが1本あれば足ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q46-19-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "共通に使える電源線と、各照明への戻り線を分けて数えます。",
+      "say": "二つの片切スイッチには、電源の共通線1本と、別々の照明への戻り線2本が必要です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -392,5 +392,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q46.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q46-18-reason",
+      "kind": "calc",
+      "title": "2個の片切スイッチに必要な心線",
+      "rows": [
+        [
+          "電源から来る線",
+          "共通で1本"
+        ],
+        [
+          "照明に戻る線",
+          "照明それぞれに1本。合計2本"
+        ],
+        [
+          "必要なケーブル",
+          "1 ＋ 2 ＝ 3心 → 3心ケーブル1本"
+        ]
+      ],
+      "caption": "共用できる線をまとめて数える",
+      "pinned_numbers": [
+        "片切スイッチ 2個",
+        "照明への戻り線 各1本"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

@@ -259,7 +259,7 @@
       "id": "q45-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。中2個、刻印中、小1個、刻印まるです。",
+      "say": "正解は、に。中スリーブを中の刻印で2個、小スリーブをまるの刻印で1個です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q45-18-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電源側にブイブイエフ、直径2.0ミリメートルの指定がある点に注意します。常時電圧がかかる側と接地側は中スリーブを1個ずつ使い、刻印は中です。照明とスイッチを結ぶ直径1.6ミリメートル2本の群には、小スリーブを使い、刻印はまる。したがって中2個と、刻印まるの小1個です。",
+      "say": "ニは、中を二つ、小を一つで、小の刻印がまる、でした。条件は、電源側に直径2点0ミリメートルの電線が指定されていることです。電源の非接地側と接地側の組に、中を一つずつ使います。照明とスイッチをつなぐ組は、直径1点6ミリメートルが2本です。ここは小スリーブで、刻印はまるです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q45-19-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは中2個、小1個という種類と個数までは合っていますが、小スリーブの刻印が違います。直径1.6ミリメートル2本の群は、刻印まるにします。",
+      "say": "ハも、中が二つ、小が一つでした。ただし、小の刻印を小にしています。直径1点6ミリメートルを2本つなぐ組は、小スリーブを使っても刻印はまるです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -294,7 +294,7 @@
       "id": "q45-20-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "圧着は種類と個数だけでなく、刻印まで確認します。",
+      "say": "スリーブの大きさと圧着後の刻印は、別々に、電線の太さと本数から決めます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -419,5 +419,39 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q45.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45-18-reason",
+        "q45-19-reason"
+      ],
+      "kind": "table",
+      "title": "接続する組と圧着後の刻印",
+      "rows": [
+        [
+          "電源の非接地側",
+          "中スリーブ × 1、刻印 中"
+        ],
+        [
+          "電源の接地側",
+          "中スリーブ × 1、刻印 中"
+        ],
+        [
+          "照明とスイッチ間",
+          "1.6 mmが2本 → 小スリーブ × 1、刻印○"
+        ]
+      ],
+      "caption": "小スリーブの刻印は○",
+      "pinned_numbers": [
+        "電源側の指定 2.0 mm",
+        "照明とスイッチ間 1.6 mm × 2本"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

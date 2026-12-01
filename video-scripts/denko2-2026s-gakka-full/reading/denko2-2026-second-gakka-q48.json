@@ -259,7 +259,7 @@
       "id": "q48-17-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。2本用3個、4本用1個、5本用1個です。",
+      "say": "正解は、い。2本用が3個、4本用が1個、5本用が1個です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q48-18-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "同じ電位につなぐ電線を群に分け、各群の本数を数えます。2本をつなぐ群が3つ、4本の群が1つ、5本の群が1つです。そこで、2本用3個、4本用1個、5本用1個の組合せになります。器具やケーブルの個数を、そのままコネクタの個数にしないことが大切です。",
+      "say": "イは、2本用を三つ、4本用と5本用を一つずつ使う、でした。条件は、指定の箱の接続をすべて差込形コネクタで行うことです。差込形コネクタは、複数の線を差し込んで、電気的につなぐ部材です。同じ点につながる線を一組にすると、2本の組は三つで、4本と5本の組が一つずつあります。一組に必要な差込口の数と、同じ本数の組がいくつあるかを分けて数えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q48-19-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "コネクタは、接続群ごとの本数と必要な個数を数えます。",
+      "say": "差込形コネクタは、同じ点につなぐ線の本数で種類を選び、接続の組の数だけ用意します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -397,5 +397,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q48.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48-18-reason",
+      "kind": "table",
+      "title": "接続する電線の本数と必要個数",
+      "rows": [
+        [
+          "2本をつなぐ組",
+          "3組 → 2本用を3個"
+        ],
+        [
+          "4本をつなぐ組",
+          "1組 → 4本用を1個"
+        ],
+        [
+          "5本をつなぐ組",
+          "1組 → 5本用を1個"
+        ]
+      ],
+      "caption": "線の本数とコネクタの個数を分ける",
+      "pinned_numbers": [
+        "すべて差込形コネクタ",
+        "1接続につき1個"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

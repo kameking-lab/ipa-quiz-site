@@ -256,7 +256,7 @@
       "id": "q36-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。500オームです。",
+      "say": "正解は、に。設問の条件では、ディー種接地抵抗の上限は500オームです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -268,7 +268,7 @@
       "id": "q36-18-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "丸数字の6はディー種接地工事です。共通条件の漏電遮断器は動作時間0.1秒以内で、0.5秒以内に自動遮断する条件を満たします。そのため、接地抵抗は500オーム以下とでき、許容最大値は500オームです。",
+      "say": "ニは、接地抵抗の上限が500オームでした。接地抵抗は、機器から大地へ電気を流す道の抵抗です。設問の遮断器は0点1秒以内に動作します。地絡時に0点5秒以内で自動遮断する条件を満たすため、500オーム以下にできます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -279,7 +279,7 @@
       "id": "q36-19-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの100オームは、通常のディー種接地の上限です。本問では自動遮断装置の条件によって500オーム以下とできます。",
+      "say": "ロの100オームは、通常のディー種接地の上限です。この問では、速く遮断できる装置があるという条件を加えて判断します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -291,7 +291,7 @@
       "id": "q36-20-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "接地抵抗の上限は、漏電遮断器の動作時間の条件も確認します。",
+      "say": "ディー種接地の上限を選ぶ前に、地絡したときにどれだけ速く遮断できるかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -401,5 +401,34 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q36.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q36-18-reason",
+        "q36-19-reason"
+      ],
+      "kind": "table",
+      "title": "D種接地抵抗の上限を選ぶ",
+      "rows": [
+        [
+          "通常の条件",
+          "100 Ω以下"
+        ],
+        [
+          "0.5秒以内に地絡を自動遮断",
+          "500 Ω以下"
+        ],
+        [
+          "設問の遮断器",
+          "0.1秒以内なので500 Ω以下の条件を満たす"
+        ]
+      ],
+      "caption": "遮断までの時間を先に確認"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

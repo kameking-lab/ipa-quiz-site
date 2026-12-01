@@ -167,7 +167,7 @@
       "id": "q10-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。30アンペアの配線用遮断器に15アンペアのコンセント2個です。",
+      "say": "正解は、ろ。30アンペアの分岐回路に、15アンペアのコンセントを二つ付ける組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -179,7 +179,7 @@
       "id": "q10-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "30アンペアの分岐回路には、15アンペアのコンセントを取り付けられません。コンセントが2個あっても、1個ずつの定格が15アンペアであることは変わりません。回路の定格と、各コンセントに認められる定格を組み合わせて判断します。",
+      "say": "ロは、30アンペアの配線用遮断器に、15アンペアのコンセントを二つ合わせる、でした。定格は機器を使える電流の目安です。二つの定格を足して30にする判断はできません。選択肢の30アンペア回路では、イのように30アンペアのコンセントを使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "q10-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの20アンペア配線用遮断器の回路には、15アンペアのコンセントを設けられます。30アンペア回路とは許される組合せが違います。",
+      "say": "ニは、20アンペアの配線用遮断器に15アンペアのコンセント、でした。設問の20アンペア回路ではこれが使え、ハの20アンペアのコンセントも該当します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -202,7 +202,7 @@
       "id": "q10-13-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "コンセントの個数と、1個の定格電流を混同しないようにしましょう。",
+      "say": "分岐回路の遮断器とコンセントは、1個ずつの定格を規定の組合せに照らして選びます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "配線用遮断器30 A・30 Aコンセント2個",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q10-11-reason"
       ]
@@ -237,9 +237,9 @@
       "verdict": "correct",
       "judgement_span": "配線用遮断器20 A・20 Aコンセント1個",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q10-11-reason"
+        "q10-12-reason"
       ]
     },
     {
@@ -293,6 +293,27 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q10.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10-11-reason",
+        "q10-12-reason"
+      ],
+      "kind": "compare",
+      "title": "設問での遮断器とコンセント",
+      "rows": [
+        [
+          "遮断器30 A",
+          "15 Aのコンセントを2個にしても条件外"
+        ],
+        [
+          "遮断器20 A",
+          "設問では15 Aと20 Aのコンセントを使用可"
+        ]
+      ],
+      "caption": "コンセントを合計した定格で判断しない"
     }
   ]
 }

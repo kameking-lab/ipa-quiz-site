@@ -142,7 +142,7 @@
       "id": "q12-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。エムアイケーブルです。",
+      "say": "正解は、は。無機の絶縁物を使うエムアイケーブルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q12-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エムアイケーブルは、金属シースの内部に無機絶縁物を使います。ほかの選択肢のビニル系材料より耐熱性に優れるため、この中では最も高い耐熱性を持ちます。",
+      "say": "ハは、エムアイケーブルでした。電気を通す芯と金属の外皮の間に、熱に強い無機の絶縁物を使っています。ロの普通のビニル絶縁電線や、ニのビニルを絶縁と外皮に使うケーブルより、耐熱性が高いものです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "q12-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの二種ビニルは、普通のビニルより耐熱性が高い材料です。それでも、この比較では無機絶縁物を使うエムアイケーブルが優れます。",
+      "say": "イは、二種ビニル絶縁電線でした。普通のビニル絶縁電線より熱に強い材料を使いますが、設問の比較ではエムアイケーブルが上です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q12-11-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "無機絶縁物を使うエムアイケーブルは耐熱性に優れます。",
+      "say": "耐熱性の比較では、電線を取り巻く絶縁物が何でできているかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "600V ビニル絶縁電線",
       "error_span": "600V ビニル絶縁電線",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q12-09-reason"
       ]
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "600V ビニル絶縁ビニルシースケーブル",
       "error_span": "600V ビニル絶縁ビニルシースケーブル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q12-09-reason"
       ]
@@ -250,6 +250,31 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q12.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12-09-reason",
+        "q12-10-reason"
+      ],
+      "kind": "compare",
+      "title": "ビニル絶縁と無機絶縁",
+      "rows": [
+        [
+          "MIケーブル",
+          "無機絶縁物を使い、設問で最も耐熱性が高い"
+        ],
+        [
+          "2種ビニル絶縁電線",
+          "普通のビニル絶縁より耐熱性が高い"
+        ],
+        [
+          "普通のビニル絶縁",
+          "ロの電線やニのケーブルで使用"
+        ]
+      ],
+      "caption": "絶縁に使う材質を比べる"
     }
   ]
 }

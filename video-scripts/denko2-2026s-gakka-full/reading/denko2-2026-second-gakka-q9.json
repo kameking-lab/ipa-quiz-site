@@ -163,7 +163,7 @@
       "id": "q9-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。アイ、添字ダブリューが30アンペア、アイ、添字ビーが65アンペアです。",
+      "say": "正解は、に。幹線の太さを求める根拠は30アンペア、遮断器の根拠は65アンペアです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q9-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電動機2台の定格電流は、5たす15で20アンペアです。電熱器の5アンペアより大きく、50アンペア以下なので、電線側は20の1.25倍に5を加えて30アンペア。遮断器側の根拠電流は、20の3倍に5を加えて65アンペアです。電線と遮断器では使う倍率が違います。",
+      "say": "条件は、電熱器が5アンペア、電動機は5アンペアと15アンペアです。需要率は100パーセントなので、全部を使う場合を考えます。電動機の合計20アンペアは電熱器より大きく、50アンペア以下です。電線の太さを決めるときは、20に1点25を掛け、5を足して30アンペア。遮断器の定格を決める根拠には、20に3を掛けて5を足し、65アンペアです。これがニの組合せです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "q9-12-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "電動機を含む幹線は、電線側と遮断器側の倍率を区別します。",
+      "say": "電動機を含む回路では、幹線の太さと遮断器を決める根拠に、それぞれの倍率を使います。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -295,5 +295,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q9.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9-11-reason",
+      "kind": "calc",
+      "title": "幹線と遮断器を決める電流",
+      "rows": [
+        [
+          "電動機の合計",
+          "5 ＋ 15 ＝ 20 A"
+        ],
+        [
+          "幹線の太さ",
+          "20 × 1.25 ＋ 5 ＝ 30 A"
+        ],
+        [
+          "遮断器の定格を決める根拠",
+          "20 × 3 ＋ 5 ＝ 65 A"
+        ]
+      ],
+      "caption": "根拠電流と機器の実際の定格を区別",
+      "pinned_numbers": [
+        "電熱器 5 A",
+        "電動機 5 A・15 A",
+        "需要率 100%"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q9-figure.png"
   ]
 }

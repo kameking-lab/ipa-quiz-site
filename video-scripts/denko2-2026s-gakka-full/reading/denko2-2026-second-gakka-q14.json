@@ -142,7 +142,7 @@
       "id": "q14-08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。一般用三相かご形誘導電動機です。",
+      "say": "正解は、い。一般用の三相かご形誘導電動機です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q14-09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "三相かご形誘導電動機では、始動時にスター結線で巻線の電圧を下げ、運転時にデルタ結線へ切り換える方法を使います。始動時に大きな電流が流れるのを抑えるためです。",
+      "say": "イは、三相かご形誘導電動機でした。スターデルタ始動は、巻線のつなぎ方を切り換える始動法です。最初は星形につなぎ、一つの巻線にかかる電圧を下げます。その後、三角形につなぎ直して運転します。始動時に大きな電流が流れるのを抑えるためです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "q14-10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの三相巻線形誘導電動機には、二次回路に抵抗を入れる始動法などがあります。かご形のスターデルタ始動と区別します。",
+      "say": "ロの巻線形の三相誘導電動機では、回転子側の回路に抵抗を入れて始動する方法が使えます。ハの直流電動機や、ニの単相電動機は、設問の三相の結線切換えに当たりません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q14-11-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "スターデルタ始動は、三相かご形誘導電動機の始動電流を抑えます。",
+      "say": "三相かご形は、始動時のスター結線と、運転時のデルタ結線を切り換える方式が使えます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -212,9 +212,9 @@
       "verdict": "incorrect",
       "judgement_span": "直流分巻電動機",
       "error_span": "直流分巻電動機",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q14-09-reason"
+        "q14-10-reason"
       ]
     },
     {
@@ -223,9 +223,9 @@
       "verdict": "incorrect",
       "judgement_span": "単相誘導電動機",
       "error_span": "単相誘導電動機",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q14-09-reason"
+        "q14-10-reason"
       ]
     }
   ],
@@ -238,6 +238,27 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q14.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14-09-reason",
+        "q14-10-reason"
+      ],
+      "kind": "steps",
+      "title": "スターデルタ始動での切換え",
+      "rows": [
+        [
+          "始動",
+          "スター結線で巻線にかかる電圧を下げる"
+        ],
+        [
+          "運転",
+          "デルタ結線に切り換える"
+        ]
+      ],
+      "caption": "始動時の大きな電流を抑える"
     }
   ]
 }

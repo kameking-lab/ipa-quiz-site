@@ -259,7 +259,7 @@
       "id": "q43-17-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。小3個、中1個です。",
+      "say": "正解は、は。ボックスに必要なリングスリーブは、小が3個、中が1個です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "q43-18-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ボックスに入るケーブルの本数ではなく、同じ電位につなぐ電線の群を数えます。すべて直径1.6ミリメートルの条件で接続群を分けると、小スリーブで接続する群が3つ、中スリーブで接続する群が1つです。必要なのは小3個、中1個になります。",
+      "say": "ハは、小スリーブ3個と中スリーブ1個でした。条件は、指定のボックスのすべての接続を圧着し、線の直径が1点6ミリメートルです。圧着は、金具を押して電線同士をつなぐことです。先に、同じ場所につなぐ線を一組にします。設問では、小でまとめる組が三つ、本数が多く中でまとめる組が一つです。線が何本のケーブルに入っているかではなく、接続の組ごとに一つ数えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,7 +282,7 @@
       "id": "q43-19-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "スリーブの個数は接続群の数、種類は電線の太さと本数で決めます。",
+      "say": "線を接続先ごとに分け、各組の線の本数に合わせて、スリーブを一つずつ数えます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -397,5 +397,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q43.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q43-18-reason",
+      "kind": "steps",
+      "title": "圧着する組を分けて数える",
+      "rows": [
+        [
+          "指定の線",
+          "すべて直径1.6 mm"
+        ],
+        [
+          "小スリーブ",
+          "対象の接続が3組 → 小を3個"
+        ],
+        [
+          "中スリーブ",
+          "本数が多い接続が1組 → 中を1個"
+        ]
+      ],
+      "caption": "ボックスに入るケーブルの本数では数えない",
+      "pinned_numbers": [
+        "電線の直径 1.6 mm",
+        "すべて圧着接続"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

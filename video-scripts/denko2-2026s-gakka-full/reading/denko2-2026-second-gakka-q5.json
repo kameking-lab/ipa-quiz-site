@@ -162,7 +162,7 @@
       "id": "q5-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。12.1アンペアです。",
+      "say": "正解は、ろ。三相3線式の回路を流れる電流は、約12点1アンペアです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "q5-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "3個の抵抗はスター結線です。抵抗1個の両端の電圧は、線間電圧210ボルトをルート3で割った値です。スター結線では線電流と相電流が等しいので、210を、1.73かける10で割ります。約12.1アンペアになります。",
+      "say": "条件は、線と線の間が210ボルトで、10オームの抵抗三つが星形につながっています。星形では、一つの抵抗にかかる電圧は210をルート3で割った値です。その電圧を抵抗10オームで割ります。電源の1本の線に流れる電流は、その抵抗に流れる電流と同じです。210をルート3と10の積で割り、ロの約12点1アンペアです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "q5-12-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "スター結線では、相電圧は線間電圧をルート3で割った値です。",
+      "say": "星形結線では、線同士の電圧から、抵抗一つにかかる電圧へ直してから計算します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -270,5 +270,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q5.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5-11-reason",
+      "kind": "calc",
+      "title": "星形結線の線電流",
+      "rows": [
+        [
+          "抵抗1個の電圧",
+          "210 ÷ √3 V"
+        ],
+        [
+          "抵抗1個の電流",
+          "210 ÷ (√3 × 10) ≒ 12.1 A"
+        ],
+        [
+          "線電流",
+          "星形結線では抵抗の電流と同じ"
+        ]
+      ],
+      "caption": "線間電圧を抵抗1個の電圧に直す",
+      "pinned_numbers": [
+        "線間電圧 210 V",
+        "各抵抗 10 Ω",
+        "星形結線"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q5-figure.png"
   ]
 }

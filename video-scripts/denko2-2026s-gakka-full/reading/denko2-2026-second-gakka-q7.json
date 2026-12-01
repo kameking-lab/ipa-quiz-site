@@ -162,7 +162,7 @@
       "id": "q7-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。167ボルトです。",
+      "say": "正解は、は。中性線が切れた後のエー、ビー間は約167ボルトです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "q7-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "中性線が切れると、2つの負荷が200ボルトに直列につながります。100ワット側の抵抗は100オーム、500ワット側は20オームです。エー、ビー間は100オーム側なので、200かける100を、100たす20で割ります。約167ボルトです。消費電力の小さい負荷ほど抵抗が大きく、断線後の電圧が高くなります。",
+      "say": "条件は、100ボルトで100ワットの負荷と、100ボルトで500ワットの負荷です。電圧の2乗を電力で割ると、抵抗はそれぞれ100オームと20オームです。中性線が切れると、この二つが200ボルトに対し1列に並びます。エー、ビー間は100オームの方です。200に、全体120オームに対する100オームの割合を掛けると、ハの約167ボルトになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "q7-12-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "中性線断線後は、負荷の抵抗値に応じて電圧が分かれます。",
+      "say": "中性線が切れた後は、二つの抵抗が直列になり、抵抗が大きい方に高い電圧がかかります。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -280,5 +280,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q7.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7-11-reason",
+      "kind": "calc",
+      "title": "中性線が切れた後の電圧",
+      "rows": [
+        [
+          "負荷の抵抗",
+          "100² ÷ 100 ＝ 100 Ω、100² ÷ 500 ＝ 20 Ω"
+        ],
+        [
+          "断線後",
+          "2つの抵抗が200 Vに直列"
+        ],
+        [
+          "a-b間",
+          "200 × 100 ÷ (100 ＋ 20) ≒ 167 V"
+        ]
+      ],
+      "caption": "a-b間は100 Ωの負荷にかかる電圧",
+      "pinned_numbers": [
+        "各負荷の定格電圧 100 V",
+        "消費電力 100 W・500 W",
+        "断線後にかかる全体の電圧 200 V"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/q7-figure.png"
   ]
 }

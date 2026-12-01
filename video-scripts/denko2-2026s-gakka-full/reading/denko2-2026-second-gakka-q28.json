@@ -143,7 +143,7 @@
       "id": "q28-08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。自家用電気工作物の低圧部分で電線相互を接続する作業です。",
+      "say": "正解は、い。自家用電気工作物の低圧部分で、電線同士を接続する作業です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "q28-09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "第二種電気工事士の免状だけで従事できる範囲を考えます。最大電力500キロワット未満であっても、自家用電気工作物の低圧部分で電線相互を接続する作業は、第二種免状だけではできません。一般用電気工作物の工事と区別します。",
+      "say": "イは、最大電力500キロワット未満の自家用設備で、低圧の電線を接続する、でした。第二種の免状で行える主な工事は、一般用電気工作物等の工事です。自家用は電圧が低い部分でも、第二種の免状だけでは電線を接続できません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "q28-10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの地中電線用の管を設置する作業は、電線相互の接続とは異なり、電気工事士資格が必要な作業から除かれます。",
+      "say": "ロは、地中電線を通す管を設ける、でした。管を設置するだけの作業は、電気工事士等の資格が必要な作業から除かれます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -178,7 +178,7 @@
       "id": "q28-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハの一般用電気工作物の接地工事は、第二種電気工事士が従事できます。",
+      "say": "ハは、一般用電気工作物で接地する、でした。この範囲の接地工事は、第二種電気工事士が行えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -190,7 +190,7 @@
       "id": "q28-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニの一般用電気工作物のネオン工事も従事できます。自家用設備の特殊電気工事と混同しないようにしましょう。",
+      "say": "ニは、一般用電気工作物のネオン工事でした。設問では一般用です。自家用設備の特殊電気工事と同じ扱いにはなりません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -202,7 +202,7 @@
       "id": "q28-13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "第二種免状の作業範囲は、一般用と自家用を区別して判断します。",
+      "say": "従事できるかは、電圧だけでなく、工作物の区分と行う作業を見て判断します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -237,7 +237,7 @@
       "verdict": "correct",
       "judgement_span": "一般用電気工作物の接地工事の作業",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q28-11-reason"
       ]
@@ -278,6 +278,33 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q28.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28-09-reason",
+        "q28-10-reason",
+        "q28-11-reason",
+        "q28-12-reason"
+      ],
+      "kind": "table",
+      "title": "第二種免状と設問の作業範囲",
+      "rows": [
+        [
+          "自家用設備の低圧部分",
+          "第二種免状だけでは電線同士を接続できない"
+        ],
+        [
+          "地中電線用の管の設置",
+          "電線を接続する資格が必要な作業から除外"
+        ],
+        [
+          "一般用の接地・ネオン工事",
+          "設問の範囲では従事できる"
+        ]
+      ],
+      "caption": "設備の分類と作業の内容を確認"
     }
   ]
 }

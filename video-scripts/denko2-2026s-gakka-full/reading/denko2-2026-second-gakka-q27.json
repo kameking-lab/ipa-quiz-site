@@ -166,7 +166,7 @@
       "id": "q27-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。電流回路を直列、電圧回路を並列にする結線です。",
+      "say": "正解は、に。電流を測る部分を負荷と直列に、電圧を測る部分を並列にする結線です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q27-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電流を測る部分は負荷と直列、電圧を測る部分は負荷と並列に接続します。電力計にも電流回路と電圧回路があり、それぞれ同じ原則でつなぎます。ニだけがこの両方を満たします。",
+      "say": "ニは、電流計と電力計の電流を測る回路を直列にし、電圧を測る回路を並列にする、でした。直列は、電流が負荷と計器を順に通るつなぎ方です。並列は、負荷の両端と同じ二つの点につなぐ方法です。電力計には電流と電圧の両方を測る部分があるので、それぞれに合わせます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "q27-12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの電流計を電源に直接並列につなぐ接続は不適切です。電流計は内部の抵抗が小さく、大きな電流が流れるおそれがあります。",
+      "say": "ロは、電流計を電源の両端に直接つなぐ、でした。内部の抵抗が小さい電流計に、大きな電流が流れるおそれがあります。ハのように電圧計を負荷と直列に入れる配線も、電圧を測るつなぎ方ではありません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q27-13-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "電流の測定回路は直列、電圧の測定回路は並列です。",
+      "say": "電流は負荷を通る道に計器を入れ、電圧は負荷の両端に計器をつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -236,9 +236,9 @@
       "verdict": "incorrect",
       "judgement_span": "電圧計を負荷に直列，電流計を電源に並列に接続した図",
       "error_span": "電圧計を負荷に直列，電流計を電源に並列に接続した図",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "q27-11-reason"
+        "q27-12-reason"
       ]
     },
     {
@@ -276,6 +276,27 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q27.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27-11-reason",
+        "q27-12-reason"
+      ],
+      "kind": "compare",
+      "title": "計器が測る量とつなぐ位置",
+      "rows": [
+        [
+          "電流計・電力計の電流回路",
+          "負荷と直列"
+        ],
+        [
+          "電圧計・電力計の電圧回路",
+          "負荷と並列"
+        ]
+      ],
+      "caption": "電流と電圧で結線方法が違う"
     }
   ]
 }

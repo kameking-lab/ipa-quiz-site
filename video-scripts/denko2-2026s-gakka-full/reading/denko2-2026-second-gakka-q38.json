@@ -162,7 +162,7 @@
       "id": "q38-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。600ボルトポリエチレン絶縁耐燃性ポリエチレンシースケーブル平形です。",
+      "say": "正解は、に。ポリエチレン絶縁、耐燃性ポリエチレンシースの平形ケーブルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "q38-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "丸数字の8の表示は、イーエム、イーイーエフ、かっこエフイーピーです。ケーブル部分のイーエム、イーイーエフは、ポリエチレン絶縁、耐燃性ポリエチレンシースの平形ケーブルを表します。かっこのエフイーピーは防護管の指定で、ケーブルそのものの名称とは分けます。",
+      "say": "ニは、絶縁も外皮もポリエチレンを使う平形ケーブルでした。シースは、ケーブル全体を覆う外皮です。イーエム、イーイーエフがケーブルの種類を示します。かっこのエフイーピーは、別に指定された防護管です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "q38-12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イとロは架橋ポリエチレン絶縁です。本問のケーブルは架橋の指定がないポリエチレン絶縁なので、材料を取り違えないようにします。",
+      "say": "イとロは架橋ポリエチレンを絶縁に使うものでした。架橋とは、材料の分子同士を結び付けることです。このケーブルの表示は、架橋の指定がないポリエチレン絶縁です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -197,7 +197,7 @@
       "id": "q38-13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハはシースを持たない絶縁電線の名称です。本問はシースのある平形ケーブルです。",
+      "say": "ハは、耐燃性ポリエチレン絶縁電線でした。この選択肢は、外皮を持つ平形ケーブルを表していません。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -209,7 +209,7 @@
       "id": "q38-14-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ケーブルの名称と、かっこ内の防護管の種類を分けて読みます。",
+      "say": "イーエム、イーイーエフはケーブル、かっこのエフイーピーは管の指定です。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "600V 耐燃性架橋ポリエチレン絶縁電線",
       "error_span": "600V 耐燃性架橋ポリエチレン絶縁電線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q38-12-reason"
       ]
@@ -233,9 +233,9 @@
       "verdict": "incorrect",
       "judgement_span": "600V 架橋ポリエチレン絶縁耐燃性ポリエチレンシースケーブル",
       "error_span": "600V 架橋ポリエチレン絶縁耐燃性ポリエチレンシースケーブル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "q38-11-reason"
+        "q38-12-reason"
       ]
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "600V 耐燃性ポリエチレン絶縁電線",
       "error_span": "600V 耐燃性ポリエチレン絶縁電線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q38-13-reason"
       ]
@@ -309,5 +309,30 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q38.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38-11-reason",
+        "q38-12-reason",
+        "q38-13-reason"
+      ],
+      "kind": "compare",
+      "title": "ケーブルと防護管の表示",
+      "rows": [
+        [
+          "EM-EEF",
+          "ポリエチレン絶縁・耐燃性ポリエチレンシースの平形ケーブル"
+        ],
+        [
+          "(FEP)",
+          "地中などで使う波付の防護管"
+        ]
+      ],
+      "caption": "括弧の内外で何を指定しているかを見る"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png"
   ]
 }

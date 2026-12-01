@@ -255,7 +255,7 @@
       "id": "q37-17-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。3本です。",
+      "say": "正解は、い。3路スイッチに向かう区間には、少なくとも3本必要です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -267,7 +267,7 @@
       "id": "q37-18-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "丸数字の7は3路スイッチに向かう区間です。スイッチ間の渡り線が2本と、共通端子ゼロにつなぐ電源側又は負荷側の線が1本必要です。合計3本で、必要な接続を満たします。",
+      "say": "イは、必要な心線が3本でした。条件は、階段の3路スイッチに向かう区間です。3路スイッチでは、共通端子と、切り換えて使う二つの端子があります。両方のスイッチを結ぶ渡り線は2本です。共通端子へ行く電源側か負荷側の線が、さらに1本です。2本と1本を足して3本です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -278,7 +278,7 @@
       "id": "q37-19-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "3路スイッチへの必要な線は、共通端子用1本と渡り線2本です。",
+      "say": "3路スイッチへ向かうこの区間は、渡り線2本と共通端子の線1本に分けて数えます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -379,5 +379,36 @@
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q37.explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37-18-reason",
+      "kind": "calc",
+      "title": "3路スイッチに必要な心線を数える",
+      "rows": [
+        [
+          "切換え側の端子",
+          "渡り線2本"
+        ],
+        [
+          "共通端子",
+          "電源側または負荷側の線1本"
+        ],
+        [
+          "最少本数",
+          "2 ＋ 1 ＝ 3本"
+        ]
+      ],
+      "caption": "端子ごとに必要な線を数える",
+      "pinned_numbers": [
+        "渡り線 2本",
+        "共通端子へ 1本"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko2/2026-second/wiring.png",
+    "/images/denko2/2026-second/conditions.png"
   ]
 }

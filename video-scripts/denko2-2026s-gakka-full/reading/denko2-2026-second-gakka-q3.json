@@ -142,7 +142,7 @@
       "id": "q3-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。2700キロジュールです。",
+      "say": "正解は、は。抵抗器で発生する熱量は2700キロジュールです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q3-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "まず電力を求めます。100ボルトかける5アンペアで500ワットです。1時間30分は5400秒なので、500かける5400で270万ジュール。1000で割って2700キロジュールです。",
+      "say": "条件は、電圧100ボルト、電流5アンペア、時間が1時間30分です。ハの2700キロジュールを確かめます。100に5を掛けると、1秒に500ジュールの熱が出ます。1時間30分は5400秒です。500に5400を掛けて270万ジュール。千で割って2700キロジュールです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "q3-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの750という値は、500ワットに1.5時間を掛けて得られるワットアワーの値です。キロジュールへ直すには、さらに3.6を掛けます。",
+      "say": "イは750でした。時間を1点5時間のまま掛けると、750ワットアワーになります。キロジュールに換算するには、さらに3点6を掛けます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q3-11-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "熱量は電力かける時間で、ワットを使うときの時間は秒です。",
+      "say": "ワットを毎秒のジュールとして使うなら、時間は秒にそろえてから掛けます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -255,6 +255,37 @@
     {
       "claim": "解説の元となる記述と選択肢別の理由",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/denko2/2026-second.json#denko2-2026-second-gakka-q3.explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3-09-reason",
+        "q3-10-reason"
+      ],
+      "kind": "calc",
+      "title": "抵抗器の発熱量を求める",
+      "rows": [
+        [
+          "電力",
+          "100 × 5 ＝ 500 W"
+        ],
+        [
+          "時間",
+          "1時間30分 ＝ 5,400秒"
+        ],
+        [
+          "熱量",
+          "500 × 5,400 ＝ 2,700,000 J ＝ 2,700 kJ"
+        ]
+      ],
+      "caption": "時間を秒に直して掛ける",
+      "pinned_numbers": [
+        "電圧 100 V",
+        "電流 5 A",
+        "時間 1時間30分"
+      ],
+      "progressive": true
     }
   ]
 }
