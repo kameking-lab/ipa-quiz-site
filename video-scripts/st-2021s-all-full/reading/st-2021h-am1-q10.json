@@ -1,0 +1,295 @@
+{
+  "question_id": "st-2021h-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "IPv4 ネットワークで使用される IP アドレスaとサブネットマスク mからホストアドレスを求める式はどれか。ここで、“~”はビット反転の演算子,“|”はビットごとの論理和の演算子,“&”はビットごとの論理積の演算子を表し、ビット反転の演算子の優先順位は論理和,論理積の演算子よりも高いものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "~a&m"
+      },
+      {
+        "label_official": "イ",
+        "text": "~(a|m)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a&~m"
+      },
+      {
+        "label_official": "エ",
+        "text": "a|~m"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "IPv4 ネットワークで使用される IP アドレスaとサブネットマスク mからホストアドレスを求める式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。IPv4のホスト部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IPv4 ネットワークで使用されるアイピーアドレスエーとサブネットマスクエムからホストアドレスを求める式はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、“ビット反転”はビット反転の演算子,“論理和”はビットごとの論理和の演算子,“論理積”はビットごとの論理積の演算子を表し、ビット反転の演算子の優先順位は論理和,論理積の演算子よりも高いものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビット反転エー論理積エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビット反転、エー論理和エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー論理積ビット反転エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エー論理和ビット反転エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "IPv4 ネットワークで使用されるアイピーアドレスエーとサブネットマスクエムからホストアドレスを求める式はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、エー論理積ビット反転エムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー論理積ビット反転エム」という内容でした。アイピーアドレスからホストアドレスを求めるには、アイピーアドレスとサブネットマスクのビット反転、ビット反転エム、の論理積を取ります。サブネットマスクを反転すると、ネットワークアドレス部が0、ホストアドレス部が1となるマスクが得られ、これとアイピーアドレスの論理積を取ることでホストアドレス部分が抽出されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ビット反転エー論理積エム」という内容でした。エムはネットワーク部が1、ホスト部が0なので、ビット反転エー論理積エムでは反転したネットワーク部だけが残ります。ホスト部を残すにはエムを反転してエーとアンドします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ビット反転、エー論理和エム」という内容でした。エムとのオアではネットワーク部が全て1になり、ホスト部は反転したエーの値になります。ホスト部を取り出してネットワーク部を0にする操作ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エー論理和ビット反転エム」という内容でした。ビット反転エムとのオアではホスト部が全て1になり、元のホスト番号を失います。ホスト部の元のビットだけを残すにはエー論理積ビット反転エムを計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ホスト部はマスクで0だったビットなので、マスクを反転してから論理積を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "~a&m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "~(a|m)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "a&~m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a|~m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.11",
+        "q10.12",
+        "q10.13"
+      ],
+      "kind": "compare",
+      "title": "IPv4のホスト部",
+      "rows": [
+        [
+          "ウ",
+          "アイピーアドレスからホストアドレスを求めるには"
+        ],
+        [
+          "ア",
+          "エムはネットワーク部が1"
+        ],
+        [
+          "イ",
+          "エムとのオアではネットワーク部が全て1になり、ホスト部は反転したエーの値になります"
+        ],
+        [
+          "エ",
+          "ビット反転エムとのオアではホスト部が全て1になり、元のホスト番号を失います"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.11": 1,
+        "q10.12": 2,
+        "q10.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "|",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "&",
+      "meaning": "アンド",
+      "reading": "アンド"
+    }
+  ]
+}

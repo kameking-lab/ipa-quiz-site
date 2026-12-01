@@ -1,0 +1,286 @@
+{
+  "question_id": "st-2021h-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "マーケティング戦略の策定プロセスを幾つかのブロックに分けて順番に並べたとき、図のdに入るものはどれか。ただしア〜エはa~d のいずれかに入るものとする。\n",
+    "conditions": [
+      "a → b → c → ポジション決定 → d → 実行計画策定"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "環境分析"
+      },
+      {
+        "label_official": "イ",
+        "text": "マーケティングミックス決定"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ターゲット特定"
+      },
+      {
+        "label_official": "エ",
+        "text": "市場細分化"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マーケティング戦略の策定プロセスを幾つかのブロックに分けて順番に並べたとき、図のdに入るものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。情報戦略。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マーケティング戦略の策定プロセスを幾つかのブロックに分けて順番に並べたとき、図のディーに入るものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただしアからエはエービット反転ディーのいずれかに入るものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーからビーからシーからポジション決定からディーから実行計画策定。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。環境分析。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。マーケティングミックス決定。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ターゲット特定。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。市場細分化。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マーケティング戦略の策定プロセスを幾つかのブロックに分けて順番に並べたとき、図のディーに入るものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、マーケティングミックス決定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「マーケティングミックス決定」という内容でした。図の流れは、エー環境分析からビー市場細分化からシーターゲット特定からポジション決定からディーから実行計画策定です。ポジショニングを決めた後、それを実現するために製品・価格・流通・プロモーション、4ピー、の組合せを決めるのがマーケティングミックス決定です。したがって、実行計画策定の直前にあるディーに入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「環境分析」という内容でした。環境分析は、市場・競合・自社を分析して機会と脅威を把握する最初の工程です。図のエーからビーからシーからポジション決定からディーから実行計画策定という流れでは先頭のエーに入ります。ポジション決定より後のディーではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ターゲット特定」という内容でした。ターゲット特定は、細分化した市場、セグメント、の中から狙う顧客層を選ぶ工程です。どの市場で自社をどう位置付けるかは、狙う顧客層が決まって初めて決められます。そのため、ポジション決定の直前にあるシーに入り、ポジション決定後のディーには入りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「市場細分化」という内容でした。市場細分化、セグメンテーション、は、環境分析の結果を基に、ニーズや属性で市場を似た顧客のグループに分ける工程です。エスティーピーの最初のエスにあたり、ターゲット特定の前にあるビーに入ります。ポジション決定後のディーではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イ、マーケティングミックス決定が、この問いで選ぶ内容です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "環境分析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "マーケティングミックス決定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ターゲット特定",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "市場細分化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.14",
+        "q11.15"
+      ],
+      "kind": "term_list",
+      "title": "情報戦略",
+      "rows": [
+        [
+          "判断",
+          "イ、マーケティングミックス決定が、この問いで選ぶ内容です。"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "から",
+      "reading": "から"
+    }
+  ]
+}
