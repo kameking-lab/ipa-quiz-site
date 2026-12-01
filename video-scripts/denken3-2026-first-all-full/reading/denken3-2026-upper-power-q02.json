@@ -1,0 +1,277 @@
+{
+  "question_id": "denken3-2026-upper-power-q02",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q02.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_a01.pdf",
+    "data_path": "data/questions/denken3/native-2026-upper-power.json"
+  },
+  "original": {
+    "prompt": "ある地域の面積が6 500 km²，平均海抜750 mで，この地域の年間降水量を1 100 mmとしたとき，この地域全体での理論的包蔵水力(電力量換算値[TW･h])として最も近いものを次の(1)～(5)のうちから一つ選べ。ただし，包蔵水力の計算において，その地域の水の流出係数を1とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.7"
+      },
+      {
+        "label_official": "2",
+        "text": "6.0"
+      },
+      {
+        "label_official": "3",
+        "text": "30"
+      },
+      {
+        "label_official": "4",
+        "text": "150"
+      },
+      {
+        "label_official": "5",
+        "text": "15"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "最も近いものを次の(1)～(5)のうちから一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s001",
+      "role": "title",
+      "source_ref": "title",
+      "say": "電力、問2。理論的包蔵水力。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s002",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある地域の面積が6500平方キロメートル、平均海抜750メートルで、この地域の年間降水量を1100ミリメートルとしたとき、この地域全体での理論的包蔵水力、電力量換算値、単位はテラワット時、として最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ]
+    },
+    {
+      "id": "s003",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、包蔵水力の計算において、その地域の水の流出係数を1とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ]
+    },
+    {
+      "id": "s004",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.7テラワット時",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s005",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6.0テラワット時",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s006",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30テラワット時",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s007",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。150テラワット時",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s008",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。15テラワット時",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s009",
+      "role": "ask",
+      "source_ref": "ask",
+      "say": "最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s010",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。15テラワット時です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s011",
+      "role": "reason",
+      "source_ref": "explanations[main:5]",
+      "say": "年間の雨の体積は、6500平方キロメートルに1.1メートルを掛けて、71億5000万立方メートルです。これに水の密度、重力加速度、平均海抜750メートルを掛けて位置エネルギーを求めます。ジュールからテラワット時に直すと、約14.6テラワット時で、最も近い値は15です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s012",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "雨の体積を位置エネルギーに直し、電力量へ換算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "1.7",
+      "error_span": "1.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s011"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "6.0",
+      "error_span": "6.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s011"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "30",
+      "error_span": "30",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s011"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "150",
+      "error_span": "150",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s011"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "15",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s011"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "年間の雨の体積は、6500平方キロメートルに1.1メートルを掛けて、71億5000万立方メートルです。これに水の密度、重力加速度、平均海抜750メートルを掛けて位置エネルギーを求めます。ジュールからテラワット時に直すと、約14.6テラワット時で、最も近い値は15です。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-power.json",
+        "json_path": "questions[id=denken3-2026-upper-power-q02].slots[0].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q02.pdf"
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[TW･h]",
+      "meaning": "単位",
+      "reading": "、単位はテラワット時、"
+    },
+    {
+      "literal": " km²",
+      "meaning": "単位",
+      "reading": "平方キロメートル"
+    },
+    {
+      "literal": " mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": " m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "，",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    }
+  ]
+}

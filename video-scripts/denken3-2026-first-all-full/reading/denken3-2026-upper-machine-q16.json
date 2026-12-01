@@ -1,0 +1,867 @@
+{
+  "question_id": "denken3-2026-upper-machine-q16",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_a01.pdf",
+    "data_path": "data/questions/denken3/native-2026-upper-machine-follow.json"
+  },
+  "original": {
+    "prompt": "問16 図1は三相ダイオード全波整流器を示している。入力電圧 v_a, v_b, v_c は①式のとおりであるとき、出力電圧 v_d は図2の太線に示すように線間電圧の絶対値のうち最も高いものが出力される。次の(a)及び(b)の問に答えよ。\n①式: v_a = √2 V_s sinθ、v_b = √2 V_s sin(θ − 2π/3)、v_c = √2 V_s sin(θ − 4π/3)\n図1: 三相ダイオード全波整流器（上アームのダイオード D_a1, D_b1, D_c1、下アームのダイオード D_a2, D_b2, D_c2、負荷抵抗 R、出力電圧 v_d）。\n図2: 電圧波形（横軸θ[rad]、縦軸v[V]）。v_a, v_b, v_c、線間電圧 v_ab, v_bc, v_ca と、その絶対値の包絡線である v_d（太線）が描かれている。v_d の脈動の1周期は π/3 である。",
+    "conditions": [
+      "(a) 入力電圧 v_a, v_b, v_c の実効値を V_s = 100 V とするとき、線間電圧 v_ab の実効値 V_ab [V] として、最も近いものを次の(1)〜(5)のうちから一つ選べ。",
+      "(b) 出力電圧 v_d は出力に平滑回路を用いない場合、図2の太線のように脈動した波形となる。いま、脈動率 δ_d を次式で定義する。δ_d = ((v_d の最大値) − (v_d の最小値)) / (v_d の平均値)。脈動率 δ_d として、最も近いものを次の(1)〜(5)のうちから一つ選べ。ただし、必要に応じて ∫_α^β sinθ dθ = −cosβ + cosα の関係を用いてよい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "144",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "2",
+        "text": "173",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "3",
+        "text": "200",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "4",
+        "text": "288",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "5",
+        "text": "300",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "1",
+        "text": "0.07",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "2",
+        "text": "0.14",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "3",
+        "text": "0.28",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "4",
+        "text": "0.60",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "5",
+        "text": "1.57",
+        "subquestion": "(b)"
+      }
+    ],
+    "answer_official_label": {
+      "(a)": "2",
+      "(b)": "2"
+    }
+  },
+  "ask": {
+    "(a)": {
+      "text": "最も近いものを次の(1)〜(5)のうちから一つ選べ。",
+      "direction": "other",
+      "selection": "one"
+    },
+    "(b)": {
+      "text": "最も近いものを次の(1)〜(5)のうちから一つ選べ。",
+      "direction": "other",
+      "selection": "one"
+    }
+  },
+  "segments": [
+    {
+      "id": "s001",
+      "role": "title",
+      "source_ref": "title",
+      "say": "機械、問16。三相ダイオード整流器。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s002",
+      "role": "figure_notice",
+      "source_ref": "figure_notice",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s003",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1は三相ダイオード全波整流器を示している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s004",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力電圧ブイ添字エー、ブイ添字ビー、ブイ添字シーは式1のとおりであるとき、出力電圧ブイ添字ディーは図2の太線に示すように線間電圧の絶対値のうち最も高いものが出力される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s005",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の小問エー及び小問ビーの問に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s006",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "式1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s007",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブイ添字エーは、ルート2掛けるブイ添字エス掛けるサインシータ、ブイ添字ビーは、ルート2掛けるブイ添字エス掛ける、サイン、括弧シータ引く3分の2パイ括弧閉じ、ブイ添字シーは、ルート2掛けるブイ添字エス掛ける、サイン、括弧シータ引く3分の4パイ括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s008",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s009",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三相ダイオード全波整流器、上アームのダイオードディー添字エー1、ディー添字ビー1、ディー添字シー1、下アームのダイオードディー添字エー2、ディー添字ビー2、ディー添字シー2、負荷抵抗アール、出力電圧ブイ添字ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s010",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s011",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電圧波形、横軸シータ、単位はラジアン、縦軸ブイ、単位はボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s012",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブイ添字エー、ブイ添字ビー、ブイ添字シー、線間電圧ブイ添字エービー、ブイ添字ビーシー、ブイ添字シーエーと、その絶対値の包絡線であるブイ添字ディー、太線、が描かれている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s013",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブイ添字ディーの脈動の1周期は3分のパイである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s014",
+      "role": "figure_overview",
+      "source_ref": "figure-main",
+      "say": "図1は、三相交流の各線から上側と下側へダイオードを接続した、6個のダイオードによる整流回路です。図2には、相電圧、線間電圧、線間電圧の絶対値の最大をたどる出力波形があり、出力は1周期に6回脈動します。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s015",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "小問エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s016",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "入力電圧ブイ添字エー、ブイ添字ビー、ブイ添字シーの実効値をブイ添字エスは100ボルトとするとき、線間電圧ブイ添字エービーの実効値ブイ添字エービー、単位はボルト、として、最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s017",
+      "role": "choice",
+      "source_ref": "choices[(a):1]",
+      "say": "1番。144ボルト",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s018",
+      "role": "choice",
+      "source_ref": "choices[(a):2]",
+      "say": "2番。173ボルト",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s019",
+      "role": "choice",
+      "source_ref": "choices[(a):3]",
+      "say": "3番。200ボルト",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s020",
+      "role": "choice",
+      "source_ref": "choices[(a):4]",
+      "say": "4番。288ボルト",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s021",
+      "role": "choice",
+      "source_ref": "choices[(a):5]",
+      "say": "5番。300ボルト",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s022",
+      "role": "ask",
+      "source_ref": "ask(a)",
+      "say": "最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s023",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(a)",
+      "say": "正解は2番。173ボルトです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s024",
+      "role": "reason",
+      "source_ref": "explanations[(a):2]",
+      "say": "対称三相交流の線間電圧の実効値は、相電圧の実効値のルート3倍です。100掛けるルート3で、約173ボルトとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s025",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "小問ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s026",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "出力電圧ブイ添字ディーは出力に平滑回路を用いない場合、図2の太線のように脈動した波形となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s027",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "いま、脈動率デルタ添字ディーを次式で定義する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s028",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "デルタ添字ディーは、ブイ添字ディーの最大値から最小値を引いた差を、ブイ添字ディーの平均値で割った値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s029",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "脈動率デルタ添字ディーとして、最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s030",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ただし、必要に応じてアルファからベータまでのサインシータの、シータについての定積分は、マイナスコサインベータ足すコサインアルファの関係を用いてよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s031",
+      "role": "choice",
+      "source_ref": "choices[(b):1]",
+      "say": "1番。0.07",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s032",
+      "role": "choice",
+      "source_ref": "choices[(b):2]",
+      "say": "2番。0.14",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s033",
+      "role": "choice",
+      "source_ref": "choices[(b):3]",
+      "say": "3番。0.28",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s034",
+      "role": "choice",
+      "source_ref": "choices[(b):4]",
+      "say": "4番。0.60",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s035",
+      "role": "choice",
+      "source_ref": "choices[(b):5]",
+      "say": "5番。1.57",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s036",
+      "role": "ask",
+      "source_ref": "ask(b)",
+      "say": "最も近いものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s037",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(b)",
+      "say": "正解は2番。0.14です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s038",
+      "role": "reason",
+      "source_ref": "explanations[(b):2]",
+      "say": "出力の最大値は相電圧実効値のルート6倍、最小値はその最大値の2分のルート3倍です。平均値は最大値のパイ分の3倍になります。定義どおり最大値と最小値の差を平均値で割ると、約0.140となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s039",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "三相整流波形は、線間電圧の最大値と区間平均から求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "144",
+      "error_span": "144",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "173",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "288",
+      "error_span": "288",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "300",
+      "error_span": "300",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "0.07",
+      "error_span": "0.07",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s038"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "0.14",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s038"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "0.28",
+      "error_span": "0.28",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s038"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "0.60",
+      "error_span": "0.60",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s038"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "1.57",
+      "error_span": "1.57",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s038"
+      ],
+      "subquestion": "(b)"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-main",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "詳細は原本画像を表示。音声は回路・配置の主要な関係を説明する。",
+      "source_description": [
+        "図1: 三相ダイオード全波整流器の回路図。左に三つの交流電源 v_a, v_b, v_c（各々矢印は上向き、一端は共通の中性点に接続）がある。各電源の他端は、上アームのダイオード D_a1, D_b1, D_c1 のアノードと下アームのダイオード D_a2, D_b2, D_c2 のカソードの接続点に結ばれる。上アームのダイオードのカソードは正の出力母線に、下アームのダイオードのアノードは負の出力母線に接続される。右側に負荷抵抗 R があり、出力電圧 v_d は上向きの矢印で示される。ダイオードの向きは画像から読み取ったもので、矢印の細部は不鮮明である。",
+        "図2: 横軸 θ[rad]（0 と 2π を目盛）、縦軸 v[V] の電圧波形。v_a, v_b, v_c の正弦波（細線）、v_ab, v_bc, v_ca の正弦波（振幅が大きい細線）、およびそれらの絶対値の最大値をたどる太線 v_d が描かれている。v_d は上端付近で小さく脈動し、1周期は π/3 である。上部に π/3 の区間が6個並んで示され、縦の破線で区切られている。"
+      ],
+      "source_pages": [
+        {
+          "physicalPage": 20,
+          "url": "/images/denken3/2026-upper-native/machine-q16-p20.jpg",
+          "sha256": "17344bad63764e49d3034d5c7344885f3c5529f9d7de8f37dc413493eaf331c7"
+        },
+        {
+          "physicalPage": 21,
+          "url": "/images/denken3/2026-upper-native/machine-q16-p21.jpg",
+          "sha256": "0a02fc2be0167954686a46ff4c8bd4104c989aa288ec8476978d6bd0dd2ce096"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "対称三相交流の線間電圧の実効値は、相電圧の実効値のルート3倍です。100掛けるルート3で、約173ボルトとなります。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-machine-follow.json",
+        "json_path": "questions[id=denken3-2026-upper-machine-q16].slots[0].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q03.pdf"
+      }
+    },
+    {
+      "claim": "出力の最大値は相電圧実効値のルート6倍、最小値はその最大値の2分のルート3倍です。平均値は最大値のパイ分の3倍になります。定義どおり最大値と最小値の差を平均値で割ると、約0.140となります。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-machine-follow.json",
+        "json_path": "questions[id=denken3-2026-upper-machine-q16].slots[1].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q03.pdf"
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "v_b = √2 V_s sin(θ − 2π/3)",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "ブイ添字ビーは、ルート2掛けるブイ添字エス掛ける、サイン、括弧シータ引く3分の2パイ括弧閉じ"
+    },
+    {
+      "literal": "v_c = √2 V_s sin(θ − 4π/3)",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "ブイ添字シーは、ルート2掛けるブイ添字エス掛ける、サイン、括弧シータ引く3分の4パイ括弧閉じ"
+    },
+    {
+      "literal": "v_a = √2 V_s sinθ",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "ブイ添字エーは、ルート2掛けるブイ添字エス掛けるサインシータ"
+    },
+    {
+      "literal": "π/3",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "3分のパイ"
+    },
+    {
+      "literal": "[rad]",
+      "meaning": "単位",
+      "reading": "、単位はラジアン、"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位",
+      "reading": "、単位はボルト、"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問エー"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問ビー"
+    },
+    {
+      "literal": "①",
+      "meaning": "表記の音声化",
+      "reading": "式1"
+    },
+    {
+      "literal": "θ",
+      "meaning": "表記の音声化",
+      "reading": "シータ"
+    },
+    {
+      "literal": "v",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "R",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": ":",
+      "meaning": "表記の音声化",
+      "reading": "。"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": ",",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "\n",
+      "meaning": "書式の音声化",
+      "reading": "。"
+    },
+    {
+      "literal": " V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "=",
+      "meaning": "表記の音声化",
+      "reading": "は"
+    },
+    {
+      "literal": "δ_d = ((v_d の最大値) − (v_d の最小値)) / (v_d の平均値)",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "デルタ添字ディーは、ブイ添字ディーの最大値から最小値を引いた差を、ブイ添字ディーの平均値で割った値"
+    },
+    {
+      "literal": "∫_α^β sinθ dθ = −cosβ + cosα",
+      "meaning": "数式。演算範囲と記号の対象を保持",
+      "reading": "アルファからベータまでのサインシータの、シータについての定積分は、マイナスコサインベータ足すコサインアルファ"
+    },
+    {
+      "literal": "δ",
+      "meaning": "表記の音声化",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "d",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "_",
+      "meaning": "表記の音声化",
+      "reading": "添字"
+    }
+  ]
+}

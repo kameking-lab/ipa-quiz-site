@@ -1,0 +1,739 @@
+{
+  "question_id": "denken3-2026-upper-law-q13",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_a01.pdf",
+    "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "問13 高圧進相コンデンサの劣化診断について，次の(a)及び(b)の問に答えよ。",
+    "conditions": [
+      "(a) 三相3線式50 Hz，使用電圧6.6 kVの高圧電路に接続された定格電圧6.6 kV，定格容量50 kvar(Y結線，一相2素子)の高圧進相コンデンサがある。その内部素子の劣化度合い点検のため，運転電流を高圧クランプメータで定期的に測定していた。\nある日の測定において，測定電流[A]の定格電流[A]に対する比は，図1のとおりであった。測定電流[A]に最も近い数値の組合せとして，正しいものを次の(1)～(5)のうちから一つ選べ。\nただし，直列リアクトルはないものとして計算せよ。",
+      "(b) 小問(a)の測定により，劣化による内部素子の破壊(短絡)が発生していると判断し，機器停止のうえ各相間の静電容量を2端子測定法(1端子開放で測定)で測定した。\n図2のとおりの内部結線における素子破壊(素子極間短絡)が発生しているとすれば，静電容量測定結果の記述として，正しいものを次の(1)～(5)のうちから一つ選べ。ただし，図中×印は，破壊素子を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "R相 6.6 A，S相 5.0 A，T相 5.0 A",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "2",
+        "text": "R相 7.5 A，S相 5.7 A，T相 5.7 A",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "3",
+        "text": "R相 3.8 A，S相 2.9 A，T相 2.9 A",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "4",
+        "text": "R相 11.3 A，S相 8.6 A，T相 8.6 A",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "5",
+        "text": "R相 7.2 A，S相 5.5 A，T相 5.5 A",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "1",
+        "text": "R-S相間の測定値は，最も小さい。",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "2",
+        "text": "S-T相間の測定値は，最も小さい。",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "3",
+        "text": "T-R相間は，測定不能である。",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "4",
+        "text": "R-S相間の測定値は，S-T相間の測定値の約75 %である。",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "5",
+        "text": "R-S相間とS-T相間の測定値は，等しい。",
+        "subquestion": "(b)"
+      }
+    ],
+    "answer_official_label": {
+      "(a)": "1",
+      "(b)": "2"
+    }
+  },
+  "ask": {
+    "(a)": {
+      "text": "正しいものを次の(1)～(5)のうちから一つ選べ。",
+      "direction": "correct",
+      "selection": "one"
+    },
+    "(b)": {
+      "text": "正しいものを次の(1)～(5)のうちから一つ選べ。",
+      "direction": "correct",
+      "selection": "one"
+    }
+  },
+  "segments": [
+    {
+      "id": "s001",
+      "role": "title",
+      "source_ref": "title",
+      "say": "法規、問13。進相コンデンサの劣化診断。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s002",
+      "role": "figure_notice",
+      "source_ref": "figure_notice",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s003",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高圧進相コンデンサの劣化診断について、次の小問エー及び小問ビーの問に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ]
+    },
+    {
+      "id": "s004",
+      "role": "figure_overview",
+      "source_ref": "figure-main",
+      "say": "図1では、測定電流の定格電流に対する比が、アール相1.50、エス相1.15、ティー相1.15です。図2は1相2素子直列のスター結線で、アール相の一つの素子に短絡を示す印があります。容量計は二つの相端子に接続し、残る端子を開放します。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s005",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "小問エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s006",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "三相3線式50ヘルツ、使用電圧6.6キロボルトの高圧電路に接続された定格電圧6.6キロボルト、定格容量50キロバール、スター結線、一相2素子、の高圧進相コンデンサがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s007",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "その内部素子の劣化度合い点検のため、運転電流を高圧クランプメータで定期的に測定していた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s008",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ある日の測定において、測定電流、単位はアンペア、の定格電流、単位はアンペア、に対する比は、図1のとおりであった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s009",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "測定電流、単位はアンペア、に最も近い数値の組合せとして、正しいものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s010",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、直列リアクトルはないものとして計算せよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s011",
+      "role": "choice",
+      "source_ref": "choices[(a):1]",
+      "say": "1番。アール相6.6アンペア、エス相5.0アンペア、ティー相5.0アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s012",
+      "role": "choice",
+      "source_ref": "choices[(a):2]",
+      "say": "2番。アール相7.5アンペア、エス相5.7アンペア、ティー相5.7アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s013",
+      "role": "choice",
+      "source_ref": "choices[(a):3]",
+      "say": "3番。アール相3.8アンペア、エス相2.9アンペア、ティー相2.9アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s014",
+      "role": "choice",
+      "source_ref": "choices[(a):4]",
+      "say": "4番。アール相11.3アンペア、エス相8.6アンペア、ティー相8.6アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s015",
+      "role": "choice",
+      "source_ref": "choices[(a):5]",
+      "say": "5番。アール相7.2アンペア、エス相5.5アンペア、ティー相5.5アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s016",
+      "role": "ask",
+      "source_ref": "ask(a)",
+      "say": "正しいものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s017",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(a)",
+      "say": "正解は1番。アール相6.6アンペア、エス相5.0アンペア、ティー相5.0アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s018",
+      "role": "reason",
+      "source_ref": "explanations[(a):1]",
+      "say": "三相コンデンサの定格電流は、定格容量を、ルート3と線間電圧の積で割って求めます。50キロバールを、ルート3掛ける6.6キロボルトで割ると約4.37アンペアです。これに各相の比を掛けると、アール相は約6.6アンペア、エス相とティー相は約5.0アンペアになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s019",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "小問ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s020",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "小問小問エーの測定により、劣化による内部素子の破壊、短絡、が発生していると判断し、機器停止のうえ各相間の静電容量を2端子測定法、1端子開放で測定、で測定した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s021",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "図2のとおりの内部結線における素子破壊、素子極間短絡、が発生しているとすれば、静電容量測定結果の記述として、正しいものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s022",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ただし、図中掛ける印は、破壊素子を表す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s023",
+      "role": "choice",
+      "source_ref": "choices[(b):1]",
+      "say": "1番。アールとエス相間の測定値は、最も小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s024",
+      "role": "choice",
+      "source_ref": "choices[(b):2]",
+      "say": "2番。エスとティー相間の測定値は、最も小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s025",
+      "role": "choice",
+      "source_ref": "choices[(b):3]",
+      "say": "3番。ティーとアール相間は、測定不能である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s026",
+      "role": "choice",
+      "source_ref": "choices[(b):4]",
+      "say": "4番。アールとエス相間の測定値は、エスとティー相間の測定値の約75パーセントである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s027",
+      "role": "choice",
+      "source_ref": "choices[(b):5]",
+      "say": "5番。アールとエス相間とエスとティー相間の測定値は、等しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s028",
+      "role": "ask",
+      "source_ref": "ask(b)",
+      "say": "正しいものを次の1番から5番までのうちから一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s029",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(b)",
+      "say": "正解は2番。エスとティー相間の測定値は、最も小さいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s030",
+      "role": "reason",
+      "source_ref": "explanations[(b):2]",
+      "say": "各素子の静電容量を同じ値とします。正常相は2素子直列なので、その半分ですが、短絡した素子を含むアール相は1素子分となります。開放した第三相には電流が流れないため、測定する二相の枝だけが直列になります。エス・ティー間は素子容量の4分の1、アール・エス間とティー・アール間は3分の1です。したがって、最も小さいのはエス・ティー間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s031",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "進相コンデンサの診断では、相電流と端子間容量を対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s032",
+      "role": "cta",
+      "source_ref": "cta",
+      "say": "同じ資格を過去問エーアイで解き直せます。リンクは概要欄です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "R相 6.6 A，S相 5.0 A，T相 5.0 A",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s018"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R相 7.5 A，S相 5.7 A，T相 5.7 A",
+      "error_span": "R相 7.5 A，S相 5.7 A，T相 5.7 A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s018"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R相 3.8 A，S相 2.9 A，T相 2.9 A",
+      "error_span": "R相 3.8 A，S相 2.9 A，T相 2.9 A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s018"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R相 11.3 A，S相 8.6 A，T相 8.6 A",
+      "error_span": "R相 11.3 A，S相 8.6 A，T相 8.6 A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s018"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R相 7.2 A，S相 5.5 A，T相 5.5 A",
+      "error_span": "R相 7.2 A，S相 5.5 A，T相 5.5 A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s018"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R-S相間の測定値は，最も小さい。",
+      "error_span": "R-S相間の測定値は，最も小さい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s030"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "S-T相間の測定値は，最も小さい。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s030"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "T-R相間は，測定不能である。",
+      "error_span": "T-R相間は，測定不能である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s030"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R-S相間の測定値は，S-T相間の測定値の約75 %である。",
+      "error_span": "R-S相間の測定値は，S-T相間の測定値の約75 %である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s030"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "R-S相間とS-T相間の測定値は，等しい。",
+      "error_span": "R-S相間とS-T相間の測定値は，等しい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s030"
+      ],
+      "subquestion": "(b)"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-main",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "詳細は原本画像を表示。音声は回路・配置の主要な関係を説明する。",
+      "source_description": [
+        "図1: 高圧進相コンデンサ(箱)にR相・S相・T相の3線が接続され，各線の測定電流/定格電流の比が S相1.15，R相1.50，T相1.15 と記されている。",
+        "選択肢表: R相・S相・T相の電流値[A]の組合せ(1)6.6/5.0/5.0，(2)7.5/5.7/5.7，(3)3.8/2.9/2.9，(4)11.3/8.6/8.6，(5)7.2/5.5/5.5。",
+        "図2: 高圧進相コンデンサ内部はY結線。S相・T相の各線には素子が2個直列に入る(点線で簡略表示)。R相の2素子の一方に×印(素子極間短絡)があり，R相のコンデンサは短絡素子を除いた1素子分になる。3相の素子は中性点で結ばれる。静電容量計はR相とS相の端子に接続され，T相端子は開放。"
+      ],
+      "source_pages": [
+        {
+          "physicalPage": 20,
+          "url": "/images/denken3/2026-upper-native/law-q13-p20.jpg",
+          "sha256": "8627e3f4318d9f5398ae348b01a4de03dc749258f1ad1a83aa7ea2074689901a"
+        },
+        {
+          "physicalPage": 21,
+          "url": "/images/denken3/2026-upper-native/law-q13-p21.jpg",
+          "sha256": "3650d66097b0b08340722a246324d2874277c4a54056f015c363fec0405f5cae"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "三相コンデンサの定格電流は、定格容量を、ルート3と線間電圧の積で割って求めます。50キロバールを、ルート3掛ける6.6キロボルトで割ると約4.37アンペアです。これに各相の比を掛けると、アール相は約6.6アンペア、エス相とティー相は約5.0アンペアになります。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+        "json_path": "questions[id=denken3-2026-upper-law-q13].slots[0].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf"
+      }
+    },
+    {
+      "claim": "各素子の静電容量を同じ値とします。正常相は2素子直列なので、その半分ですが、短絡した素子を含むアール相は1素子分となります。開放した第三相には電流が流れないため、測定する二相の枝だけが直列になります。エス・ティー間は素子容量の4分の1、アール・エス間とティー・アール間は3分の1です。したがって、最も小さいのはエス・ティー間です。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+        "json_path": "questions[id=denken3-2026-upper-law-q13].slots[1].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf"
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問エー"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問ビー"
+    },
+    {
+      "literal": "，",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": " kvar",
+      "meaning": "単位",
+      "reading": "キロバール"
+    },
+    {
+      "literal": " kV",
+      "meaning": "単位",
+      "reading": "キロボルト"
+    },
+    {
+      "literal": " Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "[A]",
+      "meaning": "単位",
+      "reading": "、単位はアンペア、"
+    },
+    {
+      "literal": "Y結線",
+      "meaning": "表記の音声化",
+      "reading": "スター結線"
+    },
+    {
+      "literal": "(",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "\n",
+      "meaning": "書式の音声化",
+      "reading": "。"
+    },
+    {
+      "literal": " A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "S",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "T",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "ティー"
+    },
+    {
+      "literal": "R",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": "×",
+      "meaning": "表記の音声化",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "-",
+      "meaning": "端子間又は語の区切り",
+      "reading": "と"
+    },
+    {
+      "literal": " %",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}

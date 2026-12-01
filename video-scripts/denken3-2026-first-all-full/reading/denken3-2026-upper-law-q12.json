@@ -1,0 +1,804 @@
+{
+  "question_id": "denken3-2026-upper-law-q12",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_a01.pdf",
+    "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "図に示すような、相電圧E[V]、周波数f[Hz]の対称三相3線式低圧電路があり、変圧器の中性点にB種接地工事が施されている。B種接地工事の接地抵抗値をR_B[Ω]、電路の一相当たりの対地静電容量をC[F]とする。この電路の絶縁抵抗が劣化により、電路の一相のみが絶縁抵抗値R_G[Ω]に低下した。このとき、次の(a)及び(b)に答えよ。ただし、上記以外のインピーダンスは無視するものとする。（図：三相の各線にそれぞれ対地静電容量C[F]が接続され、うち一相には対地絶縁抵抗R_G[Ω]が並列に接続されている。変圧器中性点はR_B[Ω]のB種接地工事で接地され、その接地線に電流I_B[A]が流れる。各相電圧はE[V]。）",
+    "conditions": [
+      "(a) 劣化により一相のみが絶縁抵抗値R_G[Ω]に低下したとき、B種接地工事の接地線に流れる電流の大きさをI_B[A]とする。このI_Bを表す式として、正しいのは次のうちどれか。ただし、他の相の対地コンダクタンスは無視するものとする。",
+      "(b) 相電圧Eを100V、周波数fを50Hz、対地静電容量Cを0.1μF、絶縁抵抗値R_Gを100Ω、接地抵抗値R_Bを15Ωとするとき、上記(a)のI_Bの値[A]として、最も近いのは次のうちどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "E / √( R_B² + 36π²f²C²R_B²R_G² )",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "2",
+        "text": "3E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "3",
+        "text": "E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "4",
+        "text": "E / √( R_G² + 36π²f²C²R_B²R_G² )",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "5",
+        "text": "E / √( (R_G+R_B)² + 36π²f²C²R_B²R_G² )",
+        "subquestion": "(a)"
+      },
+      {
+        "label_official": "1",
+        "text": "0.87",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "2",
+        "text": "0.99",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "3",
+        "text": "1.74",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "4",
+        "text": "2.61",
+        "subquestion": "(b)"
+      },
+      {
+        "label_official": "5",
+        "text": "6.67",
+        "subquestion": "(b)"
+      }
+    ],
+    "answer_official_label": {
+      "(a)": "5",
+      "(b)": "1"
+    }
+  },
+  "ask": {
+    "(a)": {
+      "text": "正しいのは次のうちどれか。",
+      "direction": "correct",
+      "selection": "one"
+    },
+    "(b)": {
+      "text": "最も近いのは次のうちどれか。",
+      "direction": "other",
+      "selection": "one"
+    }
+  },
+  "segments": [
+    {
+      "id": "s001",
+      "role": "title",
+      "source_ref": "title",
+      "say": "法規、問12。低圧電路の接地線電流。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s002",
+      "role": "figure_notice",
+      "source_ref": "figure_notice",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s003",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すような、相電圧イー、単位はボルト、周波数エフ、単位はヘルツ、の対称三相3線式低圧電路があり、変圧器の中性点にビー種接地工事が施されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s004",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビー種接地工事の接地抵抗値をアール添字ビー、単位はオーム、電路の一相当たりの対地静電容量をシー、単位はファラド、とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s005",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この電路の絶縁抵抗が劣化により、電路の一相のみが絶縁抵抗値アール添字ジー、単位はオーム、に低下した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s006",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このとき、次の小問エー及び小問ビーに答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s007",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、上記以外のインピーダンスは無視するものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s008",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s009",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三相の各線にそれぞれ対地静電容量シー、単位はファラド、が接続され、うち一相には対地絶縁抵抗アール添字ジー、単位はオーム、が並列に接続されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s010",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変圧器中性点はアール添字ビー、単位はオーム、のビー種接地工事で接地され、その接地線に電流アイ添字ビー、単位はアンペア、が流れる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s011",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各相電圧はイー、単位はボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s012",
+      "role": "figure_overview",
+      "source_ref": "figure-main",
+      "say": "三相の各線から大地へ、同じ静電容量のコンデンサが接続されています。一相だけに絶縁抵抗が加わり、変圧器中性点は接地抵抗を通して大地につながっています。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s013",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "小問エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s014",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "劣化により一相のみが絶縁抵抗値アール添字ジー、単位はオーム、に低下したとき、ビー種接地工事の接地線に流れる電流の大きさをアイ添字ビー、単位はアンペア、とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s015",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "このアイ添字ビーを表す式として、正しいのは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s016",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、他の相の対地コンダクタンスは無視するものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula",
+        "oral_reference"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s017",
+      "role": "choice",
+      "source_ref": "choices[(a):1]",
+      "say": "1番。分子イー。分母は、アール添字ビーの2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s018",
+      "role": "choice",
+      "source_ref": "choices[(a):2]",
+      "say": "2番。分子3イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、4パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s019",
+      "role": "choice",
+      "source_ref": "choices[(a):3]",
+      "say": "3番。分子イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、4パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s020",
+      "role": "choice",
+      "source_ref": "choices[(a):4]",
+      "say": "4番。分子イー。分母は、アール添字ジーの2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s021",
+      "role": "choice",
+      "source_ref": "choices[(a):5]",
+      "say": "5番。分子イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s022",
+      "role": "ask",
+      "source_ref": "ask(a)",
+      "say": "正しいのは次のうちどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s023",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(a)",
+      "say": "正解は5番。分子イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s024",
+      "role": "reason",
+      "source_ref": "explanations[(a):5]",
+      "say": "対称三相なので、三つの相電圧の和はゼロです。中性点の対地電位によって三相分の容量電流が流れます。接地線電流の式を整理すると、複素数の分母の実数成分は二つの抵抗の和、虚数成分は6パイ、周波数、静電容量、二つの抵抗の積となります。その大きさで相電圧を割ったものが選択肢5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(a)"
+    },
+    {
+      "id": "s025",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "小問ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s026",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "相電圧イーを100ボルト、周波数エフを50ヘルツ、対地静電容量シーを0.1マイクロファラド、絶縁抵抗値アール添字ジーを100オーム、接地抵抗値アール添字ビーを15オームとするとき、上記小問エーのアイ添字ビーの値、単位はアンペア、として、最も近いのは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s027",
+      "role": "choice",
+      "source_ref": "choices[(b):1]",
+      "say": "1番。0.87アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s028",
+      "role": "choice",
+      "source_ref": "choices[(b):2]",
+      "say": "2番。0.99アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s029",
+      "role": "choice",
+      "source_ref": "choices[(b):3]",
+      "say": "3番。1.74アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s030",
+      "role": "choice",
+      "source_ref": "choices[(b):4]",
+      "say": "4番。2.61アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s031",
+      "role": "choice",
+      "source_ref": "choices[(b):5]",
+      "say": "5番。6.67アンペア",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s032",
+      "role": "ask",
+      "source_ref": "ask(b)",
+      "say": "最も近いのは次のうちどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s033",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label(b)",
+      "say": "正解は1番。0.87アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s034",
+      "role": "reason",
+      "source_ref": "explanations[(b):1]",
+      "say": "前の小問の式に代入します。抵抗の和は115オーム、分母の虚数成分は約0.141オームです。静電容量の影響はこの条件では小さく、100をほぼ115で割った約0.87アンペアとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "subquestion": "(b)"
+    },
+    {
+      "id": "s035",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "接地線電流は、絶縁抵抗と三相分の対地容量を含めて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "E / √( R_B² + 36π²f²C²R_B²R_G² )",
+      "error_span": "E / √( R_B² + 36π²f²C²R_B²R_G² )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "3E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "error_span": "3E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "error_span": "E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "E / √( R_G² + 36π²f²C²R_B²R_G² )",
+      "error_span": "E / √( R_G² + 36π²f²C²R_B²R_G² )",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "E / √( (R_G+R_B)² + 36π²f²C²R_B²R_G² )",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s024"
+      ],
+      "subquestion": "(a)"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "0.87",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s034"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "0.99",
+      "error_span": "0.99",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s034"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "1.74",
+      "error_span": "1.74",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s034"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2.61",
+      "error_span": "2.61",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s034"
+      ],
+      "subquestion": "(b)"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "6.67",
+      "error_span": "6.67",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s034"
+      ],
+      "subquestion": "(b)"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-main",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "詳細は原本画像を表示。音声は回路・配置の主要な関係を説明する。",
+      "source_description": [
+        "三相3線式回路。中性点を持つ変圧器二次側にB種接地抵抗R_B[Ω]が接続され、接地線に下向きの電流I_B[A]が流れる。三相の各線と大地間にC[F]の静電容量があり、一相にはR_G[Ω]が並列に接続されている。各相電圧はE[V]と表示されている。"
+      ],
+      "source_pages": [
+        {
+          "physicalPage": 18,
+          "url": "/images/denken3/2026-upper-native/law-q12-p18.jpg",
+          "sha256": "9cbd259bb54e20613227ae4325ccad005c240fa66624958cfa8c250d1db88b4a"
+        },
+        {
+          "physicalPage": 19,
+          "url": "/images/denken3/2026-upper-native/law-q12-p19.jpg",
+          "sha256": "2b9d413f336af6316499c529cb4879de90193d38478ee996d23918261bae8678"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "対称三相なので、三つの相電圧の和はゼロです。中性点の対地電位によって三相分の容量電流が流れます。接地線電流の式を整理すると、複素数の分母の実数成分は二つの抵抗の和、虚数成分は6パイ、周波数、静電容量、二つの抵抗の積となります。その大きさで相電圧を割ったものが選択肢5です。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+        "json_path": "questions[id=denken3-2026-upper-law-q12].slots[0].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf"
+      }
+    },
+    {
+      "claim": "前の小問の式に代入します。抵抗の和は115オーム、分母の虚数成分は約0.141オームです。静電容量の影響はこの条件では小さく、100をほぼ115で割った約0.87アンペアとなります。",
+      "source": {
+        "data_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+        "data_path": "data/questions/denken3/native-2026-upper-law-next.json",
+        "json_path": "questions[id=denken3-2026-upper-law-q12].slots[1].explanation/derivation/choiceExplanations",
+        "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_third_q04.pdf"
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[Hz]",
+      "meaning": "単位",
+      "reading": "、単位はヘルツ、"
+    },
+    {
+      "literal": "[Ω]",
+      "meaning": "単位",
+      "reading": "、単位はオーム、"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位",
+      "reading": "、単位はボルト、"
+    },
+    {
+      "literal": "[A]",
+      "meaning": "単位",
+      "reading": "、単位はアンペア、"
+    },
+    {
+      "literal": "[F]",
+      "meaning": "単位",
+      "reading": "、単位はファラド、"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問エー"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "小問又は実験ラベル",
+      "reading": "小問ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "f",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "C",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "変数又は端子・相・機器のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "：",
+      "meaning": "表記の音声化",
+      "reading": "。"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式の音声化",
+      "reading": "、"
+    },
+    {
+      "literal": "E / √( R_B² + 36π²f²C²R_B²R_G² )",
+      "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
+      "reading": "分子イー。分母は、アール添字ビーの2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。"
+    },
+    {
+      "literal": "3E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
+      "reading": "分子3イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、4パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。"
+    },
+    {
+      "literal": "E / √( (R_G+R_B)² + 4π²f²C²R_B²R_G² )",
+      "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
+      "reading": "分子イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、4パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。"
+    },
+    {
+      "literal": "E / √( R_G² + 36π²f²C²R_B²R_G² )",
+      "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
+      "reading": "分子イー。分母は、アール添字ジーの2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。"
+    },
+    {
+      "literal": "E / √( (R_G+R_B)² + 36π²f²C²R_B²R_G² )",
+      "meaning": "選択肢の式又は結線図全体。括弧と否定範囲を保持",
+      "reading": "分子イー。分母は、アール添字ジーとアール添字ビーの和の2乗と、36パイの2乗掛けるエフの2乗掛けるシーの2乗掛けるアール添字ビーの2乗掛けるアール添字ジーの2乗、との和の平方根。"
+    },
+    {
+      "literal": "μF",
+      "meaning": "単位",
+      "reading": "マイクロファラド"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    }
+  ]
+}
