@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08a_01.pdf#page=50",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08seitou.pdf#page=1"
   },
+  "title": "問98。睡眠・覚醒。",
   "original": {
     "prompt": "睡眠・覚醒のパターンを記録する睡眠日誌（睡眠表）の記載が最も有用なのはどれか。",
     "conditions": [],
@@ -30,181 +31,180 @@
         "text": "閉塞性睡眠時無呼吸障害"
       }
     ],
-    "answer_official_label": "3"
+    "answer_official_label": "3",
+    "question_official_label": "98"
   },
   "ask": {
-    "text": "睡眠・覚醒のパターンを記録する睡眠日誌(睡眠表)の記載が最も有用なのを1つ選んでください。",
+    "text": "睡眠、覚醒について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q98.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問98。理学療法士。",
+      "source_ref": "prompt",
+      "say": "問98。睡眠、覚醒。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q98.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "睡眠・覚醒のパターンを記録する睡眠日誌、睡眠表、の記載が最も有用なのはどれか。",
+      "say": "睡眠、覚醒のパターンを記録する睡眠日誌、睡眠表、の記載が最も有用なのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q98.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。原発性不眠症。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q98.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。ナルコレプシー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q98.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。睡眠相後退症候群。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q98.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。レム睡眠行動障害。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q98.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。閉塞性睡眠時無呼吸障害。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q98.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "睡眠・覚醒のパターンを記録する睡眠日誌、睡眠表、の記載が最も有用なのを1つ選んでください。",
+      "say": "睡眠、覚醒について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q98.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。睡眠相後退症候群。",
+      "say": "正解は、3番、睡眠相後退症候群。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s10",
+      "id": "q98.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「睡眠相後退症候群」という内容でした。睡眠相後退症候群では入眠・起床の遅れを記録で把握できる。",
+      "say": "3番は、睡眠相後退症候群という内容でした。睡眠相後退症候群では入眠、起床の遅れを記録で把握できます。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s11",
+      "id": "q98.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「原発性不眠症」という内容でした。不眠症でも日誌は使えるが、時刻が系統的に遅れる疾患をとらえるのがこの問の狙いです。",
+      "say": "1番は、原発性不眠症という内容でした。不眠症でも日誌は使えるが、時刻が系統的に遅れる疾患をとらえるのがこの問の狙いです。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s12",
+      "id": "q98.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「ナルコレプシー」という内容でした。ナルコレプシーでは日中の眠気や睡眠検査の所見なども評価する。",
+      "say": "2番は、ナルコレプシーという内容でした。ナルコレプシーでは日中の眠気や睡眠検査の所見なども評価します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s13",
+      "id": "q98.reason4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「レム睡眠行動障害」という内容でした。レム睡眠行動障害は睡眠中の行動や睡眠検査で評価する。",
+      "say": "4番は、レム睡眠行動障害という内容でした。レム睡眠行動障害は睡眠中の行動や睡眠検査で評価します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s14",
+      "id": "q98.reason5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「閉塞性睡眠時無呼吸障害」という内容でした。閉塞性睡眠時無呼吸の確認には呼吸を記録する検査が必要になる。",
+      "say": "5番は、閉塞性睡眠時無呼吸障害という内容でした。閉塞性睡眠時無呼吸の確認には呼吸を記録する検査が必要になります。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s15",
+      "id": "q98.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "睡眠相後退症候群では入眠・起床の遅れを記録で把握できる。",
+      "say": "望ましい時刻よりも睡眠、覚醒の時刻が一貫して後ろにずれているかを確認するのに向いている。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -216,15 +216,19 @@
       "judgement_span": "原発性不眠症",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": [
+        "q98.reason2"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ナルコレプシー",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s12"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q98.reason3"
+      ]
     },
     {
       "choice_label": "3",
@@ -232,7 +236,9 @@
       "judgement_span": "睡眠相後退症候群",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q98.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -240,37 +246,79 @@
       "judgement_span": "レム睡眠行動障害",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "s13"
+      "covered_by": [
+        "q98.reason4"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "閉塞性睡眠時無呼吸障害",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q98.reason5"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "理学療法士",
+      "after_segment": [
+        "q98.reason1",
+        "q98.reason2",
+        "q98.reason3",
+        "q98.reason4"
+      ],
+      "kind": "compare",
+      "title": "睡眠・覚醒",
       "rows": [
         [
-          "正答の論点",
-          "睡眠相後退症候群"
+          "3番",
+          "睡眠相後退症候群では入眠・起床の遅れを記録で把握できる"
         ],
         [
-          "判断の根拠",
-          "睡眠相後退症候群では入眠・起床の遅れを記録で把握できる"
+          "1番",
+          "不眠症でも日誌は使えるが、時刻が系統的に遅れる疾患をとらえるのがこの問の狙いである"
+        ],
+        [
+          "2番",
+          "ナルコレプシーでは日中の眠気や睡眠検査の所見なども評価する"
+        ],
+        [
+          "4番",
+          "レム睡眠行動障害は睡眠中の行動や睡眠検査で評価する"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    },
+    {
+      "after_segment": [
+        "q98.reason5",
+        "q98.summary1"
+      ],
+      "kind": "compare",
+      "title": "睡眠・覚醒",
+      "rows": [
+        [
+          "5番",
+          "閉塞性睡眠時無呼吸の確認には呼吸を記録する検査が必要になる"
+        ]
+      ],
+      "progressive": false,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
     }
   ],
   "evidence": [
     {
-      "claim": "睡眠日誌では何時に眠り何時に起きるかを日ごとに追える。",
+      "claim": "判定に使用した資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"
     }
   ]

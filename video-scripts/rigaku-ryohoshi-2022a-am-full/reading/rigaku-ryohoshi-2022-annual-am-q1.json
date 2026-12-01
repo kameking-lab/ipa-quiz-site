@@ -5,17 +5,10 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08a_01.pdf#page=7",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08seitou.pdf#page=1"
   },
+  "title": "問1。47 歳。",
   "original": {
-    "prompt": "47 歳の女性。抗リン脂質抗体症候群の既往がある。右変形性膝関節症に対して高位脛骨骨切り術を3日前に受けた。右大腿部から足部まで発赤を伴う腫脹を認め、Homans 徴候陽性である。術後に実施した主な血液検査の結果を表に示す。術後の合併症として考えられるのはどれか。",
-    "conditions": [
-      "項目 | 結果 | 基準値",
-      "白血球 | 7.5 × 10³ | 3.3–8.6 × 10³/μL",
-      "血色素量 | 12.5 | 11.6–14.8 g/dL",
-      "Dダイマー | 38 | 0.0–1.0 μg/mL",
-      "クレアチニン | 0.74 | 0.46–0.79 mg/dL",
-      "CRP | 2.25 | 0.00–0.14 mg/dL",
-      "BNP | 17.5 | 18.4 pg/mL以下"
-    ],
+    "prompt": "47 歳の女性。抗リン脂質抗体症候群の既往がある。右変形性膝関節症に対して高位脛骨骨切り術を3日前に受けた。右大腿部から足部まで発赤を伴う腫脹を認め、Homans 徴候陽性である。術後に実施した主な血液検査の結果を表に示す。術後の合併症として考えられるのはどれか。\n\n項目 | 結果 | 基準値\n--- | --- | ---\n白血球 | 7.5 × 10³ | 3.3–8.6 × 10³/μL\n血色素量 | 12.5 | 11.6–14.8 g/dL\nDダイマー | 38 | 0.0–1.0 μg/mL\nクレアチニン | 0.74 | 0.46–0.79 mg/dL\nCRP | 2.25 | 0.00–0.14 mg/dL\nBNP | 17.5 | 18.4 pg/mL以下",
+    "conditions": [],
     "choices": [
       {
         "label_official": "1",
@@ -38,258 +31,180 @@
         "text": "深部静脈血栓症"
       }
     ],
-    "answer_official_label": "5"
+    "answer_official_label": "5",
+    "question_official_label": "1"
   },
   "ask": {
-    "text": "術後の合併症として考えられるのを1つ選んでください。",
+    "text": "47歳について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q1.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問1。理学療法士。",
+      "source_ref": "prompt",
+      "say": "問1。47歳。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q1.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "47歳の女性。抗リン脂質抗体症候群の既往がある。右変形性膝関節症に対して高位脛骨骨切り術を3日前に受けた。右大腿部から足部まで発赤を伴う腫脹を認め、Homans 徴候陽性である。術後に実施した主な血液検査の結果を表に示す。術後の合併症として考えられるのはどれか。",
+      "say": "47歳の女性。抗リン脂質抗体症候群の既往がある。右変形性膝関節症に対して高位脛骨骨切り術を3日前に受けた。右大腿部から足部まで発赤を伴う腫脹を認め、エイチomans 徴候陽性である。術後に実施した主な血液検査の結果を表に示す。術後の合併症として考えられるのはどれか。項目 、 結果 、 基準値。 、 、 、 。白血球 、 7.5 かける 10の3乗 、 3.3から8.6 かける 10の3乗スラッシュミューエル。血色素量 、 12.5 、 11.6から14.8グラム毎デシリットル。ディーダイマー 、 38 、 0.0から1.0マイクログラムスラッシュミリリットル。クレアチニン 、 0.74 、 0.46から0.79ミリグラム毎デシリットル。シー、アール、ピー 、 2.25 、 0.00から0.14ミリグラム毎デシリットル。ビー、エヌ、ピー 、 17.5 、 18.4 pgスラッシュミリリットル以下。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
-      "role": "condition",
-      "source_ref": "conditions[0]",
-      "say": "血液検査の項目、結果、基準値の順に読みます。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s04",
-      "role": "condition",
-      "source_ref": "conditions[1]",
-      "say": "白血球数は1マイクロリットル当たり7.5かける10の3乗。基準値は同じ単位で3.3から8.6かける10の3乗です。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s05",
-      "role": "condition",
-      "source_ref": "conditions[2]",
-      "say": "血色素量は12.5グラム毎デシリットル。基準値は11.6から14.8グラム毎デシリットルです。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s06",
-      "role": "condition",
-      "source_ref": "conditions[3]",
-      "say": "ディーダイマーは38マイクログラム毎ミリリットル。基準値は0.0から1.0マイクログラム毎ミリリットルです。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s07",
-      "role": "condition",
-      "source_ref": "conditions[4]",
-      "say": "クレアチニンは0.74ミリグラム毎デシリットル。基準値は0.46から0.79ミリグラム毎デシリットルです。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s08",
-      "role": "condition",
-      "source_ref": "conditions[5]",
-      "say": "シーアールピーは2.25ミリグラム毎デシリットル。基準値は0.00から0.14ミリグラム毎デシリットルです。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s09",
-      "role": "condition",
-      "source_ref": "conditions[6]",
-      "say": "ビーエヌピーは17.5ピコグラム毎ミリリットル。基準値は18.4ピコグラム毎ミリリットル以下です。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "s10",
+      "id": "q1.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。蜂窩織炎。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s11",
+      "id": "q1.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。リンパ浮腫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s12",
+      "id": "q1.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。化膿性関節炎。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s13",
+      "id": "q1.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。うっ血性心不全。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s14",
+      "id": "q1.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。深部静脈血栓症。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s15",
+      "id": "q1.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "術後の合併症として考えられるのを1つ選んでください。",
+      "say": "47歳について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s16",
+      "id": "q1.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。深部静脈血栓症。",
+      "say": "正解は、5番、深部静脈血栓症。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s17",
+      "id": "q1.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「深部静脈血栓症」という内容でした。抗体とは、抗原に結びつくよう体内で作られるたんぱく質です。手術と抗リン脂質抗体症候群が重なり、下肢の深部静脈に血栓ができるリスクが高い。",
+      "say": "5番は、深部静脈血栓症という内容でした。手術と抗リン脂質抗体症候群が重なり、下肢の深部静脈に血栓ができるリスクが高いです。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s18",
+      "id": "q1.reason2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「蜂窩織炎」という内容でした。発赤は共通するが、血栓リスクと広範囲の片側腫脹をまず合わせて考える。",
+      "say": "1番は、蜂窩織炎という内容でした。発赤は共通するが、血栓リスクと広範囲の片側腫脹をまず合わせて考える。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s19",
+      "id": "q1.reason3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「リンパ浮腫」という内容でした。リンパ流の障害による浮腫より、術後早期の血栓を優先して評価する。",
+      "say": "2番は、リンパ浮腫という内容でした。リンパ流の障害による浮腫より、術後早期の血栓を優先して評価します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s20",
+      "id": "q1.reason4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「化膿性関節炎」という内容でした。単一関節に限局した感染より、大腿から足部に及ぶ静脈性の腫脹が考えやすい。",
+      "say": "3番は、化膿性関節炎という内容でした。単一関節に限局した感染より、大腿から足部に及ぶ静脈性の腫脹が考えやすい。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s21",
+      "id": "q1.reason5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「うっ血性心不全」という内容でした。心不全による浮腫は通常両側性で、BNPも表の基準値内にある。",
+      "say": "4番は、うっ血性心不全という内容でした。心不全による浮腫は通常両側性で、ビー、エヌ、ピーも表の基準値内にある。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s22",
+      "id": "q1.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "手術と抗リン脂質抗体症候群が重なり、下肢の深部静脈に血栓ができるリスクが高い。",
+      "say": "抗リン脂質抗体症候群の既往と術後という背景は静脈血栓症を疑う根拠となり、ディーダイマー高値も所見と整合します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -300,16 +215,20 @@
       "verdict": "incorrect",
       "judgement_span": "蜂窩織炎",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s18"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason2"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リンパ浮腫",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s19"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason3"
+      ]
     },
     {
       "choice_label": "3",
@@ -317,15 +236,19 @@
       "judgement_span": "化膿性関節炎",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s20"
+      "covered_by": [
+        "q1.reason4"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "うっ血性心不全",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s21"
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.reason5"
+      ]
     },
     {
       "choice_label": "5",
@@ -333,29 +256,134 @@
       "judgement_span": "深部静脈血栓症",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s17"
+      "covered_by": [
+        "q1.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s17",
-      "kind": "table",
-      "title": "理学療法士",
+      "after_segment": [
+        "q1.reason1",
+        "q1.reason2",
+        "q1.reason3",
+        "q1.reason4"
+      ],
+      "kind": "compare",
+      "title": "47 歳",
       "rows": [
         [
-          "正答の論点",
-          "深部静脈血栓症"
+          "5番",
+          "手術と抗リン脂質抗体症候群が重なり、下肢の深部静脈に血栓ができるリスクが高い"
         ],
         [
-          "判断の根拠",
-          "手術と抗リン脂質抗体症候群が重なり、下肢の深部静脈に血栓ができるリスクが高い"
+          "1番",
+          "発赤は共通するが、血栓リスクと広範囲の片側腫脹をまず合わせて考える"
+        ],
+        [
+          "2番",
+          "リンパ流の障害による浮腫より、術後早期の血栓を優先して評価する"
+        ],
+        [
+          "3番",
+          "単一関節に限局した感染より、大腿から足部に及ぶ静脈性の腫脹が考えやすい"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    },
+    {
+      "after_segment": [
+        "q1.reason5",
+        "q1.summary1"
+      ],
+      "kind": "compare",
+      "title": "47 歳",
+      "rows": [
+        [
+          "4番",
+          "心不全による浮腫は通常両側性で、BNPも表の基準値内にある"
+        ]
+      ],
+      "progressive": false,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "³",
+      "meaning": "指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": " g/dL",
+      "meaning": "数値の単位",
+      "reading": "グラム毎デシリットル"
+    },
+    {
+      "literal": " μg",
+      "meaning": "数値の単位",
+      "reading": "マイクログラム"
+    },
+    {
+      "literal": " mg/dL",
+      "meaning": "数値の単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mL",
+      "meaning": "略称または単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "-",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・識別記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・識別記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "CRP",
+      "meaning": "英字・識別記号",
+      "reading": "シー、アール、ピー"
+    },
+    {
+      "literal": "BNP",
+      "meaning": "英字・識別記号",
+      "reading": "ビー、エヌ、ピー"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・約物・記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・約物・記号の読み",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "μ",
+      "meaning": "式・約物・記号の読み",
+      "reading": "ミュー"
     }
   ],
   "evidence": [
     {
-      "claim": "術後の片側性腫脹と血栓リスクを合わせて読む。",
+      "claim": "判定に使用した資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"
     }
   ]
