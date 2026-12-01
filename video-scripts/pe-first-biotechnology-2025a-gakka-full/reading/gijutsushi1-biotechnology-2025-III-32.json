@@ -138,7 +138,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。バナナの肢です。",
+      "say": "正解は4番。問題が指定する2025年5月時点の表示制度で判断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番バナナは当該時点では特定原材料に準ずる品目であり、義務8品目の対象外。",
+      "say": "4番はバナナです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "アレルギーを起こさないという意味ではない。",
+      "say": "バナナはこの時点では、表示を勧める品目に含まれます。義務の8品目とは区分が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。1番卵は当該時点の義務8品目に含まれるため、該当しないものとして選ばない。",
+      "say": "卵は義務表示の対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。2番小麦は義務8品目に含まれる。穀類全体が一律に同じ指定という意味ではない。",
+      "say": "小麦は義務表示の対象です。穀類は種類ごとに区分を確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。3番えびは義務8品目に含まれる。原材料の区分を確認する。",
+      "say": "えびは義務表示の対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。5番くるみは2023年に義務対象へ追加され、経過措置は2025年3月末で終了。当該時点では義務8品目に含まれる。",
+      "say": "くるみも対象です。義務化の経過措置は2025年3月末で終了しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "義務対象と推奨対象を区別し、後年の改正をこの時点指定へ遡って適用しない。",
+      "say": "この設問の時点では、バナナは推奨、卵・小麦・えび・くるみは義務です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,7 +252,7 @@
       "judgement_span": "バナナ",
       "error_span": "バナナ",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -294,6 +294,22 @@
     {
       "claim": "設問の時点での食物アレルギー表示の対象。",
       "source": "消費者庁 食品表示基準 別表第14および食品表示基準について"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "compare",
+      "title": "2025年5月時点",
+      "rows": [
+        [
+          "義務表示",
+          "卵・小麦・えび・くるみなど;推奨表示＝バナナなど"
+        ]
+      ]
     }
   ]
 }

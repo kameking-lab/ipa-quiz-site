@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。単糖、二糖、オリゴ糖、糖アルコール、及び有機酸の定量には、ガスクロマトグラフ法及び酵素法などがあるの肢です。",
+      "say": "正解は5番。食品成分表で使う測り方を、測定対象ごとに確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番の誤りは成分表の該当法をガスクロマトグラフとする点。",
+      "say": "5番の「ガスクロマトグラフ法」に注目します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -150,7 +150,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "高速液体クロマトグラフ法等に直す。",
+      "say": "設問にある糖類、糖アルコールや有機酸には、食品成分表の分析法として高速液体クロマトグラフ法が挙げられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "誘導体化などを用いたジー シー分析が一般に一切不可能だという意味ではない。",
+      "say": "気体を使う分離法と、液体を使う分離法は区別します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。水分は試料の性質に応じた加熱乾燥やカールフィッシャー法等で測定する。",
+      "say": "水分は乾燥による減量や、水を対象とする化学反応を使って測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。アミノ酸組成に基づく値や窒素量に基づく値など、成分表で定める方法がある。窒素量をそのままたんぱく質量とはせず換算を扱う。",
+      "say": "たんぱく質はアミノ酸の組成を集計したり、窒素の量から求めたりできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。炭水化物は成分の積み上げ、差し引き、対象によって全糖分析など異なる考え方で求める。方法間で定義を混同しない。",
+      "say": "炭水化物の量は成分を足す方法や、他の成分を全体から差し引く方法で求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番。食物繊維には所定の酵素、重量法等があり、分析対象や難消化性でん粉の扱いを区別する。",
+      "say": "食物繊維は測りたい繊維やでん粉の種類に応じて分析法が決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "該当する分析法には高速液体クロマトグラフ法や酵素法がある。",
+      "say": "5番は糖類などの定量に挙げる分離法を取り違えています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -261,7 +261,7 @@
       "judgement_span": "単糖，二糖，オリゴ糖，糖アルコール，及び有機酸の定量には，ガスクロマトグラフ法及び酵素法などがある。",
       "error_span": "単糖，二糖，オリゴ糖，糖アルコール，及び有機酸の定量には，ガスクロマトグラフ法及び酵素法などがある。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     }
   ],
   "symbols": [
@@ -285,6 +285,23 @@
     {
       "claim": "日本食品標準成分表で用いられる栄養成分の分析方法。",
       "source": "文部科学省 日本食品標準成分表 分析マニュアル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "食品成分の定量",
+      "rows": [
+        [
+          "水分",
+          "加熱乾燥など;たんぱく質＝アミノ酸組成など;糖類など＝高速液体クロマトグラフ法など"
+        ]
+      ]
     }
   ]
 }
