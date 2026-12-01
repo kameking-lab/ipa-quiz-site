@@ -146,7 +146,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。三、三ダッシュ、四、四ダッシュ、五、ペンタシービーです。",
+      "say": "正解は五番。三、三ダッシュ、四、四ダッシュ、五、ペンタ・シー・ビーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "三、三ダッシュ、四、四ダッシュ、五、ペンタシービーはピーシービー百二十六であり、設問が指定するジスのティーイーエフはゼロ点一。版を指定した値として覚える。",
+      "say": "毒性等価係数は、ほかの物質の毒性を基準物質の毒性と比べる倍率です。五番は、塩素が三、三ダッシュ、四、四ダッシュ、五の位置に付いた異性体です。ピー・シー・ビー百二十六とも呼ばれ、指定されたジスの二千二十年版では係数がゼロ点一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "毒性等価係数を照合するときは、異性体と規格の版を確認します。",
+      "say": "毒性等価係数は分子の名前だけで推測せず、塩素の位置まで確認して規格表と照合します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,8 +192,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1,2,3,7,8-PeCDF",
-      "error_span": "1,2,3,7,8-PeCDF",
+      "judgement_span": "PeCDF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -298,6 +298,24 @@
     {
       "claim": "PCB126 の毒性等価係数は 0.1。",
       "source": "https://www.env.go.jp/content/000384876.pdf#page=25"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "term_list",
+      "title": "JIS K 0311（2020）の照合",
+      "rows": [
+        [
+          "対象物質",
+          "3,3′,4,4′,5-PeCB（PCB 126）"
+        ],
+        [
+          "毒性等価係数",
+          "0.1"
+        ]
+      ],
+      "caption": "物質の位置番号と規格の版を確認"
     }
   ]
 }

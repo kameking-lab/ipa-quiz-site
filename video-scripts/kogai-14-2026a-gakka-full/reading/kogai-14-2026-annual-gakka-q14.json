@@ -145,7 +145,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。世界保健機関が千九百九十八年にティーディーアイを四へ見直した、という記述です。",
+      "say": "正解は四番。世界保健機関が千九百九十八年に、耐容一日摂取量を四ピコグラム毒性等量とした記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "世界保健機関が千九百九十八年に示した耐容一日摂取量は、体重一キログラム、一日当たりの毒性等量で一から四ピコグラムの範囲です。上限の四だけを取り出している点が誤りです。",
+      "say": "耐容一日摂取量は、毎日取り込む量について、健康への影響を評価するための尺度です。四番は、千九百九十八年の世界保健機関の値を四だけで示しています。公表したのは、体重一キロ、一日当たり一から四ピコグラム毒性等量という範囲です。五番の日本の千九百九十九年の値は四で、機関と年が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "提案した機関と年に加え、単独の値か範囲かにも注意します。",
+      "say": "世界保健機関の千九百九十八年の値は一から四の範囲で、日本の翌年の値は四です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,15 +203,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "1998（平成10）年にWHO は，TDI を4 pg-TEQ・kg-1・d-1 に見直した。",
-      "error_span": "1998（平成10）年にWHO は，TDI を4 pg-TEQ・kg-1・d-1 に見直した。",
+      "judgement_span": "TDI を4 pg-TEQ",
+      "error_span": "TDI を4 pg-TEQ",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "1999（平成11）年に日本は，TDI を4 pg-TEQ・kg-1・d-1 に改定した。",
+      "judgement_span": "1999（平成11）年に日本",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
@@ -258,6 +258,24 @@
     {
       "claim": "世界保健機関が千九百九十八年に示した耐容一日摂取量は、体重一キログラム、一日当たりの毒性等量で一から四ピコグラムの範囲です。上限の四だけを取り出している点が誤りです。",
       "source": "https://www.env.go.jp/content/900399228.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "timeline",
+      "title": "耐容1日摂取量の見直し",
+      "rows": [
+        [
+          "1998年 WHO",
+          "1～4"
+        ],
+        [
+          "1999年 日本",
+          "4"
+        ]
+      ],
+      "caption": "単位は pg-TEQ/kg体重/日"
     }
   ]
 }

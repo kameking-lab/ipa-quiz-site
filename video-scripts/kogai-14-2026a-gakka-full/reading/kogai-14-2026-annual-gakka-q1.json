@@ -183,7 +183,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空欄アは可及的速やか、イは維持、ウは土壌、エは必要なです。",
+      "say": "正解は三番。可及的速やか、維持、土壌、必要な、の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "未達成なら可及的速やかな達成、達成済みなら維持に努め、土壌は必要な措置で環境影響を防止する組合せ。",
+      "say": "環境基準は、人の健康などを守るための環境の目標です。三番の可及的速やかは、できる限り早くという意味です。未達成なら達成を急ぎ、達成済みならその状態を保ちます。土壌で早く達成できそうにない場合には、影響を防ぐための必要な措置を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、未達成の地域について告示が定める表現は、可及的速やか、であり、直ち、ではない。",
+      "say": "一番は未達成なら直ちに、達成済みなら保全としています。告示の語句は、可及的速やかと維持です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、未達成、達成済みの語句は合うが、早期達成が見込めない場合の規定は土壌に関するもの。",
+      "say": "二番の可及的速やかと維持は合っています。後半は大気に応急措置としていますが、早期達成が見込めない土壌への必要な措置を指します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -228,7 +228,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、達成済みの地域で努めるのは維持であり、後半の対象も大気ではなく土壌。",
+      "say": "四番の改善は、すでに達成した地域の扱いに合いません。達成できている状態を保つ維持が当てはまります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、未達成の期間、達成後の取扱い、講ずる措置の各語句が告示と合わない。",
+      "say": "五番は措置を早急にとしています。告示は、何をするかを表す必要な措置という語を使っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -250,7 +250,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "未達成、達成済み、土壌の早期達成が見込めない場合を分けて考えます。",
+      "say": "未達成なら速やかな達成、達成後は維持、早期達成が見込めない土壌には必要な措置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,16 +262,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "直ち／保全／大気／必要な",
-      "error_span": "直ち／保全／大気／必要な",
+      "judgement_span": "直ち／保全",
+      "error_span": "直ち／保全",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "可及的速やか／維持／大気／応急の",
-      "error_span": "可及的速やか／維持／大気／応急の",
+      "judgement_span": "大気／応急の",
+      "error_span": "大気／応急の",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -286,16 +286,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "早期／改善／大気／応急の",
-      "error_span": "早期／改善／大気／応急の",
-      "reason_mode": "detailed",
+      "judgement_span": "改善",
+      "error_span": "改善",
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "直ち／改善／土壌／早急に",
-      "error_span": "直ち／改善／土壌／早急に",
+      "judgement_span": "早急に",
+      "error_span": "早急に",
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -321,6 +321,28 @@
     {
       "claim": "未達成なら可及的速やかな達成、達成済みなら維持に努め、土壌は必要な措置で環境影響を防止する組合せ。",
       "source": "https://www.env.go.jp/kijun/dioxin.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "環境基準の達成状況と対応",
+      "rows": [
+        [
+          "未達成",
+          "可及的速やかに達成"
+        ],
+        [
+          "達成済み",
+          "維持に努める"
+        ],
+        [
+          "土壌で早期達成が困難",
+          "必要な措置を講じる"
+        ]
+      ],
+      "caption": "達成済みかと、影響を防ぐ対象を確認"
     }
   ]
 }

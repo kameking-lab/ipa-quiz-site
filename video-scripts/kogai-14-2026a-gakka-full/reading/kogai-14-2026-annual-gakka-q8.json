@@ -144,7 +144,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。一、二、三、七、八、ペンタシーディーディーです。",
+      "say": "正解は二番。一、二、三、七、八、ペンタ・シー・ディー・ディーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -157,7 +157,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番のペンタシーディーディーは、塩素が五個、酸素が二個です。同じ塩素五個の化合物でも、ペンタシーディーエフの酸素は一個、ペンタシービーには酸素がありません。また、塩素四個のテトラ体は、塩素五個のこの化合物より分子量が小さくなります。",
+      "say": "分子量は、分子を作る原子の重さの合計です。二番のペンタ・シー・ディー・ディーは塩素五個、酸素二個です。三番のペンタ・シー・ディー・エフは塩素五個でも酸素一個です。四番のペンタ・シー・ビーは塩素五個で酸素を含みません。一番と五番のテトラ体は、どちらも塩素が四個です。塩素一個は、置き換えられる水素一個よりずっと重い原子です。また酸素一個は、水素二個より重い原子です。炭素の数は同じなので、これらの違いを比べると二番が最も重くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分子量では、塩素の数に加えて骨格の酸素の数も効きます。",
+      "say": "塩素の数をテトラなら四、ペンタなら五と読み取り、酸素の数も比べましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "2,3,7,8-TeCDF",
-      "error_span": "2,3,7,8-TeCDF",
+      "judgement_span": "TeCDF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "1,2,3,7,8-PeCDD",
+      "judgement_span": "PeCDD",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -196,24 +196,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "1,2,3,7,8-PeCDF",
-      "error_span": "1,2,3,7,8-PeCDF",
+      "judgement_span": "PeCDF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "3,3′,4,4′,5-PeCB",
-      "error_span": "3,3′,4,4′,5-PeCB",
+      "judgement_span": "PeCB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "2,3,7,8-TeCDD",
-      "error_span": "2,3,7,8-TeCDD",
+      "judgement_span": "TeCDD",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -258,6 +258,32 @@
       "literal": "TeCDD",
       "meaning": "原文の記号・式・書面参照",
       "reading": "テトラシーディーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "分子量に効く塩素と酸素の数",
+      "rows": [
+        [
+          "PeCDD",
+          "塩素5個・酸素2個"
+        ],
+        [
+          "PeCDF",
+          "塩素5個・酸素1個"
+        ],
+        [
+          "PeCB",
+          "塩素5個・酸素0個"
+        ],
+        [
+          "TeCDD・TeCDF",
+          "塩素4個"
+        ]
+      ],
+      "caption": "共通する炭素骨格の違いを整理"
     }
   ]
 }

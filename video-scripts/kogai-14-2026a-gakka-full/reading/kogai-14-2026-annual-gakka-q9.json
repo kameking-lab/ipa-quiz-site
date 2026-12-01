@@ -142,7 +142,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。塩素の置換数とオクタノール水分配係数の対数には負の相関がある、という記述です。",
+      "say": "正解は五番。置換された塩素が増えるほど、オクタノール水分配係数の対数が小さくなるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "塩素置換数が多いほど疎水性が強くなり、一般にオクタノール水分配係数、ケー、オー、ダブリューの対数は大きくなる。負の相関ではない。",
+      "say": "この係数は、油に似たオクタノールと水に物質を分けたとき、どちらに集まりやすいかを示します。五番は、塩素が多いほど係数が下がるとしています。ダイオキシン類では塩素が多いほど水になじみにくく、係数は一般に大きくなります。増減の向きが逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オクタノール水分配係数は、水相と有機相への分かれやすさを表します。",
+      "say": "塩素の置換が増えると、一般に水よりオクタノールの側に集まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "2,3,7,8-TeCDD は，常温で無色の結晶である。",
+      "judgement_span": "無色の結晶",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
@@ -209,8 +209,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "PCDDs，PCDFs では，置換塩素数とlog Kow の値には負の相関がある。",
-      "error_span": "PCDDs，PCDFs では，置換塩素数とlog Kow の値には負の相関がある。",
+      "judgement_span": "負の相関",
+      "error_span": "負の相関",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -265,6 +265,24 @@
       "literal": "PCDFs",
       "meaning": "原文の記号・式・書面参照",
       "reading": "ピーシーディーエフズ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "塩素の数と分配係数",
+      "rows": [
+        [
+          "塩素の置換数",
+          "増える"
+        ],
+        [
+          "log Kow",
+          "一般に大きくなる"
+        ]
+      ],
+      "caption": "分配係数はオクタノール側への集まりやすさの尺度"
     }
   ]
 }

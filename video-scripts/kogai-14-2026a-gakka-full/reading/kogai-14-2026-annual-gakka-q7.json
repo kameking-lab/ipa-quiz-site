@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空欄アは五十九、イは鉄鋼業焼結工程、ウはアルミニウム第二次精錬、精製施設です。",
+      "say": "正解は三番。およそ五十九グラム毒性等量、鉄鋼業焼結工程、アルミニウム第二次精錬・精製施設です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設問の二千二十三年集計では約五十九、毒性等量でグラム、製鋼用電気炉に次いで鉄鋼業焼結工程、アルミニウム第二次精錬、精製施設の順。",
+      "say": "排出インベントリーは、どこからどれだけ排出されたかを集計した一覧です。三番の五十九は、二千二十三年の焼却施設三分類の合計です。毒性が異なる物を共通の尺度で足し、グラム毒性等量で表しています。産業分野では、製鋼用電気炉の次が鉄鋼の焼結工程、その次がアルミニウムの第二次精錬・精製施設です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、この年度の焼却施設三分類の合計は約五十九、毒性等量でグラムであり、九十八ではない。",
+      "say": "一番は焼却施設の合計を九十八としています。この年の集計では、約五十九グラム毒性等量です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、鉄鋼業焼結工程の位置は合うが、焼却施設の合計とその次の施設が合わない。",
+      "say": "二番では、二番目の鉄鋼業焼結工程は合います。三番目は亜鉛回収施設ではなく、アルミニウムの施設です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、焼却施設の合計も、産業分野での施設の並びも一致しない。",
+      "say": "四番は、アルミニウムの施設を焼結工程より上に置いています。集計で多いのは鉄鋼業焼結工程です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、約五十九という値は合うが、産業分野の第二、第三の施設が異なる。",
+      "say": "五番は合計の五十九が合います。産業分野に並べた亜鉛回収と伸銅品製造は、この年の二番目と三番目ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -236,7 +236,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排出量と排出源の順位は同じ年のインベントリーで照合します。",
+      "say": "排出量と排出源の順位は、同じ年の集計表で確認しましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -248,16 +248,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "98／アルミニウム第二次精錬・精製施設／亜鉛回収施設",
-      "error_span": "98／アルミニウム第二次精錬・精製施設／亜鉛回収施設",
-      "reason_mode": "detailed",
+      "judgement_span": "98",
+      "error_span": "98",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "98／鉄鋼業焼結工程／亜鉛回収施設",
-      "error_span": "98／鉄鋼業焼結工程／亜鉛回収施設",
+      "judgement_span": "亜鉛回収施設",
+      "error_span": "亜鉛回収施設",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -272,16 +272,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "98／アルミニウム第二次精錬・精製施設／鉄鋼業焼結工程",
-      "error_span": "98／アルミニウム第二次精錬・精製施設／鉄鋼業焼結工程",
-      "reason_mode": "brief",
+      "judgement_span": "アルミニウム第二次精錬・精製施設／鉄鋼業焼結工程",
+      "error_span": "アルミニウム第二次精錬・精製施設／鉄鋼業焼結工程",
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "59／亜鉛回収施設／伸銅品製造施設",
-      "error_span": "59／亜鉛回収施設／伸銅品製造施設",
+      "judgement_span": "亜鉛回収施設／伸銅品製造施設",
+      "error_span": "亜鉛回収施設／伸銅品製造施設",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -327,6 +327,32 @@
     {
       "claim": "設問の2023年集計では約59 g-TEQ、製鋼用電気炉に次いで鉄鋼業焼結工程、アルミニウム第二次精錬・精製施設の順。",
       "source": "https://www.env.go.jp/air/dioxin/post_89.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "2023年の大気への排出",
+      "rows": [
+        [
+          "焼却施設3分類",
+          "合計 約59 g-TEQ"
+        ],
+        [
+          "産業分野 1位",
+          "製鋼用電気炉"
+        ],
+        [
+          "産業分野 2位",
+          "鉄鋼業焼結工程"
+        ],
+        [
+          "産業分野 3位",
+          "アルミニウム第二次精錬・精製施設"
+        ]
+      ],
+      "caption": "焼却施設の合計と産業の順位を区別"
     }
   ]
 }

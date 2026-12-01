@@ -160,7 +160,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄アはハムスター、イは数千倍、ウは多いです。",
+      "say": "正解は一番。ハムスター、数千倍、体脂肪が多い、の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハムスターはモルモットより半数致死量が数千倍大きく、脂肪含量が多い動物ほど急性毒性が弱い傾向という組合せ。",
+      "say": "半数致死量は、同じ条件で半数の個体が死ぬ量を、体重当たりで表したものです。一番では、ハムスターの値がモルモットより数千倍大きいとしています。量が多くないと同じ影響が出ないので、急性の毒性はハムスターで弱いことになります。また出題では、体脂肪が多い種類ほど急性毒性が弱い傾向を示しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ物質の半数致死量でも、対象とする動物によって大きく違います。",
+      "say": "半数致死量は、多いほど、同じ急性影響を生じるまでにより多くの量を要します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,32 +202,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ハムスター／数十倍／少ない",
-      "error_span": "ハムスター／数十倍／少ない",
+      "judgement_span": "数十倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハムスター／数千倍／少ない",
-      "error_span": "ハムスター／数千倍／少ない",
+      "judgement_span": "少ない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "モルモット／数十倍／多い",
-      "error_span": "モルモット／数十倍／多い",
+      "judgement_span": "モルモット",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "モルモット／数千倍／少ない",
-      "error_span": "モルモット／数千倍／少ない",
+      "judgement_span": "モルモット",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -257,6 +257,24 @@
       "literal": "/",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "半数致死量の読み方",
+      "rows": [
+        [
+          "ハムスター",
+          "値はモルモットの1,000倍を大きく上回る"
+        ],
+        [
+          "急性毒性",
+          "半数致死量が大きい方が弱い"
+        ]
+      ],
+      "caption": "量の大小と急性毒性の強さは逆に対応"
     }
   ]
 }

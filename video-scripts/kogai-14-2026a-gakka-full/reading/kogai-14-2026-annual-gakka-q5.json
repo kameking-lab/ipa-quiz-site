@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。火床面積がゼロ点五平方メートル以上の廃棄物焼却炉です。",
+      "say": "正解は五番。火床面積を基準とした、廃棄物を燃やす焼却炉です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "公害防止組織法施行令が指定するのは、ダイオキシン類対策特別措置法施行令の大気施設の第一から四号等。第五号の廃棄物焼却炉は、この指定に含まれない。",
+      "say": "ここで問う発生施設は、公害防止組織を整備する法律の指定施設です。五番は、火床、つまり燃やす物を載せる場所の広さで、廃棄物焼却炉を指定に含めています。この法律の施行令が指定する大気施設には、廃棄物焼却炉は含まれません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、アルミナ繊維製造の廃ガス洗浄施設は、設問で問う発生施設に含まれる。",
+      "say": "一番は、アルミナ繊維を作るときに出るガスを洗う設備で、指定に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、クロロベンゼン又はジクロロベンゼン製造の水洗施設は該当する。",
+      "say": "二番は、クロロベンゼンなどを製造する工程で水を使って洗う設備で、指定に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、塩化ビニルモノマー製造の二塩化エチレン洗浄施設は該当する。",
+      "say": "三番は、塩化ビニルモノマーを製造するときの二塩化エチレン洗浄施設で、指定に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、この能力以上の銑鉄製造用焼結炉は、対象となる発生施設。",
+      "say": "四番は、銑鉄の原料を作る焼結炉です。処理能力が毎時一トン以上なら、出題で問う指定に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公害防止組織を整備する法律の対象は、その施行令の指定範囲で判断します。",
+      "say": "発生施設に当たるかは、設備名と能力を、問われた法律の指定範囲に照らして判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,40 +215,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "アルミナ繊維の製造の用に供する廃ガス洗浄施設",
+      "judgement_span": "廃ガス洗浄施設",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "クロロベンゼン又はジクロロベンゼンの製造の用に供する水洗施設",
+      "judgement_span": "水洗施設",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "塩化ビニルモノマーの製造の用に供する二塩化エチレン洗浄施設",
+      "judgement_span": "二塩化エチレン洗浄施設",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "焼結鉱（銑鉄の製造の用に供するものに限る。）の製造の用に供する焼結炉であって，原料の処理能力が1 時間当たり1 トン以上のもの",
+      "judgement_span": "1 時間当たり1 トン以上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "廃棄物焼却炉であって，火床面積（廃棄物の焼却施設に2 以上の廃棄物焼却炉が設置されている場合にあっては，それらの火床面積の合計）が0.5 平方メートル以上のもの",
-      "error_span": "廃棄物焼却炉であって，火床面積（廃棄物の焼却施設に2 以上の廃棄物焼却炉が設置されている場合にあっては，それらの火床面積の合計）が0.5 平方メートル以上のもの",
+      "judgement_span": "廃棄物焼却炉",
+      "error_span": "廃棄物焼却炉",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -257,6 +257,24 @@
     {
       "claim": "公害防止組織法施行令が指定するのは、ダイオキシン類対策特別措置法施行令の大気施設の第1〜4号等。第5号の廃棄物焼却炉は、この指定に含まれない。",
       "source": "https://laws.e-gov.go.jp/law/346CO0000000264"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "公害防止組織法での指定範囲",
+      "rows": [
+        [
+          "指定例",
+          "洗浄施設や一定能力以上の焼結炉"
+        ],
+        [
+          "対象外",
+          "選択肢5の廃棄物焼却炉"
+        ]
+      ],
+      "caption": "問われた法令の指定を確認"
     }
   ]
 }

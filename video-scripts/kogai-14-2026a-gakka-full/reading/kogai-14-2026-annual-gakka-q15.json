@@ -152,7 +152,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。大気はゼロ点六、水質は一、水底の底質は百五十、土壌は千です。",
+      "say": "正解は三番。毒性等量で、大気はゼロ点六、水質は一、底質は百五十、土壌は千です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -164,7 +164,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "大気は立方メートル当たりゼロ点六、水質はリットル当たり一、水底の底質はグラム当たり百五十、土壌はグラム当たり千です。いずれも毒性等量をピコグラムで表した値です。",
+      "say": "毒性等量は、種類が違う物質の毒性を共通の尺度で足した量です。三番は、毒性等量をピコグラムでそろえ、媒体ごとに上限を示しています。空気は一立方メートル当たりゼロ点六、水は一リットル当たり一です。水底にたまる底質は一グラム当たり百五十、土壌は一グラム当たり千です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "基準値と単位は媒体ごとに一組として覚えましょう。",
+      "say": "同じ毒性等量でも、空気は体積、水はリットル、底質と土壌は重さ当たりの基準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,16 +187,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "1／0.5／200／1000",
-      "error_span": "1／0.5／200／1000",
+      "judgement_span": "200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "10／5／150／1500",
-      "error_span": "10／5／150／1500",
+      "judgement_span": "1500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -211,16 +211,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "0.1／1／100／500",
-      "error_span": "0.1／1／100／500",
+      "judgement_span": "100／500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "0.6／0.5／200／1500",
-      "error_span": "0.6／0.5／200／1500",
+      "judgement_span": "0.5／200／1500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -261,6 +261,32 @@
     {
       "claim": "大気は立方メートル当たりゼロ点六、水質はリットル当たり一、水底の底質はグラム当たり百五十、土壌はグラム当たり千です。いずれも毒性等量をピコグラムで表した値です。",
       "source": "https://www.env.go.jp/kijun/dioxin.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "ダイオキシン類の環境基準",
+      "rows": [
+        [
+          "大気",
+          "0.6 pg-TEQ/m³"
+        ],
+        [
+          "水質",
+          "1 pg-TEQ/L"
+        ],
+        [
+          "水底の底質",
+          "150 pg-TEQ/g"
+        ],
+        [
+          "土壌",
+          "1,000 pg-TEQ/g"
+        ]
+      ],
+      "caption": "上限値と媒体の単位を対応させる"
     }
   ]
 }

@@ -216,7 +216,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。空欄アは事業分野、イは事業者、ウは廃棄物、エは減量化です。",
+      "say": "正解は四番。事業分野、事業者、廃棄物、減量化の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "事業分野ごとの目標、事業者の措置、廃棄物の減量化のための施策が対応する。",
+      "say": "この計画は、事業から出るダイオキシン類を減らすために国が作ります。四番は、事業分野ごとに削減目標を定めます。事業者が目標のために行うことと、国や自治体がごみの量を減らすために行うことを、どちらも含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、事業分野、事業者、廃棄物は合うが、最後は回収ではなく減量化。",
+      "say": "一番は最後を回収としています。資源の再利用も通じて目指すのは、廃棄物そのものを減らす減量化です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -250,7 +250,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、計画は都道府県別、知事の措置という組合せではなく、事業分野別、事業者の措置を定める。",
+      "say": "二番は都道府県別に目標を置き、知事が措置を取る組み合わせです。条文は、事業分野別の目標と事業者の措置を挙げます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -262,7 +262,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、発生原因として示すのは廃棄物であり、原材料の回収ではない。",
+      "say": "三番は原材料を回収する対策としています。条文が減らす対象として挙げるのは廃棄物です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -273,7 +273,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、都道府県別の目標と知事の措置ではなく、事業分野別の目標と事業者の措置を定める。",
+      "say": "五番の廃棄物の減量化は合っています。都道府県と知事の組み合わせを、事業分野と事業者に替えれば条文と一致します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -284,7 +284,7 @@
       "id": "summary-22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "国の削減計画には、事業者の措置と、国や自治体の施策の両方が入ります。",
+      "say": "事業分野別の目標に向け、事業者は排出を減らす措置を取り、国や自治体は廃棄物を減らす施策を進めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -296,24 +296,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "事業分野／事業者／廃棄物／回収",
-      "error_span": "事業分野／事業者／廃棄物／回収",
+      "judgement_span": "回収",
+      "error_span": "回収",
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "都道府県／都道府県知事／原材料／回収",
-      "error_span": "都道府県／都道府県知事／原材料／回収",
+      "judgement_span": "都道府県／都道府県知事",
+      "error_span": "都道府県／都道府県知事",
       "reason_mode": "detailed",
       "covered_by": "reason-19"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "事業分野／事業者／原材料／回収",
-      "error_span": "事業分野／事業者／原材料／回収",
+      "judgement_span": "原材料／回収",
+      "error_span": "原材料／回収",
       "reason_mode": "detailed",
       "covered_by": "reason-20"
     },
@@ -328,8 +328,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "都道府県／都道府県知事／廃棄物／減量化",
-      "error_span": "都道府県／都道府県知事／廃棄物／減量化",
+      "judgement_span": "都道府県／都道府県知事",
+      "error_span": "都道府県／都道府県知事",
       "reason_mode": "detailed",
       "covered_by": "reason-21"
     }
@@ -360,6 +360,28 @@
     {
       "claim": "事業分野ごとの目標、事業者の措置、廃棄物の減量化のための施策が対応する。",
       "source": "https://laws.e-gov.go.jp/law/411AC0100000105"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-17",
+      "kind": "table",
+      "title": "国の排出削減計画に定めること",
+      "rows": [
+        [
+          "目標",
+          "事業分野別の削減目標量"
+        ],
+        [
+          "事業者",
+          "目標を達成するための措置"
+        ],
+        [
+          "国と地方公共団体",
+          "廃棄物の減量化のための施策"
+        ]
+      ],
+      "caption": "ダイオキシン類対策特別措置法第33条"
     }
   ]
 }
