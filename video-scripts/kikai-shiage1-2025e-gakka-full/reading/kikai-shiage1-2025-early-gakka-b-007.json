@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。薄板の精密加工には適していない。",
+      "say": "正解はニ。薄板の精密加工に適さないという説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "薄板の精密加工にも用いられるため、適していないとする説明は誤りです。",
+      "say": "ニは薄い板を精密に加工する用途を外しています。放電加工は、材料と電極の間に小さな火花を飛ばして削ります。工具を強く押し付けずに削れるので、薄い金属板も精密に加工できます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、導電性材料であれば、超硬合金や焼入れ鋼も硬さに左右されず加工できます。",
+      "say": "イは超硬合金や焼入れ鋼も加工できるという説明です。火花で少しずつ削るので、電気を通せば硬い材料にも使えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、電極やワイヤを利用し、複雑形状の加工ができます。",
+      "say": "ロは複雑な凹みや貫通形状も作れるという説明です。電極の形やワイヤの進む経路で、削る場所を決められます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、テーパ形状を加工することができます。",
+      "say": "ハのテーパ穴は、入口と奥の広さが違う穴です。ワイヤを傾けて加工すると、穴の壁に傾きを付けられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "放電加工では、硬さよりも加工材の導電性が重要です。",
+      "say": "放電加工の条件は、材料に電気が通り、電極との間で火花が起きることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,24 +159,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "超硬合金や焼入れ鋼でも、硬さに関係なく加工することができる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "複雑な形状の形彫りや貫通加工ができる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "テーパ穴の加工ができる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -184,8 +184,25 @@
       "verdict": "correct",
       "judgement_span": "薄板の精密加工には適していない。",
       "error_span": "薄板の精密加工には適していない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "放電加工で作れる形",
+      "rows": [
+        [
+          "ワイヤで切る",
+          "薄板の輪郭・斜めの面"
+        ],
+        [
+          "形を持つ電極",
+          "複雑な凹みや穴"
+        ]
+      ]
     }
   ]
 }

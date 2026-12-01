@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。オイルシールを作業場に保管する場合には、ワイヤー又は糸でつり下げる。",
+      "say": "正解はロ。オイルシールをワイヤーや糸でつり下げて保管するのは不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "つり下げると変形等のおそれがあるため、ワイヤーやひもでの保管は不適切です。",
+      "say": "ロは、オイルシールをつり下げて保管するという内容です。オイルシールは回る軸の周りに沿って油を止める輪です。形がゆがむと軸との間にすきまができ、油が漏れるおそれがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、異物が付着するとシール部の損傷や漏れにつながるため、汚染に注意します。",
+      "say": "イは、置きっぱなしで砂ぼこりや切りくずが付くという注意です。異物がはさまると、シールを傷つけて油漏れの原因になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、シールを傷める洗浄剤等を避ける扱いは適切です。",
+      "say": "ハは、研磨剤や腐食性の液などを洗浄に使わないという注意です。傷や材質の劣化を避けるためです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、取付け時に適切な潤滑油をリップへ塗る扱いは適切です。",
+      "say": "ニは、取付け時にリップへ適切な油を塗るという内容です。リップは軸に触れる細い縁で、油があれば初めの摩擦が減ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オイルシールは、変形と異物の付着を防いで扱います。",
+      "say": "オイルシールは、軸に触れる部分を汚れや変形から守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "作業台などの上にオイルシールを放置すると、オイルシールの表面に砂ぼこり、切粉などが付着するので注意する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -168,24 +168,46 @@
       "verdict": "correct",
       "judgement_span": "オイルシールを作業場に保管する場合には、ワイヤー又は糸でつり下げる。",
       "error_span": "オイルシールを作業場に保管する場合には、ワイヤー又は糸でつり下げる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "オイルシールの洗浄が必要な場合には、研磨剤入りクリーナー、溶剤、腐食性のある液体、化学的な洗浄液などを用いない。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "取り付け時、シールリップには、適切で正常な潤滑油を塗布する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "油漏れを防ぐシールの扱い",
+      "rows": [
+        [
+          "保管",
+          "汚れと変形を避ける"
+        ],
+        [
+          "洗浄",
+          "材質を傷めない方法を選ぶ"
+        ],
+        [
+          "取付け",
+          "リップを指定の油で潤滑"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

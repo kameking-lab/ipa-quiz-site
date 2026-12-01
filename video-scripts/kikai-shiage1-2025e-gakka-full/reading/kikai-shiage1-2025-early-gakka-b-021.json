@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。主軸の軸受は、一般に、4点支持方式が採用されている。",
+      "say": "正解はニ。普通旋盤で主軸を一般に四点支持するという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "普通旋盤の主軸軸受を一般に4点支持方式とする説明が誤りです。",
+      "say": "ニは、旋盤の主軸を四点で支える方式が一般的だとしています。主軸は、材料を回す軸です。軸受はその軸がぶれないように支えます。普通旋盤の一般的な構造を四点支持とする記述は適切ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ベッド滑り面の真直度で中高側を取る記述は適切です。",
+      "say": "イの中高は、中央を両端よりわずかに高くすることです。ベッドの滑り面では、中央が低くなる側を避けます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、センタ高さの差について心押台側を低くしない記述は適切です。",
+      "say": "ロは、材料を反対側から支える心押台の中心を低くしないという条件です。左右の中心の高さを比べる検査です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、テストバーの先下がりを避ける記述は適切です。",
+      "say": "ハのテストバーは、主軸の向きを調べる棒です。棒の先端が下がらないことを長手方向の平行度の検査で確認します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "旋盤の組立精度では、ベッドやセンタ、主軸と往復台の位置関係を確認します。",
+      "say": "旋盤を組むときは、軸が回る向きや工具が動く向きの精度を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,24 +159,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ベッドの滑り面の真直度において、中高とする。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "主軸台センタと心押台センタとの高さの差は、心押台側が低くてはならない。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "主軸中心線と往復台の長手方向運動との平行度において、テストバーは、先下がりしてはならない。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "主軸の軸受は、一般に、4点支持方式が採用されている。",
       "error_span": "主軸の軸受は、一般に、4点支持方式が採用されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ]

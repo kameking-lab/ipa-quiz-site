@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。締付け箇所が多いことです。",
+      "say": "正解はハ。締付け箇所が多いこと自体は、工作用ジグの条件から外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "締付け箇所は、多ければよいわけではありません。必要な保持を確保し、段取りや変形にも配慮します。",
+      "say": "ハは、締付け箇所が多い方がよいとしています。工作用ジグは、削ったり穴をあけたりするときに材料を動かさない道具です。押さえを増やしすぎると、着脱に時間がかかり、薄い材料を変形させることもあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、加工中の変形を抑えるため、十分な剛性が必要です。",
+      "say": "イの剛性とは、力を受けても形が変わりにくい性質です。治具と材料がたわまなければ、狙った寸法に加工できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、切りくずがたまりにくく排出しやすい構造が必要です。",
+      "say": "ロの切りくずの逃げは、削りくずを外へ出しやすくすることです。くずがたまると、材料を平らに置く妨げになります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、段取りを行いやすいよう、工作物の着脱が容易なことが求められます。",
+      "say": "ニの着脱のしやすさは、加工する物を替えるときの手間を減らします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ジグの締付けは、保持と着脱のしやすさを両立させます。",
+      "say": "ジグには、必要な箇所で安定して保持し、すばやく取り外せる工夫が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,16 +159,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "剛性があること。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "切りくずの逃げがよいこと。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "工作物の取付け、取外しが容易であること。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "工作用ジグに求めること",
+      "rows": [
+        [
+          "剛性",
+          "加工中にたわみにくい"
+        ],
+        [
+          "切りくずの逃げ",
+          "切りくずをためない"
+        ],
+        [
+          "着脱",
+          "材料の取付けと取外しが容易"
+        ]
+      ]
     }
   ]
 }

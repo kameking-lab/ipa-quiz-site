@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エマルジョン形です。",
+      "say": "正解はイ。水で薄めると白く濁るのはエマルジョン形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エマルジョン形は、水で希釈すると白濁する乳化液になる点が特徴です。",
+      "say": "イのエマルジョン形は、油の細かな粒を水に散らした切削油剤です。この混じり方を乳化と呼びます。細かな油の粒で白く見え、水が熱を逃がし、油が刃の滑りを助けます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、鉱物油は、この白濁する水溶性切削油剤の説明には当たりません。",
+      "say": "ロは鉱物油です。鉱物油は石油から作った油で、その名称自体は水で白濁する油剤の分類を示しません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、混合油は、この白濁する水溶性切削油剤の説明には当たりません。",
+      "say": "ハは混合油です。複数の油を混ぜたという意味で、水の中で油が乳化することまで表す名前ではありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ソリュブル形と、白濁するエマルジョン形を区別します。",
+      "say": "ニのソリュブル形は、水で薄めるとふつう透明か半透明になります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水でうすめたときの見え方は、切削油剤の種類を見分ける手掛かりです。",
+      "say": "白い濁りは、水に細かな油の粒が散っている手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,8 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "エマルジョン形",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉱物油",
       "error_span": "鉱物油",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "混合油",
       "error_span": "混合油",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -188,6 +188,23 @@
       "error_span": "ソリュブル形",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "切削油剤を水で薄めたとき",
+      "rows": [
+        [
+          "エマルジョン形",
+          "油が細かな粒になり白濁"
+        ],
+        [
+          "ソリュブル形",
+          "一般に透明または半透明"
+        ]
+      ]
     }
   ]
 }

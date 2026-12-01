@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。冷やしばめは、穴を常温以下に冷却し、常温の軸をはめ込む方法である。",
+      "say": "正解はイ。冷やしばめで冷やすのは、穴に入れる軸です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "冷やしばめでは軸側を冷やして縮めます。穴を冷やすと小さくなり、はめ込みにくくなります。",
+      "say": "イは、穴を冷やして普通の温度の軸を入れるという内容です。金属は冷やすと縮みます。穴を冷やすと入口まで小さくなります。軸を冷やして細くすれば通しやすくなり、温度が戻ると軸が広がって固定されます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、温度変化による寸法変化を利用する説明は適切です。",
+      "say": "ロの焼きばめは、温度で金属の寸法が変わることを使います。穴のある部品を温めると穴が広がり、軸を入れられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、フラッシングにより配管内の異物を除去します。",
+      "say": "ハのフラッシングは、油で配管の中を洗い流すことです。工事後に残った異物が装置に入るのを防ぎます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、こう配が百分の一なので、長手方向に一ミリメートル動かすと、すきまは零点零一ミリメートル変わります。",
+      "say": "ニの条件は、ギブのこう配が百分の一、変えたいすきまが零点零一ミリメートルです。ギブは傾きのある調整板です。すきまの変化を百分の一で割ると、必要な移動は一ミリメートルになります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "冷やしばめと焼きばめは、温度による寸法変化を組付けに利用します。",
+      "say": "軸を一時的に細くする冷やしばめと、穴を広げる焼きばめがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,30 +162,30 @@
       "verdict": "correct",
       "judgement_span": "冷やしばめは、穴を常温以下に冷却し、常温の軸をはめ込む方法である。",
       "error_span": "冷やしばめは、穴を常温以下に冷却し、常温の軸をはめ込む方法である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "焼きばめ作業は、熱ひずみを利用したものである。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "一般に、油圧装置の配管工事後は、フラッシングを行う。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1/100のこう配を持つギブですきまの調整をする場合、0.01mmの調整をするには、ギブを長手方向に1mm動かせばよい。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -200,6 +200,32 @@
       "literal": "/",
       "meaning": "分数または除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "calc",
+      "title": "ギブの移動量とすきま",
+      "rows": [
+        [
+          "調整目標",
+          "0.01 mm"
+        ],
+        [
+          "長手方向の移動量",
+          "0.01 mm ÷ (1/100) = 1 mm"
+        ],
+        [
+          "確認",
+          "1 mm × (1/100) = 0.01 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "こう配 1/100",
+        "すきまの調整量 0.01 mm"
+      ],
+      "progressive": true
     }
   ]
 }

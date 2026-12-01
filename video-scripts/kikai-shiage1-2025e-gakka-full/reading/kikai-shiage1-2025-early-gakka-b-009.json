@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。放熱性、冷却性がよいので、温度上昇が小さい。",
+      "say": "正解はロ。グリースがよく熱を運び、温度上昇を抑えるという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "グリースは油の循環による冷却を行いにくく、放熱性・冷却性に優れるという説明が誤りです。",
+      "say": "ロはグリースの放熱性や冷却性を高く評価しています。グリースは、油を半固体にした潤滑剤です。部品の周りにとどまりやすく、循環する油のように熱を外へ運びにくい性質があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、潤滑に寄与する油分が供給されることを述べた記述として、公式正答では適切です。",
+      "say": "イは摩擦熱でグリースの一部が液になって潤滑するという内容です。グリースから出た油が接触する面に供給されます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、保持・密封しやすく、長期間の潤滑に用いることができます。",
+      "say": "ハの密封性がよいという説明は、半固体でその場に残りやすい性質と対応します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ちょう度番号は小さいほど軟らかいグリースを表します。",
+      "say": "ニのちょう度は、グリースの硬さの目安です。ちょう度番号の小さい側ほど軟らかくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "グリースの保持しやすさと、熱の逃がしやすさは別の性質です。",
+      "say": "とどまりやすい性質は、長く潤滑するのに役立ち、熱を運ぶ働きには不利です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "摩擦熱によりその一部が溶けて液体の状態で潤滑する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -168,14 +168,14 @@
       "verdict": "correct",
       "judgement_span": "放熱性、冷却性がよいので、温度上昇が小さい。",
       "error_span": "放熱性、冷却性がよいので、温度上昇が小さい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "密封性がよく、長期間にわたり潤滑性能が維持できる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ちょう度番号が小さいほど、軟質である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "グリースのとどまりやすさ",
+      "rows": [
+        [
+          "利点",
+          "密封しやすく長く使える"
+        ],
+        [
+          "注意点",
+          "循環して熱を運びにくい"
+        ]
+      ]
     }
   ]
 }

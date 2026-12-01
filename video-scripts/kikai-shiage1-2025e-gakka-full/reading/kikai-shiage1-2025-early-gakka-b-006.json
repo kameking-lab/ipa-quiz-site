@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ウォームギヤより、粘度の高い潤滑油を使用する。",
+      "say": "正解はロ。平歯車にウォームギヤより高粘度の油を使うという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "滑りの大きいウォームギヤより高粘度油を使うとする関係は逆で、これが誤りです。",
+      "say": "ロは、平歯車の方が粘りの強い油を使うという内容です。ウォームギヤでは、ねじ状の歯が相手の歯の面を滑ります。滑りが大きい側で表面を油膜で守るため、一般にウォームギヤの油は粘度が高くなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、平歯車は、はすば歯車より歯の接触の変化が急で、高速時の騒音が大きくなる傾向があります。",
+      "say": "イは高速運転時に平歯車の方が騒音が大きいという内容です。はすば歯車の斜めの歯は、かみあい始めの衝撃が小さくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、平歯車は平行軸間で動力を伝える歯車です。",
+      "say": "ハは平行な二本の軸に使うという内容です。平歯車は、平行に並ぶ軸の間で回転を伝えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、歯すじが直線のため、はすば歯車より加工が容易です。",
+      "say": "ニは平歯車の方が加工しやすいという内容です。歯すじが直線なので、斜めの歯より加工しやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歯車に適した潤滑油は、歯面の滑り方によって変わります。",
+      "say": "歯面の滑りの大きさが、潤滑油の粘度を考える手がかりになります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "はすば歯車より、高速運転中の騒音が大きい。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -168,24 +168,41 @@
       "verdict": "correct",
       "judgement_span": "ウォームギヤより、粘度の高い潤滑油を使用する。",
       "error_span": "ウォームギヤより、粘度の高い潤滑油を使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "平行な2軸間に取り付ける歯車である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "はすば歯車より、加工が容易である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "平歯車とウォームギヤ",
+      "rows": [
+        [
+          "平歯車",
+          "歯すじが直線"
+        ],
+        [
+          "ウォームギヤ",
+          "滑りが大きく、高粘度油を使う"
+        ]
+      ]
     }
   ]
 }

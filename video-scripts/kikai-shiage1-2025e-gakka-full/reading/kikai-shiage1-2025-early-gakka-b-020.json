@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。吊り上げ荷重が、1トン以上のクレーンの玉掛けです。",
+      "say": "正解はロ。つり上げ荷重が一トン以上のクレーンの玉掛けは、技能講習の区分です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "1トン以上のクレーン等の玉掛けは技能講習等の資格が必要です。特別教育の区分は1トン未満なので、本問の正答です。",
+      "say": "ロの玉掛けは、吊り荷をワイヤなどでフックにつなぐ作業です。クレーンのつり上げ荷重が一トン以上なら技能講習などが必要です。一トン未満の玉掛けが特別教育の区分です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、つり上げ荷重5トン未満のクレーン運転は、特別教育の対象です。",
+      "say": "イのつり上げ荷重五トン未満のクレーン運転は、設問の範囲で特別教育の対象です。玉掛けと運転では区分の基準が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、研削といしの取替えや取替え時の試運転は、特別教育の対象です。",
+      "say": "ハのといしの取替えと取替え時の試運転は特別教育が必要です。取付けや回し始めの扱いが安全に直結します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、シャーの安全装置等の取付け・取外し・調整は、特別教育の対象です。",
+      "say": "ニのシャーは板を切る機械です。安全装置や囲いを取り付けたり調整したりする仕事も、特別教育の対象です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "玉掛けに必要な教育や講習は、クレーンなどのつり上げ荷重で区分されます。",
+      "say": "玉掛けの教育区分は、クレーンのつり上げ荷重で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,8 +161,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "吊り上げ荷重が、5トン未満のクレーンの運転",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -177,16 +177,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "研削といしの取替え又は取替え時の試運転",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "シャーの安全装置、安全囲いの取付け、取外し、調整",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -198,6 +198,23 @@
     {
       "claim": "1トン以上のクレーン等の玉掛けは技能講習等の資格が必要です。特別教育の区分は1トン未満なので、本問の正答です。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "玉掛けと技能講習の境界",
+      "rows": [
+        [
+          "1 t未満",
+          "特別教育"
+        ],
+        [
+          "1 t以上",
+          "技能講習など"
+        ]
+      ]
     }
   ]
 }

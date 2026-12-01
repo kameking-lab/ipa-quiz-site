@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エスケーエイチです。",
+      "say": "正解はニ。高速度工具鋼の記号はエスケーエイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エスケーエイチが高速度工具鋼鋼材の記号です。材料の記号と名称を対応させます。",
+      "say": "ニのエスケーエイチは、切削中に温度が上がっても硬さを保ちやすい工具鋼です。ドリルや刃物の材料に使われます。鋼材の使い道と記号が対応しています。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、エフシーは鋳鉄系の記号で、高速度工具鋼の記号ではありません。",
+      "say": "ハのエフシーは、ねずみ鋳鉄の記号です。鋳鉄は、溶けた金属を型に流して作る鉄の材料です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工具鋼の種類は、日本産業規格の材料記号から識別できます。",
+      "say": "工具の刃に使う高速度工具鋼は、末尾にエイチが付く記号です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,15 +167,15 @@
       "verdict": "incorrect",
       "judgement_span": "FC",
       "error_span": "FC",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "SKH",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -204,6 +204,23 @@
       "literal": "SKH",
       "meaning": "原文の英字・型式・変数",
       "reading": "エスケーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "材料記号の例",
+      "rows": [
+        [
+          "SKH",
+          "高速度工具鋼"
+        ],
+        [
+          "FC",
+          "ねずみ鋳鉄"
+        ]
+      ]
     }
   ]
 }

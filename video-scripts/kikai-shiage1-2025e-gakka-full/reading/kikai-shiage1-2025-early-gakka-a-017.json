@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。決めた制御圧に達すると、油をタンクに戻す弁です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アンロード弁は、所定のパイロット圧でポンプ側をタンクへ逃がし、負荷を軽減する圧力制御弁です。流れをタンクへ戻す働きを押さえます。",
+      "say": "パイロット圧力は、弁を開閉させる合図として使う油の圧力です。外部からの圧力が設定値に達すると、アンロード弁が開きます。油がタンクへ戻れるので、ポンプにかかる負荷が軽くなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンロード弁は、設定した圧力で油の戻り道を確保します。",
+      "say": "アンロード弁は、合図となる圧力を受けて油の戻り道を開きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "アンロード弁とは、外部パイロット圧力が所定の圧力に達すると、入口側からタンク側への自由流れを許す圧力制御弁をいう。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "アンロード弁とは、外部パイロット圧力が所定の圧力に達すると、入口側からタンク側への自由流れを許す圧力制御弁をいう。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "アンロード弁で負荷を逃がす",
+      "rows": [
+        [
+          "合図",
+          "パイロット圧力が設定値に達する"
+        ],
+        [
+          "弁が開く",
+          "油がタンクに戻る"
+        ],
+        [
+          "結果",
+          "ポンプの負荷が下がる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

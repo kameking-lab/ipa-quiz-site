@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。防錆油が塗布されているが、組み付け前に基準面を洗浄油で拭き取ってはならない。",
+      "say": "正解はイ。取付け前にリニアガイドの基準面を拭いてはいけないという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "組付け前には基準面を清浄にします。洗浄油で拭き取ってはならないという禁止が不適切です。",
+      "say": "イは、さび止めの油を洗浄油で拭き取ってはいけないという内容です。リニアガイドは部品をまっすぐ動かすレールです。位置を決める面に汚れが残ると、レールが浮くため、組付け前に面をきれいにします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ばり・打こん・ごみ等は基準面の密着や精度を妨げるため、除去します。",
+      "say": "ロはばり、打こん、ごみを除くという内容です。出っ張りやごみが面の間に残ると、取付け精度が落ちます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、無理な取付けを避けるため、ねじ穴のずれがないことを確認します。",
+      "say": "ハはレールと本体で穴のずれがないかを確認するという内容です。ずれがあるままボルトを入れると、無理な力がかかります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、中央から軸端へ順に締め付け、レールを取り付けます。",
+      "say": "ニは中央から端へ順に締めるという内容です。締付けを両側へ進め、レールを所定の位置へ固定します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レールは、基準面を清浄にしてから取り付けます。",
+      "say": "レールを正確に付けるには、基準面をきれいにして密着させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,32 +160,54 @@
       "verdict": "correct",
       "judgement_span": "防錆油が塗布されているが、組み付け前に基準面を洗浄油で拭き取ってはならない。",
       "error_span": "防錆油が塗布されているが、組み付け前に基準面を洗浄油で拭き取ってはならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "組み付ける前に、機械取付け面のばり、打こん、ごみ等を必ず取り除く。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "レールの取付け穴にボルトを入れたとき、ねじ穴のずれがないか確認する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "レール取り付けボルトの締め付け手順は、中央位置から軸端に向けて順序よく締め付ける。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "リニアガイドの取付け",
+      "rows": [
+        [
+          "面を整える",
+          "油・出っ張り・ごみを除く"
+        ],
+        [
+          "位置合わせ",
+          "ボルト穴のずれを確認"
+        ],
+        [
+          "締付け",
+          "中央から端へ進める"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

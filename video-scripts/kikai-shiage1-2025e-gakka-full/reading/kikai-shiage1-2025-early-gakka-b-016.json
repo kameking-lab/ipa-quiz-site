@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。一番がだれ面、二番がせん断面、三番が破断面、四番がバリです。",
+      "say": "正解はハ。順に、だれ面、せん断面、破断面、バリです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "工具が入る側から、だれ面、滑らかなせん断面、粗い破断面、出口側のバリの順です。",
+      "say": "ハは、入口の丸みをだれ面と呼ぶ組合せです。刃が進んでこすれた部分は滑らかなせん断面になります。割れて離れた部分は粗い破断面です。出口に残った小さな出っ張りをバリと呼びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抜き加工の切り口は、工具が入る側から出口へ向かう順で見分けます。",
+      "say": "刃が入る側から順に、丸み、滑らかな面、粗い面、出っ張りができます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,8 +185,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "①だれ面　②せん断面　③破断面　④バリ",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,5 +246,34 @@
       "meaning": "原文の番号",
       "reading": "四番"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "抜き加工の切り口を入口から見る",
+      "rows": [
+        [
+          "1 だれ面",
+          "入口の丸み"
+        ],
+        [
+          "2 せん断面",
+          "滑らかな面"
+        ],
+        [
+          "3 破断面",
+          "粗い割れの面"
+        ],
+        [
+          "4 バリ",
+          "出口の出っ張り"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-shiage1/kikai-shiage1-2025-early-041.png"
   ]
 }

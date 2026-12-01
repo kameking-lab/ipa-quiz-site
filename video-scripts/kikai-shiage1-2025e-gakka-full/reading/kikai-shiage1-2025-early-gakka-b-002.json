@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。青竹には、ワニスとアルコールを混ぜるとよい。",
+      "say": "正解はハ。青竹には、ワニスとアルコールを混ぜて使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "青竹にワニスとアルコールを混ぜて用いる記述が正しいものです。",
+      "say": "ハは、青竹にワニスとアルコールを混ぜるという内容です。青竹は、けがきの細い線を見やすくする青い塗料です。線で削れた部分に金属の色が出て、印が読み取りやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ご粉は、仕上げ面用の塗料として選ぶものではありません。",
+      "say": "イのご粉は仕上げ用という説明でした。白いご粉は、黒っぽい酸化皮膜の残る黒皮の面に塗ると線が見えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、厚塗りは線を不明瞭にするため、できるだけ厚くする方法は不適切です。",
+      "say": "ロはご粉を厚く塗るという内容です。塗膜が厚いと、引いた細い線の輪郭がはっきりしません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、黒皮部分をけがく用途は、青竹ではなくご粉との対応を考えます。",
+      "say": "ニの青竹を黒皮に使うという説明は、ご粉との使い分けが逆です。青竹は仕上げた金属面のけがきに使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "けがき作業では、母材の表面に合った塗料を薄く使います。",
+      "say": "けがきの塗料は、元の面の色に合わせ、細い線を見やすくするために使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "ご粉は、仕上げ用塗料である。",
       "error_span": "ご粉は、仕上げ用塗料である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -168,15 +168,15 @@
       "verdict": "incorrect",
       "judgement_span": "ご粉は、できるだけ厚く塗るとよい。",
       "error_span": "ご粉は、できるだけ厚く塗るとよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "青竹には、ワニスとアルコールを混ぜるとよい。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -184,8 +184,25 @@
       "verdict": "incorrect",
       "judgement_span": "青竹は、黒皮部分をけがく場合に使用する。",
       "error_span": "青竹は、黒皮部分をけがく場合に使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "けがき塗料と面",
+      "rows": [
+        [
+          "ご粉",
+          "黒皮の暗い面に白い下地"
+        ],
+        [
+          "青竹",
+          "仕上げ面に青い下地"
+        ]
+      ]
     }
   ]
 }

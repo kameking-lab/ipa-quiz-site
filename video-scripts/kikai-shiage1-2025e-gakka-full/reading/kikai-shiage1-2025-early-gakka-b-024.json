@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。騒音レベルとは、通常、シー特性の重み付けをした音圧レベルのことを指す。",
+      "say": "正解はロ。通常の騒音レベルにはエー特性を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "通常の騒音レベルはエー特性による重み付けです。シー特性とする点が誤りです。",
+      "say": "ロは、通常の騒音レベルをシー特性で重み付けするとしています。重み付けとは、音の高さによって測定値への反映を変えることです。通常は、人の聞こえ方に近づけるためにエー特性を使います。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、騒音レベルはデシベルで表すので正しい記述です。",
+      "say": "イのデシベルは、基準に対する音の大きさを表す単位で、騒音レベルの表示に使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、音圧は圧力なので、単位はパスカルです。",
+      "say": "ハの音圧は、音によって空気の圧力が変わる量です。圧力と同じくパスカルで表します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、周波数帯域ごとに騒音を分析する方法として適切です。",
+      "say": "ニのオクターブや三分の一オクターブの分析器は、音の高さを範囲に分けて調べます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "騒音レベルの重み付け、音圧の単位、周波数分析は別々の概念です。",
+      "say": "騒音レベルを答えるときは、デシベルとエー特性をセットで覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "騒音レベルの単位は、デシベル（dB）で表す。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -177,22 +177,22 @@
       "verdict": "correct",
       "judgement_span": "騒音レベルとは、通常、C特性の重み付けをした音圧レベルのことを指す。",
       "error_span": "騒音レベルとは、通常、C特性の重み付けをした音圧レベルのことを指す。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "音圧の単位は、圧力と同じパスカル（Pa）である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "オクターブや1/3オクターブバンド分析器を用いて、騒音の周波数分析ができる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -222,6 +222,27 @@
       "literal": "Pa",
       "meaning": "圧力",
       "reading": "パスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "騒音を測る量",
+      "rows": [
+        [
+          "騒音レベル",
+          "通常はA特性で補正し、dBで表示"
+        ],
+        [
+          "音圧",
+          "音による圧力の変化をPaで表示"
+        ],
+        [
+          "周波数分析",
+          "音の高さを帯域ごとに分析"
+        ]
+      ]
     }
   ]
 }

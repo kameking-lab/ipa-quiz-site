@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。結合度エイチは、結合度ピーより重研削に適している。",
+      "say": "正解はイ。重研削に適するのは、比較した二つのうちエイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "結合度エイチはピーより軟らかく、鈍った砥粒が脱落して新しい切れ刃が出やすくなります。本問では重研削への適性を、結合度ピーとの比較で判断します。",
+      "say": "イは、エイチがピーより重研削に適するという内容です。結合度は、といしの粒がどれだけ強く保たれるかです。アルファベットで早いエイチの方が粒が外れやすく、重い負荷でも新しい刃が出やすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、エイチはピーより軟らかく、ピーより目詰まりしやすいとする説明は適切ではありません。",
+      "say": "ロはエイチの方が目詰まりしやすいという内容です。保持力が弱いエイチでは、削りくずが詰まった面も更新されやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、エイチはピーより軟らかいため、硬いとする大小関係が逆です。",
+      "say": "ハはエイチの方が硬いという内容です。結合度はピーの方が高く、粒をしっかり保持します。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、軟質材料に対してエイチがピーより適するという関係は適切ではありません。",
+      "say": "ニはエイチを軟らかい材料向けとしています。軟らかい材料には一般に、粒が早く外れすぎない側を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "研削といしの結合度は、砥粒を保持する強さの尺度です。",
+      "say": "強い研削で粒が鈍るときは、新しい粒が出るといしを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "結合度Hは、結合度Pより重研削に適している。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "結合度Hは、結合度Pより硬い。",
       "error_span": "結合度Hは、結合度Pより硬い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "結合度Hは、結合度Pより軟質材料の研削に適している。",
       "error_span": "結合度Hは、結合度Pより軟質材料の研削に適している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -206,6 +206,23 @@
       "literal": "P",
       "meaning": "原文の英字・型式・変数",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "HとPの結合度",
+      "rows": [
+        [
+          "H",
+          "粒を保持する力が弱め"
+        ],
+        [
+          "P",
+          "粒を保持する力が強め"
+        ]
+      ]
     }
   ]
 }

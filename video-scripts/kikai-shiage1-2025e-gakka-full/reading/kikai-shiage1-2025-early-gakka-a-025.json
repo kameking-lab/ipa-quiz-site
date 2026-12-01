@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。穴あけジグを使うと、穴の間隔を正確にそろえやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "穴あけジグは、工具を所定の位置へ案内し、穴位置をそろえやすくするものです。複数穴の中心間距離であるピッチの精度向上に有効です。",
+      "say": "穴のピッチとは、隣り合う穴の中心どうしの距離です。穴あけジグは、刃が入る位置を決める道具です。刃先が逃げにくいので、狙った間隔で穴を並べられます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "穴あけジグで工具を案内すると、穴の中心間距離をそろえやすくなります。",
+      "say": "ピッチ精度を上げるには、刃が入り始める位置を正確に案内します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "工作物の穴のピッチ精度を向上させる方法の一つとして、穴あけジグを使用することが挙げられる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "工作物の穴のピッチ精度を向上させる方法の一つとして、穴あけジグを使用することが挙げられる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "穴のピッチをそろえる",
+      "rows": [
+        [
+          "ジグ",
+          "穴の中心位置に刃を案内"
+        ],
+        [
+          "効果",
+          "中心間の距離がそろいやすい"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

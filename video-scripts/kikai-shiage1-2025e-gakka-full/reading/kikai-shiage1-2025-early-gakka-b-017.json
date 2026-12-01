@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。圧力計の不良です。",
+      "say": "正解はロ。圧力計の表示不良は、シリンダが止まる直接の原因から外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "圧力計は圧力を表示します。表示の不良だけなら油の流れは止まらないので、シリンダの作動停止の直接の原因にはなりません。",
+      "say": "ロは、油圧を読む圧力計の不良です。圧力計は測って知らせる部品です。表示だけが故障しても、油を送る経路には影響しません。シリンダは、必要な向きと圧力で油が流れれば動きます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、油量不足は正常な送油を妨げ、作動停止の原因となります。",
+      "say": "イの油量不足では、ポンプがシリンダを動かすだけの油を送れなくなる場合があります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、必要な油圧が得られないと、負荷を動かせず停止する原因となります。",
+      "say": "ハの油圧低下では、シリンダに負荷を動かせるだけの力が出なくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、切換弁の不良は必要な油の流れを妨げる原因となります。",
+      "say": "ニの切換弁は、油を送る先を変えます。故障すると、動かす側へ油を送れなくなることがあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油圧回路では、圧力を表示する部品と、作動に必要な油を送る部品を分けて考えます。",
+      "say": "油圧のトラブルでは、値を読む部品と油の流れを変える部品を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "油量の不足",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "油圧の低下",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "切換弁の不良",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "シリンダが止まる原因",
+      "rows": [
+        [
+          "圧力計",
+          "油圧を表示する"
+        ],
+        [
+          "油量・油圧・切換弁",
+          "シリンダを押す流れに関わる"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ヒストグラムは、度数分布を棒にしたグラフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ヒストグラムは測定値等を区間に分け、それぞれの区間の度数を柱で表します。データの分布やばらつきを見るための図です。",
+      "say": "度数分布とは、測った値を範囲に分け、各範囲の個数を数えたものです。ヒストグラムでは、その数に合わせて棒を伸ばします。どの範囲に値が集まっているかを見つけられます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒストグラムの柱は、測定値が各区間に入った回数を表します。",
+      "say": "棒の高さを比べると、測った値の集まり方が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "品質管理手法の一つであるヒストグラムは、度数分布をグラフで表したものである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "品質管理手法の一つであるヒストグラムは、度数分布をグラフで表したものである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "度数分布を棒にする",
+      "rows": [
+        [
+          "1",
+          "値を範囲に分ける"
+        ],
+        [
+          "2",
+          "範囲ごとに個数を数える"
+        ],
+        [
+          "3",
+          "個数を棒の高さにする"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

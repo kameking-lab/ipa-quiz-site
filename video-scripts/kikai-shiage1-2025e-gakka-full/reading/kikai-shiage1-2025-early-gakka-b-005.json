@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。実験計画です。",
+      "say": "正解はハ。実験計画は、新キューシー七つ道具の図の名前には含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "実験計画は新キューシー7つ道具の名称には含まれません。",
+      "say": "ハの実験計画は、条件をどう組み合わせて試せば効果を調べられるかを決める手法です。新キューシー七つ道具は、品質の問題を図で整理する手法の集まりです。実験計画は、実際に試す条件や順序を設計します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、連関図は新キューシー7つ道具に含まれます。",
+      "say": "イの連関図は、いくつもの原因と結果を矢印で結び、つながりを整理します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、マトリックス図は新キューシー7つ道具に含まれます。",
+      "say": "ロのマトリックス図は、二組の項目を縦と横に並べ、関係がある組を調べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、アローダイヤグラムは新キューシー7つ道具に含まれます。",
+      "say": "ニのアローダイヤグラムは、作業の順番や前後の関係を矢印で表します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実験計画と、連関図などの新キューシー七つ道具は別の手法です。",
+      "say": "問題を図で整理する道具と、効果を調べるために実験を設計する手法を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "連関図",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "マトリックス図",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -186,14 +186,14 @@
       "verdict": "correct",
       "judgement_span": "実験計画",
       "error_span": "実験計画",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "アローダイヤグラム",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -203,6 +203,27 @@
       "literal": "QC",
       "meaning": "品質管理の略称",
       "reading": "キューシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "品質の問題を整理する図",
+      "rows": [
+        [
+          "連関図",
+          "原因と結果のつながり"
+        ],
+        [
+          "マトリックス図",
+          "項目の組を表で対応"
+        ],
+        [
+          "アローダイヤグラム",
+          "作業の順序と日程"
+        ]
+      ]
     }
   ]
 }

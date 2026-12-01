@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。規格は、オーリングを記述の用途別に分類しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オーリングの用途別分類を示した記述です。運動部・固定部・真空フランジ等、取り付ける用途と規格の分類を対応させます。",
+      "say": "オーリングは、液体などを漏らさないための輪状の部品です。相手が動く運動用と、継ぎ目に使う固定用に分かれます。ほかに真空フランジ用、アイエスオーの一般工業用と精密機器用があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーリングは、取り付ける箇所の用途に応じて選びます。",
+      "say": "オーリングを選ぶときは、動くかどうかや設備の用途から分類を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）によれば、Oリングは、用途別に運動用、固定用、真空フランジ用、ISO一般工業用及びISO精密機器用がある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -120,7 +120,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）によれば、Oリングは、用途別に運動用、固定用、真空フランジ用、ISO一般工業用及びISO精密機器用がある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -150,6 +150,27 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "オーリングの用途区分",
+      "rows": [
+        [
+          "運動用・固定用",
+          "相手の動きの有無"
+        ],
+        [
+          "真空フランジ用",
+          "真空配管などの接合部"
+        ],
+        [
+          "ISO",
+          "一般工業用・精密機器用"
+        ]
+      ]
     }
   ]
 }

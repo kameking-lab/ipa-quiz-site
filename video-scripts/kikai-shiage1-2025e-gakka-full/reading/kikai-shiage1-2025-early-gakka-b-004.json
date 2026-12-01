@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。オートコリメータです。",
+      "say": "正解はニ。内径用に適さないのはオートコリメータです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "オートコリメータは主に角度や微小な傾きを測るもので、内径の測定具ではありません。",
+      "say": "ニのオートコリメータは、光が鏡から戻る向きで小さな角度を測ります。穴の内側に当てて直径を測る道具を選ぶ場面でした。光の反射で傾きを測る道具は、その用途から外れます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、プラグゲージは穴の寸法の合否を検査できます。",
+      "say": "イのプラグゲージは、決めた太さの棒が穴に通るかで、直径の合否を調べます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、内側マイクロメータは内径の測定に使います。",
+      "say": "ロのキャリパ形内側マイクロメータは、つめを穴の内側に当てて直径を読みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、シリンダゲージは穴の内径を比較測定します。",
+      "say": "ハのシリンダゲージは、基準となる直径との差を測って穴の内径を調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測る量が角度か内径かで、必要な測定具が変わります。",
+      "say": "穴の直径と、面のわずかな傾きでは、使う測定具が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "プラグゲージ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "キャリパ形内側マイクロメータ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シリンダゲージ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -184,8 +184,29 @@
       "verdict": "correct",
       "judgement_span": "オートコリメータ",
       "error_span": "オートコリメータ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "測定具と調べる量",
+      "rows": [
+        [
+          "プラグゲージ",
+          "穴の合否"
+        ],
+        [
+          "内側マイクロメータ・シリンダゲージ",
+          "穴の内径"
+        ],
+        [
+          "オートコリメータ",
+          "微小な角度"
+        ]
+      ]
     }
   ]
 }

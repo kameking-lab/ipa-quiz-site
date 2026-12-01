@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ボルスタ上面中心とスライド下面中心との位置度です。",
+      "say": "正解はニ。上面と下面の中心の位置度は、規定の検査項目に入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "両面の中心間の位置度は、本問で問う静的精度検査の項目ではありません。",
+      "say": "ニは、ボルスタ上面とスライド下面の中心がそろうかを測る内容です。ボルスタは下の金型をのせる台、スライドは上の金型を動かす部分です。規定の静的検査では、それらの面や動きの幾何学的な精度を調べます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ボルスタやスライドの基準面の真直度は検査項目です。",
+      "say": "イの真直度は、ボルスタ上面とスライド下面が各方向にまっすぐかを見る項目です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、スライド下面とボルスタ上面の平行度は検査項目です。",
+      "say": "ロの平行度は、スライド下面と台の上面が、端から端まで平行かを見ます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、スライドの運動と基準面との直角度は検査項目です。",
+      "say": "ハの直角度は、スライドの上下の動きが、台の上面に直角かを見ます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機械プレスの静的精度では、面や運動方向の幾何学的な関係を確認します。",
+      "say": "プレスの静的精度では、面の形、面どうしの向き、スライドが動く方向を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ボルスタ上面及びスライド下面の真直度",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スライド下面とボルスタ上面の平行度",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -178,7 +178,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "スライドの上下運動とボルスタ上面との直角度",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "ボルスタ上面中心とスライド下面中心との位置度",
       "error_span": "ボルスタ上面中心とスライド下面中心との位置度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -201,6 +201,27 @@
       "literal": "―",
       "meaning": "規格名などの区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "機械プレスの静的精度",
+      "rows": [
+        [
+          "真直度",
+          "接する面がまっすぐか"
+        ],
+        [
+          "平行度",
+          "上下の面が平行か"
+        ],
+        [
+          "直角度",
+          "動く方向が台の面に直角か"
+        ]
+      ]
     }
   ]
 }

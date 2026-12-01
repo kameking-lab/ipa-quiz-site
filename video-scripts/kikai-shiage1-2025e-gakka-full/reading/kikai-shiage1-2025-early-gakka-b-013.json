@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。硬さの向上です。",
+      "say": "正解はイ。硬さを上げることは、焼なましの目的から外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "焼なましは軟化等を目的とするため、硬さの向上を目的とする説明が誤りです。",
+      "say": "イは硬さの向上を挙げています。焼なましは、鋼を加熱した後、ゆっくり冷ます処理です。鋼を軟らかくしたり、加工で内側に残った力を減らしたりするときに使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、残留応力を減らすことは焼なましの目的の一つです。",
+      "say": "ロの残留応力は、加工した後に内部へ残る力です。加熱すると、その力を減らせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、結晶組織を整えることは焼なましの目的の一つです。",
+      "say": "ハの結晶組織は、金属を作る細かな結晶粒の状態です。温度と冷まし方を選ぶと、目的に合う組織に整えられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、軟化等によって冷間加工性を改善することは目的の一つです。",
+      "say": "ニの冷間加工性は、常温の材料を曲げたり伸ばしたりしやすい性質です。軟らかくすることで加工しやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼なましは、材料を軟らかくしたり、内部の応力を減らしたりする熱処理です。",
+      "say": "焼なましは、鋼を加工しやすい状態に整える処理です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,32 +160,53 @@
       "verdict": "correct",
       "judgement_span": "硬さの向上",
       "error_span": "硬さの向上",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "残留応力の除去",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "結晶組織の調整",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "冷間加工性の改善",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "焼なましで整える性質",
+      "rows": [
+        [
+          "残留応力",
+          "内部に残った力を減らす"
+        ],
+        [
+          "結晶組織",
+          "金属内部の粒の状態を整える"
+        ],
+        [
+          "冷間加工性",
+          "常温で加工しやすくする"
+        ]
+      ]
     }
   ]
 }

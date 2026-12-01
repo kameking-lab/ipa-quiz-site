@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。破裂の数は少なくなる。",
+      "say": "正解はハ。炭素量が多い側で、火花の破裂が少なくなるという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "炭素量が多いほど破裂は増えるため、少なくなるとする関係が逆です。",
+      "say": "ハは、炭素量が零点五から一点零パーセントになると破裂が減るという内容です。火花試験では、鋼をといしに当てて飛んだ火花を比べます。炭素が多い側では、火花が枝分かれする破裂が増えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、炭素量が多い側で流線数が増える関係は適切です。",
+      "say": "イは流線の数が増えるという内容です。流線は飛んでいく火花の筋で、炭素量の多い側で増えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、炭素量が多い側で流線が短くなる関係は適切です。",
+      "say": "ロは流線が短くなるという内容です。炭素量の多い側では、飛ぶ筋の長さが短くなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、炭素量が多い側で流線が細くなる関係は適切です。",
+      "say": "ニは流線が細くなるという内容です。炭素量の多い側では、火花の筋が細くなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "火花試験では、流線の形と火花の破裂の両方が炭素量の手掛かりです。",
+      "say": "炭素量が増えた側では、火花の筋が短く細くなり、枝分かれが増えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,16 +162,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "流線の数は増える。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "流線の長さは短くなる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -179,15 +179,15 @@
       "verdict": "correct",
       "judgement_span": "破裂の数は少なくなる。",
       "error_span": "破裂の数は少なくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "流線の太さは細くなる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -201,6 +201,23 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "炭素量0.5%と1.0%の火花",
+      "rows": [
+        [
+          "流線",
+          "1.0%側で多く、短く、細い"
+        ],
+        [
+          "破裂",
+          "1.0%側で多い"
+        ]
+      ]
     }
   ]
 }

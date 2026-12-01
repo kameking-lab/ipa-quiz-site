@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。窒化は、ひずみを小さく抑えやすい表面硬化法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "窒化法は、表面硬化法の中でひずみが小さいことが特徴です。最もひずみが大きいとする説明は逆になります。",
+      "say": "窒化は鋼の表面に窒素をしみ込ませて硬くする処理です。焼入れのような急な冷却が要らず、加工した形が変わりにくいです。最もひずみが大きいという記述は、この特徴と逆です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窒化法の特徴に、表面硬化に伴うひずみの小ささがあります。",
+      "say": "鋼の表面を硬くしながら形の変化を抑えたいときに、窒化が役立ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "熱処理における表面硬化法のうち、最もひずみの発生が大きいものは、窒化法である。",
-      "error_span": "熱処理における表面硬化法のうち、最もひずみの発生が大きいものは、窒化法である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "熱処理における表面硬化法のうち、最もひずみの発生が大きいものは、窒化法である。",
-      "error_span": "",
+      "error_span": "熱処理における表面硬化法のうち、最もひずみの発生が大きいものは、窒化法である。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,23 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "窒化で硬くなる場所と変形",
+      "rows": [
+        [
+          "表面",
+          "窒素で硬くする"
+        ],
+        [
+          "全体の形",
+          "ひずみを抑えやすい"
+        ]
+      ]
     }
   ]
 }
