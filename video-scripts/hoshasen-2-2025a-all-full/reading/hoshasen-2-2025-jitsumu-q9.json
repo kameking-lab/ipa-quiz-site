@@ -1,0 +1,303 @@
+{
+  "question_id": "hoshasen-2-2025-jitsumu-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R07_2_jitsumu.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R07_2seitou.pdf"
+  },
+  "original": {
+    "prompt": "密封線源を線源から0.50 mの距離で60分間取り扱ったところ、160 μSvの被ばくがあった。線源からの距離を1.0 mとし、30分間で取り扱う計画に変更すると、予測される被ばく線量 [μSv] として最も近い値は、次のうちどれか。ただし、散乱線の影響はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "10"
+      },
+      {
+        "label_official": "3",
+        "text": "20"
+      },
+      {
+        "label_official": "4",
+        "text": "40"
+      },
+      {
+        "label_official": "5",
+        "text": "160"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "密封線源を線源について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問139。密封線源を線源。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "密封線源を線源から0.50メートルの距離で60分間取り扱ったところ、160マイクロシーベルトの被ばくがあった。線源からの距離を1.0メートルとし、30分間で取り扱う計画に変更すると、予測される被ばく線量 、ミューSv、 として最も近い値は、次のうちどれか。ただし、散乱線の影響はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。160。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "密封線源を線源について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、20です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "線量とは、放射線を受ける量を考えるための指標です。3番は「20」という内容でした。点線源による直接線の線量は作業時間に比例し距離の二乗に反比例する。距離2倍で1割る4、時間半分で1割る2、合わせて1割る8となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「5」という内容でした。距離の逆二乗で1割る4、時間で1割る2なので全体は1割る8。160割る8イコール20であり5ではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「10」という内容でした。距離が2倍の効果は1割る4で、時間半分を合わせても1割る16ではなく1割る8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「40」という内容でした。これは距離だけを補正した値で、時間半分の効果が抜けている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「160」という内容でした。距離と作業時間の両方が変わるため元の線量のままではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "160",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "密封線源を線源",
+      "rows": [
+        [
+          "20",
+          "点線源による直接線の線量は作業時間に比例し距離の2乗に反比例する"
+        ],
+        [
+          "5",
+          "距離の逆2乗で1/4、時間で1/2なので全体は1/8"
+        ],
+        [
+          "10",
+          "距離が2倍の効果は1/4で"
+        ],
+        [
+          "40",
+          "これは距離だけを補正した値で、時間半分の効果が抜けている"
+        ]
+      ]
+    }
+  ]
+}

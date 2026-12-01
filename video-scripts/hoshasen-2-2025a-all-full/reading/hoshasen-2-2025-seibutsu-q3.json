@@ -1,0 +1,303 @@
+{
+  "question_id": "hoshasen-2-2025-seibutsu-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R07_2_butsurikagakuseibutsu.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R07_2seitou.pdf"
+  },
+  "original": {
+    "prompt": "環境放射線による被ばくに関する次の記述のうち、正しいものの組合せはどれか。\nA 公衆の1人あたり年間の自然放射線被ばく線量は、世界平均でおおよそ1 mSvとされている。\nB 1人あたり年間の食物摂取による被ばく線量は、日本平均の方が世界平均に比べて高い。\nC 緯度が同じであれば、一般に高度が高い方が被ばく線量が高い。\nD 環境中に存在する¹³⁷Csは、人工的に生成されたものがほとんどである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABCのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACDのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "BCDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "ABCDすべて"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "環境放射線による被ばくに関する次の記述のうち、正しいものの組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問123。環境放射線による被ばく。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境放射線による被ばくに関する次の記述のうち、正しいものの組合せはどれか。エー 公衆の1人あたり年間の自然放射線被ばく線量は、世界平均でおおよそ1ミリシーベルトとされている。ビー 1人あたり年間の食物摂取による被ばく線量は、日本平均の方が世界平均に比べて高い。シー 緯度が同じであれば、一般に高度が高い方が被ばく線量が高い。ディー 環境中に存在する¹の3乗⁷Csは、人工的に生成されたものがほとんどである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、シーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ビー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、シー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、シー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、ビー、シー、ディーすべて。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境放射線による被ばくに関する次の記述のうち、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、ビー、シー、ディーのみです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "線量とは、放射線を受ける量を考えるための指標です。4番は「ビー、シー、ディーのみ」という内容でした。正しい記述はビー、シー、ディー。エー、世界平均は約2.4ミリシーベルト割る年で、1ミリシーベルトではない。 ビー、日本では食品由来の天然核種の摂取による線量が世界平均より高い。 シー、高度が高いほど宇宙線に対する大気の遮蔽が減る。 ディー、環境中の¹の3乗⁷Csは主に核実験や原子力事故等に由来する人工核種です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー、ビー、シーのみ」という内容でした。エー、世界平均は約2.4ミリシーベルト割る年で、1ミリシーベルトではない。 ビー、日本では食品由来の天然核種の摂取による線量が世界平均より高い。 シー、高度が高いほど宇宙線に対する大気の遮蔽が減る。 正しいディーを含まない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー、ビー、ディーのみ」という内容でした。エー、世界平均は約2.4ミリシーベルト割る年で、1ミリシーベルトではない。 ビー、日本では食品由来の天然核種の摂取による線量が世界平均より高い。 ディー、環境中の¹の3乗⁷Csは主に核実験や原子力事故等に由来する人工核種です。 正しいシーを含まない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー、シー、ディーのみ」という内容でした。エー、世界平均は約2.4ミリシーベルト割る年で、1ミリシーベルトではない。 シー、高度が高いほど宇宙線に対する大気の遮蔽が減る。 ディー、環境中の¹の3乗⁷Csは主に核実験や原子力事故等に由来する人工核種です。 正しいビーを含まない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エー、ビー、シー、ディーすべて」という内容でした。エー、世界平均は約2.4ミリシーベルト割る年で、1ミリシーベルトではない。 ビー、日本では食品由来の天然核種の摂取による線量が世界平均より高い。 シー、高度が高いほど宇宙線に対する大気の遮蔽が減る。 ディー、環境中の¹の3乗⁷Csは主に核実験や原子力事故等に由来する人工核種です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "BCDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABCのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ABDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ABCDすべて",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "環境放射線による被ばく",
+      "rows": [
+        [
+          "BCDのみ",
+          "正しい記述はB・C・D"
+        ],
+        [
+          "ABCのみ",
+          "A：世界平均は約2.4 mSv/年で、1 mSvではない"
+        ],
+        [
+          "ABDのみ",
+          "A：世界平均は約2.4 mSv/年で、1 mSvではない"
+        ],
+        [
+          "ACDのみ",
+          "A：世界平均は約2.4 mSv/年で、1 mSvではない"
+        ]
+      ]
+    }
+  ]
+}
