@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ビューの列名は、基の表の列名と異なる名称で定義することができるです。",
+      "say": "正解はア。ビューでは、元の表の列と異なる名前を使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "関係データベースのビューは、基になる表から特定の列や行を選択したり、複数の表を結合したりして定義される論理的な表です。ビューの定義において、選択した列に対して基の表の列名とは異なる新しい列名、エイリアス、を割り当てることができます。",
+      "say": "アは、元の表とは別の列名を表示する話です。ビューは、表から必要なデータを読み出す方法に名前を付け、表のように扱う仕組みです。例えば元の列がプライスでも、見せるときは価格という名前にできます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ビューの定義において、選択した列に対して基の表の列名とは異なる新しい列名、エイリアス、を割り当てることができます。",
+      "say": "ビューは元のデータから必要な形の表を作る定義なので、見せる列に別名を付けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "ビューの列名は、基の表の列名と異なる名称で定義することができる。",
+      "judgement_span": "基の表の列名と異なる名称",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -176,6 +176,24 @@
       "error_span": "和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない。",
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "元の表とビューの列名",
+      "rows": [
+        [
+          "基の表の列",
+          "price"
+        ],
+        [
+          "ビューで表示する名前",
+          "価格"
+        ]
+      ],
+      "caption": "ビュー側で分かりやすい別名を指定"
     }
   ]
 }

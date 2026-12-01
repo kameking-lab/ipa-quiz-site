@@ -119,7 +119,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。システムがその利用中に、意図された運用環境で意図された用途を達成することで、そのビジネス又はミッションの目標及び利害関係者要件、要求事項、を満たすという客観的証拠を提供するという選択肢です。",
+      "say": "正解はア。そのシステムが、実際に使う環境で本来の目的を果たせることを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "JIS エックス 0160、2021における妥当性確認プロセス、Validation、の目的は、「システムが意図された運用環境で意図された用途を達成し、ビジネス目標や利害関係者の要求事項を満たしていることの客観的証拠を提供する」ことです。これは、「正しいものを作ったか、Are we building the right product?、」という問いに答えるプロセスであり、システムの最終的な目的適合性を確認します。",
+      "say": "アは、使う場所と使い方に照らして、役に立つものになったかを確認する話です。妥当性確認では、例えば病院で使う仕組みなら、実際の仕事に沿って目的を果たせるかを見ます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、指定された要求事項や特性を満たす証拠を示すのは、検証の説明です。妥当性確認では、意図した利用の中でビジネス目的や利害関係者の要求を満たすかを確認します。出題当時のJIS エックス 0160、2021に基づきます。",
+      "say": "イは、仕様書に書かれた条件を満たすかを見る検証です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、品質に関するデータを集めて分析・報告するのは、品質を管理し実証するための活動です。実運用の用途に適合するかという妥当性確認の目的そのものではありません。出題当時のJIS エックス 0160、2021に基づきます。",
+      "say": "ウは、製品や仕事の進め方などの品質を幅広く管理する話です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、組織の品質管理プロセスをプロジェクトへ適切に適用する支援は、品質保証などに関する説明です。意図された環境で目的を満たす証拠を示す妥当性確認とは役割が異なります。出題当時のJIS エックス 0160、2021に基づきます。",
+      "say": "エは、組織の品質管理の仕組みをプロジェクトに適用できるよう支援する話です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "これは、「正しいものを作ったか、Are we building the right product?、」という問いに答えるプロセスであり、システムの最終的な目的適合性を確認します。",
+      "say": "仕様に合うことを確かめる検証と、現場で目的を果たせることを確かめる妥当性確認を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "システムがその利用中に、意図された運用環境で意図された用途を達成することで、そのビジネス又はミッションの目標及び利害関係者要件(要求事項)を満たすという客観的証拠を提供する。",
+      "judgement_span": "意図された運用環境で意図された用途を達成",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -193,26 +193,47 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "システム又はシステム要素がその指定された要件(要求事項)及び特性を満たしていることの客観的な証拠を提供する。",
-      "error_span": "システム又はシステム要素がその指定された要件(要求事項)及び特性を満たしていることの客観的な証拠を提供する。",
-      "reason_mode": "detailed",
+      "judgement_span": "指定された要件(要求事項)及び特性",
+      "error_span": "指定された要件(要求事項)及び特性",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "製品、サービス及びプロセスの品質について、効果的な管理を支援し、これらの品質を実証するために、これらに関する客観的なデータ及び情報を収集し、分析し,報告する。",
-      "error_span": "製品、サービス及びプロセスの品質について、効果的な管理を支援し、これらの品質を実証するために、これらに関する客観的なデータ及び情報を収集し、分析し,報告する。",
-      "reason_mode": "detailed",
+      "judgement_span": "製品、サービス及びプロセスの品質",
+      "error_span": "製品、サービス及びプロセスの品質",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "組織の品質管理プロセスのプロジェクトへの効果的な適用を確実なものにするよう支援する。",
-      "error_span": "組織の品質管理プロセスのプロジェクトへの効果的な適用を確実なものにするよう支援する。",
-      "reason_mode": "detailed",
+      "judgement_span": "組織の品質管理プロセス",
+      "error_span": "組織の品質管理プロセス",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason"
+      ],
+      "kind": "compare",
+      "title": "システムの検証と妥当性確認",
+      "rows": [
+        [
+          "検証",
+          "指定された要求事項を満たす"
+        ],
+        [
+          "妥当性確認",
+          "使う環境で本来の用途を達成する"
+        ]
+      ],
+      "caption": "確かめる基準が異なる"
     }
   ]
 }

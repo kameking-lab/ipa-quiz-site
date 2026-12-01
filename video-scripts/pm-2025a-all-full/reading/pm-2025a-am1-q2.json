@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実際に「間違い」であるデータに対し、誤って「正しい」と予測したデータの割合です。",
+      "say": "正解はイ。実際は間違いのものだけを集め、その中で正しいと予測された割合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ROC曲線で用いられる偽陽性率、False Positive Rate、 FPR、は、AIの2クラス分類モデルにおいて、実際に「間違い」であるデータ、陰性、のうち、誤って「正しい」と予測してしまったデータ、偽陽性、の割合を示します。これは FPR イコール FP スラッシュ 、FP たす TN、 という式で定義されます。",
+      "say": "イは、本当は間違いなのに、正しいと判定した場合です。正しい方を陽性と呼びます。偽陽性率では、偽陽性、つまり誤って陽性とした件数を、実際に陰性だった全件数で割ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "これは FPR イコール FP スラッシュ 、FP たす TN、 という式で定義されます。",
+      "say": "偽陽性率の分母は、すべてのデータではなく、本当は陰性だったものの件数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合",
+      "judgement_span": "実際に“間違い”であるデータ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -193,6 +193,24 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "偽陽性率の分子と分母",
+      "rows": [
+        [
+          "分母",
+          "実際に間違いの全件数"
+        ],
+        [
+          "分子",
+          "その中で誤って正しいと予測した件数"
+        ]
+      ],
+      "caption": "まず本当は陰性だったものを集める"
     }
   ]
 }

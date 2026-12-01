@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。質の高いユーザーストーリーとなっているかどうかを評価するという選択肢です。",
+      "say": "正解はエ。利用者の望みを短く表す、ユーザーストーリーの質を評価します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "INVESTは、アジャイル開発において、質の高いユーザーストーリーを作成・評価するための六つの観点、Independent、 Negotiable、 Valuable、 Estimable、 Small、 Testable、の頭字語です。Bill Wakeによって提案され、この観点を用いてユーザーストーリーが明確で、実用的であり、開発とテストに適しているかどうかの品質を評価します。",
+      "say": "エは、利用者が何をしたくて、なぜ必要なのかを書いた短い要望を扱います。インベストは、その要望を個別に扱え、話し合え、利用者に価値があるかなどを確かめます。作業量を見積もれ、小さく、結果をテストできることも確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、INVESTは、業務の流れを図示するアクティビティ図の作成手順ではありません。利用者にとって価値があり、適切な大きさでテストできるなど、ユーザーストーリーの質を評価する観点です。",
+      "say": "アは、仕事の流れを表す図の作成です。インベストが見るのは利用者の要望の質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、データフロー図を実装できる段階まで細かくするための手法ではありません。INVESTは詳細な実装を固定するのではなく、独立性や交渉可能性などからストーリーの質を確かめます。",
+      "say": "イは、どこからどこへデータを渡すかを描きます。ここでは作る前の利用者の要望が対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、再利用できる設計パターンかどうかを評価する基準ではありません。INVESTの対象はユーザーストーリーであり、利用者への価値や見積り可能性、テスト可能性などを確認します。",
+      "say": "ウは、よくある設計の工夫を再利用しやすいか調べます。インベストが評価するものはユーザーストーリーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "Bill Wakeによって提案され、この観点を用いてユーザーストーリーが明確で、実用的であり、開発とテストに適しているかどうかの品質を評価します。",
+      "say": "インベストは、利用者に価値があり、開発や確認のできる大きさの要望かを評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,34 +181,56 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "効率よくアクティビティ図を作成する。",
-      "error_span": "効率よくアクティビティ図を作成する。",
+      "judgement_span": "アクティビティ図",
+      "error_span": "アクティビティ図",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "コード化できるレベルまで詳細化されたデータフロー図を作成する。",
-      "error_span": "コード化できるレベルまで詳細化されたデータフロー図を作成する。",
+      "judgement_span": "データフロー図",
+      "error_span": "データフロー図",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "再利用しやすいソフトウェアパターンとなっているかどうかを評価する。",
-      "error_span": "再利用しやすいソフトウェアパターンとなっているかどうかを評価する。",
+      "judgement_span": "ソフトウェアパターン",
+      "error_span": "ソフトウェアパターン",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "質の高いユーザーストーリーとなっているかどうかを評価する。",
+      "judgement_span": "質の高いユーザーストーリー",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "INVESTで評価する観点",
+      "rows": [
+        [
+          "独立性・交渉可能性",
+          "個別に扱えて話し合える"
+        ],
+        [
+          "価値・見積可能性",
+          "利用者の利点と作業量が分かる"
+        ],
+        [
+          "小ささ・テスト可能性",
+          "小さく作って結果を確かめられる"
+        ]
+      ],
+      "caption": "対象はユーザーストーリー"
     }
   ]
 }

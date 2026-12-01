@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。計画です。",
+      "say": "正解はイ。リスクの特定と評価は、どちらも計画のプロセス群です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "JIS Q 21500、2018 、プロジェクトマネジメントの手引、では、プロジェクトマネジメントのプロセスを「立ち上げ」「計画」「実行」「管理」「終結」の5つのプロセス群に分類しています。リスクの特定や評価は、プロジェクトの開始前に潜在的なリスクを洗い出し、その影響度や発生確率を分析して対応策を準備する活動であり、これらは「計画」プロセス群に属します。",
+      "say": "イの計画では、起きるかもしれない問題をあらかじめ見つけ、起こりやすさや影響を見積もります。何に備えるべきかを決めるために、リスクの特定と評価を行います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、管理のプロセス群では、計画に対する状況を確認し、必要な是正などを行います。リスクを洗い出して評価し対応の検討につなげる二つのプロセスは、計画に分類されます。出題当時のJIS Q 21500、2018に基づきます。",
+      "say": "アの管理では、計画に対して実際にどう進んでいるかを確認し、必要なら調整します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、実行のプロセス群は、計画した活動を実施して成果を生み出す段階です。設問のリスクの特定と評価は、その実施に備えてリスクを明らかにする計画側のプロセスです。出題当時のJIS Q 21500、2018に基づきます。",
+      "say": "ウの実行では、計画をもとに必要な仕事を進めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、終結はプロジェクトやフェーズを締めくくるためのプロセス群です。活動に先立ってリスクを把握し、評価することが目的の二つのプロセスを終結に分類するのは適切ではありません。出題当時のJIS Q 21500、2018に基づきます。",
+      "say": "エの終結では、仕事が完了したことを確認し、プロジェクトを閉じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "リスクの特定や評価は、プロジェクトの開始前に潜在的なリスクを洗い出し、その影響度や発生確率を分析して対応策を準備する活動であり、これらは「計画」プロセス群に属します。",
+      "say": "リスクを見つけて重さを見積もるのは、備えを決めるための計画です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "管理",
       "error_span": "管理",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "実行",
       "error_span": "実行",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -208,8 +208,39 @@
       "verdict": "incorrect",
       "judgement_span": "終結",
       "error_span": "終結",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "timeline",
+      "title": "プロジェクトのプロセス群の例",
+      "rows": [
+        [
+          "計画",
+          "リスクを特定・評価"
+        ],
+        [
+          "実行",
+          "仕事を進める"
+        ],
+        [
+          "管理",
+          "状況を確認して調整"
+        ],
+        [
+          "終結",
+          "完了を確認して閉じる"
+        ]
+      ],
+      "caption": "出題時のJIS Q 21500での分類"
     }
   ]
 }

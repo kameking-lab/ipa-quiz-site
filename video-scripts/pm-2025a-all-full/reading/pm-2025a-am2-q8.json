@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。限りある資源とプロジェクトの不確実性とに対応するために、合流バッファとプロジェクトバッファとを設けるです。",
+      "say": "正解はア。合流するところと、プロジェクトの終わりに余裕時間を置きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "クリティカルチェーン法は、制約理論、TOC、に基づき、リソース制約と不確実性を考慮してプロジェクトスケジュールを管理する手法です。この方法の主な特徴は、個々のタスクに設けられていた安全期間を、プロジェクト全体に集約した「プロジェクトバッファ」と、クリティカルチェーンに合流するパスの合流点に配置する「合流バッファ、フィーディングバッファ、」を設ける点にあります。",
+      "say": "アは、人や機械が限られ、作業が予定どおりに進まない可能性を考える方法です。バッファは遅れを吸収する余裕です。別の作業が合流する手前と、プロジェクトの最後に、余裕を置きます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、開発ツールで作業の生産性を高めることは、所要期間を短縮する施策です。資源制約と不確実性を踏まえ、合流バッファやプロジェクトバッファを設ける手法そのものの説明ではありません。",
+      "say": "イは、道具を使って個々の作業を早くする話です。遅れのために余裕を置く方法とは役割が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、クリティカルパス上へ要員を追加するのは、クラッシングの例です。クリティカルチェーン法の特徴である資源の競合への配慮と、バッファによる不確実性への対応は示されていません。",
+      "say": "ウは、時間を縮めるため人を増やす対策です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、先行作業がすべて終わる前に後続作業を開始し、工程を重ねるのはファストトラッキングです。バッファを設けて資源制約や作業の不確実性を管理する方法とは、期間調整の仕組みが異なります。",
+      "say": "エは、前の仕事が終わる前に次を始め、重ねて進める方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "この方法の主な特徴は、個々のタスクに設けられていた安全期間を、プロジェクト全体に集約した「プロジェクトバッファ」と、クリティカルチェーンに合流するパスの合流点に配置する「合流バッファ、フィーディングバッファ、」を設ける点にあります。",
+      "say": "クリティカルチェーン法では、人や設備の制約も考え、決まった位置の余裕で遅れを吸収します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "限りある資源とプロジェクトの不確実性とに対応するために、合流バッファとプロジェクトバッファとを設ける。",
+      "judgement_span": "合流バッファとプロジェクトバッファ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -188,26 +188,44 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "クリティカルパス上の作業に、生産性を向上させるための開発ツールを導入する。",
-      "error_span": "クリティカルパス上の作業に、生産性を向上させるための開発ツールを導入する。",
+      "judgement_span": "生産性を向上させるための開発ツール",
+      "error_span": "生産性を向上させるための開発ツール",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "クリティカルパス上の作業に、要員を追加投入する。",
-      "error_span": "クリティカルパス上の作業に、要員を追加投入する。",
-      "reason_mode": "detailed",
+      "judgement_span": "要員を追加投入",
+      "error_span": "要員を追加投入",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "クリティカルパス上の先行作業が終了する前に後続作業に着手し、双方の作業を並行して実施する。",
-      "error_span": "クリティカルパス上の先行作業が終了する前に後続作業に着手し、双方の作業を並行して実施する。",
-      "reason_mode": "detailed",
+      "judgement_span": "双方の作業を並行して実施",
+      "error_span": "双方の作業を並行して実施",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "クリティカルチェーン法の余裕時間",
+      "rows": [
+        [
+          "合流バッファ",
+          "別経路から合流する手前"
+        ],
+        [
+          "プロジェクトバッファ",
+          "プロジェクト全体の終わり"
+        ]
+      ],
+      "caption": "限りある資源と遅れに対応"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。修正済プログラムが納品された日です。",
+      "say": "正解はウ。この条件では、修正されたプログラムを受け取った日から数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "下請代金支払遅延等防止法、下請法、において、下請代金の支払期日は原則として物品の受領日または役務の提供日から60日以内と定められています。プログラムにバグがあり修正が必要となった場合、当初の納品物は完全とは見なされないため、支払期日の起算日は修正が完了し「修正済プログラムが改めて納品された日」となります。",
+      "say": "ウは、納品物に下請事業者の責任となる重大な問題があり、支払期日前に修正が必要と分かった場合でした。出題時の下請法で、この条件で修正品を受け取るなら、その受領日が六十日を数える起点です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、通常の支払期限を検査終了日から数えると、検査の長さで支払時期を延ばせてしまいます。設問の修正が必要な場合も、検査完了ではなく修正済みの給付を受領する日を区別します。出題当時の下請法に基づきます。",
+      "say": "アは、最初の検査が終わった日です。この問題では、修正された給付をいつ受け取ったかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、返却した日は修正を依頼する段階であり、修正したプログラムを受け取った日ではありません。設問のように下請側の原因で修正し期日を改める場合は、修正済みの納品日を起点にします。出題当時の下請法に基づきます。",
+      "say": "イは、直すために当初の品を返した日です。修正した物を受け取るのはその後です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、修正後であっても、検査を終えた日まで起算日を延ばす扱いではありません。納品を受けた日と検査終了日を区別し、設問の条件では修正済みプログラムの納品日から数えます。出題当時の下請法に基づきます。",
+      "say": "エは、修正品を検査し終わった日です。この条件では検査ではなく受領が起点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "この日から再度60日以内が支払期日となります。",
+      "say": "この問題の支払期間の起点は、修正した納品物を受け取った日です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,16 +182,16 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "当初のプログラムの検査が終了した日",
-      "error_span": "当初のプログラムの検査が終了した日",
+      "judgement_span": "当初のプログラムの検査が終了",
+      "error_span": "当初のプログラムの検査が終了",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "当初のプログラムを下請事業者に返却した日",
-      "error_span": "当初のプログラムを下請事業者に返却した日",
+      "judgement_span": "当初のプログラムを下請事業者に返却",
+      "error_span": "当初のプログラムを下請事業者に返却",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -206,10 +206,37 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "修正済プログラムの検査が終了した日",
-      "error_span": "修正済プログラムの検査が終了した日",
+      "judgement_span": "修正済プログラムの検査が終了",
+      "error_span": "修正済プログラムの検査が終了",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "timeline",
+      "title": "修正を要する納品物と支払期間",
+      "rows": [
+        [
+          "当初の納品物",
+          "事業者側の事情による重大な不具合"
+        ],
+        [
+          "修正品を受領",
+          "60日の起点"
+        ],
+        [
+          "修正品の検査終了",
+          "受領とは別の日"
+        ]
+      ],
+      "caption": "出題時の下請法における設問の条件"
     }
   ]
 }

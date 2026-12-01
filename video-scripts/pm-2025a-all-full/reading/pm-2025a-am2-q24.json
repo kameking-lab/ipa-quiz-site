@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。オペレーショナルリスクです。",
+      "say": "正解はア。入力間違い、システム障害、内部の不正などから生じるオペレーショナルリスクです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "オペレーショナルリスク、業務リスク、とは、組織の内部プロセス、人員、システムが不適切または機能しないこと、あるいは外部事象によって生じる損失のリスクを指します。設問の記述にある「過失による誤入力、情報システムの障害、内部者の不正などによって損失が発生するリスク」は、まさにこのオペレーショナルリスクの定義に合致します。",
+      "say": "アは、毎日の仕事で、人や手順、システムがうまく働かないために損が出る危険です。例えば金額の入力を誤って、余分に支払うことが、その一つです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、固有リスクは、対策や統制を考慮する前に対象が本来持つリスクを指す考え方です。原因が誤入力や障害、不正であるという業務上の分類を直接表すオペレーショナルリスクとは異なります。",
+      "say": "イは、対策をまだ考えない段階で、もともとどれくらい危険があるかという見方です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、地政学的リスクは、国際情勢や地域間の対立などが影響して生じるリスクです。日常の誤入力や内部不正、情報システム障害という、組織の業務運営に直接関わる例とは異なります。",
+      "say": "ウは、国どうしの対立など、世界の政治や地理に関わって生じる危険です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、レピュテーションリスクは、評判や信用の低下により損失が生じるリスクです。障害や不正の結果として生じることはありますが、設問が列挙する直接の原因による業務上の分類とは異なります。",
+      "say": "エは、会社などの評判が悪くなり、信頼や顧客を失う危険です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "設問の記述にある「過失による誤入力、情報システムの障害、内部者の不正などによって損失が発生するリスク」は、まさにこのオペレーショナルリスクの定義に合致します。",
+      "say": "何が損失の原因かを考え、人や手順、システムなどの業務上の問題ならオペレーショナルリスクです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "固有リスク",
       "error_span": "固有リスク",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "地政学的リスク",
       "error_span": "地政学的リスク",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -207,8 +207,39 @@
       "verdict": "incorrect",
       "judgement_span": "レピュテーションリスク",
       "error_span": "レピュテーションリスク",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "term_list",
+      "title": "組織に関わるリスクの種類",
+      "rows": [
+        [
+          "オペレーショナル",
+          "業務上のミス・障害・不正"
+        ],
+        [
+          "固有",
+          "対策を考慮する前の危険"
+        ],
+        [
+          "地政学的",
+          "国際情勢などによる危険"
+        ],
+        [
+          "レピュテーション",
+          "評判の低下による損失"
+        ]
+      ],
+      "caption": "損失の原因や評価の前提を確認"
     }
   ]
 }

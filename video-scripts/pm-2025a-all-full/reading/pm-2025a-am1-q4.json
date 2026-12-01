@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。VLIWです。",
+      "say": "正解はエ。コンパイラが同時に処理できる動作を、長い命令にまとめるブイエルアイダブリューです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "VLIW 、Very Long Instruction Word、 は、コンパイラが複数の独立した命令を一つの長い命令語としてまとめ、これをプロセッサの複数の実行ユニットで並列に実行することで、処理の高速化を図る方式です。この方式では、コンパイラが命令間の依存関係を分析し、並列実行可能な命令を決定します。",
+      "say": "エは、プログラムを機械向けの命令に変換する段階で準備する方式です。変換するコンパイラが、前の結果を待たずに実行できる動作を見つけます。それらを一つの長い命令にまとめて、別々の実行部分で同時に動かします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "この方式では、コンパイラが命令間の依存関係を分析し、並列実行可能な命令を決定します。",
+      "say": "ブイエルアイダブリューの目印は、同時に動かせる命令をコンパイラが先に束ねることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,6 +175,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "VLIWで命令をまとめる",
+      "rows": [
+        [
+          "変換",
+          "依存しない動作を探す"
+        ],
+        [
+          "命令",
+          "複数の動作を1つにまとめる"
+        ],
+        [
+          "実行",
+          "複数の実行部分で同時に処理"
+        ]
+      ],
+      "caption": "並行できる動作を変換時に選ぶ"
     }
   ]
 }
