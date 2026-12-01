@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。現実のデータを仮想世界で分析し、現実世界にフィードバックする仕組みです。",
+      "say": "正解はウ。現実から取ったデータを分析し、その結果をすぐ現実に戻します。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "シーピーエスは、現実世界のデータを集め、仮想世界で分析し、結果を現実世界に戻す仕組みです。データ収集、分析、フィードバックの循環によって付加価値を生みます。",
+      "say": "ウは、現実のデータを集め、コンピューターで分析し、すぐに現実の側へ結果を返す、でした。例えば工場で機械の温度を測り、計算した結果に応じて冷却を調整します。この行き来で動作を良くする仕組みが、シーピーエスです。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、1台の物理サーバで複数の環境を動かすサーバ仮想化です。",
+      "say": "アは、物理的には1台のサーバで、複数の基本ソフトを動かす、でした。これはサーバの仮想化です。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、感覚への働きかけで仮想世界への没入感を与える仮想現実の説明です。",
+      "say": "イは、複数の感覚を使って、仮想の世界にいるように感じさせる、でした。これは仮想現実です。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、電子的に取引される暗号資産に関する説明です。現実への制御のフィードバックとは異なります。",
+      "say": "エは、主にインターネット上で取引する、電子的な通貨に関する説明でした。現実のデータを分析して制御へ戻す仕組みとは別です。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シーピーエスは、現実と仮想をデータとフィードバックでつなぎます。",
+      "say": "シーピーエスでは、測定、計算、現実への反映を繰り返します。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子データだけでやり取りされる通貨であり、法定通貨のように国家による強制通用力をもたず、主にインターネット上での取引などに用いられるもの",
       "error_span": "電子データだけでやり取りされる通貨であり、法定通貨のように国家による強制通用力をもたず、主にインターネット上での取引などに用いられるもの",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -251,5 +251,32 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "現実とコンピューターの間の循環",
+      "rows": [
+        [
+          "現実",
+          "センサーで状態を測る"
+        ],
+        [
+          "コンピューター",
+          "その状態を分析する"
+        ],
+        [
+          "現実",
+          "分析結果を使って機械などを制御する"
+        ]
+      ],
+      "caption": "現実の動作を変えるところまでがCPS"
+    }
+  ]
 }

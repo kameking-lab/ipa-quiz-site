@@ -186,7 +186,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。算定結果エー、合計59百万円です。",
+      "say": "正解はア。図のエーで、開始時点に換算した利益の合計は59百万円です。",
       "transform_codes": [
         "format",
         "label",
@@ -198,7 +198,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "各年の100百万円を、1.2の、その年数の累乗で割ります。1年後は83百万円、2年後は69百万円、3年後は57百万円です。それぞれ百万円未満を切り捨て、開始時点のマイナス150百万円を加えると、合計59百万円です。",
+      "say": "条件は、最初に150百万円を支払い、その後の各年の終わりに100百万円を受け取ります。割引率は20パーセントです。将来のお金を今の価値に直すため、100を、1.2を受取までの年数だけ掛けた数で割ります。1年後は83、2年後は69、3年後は57百万円です。百万円未満は年ごとに切り捨てます。三つを足して209から、最初に払う150を引くと、アの59百万円です。",
       "transform_codes": [
         "format",
         "label",
@@ -210,7 +210,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "将来の各年の金額を現在価値に直し、初期投資と合計します。",
+      "say": "将来の受取は1年ずつ現在価値に直し、指定どおり切り捨ててから、最初の支払と合計します。",
       "transform_codes": [
         "format",
         "label",
@@ -322,5 +322,40 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "3年分の受取を現在価値に直す",
+      "rows": [
+        [
+          "1年後",
+          "100 ÷ 1.2 → 83百万円"
+        ],
+        [
+          "2年後",
+          "100 ÷ 1.2² → 69百万円"
+        ],
+        [
+          "3年後",
+          "100 ÷ 1.2³ → 57百万円"
+        ],
+        [
+          "開始時点との差引き",
+          "83 ＋ 69 ＋ 57 − 150 ＝ 59百万円"
+        ]
+      ],
+      "caption": "年ごとに百万円未満を切り捨てる",
+      "pinned_numbers": [
+        "初期支出 150百万円",
+        "各年度末の受取 100百万円",
+        "割引率 20%"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/2025-spring-am2/q4-figure.png"
+  ]
 }

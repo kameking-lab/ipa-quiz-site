@@ -141,7 +141,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ロジスティック回帰分析です。",
+      "say": "正解はエ。発症する確率を推定する、ロジスティック回帰分析です。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "目的変数は、発症の有無という二つの状態です。ロジスティック回帰分析は、年齢などの説明変数から、一方の状態が生じる確率を推定します。発症確率を求めるという目的に合います。",
+      "say": "エは、ロジスティック回帰分析でした。知りたい結果は、発症するか、しないかの二つです。ロジスティック回帰では、年齢などの条件から、発症する側の確率を計算できます。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エービーシー分析は、売上額などの大きさで対象を区分し、重点管理の対象を決める手法です。",
+      "say": "アはエービーシー分析でした。売上などの大きさで対象を分けて、優先して管理するものを決めます。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "クラスター分析は、似た特徴を持つ対象を集団に分ける手法です。",
+      "say": "イはクラスター分析でした。似た特徴があるものを集め、いくつかのグループに分けます。",
       "transform_codes": [
         "format",
         "label",
@@ -189,7 +189,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "主成分分析は、複数の変数の情報を、少数の合成変数にまとめる手法です。",
+      "say": "ウは主成分分析でした。例えば似た情報を持つ複数の数値を、より少ない指標にまとめます。",
       "transform_codes": [
         "format",
         "label",
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二値の結果が起きる確率の推定には、ロジスティック回帰分析を用います。",
+      "say": "二つの結果のうち、一方が起こる確率を説明する手法がロジスティック回帰分析です。",
       "transform_codes": [
         "format",
         "label",
@@ -285,5 +285,36 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "4つの分析で得たいもの",
+      "rows": [
+        [
+          "ロジスティック回帰",
+          "発症する・しないなどの確率"
+        ],
+        [
+          "ABC分析",
+          "重点的に管理する対象"
+        ],
+        [
+          "クラスター分析",
+          "似た特徴を持つ集団"
+        ],
+        [
+          "主成分分析",
+          "多くの情報をまとめた少数の指標"
+        ]
+      ],
+      "caption": "求めるのはどの条件で発症確率が高いか"
+    }
+  ]
 }

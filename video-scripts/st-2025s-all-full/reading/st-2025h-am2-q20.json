@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。純資産合計がマイナスである状態です。",
+      "say": "正解はア。資産から負債を引いた純資産がマイナスの状態です。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "純資産は、資産から負債を引いたものです。負債が資産を上回る債務超過では、その差である純資産合計がマイナスになります。",
+      "say": "アは、純資産の合計がマイナス、でした。資産は持っているもの、負債は将来払う義務です。負債の方が資産より大きいと、資産を全部使っても払う義務を賄えません。これが債務超過です。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "負債と自己資本の比較だけでは、負債が資産全体を超えたかどうかは分かりません。",
+      "say": "イは、負債が自己資本より多い、でした。例えば資産100、負債60、自己資本40なら、負債が自己資本より大きくても、資産よりは小さくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "資本金は純資産の一部です。負債が資本金より大きくても、それだけでは債務超過とはいえません。",
+      "say": "ウは、負債が資本金より大きい、でした。資本金は純資産を作る項目の一つです。会社の資産全体と比べる必要があります。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "利益剰余金がゼロでも、資本金など他の純資産が残ることがあります。純資産合計で判断します。",
+      "say": "エは、積み上げた利益に当たる利益剰余金がゼロ、でした。ほかの項目もあるので、純資産の合計はそれだけでは分かりません。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "債務超過は、負債が資産を上回り、純資産がマイナスの状態です。",
+      "say": "債務超過は、資産の合計より負債の合計が大きく、差し引きが負になることで判断します。",
       "transform_codes": [
         "format",
         "label",
@@ -235,5 +235,32 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "資産と負債の差で判断する",
+      "rows": [
+        [
+          "純資産",
+          "資産合計 − 負債合計"
+        ],
+        [
+          "債務超過",
+          "負債が資産より多い → 純資産がマイナス"
+        ],
+        [
+          "例：資産100・負債60",
+          "差は40。負債が自己資本より大きくても債務超過とは限らない"
+        ]
+      ],
+      "caption": "資本金や利益剰余金の1項目だけでは判定できない"
+    }
+  ]
 }

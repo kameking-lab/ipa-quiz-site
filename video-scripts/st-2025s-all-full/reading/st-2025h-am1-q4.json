@@ -171,7 +171,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。2倍です。",
+      "say": "正解はウ。エーの処理時間はビーの2倍です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -183,7 +183,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "同じプログラムなので命令数は同じです。1命令当たりの時間は、クロック周期とシーピーアイの積です。エーは1ナノ秒の4.0倍で4ナノ秒、ビーは4ナノ秒の0.5倍で2ナノ秒です。したがって処理時間の比は2倍です。",
+      "say": "条件は、エーが1クロック1ナノ秒で、1命令に平均4クロック。ビーが1クロック4ナノ秒で、1命令に平均0.5クロックです。クロックは処理を進めるための拍子です。1クロックの時間に必要なクロック数を掛けると、1命令の時間が出ます。エーは4ナノ秒、ビーは2ナノ秒です。同じ個数の命令を実行するので、その比はウの2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "処理時間は、命令数と1命令当たりのクロック数とクロック周期の積で比べます。",
+      "say": "処理時間を比べるには、クロック周期だけでなく、1命令に平均何クロック使うかも掛け合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,6 +299,34 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "1命令にかかる時間を比べる",
+      "rows": [
+        [
+          "コンピュータA",
+          "1 ns × 4.0 ＝ 4 ns"
+        ],
+        [
+          "コンピュータB",
+          "4 ns × 0.5 ＝ 2 ns"
+        ],
+        [
+          "処理時間の比",
+          "命令数が共通なので 4 ÷ 2 ＝ 2倍"
+        ]
+      ],
+      "caption": "クロック周期だけでは処理時間は決まらない",
+      "pinned_numbers": [
+        "A 1 ns・CPI 4.0",
+        "B 4 ns・CPI 0.5",
+        "同じ命令数"
+      ],
+      "progressive": true
     }
   ]
 }

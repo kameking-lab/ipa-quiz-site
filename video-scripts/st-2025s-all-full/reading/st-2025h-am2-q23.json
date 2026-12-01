@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。レースコンディションです。",
+      "say": "正解はエ。処理のタイミングで結果が変わる、レースコンディションです。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "レースコンディションは、処理の実行順序やタイミングによって結果が変わる問題です。共有資源へ同時にアクセスする処理の排他制御が不十分だと、想定外の結果が生じます。",
+      "say": "エは、レースコンディションでした。二つの処理が同じデータを使うとき、どちらが先かによって、保存される結果が違うことがあります。例えば二人が同じ残数を読んで別々に変更すると、一人の変更が消えることがあります。順番を管理する排他制御が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "クロスサイトリクエストフォージェリは、利用者の認証状態を悪用し、意図しないリクエストを送らせる攻撃です。",
+      "say": "アはクロスサイトリクエストフォージェリでした。本人が意図しない操作を、ウェブサービスに受け付けさせてしまう問題です。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ディレクトリトラバーサルは、ファイルパスの扱いの不備を突き、想定外のディレクトリにアクセスする攻撃です。",
+      "say": "イはディレクトリトラバーサルでした。許可された範囲の外のファイルにアクセスできてしまう問題です。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "バッファオーバーフローは、確保した領域を超えてデータを書き込む問題です。",
+      "say": "ウはバッファオーバーフローでした。データを置く場所の大きさを超えて、書き込んでしまう問題です。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共有資源への同時アクセスでは、排他制御の不備がレースコンディションを招きます。",
+      "say": "レースコンディションでは、同じデータを使う処理の順番や重なり方で、結果が変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロスサイトリクエストフォージェリ",
       "error_span": "クロスサイトリクエストフォージェリ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "ディレクトリトラバーサル",
       "error_span": "ディレクトリトラバーサル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -239,5 +239,36 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "4つの問題の違い",
+      "rows": [
+        [
+          "レースコンディション",
+          "同時処理の順番によって結果が変わる"
+        ],
+        [
+          "CSRF",
+          "本人が意図しない操作を受け付けてしまう"
+        ],
+        [
+          "ディレクトリトラバーサル",
+          "許可の範囲外のファイルにアクセスできる"
+        ],
+        [
+          "バッファオーバーフロー",
+          "確保した記憶領域を超えて書き込む"
+        ]
+      ],
+      "caption": "設問は同じ資源への同時アクセス"
+    }
+  ]
 }

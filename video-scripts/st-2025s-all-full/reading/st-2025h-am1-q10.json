@@ -164,7 +164,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。カスケードです。",
+      "say": "正解はア。商品と、それを参照している受注を連鎖して消すカスケードです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "親となる商品表の行を削除したとき、それを参照する受注表の行も削除する指定が、オンデリート、カスケードです。削除を関連する行へ連鎖させます。",
+      "say": "アは、カスケードでした。外部キーは、別の表にある行を参照する項目です。商品の行を削除したとき、その商品コードを参照する受注の行も削除する指定が、オンデリート、カスケードです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのリストリクトは、参照する行が残っている場合に親の行の削除を拒否します。",
+      "say": "イはリストリクトでした。その商品を参照する受注がある間は、商品を消す操作を止めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのセットデフォルトは、参照する側の外部キーを既定値へ変更する指定で、行は削除しません。",
+      "say": "ウはセットデフォルトでした。受注の行は残し、参照する項目を、あらかじめ決めた既定値へ変えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのセットヌルは、外部キーをヌル値へ変更する指定で、行は残します。",
+      "say": "エはセットヌルでした。受注の行は残し、参照する項目を、値が入っていないことを示すヌルへ変えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "参照する行まで削除を連鎖させる指定は、カスケードです。",
+      "say": "参照している受注の行も削除する指定が、オンデリート、カスケードです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -311,6 +311,37 @@
     {
       "claim": "解説で補足した用語・仕様・判断基準",
       "source": "https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "参照される行を削除するとき",
+      "rows": [
+        [
+          "CASCADE",
+          "参照している行も削除"
+        ],
+        [
+          "RESTRICT",
+          "参照が残っていれば削除を拒否"
+        ],
+        [
+          "SET DEFAULT",
+          "参照項目を既定値に変更"
+        ],
+        [
+          "SET NULL",
+          "参照項目をNULLに変更"
+        ]
+      ],
+      "caption": "行を消す場合と項目だけ変える場合を分ける"
     }
   ]
 }

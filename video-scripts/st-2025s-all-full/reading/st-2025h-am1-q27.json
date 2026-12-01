@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。学習したモデルに従い、実際にデータを識別する処理です。",
+      "say": "正解はイ。クラウドで学習したモデルを使い、端末側でデータを識別します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "推論では、既に学習したモデルを使って、入力されたデータの識別などを行います。モデルを作成する学習と、モデルを使う推論を区別すれば、イが選べます。",
+      "say": "イは、学習済みのモデルに従って、入力されたデータを識別する、でした。推論は、用意した判断の仕組みを実際の入力に使うことです。例えば、機器の近くにある端末で、カメラの画像に何が写っているかを判定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、行動に対する報酬を手掛かりにする強化学習です。",
+      "say": "アは、試行錯誤し、よい行動に報酬を与えて学ぶ、でした。これは強化学習です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、正解ラベルの付いたデータを使う教師あり学習です。",
+      "say": "ウは、答えの印を付けたデータを使って判断の仕組みを作る、でした。これは教師あり学習です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、正解ラベルの付いていないデータを使う教師なし学習です。",
+      "say": "エは、答えの印が付いていないデータから特徴を学ぶ、でした。これは教師なし学習です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学習はモデルを作る処理、推論は学習済みモデルを使う処理です。",
+      "say": "クラウドで判断の仕組みを学び、端末でその仕組みを使って判定するのが、設問の分担です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,6 +247,29 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "クラウドとエッジの役割",
+      "rows": [
+        [
+          "クラウド",
+          "データを使ってモデルを学習"
+        ],
+        [
+          "エッジデバイス",
+          "学習済みモデルで入力データを判定"
+        ]
+      ],
+      "caption": "設問の端末側で行うのは推論"
     }
   ]
 }

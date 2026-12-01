@@ -163,7 +163,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。300百万円です。",
+      "say": "正解はイ。当期の営業利益は300百万円です。",
       "transform_codes": [
         "format",
         "label",
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "営業利益は、売上高から売上原価と販売費及び一般管理費を引きます。1500から1000と200を引くと、300百万円です。営業外収益40と営業外費用30は、経常利益の段階で使うため含めません。",
+      "say": "条件は、売上高1500、売上原価1000、販売費と一般管理費が200。金額の単位は百万円です。まず、売上から商品などを作る費用の1000を引き、500が残ります。ここから、販売や会社の運営にかかった200を引くと、イの300になります。",
       "transform_codes": [
         "format",
         "label",
@@ -187,7 +187,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "310百万円は、営業利益300に営業外収益40を加え、営業外費用30を引いた経常利益です。利益の段階を区別します。",
+      "say": "ウの310は、営業利益300に、営業外の収益40を足し、費用30を引いた値です。これは経常利益です。",
       "transform_codes": [
         "format",
         "label",
@@ -199,7 +199,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "500百万円は、売上高から売上原価だけを引いた売上総利益です。営業利益では、さらに販売費及び一般管理費を引きます。",
+      "say": "エの500は、売上から売上原価だけを引いた値でした。営業利益にするには、残りの販売費と一般管理費をさらに引きます。",
       "transform_codes": [
         "format",
         "label",
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "営業利益では、営業外の収益と費用を加減しません。",
+      "say": "営業利益には本業の売上と費用を使い、営業外の収益や費用は次の段階で加減します。",
       "transform_codes": [
         "format",
         "label",
@@ -281,5 +281,40 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "売上から営業利益を求める",
+      "rows": [
+        [
+          "売上総利益",
+          "1,500 − 1,000 ＝ 500百万円"
+        ],
+        [
+          "営業利益",
+          "500 − 200 ＝ 300百万円"
+        ],
+        [
+          "経常利益",
+          "参考：300 ＋ 40 − 30 ＝ 310百万円"
+        ]
+      ],
+      "caption": "営業外収益・費用は営業利益に含めない",
+      "pinned_numbers": [
+        "売上高 1,500百万円",
+        "原価 1,000百万円・販売費と一般管理費 200百万円",
+        "営業外の収益 40百万円・費用 30百万円"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/2025-spring-am2/q21-figure.png"
+  ]
 }

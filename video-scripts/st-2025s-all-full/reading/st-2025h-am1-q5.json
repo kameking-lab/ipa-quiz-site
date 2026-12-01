@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。稼働率が等しければ、修復時間を故障間隔で割った比も等しいという関係です。",
+      "say": "正解はイ。稼働率が同じなら、平均修復時間と平均故障間隔の比も同じです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "稼働率は、平均故障間隔を、平均故障間隔と平均修復時間の和で割った値です。これは、1を、1と修復時間対故障間隔の比との和で割った形になります。稼働率が等しければ、この比が等しくなります。",
+      "say": "イは、同じ稼働率なら、修復時間を故障間隔で割った値が同じ、でした。稼働率は、平均して動ける時間を、動ける時間と修復時間の合計で割った値です。上下を平均故障間隔で割ると、分子は1、分母は1に時間の比を足した値です。同じ稼働率なら、その比も同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、二つの時間が個別に等しいとしています。しかし、故障間隔と修復時間が両方2倍になっても稼働率は同じなので、個別の値は決まりません。",
+      "say": "アは、平均故障間隔も平均修復時間も等しい、でした。両方の時間を2倍にしても、動ける割合は同じなので、時間そのものは決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのように個別の時間の大小は決まりません。稼働率を大きくするには、修復時間を故障間隔で割った比を小さくします。",
+      "say": "ウは、稼働率が高い方が故障間隔も修復時間も長い、でした。故障間隔や修復時間それぞれの長さは、稼働率だけでは決まりません。エは、稼働率が高い方が修復時間の比も大きい、でした。式では比が小さい方が、稼働率は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "稼働率から比較できるのは、修復時間と故障間隔の比です。",
+      "say": "稼働率から分かるのは、平均故障間隔に対して、平均修復時間がどれだけあるかという割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,8 +217,8 @@
       "verdict": "incorrect",
       "judgement_span": "αA > αBならば, MTTRA / MTBFA > MTTRB / MTBFBである。",
       "error_span": "αA > αBならば, MTTRA / MTBFA > MTTRB / MTBFBである。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -296,6 +296,37 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "稼働率を修復時間の比で表す",
+      "rows": [
+        [
+          "稼働率",
+          "MTBF ÷ (MTBF ＋ MTTR)"
+        ],
+        [
+          "分子・分母をMTBFで割る",
+          "1 ÷ (1 ＋ MTTR ÷ MTBF)"
+        ],
+        [
+          "稼働率が同じ",
+          "MTTR ÷ MTBFが同じ"
+        ]
+      ],
+      "caption": "比が小さいほど稼働率は大きい",
+      "pinned_numbers": [
+        "MTBF 平均故障間隔",
+        "MTTR 平均修復時間"
+      ],
+      "progressive": true
     }
   ]
 }

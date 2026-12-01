@@ -140,7 +140,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。設計と製造が受託者、販売が委託者です。",
+      "say": "正解はエ。依頼を受ける側が設計と製造を行い、依頼する側が販売します。",
       "transform_codes": [
         "format",
         "label",
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "オーディーエムでは、受託者が製品の設計と製造を行い、委託者が販売を担います。設計と製造の両方を受託者が担うエが適切です。",
+      "say": "エは、設計と製造が受託者で、販売が委託者、でした。委託者は仕事を頼む側、受託者は引き受ける側です。オーディーエムでは、引き受けた会社が、製造に加えて、どんな製品を作るかという設計も行います。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのように委託者が設計し、受託者が製造する分担は、オーイーエムで見られる形です。ただしイでは販売まで受託者としている点にも注意が必要です。",
+      "say": "イは、頼む側が設計し、受けた側が製造、でした。この設計と製造の分担はオーイーエムで見られます。ただし、イは販売も受託者とするため、設問の組合せに当たりません。",
       "transform_codes": [
         "format",
         "label",
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーディーエムでは、受託者の担当は設計と製造、委託者の担当は販売です。",
+      "say": "オーディーエムでは、作ることに加えて、設計も委託先が担うと覚えます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,5 +257,33 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "ODMで誰が何を行うか",
+      "rows": [
+        [
+          "設計",
+          "受託者"
+        ],
+        [
+          "製造",
+          "受託者"
+        ],
+        [
+          "販売",
+          "委託者"
+        ]
+      ],
+      "caption": "製造と設計の両方を委託する"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/2025-spring-am2/q5-figure.png"
+  ]
 }

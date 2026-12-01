@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。必需品と贅沢品を比較した場合、一般に必需品の方が価格弾力性は小さいです。",
+      "say": "正解はエ。必需品は、一般に贅沢品より価格弾力性が小さくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "価格弾力性は、価格の変化に対して需要量がどれだけ変わるかを表します。必需品は値上がりしても購入を減らしにくいので、一般に贅沢品より価格弾力性が小さくなります。",
+      "say": "エは、必需品の方が値段に反応しにくい、でした。価格弾力性は、値段が変わったとき、買う量がどれだけ変わるかを示します。生活に必要なものは値上がりしても減らしにくいため、弾力性は小さくなりやすいです。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "代替品が多いと、値上げで他社製品へ移りやすいため、価格弾力性は大きくなりやすいと考えます。",
+      "say": "アは、代わりになる商品が多いと弾力性が小さい、でした。代わりがあれば、買う人は値上げした商品から移りやすく、量が変わりやすくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "価格弾力性が1なら、価格の変化率に対して需要量の変化率の大きさが等しくなります。需要量が変わらないという意味ではありません。",
+      "say": "ウは、弾力性が1なら値下げしても量は同じ、でした。1なら、価格と買う量の変化率の大きさが等しくなります。イのように弾力性が大きい商品は、価格が変わると量も大きく変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "価格が変わっても需要量が変わりにくいほど、価格弾力性は小さくなります。",
+      "say": "価格弾力性は、値段を変えたとき、買う人が量をどれだけ変えやすいかを表します。",
       "transform_codes": [
         "format",
         "label",
@@ -188,8 +188,8 @@
       "verdict": "incorrect",
       "judgement_span": "価格弾力性が大きい商品の場合,値上げをしても需要量に大きな変化は見られない。",
       "error_span": "価格弾力性が大きい商品の場合,値上げをしても需要量に大きな変化は見られない。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
@@ -223,5 +223,31 @@
     "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_qs.pdf",
     "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_st_am2_ans.pdf",
     "attribution": "出典：IPA 令和7年度春期 ITストラテジスト試験。解説は過去問AIが作成。"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "価格変化への需要の反応",
+      "rows": [
+        [
+          "必需品",
+          "値上がりしても買う量を減らしにくい"
+        ],
+        [
+          "代わりが多い商品",
+          "他の商品に移りやすい"
+        ],
+        [
+          "弾力性1",
+          "価格と需要量の変化率の大きさが同じ"
+        ]
+      ],
+      "caption": "価格弾力性が大きいほど量が変わりやすい"
+    }
+  ]
 }

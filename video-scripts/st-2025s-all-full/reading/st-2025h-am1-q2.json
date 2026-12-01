@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。訓練データに加工を施し、訓練データの量を増やす方法です。",
+      "say": "正解はイ。元のデータを加工して、訓練に使うデータを増やします。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "過学習は、訓練データに合わせすぎて、未知のデータへの予測がうまくできなくなる状態です。元のデータを加工して訓練例を増やすと、多様なデータを学べるため、過学習の解消に役立ちます。",
+      "say": "イは、元のデータを加工して訓練の例を増やす、でした。過学習は、練習した例に合わせ過ぎて、初めて見る例にうまく対応できなくなることです。例えば写真に写る物の種類を保ったまま、明るさを少し変えた例も学ぶと、明るさだけで判断する傾向を抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのように訓練データをそのままテストに使うと、未知のデータへの性能を測れません。訓練用と評価用のデータを分けることが大切です。",
+      "say": "アは、訓練したデータをテストにも使う、でした。練習問題と同じ問題で試験をすると、初めての問題が解けるかを確かめられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのようにモデルを複雑にすると、訓練データへの合わせすぎを強める場合があります。",
+      "say": "ウは、仕組みをもっと複雑にする、でした。複雑にすると、練習した例だけにさらに合わせられる場合があります。エの汎化性能は、初めての例にも対応する力です。下げるのではなく高めたい力です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "過学習への対策では、未知のデータにも対応できる汎化性能を高めます。",
+      "say": "過学習への対策では、学ぶ例に変化を持たせ、初めてのデータにも対応できる力を高めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,8 +217,8 @@
       "verdict": "incorrect",
       "judgement_span": "より多くの未知のデータに対して予測できるように、汎化性能を下げる。",
       "error_span": "より多くの未知のデータに対して予測できるように、汎化性能を下げる。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -236,6 +236,28 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "訓練と評価で使うデータ",
+      "rows": [
+        [
+          "訓練",
+          "元の例を加工し、学ぶ例に変化を持たせる"
+        ],
+        [
+          "評価",
+          "訓練に使っていない例で確かめる"
+        ]
+      ],
+      "caption": "練習した例だけで正解できる状態を避ける"
     }
   ]
 }

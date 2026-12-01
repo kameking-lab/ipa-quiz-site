@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。外部から調達した要員をクリティカルパス上の作業に投入する方法です。",
+      "say": "正解はエ。外部の要員を、プロジェクト全体の期間を決める作業に追加します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "クラッシングは、要員などの資源を追加して作業期間を短くする方法です。全体の期間を決めるクリティカルパス上の作業へ外部要員を投入するエが該当します。",
+      "say": "エは、外の人を集め、クリティカルパス上の作業に入れる、でした。クリティカルパスは、その作業が遅れると、全体の終了も遅れる一連の作業です。そこに人手などを足して、作業期間を縮めるのがクラッシングです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのように先行作業の完了を待たず、後続作業を重ねる方法は、ファストトラッキングです。資源を追加する方法とは区別します。",
+      "say": "ウは、先の作業がまだ終わらないうちに、後の作業を始める、でした。順に行う仕事を重ねる、ファストトラッキングです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、並行して実施できるように作業の分割を見直す方法で、追加資源を投入するクラッシングとは異なります。",
+      "say": "イは、同時にできる作業を分けて、並行して進める、でした。進める順番を工夫して時間を縮めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、作業の順序や依存関係の見直しで期間短縮を図る方法です。",
+      "say": "アは、作業の前後関係を組み直す、でした。どの順で進めればよいかを調整する方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クラッシングでは、クリティカルパス上の作業に資源を追加します。",
+      "say": "クラッシングは、全体の期間を決める作業に、人手などの資源を追加して期間を縮めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業の前後関係を組み直し、実施する順番を変える。",
       "error_span": "作業の前後関係を組み直し、実施する順番を変える。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。",
       "error_span": "作業を分析し、同時に実施できる部分を複数の作業に分割し、並行して実施する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -240,6 +240,29 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "作業期間の縮め方",
+      "rows": [
+        [
+          "クラッシング",
+          "期間を決める作業に人手などを追加"
+        ],
+        [
+          "ファストトラッキング",
+          "順番にする作業を重ねて実施"
+        ]
+      ],
+      "caption": "追加するのか、同時に進めるのかを見分ける"
     }
   ]
 }
