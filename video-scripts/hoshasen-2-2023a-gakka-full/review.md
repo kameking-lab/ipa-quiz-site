@@ -1,6 +1,6 @@
 # hoshasen-2-2023a-gakka-full 台本の点検
 
-台本 1 問。保留 125 問。問題データ 126 問の順で照合。
+台本 3 問。保留 123 問。問題データ 126 問の順で照合。
 
 | R5 の観点 | 確認した項目 |
 |---|---|
@@ -10,6 +10,8 @@
 | 画面依存 | 図の発話に案内と概要を置き、画像の参照を確認しました。 |
 | 公式正答 | 公表正答からラベルを照合し、正解の発話と解説の判定に反映しました。 |
 
-解説用スライド指定は 1 問です。 保留理由は manifest の `held` に問ごとに記録しました。
+解説用スライド指定は 3 問です。
+
+保留理由は manifest の `held` に問ごとに記録しました。
 
 [公式問題 1](https://www.nustec.or.jp/syunin/pdf/R05_2_hourei.pdf) [公式問題 2](https://www.nustec.or.jp/syunin/pdf/R05_2_butsurikagakuseibutsu.pdf) [公式問題 3](https://www.nustec.or.jp/syunin/pdf/R05_2_jitsumu.pdf) [公式正答 1](https://www.nustec.or.jp/syunin/pdf/R05_2seitou.pdf)
