@@ -1,0 +1,239 @@
+{
+  "question_id": "kikenbutsu-kou-2026-published-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_kou.pdf#page=22",
+    "answer_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_kou.pdf#page=24"
+  },
+  "original": {
+    "prompt": "分子式がHNO₃で示される危険物の性状等について、次のうち誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "酸化力は、極めて強い。"
+      },
+      {
+        "label_official": "2",
+        "text": "有機物に接触すると、有機物を発火させるおそれがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "湿気を含む空気中で発煙する。"
+      },
+      {
+        "label_official": "4",
+        "text": "皮膚に触れた場合、薬傷を起こす。"
+      },
+      {
+        "label_official": "5",
+        "text": "光や熱では分解されないので、透明のびんで保存する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "危険物の分子式と性状について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問43。危険物の分子式と性状。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子式がエイチ、エヌ、オー、添字3、で示される危険物の性状等について、次のうち誤っているものはどれか。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。酸化力は、極めて強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。有機物に接触すると、有機物を発火させるおそれがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。湿気を含む空気中で発煙する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。皮膚に触れた場合、薬傷を起こす。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。光や熱では分解されないので、透明のびんで保存する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "危険物の分子式と性状について、誤っているものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。光や熱では分解されないので、透明のびんで保存する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "硝酸は光や熱で分解します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。エイチ、エヌ、オー3は硝酸で強い酸化力を持つため、この説明は適切です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。有機物と接触し発火させるおそれがあるため、混触を避けるという性質に合う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。湿気を含む空気中で発煙するという説明は、原問の硝酸の性状に合う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。皮膚に接触すると薬傷を起こす腐食性があり、この説明は適切です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "分解しないので透明びんで保存するという説明が誤り。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "酸化力は、極めて強い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "有機物に接触すると、有機物を発火させるおそれがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "湿気を含む空気中で発煙する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "皮膚に触れた場合、薬傷を起こす。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "光や熱では分解されないので、透明のびんで保存する。",
+      "error_span": "光や熱では分解されないので、透明のびんで保存する。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₃",
+      "meaning": "式・化学式の記号",
+      "reading": "、添字3、"
+    },
+    {
+      "literal": "HNO",
+      "meaning": "英字・変数",
+      "reading": "エイチ、エヌ、オー"
+    }
+  ]
+}

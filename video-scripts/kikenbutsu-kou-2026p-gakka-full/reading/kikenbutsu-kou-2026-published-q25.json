@@ -1,0 +1,271 @@
+{
+  "question_id": "kikenbutsu-kou-2026-published-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_kou.pdf#page=13",
+    "answer_url": "https://www.shoubo-shiken.or.jp/content/kikenbutsu_kou.pdf#page=24"
+  },
+  "original": {
+    "prompt": "温度一定の条件下で、容積30Lの容器に6気圧の酸素10Lと1気圧の窒素60Lを入れたときの混合気体の全圧として、次のうち正しいものはどれか。\nただし、酸素と窒素は互いに反応しないものとし、いずれも理想気体として挙動するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2気圧"
+      },
+      {
+        "label_official": "2",
+        "text": "4気圧"
+      },
+      {
+        "label_official": "3",
+        "text": "6気圧"
+      },
+      {
+        "label_official": "4",
+        "text": "8気圧"
+      },
+      {
+        "label_official": "5",
+        "text": "10気圧"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "混合気体の全圧について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問25。混合気体の全圧。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温度一定の条件下で、容積30リットルの容器に6気圧の酸素10リットルと1気圧の窒素60リットルを入れたときの混合気体の全圧として、次のうち正しいものはどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、酸素と窒素は互いに反応しないものとし、いずれも理想気体として挙動するものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2気圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4気圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6気圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8気圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10気圧。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合気体の全圧について、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4気圧です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "酸素と窒素の分圧はそれぞれ2気圧。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。酸素だけの分圧は6かける10割る30イコール2気圧だが、窒素の分圧を加えていない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。容器へ入れる前の酸素の圧力をそのまま全圧とはできない。30リットルへの膨張と窒素を考慮します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。酸素は膨張して分圧が下がる。元の圧力等を単純に足した8気圧にはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。両気体の物質量に相当する圧力かける体積を足して30リットルで割るので、10気圧にはならない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "全圧は括弧、6かける10プラス1かける60、括弧閉じ割る30イコール4気圧です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2気圧",
+      "error_span": "2気圧",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4気圧",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6気圧",
+      "error_span": "6気圧",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8気圧",
+      "error_span": "8気圧",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "10気圧",
+      "error_span": "10気圧",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "物理量の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・化学式の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・化学式の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・化学式の記号",
+      "reading": "プラス"
+    }
+  ]
+}
