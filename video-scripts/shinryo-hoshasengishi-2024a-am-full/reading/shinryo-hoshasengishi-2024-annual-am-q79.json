@@ -1,0 +1,398 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06a_01.pdf#page=35",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "水の吸収線量をBragg-Gray〈ブラッグ・グレイ〉の空洞理論で求める式はどれか。",
+    "conditions": [
+      "ただし、水中に設置された空洞空気に生じた電荷量をQ、空洞空気の質量をm、空洞空気の吸収線量をDair、水の質量衝突阻止能を（Scol/ρ）w、空気の質量衝突阻止能を（Scol/ρ）air とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(Q/m) × (Scol/ρ)air / (Scol/ρ)w"
+      },
+      {
+        "label_official": "2",
+        "text": "(m/Q) × (Scol/ρ)w / (Scol/ρ)air"
+      },
+      {
+        "label_official": "3",
+        "text": "Dair × (Scol/ρ)air / (Scol/ρ)w"
+      },
+      {
+        "label_official": "4",
+        "text": "Dair × (Scol/ρ)w / (Scol/ρ)air"
+      },
+      {
+        "label_official": "5",
+        "text": "(Q/m) × Dair × (Scol/ρ)air / (Scol/ρ)w"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "水の吸収線量をBragg-Gray〈ブラッグ・グレイ〉の空洞理論で求める式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q79.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。空洞理論と吸収線量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水の吸収線量をブラッグ・グレイの空洞理論で求める式はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、水中に置いた空洞の空気に生じた電荷量をキュー、空洞空気の質量をエム、空洞空気の吸収線量をディー、添え字はエアとします。水の質量衝突阻止能を、エス、添え字コルをローで割ったもの、全体の添え字がダブリューとし、空気の質量衝突阻止能を、同じ比で全体の添え字がエアとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "候補の式には、空気の吸収線量、電荷と質量の比、水と空気の阻止能の比が現れます。どちらを分子に置くかも順に読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。キュー割るエムに、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q79.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エム割るキューに、水の質量衝突阻止能を空気の質量衝突阻止能で割った比をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q79.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空洞空気の吸収線量に、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q79.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空洞空気の吸収線量に、水の質量衝突阻止能を空気の質量衝突阻止能で割った比をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q79.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。キュー割るエムに、空洞空気の吸収線量と、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q79.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水の吸収線量をブラッグ・グレイの空洞理論で求める式はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q79.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空洞空気の吸収線量に、水の質量衝突阻止能を空気の質量衝突阻止能で割った比をかけるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q79.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「空洞空気の吸収線量に、水の質量衝突阻止能を空気の質量衝突阻止能で割った比をかける」という内容でした。吸収線量は、物質の質量あたりに吸収されたエネルギーです。まず空洞の空気で求めた吸収線量を使います。阻止能は、粒子が物質の中でエネルギーを失う強さの目安です。空気から水へ換算するので、阻止能の比は分子に水、分母に空気を置きます。その比を空気の吸収線量にかけます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q79.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「キュー割るエムに、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける」という内容でした。キュー割るエムは吸収線量そのものではなく、阻止能比も求める方向と逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q79.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エム割るキューに、水の質量衝突阻止能を空気の質量衝突阻止能で割った比をかける」という内容でした。エム割るキューを掛ける形では、水の吸収線量への換算式にならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q79.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「空洞空気の吸収線量に、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける」という内容でした。阻止能の比が空気割る水となっており、換算方向が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q79.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「キュー割るエムに、空洞空気の吸収線量と、空気の質量衝突阻止能を水の質量衝突阻止能で割った比をかける」という内容でした。ディー 添え字エアにさらにキュー割るエムを掛ける必要はなく、阻止能比も逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q79.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "既知の空気の線量に、求めたい水と空気の阻止能の比をかけます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(Q/m) × (Scol/ρ)air / (Scol/ρ)w",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q79.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(m/Q) × (Scol/ρ)w / (Scol/ρ)air",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q79.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Dair × (Scol/ρ)air / (Scol/ρ)w",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q79.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Dair × (Scol/ρ)w / (Scol/ρ)air",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q79.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(Q/m) × Dair × (Scol/ρ)air / (Scol/ρ)w",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q79.17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q79.13",
+        "q79.18"
+      ],
+      "kind": "calc",
+      "title": "空洞理論と吸収線量",
+      "rows": [
+        [
+          "換算比",
+          "水の質量衝突阻止能 ÷ 空気の質量衝突阻止能"
+        ],
+        [
+          "水の吸収線量",
+          "空気の吸収線量 × 換算比"
+        ]
+      ],
+      "pinned_numbers": [
+        "Dair 空気の吸収線量",
+        "水と空気の質量衝突阻止能"
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "image_urls": [
+        "/images/exams/shinryo-hoshasengishi/2024-am-completion/q79-original.webp"
+      ],
+      "gist_note": "候補の式には、空気の吸収線量、電荷と質量の比、水と空気の阻止能の比が現れます。どちらを分子に置くかも順に読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/exams/shinryo-hoshasengishi/2024-am-completion/q79-original.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "Dair",
+      "meaning": "ディー 添え字エア",
+      "reading": "ディー 添え字エア"
+    },
+    {
+      "literal": "Q",
+      "meaning": "キュー",
+      "reading": "キュー"
+    },
+    {
+      "literal": "m",
+      "meaning": "エム",
+      "reading": "エム"
+    },
+    {
+      "literal": "w",
+      "meaning": "ダブリュー",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "ロー",
+      "reading": "ロー"
+    },
+    {
+      "literal": "Scol",
+      "meaning": "エスシーオーエル",
+      "reading": "エスシーオーエル"
+    },
+    {
+      "literal": "air",
+      "meaning": "エーアイアール",
+      "reading": "エーアイアール"
+    },
+    {
+      "literal": "Q/m",
+      "meaning": "Q割るm",
+      "reading": "Q割るm"
+    },
+    {
+      "literal": "m/Q",
+      "meaning": "m割るQ",
+      "reading": "m割るQ"
+    }
+  ]
+}

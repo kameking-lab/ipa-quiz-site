@@ -1,0 +1,338 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-am-q86",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06a_01.pdf#page=39",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "X 線撮影で画像コントラストを向上させるのはどれか。",
+    "conditions": [
+      "ただし、他の条件は一定とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "mAs 値を上げる。"
+      },
+      {
+        "label_official": "2",
+        "text": "管電圧を低くする。"
+      },
+      {
+        "label_official": "3",
+        "text": "照射野を広くする。"
+      },
+      {
+        "label_official": "4",
+        "text": "検出器を被写体に近づける。"
+      },
+      {
+        "label_official": "5",
+        "text": "高格子比グリッドから低格子比グリッドに変更する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "X線撮影で画像コントラストを向上させるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q86.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。エックス線撮影。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス 線撮影で画像コントラストを向上させるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、他の条件は一定とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ミリアンペア秒 値を上げる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。管電圧を低くする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。照射野を広くする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。検出器を被写体に近づける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。高格子比グリッドから低格子比グリッドに変更する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q86.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス線撮影で画像コントラストを向上させるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q86.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。管電圧を低くするという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q86.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「管電圧を低くする」という内容でした。コントラストは、画像に写る部分どうしの明るさの差です。管電圧を低くすることが正答です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q86.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ミリアンペア秒 値を上げる」という内容でした。ミリアンペア秒を上げるのは主にエックス線量を増やす操作であり、本問のコントラスト向上の正答ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q86.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「照射野を広くする」という内容でした。照射野を広げると散乱線の影響が増え、コントラスト向上にはつながらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q86.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「検出器を被写体に近づける」という内容でした。検出器を被写体に近づける操作は、本問のコントラスト向上の正答ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q86.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「高格子比グリッドから低格子比グリッドに変更する」という内容でした。低格子比グリッドへの変更は散乱線除去を弱めるため、正答ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q86.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "他の条件が一定なら、管電圧を下げると被写体内の吸収差による画像コントラストが高くなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "mAs 値を上げる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "管電圧を低くする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "照射野を広くする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "検出器を被写体に近づける",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "高格子比グリッドから低格子比グリッドに変更する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q86.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q86.11",
+        "q86.12",
+        "q86.13",
+        "q86.14"
+      ],
+      "kind": "term_list",
+      "title": "X線撮影",
+      "rows": [
+        [
+          "管電圧を低くする",
+          "管電圧を低くすることが正答です"
+        ],
+        [
+          "mAs 値を上げる",
+          "mAsを上げるのは主にX線量を増やす操作であり、本問のコントラスト向上の正答ではありません"
+        ],
+        [
+          "照射野を広くする",
+          "照射野を広げると散乱線の影響が増え、コントラスト向上にはつながらない"
+        ],
+        [
+          "検出器を被写体に近づける",
+          "検出器を被写体に近づける操作は、本問のコントラスト向上の正答ではありません"
+        ]
+      ],
+      "active": {
+        "q86.11": 0,
+        "q86.12": 1,
+        "q86.13": 2,
+        "q86.14": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "mAs",
+      "meaning": "ミリアンペア秒",
+      "reading": "ミリアンペア秒"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-am-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06a_01.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "フーリエ変換は、式 F(u)＝∫[−∞,∞] f(x)e^(−i2πux) dx で表される。\nこの式の核関数である e^(−i2πux) はEuler〈オイラー〉の公式を用いるとどのように書けるか。",
+    "conditions": [
+      "ただし、u：空間周波数、x：位置、f(x)：空間関数、F(u)：f(x)のフーリエ変換、i：虚数単位とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "cos（2πux）＋sin（2πux）"
+      },
+      {
+        "label_official": "2",
+        "text": "cos（2πux）－sin（2πux）"
+      },
+      {
+        "label_official": "3",
+        "text": "cos（2πux）＋isin（2πux）"
+      },
+      {
+        "label_official": "4",
+        "text": "cos（2πux）－isin（2πux）"
+      },
+      {
+        "label_official": "5",
+        "text": "cos（－2πux）－isin（－2πux）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "フーリエ変換の核関数について、当てはまるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。フーリエ変換の核関数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フーリエ変換は、エフ、引数はユー、イコール、マイナス無限大から無限大までの積分です。積分するのは、エフ、引数はエックス、かける、イーの指数がマイナスアイかける2パイかけるユーかけるエックスの式です。エックスについて積分します。この式の核関数である同じイーの累乗は、オイラーの公式を用いるとどのように書けるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、ユーを空間周波数、エックスを位置、小文字エフの引数エックスを空間関数、大文字エフの引数ユーを、空間関数のフーリエ変換、アイを虚数単位とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "原本には無限区間の積分式と、サイン、コサインを使った5つの候補があります。虚数単位がどの項に付くかも読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2パイかけるユーかけるエックスのコサイン、プラス、同じ角のサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2パイかけるユーかけるエックスのコサイン、マイナス、同じ角のサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2パイかけるユーかけるエックスのコサイン、プラス、虚数単位アイかける同じ角のサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2パイかけるユーかけるエックスのコサイン、マイナス、虚数単位アイかける同じ角のサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。マイナス2パイかけるユーかけるエックスのコサイン、マイナス、虚数単位アイかける同じ負の角のサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フーリエ変換の核関数について、当てはまるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2パイかけるユーかけるエックスのコサイン、マイナス、虚数単位アイかける同じ角のサインです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2パイかけるユーかけるエックスのコサイン、マイナス、虚数単位アイかける同じ角のサイン」という内容でした。フーリエ変換は、信号などをさまざまな周期の波に分けて表す方法です。オイラーの公式は、イーの、アイかける角度、乗を、余弦と、アイをかけた正弦の和で表します。今回はその角度がマイナス2パイかけるユーかけるエックスです。余弦は角度の符号を変えても同じです。正弦は符号が反対になります。そのため、虚数単位の付く項は引き算になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2パイかけるユーかけるエックスのコサイン、プラス、同じ角のサイン」という内容でした。正弦項に虚数単位アイがなく、複素指数関数の式にならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2パイかけるユーかけるエックスのコサイン、マイナス、同じ角のサイン」という内容でした。符号だけでなく正弦項に虚数単位アイが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「2パイかけるユーかけるエックスのコサイン、プラス、虚数単位アイかける同じ角のサイン」という内容でした。指数の符号が正の場合の形であり、本問の負の指数とは符号が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「マイナス2パイかけるユーかけるエックスのコサイン、マイナス、虚数単位アイかける同じ負の角のサイン」という内容でした。サイン、かっこ、マイナスシータ、かっこ閉じイコールマイナスサインシータなので、この式は正弦項が正となり本問と一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q48.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負の角度を代入すると、コサインはそのままで、サインの符号が反対になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "cos（2πux）＋sin（2πux）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q48.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "cos（2πux）－sin（2πux）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q48.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "cos（2πux）＋isin（2πux）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q48.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "cos（2πux）－isin（2πux）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "cos（－2πux）－isin（－2πux）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.13",
+        "q48.14",
+        "q48.15",
+        "q48.16"
+      ],
+      "kind": "term_list",
+      "title": "フーリエ変換の核関数",
+      "rows": [
+        [
+          "cos（2πux）－isin（2πux）",
+          "オイラーの公式は、イーの、アイかける角度、乗を、余弦と、アイをかけた正弦の和で表します"
+        ],
+        [
+          "cos（2πux）＋sin（2πux）",
+          "正弦項に虚数単位iがなく、複素指数関数の式にならない"
+        ],
+        [
+          "cos（2πux）－sin（2πux）",
+          "符号だけでなく正弦項に虚数単位iが必要です"
+        ],
+        [
+          "cos（2πux）＋isin（2πux）",
+          "指数の符号が正の場合の形であり、本問の負の指数とは符号が異なる"
+        ]
+      ],
+      "active": {
+        "q48.13": 0,
+        "q48.14": 1,
+        "q48.15": 2,
+        "q48.16": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "image_urls": [
+        "/images/exams/shinryo-hoshasengishi/2024-am-completion/q48-original.webp"
+      ],
+      "gist_note": "原本には無限区間の積分式と、サイン、コサインを使った5つの候補があります。虚数単位がどの項に付くかも読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/exams/shinryo-hoshasengishi/2024-am-completion/q48-original.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "f(x)",
+      "meaning": "f、引数はx、",
+      "reading": "f、引数はx、"
+    },
+    {
+      "literal": "F(u)",
+      "meaning": "F、引数はu、",
+      "reading": "F、引数はu、"
+    },
+    {
+      "literal": "u",
+      "meaning": "ユー",
+      "reading": "ユー"
+    },
+    {
+      "literal": "x",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "f",
+      "meaning": "エフ",
+      "reading": "エフ"
+    },
+    {
+      "literal": "F",
+      "meaning": "エフ",
+      "reading": "エフ"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "sin",
+      "meaning": "サイン",
+      "reading": "サイン"
+    },
+    {
+      "literal": "θ",
+      "meaning": "シータ",
+      "reading": "シータ"
+    }
+  ]
+}

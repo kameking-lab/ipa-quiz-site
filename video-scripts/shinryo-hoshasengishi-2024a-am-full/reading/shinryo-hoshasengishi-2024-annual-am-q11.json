@@ -1,0 +1,338 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-am-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "胸部CT の線量がDRL を超えていた。 検査条件見直しで適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管電流を上げる。"
+      },
+      {
+        "label_official": "2",
+        "text": "撮影範囲を拡大する。"
+      },
+      {
+        "label_official": "3",
+        "text": "自動露出機構の目標SD を上げる。"
+      },
+      {
+        "label_official": "4",
+        "text": "空間分解能の高い再構成関数に変更する。"
+      },
+      {
+        "label_official": "5",
+        "text": "再構成法を逐次近似法からFBP 法に変更する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "検査条件見直しで適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。胸部シーティーの撮影線量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胸部シーティー の線量がディーアールエル を超えていた。検査条件見直しで適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管電流を上げる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。撮影範囲を拡大する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自動露出機構の目標エスディー を上げる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空間分解能の高い再構成関数に変更する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。再構成法を逐次近似法からエフビーピー 法に変更する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "検査条件見直しで適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。自動露出機構の目標エスディー を上げるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「自動露出機構の目標エスディー を上げる」という内容でした。ディーアールエルは、撮影条件や線量が適切かを見直すときの目安です。目標エスディーを上げると許容ノイズが増え、自動露出機構による線量を下げる方向になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「管電流を上げる」という内容でした。管電流を上げると一般にエックス線量が増え、線量を下げる見直しにはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「撮影範囲を拡大する」という内容でした。撮影範囲を広げると照射する範囲が増え、検査全体の被ばく低減にはつながらない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「空間分解能の高い再構成関数に変更する」という内容でした。高い空間分解能を求める再構成関数はノイズも増やしやすく、単純な線量低減策とはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「再構成法を逐次近似法からエフビーピー 法に変更する」という内容でした。逐次近似法のノイズ低減効果を失う方向の変更であり、線量低減のための適切な変更ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "自動露出機構の目標エスディーは、許容する画像ノイズの指標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "管電流を上げる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "撮影範囲を拡大する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "自動露出機構の目標SD を上げる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "空間分解能の高い再構成関数に変更する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "再構成法を逐次近似法からFBP 法に変更する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.11",
+        "q11.12",
+        "q11.13"
+      ],
+      "kind": "term_list",
+      "title": "胸部CTの撮影線量",
+      "rows": [
+        [
+          "自動露出機構の目標SD を上げる",
+          "目標SDを上げると許容ノイズが増え、自動露出機構による線量を下げる方向になります"
+        ],
+        [
+          "管電流を上げる",
+          "管電流を上げると一般にX線量が増え、線量を下げる見直しにはならない"
+        ],
+        [
+          "撮影範囲を拡大する",
+          "撮影範囲を広げると照射する範囲が増え、検査全体の被ばく低減にはつながらない"
+        ],
+        [
+          "空間分解能の高い再構成関数に変更する",
+          "高い空間分解能を求める再構成関数はノイズも増やしやすく、単純な線量低減策とはならない"
+        ]
+      ],
+      "active": {
+        "q11.10": 0,
+        "q11.11": 1,
+        "q11.12": 2,
+        "q11.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "DRL",
+      "meaning": "ディーアールエル",
+      "reading": "ディーアールエル"
+    },
+    {
+      "literal": "SD",
+      "meaning": "エスディー",
+      "reading": "エスディー"
+    },
+    {
+      "literal": "FBP",
+      "meaning": "エフビーピー",
+      "reading": "エフビーピー"
+    },
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    }
+  ]
+}
