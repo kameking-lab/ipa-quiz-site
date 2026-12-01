@@ -1,0 +1,309 @@
+{
+  "question_id": "civil2-2025-october-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/10/20251027d_mondaia1.pdf#page=4",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2025/10/20251027d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図の単純梁に集中荷重Pが作用した場合の曲げモーメント図として，適当なものは次の図のうちどれか。ただし，梁の自重は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "左半分が一定の正，右半分が一定の負である矩形の図（原図(1)）"
+      },
+      {
+        "label_official": "2",
+        "text": "左端の正から右端の負へ一直線に減る図（原図(2)）"
+      },
+      {
+        "label_official": "3",
+        "text": "両端ゼロで中央が負の三角形の図（原図(3)：⊖，基線の上側に山）"
+      },
+      {
+        "label_official": "4",
+        "text": "両端ゼロで中央が正の三角形の図（原図(4)：⊕，基線の下側に山）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "問題の図の単純梁に集中荷重Pが作用した場合の曲げモーメント図として、適当なものはここで扱う図のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。単純梁の曲げモーメント。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figures[fig1]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図の単純梁に集中荷重Pが作用した場合の曲げモーメント図として、適当なものはここで扱う図のうちどれか。ただし、梁の自重は考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figures[fig1]",
+      "say": "全長エルの梁が両端で支えられ、どちらの端からもエルの2分の1の位置に下向きの力ピーがかかっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、左半分が一定の正、右半分が一定の負の長方形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、左端の正から右端の負へ直線で変わる形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、両端がゼロで中央が負の三角形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、両端がゼロで中央が正の三角形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の図の単純梁に集中荷重Pが作用した場合の曲げモーメント図として、適当なものはここで扱う図のうちどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。両端がゼロで中央が正の三角形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "梁は、支点に載せて上からの力を受ける部材です。曲げモーメントは、部材を曲げようとする力の効果です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、両端がゼロで中央が正の三角形という内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "両支点でゼロ、荷重点の中央で正の最大PLまたは4となる対称三角形の図です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、左半分が一定の正、右半分が一定の負の長方形という内容でした。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "適当でない。支点から中央まで曲げモーメントは一定ではなく直線的に増え、荷重点で突然正から負に跳ぶこともない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、左端の正から右端の負へ直線で変わる形という内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "適当でない。単純梁の両支点で曲げモーメントはゼロであり、左右端に正負の値がある直線図は合わない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、両端がゼロで中央が負の三角形という内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "適当でない。両端ゼロで中央が最大となる三角形の形は合うが、中央は負ではなく正の曲げモーメントです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-20",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "両支点でゼロ、中央で最大となる対称三角形で、符号が正、正、である原図、4、エ、が適当である、原図、4、は正の曲げモーメントを基線の下側イコール引張側に描いている。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "左半分が一定の正，右半分が一定の負である矩形の図（原図(1)）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左端の正から右端の負へ一直線に減る図（原図(2)）",
+      "error_span": "左端の正から右端の負へ一直線に減る図（原図(2)）",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "両端ゼロで中央が負の三角形の図（原図(3)：⊖，基線の上側に山）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18",
+        "reason-19"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "両端ゼロで中央が正の三角形の図（原図(4)：⊕，基線の下側に山）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "⊕",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "正"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "全長エルの梁が両端で支えられ、どちらの端からもエルの2分の1の位置に下向きの力ピーがかかっています",
+      "imageUrls": [
+        "/questions/civil2/2025-october/q03-official-figure.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/civil2/2025-october/q03-official-figure.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "steps",
+      "title": "単純梁の曲げモーメント",
+      "rows": [
+        [
+          "両端",
+          "曲げモーメント 0"
+        ],
+        [
+          "中央",
+          "正の最大値 PL/4"
+        ]
+      ],
+      "caption": "解答の着目点"
+    }
+  ]
+}
