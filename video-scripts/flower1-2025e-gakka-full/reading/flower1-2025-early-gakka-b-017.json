@@ -119,7 +119,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ、ニッパでボルトを締めるです。",
+      "say": "ニが正解です。ニッパでボルトを締める、という組合せが適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニッパは主に切断に使う。ボルトを締める工具ではありません。",
+      "say": "ニはニッパとボルトを締める作業でした。ニッパには切るための刃があり、針金などの切断に使います。ボルトを回して締めるための形ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ドライバーでネジを締める組合せは正しい。",
+      "say": "イはドライバーでネジを締める組合せでした。先端をネジの頭の溝に合わせて回します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。スパナでナットを締める組合せは正しい。",
+      "say": "ロはスパナでナットを締める組合せでした。ナットの外側を挟んで回します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ペンチはワイヤをつかんで締める操作に使える。",
+      "say": "ハはペンチでワイヤを締める組合せでした。ペンチはワイヤをつかんで曲げたり締めたりできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工具は、締め付けか切断かという作業に合わせて選びます。",
+      "say": "ニッパは切る、ドライバーとスパナは回す、ペンチはつかむ、と用途を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ドライバー／ネジを締める。",
-      "error_span": "ドライバー／ネジを締める。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スパナ／ナットを締める。",
-      "error_span": "スパナ／ナットを締める。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ペンチ／ワイヤを締める。",
-      "error_span": "ペンチ／ワイヤを締める。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -205,9 +205,46 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "ボルトを締める",
-      "error_span": "",
+      "error_span": "ボルトを締める",
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "工具と代表的な使い方",
+      "rows": [
+        [
+          "ニッパ",
+          "ワイヤなどを切る"
+        ],
+        [
+          "ドライバー",
+          "ネジの頭の溝を回す"
+        ],
+        [
+          "スパナ",
+          "ナットの外側をつかんで回す"
+        ],
+        [
+          "ペンチ",
+          "ワイヤをつかむ・締める"
+        ]
+      ],
+      "caption": "ニの「ボルトを締める」が適切でない",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }
