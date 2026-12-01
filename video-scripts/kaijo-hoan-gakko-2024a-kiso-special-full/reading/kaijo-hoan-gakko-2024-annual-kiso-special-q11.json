@@ -1,0 +1,303 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-kiso-special-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900035874.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/900035874.pdf#page=32"
+  },
+  "original": {
+    "prompt": "ある野球チームは、1日1試合ずつ、8日間連続で試合を行い、各試合ともA～Dの4人の投手のうち1人のみが出場した。次のことが分かっているとき、確実にいえるのはどれか。\nなお、例えば、中3日空けるとは、1日目に出場した場合、次に5日目に出場することをいう。\n○ BとCはそれぞれ中2日空けて2回だけ、Dは中3日空けて2回だけ出場した。\n○ BとCは、共に6日目及び7日目に出場しなかった。\n○ Cが出場した日は全て、Bが出場した日の前日であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aの1回目の出場は、Bが出場した日の翌日であった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aの2回目の出場は、Bが出場した日の翌日であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bの1回目の出場は、4日目であった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Cは、3日目に出場した。"
+      },
+      {
+        "label_official": "5",
+        "text": "Dは、1日目に出場した。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "Dの4人の投手について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。Dの4人の投手。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある野球チームは、1日1試合ずつ、8日間連続で試合を行い、各試合ともエーからディーの4人の投手のうち1人のみが出場した。次のことが分かっているとき、確実にいえるのはどれか。なお、例えば、中3日空けるとは、1日目に出場した場合、次に5日目に出場することをいう。まる ビーとシーはそれぞれ中2日空けて2回だけ、ディーは中3日空けて2回だけ出場した。まる ビーとシーは、共に6日目及び7日目に出場しなかった。まる シーが出場した日は全て、ビーが出場した日の前日であった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの1回目の出場は、ビーが出場した日の翌日であった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの2回目の出場は、ビーが出場した日の翌日であった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーの1回目の出場は、4日目であった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーは、3日目に出場した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーは、1日目に出場した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーの4人の投手について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、エーの1回目の出場は、ビーが出場した日の翌日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーの1回目の出場は、ビーが出場した日の翌日であった」という内容でした。シーの翌日がビーなので、6日目と7日目を避けて3日間隔を取れるのは、シーが1、4日目、ビーが2、5日目の場合です。ディーは3、7日目、エーは6、8日目となり、エーの初回はビーの翌日です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーの2回目の出場は、ビーが出場した日の翌日であった」という内容でした。エーの2回目は8日目だが、その前日の7日目はディーの2回目の出場です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーの1回目の出場は、4日目であった」という内容でした。ビーが4日目に初出場すると、3日後の7日目にも出場することになり、6、7日目を避ける条件に反する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーは、3日目に出場した」という内容でした。シーの出番はビーの2、5日目のそれぞれ前日、1、4日目です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ディーは、1日目に出場した」という内容でした。1日目に出場するのはシーであり、ディーは4日間隔を取って3日目と7日目に出場する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aの1回目の出場は、Bが出場した日の翌日であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aの2回目の出場は、Bが出場した日の翌日であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Bの1回目の出場は、4日目であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Cは、3日目に出場した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Dは、1日目に出場した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "Dの4人の投手",
+      "rows": [
+        [
+          "Aの1回目の出場は、Bが出場した日の翌日であった",
+          "Cの翌日がBなので"
+        ],
+        [
+          "Aの2回目の出場は、Bが出場した日の翌日であった",
+          "Aの2回目は8日目だが、その前日の7日目はDの2回目の出場である"
+        ],
+        [
+          "Bの1回目の出場は、4日目であった",
+          "Bが4日目に初出場すると"
+        ],
+        [
+          "Cは、3日目に出場した",
+          "Cの出番はBの2・5日目のそれぞれ前日、1・4日目である"
+        ]
+      ]
+    }
+  ]
+}

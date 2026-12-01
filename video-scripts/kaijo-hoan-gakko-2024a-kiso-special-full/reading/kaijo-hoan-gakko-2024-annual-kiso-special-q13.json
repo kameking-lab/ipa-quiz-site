@@ -1,0 +1,339 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-kiso-special-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900035874.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/900035874.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図のような白黒に塗り分けられたマス目に次の条件を満たすように駒を置く。このとき、駒が置かれているマス目の位置を二箇所とも正しく挙げているのは、次のうちではどれか。\n○ 各列（A～E）、各行（①～⑤）にそれぞれ三つずつ駒を置く。\n○ 駒は、白いマス目には置くことができるが、黒いマス目には置くことはできない。\n○ 駒は、縦又は横に連続して三つ置くことはできない。例えば、駒を置くマス目の位置が、A列①行・A列②行・A列③行のように縦に三つ連続したり、A列②行・B列②行・C列②行のように横に三つ連続する形で、駒を置くことはできない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A列②行、C列③行"
+      },
+      {
+        "label_official": "2",
+        "text": "A列③行、D列②行"
+      },
+      {
+        "label_official": "3",
+        "text": "C列③行、D列⑤行"
+      },
+      {
+        "label_official": "4",
+        "text": "C列④行、E列②行"
+      },
+      {
+        "label_official": "5",
+        "text": "D列③行、E列④行"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "白黒に塗り分けられたマス目に次の条件について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。白黒に塗り分けられたマス目に次の条件。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような白黒に塗り分けられたマス目に次の条件を満たすように駒を置く。このとき、駒が置かれているマス目の位置を二箇所とも正しく挙げているのは、次のうちではどれか。まる 各列、エーからイー、各行、番号1、から番号5、にそれぞれ三つずつ駒を置く。まる 駒は、白いマス目には置くことができるが、黒いマス目には置くことはできない。まる 駒は、縦又は横に連続して三つ置くことはできない。例えば、駒を置くマス目の位置が、エー列番号1、行、エー列番号2、行、エー列番号3、行のように縦に三つ連続したり、エー列番号2、行、ビー列番号2、行、シー列番号2、行のように横に三つ連続する形で、駒を置くことはできない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エーからイー列と番号1、から番号5、行のマス目と駒を置けない黒マス。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー列番号2、行、シー列番号3、行。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー列番号3、行、ディー列番号2、行。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー列番号3、行、ディー列番号5、行。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー列番号4、行、イー列番号2、行。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディー列番号3、行、イー列番号4、行。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "白黒に塗り分けられたマス目に次の条件について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、シー列番号4、行、イー列番号2、行です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シー列番号4、行、イー列番号2、行」という内容でした。番号1、行はエー、ディー、イー、ビー列は番号2、番号3、番号5、行に固定される。横と縦の三連続を除いていくと番号2、行はビー、シー、イー、番号3、行はエー、ビー、ディー、番号4、行はエー、シー、ディー、番号5、行はビー、シー、イーとなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー列番号2、行、シー列番号3、行」という内容でした。エー列は番号1、番号3、番号4、行に駒を置くので番号2、行にはない。シー列は番号2、番号4、番号5、行に駒を置くので番号3、行にもない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー列番号3、行、ディー列番号2、行」という内容でした。エー列番号3、行には駒を置くが、番号2、行はビー、シー、イー列に置くのでディー列番号2、行は空く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「シー列番号3、行、ディー列番号5、行」という内容でした。番号5、行のビーからディーまで続けて置くことはできず、各列の条件も満たすとビー、シー、イー列に置くことになる。シー列に置くのは番号2、番号4、番号5、行です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ディー列番号3、行、イー列番号4、行」という内容でした。ディー列番号3、行には駒を置くが、番号4、行にはエー、シー、ディー列に置くため、イー列番号4、行には置かない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "C列④行、E列②行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A列②行、C列③行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A列③行、D列②行",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C列③行、D列⑤行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "D列③行、E列④行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "白黒に塗り分けられたマス目に次の条件",
+      "rows": [
+        [
+          "C列④行、E列②行",
+          "①行はA・D・E、B列は②・③・⑤行に固定される"
+        ],
+        [
+          "A列②行、C列③行",
+          "A列は①・③・④行に駒を置くので②行にはない"
+        ],
+        [
+          "A列③行、D列②行",
+          "A列③行には駒を置くが、②行はB・C・E列に置くのでD列②行は空く"
+        ],
+        [
+          "C列③行、D列⑤行",
+          "⑤行のBからDまで続けて置くことはできず"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "A～E列と①～⑤行のマス目と駒を置けない黒マス",
+      "imageUrls": [
+        "/questions/kaijo-hoan-gakko/2024/kiso-special/q13.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2024/kiso-special/q13.webp"
+  ]
+}
