@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-hokkaido-2025-annual-gakka-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/1/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/4/2/_/%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6%20%E5%8C%97%E6%B5%B7%E9%81%93%E8%AA%BF%E7%90%86%E5%B8%AB%E8%A9%A6%E9%A8%93%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2025-08-28"
+  },
+  "original": {
+    "prompt": "健康日本21（第三次）の具体的な目標に関する語句および数値の組み合わせのうち、正しいものを1つ選びなさい。（目標） (数値)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "野菜の目標摂取量（20歳以上） ― 350g"
+      },
+      {
+        "label_official": "2",
+        "text": "BMI18.5以上25未満の者の割合 ― 80％"
+      },
+      {
+        "label_official": "3",
+        "text": "果物の目標摂取量（20歳以上） ― 100g"
+      },
+      {
+        "label_official": "4",
+        "text": "食塩の目標摂取量（20歳以上） ― 10g/日未満"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "健康日本21（第三次）の具体的な目標について、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。健康日本21、第三次、の具体的な目標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健康日本21、第三次、の具体的な目標に関する語句および数値の組み合わせのうち、正しいものを1つ選びなさい。目標、数値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。野菜の目標摂取量、20歳以上、組み合わせは、350グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーエムアイ18.5以上25未満の者の割合、組み合わせは、80パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。果物の目標摂取量、20歳以上、組み合わせは、100グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食塩の目標摂取量、20歳以上、組み合わせは、10グラム毎日未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健康日本21、第三次、の具体的な目標について、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。野菜の目標摂取量、20歳以上、組み合わせは、350グラム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、野菜の目標摂取量、20歳以上、組み合わせは、350グラム、という内容でした。成人の野菜摂取は、1日平均350グラムが健康日本21、第三次、の目標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーエムアイ18.5以上25未満の者の割合、組み合わせは、80パーセント、という内容でした。適正体重を維持する者の目標割合は80パーセントではなく、66パーセントです。高齢者では目安の下限も異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、果物の目標摂取量、20歳以上、組み合わせは、100グラム、という内容でした。果物の1日平均摂取量の目標は200グラムです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食塩の目標摂取量、20歳以上、組み合わせは、10グラム毎日未満、という内容でした。成人の食塩の平均摂取量の目標は、1日7グラムです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "成人の野菜摂取は、1日平均350グラムが健康日本21、第三次、の目標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "野菜の目標摂取量（20歳以上） ― 350g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "BMI18.5以上25未満の者の割合 ― 80％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "果物の目標摂取量（20歳以上） ― 100g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食塩の目標摂取量（20歳以上） ― 10g/日未満",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問6。健康日本21（第三次）の具体的な目標。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "健康日本21（第三次）の具体的な目標",
+      "rows": [
+        [
+          "1番",
+          "成人の野菜摂取は、1日平均350 gが健康日本21（第三次）の目標である"
+        ],
+        [
+          "2番",
+          "適正体重を維持する者の目標割合は80％ではなく、66％である"
+        ],
+        [
+          "3番",
+          "果物の1日平均摂取量の目標は200 gである"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "健康日本21（第三次）の具体的な目標"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビーエムアイ"
+    },
+    {
+      "literal": "g",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "グラム"
+    }
+  ]
+}
