@@ -13,3 +13,9 @@
 台本化した範囲の機械検査は **PASS**。[結果](check.json)
 
 最終確認で穴埋めの記述番号と空欄の記号を区別し、問47の題名と問い直しを再点検した。
+
+## rev31 の確認
+
+- 全60問を[給水工事技術振興財団の正答番号一覧](https://www.kyuukou.or.jp/shiken/file-r08/file-r08_seitou-num.pdf)と照合した。正解発表前の読み上げは統合時点と一致。問33～35では、負荷単位からの流量換算、グラフから読む損失水頭、枝の比較と全所要水頭を段階ごとに示した。[公式問題冊子](https://www.kyuukou.or.jp/shiken/file-r08/file-r08_gakka-01.pdf#page=31)
+- 耐圧、水撃、逆流防止は、器具ごとの試験条件や適用範囲を説明した。問43は埋設管に関する公式判定を維持し、実施工では水道事業者の防食条件も確認する旨を補った。[給水装置の構造及び材質の基準に関する省令](https://laws.e-gov.go.jp/law/409M50000100014)・[八戸圏域水道企業団の施工基準](https://www.water-supply.hachinohe.aomori.jp/jigyousha/kyuusui/docs/r7_kyusosekohouhou-kijun.pdf)
+- 問57では、給水装置工事主任技術者免状の交付後に求められる管工事の実務経験を1年以上とした。[国土交通省の資格要件](https://www.mlit.go.jp/totikensangyo/const/1_6_bt_000157.html)

@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。通水確認は、主たる給水用具から放流し、水道メーターを経由していること及び給水用具の吐水量、作動状態等について確認する、という選択肢です。",
+      "say": "正解は四番。通水確認は、主な器具だけで済ませず、取り付けた各給水用具で行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "通水は主たる用具だけで済ませず、各給水用具から放流してメーター経由と吐水作動状態を確認する。",
+      "say": "四番は、主たる給水用具からだけ水を出し、メーターを通ったかや水量を確かめる説明でした。主な蛇口で水が出ても、他の器具にも正しく水が来るとは限りません。各器具から放流し、メーターを経由することと、吐水量や作動を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、逆流防止用具、吐水口空間、他系統との接続の有無を調べ、汚染水の流入を防ぐ。",
+      "say": "一番は、逆流防止器具や水の出る口と水面の間の空間、別の管との接続を確認する説明です。汚れた水が飲み水の管に戻るのを防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、図書と現地の双方から、実際の施工が構造材質の基準に適合することを確認する。",
+      "say": "二番は、書類と現場の両方から構造と材質の基準を確かめる説明です。実際に取り付けた物も確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、残留塩素に加え臭気味色濁りを確認し、主任技術者と水道事業者が結果を確認する。",
+      "say": "三番は、残留塩素、におい、味、色、濁りなどの確認です。主任技術者と水道事業者が結果を確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "給水装置工事の検査の記述で、誤りに当たるのは4番です。",
+      "say": "完成時は通水だけでなく、取り付けた器具と配管、水の衛生を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "現地検査では逆流防止のための給水用具が設置されていること、適切な吐水口空間の確\n     保がなされていること、クロスコネクションがないことなどを確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "給水装置工事主任技術者は、竣工図等の書類検査及び現地検査により、設置した給水装\n     置が構造及び材質の基準に適合していることを確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,16 +197,42 @@
       "verdict": "incorrect",
       "judgement_span": "水質確認は、残留塩素、臭気、味、色、濁りの5 項目を行い、最終的な結果を給水装置\n     工事主任技術者と水道事業者の両者で確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "通水確認は、主たる給水用具から放流し、水道メーターを経由していること及び給水用\n     具の吐水量、作動状態等について確認する。",
-      "error_span": "通水確認は、主たる給水用具から放流し、水道メーターを経由していること及び給水用\n     具の吐水量、作動状態等について確認する。",
+      "judgement_span": "主たる給水用具から放流",
+      "error_span": "主たる給水用具から放流",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "給水工事が終わった後の検査",
+      "rows": [
+        [
+          "通水",
+          "各用具でメーター経由と作動を確認"
+        ],
+        [
+          "逆流防止",
+          "吐水口の空間や別系統との接続を確認"
+        ],
+        [
+          "水質",
+          "残留塩素、色、濁り、味、におい"
+        ]
+      ],
+      "caption": "何を確かめるか"
     }
   ]
 }

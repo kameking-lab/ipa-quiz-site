@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。給水管路の途中に有毒薬品置場、有害物の取扱場等の汚染源があるため、さや管による防護措置を施した、という選択肢です。",
+      "say": "正解は二番。有毒薬品などの置場があれば、給水管はそこを避ける経路にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "有毒薬品等の汚染源から給水管を離すことが基本であり、汚染源を通したままさや管のみで済ませるのは不適切です。",
+      "say": "二番は、薬品などを扱う汚染源を通る配管を、外側のさや管で囲んだという説明でした。このような場所は、液が漏れたりしみ込んだりする危険があります。外側を覆うだけで済ませず、給水管の経路を汚染源から離します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、行き止まり部に排水機構を設け、停滞水を排出できるようにすれば残留塩素低下等の水質劣化を防ぎやすい。",
+      "say": "一番は、行き止まりの管に水を捨てられる仕組みを設ける説明です。長くとどまって塩素が減った水を排出できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、長期滞留水を適時排出更新し、最初の滞留水は飲用に用いないことが衛生管理上必要です。",
+      "say": "三番は、長く使っていなかった管の最初の水を、飲むために使わず排出する説明です。滞留した水を新しい水に入れ替えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、有機溶剤等は樹脂管を透過して管内水を汚染するおそれがあり、農薬等に含まれる溶剤にも注意する。",
+      "say": "四番は、有機溶剤が樹脂管を通って管内の水を汚すおそれがあるという説明です。農薬などに含まれる溶剤にも注意します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水道水の汚染防止の記述で、誤りに当たるのは2番です。",
+      "say": "水の汚染を防ぐには、管内に長く水をためず、管の外にある汚染源からも離します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "末端部が行き止まりの給水装置は、停滞水が生じ、水質が悪化するおそれがあるので、\n     当該末端部に排水機構を設置した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "給水管路の途中に有毒薬品置場、有害物の取扱場等の汚染源があるため、さや管による\n     防護措置を施した。",
-      "error_span": "給水管路の途中に有毒薬品置場、有害物の取扱場等の汚染源があるため、さや管による\n     防護措置を施した。",
+      "judgement_span": "防護措置を施した",
+      "error_span": "防護措置を施した",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "季節的に使用されない給水装置には、給水管内に水が長期間停滞を生ずることがあるた\n     め、適量の水を適時飲用以外で使用することにより、その水の衛生性を確保する必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,8 +204,34 @@
       "verdict": "incorrect",
       "judgement_span": "塩化ビニル管類やポリエチレン管類に浸透するおそれのある鉱油類や有機溶剤として、\n     ガソリンや塗料等の他、揮発性物質が含まれる殺虫剤や除草剤も浸透するおそれがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "水質悪化を防ぐ配管",
+      "rows": [
+        [
+          "薬品などの汚染源",
+          "配管経路を離す"
+        ],
+        [
+          "行き止まり",
+          "排水できる機構を設ける"
+        ],
+        [
+          "有機溶剤",
+          "樹脂管を透過するおそれ"
+        ]
+      ],
+      "caption": "管の内側と外側を確認"
     }
   ]
 }

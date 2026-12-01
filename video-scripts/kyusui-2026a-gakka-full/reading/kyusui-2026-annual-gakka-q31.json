@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。配水管の水圧が高いときは、受水槽への流入時に給水管を流れる流量が過小となって、水道メーターの性能、耐久性に支障を与えることがある、という選択肢です。",
+      "say": "正解は四番。本管の水圧が高いときは、受水槽へ流れる量が多すぎて、メーターに負担がかかることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "配水圧が高い場合に問題となるのは流量の過大であり、過小ではないです。許容流量超過はメーターを傷める。",
+      "say": "四番は、配水管の水圧が高いと受水槽へ流れる量が少なくなり、メーターに支障が出るという説明でした。本管とタンクの間で圧力の差が大きいほど、水は速く流れます。通ってよい流量を超えると、メーターの性能や寿命に影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、高低差が大きいと下階で過大水圧になるため、概ね10階程度ごとなど適切な圧力区分を設ける。",
+      "say": "一番は、高い建物ではおよそ十階ごとなどに圧力の区分を分ける説明です。上と下の高さの差が大きいと、下階の水圧が高くなりすぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、有毒薬品等による汚染水が配水管に逆流しないよう、受水槽で配水管と水理的に切り離す。",
+      "say": "二番は、薬品などによる汚染が本管へ逆流しないよう、受水槽で水のつながりを切る方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、受水槽から使用量に応じてポンプを制御し、必要な圧力流量を直接各所へ送る方式です。",
+      "say": "三番は、使う量に応じてポンプを制御し、受水槽から各所へ水を押し出す方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受水槽式給水の記述で、誤りに当たるのは4番です。",
+      "say": "受水槽式では、流入側の流量と、建物内の高さによる水圧の違いをそれぞれ考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "一つの高置水槽から適切な水圧で給水できる高さの範囲は10 階程度なので、高層建物\n     では高置水槽や減圧弁をその高さに応じて多段に設置する必要がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "有毒薬品を使用する工場等事業活動に伴い、水を汚染するおそれのある場所に給水する\n     場合は受水槽式とする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,16 +197,37 @@
       "verdict": "incorrect",
       "judgement_span": "ポンプ直送式は、受水槽に受水した後、使用水量に応じてポンプの運転台数の変更や回\n     転数制御によって給水する方式である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "配水管の水圧が高いときは、受水槽への流入時に給水管を流れる流量が過小となって、\n     水道メーターの性能、耐久性に支障を与えることがある。",
-      "error_span": "配水管の水圧が高いときは、受水槽への流入時に給水管を流れる流量が過小となって、\n     水道メーターの性能、耐久性に支障を与えることがある。",
+      "judgement_span": "流量が過小",
+      "error_span": "流量が過小",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10"
+      ],
+      "kind": "compare",
+      "title": "受水槽式の流量と水圧",
+      "rows": [
+        [
+          "配水圧が高い",
+          "流入量が大きくなりやすい"
+        ],
+        [
+          "高低差が大きい建物",
+          "圧力区分で下階の過大圧を防ぐ"
+        ]
+      ],
+      "caption": "流入側と建物内を分ける"
     }
   ]
 }
