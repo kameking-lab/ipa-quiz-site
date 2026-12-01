@@ -1,0 +1,220 @@
+{
+  "question_id": "fraise2-2023-early-gakka-b-023",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B10B11-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%E3%80%81%E6%95%B0%E5%80%A4%E5%88%B6%E5%BE%A1%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "100Vで、500Wの電気器具に流れる電流値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "0.2A"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2A"
+      },
+      {
+        "label_official": "ハ",
+        "text": "5A"
+      },
+      {
+        "label_official": "ニ",
+        "text": "50A"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "100Vで、500Wの電気器具に流れる電流値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。電流の計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q48.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "100ボルトで、500ワットの電気器具に流れる電流値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、0.2アンペア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q48.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、2アンペア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q48.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、5アンペア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q48.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、50アンペア。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q48.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "100ボルトで、500ワットの電気器具に流れる電流値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。5アンペアです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q48.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、5アンペア、という内容でした。条件は電圧100ボルト、電力500ワットです。電力は電圧に電流を掛けた値です。電流を取り出すには、電力を電圧で割ります。500割る100で、5アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q48.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "500割る100で、5アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.2A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason3"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "2A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason3"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "5A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.reason3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "50A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "W",
+      "meaning": "数値の単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48.reason3",
+      "kind": "calc",
+      "title": "電流の計算",
+      "rows": [
+        [
+          "求める式",
+          "電流 = 電力 ÷ 電圧"
+        ],
+        [
+          "電流",
+          "500 ÷ 100 = 5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "電圧",
+          "100 V"
+        ],
+        [
+          "電力",
+          "500 W"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
