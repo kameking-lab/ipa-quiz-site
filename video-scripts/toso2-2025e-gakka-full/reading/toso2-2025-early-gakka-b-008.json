@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ハイビルド塗料です。",
+      "say": "正解は、記号ロ。1回で厚い塗膜を作れる塗料は、ハイビルド塗料です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ハイビルドは1回の塗装で厚い塗膜を得られる塗料の総称です。設問の定義に一致します。",
+      "say": "ロはハイビルド塗料です。塗料には原料や乾き方で付けた名前があります。ハイビルドは、1回塗った後に得られる塗膜が厚いことに注目した名前です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ハイソリッドは固形分が多い塗料を表す名称で、設問の厚膜形成を表す総称とは区別します。",
+      "say": "イのハイソリッドは、乾燥後に残る固形分が多いという意味です。ハイビルドはできる膜の厚さを指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、エマルションは樹脂の分散状態に関係する名称で、1回で厚膜を得ることを表す総称ではありません。",
+      "say": "ハのエマルションは、水などの中に樹脂の粒が細かく散った状態に関わる名前です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、エヌエーディーは非水分散形の塗料を表す名称で、厚膜形成に着目した設問の総称とは異なります。",
+      "say": "ニのエヌエーディーは、樹脂を水以外の液に分散させた塗料を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ハイビルドは、一度に形成できる塗膜の厚さに着目した名称です。",
+      "say": "ハイビルドの基準は、成分の名称ではなく、1回でできる塗膜の厚さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ハイソリッド塗料",
-      "error_span": "ハイソリッド塗料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -196,16 +196,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "エマルション塗料",
-      "error_span": "エマルション塗料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "NAD塗料",
-      "error_span": "NAD塗料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -229,6 +229,31 @@
       "literal": "NAD",
       "meaning": "英字の記号または略号",
       "reading": "エヌエーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "塗料の名称が表す性質",
+      "rows": [
+        [
+          "ハイビルド",
+          "1回で厚く塗れる"
+        ],
+        [
+          "ハイソリッド",
+          "固形分が多い"
+        ],
+        [
+          "エマルション",
+          "樹脂が細かく分散"
+        ],
+        [
+          "NAD",
+          "非水分散形"
+        ]
+      ]
     }
   ]
 }

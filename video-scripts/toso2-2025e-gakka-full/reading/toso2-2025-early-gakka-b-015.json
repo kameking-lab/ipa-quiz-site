@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。第二種有機溶剤です。",
+      "say": "正解は、記号ロ。黄色で表示するのは、第二種有機溶剤等です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "黄で表示するのは第二種有機溶剤等です。有機溶剤中毒予防規則の区分表示に対応します。",
+      "say": "ロは第二種有機溶剤等でした。作業場では、有機溶剤の区分を近くの人がすぐ分かるように表示します。有機溶剤中毒予防規則では、第二種に黄色を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、第一種有機溶剤等の色は赤であり、黄ではありません。第二種との対応を取り違えないようにします。",
+      "say": "イの第一種は赤で示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、第三種有機溶剤等の色は青です。設問の黄色の表示には該当しません。",
+      "say": "ハの第三種は青で示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、この区分表示は第一種から第三種までで、第四種有機溶剤等という区分はありません。",
+      "say": "ニは第四種です。この規則の区分表示は第一種から第三種までです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "有機溶剤等の区分表示では、第一種等が赤、第二種等が黄、第三種等が青です。",
+      "say": "有機溶剤の区分を表す黄色は、第二種と対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "第一種有機溶剤",
-      "error_span": "第一種有機溶剤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -194,16 +194,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "第三種有機溶剤",
-      "error_span": "第三種有機溶剤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "第四種有機溶剤",
-      "error_span": "第四種有機溶剤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -228,6 +228,31 @@
     {
       "claim": "有機溶剤等の区分表示では、第一種等が赤、第二種等が黄、第三種等が青です。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000036"
+    },
+    {
+      "claim": "有機溶剤中毒予防規則第25条は、第1種を赤、第2種を黄、第3種を青とする。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000036?occasion_date=20250628"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "有機溶剤等の区分の色表示",
+      "rows": [
+        [
+          "第1種",
+          "赤"
+        ],
+        [
+          "第2種",
+          "黄"
+        ],
+        [
+          "第3種",
+          "青"
+        ]
+      ]
     }
   ]
 }
