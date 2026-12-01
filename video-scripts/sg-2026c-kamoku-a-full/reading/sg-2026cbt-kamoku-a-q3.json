@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。インターネットと内部ネットワークとの間に設置されるネットワークです。",
+      "say": "正解はア。インターネットと組織の内部ネットワークの間に置く領域です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーエムゼットは、インターネットと内部ネットワークの間に設けるネットワークです。外部へ公開するサーバなどを、内部ネットワークから分けて配置します。",
+      "say": "アは、インターネットと内部ネットワークの間に置くネットワーク、でした。ディーエムゼットは、両者を分ける中間の領域です。たとえば、外部に公開するウェブサーバを、社内だけで使う機器から分けて置けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは持ち込まれたピーシーを接続前に検査するための隔離ネットワークです。公開用のネットワークを分ける目的とは異なります。",
+      "say": "イは、持ち込まれたパソコンの感染を接続前にチェックする、でした。目的は、社内につなぐ前の検査です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは不正な通信パターンを照合して通信を遮断する働きです。ネットワークを置く場所を表すディーエムゼットとは、着目点が違います。",
+      "say": "ウは、不正な通信パターンに一致した通信を遮断する、でした。通信の特徴を調べ、止める仕組みの説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのシグネチャは、不正通信を見分けるためのパターン情報です。ネットワークそのものではありません。",
+      "say": "エは、照合に使うシグネチャ情報でした。シグネチャは、不正な通信を見つけるための目印になるデータです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配置する領域と、検査や遮断の働き、照合用の情報を区別しましょう。",
+      "say": "ディーエムゼットを見分ける目印は、外部と内部を分ける中間の領域であることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "インターネットと内部ネットワークとの間に設置されるネットワーク",
+      "judgement_span": "インターネットと内部ネットワークとの間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -209,9 +209,9 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "外部から持ち込んだPCがマルウェアなどに感染していないかどうかを社内ネットワークに接続する前にチェックするための，社内ネットワークとは隔離された専用のネットワーク",
-      "error_span": "外部から持ち込んだPCがマルウェアなどに感染していないかどうかを社内ネットワークに接続する前にチェックするための，社内ネットワークとは隔離された専用のネットワーク",
-      "reason_mode": "detailed",
+      "judgement_span": "社内ネットワークに接続する前にチェックする",
+      "error_span": "社内ネットワークに接続する前にチェックする",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -219,9 +219,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "通信内容を監視し，あらかじめ設定された不正な通信パターンと一致した場合に通信を遮断するネットワーク",
-      "error_span": "通信内容を監視し，あらかじめ設定された不正な通信パターンと一致した場合に通信を遮断するネットワーク",
-      "reason_mode": "detailed",
+      "judgement_span": "不正な通信パターンと一致した場合に通信を遮断する",
+      "error_span": "不正な通信パターンと一致した場合に通信を遮断する",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -229,8 +229,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "不正通信を検知する際に利用するためにセキュリティベンダーから入手するシグネチャ情報",
-      "error_span": "不正通信を検知する際に利用するためにセキュリティベンダーから入手するシグネチャ情報",
+      "judgement_span": "シグネチャ情報",
+      "error_span": "シグネチャ情報",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
@@ -266,6 +266,28 @@
     {
       "claim": "DMZは外部と内部の間に公開サーバ等を設置するために分けたセグメント。",
       "source": "https://www.ipa.go.jp/security/controlsystem/ug65p90000019bkg-att/begoj9000000hpm8.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "外部と内部の間に置くDMZ",
+      "rows": [
+        [
+          "外部",
+          "インターネット"
+        ],
+        [
+          "中間",
+          "DMZ。例は公開Webサーバ"
+        ],
+        [
+          "内部",
+          "組織の内部ネットワーク"
+        ]
+      ],
+      "caption": "公開する機器と内部の機器を分ける"
     }
   ]
 }

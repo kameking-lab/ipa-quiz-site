@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。リスク対応を行った後に残るリスクです。",
+      "say": "正解はウ。対策を行っても残るリスクです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "リスク対応をした後に、なお残っているかが判断の軸です。対策をしてもリスクが必ずなくなるわけではなく、残ったものが残留リスクです。",
+      "say": "リスクは、困ったことが起きる可能性と、その影響を考えたものです。ウは、リスク対応を行った後に残るリスク、でした。たとえば、予備の機器を用意しても、機器が同時に故障する可能性は残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのように、経営者が保有すると決めたリスクも、残っていれば残留リスクに含まれます。保有は、リスクがなくなることではありません。",
+      "say": "アは、経営者が保有すると決めたリスクは含めない、でした。保有は、リスクが残ることを受け入れる判断です。そのリスクは残留リスクに含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのように、まだ特定されていないリスクも残留リスクに含まれ得ます。気付いていないことと、存在しないことは別です。",
+      "say": "イは、特定されていないリスクは含めない、でした。まだ気付いていないリスクも、実際に残っていれば含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、活動をやめて回避したリスクの説明です。回避できたリスクは、その活動に伴って残っているリスクとは区別します。",
+      "say": "エは、活動をやめて回避したリスクも残留リスクだ、でした。その活動をやめて避けられたリスクは、対応後には残っていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "残留リスクは、対応後にも残るリスクと捉えましょう。",
+      "say": "残留リスクは、把握したかどうかにかかわらず、対応後に残っているかで判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,8 +210,8 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "経営者の意思決定に従って保有したリスクは，残留リスクに含まれない。",
-      "error_span": "経営者の意思決定に従って保有したリスクは，残留リスクに含まれない。",
+      "judgement_span": "保有したリスクは，残留リスクに含まれない",
+      "error_span": "保有したリスクは，残留リスクに含まれない",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
@@ -220,8 +220,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "特定されていないリスクは，残留リスクに含まれない。",
-      "error_span": "特定されていないリスクは，残留リスクに含まれない。",
+      "judgement_span": "特定されていないリスクは，残留リスクに含まれない",
+      "error_span": "特定されていないリスクは，残留リスクに含まれない",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -230,7 +230,7 @@
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "リスク対応を行った後に残るリスクは，残留リスクである。",
+      "judgement_span": "リスク対応を行った後に残るリスク",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -240,9 +240,9 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "リスクを生じさせる活動を継続しないという決定によって回避したリスクは，残留リスクである。",
-      "error_span": "リスクを生じさせる活動を継続しないという決定によって回避したリスクは，残留リスクである。",
-      "reason_mode": "detailed",
+      "judgement_span": "回避したリスクは，残留リスクである",
+      "error_span": "回避したリスクは，残留リスクである",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -263,6 +263,43 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "対応後に何が残るか",
+      "rows": [
+        [
+          "対策後も残るリスク",
+          "含む"
+        ],
+        [
+          "受け入れたリスク",
+          "含む"
+        ],
+        [
+          "まだ気付いていないリスク",
+          "残っていれば含む"
+        ],
+        [
+          "活動を中止して回避したリスク",
+          "含まない"
+        ]
+      ],
+      "caption": "対応後に残るリスクが残留リスク",
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。業務に使用しているウェブページの内容を故意に消去したり、書き換えたりした行為です。",
+      "say": "正解はエ。会社の業務用ウェブページを故意に消去したり書き換えたりした行為です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "注目するのは、他社の業務に使われるデータを故意に消去、改変している点です。設問の電子計算機損壊等業務妨害に対応する事例はエです。",
+      "say": "エは、他社の業務用ウェブページを故意に消去、改変する、でした。法律でいう電磁的記録とは、機械で扱うデータのことです。業務用データを壊したり変えたりして、コンピューターに予定どおりの動作をさせず、業務を妨げる場合が該当します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アとウは、海賊版ソフトウェアの販売や著作物の無断掲載という、著作物の利用に関する行為です。業務用のデータを消去、改変する事例とは分けて考えます。",
+      "say": "アは海賊版ソフトの販売、ウは著作物の無断掲載でした。どちらも、著作物をどう利用したかが問われる事例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、存在しない商品の取引を装い、人をだまして現金を振り込ませた事例です。インターネットを使っていても、問われる行為の中心は、人をだまして金銭を得ることです。",
+      "say": "イは、実在しない商品の代金を振り込ませる、でした。着目するのは、相手をだましてお金を得たことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インターネットを使ったかだけでなく、どの対象に何をしたかで区別しましょう。",
+      "say": "電子計算機損壊等業務妨害では、コンピューターや業務データへの行為と業務への影響を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,9 +188,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "自社のWebサイトで海賊版のソフトウェアを故意に販売した。",
-      "error_span": "自社のWebサイトで海賊版のソフトウェアを故意に販売した。",
-      "reason_mode": "detailed",
+      "judgement_span": "海賊版のソフトウェアを故意に販売した",
+      "error_span": "海賊版のソフトウェアを故意に販売した",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -198,9 +198,9 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "存在しない商品をインターネットのオークションサイトに故意に出品し，落札者に現金を振り込ませてだまし取った。",
-      "error_span": "存在しない商品をインターネットのオークションサイトに故意に出品し，落札者に現金を振り込ませてだまし取った。",
-      "reason_mode": "detailed",
+      "judgement_span": "現金を振り込ませてだまし取った",
+      "error_span": "現金を振り込ませてだまし取った",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -208,9 +208,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "他人の著作物を著作者に許可なく，引用元の記載もせずに，営業目的の自社のWebサイトに故意に掲載した。",
-      "error_span": "他人の著作物を著作者に許可なく，引用元の記載もせずに，営業目的の自社のWebサイトに故意に掲載した。",
-      "reason_mode": "detailed",
+      "judgement_span": "他人の著作物を著作者に許可なく",
+      "error_span": "他人の著作物を著作者に許可なく",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -218,7 +218,7 @@
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "プロバイダのサーバに侵入し，サーバに保管されていたある企業が業務に使用しているWebページの内容を故意に消去したり，書き換えたりした。",
+      "judgement_span": "Webページの内容を故意に消去したり，書き換えたりした",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [

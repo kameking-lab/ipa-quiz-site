@@ -195,7 +195,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。機械学習を用いて自然言語処理やクラスタリングを行い、新しい傾向を導き出すことです。",
+      "say": "正解はア。文章の処理やデータの分類から、新しい傾向を見つける作業です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "データ分析は、データから傾向や特徴を導き出す段階です。自然言語処理やクラスタリングを使って新しい傾向を導くアが、分析に当たります。",
+      "say": "アは、自然言語処理やクラスタリングで新しい傾向を探す、でした。自然言語処理は、人の言葉をコンピューターで扱う技術です。クラスタリングは、似ているデータをグループにまとめる方法です。どちらも、集めた材料の中から特徴を見つける分析に使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの評価を取得する作業は、データの収集です。分析する材料を集める段階に当たります。",
+      "say": "イは、エスエヌエスでの製品の評価を取得する、でした。まず材料を集める段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウのノイズリダクションやデータクレンジングは、必要なデータを整備する作業です。分析に使える状態に整える段階に当たります。",
+      "say": "ウは、ノイズを減らしたり、データをきれいにしたりする、でした。余計な情報や誤りを取り除いて、分析前の準備をします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのビジネス戦略の立案は、分析で発見した傾向を活用する段階です。傾向を導く分析と、その結果を意思決定に生かす活用を区別します。",
+      "say": "エは、見つかった傾向を基に戦略を立てる、でした。分析で得た結果を仕事の判断に使う、活用の段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "収集、整備、分析、活用を、作業の目的で区別しましょう。",
+      "say": "データの流れでは、特徴を見つけるのが分析で、見つけた特徴を意思決定に使うのが活用です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,7 +263,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "機械学習を用いて自然言語処理やクラスタリングを行い，新しい傾向を導き出す。",
+      "judgement_span": "新しい傾向を導き出す",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -273,9 +273,9 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "取扱い製品に関するSNSでの評価などを自動プログラムで取得する。",
-      "error_span": "取扱い製品に関するSNSでの評価などを自動プログラムで取得する。",
-      "reason_mode": "detailed",
+      "judgement_span": "SNSでの評価などを自動プログラムで取得する",
+      "error_span": "SNSでの評価などを自動プログラムで取得する",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -283,8 +283,8 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "ノイズリダクション処理やデータクレンジング処理を行う。",
-      "error_span": "ノイズリダクション処理やデータクレンジング処理を行う。",
+      "judgement_span": "ノイズリダクション処理やデータクレンジング処理",
+      "error_span": "ノイズリダクション処理やデータクレンジング処理",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -293,9 +293,9 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "発見した新しい傾向を見極めて，注力すべきビジネス戦略を立案する。",
-      "error_span": "発見した新しい傾向を見極めて，注力すべきビジネス戦略を立案する。",
-      "reason_mode": "detailed",
+      "judgement_span": "ビジネス戦略を立案する",
+      "error_span": "ビジネス戦略を立案する",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -368,5 +368,45 @@
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "収集したデータを活用するまで",
+      "rows": [
+        [
+          "収集",
+          "製品の評価を取得"
+        ],
+        [
+          "整備",
+          "誤りや余計な情報を整理"
+        ],
+        [
+          "分析",
+          "新しい傾向を見つける"
+        ],
+        [
+          "活用",
+          "戦略を立てる"
+        ]
+      ],
+      "caption": "分析は傾向を見つける段階",
+      "active": {
+        "reason-1": 2,
+        "reason-2": 0,
+        "reason-3": 1,
+        "reason-4": 3
+      }
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q11-p06-0.webp"
   ]
 }

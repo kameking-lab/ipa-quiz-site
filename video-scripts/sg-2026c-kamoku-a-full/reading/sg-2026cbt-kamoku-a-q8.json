@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。監査対象先が実施した改善措置を、システム監査人が確認することです。",
+      "say": "正解はイ。指摘に対して行われた改善を、監査人が後で確かめることです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "フォローアップは、監査で指摘した事項への改善措置を、監査人が後から確認することです。改善を行うのは監査対象先、確認するのは監査人という役割にも注意します。",
+      "say": "システム監査は、システムの運用や管理に問題がないかを調べることです。イは、報告書の指摘を受けて行った改善を確かめる、でした。改善するのは監査を受けた側で、改善の状況を確かめるのは監査人です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは監査前の品質管理体制の確認、ウは対象範囲の文書化です。いずれも、指摘後の改善措置を確認する段階とは異なります。",
+      "say": "アは監査の品質を保つ体制の事前確認、ウは監査範囲の文書化でした。どちらも、監査の指摘を受けた後の改善確認とは時期や目的が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは監査報告書の提出です。指摘を伝えるところで終わるのではなく、その後の改善を確認するのがフォローアップです。",
+      "say": "エは、監査報告書を依頼者などに提出する、でした。これは指摘を伝える段階です。フォローアップでは、その後に改善されたかまで確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フォローアップは、指摘を受けた後の改善措置の確認です。",
+      "say": "監査で指摘し、対象先が改善し、監査人が確かめる、という順番です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,9 +188,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "監査の品質管理体制を，システム監査人が事前に確かめておくこと",
-      "error_span": "監査の品質管理体制を，システム監査人が事前に確かめておくこと",
-      "reason_mode": "detailed",
+      "judgement_span": "品質管理体制を，システム監査人が事前に確かめ",
+      "error_span": "品質管理体制を，システム監査人が事前に確かめ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -198,7 +198,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "監査報告書の指摘事項に基づいて監査対象先が実施した改善措置を，システム監査人が確認すること",
+      "judgement_span": "改善措置を，システム監査人が確認する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -208,9 +208,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "システム監査の対象範囲に関する事項を，システム監査人が文書化すること",
-      "error_span": "システム監査の対象範囲に関する事項を，システム監査人が文書化すること",
-      "reason_mode": "detailed",
+      "judgement_span": "対象範囲に関する事項を，システム監査人が文書化",
+      "error_span": "対象範囲に関する事項を，システム監査人が文書化",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -218,8 +218,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "システム監査の目的に応じた適切な形式で作成した監査報告書を，監査の依頼者及び関係者に提出すること",
-      "error_span": "システム監査の目的に応じた適切な形式で作成した監査報告書を，監査の依頼者及び関係者に提出すること",
+      "judgement_span": "監査報告書を，監査の依頼者及び関係者に提出",
+      "error_span": "監査報告書を，監査の依頼者及び関係者に提出",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -241,6 +241,32 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "監査の指摘から改善確認まで",
+      "rows": [
+        [
+          "監査人",
+          "報告書で指摘を伝える"
+        ],
+        [
+          "監査対象先",
+          "改善を実施する"
+        ],
+        [
+          "監査人",
+          "改善の状況を確認する"
+        ]
+      ],
+      "caption": "最後の改善確認がフォローアップ"
     }
   ]
 }

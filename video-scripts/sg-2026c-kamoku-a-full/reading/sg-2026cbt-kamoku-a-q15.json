@@ -949,7 +949,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エーの一がまる、空欄エーの二がばつ、空欄エーの三がばつの組合せです。",
+      "say": "正解はエ。議事メモはまる、採用計画と経営企画書はばつです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -961,7 +961,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "空欄エーの一は、営業部だけに開示する議事メモです。営業部員だけが解錠できるキャビネットに保管し、不要になったものは細断しているので、まるです。空欄エーの二は、人事部だけに開示する採用計画を、営業部へ異動した人に見せています。元人事部であっても現在の開示範囲から外れるので、ばつです。空欄エーの三は、極秘に当たる経営企画書を本立てに残して会議へ行っています。離席時は施錠されたキャビネットで保管するというルールに沿わないので、ばつです。",
+      "say": "エの初めのまるは、営業部だけの議事メモでした。営業部員だけが開けられる鍵付きの棚にしまい、廃棄時は細かく裁断しています。決まりに沿っています。次のばつは、人事部に限る採用計画を、営業部に移った人に見せた件でした。見せてよい相手は今の所属で決まります。最後のばつは、極秘の経営企画書を机に残して会議に行った件です。席を外すときは、鍵の掛かった棚に入れる必要があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -972,7 +972,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開示範囲、離席時の保管、廃棄方法を、定められたルールに照らします。",
+      "say": "機密文書は、見せてよい相手、席を外すときの置き場所、捨て方をそれぞれ確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -995,8 +995,8 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "a1：○，a2：○，a3：○",
-      "error_span": "a1：○，a2：○，a3：○",
+      "judgement_span": "a2：○",
+      "error_span": "a2：○",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1005,8 +1005,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "a1：○，a2：○，a3：×",
-      "error_span": "a1：○，a2：○，a3：×",
+      "judgement_span": "a2：○",
+      "error_span": "a2：○",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1015,8 +1015,8 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "a1：○，a2：×，a3：○",
-      "error_span": "a1：○，a2：×，a3：○",
+      "judgement_span": "a3：○",
+      "error_span": "a3：○",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1035,8 +1035,8 @@
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "a1：×，a2：○，a3：○",
-      "error_span": "a1：×，a2：○，a3：○",
+      "judgement_span": "a1：×",
+      "error_span": "a1：×",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1045,8 +1045,8 @@
     {
       "choice_label": "カ",
       "verdict": "incorrect",
-      "judgement_span": "a1：×，a2：○，a3：×",
-      "error_span": "a1：×，a2：○，a3：×",
+      "judgement_span": "a1：×",
+      "error_span": "a1：×",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1055,8 +1055,8 @@
     {
       "choice_label": "キ",
       "verdict": "incorrect",
-      "judgement_span": "a1：×，a2：×，a3：○",
-      "error_span": "a1：×，a2：×，a3：○",
+      "judgement_span": "a1：×",
+      "error_span": "a1：×",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1065,8 +1065,8 @@
     {
       "choice_label": "ク",
       "verdict": "incorrect",
-      "judgement_span": "a1：×，a2：×，a3：×",
-      "error_span": "a1：×，a2：×，a3：×",
+      "judgement_span": "a1：×",
+      "error_span": "a1：×",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1"
@@ -1247,5 +1247,33 @@
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "3つの文書の扱いをルールと照合",
+      "rows": [
+        [
+          "営業部だけの議事メモ",
+          "部員だけが開ける棚で保管。廃棄時は細断"
+        ],
+        [
+          "人事部だけの採用計画",
+          "異動した人への開示はルール違反"
+        ],
+        [
+          "極秘の経営企画書",
+          "離席時に机上へ置くのはルール違反"
+        ]
+      ],
+      "caption": "開示・保管・廃棄を確認",
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q15-p14-0.webp",
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q15-p15-1.webp",
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q15-p16-2.webp"
   ]
 }

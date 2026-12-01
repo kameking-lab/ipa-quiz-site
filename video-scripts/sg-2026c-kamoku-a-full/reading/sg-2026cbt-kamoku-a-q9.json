@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。組織が約束する、具体的に測定可能なサービスの特性です。",
+      "say": "正解はイ。サービスについて、組織が測れる形で約束する目標です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "判断の軸は、サービスの特性を具体的に測定できる形で約束しているかです。イはこの二つを明示しています。",
+      "say": "イは、組織が約束する、具体的に測定可能なサービスの特性、でした。たとえば、問い合わせの九割に翌営業日までに返事をする、という約束です。件数と時間を記録すると、目標を達成できたかを判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは知識と技能を適用する能力の説明です。サービス自体にどのような特性を約束するか、という目標とは異なります。",
+      "say": "アは、知識や技能を使って結果を出す能力、でした。人などの能力を表しており、サービスで測る約束とは意味が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは組織の意図や方向付けの説明です。方向を示すだけでは、具体的に測定可能なサービスの目標にはなりません。",
+      "say": "ウは、経営側が表明した組織の意図と方向性、でした。組織の方針に当たり、数値などで確認できる個別のサービス目標とは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エはニーズや期待を述べています。サービスレベル目標では、それを具体的に測定できる特性として約束する点が必要です。",
+      "say": "エは、明示または暗黙に求められるニーズや期待、でした。これは要求事項の説明です。サービスレベル目標では、達成したかを確かめられる形で約束します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サービスレベル目標では、約束する内容を測定できることが決め手です。",
+      "say": "サービスレベル目標は、組織が約束し、達成したかを具体的に測れるものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,9 +199,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "意図した結果を達成するために，知識及び技能を適用する能力",
-      "error_span": "意図した結果を達成するために，知識及び技能を適用する能力",
-      "reason_mode": "detailed",
+      "judgement_span": "知識及び技能を適用する能力",
+      "error_span": "知識及び技能を適用する能力",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -209,7 +209,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "組織が約束する，具体的に測定可能なサービスの特性",
+      "judgement_span": "組織が約束する，具体的に測定可能",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -219,8 +219,8 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "トップマネジメントによって正式に表明された組織の意図及び方向付け",
-      "error_span": "トップマネジメントによって正式に表明された組織の意図及び方向付け",
+      "judgement_span": "組織の意図及び方向付け",
+      "error_span": "組織の意図及び方向付け",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -229,8 +229,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "明示されているか，通常，暗黙のうちに了解されているか，又は義務として要求されているニーズ又は期待",
-      "error_span": "明示されているか，通常，暗黙のうちに了解されているか，又は義務として要求されているニーズ又は期待",
+      "judgement_span": "ニーズ又は期待",
+      "error_span": "ニーズ又は期待",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-4"

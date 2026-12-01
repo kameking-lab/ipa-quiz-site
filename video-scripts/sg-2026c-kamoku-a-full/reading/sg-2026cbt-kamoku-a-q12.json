@@ -279,7 +279,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。シーです。",
+      "say": "正解はウ。平均すると部品一個あたり百二十二円となる、シー案です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "各案について、良品の費用に零点九、不良品の費用に零点一を掛けて足します。エー案は、ゼロ掛ける零点九、足す千五百掛ける零点一で百五十円。ビー案は、四十掛ける零点九、足す千掛ける零点一で百三十六円。シー案は、八十掛ける零点九、足す五百掛ける零点一で百二十二円。ディー案は、百二十掛ける零点九、足す二百掛ける零点一で百二十八円です。最も低いのはシー案の百二十二円です。",
+      "say": "条件は、良品が零点九、不良品が零点一の確率です。期待費用とは、同じ検査を何度もするときの、部品一個あたりの平均的な費用です。ウのシー案では、良品が八十円、不良品が五百円です。八十に零点九をかけて七十二円。五百に零点一をかけて五十円です。足すと百二十二円です。アのエー案は、良品の零円と不良品の千五百円に、それぞれ確率をかけます。零円と百五十円を足して百五十円。イのビー案は良品が四十円、不良品が千円です。確率をかけた後の三十六円と百円を足して百三十六円。エのディー案は良品が百二十円、不良品が二百円です。確率をかけた後の百八円と二十円を足して百二十八円です。百二十二円が最も低くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -302,7 +302,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "期待費用は、起こる確率で重みを付けた費用の合計です。",
+      "say": "良品と不良品の費用にそれぞれの確率をかけて足し、四つの案を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -316,7 +316,7 @@
       "verdict": "incorrect",
       "judgement_span": "A",
       "error_span": "A",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -326,7 +326,7 @@
       "verdict": "incorrect",
       "judgement_span": "B",
       "error_span": "B",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -346,7 +346,7 @@
       "verdict": "incorrect",
       "judgement_span": "D",
       "error_span": "D",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -409,5 +409,40 @@
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "1個あたりの期待費用を比較",
+      "rows": [
+        [
+          "C案",
+          "80 × 0.9 ＋ 500 × 0.1 ＝ 122円"
+        ],
+        [
+          "A案",
+          "0 × 0.9 ＋ 1,500 × 0.1 ＝ 150円"
+        ],
+        [
+          "B案",
+          "40 × 0.9 ＋ 1,000 × 0.1 ＝ 136円"
+        ],
+        [
+          "D案",
+          "120 × 0.9 ＋ 200 × 0.1 ＝ 128円"
+        ]
+      ],
+      "caption": "最も低いのはC案の122円",
+      "progressive": true,
+      "pinned_numbers": [
+        "良品 0.9",
+        "不良品 0.1",
+        "各案の費用は1個あたりの円"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q12-p06-0.webp"
   ]
 }

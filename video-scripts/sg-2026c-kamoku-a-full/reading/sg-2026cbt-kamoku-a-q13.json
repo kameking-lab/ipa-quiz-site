@@ -869,7 +869,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エーの一が二、空欄エーの二が三の組合せです。",
+      "say": "正解はエ。エーの一は依頼の二、エーの二は依頼の三です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -881,7 +881,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "一つ目の課題は、捨てられた使用済み入館証の再利用です。二の、一回限り入館可能にする設定で、使用後の再利用を防ぎます。二つ目の課題は、他の階への来訪者も六階に移動できることです。三のように昼間も行先階への移動にビーカードを必要とし、各社の従業員が来訪者を案内する方法が対応します。",
+      "say": "エは、入館証を一回限りにする依頼の二と、行先階をカードで制限する依頼の三の組合せでした。一度使った証明を無効にすれば、その入館証をもう一度使われる心配を減らせます。さらに、来訪者が向かう階を確認し、訪問先の従業員が案内すれば、入館後も移動を管理できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -892,7 +892,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "一の誤り訂正レベルの変更では、使用済み入館証を再利用できる設定は変わりません。四のゲート脇での監視も、正規に入館した来訪者が別の階へ移動できるという二つ目の課題への直接の対策にはなりません。",
+      "say": "依頼の一は、キューアールコードの読み取りを補う仕組みを強める案でした。読み取りやすさが変わっても、使える回数は変わりません。依頼の四は、入口のゲートを警備員が監視する案でした。入館後にどの階へ行けるかは、別の制御が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -903,7 +903,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入館証の再利用と、入館後の行先階への移動を、別々に制御します。",
+      "say": "来訪者の管理では、建物に入るときの許可と、行先階へ移動するときの許可を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -915,9 +915,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "a1：（一），a2：（二）",
-      "error_span": "a1：（一），a2：（二）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（一）",
+      "error_span": "a1：（一）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -926,9 +926,9 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（一），a2：（三）",
-      "error_span": "a1：（一），a2：（三）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（一）",
+      "error_span": "a1：（一）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -937,9 +937,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（二），a2：（一）",
-      "error_span": "a1：（二），a2：（一）",
-      "reason_mode": "detailed",
+      "judgement_span": "a2：（一）",
+      "error_span": "a2：（一）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -958,9 +958,9 @@
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（二），a2：（四）",
-      "error_span": "a1：（二），a2：（四）",
-      "reason_mode": "detailed",
+      "judgement_span": "a2：（四）",
+      "error_span": "a2：（四）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -969,9 +969,9 @@
     {
       "choice_label": "カ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（三），a2：（一）",
-      "error_span": "a1：（三），a2：（一）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（三）",
+      "error_span": "a1：（三）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -980,20 +980,19 @@
     {
       "choice_label": "キ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（三），a2：（二）",
-      "error_span": "a1：（三），a2：（二）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（三）",
+      "error_span": "a1：（三）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "ク",
       "verdict": "incorrect",
-      "judgement_span": "a1：（三），a2：（四）",
-      "error_span": "a1：（三），a2：（四）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（三）",
+      "error_span": "a1：（三）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -1002,9 +1001,9 @@
     {
       "choice_label": "ケ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（四），a2：（一）",
-      "error_span": "a1：（四），a2：（一）",
-      "reason_mode": "detailed",
+      "judgement_span": "a1：（四）",
+      "error_span": "a1：（四）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -1013,9 +1012,9 @@
     {
       "choice_label": "コ",
       "verdict": "incorrect",
-      "judgement_span": "a1：（四），a2：（二）",
-      "error_span": "a1：（四），a2：（二）",
-      "reason_mode": "detailed",
+      "judgement_span": "a2：（二）",
+      "error_span": "a2：（二）",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-1",
         "reason-2"
@@ -1145,5 +1144,28 @@
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "来訪者の権限を2段階で管理",
+      "rows": [
+        [
+          "入館時",
+          "使用済みの入館証を無効にする"
+        ],
+        [
+          "行先階への移動",
+          "訪問先の従業員がカードで認証して案内する"
+        ]
+      ],
+      "caption": "建物への入館と階への移動を分ける"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q13-p08-0.webp",
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q13-p09-1.webp",
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q13-p10-2.webp"
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。プログラムの内部構造及び内部仕様を基に入力値を変化させて実行する検査です。",
+      "say": "正解はウ。プログラムの内部構造と内部仕様を調べた上で行う検査です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "内部構造と内部仕様を把握して検査するのが、ホワイトボックステストです。ウは内部の処理を基に、脆弱性がありそうな箇所の入力値を変えて実行しています。",
+      "say": "脆弱性とは、安全を損なうプログラムなどの弱点です。ウは、内部構造や内部仕様を基に入力を変えて確認する、でした。中でどの処理が行われるかを把握して調べるのが、ホワイトボックステストです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは外部仕様と応答や挙動を基に調べています。大量のデータを送るかどうかではなく、内部構造を基にしているかが区別の軸です。",
+      "say": "アは、外部仕様を基に外から見える応答を調べる、でした。イはネットワーク構成を知らずに検査し、エはプログラム内部の仕様を参照しない方法です。検査の区別は、内部の情報を使うかどうかで判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ホワイトボックスかどうかは、内部構造や内部仕様に基づく検査かで判断します。",
+      "say": "検査するプログラムの中の作りを手がかりにするのが、ホワイトボックステストです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,9 +177,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "検査対象のソフトウェア製品に対して，外部仕様を基に，問題を引き起こしそうなデータを大量に送り込み，その応答や挙動を監視することによって脆弱性を検出する。",
-      "error_span": "検査対象のソフトウェア製品に対して，外部仕様を基に，問題を引き起こしそうなデータを大量に送り込み，その応答や挙動を監視することによって脆弱性を検出する。",
-      "reason_mode": "detailed",
+      "judgement_span": "外部仕様を基に",
+      "error_span": "外部仕様を基に",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -187,18 +187,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "検査対象のネットワークに対して，ネットワークの構成図や機器名などの情報を得ずに，TCP/IPに係る既知の脆弱性を攻撃し，実際に侵入できるかどうかを確認することによって脆弱性を検出する。",
-      "error_span": "検査対象のネットワークに対して，ネットワークの構成図や機器名などの情報を得ずに，TCP/IPに係る既知の脆弱性を攻撃し，実際に侵入できるかどうかを確認することによって脆弱性を検出する。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "ネットワークの構成図や機器名などの情報を得ずに",
+      "error_span": "ネットワークの構成図や機器名などの情報を得ずに",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-1",
         "reason-2"
       ]
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "検査対象のプログラムの内部構造及び内部仕様を基に，脆弱性の可能性がある箇所の処理で使われる入力値を変化させて実行することによって脆弱性を検出する。",
+      "judgement_span": "内部構造及び内部仕様を基に",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -208,11 +207,10 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "検査対象のプログラムの内部仕様を参照せずに，変数領域のあふれを見つけ出すツールを利用して，バッファオーバフローの脆弱性を検出する。",
-      "error_span": "検査対象のプログラムの内部仕様を参照せずに，変数領域のあふれを見つけ出すツールを利用して，バッファオーバフローの脆弱性を検出する。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "内部仕様を参照せずに",
+      "error_span": "内部仕様を参照せずに",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-1",
         "reason-2"
       ]
     }

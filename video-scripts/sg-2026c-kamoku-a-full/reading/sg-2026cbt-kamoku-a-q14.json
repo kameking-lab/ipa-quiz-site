@@ -731,7 +731,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ク]",
-      "say": "正解はク。空欄エーの一が火曜日の正午、空欄エーの二が四点五零、空欄エーの三がシーアイエスオーの組合せです。",
+      "say": "正解はク。火曜の正午、四点五零時間、最高情報セキュリティ責任者の組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -743,7 +743,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "まず目標復旧時点の七十二時間を使います。金曜日の正午から七十二時間前は火曜日の正午なので、空欄エーの一は火曜日の正午です。次に、木曜日の正午の障害では、土曜日のフルバックアップと、火曜日、木曜日の二回の増分バックアップを復元します。四時間に零点二五時間を二回分足すので、四点五零時間です。",
+      "say": "クの初めの答えは、火曜の正午でした。条件は、失ってよいデータが障害前の七十二時間分まで、という目標です。金曜の正午から三日戻ると、火曜の正午です。クの次の答えは、復元に四点五零時間でした。木曜の正午の障害では、土曜分の全体コピーと、火曜、木曜の増分コピーを使います。増分は、前のコピーから変わった部分です。全体の復元に四時間、増分は一回につき零点二五時間です。四時間に零点二五時間を二回足すと、四点五零時間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -754,7 +754,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計画を承認する責任者は、最高情報セキュリティ責任者のシーアイエスオーです。バックアップ作業を担当する人や、独立して監査する内部監査室長とは役割を区別します。この三つを満たすのがクです。",
+      "say": "クの最後は、シーアイエスオーでした。これは組織の情報セキュリティを統括する責任者です。計画を承認する役割に当たります。バックアップを担当する人や、運用を独立して点検する監査室長とは役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -765,7 +765,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "復元する時点、復元に掛かる時間、計画の承認者を分けて確認します。",
+      "say": "何時点のデータまで戻すか、作業に何時間かかるか、誰が計画を認めるかを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -777,78 +777,71 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：CISO",
-      "error_span": "a1：月曜日の正午，a2：4.25，a3：CISO",
+      "judgement_span": "a1：月曜日の正午",
+      "error_span": "a1：月曜日の正午",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：情報システム部の担当者",
-      "error_span": "a1：月曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "judgement_span": "a1：月曜日の正午",
+      "error_span": "a1：月曜日の正午",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "a1：月曜日の正午，a2：4.25，a3：内部監査室長",
-      "error_span": "a1：月曜日の正午，a2：4.25，a3：内部監査室長",
+      "judgement_span": "a1：月曜日の正午",
+      "error_span": "a1：月曜日の正午",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "a1：月曜日の正午，a2：4.50，a3：CISO",
-      "error_span": "a1：月曜日の正午，a2：4.50，a3：CISO",
+      "judgement_span": "a1：月曜日の正午",
+      "error_span": "a1：月曜日の正午",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
-      "judgement_span": "a1：月曜日の正午，a2：4.50，a3：情報システム部の担当者",
-      "error_span": "a1：月曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "judgement_span": "a1：月曜日の正午",
+      "error_span": "a1：月曜日の正午",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "カ",
       "verdict": "incorrect",
-      "judgement_span": "a1：火曜日の正午，a2：4.25，a3：情報システム部の担当者",
-      "error_span": "a1：火曜日の正午，a2：4.25，a3：情報システム部の担当者",
+      "judgement_span": "a2：4.25",
+      "error_span": "a2：4.25",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
       "choice_label": "キ",
       "verdict": "incorrect",
-      "judgement_span": "a1：火曜日の正午，a2：4.25，a3：内部監査室長",
-      "error_span": "a1：火曜日の正午，a2：4.25，a3：内部監査室長",
+      "judgement_span": "a2：4.25",
+      "error_span": "a2：4.25",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
@@ -865,22 +858,20 @@
     {
       "choice_label": "ケ",
       "verdict": "incorrect",
-      "judgement_span": "a1：火曜日の正午，a2：4.50，a3：情報システム部の担当者",
-      "error_span": "a1：火曜日の正午，a2：4.50，a3：情報システム部の担当者",
+      "judgement_span": "a3：情報システム部の担当者",
+      "error_span": "a3：情報システム部の担当者",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
         "reason-2"
       ]
     },
     {
       "choice_label": "コ",
       "verdict": "incorrect",
-      "judgement_span": "a1：火曜日の正午，a2：4.50，a3：内部監査室長",
-      "error_span": "a1：火曜日の正午，a2：4.50，a3：内部監査室長",
+      "judgement_span": "a3：内部監査室長",
+      "error_span": "a3：内部監査室長",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "reason-1",
         "reason-2"
       ]
     }
@@ -1054,5 +1045,37 @@
       "claim": "公式正答ラベル",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "復元する時点と復元作業の長さ",
+      "rows": [
+        [
+          "復元時点の目標",
+          "金曜12:00の72時間前 → 火曜12:00"
+        ],
+        [
+          "復元するコピー",
+          "土曜の全体＋火曜と木曜の増分"
+        ],
+        [
+          "復元作業の長さ",
+          "4 ＋ 0.25 × 2 ＝ 4.50時間"
+        ]
+      ],
+      "caption": "時点の目標と作業の長さを分ける",
+      "progressive": true,
+      "pinned_numbers": [
+        "目標復旧時点 72時間",
+        "全体の復元 4時間",
+        "増分の復元 0.25時間/回"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q14-p12-0.webp",
+    "/question-assets/qb-11/sg-2026cbt-kamoku-a/q14-p13-1.webp"
   ]
 }
