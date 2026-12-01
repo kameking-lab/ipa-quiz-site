@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。空気予熱器を設けて燃焼温度を高くする。",
+      "say": "正解は二番。燃焼用の空気を予熱して燃焼温度を上げることです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "燃焼温度を高めると空気中の窒素によるエヌオーエックス生成が増えやすくなります。空気予熱による高温化は、抑制策としては不適切です。設問が求めているのはエヌオーエックスの抑制です。",
+      "say": "二番は「空気を予熱し、燃焼温度を高くして窒素酸化物を抑える」でした。窒素酸化物の一部は、空気中の窒素と酸素が高温で反応してできます。燃焼温度を上げると、この反応は進みやすくなります。したがって温度を上げる方法は、抑制に適しません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "燃焼温度を高くする操作は、その目的と逆の方向に働くため選びます。",
+      "say": "空気中の窒素からできる窒素酸化物は、炎が高温になるほど増えやすくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "空気予熱器を設けて燃焼温度を高くする。",
-      "error_span": "空気予熱器を設けて燃焼温度を高くする。",
+      "judgement_span": "燃焼温度を高くする",
+      "error_span": "燃焼温度を高くする",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -223,6 +223,28 @@
       "literal": "NOX",
       "meaning": "記号、略語または単位の読み",
       "reading": "エヌオーエックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "温度による窒素酸化物の発生",
+      "rows": [
+        [
+          "空気を予熱",
+          "燃焼温度を上げる"
+        ],
+        [
+          "高温で燃焼",
+          "空気中の窒素が酸素と反応しやすい"
+        ],
+        [
+          "結果",
+          "窒素酸化物が増えやすい"
+        ]
+      ],
+      "caption": "燃焼温度を上げるのは抑制策にならない"
     }
   ]
 }

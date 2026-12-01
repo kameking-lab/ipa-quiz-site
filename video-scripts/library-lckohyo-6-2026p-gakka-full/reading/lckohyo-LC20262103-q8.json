@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。熱交換式空気予熱器は、燃焼ガスにより加熱された伝熱エレメントが空気側に移動し、空気を予熱するものである。",
+      "say": "正解は二番。熱交換式で、加熱された部材が空気側へ移動するとした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "加熱されたエレメントが空気側へ移動するのは再生式です。",
+      "say": "二番は「排ガスで暖めた伝熱部材が空気の側へ移る」でした。空気予熱器は、排ガスの熱で燃焼用の空気を暖めます。部材が動いて熱を受け取り、空気へ渡すのが再生式です。設問がいう熱交換式では、ガスと空気を隔てた壁を通して熱を渡します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱交換式は固定した伝熱面を介して燃焼ガスの熱を空気へ伝えます。",
+      "say": "ガスと空気の間を隔てた壁で熱を移すのか、暖まった部材が動くのかで見分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "熱交換式空気予熱器は、燃焼ガスにより加熱された伝熱エレメントが空気側に移動し、空気を予熱するものである。",
-      "error_span": "熱交換式空気予熱器は、燃焼ガスにより加熱された伝熱エレメントが空気側に移動し、空気を予熱するものである。",
+      "judgement_span": "伝熱エレメントが空気側に移動",
+      "error_span": "伝熱エレメントが空気側に移動",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "空気予熱器の2つの方式",
+      "rows": [
+        [
+          "熱交換式",
+          "壁を通してガスから空気へ熱を渡す"
+        ],
+        [
+          "再生式",
+          "暖まった部材が移動し、空気を暖める"
+        ]
+      ],
+      "caption": "部材が移動するのは再生式"
     }
   ]
 }

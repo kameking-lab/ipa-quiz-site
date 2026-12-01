@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。鋳鉄製ボイラーです。",
+      "say": "正解は二番。鋳鉄製ボイラーが該当します。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "対象となるのは鋳鉄製ボイラーです。圧力を有する水源の給水管を返り管に接続する扱いを、他の形式のボイラーと区別します。問われているのは水源の種類だけでなく、給水管の接続先が返り管である場合のボイラーの形式です。選択肢中の鋳鉄製を対応させます。",
+      "say": "二番は「鋳鉄製ボイラー」でした。返り管は、暖房を巡った水などがボイラーへ戻る配管です。ボイラー構造規格では、鋳鉄製ボイラーに水道など圧力のある水源をつなぐ場合、その水源の管を返り管に付けると定めています。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力を有する水源から鋳鉄製ボイラーに給水するときは、給水管の接続先が返り管です。",
+      "say": "圧力のある水源を返り管につなぐ規定は、設問の中では鋳鉄製ボイラーに対応します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -217,6 +217,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "鋳鉄製ボイラーの給水の接続先",
+      "rows": [
+        [
+          "水源の管",
+          "ボイラーの返り管へ接続"
+        ],
+        [
+          "返り管",
+          "循環した水がボイラーに戻る経路"
+        ]
+      ],
+      "caption": "水道など圧力のある水源の場合"
     }
   ]
 }

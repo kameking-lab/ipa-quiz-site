@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。プライミングは、蒸気流量が減少したときに発生する。",
+      "say": "正解は三番。蒸気の流量が減ったときにプライミングが起こる、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "プライミングは急激に蒸気使用量が増えた場合などに、水が蒸気とともに持ち出される現象です。蒸気流量の減少を原因とする説明が不適切です。",
+      "say": "三番は「蒸気の流量が減少するとプライミングが起こる」でした。キャリオーバは、蒸気に水が混じって外へ出ることです。プライミングはその一種で、蒸気の使用量が急に増える場合などに、水が一緒に持ち去られます。流量が減るとした点が逆です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蒸気とともに水が持ち出される点を、蒸気使用量の急増という条件と結び付けます。",
+      "say": "プライミングは蒸気の急な使用増加などで、ボイラーの水が蒸気に巻き込まれる現象です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "プライミングは、蒸気流量が減少したときに発生する。",
-      "error_span": "プライミングは、蒸気流量が減少したときに発生する。",
+      "judgement_span": "蒸気流量が減少したとき",
+      "error_span": "蒸気流量が減少したとき",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "プライミングが起きる流れ",
+      "rows": [
+        [
+          "きっかけ",
+          "蒸気の使用量が急に増える"
+        ],
+        [
+          "結果",
+          "水が蒸気と一緒に持ち出される"
+        ]
+      ],
+      "caption": "蒸気の急な使用増加などが引き金"
     }
   ]
 }

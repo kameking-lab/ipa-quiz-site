@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。空欄エーは、水。空欄ビーは、最低。空欄シーは、上。",
+      "say": "正解は二番。エーは水、ビーは最低、シーは上です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水側連絡管の取付け口は、水面計で見ることができる最低水位より上であってはなりません。エーは水、ビーは最低、シーは上です。",
+      "say": "二番は「水、最低、上」でした。水側連絡管は、ボイラーの水を水面測定装置につなぐ管です。途中に山や谷を作らず、取付け口は、水面計で確認できる最低の水位より上にしてはいけません。低い水位でも水側をつなげるようにするためです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水側の取付け口の高さは、見える最低水位を基準に判断します。",
+      "say": "水側の取付け口は、測れる最低水位と同じか、それより低い位置という関係です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -217,6 +217,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "水側連絡管の形と高さ",
+      "rows": [
+        [
+          "管の途中",
+          "中高や中低のない構造"
+        ],
+        [
+          "取付け口",
+          "水面計で見える最低水位以下"
+        ]
+      ],
+      "caption": "取付け口は最低水位より上にしない"
     }
   ]
 }

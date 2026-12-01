@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。ボイラーの最上部から天井、配管その他のボイラーの上部にある構造物までの距離は、原則として、一メートル以上としなければならない。",
+      "say": "正解は二番。ボイラーの上部と天井などの間を、原則として一メートル以上とする記述です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "上部の構造物までの距離は原則として一点二メートル以上です。",
+      "say": "二番は「本体の上から天井などまで一メートル以上」でした。上の空間は、附属品を点検したり扱ったりするために設けます。安全規則では、設問の条件なら原則として一点二メートル以上です。一メートルではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一メートル以上とする選択肢が、公表問題で問う法令の数値と一致しません。",
+      "say": "ボイラー本体の最上部から上の構造物までは、原則として一点二メートル以上を確保します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ボイラーの最上部から天井、配管その他のボイラーの上部にある構造物までの距離は、原則として、１ｍ以上としなければならない。",
-      "error_span": "ボイラーの最上部から天井、配管その他のボイラーの上部にある構造物までの距離は、原則として、１ｍ以上としなければならない。",
+      "judgement_span": "原則として、１ｍ以上",
+      "error_span": "原則として、１ｍ以上",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -224,6 +224,20 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "ボイラー室の上部に必要な間隔",
+      "rows": [
+        [
+          "設問の条件",
+          "原則1.2 m以上"
+        ]
+      ],
+      "caption": "測る区間は本体の最上部から天井などまで"
     }
   ]
 }

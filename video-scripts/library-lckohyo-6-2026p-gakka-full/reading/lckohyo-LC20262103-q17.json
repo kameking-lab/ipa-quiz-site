@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。電極式では、一週間に一回以上、水の純度の上昇による電気伝導率の低下を防ぐため、検出筒内のブローを行う。",
+      "say": "正解は三番。電極式の検出筒の水を、週に一回以上排出するとした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電極式の検出筒は、日常のブローで水質の偏りなどを防ぎます。",
+      "say": "三番は「水が電気を通しにくくなるのを防ぐため、週一回以上ブローする」でした。電極式は、水が電気を通すことで水位を検出します。ブローは検出筒の水を排出して入れ替えることです。これは一週間に一回以上ではなく、一日に一回以上行います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一週間に一回以上でよいとする頻度が不適切で、一日に一回以上の実施が必要です。",
+      "say": "電極式の検出筒のブローは週単位ではなく、日ごとに確認する点検です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "電極式では、１週間に１回以上、水の純度の上昇による電気伝導率の低下を防ぐため、検出筒内のブローを行う。",
-      "error_span": "電極式では、１週間に１回以上、水の純度の上昇による電気伝導率の低下を防ぐため、検出筒内のブローを行う。",
+      "judgement_span": "１週間に１回以上",
+      "error_span": "１週間に１回以上",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -223,6 +223,24 @@
       "literal": "～",
       "meaning": "原文中の範囲・区切り・演算",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "電極式水位検出器の点検",
+      "rows": [
+        [
+          "検出の仕組み",
+          "水が電気を通す性質を利用"
+        ],
+        [
+          "検出筒のブロー",
+          "1日1回以上"
+        ]
+      ],
+      "caption": "週1回では足りない"
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。高圧のもの及び大容量のものに適する。",
+      "say": "正解は二番。丸ボイラーが高圧や大容量に適するとした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "丸ボイラーは保有水量が多く負荷変動に対する圧力変化が小さい一方、高圧、大容量には水管ボイラーの方が適しています。設問は丸ボイラーの一般的特徴を問うものです。",
+      "say": "二番は「丸ボイラーは高圧や大容量に適する」でした。丸ボイラーは、多くの水を太い胴に入れます。水管式では、圧力を受ける水を細い管に流し、管の本数を増やして熱を受ける面を確保できます。高圧や大容量には水管式が適しています。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水を多く保有する特徴を、そのまま高圧、大容量向きと読み替えないことが要点です。",
+      "say": "大量の水を胴に持つ丸ボイラーと、細い管に水を流す水管ボイラーを区別しましょう。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高圧のもの及び大容量のものに適する。",
-      "error_span": "高圧のもの及び大容量のものに適する。",
+      "judgement_span": "高圧のもの及び大容量のものに適する",
+      "error_span": "高圧のもの及び大容量のものに適する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "丸ボイラーと水管ボイラー",
+      "rows": [
+        [
+          "丸ボイラー",
+          "太い胴に多くの水を持つ"
+        ],
+        [
+          "水管ボイラー",
+          "細い管の中に水が流れる"
+        ]
+      ],
+      "caption": "高圧・大容量には水管式が向く"
     }
   ]
 }

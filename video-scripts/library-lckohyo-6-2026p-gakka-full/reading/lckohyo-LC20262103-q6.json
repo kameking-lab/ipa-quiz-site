@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。平形透視式水面計は、光線の屈折率の相違を利用し、蒸気部は赤色に、水部は緑色、青色、に見える。",
+      "say": "正解は五番。平形透視式水面計で蒸気が赤、水が緑や青に見えるとした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "蒸気部を赤、水部を緑などで表示するのは二色水面計の説明です。",
+      "say": "五番は「平形透視式では蒸気は赤、水は緑か青」でした。透視式の水面計は、向こう側から光を通して、ガラス越しに水面を確かめます。光の曲がり方の差を使い、蒸気と水を別の色で見せるのは、二色水面計の説明です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平形透視式水面計の一般的な説明としては不適切です。",
+      "say": "赤い蒸気部と緑や青の水部に見える、という特徴は二色水面計に対応します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -212,8 +212,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "平形透視式水面計は、光線の屈折率の相違を利用し、蒸気部は赤色に、水部は緑色(青色)に見える。",
-      "error_span": "平形透視式水面計は、光線の屈折率の相違を利用し、蒸気部は赤色に、水部は緑色(青色)に見える。",
+      "judgement_span": "蒸気部は赤色に、水部は緑色(青色)に見える",
+      "error_span": "蒸気部は赤色に、水部は緑色(青色)に見える",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -223,6 +223,24 @@
       "literal": "MPa",
       "meaning": "記号、略語または単位の読み",
       "reading": "メガパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "水面を見分ける水面計",
+      "rows": [
+        [
+          "平形透視式",
+          "ガラスを通して水面を見る"
+        ],
+        [
+          "2色水面計",
+          "蒸気と水を別の色で示す"
+        ]
+      ],
+      "caption": "同じ水面でも見せ方が異なる"
     }
   ]
 }

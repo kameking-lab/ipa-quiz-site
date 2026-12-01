@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。満水保存法は、休止期間が三か月以上の長期にわたる場合に採用される。",
+      "say": "正解は四番。三か月以上の長い休止で満水保存法を選ぶ、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "満水保存は比較的短い休止期間に用います。三か月以上の長期には通常、乾燥保存などを選ぶため、この説明が不適切です。",
+      "say": "四番は「満水保存は三か月以上の長期の休止に使う」でした。保存は、運転しない間に内部がさびるのを防ぐために行います。満水にして空気との接触を抑える方法は、比較的短い休止に向いています。長い休止では、水を除いて内部を乾燥させる方法などを考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保存する期間と保存法の対応を問う記述なので、満水という方法名だけで判断しないことが要点です。",
+      "say": "休止中の保存では、休む長さに応じて、水を満たす方法と乾かす方法を区別します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,8 +204,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "満水保存法は、休止期間が３か月以上の長期にわたる場合に採用される。",
-      "error_span": "満水保存法は、休止期間が３か月以上の長期にわたる場合に採用される。",
+      "judgement_span": "３か月以上の長期にわたる",
+      "error_span": "３か月以上の長期にわたる",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -223,6 +223,24 @@
       "literal": "～",
       "meaning": "原文中の範囲・区切り・演算",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "休止中のボイラーの保存",
+      "rows": [
+        [
+          "満水保存",
+          "比較的短い休止で用いる"
+        ],
+        [
+          "乾燥保存",
+          "長い休止で用いる方法の1つ"
+        ]
+      ],
+      "caption": "長期休止には乾燥保存などを検討"
     }
   ]
 }

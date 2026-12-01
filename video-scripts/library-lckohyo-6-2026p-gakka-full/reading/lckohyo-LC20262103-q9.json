@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。蒸気圧力制限器と比例帯設定ねじの組合せです。",
+      "say": "正解は四番。蒸気圧力制限器と比例帯設定ねじの組合せが不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "蒸気圧力制限器は圧力が限界に達したとき作動させる機器です。比例帯設定ねじは比例制御の調節器に関係するため、この組合せが不適切です。",
+      "say": "四番は「蒸気圧力制限器に比例帯設定ねじ」でした。圧力制限器は、蒸気の圧力が決めた上限に達したときに作動します。比例帯は、圧力などの変化に合わせて出力を少しずつ調節する範囲です。ねじはその範囲を調節するもので、圧力制限器の部品ではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設定圧力で制限する機能と、比例帯を設定して連続的に調節する機能を区別します。",
+      "say": "上限に達したときの停止と、目標に近づけるための連続した調節を分けて考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,8 +204,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "蒸気圧力制限器 ………… 比例帯設定ねじ",
-      "error_span": "蒸気圧力制限器 ………… 比例帯設定ねじ",
+      "judgement_span": "比例帯設定ねじ",
+      "error_span": "比例帯設定ねじ",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "圧力の上限と通常の調節",
+      "rows": [
+        [
+          "蒸気圧力制限器",
+          "上限に達すると作動"
+        ],
+        [
+          "比例制御の調節器",
+          "変化に応じて出力を連続的に調整"
+        ]
+      ],
+      "caption": "比例帯の設定は連続した調節に使う"
     }
   ]
 }

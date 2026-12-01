@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。貯蔵タンクの油送入管は、タンクの底部から二十から三十センチメートル上方に取り付ける。",
+      "say": "正解は三番。底から二十から三十センチメートル上に付ける管を、油送入管とした記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "底部から二十から三十センチメートル上方に設けるのは油取出し管です。",
+      "say": "三番は「タンクの底から二十から三十センチメートル上に付けるのは油送入管」でした。送入管は油を入れる管です。この高さに置くのは、油を外へ取り出す管です。取り出す位置を底より上にすれば、底にたまる水や沈殿物を吸い込みにくくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油送入管はタンク上部へ取り付けるので、配管の役割を取り違えています。",
+      "say": "タンクに油を入れる管と、底の水や沈殿物を避けて取り出す管を区別します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "貯蔵タンクの油送入管は、タンクの底部から20～30cm上方に取り付ける。",
-      "error_span": "貯蔵タンクの油送入管は、タンクの底部から20～30cm上方に取り付ける。",
+      "judgement_span": "油送入管",
+      "error_span": "油送入管",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -228,6 +228,24 @@
       "literal": "～",
       "meaning": "原文中の範囲・区切り・演算",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "燃料油タンクに付ける管",
+      "rows": [
+        [
+          "油送入管",
+          "タンクに油を入れる"
+        ],
+        [
+          "油取出し管",
+          "底より上から油を出す"
+        ]
+      ],
+      "caption": "底から20〜30 cm上は取出し管"
     }
   ]
 }

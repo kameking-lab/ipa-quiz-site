@@ -142,7 +142,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。貫流ボイラーは、水循環を良くするため、水と気泡の混合体が上昇する管と、水が下降する管を区別して設けているものが多い。",
+      "say": "正解は三番。貫流ボイラーには上昇管と下降管を設けるものが多い、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "貫流ボイラーは給水が管系を一方向に通って蒸気となる構造です。",
+      "say": "三番は「貫流ボイラーでは、水と気泡が上がる管と、水が下がる管を分ける」でした。これらの管を分けるのは、水が戻って繰り返し流れる方式です。貫流ボイラーでは、送った水が管を一方向に通る間に熱を受け、蒸気になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上昇管と下降管を分けて循環させる水管ボイラーの説明とは異なります。",
+      "say": "貫流式は入った水が一方向に抜け、循環式は水が戻る経路を持ちます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "貫流ボイラーは、水循環を良くするため、水と気泡の混合体が上昇する管と、水が下降する管を区別して設けているものが多い。",
-      "error_span": "貫流ボイラーは、水循環を良くするため、水と気泡の混合体が上昇する管と、水が下降する管を区別して設けているものが多い。",
+      "judgement_span": "上昇する管と、水が下降する管",
+      "error_span": "上昇する管と、水が下降する管",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "貫流式と循環式の水の流れ",
+      "rows": [
+        [
+          "貫流式",
+          "給水が一方向に流れて蒸気になる"
+        ],
+        [
+          "循環式",
+          "加熱側から上がった水が下降側に戻る"
+        ]
+      ],
+      "caption": "管を通る回数と流れる方向で区別"
     }
   ]
 }
