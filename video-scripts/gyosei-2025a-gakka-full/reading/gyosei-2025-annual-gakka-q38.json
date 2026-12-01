@@ -160,7 +160,7 @@
       "id": "q38-reveal-1",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解は5番。議事録に異議をとどめない取締役を賛成したものとみなすという記述です。",
+      "say": "正解は5番。議事録に異議を残さなかった取締役は、賛成したと推定されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "q38-reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤り。議事録に異議を留めない決議参加取締役は賛成したものと推定される。反証を許さないみなすではない。",
+      "say": "五番は、決議に参加した取締役が、議事録に異議を残さず署名などをした場合です。会社法は、その人が賛成したと推定します。反対した証拠があれば、この推定を覆せます。問題のように、反対の証拠があっても賛成と扱う、みなすという規定はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "q38-reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい。募集社債の重要事項は取締役会の専決事項で、個々の取締役に委任できない。",
+      "say": "一番は、募集する社債の総額などの重要な決定を、一人の取締役に任せられないという内容です。取締役会自体で決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "q38-reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい。競業取引をした取締役は、取引後遅滞なく重要な事実を取締役会に報告する必要がある。",
+      "say": "二番は、取締役が自分のために、会社と同じ分野の取引をした場合です。取引の後、遅滞なく重要な事実を取締役会へ報告します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "q38-reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい。取締役会を招集する取締役は定款又は取締役会で指定できる。",
+      "say": "三番は、取締役会を開くよう呼びかける取締役を決める場合です。定款または取締役会で、その人を指定できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "q38-reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しい。特別利害関係取締役は当該決議の議決に参加できない。",
+      "say": "四番は、議案について特別の利害を持つ取締役です。その議案の議決には加われません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "q38-summary-1",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "推定は反証を許すため、みなすという表現と同じではありません。",
+      "say": "議事録に異議がなければ、まず賛成したと扱い、反対した証拠が出れば見直せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,8 +270,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "取締役会の決議に参加した取締役が、当該取締役会の議事録に異議をとどめない\nで署名または記名押印した場合には、当該決議に賛成したものとみなされる。",
-      "error_span": "取締役会の決議に参加した取締役が、当該取締役会の議事録に異議をとどめない\nで署名または記名押印した場合には、当該決議に賛成したものとみなされる。",
+      "judgement_span": "当該決議に賛成したものとみなされる",
+      "error_span": "当該決議に賛成したものとみなされる",
       "reason_mode": "detailed",
       "covered_by": "q38-reason-1"
     }
@@ -319,6 +319,28 @@
     {
       "claim": "解説中の関連する法令の規律（関連条項は source-check.json に記録）",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000086/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38-reason-1",
+        "q38-reason-2",
+        "q38-reason-3",
+        "q38-reason-4"
+      ],
+      "kind": "compare",
+      "title": "議事録に異議がないとき",
+      "rows": [
+        [
+          "法律の扱い",
+          "賛成したと推定"
+        ],
+        [
+          "反対を示す証拠がある場合",
+          "推定を覆せる"
+        ]
+      ]
     }
   ]
 }

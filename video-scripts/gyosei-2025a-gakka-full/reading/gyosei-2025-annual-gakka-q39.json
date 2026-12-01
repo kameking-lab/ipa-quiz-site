@@ -160,7 +160,7 @@
       "id": "q39-reveal-1",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解は4番。常勤監査役を株主総会の決議で選定するという記述です。",
+      "say": "正解は4番。常勤監査役を選ぶのは、監査役会です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "q39-reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。誤り。常勤監査役は株主総会ではなく監査役会が監査役の中から選定する。",
+      "say": "四番は、株主総会が監査役の中から常勤の人を選ぶという内容です。どの監査役を常勤とするかは、監査役会が監査役の中から選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "q39-reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい。会計監査人設置会社は両委員会型の例外を除き監査役を置かなければならない。",
+      "say": "一番は、会計監査人を置く会社に監査役が必要かという内容です。監査等委員会や指名委員会等を置く会社などを除き、監査役を置きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "q39-reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい。監査役は原則取締役会に出席し必要な意見を述べる義務があり、特別取締役の会議には別の規律がある。",
+      "say": "二番は、監査役が取締役会へ出席し、必要なときに意見を述べるという内容です。原則としてその義務があります。特別取締役による議決の定めがある場合には、別の規定が働きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "q39-reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい。非公開で監査役会、会計監査人を置かない会社は、定款で監査範囲を会計に限定できる。",
+      "say": "三番は、株式が公開されておらず、監査役会も会計監査人も置かない会社です。この場合は、定款で監査役の仕事を会計の監査に限れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "q39-reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。正しい。列挙された役員等が全監査役に必要事項を通知した場合は、監査役会への報告を省略できる。",
+      "say": "五番は、取締役などが、監査役会に報告すべき事項をすべての監査役に通知した場合です。この場合は、改めて監査役会に報告する必要はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "q39-summary-1",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "監査役の選任と、常勤の監査役の選定は区別しましょう。",
+      "say": "監査役の中から常勤の人を決める権限は、監査役会にあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,8 +262,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "監査役会設置会社においては、常勤の監査役は、監査役の中から株主総会の決議\nによって選任しなければならない。",
-      "error_span": "監査役会設置会社においては、常勤の監査役は、監査役の中から株主総会の決議\nによって選任しなければならない。",
+      "judgement_span": "株主総会の決議\nによって選任しなければならない",
+      "error_span": "株主総会の決議\nによって選任しなければならない",
       "reason_mode": "detailed",
       "covered_by": "q39-reason-1"
     },
@@ -319,6 +319,32 @@
     {
       "claim": "解説中の関連する法令の規律（関連条項は source-check.json に記録）",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000086/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39-reason-1",
+        "q39-reason-2",
+        "q39-reason-3",
+        "q39-reason-4"
+      ],
+      "kind": "table",
+      "title": "監査役会と監査役の役割",
+      "rows": [
+        [
+          "常勤監査役の選定",
+          "監査役会が監査役から選ぶ"
+        ],
+        [
+          "取締役会への出席",
+          "監査役が原則として出席し、必要な意見を述べる"
+        ],
+        [
+          "監査役会への報告",
+          "全監査役への所定の通知があれば省略可"
+        ]
+      ]
     }
   ]
 }

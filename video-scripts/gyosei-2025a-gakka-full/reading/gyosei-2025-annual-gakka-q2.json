@@ -189,7 +189,7 @@
       "id": "q2-reveal-1",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解は4番。裁判員の過半数の意見によって判断するという記述です。",
+      "say": "正解は4番。裁判員だけの多数決で決まるという記述が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "q2-reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。誤り。裁判員だけで決めるのではなく、原則として裁判官、裁判員双方の意見を含む合議体の過半数を必要とする。",
+      "say": "四番は、裁判官の意見を聞いてから、裁判員だけで多数決をするという内容です。有罪などの判断では、裁判官と裁判員を合わせて過半数が必要です。その多数には、裁判官と裁判員が少なくとも一人ずつ入っていなければなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "q2-reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい。衆議院議員の選挙権を有する者から、くじ等の無作為な方法で裁判員が選任される。",
+      "say": "一番は、選挙権を持つ人から、くじなどで裁判員を選ぶという内容です。人の好みで選ばない方法を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "q2-reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい。欠格等の法定事由があれば、検察官、被告人、弁護人は解任を請求できる。",
+      "say": "二番は、検察官、被告人、弁護人が裁判員の解任を求める場合です。法律が定めた理由があれば、裁判所に請求できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "id": "q2-reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい。裁判員は地方裁判所の一定の重大な刑事事件に参加する。",
+      "say": "三番は、裁判員が地方裁判所の刑事裁判に参加するという内容です。法律で定められた重大な事件が対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -244,7 +244,7 @@
       "id": "q2-reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。正しい。評議の秘密の漏示には裁判員法の罰則があり、守秘義務は任務終了後も続く。",
+      "say": "五番は、話合いの内容を外に漏らした場合です。裁判員には評議の秘密を守る義務があり、漏らすと罰則の対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "id": "q2-summary-1",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "評決では、裁判官と裁判員の双方の意見が必要かを確かめましょう。",
+      "say": "裁判員が加わる判断では、裁判官と裁判員を合わせて多数を数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -291,8 +291,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "裁判員の関与する判断は、合議体を構成する裁判官の意見を聞いた上で、裁判員\nの過半数の意見によって行われる。",
-      "error_span": "裁判員の関与する判断は、合議体を構成する裁判官の意見を聞いた上で、裁判員\nの過半数の意見によって行われる。",
+      "judgement_span": "裁判員\nの過半数の意見によって行われる",
+      "error_span": "裁判員\nの過半数の意見によって行われる",
       "reason_mode": "detailed",
       "covered_by": "q2-reason-1"
     },
@@ -349,6 +349,28 @@
     {
       "claim": "問題文、引用判例・法令の文言",
       "source": "https://gyosei-shiken.or.jp/pdf/r7_mondai.pdf#問題2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2-reason-1",
+        "q2-reason-2",
+        "q2-reason-3",
+        "q2-reason-4"
+      ],
+      "kind": "steps",
+      "title": "有罪などの判断に必要な多数",
+      "rows": [
+        [
+          "合計",
+          "裁判官と裁判員を合わせて過半数"
+        ],
+        [
+          "内訳",
+          "多数に裁判官と裁判員がそれぞれ1人以上"
+        ]
+      ]
     }
   ]
 }

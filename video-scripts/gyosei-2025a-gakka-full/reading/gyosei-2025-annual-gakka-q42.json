@@ -516,7 +516,7 @@
       "id": "q42-reveal-1",
       "role": "reveal",
       "source_ref": "answer",
-      "say": "正解は、空欄アが3番、対象事項、空欄イが6番、目的、空欄ウが19番、矛盾抵触、空欄エが16番、地方の実情です。",
+      "say": "正解は、空欄アが3番、対象事項、空欄イが6番、目的、空欄ウが19番、矛盾抵触、空欄エが16番、地方の実情です。条例と国の法令を比べる順序を整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -527,7 +527,7 @@
       "id": "q42-reason-1",
       "role": "reason",
       "source_ref": "answer_slots[ア]",
-      "say": "空欄ア。規制の対象事項の重なりだけでは決まりません。",
+      "say": "アの後には、規定の文言を対比するだけでは決めないと続きます。何を規制するかという対象事項の重なりだけでは、違反かどうかは決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -538,7 +538,7 @@
       "id": "q42-reason-2",
       "role": "reason",
       "source_ref": "answer_slots[イ]",
-      "say": "空欄イ。法令と条例それぞれの目的を比較します。",
+      "say": "イは、法律と条例が何を達成しようとしたかです。後半の、別の目的で定めた条例という文にも入る言葉です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -549,7 +549,7 @@
       "id": "q42-reason-3",
       "role": "reason",
       "source_ref": "answer_slots[ウ]",
-      "say": "空欄ウ。目的・内容・効果に矛盾抵触があるかで判断します。",
+      "say": "ウの前では、趣旨や目的、内容、効果を比べています。両方の規定が互いに食い違ったり妨げ合ったりするかを示す、矛盾抵触が入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -560,7 +560,7 @@
       "id": "q42-reason-4",
       "role": "reason",
       "source_ref": "answer_slots[エ]",
-      "say": "空欄エ。地方の実情に応じた規制が許容されることがあります。",
+      "say": "エの前では、国の法令が全国どこでも同じ規制にする趣旨かを確認しています。地域ごとの事情に合う規制を許していれば、地方の実情に応じて別の規制を置けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -571,7 +571,7 @@
       "id": "q42-reason-5",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番、立法事実。法律の必要性を支える社会的事実で、規制される対象そのものではない。",
+      "say": "一番の立法事実は、法律が必要になった社会的な事情です。アは、法律と条例が何を規制するかを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -582,7 +582,7 @@
       "id": "q42-reason-6",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番、立法経緯。制定に至る過程であり、引用箇所の規制目的そのものではない。",
+      "say": "十番の立法経緯は、法律ができるまでの経過です。イは規制によって何を実現したいかを表すので、目的が合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -593,7 +593,7 @@
       "id": "q42-reason-7",
       "role": "reason",
       "source_ref": "choices[18]",
-      "say": "18番、委任関係。権限を委ねる関係で、条例には常に個別の委任が必要なわけではない。",
+      "say": "十八番の委任関係は、権限を他の機関などに任せる関係です。この箇所は、国の規制が地域ごとの事情に合う規制を許す場合を述べています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -604,7 +604,7 @@
       "id": "q42-summary-1",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "国法が地方の実情に応じた別の規制を容認しているかも判断材料です。",
+      "say": "対象と文言を確認したうえで、目的、内容、効果まで比べて、条例と法令の間に矛盾がないか判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -878,6 +878,36 @@
     {
       "claim": "問題文、引用判例・法令の文言",
       "source": "https://gyosei-shiken.or.jp/pdf/r7_mondai.pdf#問題42"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42-reason-1",
+        "q42-reason-2",
+        "q42-reason-3",
+        "q42-reason-4"
+      ],
+      "kind": "steps",
+      "title": "国の法令と条例の照らし方",
+      "rows": [
+        [
+          "ア 3 対象事項",
+          "何を規制しているか"
+        ],
+        [
+          "イ 6 目的",
+          "規制で何を実現しようとするか"
+        ],
+        [
+          "ウ 19 矛盾抵触",
+          "規定が食い違ったり妨げ合ったりするか"
+        ],
+        [
+          "エ 16 地方の実情",
+          "国が地域に合う別の規制を許しているか"
+        ]
+      ]
     }
   ]
 }
