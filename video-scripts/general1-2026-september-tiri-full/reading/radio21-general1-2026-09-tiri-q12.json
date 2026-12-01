@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。モンドルフォです。",
+      "say": "正解は1番。イタリア東岸、アドリア海に臨むモンドルフォです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "モンドルフォはイタリアのアドリア海側です。ラ、マッダレーナはサルデーニャ島の北東側です。",
+      "say": "1番はモンドルフォでした。イタリア半島の東側には、細長いアドリア海があります。モンドルフォは、この海に面したイタリア側の地点です。ラ、マッダレーナは反対側の海にあるサルデーニャ島の北東に位置します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イタリア半島の東岸と西側の島を分けて見ます。",
+      "say": "モンドルフォは、イタリア半島のアドリア海側にある地名です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,15 +198,19 @@
       "judgement_span": "Mondolfo",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "La Maddalena",
       "error_span": "La Maddalena",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Malta Radio",
       "error_span": "Malta Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Limnos",
       "error_span": "Limnos",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Tarifa",
       "error_span": "Tarifa",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -276,5 +286,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q12"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
   ]
 }

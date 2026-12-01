@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ジブラルタル海峡です。",
+      "say": "正解は1番。大西洋から地中海へ入る、ジブラルタル海峡です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "地中海と大西洋の間にある狭い出口がジブラルタル海峡です。ホルムズ海峡はペルシャ湾の出口です。",
+      "say": "1番はジブラルタル海峡でした。地中海の西の出口では、ヨーロッパのイベリア半島とアフリカのモロッコが近づいています。その間を通ると大西洋に出ます。ホルムズ海峡はペルシャ湾の出口で、つなぐ水域が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "海峡はどの海に出入りする航路かと一緒に覚えます。",
+      "say": "ジブラルタル海峡は、ヨーロッパとアフリカの間で、大西洋と地中海をつなぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "Str. of Gibraltar",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,15 +208,19 @@
       "judgement_span": "Skagerrak",
       "error_span": "Skagerrak",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Str. of Hormuz",
       "error_span": "Str. of Hormuz",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Bab al-Mandab",
       "error_span": "Bab al-Mandab",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Mozambique Ch.",
       "error_span": "Mozambique Ch.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q29"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "大きな海の出口にある海峡",
+      "rows": [
+        [
+          "ジブラルタル海峡",
+          "大西洋と地中海"
+        ],
+        [
+          "ホルムズ海峡",
+          "ペルシャ湾とオマーン湾"
+        ]
+      ],
+      "caption": "どの水域をつなぐかを確認"
     }
   ]
 }

@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アレクサンドリア、ラジオです。",
+      "say": "正解は4番。エジプトの地中海沿岸、アレクサンドリアの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ナイル川デルタの西にあるエジプトの港がアレクサンドリアです。カサブランカとアガディールはモロッコの大西洋岸です。",
+      "say": "4番はアレクサンドリア、ラジオでした。ナイル川はエジプトを北へ流れ、河口で枝分かれして地中海に注ぎます。その河口の広がりの西側に、アレクサンドリアがあります。カサブランカとアガディールは、アフリカ北西部の大西洋岸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "北アフリカでは、地中海と大西洋のどちらに面するかが手掛かりになります。",
+      "say": "アレクサンドリアを、ナイル川の河口に近い地中海の港として覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,16 +210,20 @@
       "verdict": "incorrect",
       "judgement_span": "Casablanca Radio",
       "error_span": "Casablanca Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Agadir Radio",
       "error_span": "Agadir Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "Djibouti Radio",
       "error_span": "Djibouti Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "Alexandria Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "Las Palmas Radio",
       "error_span": "Las Palmas Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -288,6 +298,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q21"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "アフリカ北部の局と海",
+      "rows": [
+        [
+          "アレクサンドリア",
+          "エジプトの地中海岸"
+        ],
+        [
+          "カサブランカ・アガディール",
+          "モロッコの大西洋岸"
+        ]
+      ],
+      "caption": "地中海と大西洋の沿岸を分ける"
     }
   ]
 }

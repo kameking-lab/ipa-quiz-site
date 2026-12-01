@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ポートエリザベス、ラジオです。",
+      "say": "正解は4番。南アフリカの南岸、ポートエリザベスの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "南アフリカ南岸の東寄りにある局がポートエリザベスです。ケープタウンは大陸の南西端寄りです。",
+      "say": "4番はポートエリザベス、ラジオでした。南アフリカの海岸をケープタウンから東へたどると、南岸の東寄りにポートエリザベスがあります。ケープタウンは同じ国でも、アフリカ大陸の南西端に近い港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "南アフリカの南岸では、候補の港の東西の位置を比べます。",
+      "say": "南アフリカの南岸では、ケープタウンより東にポートエリザベスがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,15 +198,19 @@
       "judgement_span": "Walvis Bay Radio",
       "error_span": "Walvis Bay Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Cape Town Radio",
       "error_span": "Cape Town Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Ascension Radio",
       "error_span": "Ascension Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Port Elizabeth Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "S. Helena Radio",
       "error_span": "S. Helena Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q22"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "南アフリカ南部の2つの港",
+      "rows": [
+        [
+          "西寄り",
+          "ケープタウン"
+        ],
+        [
+          "東寄り",
+          "ポートエリザベス"
+        ]
+      ],
+      "caption": "南岸を西から東へたどる"
     }
   ]
 }

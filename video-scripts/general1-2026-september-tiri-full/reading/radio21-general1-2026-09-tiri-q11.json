@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。パレルモ、ラジオです。",
+      "say": "正解は5番。シチリア島北岸にある、パレルモの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "シチリア島北岸のパレルモにある局です。クロトーネはイタリア半島の南部にあります。",
+      "say": "5番はパレルモ、ラジオでした。イタリア半島の先を長靴のつま先に見立てると、その近くにシチリア島があります。パレルモはその島の北岸です。クロトーネは島の港ではなく、イタリア半島の南のほうにあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イタリア半島からシチリア島を見つけ、島の北岸を確認します。",
+      "say": "半島の先の沖にシチリア島があり、その北側にパレルモがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "Olympia Radio",
       "error_span": "Olympia Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "Coruna Radio",
       "error_span": "Coruna Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,15 +231,19 @@
       "judgement_span": "Alger Radio",
       "error_span": "Alger Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Crotone Radio",
       "error_span": "Crotone Radio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "Palermo Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -288,6 +298,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "イタリア南部の2つの海岸局",
+      "rows": [
+        [
+          "パレルモ",
+          "シチリア島北岸"
+        ],
+        [
+          "クロトーネ",
+          "イタリア半島南部"
+        ]
+      ],
+      "caption": "島か半島かを見分ける"
     }
   ]
 }

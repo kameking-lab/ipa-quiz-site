@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。モーリシャスです。",
+      "say": "正解は2番。マダガスカルより東のインド洋にある、モーリシャスです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マダガスカルの東にある島がモーリシャスです。ケープコランバインとダカールはアフリカ大陸の大西洋側です。",
+      "say": "2番はモーリシャスでした。アフリカの南東沖にある大きな島がマダガスカルです。そこからさらに東のインド洋にモーリシャスがあります。ダカールはアフリカの反対側、セネガルの大西洋岸の都市です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マダガスカルを基準に、その東にある島を見つけます。",
+      "say": "大陸から東へ、マダガスカル、モーリシャスの順に位置します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,8 +197,10 @@
       "verdict": "incorrect",
       "judgement_span": "Cape Columbine",
       "error_span": "Cape Columbine",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,15 +208,19 @@
       "judgement_span": "Mauritius",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Dakar",
       "error_span": "Dakar",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Mar del Plata",
       "error_span": "Mar del Plata",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Sao Vicente Radio",
       "error_span": "Sao Vicente Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q24"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "アフリカ南東沖の島の並び",
+      "rows": [
+        [
+          "西",
+          "アフリカ大陸"
+        ],
+        [
+          "中間",
+          "マダガスカル"
+        ],
+        [
+          "さらに東",
+          "モーリシャス"
+        ]
+      ],
+      "caption": "インド洋を西から東にたどる"
     }
   ]
 }

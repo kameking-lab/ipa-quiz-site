@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イオニア海です。",
+      "say": "正解は5番。アドリア海の出口より南に広がる、イオニア海です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イオニア海はオトラント海峡の南側です。海峡の北側に細長く伸びる海がアドリア海です。",
+      "say": "5番はイオニア海でした。イタリアとバルカン半島に挟まれた細いアドリア海を南へたどると、オトラント海峡を通ります。その先の、南イタリアとギリシャの間に広がる海がイオニア海です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オトラント海峡を境に、北がアドリア海、南がイオニア海です。",
+      "say": "北から、アドリア海、オトラント海峡、イオニア海の順です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "Tyrrhenian Sea",
       "error_span": "Tyrrhenian Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,15 +208,19 @@
       "judgement_span": "Aegean Sea",
       "error_span": "Aegean Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Adriatic Sea",
       "error_span": "Adriatic Sea",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Ligurian Sea",
       "error_span": "Ligurian Sea",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Ionian Sea",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q19"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "アドリア海から南へ向かう経路",
+      "rows": [
+        [
+          "北",
+          "アドリア海"
+        ],
+        [
+          "境目",
+          "オトラント海峡"
+        ],
+        [
+          "南",
+          "イオニア海"
+        ]
+      ],
+      "caption": "海と海の境目がオトラント海峡"
     }
   ]
 }

@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。サルデーニャです。",
+      "say": "正解は3番。コルシカ島のすぐ南にある、サルデーニャ島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "サルデーニャ島のすぐ北にはフランスのコルシカ島があります。シチリア島はイタリア半島の南端の沖です。",
+      "say": "3番はサルデーニャでした。イタリア半島の西には、島が南北に並んでいます。北がフランスのコルシカ島で、そのすぐ南がイタリアのサルデーニャ島です。シチリア島を探すなら、イタリア半島の南端近くへ移ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コルシカ島の南がサルデーニャ島です。",
+      "say": "イタリア半島の西で、コルシカ島の南にある大きな島がサルデーニャです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,15 +198,19 @@
       "judgement_span": "Mallorca",
       "error_span": "Mallorca",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Sicilia",
       "error_span": "Sicilia",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Sardegna",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Kriti（Crete）",
       "error_span": "Kriti（Crete）",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Menorca",
       "error_span": "Menorca",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -280,6 +290,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q17"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "イタリア周辺の大きな島",
+      "rows": [
+        [
+          "サルデーニャ",
+          "半島の西、コルシカ島の南"
+        ],
+        [
+          "シチリア",
+          "半島の南端の沖"
+        ]
+      ],
+      "caption": "半島の西と南端を区別"
     }
   ]
 }

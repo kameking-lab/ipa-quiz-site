@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。佐田岬半島です。",
+      "say": "正解は1番。四国の西から細長く突き出す、佐田岬半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "四国西端の佐田岬半島は、豊後水道に向かって伸びます。国東半島と佐賀関半島は九州側です。",
+      "say": "1番は佐田岬半島でした。愛媛県から西へ伸びる半島で、先に豊後水道があります。佐賀関半島も近くにありますが、水道を挟んだ九州側です。半島の根元が四国側か九州側かを見ると、名前を区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "豊後水道の東側が四国、西側が九州です。",
+      "say": "豊後水道を挟んで、四国側には佐田岬、九州側には佐賀関の半島があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "佐田岬半島",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "高縄半島",
       "error_span": "高縄半島",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,23 +218,29 @@
       "judgement_span": "企救半島",
       "error_span": "企救半島",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "国東半島",
       "error_span": "国東半島",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "佐賀関半島",
       "error_span": "佐賀関半島",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -265,6 +275,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q09"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "豊後水道の両側の半島",
+      "rows": [
+        [
+          "四国側",
+          "佐田岬半島"
+        ],
+        [
+          "九州側",
+          "佐賀関半島"
+        ]
+      ],
+      "caption": "どちらの島から伸びるかを確認"
     }
   ]
 }

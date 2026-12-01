@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ケニア共和国です。",
+      "say": "正解は3番。タンザニアの北でインド洋に面する、ケニア共和国です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ケニアはタンザニアの北でインド洋にも面しています。マラウイは内陸国で、アンゴラとナミビアは大西洋岸です。",
+      "say": "3番はケニアでした。アフリカ東岸をタンザニアから北へ移ると、インド洋に面するケニアがあります。マラウイには海岸がなく、アンゴラとナミビアは大陸の西側で大西洋に面しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "東アフリカの国は、赤道とインド洋を基準に位置をつかめます。",
+      "say": "ケニアはアフリカ東岸の国で、タンザニアの北にあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,16 +197,20 @@
       "verdict": "incorrect",
       "judgement_span": "Republic of Malawi",
       "error_span": "Republic of Malawi",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Republic of Angola",
       "error_span": "Republic of Angola",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,15 +218,19 @@
       "judgement_span": "Republic of Kenya",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Republic of Namibia",
       "error_span": "Republic of Namibia",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Republic of Madagascar",
       "error_span": "Republic of Madagascar",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q30"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "アフリカの国と接する海",
+      "rows": [
+        [
+          "ケニア",
+          "東岸、インド洋"
+        ],
+        [
+          "アンゴラ・ナミビア",
+          "西岸、大西洋"
+        ],
+        [
+          "マラウイ",
+          "内陸国"
+        ]
+      ],
+      "caption": "沿岸国と内陸国を区別"
     }
   ]
 }

@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ナホトカです。",
+      "say": "正解は4番。ロシア極東のピョートル大帝湾にある、ナホトカです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピョートル大帝湾の支湾に面するナホトカが該当します。ムルマンスクはロシア西部の北極海側、サンクトペテルブルクはバルト海側です。",
+      "say": "4番はナホトカでした。ロシアの太平洋側で、日本海を北へたどるとピョートル大帝湾に入ります。ナホトカはその東側の支湾にあります。ムルマンスクは北極海側で、同じロシアでもはるかに西です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピョートル大帝湾と鉄道の支線を、ロシア極東の港を見分ける手掛かりにします。",
+      "say": "ロシアの港を覚えるときは、国名だけでなく、面している海も確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "Magadan",
       "error_span": "Magadan",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,15 +188,19 @@
       "judgement_span": "Petropavlovsk-Kamchatskiy",
       "error_span": "Petropavlovsk-Kamchatskiy",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Murmansk",
       "error_span": "Murmansk",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,15 +208,19 @@
       "judgement_span": "Nakhodka",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Sankt Peterburg",
       "error_span": "Sankt Peterburg",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -248,6 +258,28 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q36"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ロシアの港と面する海",
+      "rows": [
+        [
+          "ナホトカ",
+          "極東、日本海側"
+        ],
+        [
+          "ムルマンスク",
+          "西部、北極海側"
+        ],
+        [
+          "サンクトペテルブルク",
+          "西部、バルト海側"
+        ]
+      ],
+      "caption": "極東の港を西部の港と区別"
     }
   ]
 }

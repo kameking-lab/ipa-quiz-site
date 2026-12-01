@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ヴァルナ、ラジオです。",
+      "say": "正解は4番。ブルガリアの黒海岸にある、ヴァルナの海岸局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ヴァルナはブルガリアの黒海沿岸です。サムスンも黒海沿岸ですが、南側のトルコにあります。",
+      "say": "4番はヴァルナ、ラジオでした。黒海の西側では、ブルガリアの海岸にヴァルナがあります。サムスンも黒海に面しますが、海の南岸をなすトルコ側です。同じ黒海でも、どちらの岸にあるかが判断材料です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ黒海岸でも、西岸と南岸を区別します。",
+      "say": "ヴァルナは黒海の西側、サムスンは南側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,15 +198,19 @@
       "judgement_span": "Izmir",
       "error_span": "Izmir",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Samsun",
       "error_span": "Samsun",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Cyprus Radio",
       "error_span": "Cyprus Radio",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Varna Radio",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Kerkyra",
       "error_span": "Kerkyra",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "黒海に面する2つの局",
+      "rows": [
+        [
+          "ヴァルナ",
+          "西岸、ブルガリア"
+        ],
+        [
+          "サムスン",
+          "南岸、トルコ"
+        ]
+      ],
+      "caption": "黒海のどちらの岸かを確認"
     }
   ]
 }

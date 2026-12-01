@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。オランダ王国です。",
+      "say": "正解は4番。ロッテルダムがある国は、オランダです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ロッテルダムは、北海に面するオランダの港湾都市です。ベルギーの港湾都市アントウェルペンとは国が異なります。",
+      "say": "4番はオランダ王国でした。ロッテルダムは、ヨーロッパを流れるライン川の下流で、北海に通じる港です。近くの大型港にアントウェルペンがありますが、こちらは隣国のベルギーにあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロッテルダムはオランダ、アントウェルペンはベルギーです。",
+      "say": "北海につながる港のうち、ロッテルダムはオランダ、アントウェルペンはベルギーです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,8 +177,10 @@
       "verdict": "incorrect",
       "judgement_span": "Kingdom of Belgium",
       "error_span": "Kingdom of Belgium",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,7 +188,9 @@
       "judgement_span": "Kingdom of Norway",
       "error_span": "Kingdom of Norway",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,7 +198,9 @@
       "judgement_span": "Kingdom of Denmark",
       "error_span": "Kingdom of Denmark",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,7 +208,9 @@
       "judgement_span": "Kingdom of the Netherlands",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -210,7 +218,9 @@
       "judgement_span": "Kingdom of Sweden",
       "error_span": "Kingdom of Sweden",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -253,6 +263,24 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q33"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "北海に通じる港と国",
+      "rows": [
+        [
+          "ロッテルダム",
+          "オランダ"
+        ],
+        [
+          "アントウェルペン",
+          "ベルギー"
+        ]
+      ],
+      "caption": "近隣の2つの港を区別"
     }
   ]
 }

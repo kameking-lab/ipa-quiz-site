@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スプリト、フヴァル島です。",
+      "say": "正解は2番。クロアチアのスプリト、フヴァル島の局です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "クロアチアのスプリトと沖のフヴァル島が該当します。イラクリオはギリシャのクレタ島です。",
+      "say": "2番はスプリト、フヴァル島でした。アドリア海の東岸をたどると、クロアチアの港、スプリトに着きます。その沖に細長いフヴァル島があります。イラクリオはギリシャのクレタ島にある港で、もっと東の海域です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アドリア海の対岸同士を比べると、海岸局の国を絞れます。",
+      "say": "アドリア海の東側では、クロアチアの本土側にスプリト、その沖にフヴァル島があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "CROSS La Garde",
       "error_span": "CROSS La Garde",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,15 +208,19 @@
       "judgement_span": "Split（Hvar Is）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Irakleio",
       "error_span": "Irakleio",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Antalya",
       "error_span": "Antalya",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Sellia Marina",
       "error_span": "Sellia Marina",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -280,6 +290,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q13"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "アドリア海とクレタ島の海岸局",
+      "rows": [
+        [
+          "スプリト・フヴァル島",
+          "クロアチア、アドリア海"
+        ],
+        [
+          "イラクリオ",
+          "ギリシャ、クレタ島"
+        ]
+      ],
+      "caption": "国と島を組にする"
     }
   ]
 }

@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。小樽、はぎがおかです。",
+      "say": "正解は3番。小樽海岸局の萩ケ岡送信所です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "萩ケ岡の送信所は稚内付近です。赤岩の小樽市周辺や木地挽山のある北海道南部とは離れています。",
+      "say": "3番は、小樽の萩ケ岡でした。海岸局名にある都市と、送信所がある場所が一致するとは限りません。萩ケ岡の位置は北海道の北端に近い稚内付近です。赤岩は小樽市の周辺、木地挽は北海道の南部なので、北端寄りの地点とは離れています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "局名が同じ候補は、かっこ内の送信所がどこにあるかで見分けます。",
+      "say": "海岸局名が同じ選択肢では、括弧に入った送信所の位置を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -210,16 +210,20 @@
       "verdict": "incorrect",
       "judgement_span": "小樽（赤岩）",
       "error_span": "小樽（赤岩）",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "小樽（木地挽）",
       "error_span": "小樽（木地挽）",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "小樽（萩ケ岡）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "小樽（紋別山）",
       "error_span": "小樽（紋別山）",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "小樽（美幌）",
       "error_span": "小樽（美幌）",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -303,6 +313,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q01"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "小樽海岸局の送信所の位置",
+      "rows": [
+        [
+          "萩ケ岡",
+          "稚内付近、北海道北端寄り"
+        ],
+        [
+          "赤岩",
+          "小樽市周辺"
+        ],
+        [
+          "木地挽",
+          "北海道南部"
+        ]
+      ],
+      "caption": "局名と送信所の位置を分けて確認"
     }
   ]
 }

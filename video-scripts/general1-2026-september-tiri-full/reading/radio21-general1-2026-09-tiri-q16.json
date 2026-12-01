@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イスタンブールです。",
+      "say": "正解は3番。ボスポラス海峡に沿う港、イスタンブールです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "黒海とマルマラ海をつなぐボスポラス海峡沿いの港はイスタンブールです。",
+      "say": "3番はイスタンブールでした。黒海から地中海へ向かうと、まず狭いボスポラス海峡を抜け、マルマラ海に入ります。この最初の海峡沿いにある都市がイスタンブールです。ピレウスは、さらに先のギリシャ、アテネ近くの港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イスタンブールは黒海から地中海へ出る航路の途中にあります。",
+      "say": "黒海を出て最初に通るボスポラス海峡に、イスタンブールがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "Lisbon",
       "error_span": "Lisbon",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "Pireas（Piraeus）",
       "error_span": "Pireas（Piraeus）",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Istanbul",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Marseille",
       "error_span": "Marseille",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Barcelona",
       "error_span": "Barcelona",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -280,6 +290,31 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q16"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "黒海からマルマラ海へ向かう経路",
+      "rows": [
+        [
+          "出発",
+          "黒海"
+        ],
+        [
+          "途中",
+          "ボスポラス海峡"
+        ],
+        [
+          "出口",
+          "マルマラ海"
+        ]
+      ],
+      "caption": "海峡沿いの港がイスタンブール"
     }
   ]
 }

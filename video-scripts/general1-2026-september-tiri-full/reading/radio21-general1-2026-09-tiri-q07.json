@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。新潟です。",
+      "say": "正解は4番。佐渡島の対岸にある本州側の港、新潟です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "佐渡島の向かいにある本州側の港が新潟です。両津は佐渡島の東岸にあります。",
+      "say": "4番は、新潟でした。佐渡島と本州の間を船で渡るとき、島側の両津港から向かう対岸の港が新潟です。両津を選ぶと、港が乗る陸地が逆になります。能代は、この位置よりずっと北の秋田県です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "佐渡島の港と、その対岸にある本州の港を分けて覚えます。",
+      "say": "佐渡島側の両津と、本州側の新潟を対にして覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,8 +197,10 @@
       "verdict": "incorrect",
       "judgement_span": "両津",
       "error_span": "両津",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "能代",
       "error_span": "能代",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "宮津",
       "error_span": "宮津",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "新潟",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "七尾",
       "error_span": "七尾",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "figures": [
@@ -248,6 +258,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q07"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "佐渡島と本州を結ぶ港",
+      "rows": [
+        [
+          "本州側",
+          "新潟"
+        ],
+        [
+          "佐渡島側",
+          "両津"
+        ]
+      ],
+      "caption": "どちらの陸地にあるかを確認"
     }
   ]
 }

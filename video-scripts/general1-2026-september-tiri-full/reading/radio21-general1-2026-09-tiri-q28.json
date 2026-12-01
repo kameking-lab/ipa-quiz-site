@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ソマリ、別名ソマリア半島です。",
+      "say": "正解は3番。アフリカの角と呼ばれる、ソマリア半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アフリカの角と呼ばれる張り出しがソマリア半島です。カタール半島はアラビア半島側です。",
+      "say": "3番はソマリア半島でした。アフリカの東側からアラビア海の方向へ突き出る形が、動物の角に見えるため、アフリカの角と呼ばれます。カタール半島はアラビア半島側で、ペルシャ湾へ張り出しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アデン湾を挟み、北にアラビア半島、南にソマリア半島があります。",
+      "say": "アフリカ大陸から東へ突き出る角の形を、ソマリア半島と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,15 +198,19 @@
       "judgement_span": "Sinai",
       "error_span": "Sinai",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Qatar Pen.",
       "error_span": "Qatar Pen.",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Somali（Somalia） Pen.",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "Yucatán Pen.",
       "error_span": "Yucatán Pen.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Kathiawar Pen.",
       "error_span": "Kathiawar Pen.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -276,5 +286,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q28"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page3.png"
   ]
 }

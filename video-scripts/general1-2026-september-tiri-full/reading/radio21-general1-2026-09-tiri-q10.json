@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ともがしま水道、きたん海峡です。",
+      "say": "正解は5番。大阪湾の南側にある友ケ島水道、別名、紀淡海峡です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ここは大阪湾と紀伊水道の間を結ぶ友ケ島水道で、紀淡海峡とも呼ばれます。明石海峡は淡路島の北側です。",
+      "say": "5番は友ケ島水道でした。大阪湾の南から紀伊水道へ出るとき、淡路島の南東と紀伊半島の間を通ります。この水路が友ケ島水道です。淡路島を挟んで反対の、北側の出口にあるのが明石海峡です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "淡路島を基準に、北の明石海峡と南東の友ケ島水道を覚えます。",
+      "say": "大阪湾から南へ出るのが友ケ島水道、淡路島の北を通るのが明石海峡です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "来島海峡",
       "error_span": "来島海峡",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "豊後水道",
       "error_span": "豊後水道",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,15 +218,19 @@
       "judgement_span": "伊良湖水道",
       "error_span": "伊良湖水道",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "明石海峡",
       "error_span": "明石海峡",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "友ケ島水道（紀淡海峡）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -265,6 +275,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "淡路島の周辺にある水路",
+      "rows": [
+        [
+          "北側",
+          "明石海峡"
+        ],
+        [
+          "南東側",
+          "友ケ島水道・紀淡海峡"
+        ]
+      ],
+      "caption": "淡路島のどちら側にあるかを確認"
     }
   ]
 }

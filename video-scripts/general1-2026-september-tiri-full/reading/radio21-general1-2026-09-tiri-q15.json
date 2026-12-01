@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ジェノヴァです。",
+      "say": "正解は2番。イタリア北西部の港、ジェノヴァです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "リグリア海の奥にあるイタリア北西部の港はジェノヴァです。トリエステはアドリア海の奥にあります。",
+      "say": "2番はジェノヴァでした。イタリアの北で、西はリグリア海、東はアドリア海の奥に接します。ジェノヴァは西のリグリア海を囲む弧の奥にあります。トリエステは、東のアドリア海の奥にある港です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イタリア北部の港は、半島のどちら側の海に面しているかで見分けます。",
+      "say": "イタリア北部は、西のジェノヴァ、東のトリエステを分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "Southampton",
       "error_span": "Southampton",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "Genova",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,15 +218,19 @@
       "judgement_span": "Koper",
       "error_span": "Koper",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Trieste",
       "error_span": "Trieste",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "Le Havre",
       "error_span": "Le Havre",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -275,6 +285,27 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q15"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "イタリア北部の港と海",
+      "rows": [
+        [
+          "ジェノヴァ",
+          "北西部、リグリア海"
+        ],
+        [
+          "トリエステ",
+          "北東部、アドリア海の奥"
+        ]
+      ],
+      "caption": "半島の西側と東側を区別"
     }
   ]
 }

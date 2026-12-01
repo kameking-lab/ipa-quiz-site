@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ドレーク海峡です。",
+      "say": "正解は2番。フエゴ島より南で南極につながる、ドレーク海峡です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ドレーク海峡は、フエゴ島のさらに南で南極大陸と隔てられた海域です。マゼラン海峡は南米大陸本体とフエゴ島を隔てます。",
+      "say": "2番はドレーク海峡でした。南米本土の先にフエゴ島があり、そのさらに南の広い海域を越えると南極の側に達します。そこがドレーク海峡です。マゼラン海峡は南米本土とフエゴ島の間の、より北の水路です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "南から順に、南極、ドレーク海峡、フエゴ島、マゼラン海峡、南米大陸です。",
+      "say": "南米本土から南へ、マゼラン海峡、フエゴ島、ドレーク海峡の順です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "Mona Pass.",
       "error_span": "Mona Pass.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,7 +188,9 @@
       "judgement_span": "Drake Pass.",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,7 +198,9 @@
       "judgement_span": "Str. of Juan de Fuca",
       "error_span": "Str. of Juan de Fuca",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,15 +208,19 @@
       "judgement_span": "Windward Pass.",
       "error_span": "Windward Pass.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Str. of Magellan",
       "error_span": "Str. of Magellan",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -248,6 +258,24 @@
     {
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q38"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "南米南端にある2つの海峡",
+      "rows": [
+        [
+          "マゼラン海峡",
+          "本土とフエゴ島の間"
+        ],
+        [
+          "ドレーク海峡",
+          "フエゴ島より南、南極側との間"
+        ]
+      ],
+      "caption": "フエゴ島の北か南かを確認"
     }
   ]
 }

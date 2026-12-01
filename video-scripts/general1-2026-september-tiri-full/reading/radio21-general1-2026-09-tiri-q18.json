@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。バルカン半島です。",
+      "say": "正解は1番。アドリア海の東側に広がる、バルカン半島です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アドリア海の東側に広がる大きな半島がバルカン半島です。ペロポネソスはその南端付近のギリシャにある、より小さな半島です。",
+      "say": "1番はバルカン半島でした。細長いアドリア海の西にはイタリア半島があり、東側には複数の国がある大きなバルカン半島があります。ペロポネソス半島はその地域の南にあるギリシャの一部で、問題が指す大きな半島より範囲が小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大きな半島全体と、その一部に当たる半島を区別します。",
+      "say": "バルカン半島を大きな範囲として捉え、その南にある小さな半島と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "Balkan Pen.",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "Cotentin",
       "error_span": "Cotentin",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "Nova Scotia Pen.",
       "error_span": "Nova Scotia Pen.",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,15 +228,19 @@
       "judgement_span": "Istra",
       "error_span": "Istra",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Peloponnisos（Peloponnesos）",
       "error_span": "Peloponnisos（Peloponnesos）",
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -281,5 +291,8 @@
       "claim": "各候補が指す位置",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-tiri-q18"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-tiri-original-page2.png"
   ]
 }
