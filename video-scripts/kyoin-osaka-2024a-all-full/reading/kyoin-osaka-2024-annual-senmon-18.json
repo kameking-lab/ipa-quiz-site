@@ -1,0 +1,287 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-senmon-18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-1.pdf"
+  },
+  "original": {
+    "prompt": "下の図のような、相似な２つの円柱の容器Ａ、Ｂがあり、この２つの容器の高さの比は２：５である。何も入っていない容器Ｂに、容器Ａを使って水を入れるとき、容器Ｂを満水にするには、少なくとも容器Ａで何回水を入れる必要があるか。次の１～５から一つ選べ。ただし、容器の厚さは考えないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3回"
+      },
+      {
+        "label_official": "2",
+        "text": "6回"
+      },
+      {
+        "label_official": "3",
+        "text": "7回"
+      },
+      {
+        "label_official": "4",
+        "text": "15回"
+      },
+      {
+        "label_official": "5",
+        "text": "16回"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "相似な容器ビーを満たすには、容器エーで少なくとも何回水を入れますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。相似な円柱の容積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図のような、相似な2つの円柱の容器エー、ビーがあり、この2つの容器の高さの比は2対5である。何も入っていない容器ビーに、容器エーを使って水を入れるとき、容器ビーを満水にするには、少なくとも容器エーで何回水を入れる必要があるか。次の1番から5番の中から一つ選べ。ただし、容器の厚さは考えないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "小さい円柱の容器エーと、相似で背の高い円柱の容器ビー。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。15回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。16回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "相似な容器ビーを満たすには、容器エーで少なくとも何回水を入れますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。16回。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、16回です。条件は、相似な円柱で、高さの比は2対5です。相似なので、幅と奥行きも高さと同じ2.5倍になります。容積は2.5を3回掛けて15.625倍です。15杯では最後まで満たせません。16杯目で満水になるため、少なくとも16回です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16杯目で満水になるため、少なくとも16回です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "15回",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "16回",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "小さい円柱の容器Ａと、相似で背の高い円柱の容器Ｂ",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-18.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-18.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q18.12",
+      "kind": "calc",
+      "title": "相似な円柱の容積",
+      "rows": [
+        [
+          "長さの倍率",
+          "5 ÷ 2 ＝ 2.5倍"
+        ],
+        [
+          "容積の倍率",
+          "2.5³ ＝ 15.625倍"
+        ],
+        [
+          "満水に必要な回数",
+          "16回"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "高さの比 A : B",
+          "2 : 5"
+        ],
+        [
+          "形",
+          "相似な円柱"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-senmon-08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-1.pdf"
+  },
+  "original": {
+    "prompt": "次のＡ～Ｄの各文は、南アジアの国々について述べたものである。Ａ～Ｄに該当する国名の組合せとして正しいものはどれか。１～５から一つ選べ。\nＡ　主要産業は、農業、工業、ＩＴ産業であり、2022年の GDP 成長率は7.2％である。\nＢ　主要産業は、農林業、貿易・卸売り業、不動産であり、2022年の GDP 成長率は5.6％である。\nＣ　主要産業は、衣料品・縫製品産業、農業であり、2022年の GDP 成長率は７.1％である。\nＤ　主要産業は、農業、繊維業であり、2022年の GDP 成長率は−7.8％である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａ：インド　Ｂ：ネパール　Ｃ：バングラディシュ　Ｄ：スリランカ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａ：インド　Ｂ：スリランカ　Ｃ：バングラディシュ　Ｄ：ネパール"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ：インド　Ｂ：バングラディシュ　Ｃ：スリランカ　Ｄ：ネパール"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａ：ネパール　Ｂ：バングラディシュ　Ｃ：インド　Ｄ：スリランカ"
+      },
+      {
+        "label_official": "5",
+        "text": "Ａ：ネパール　Ｂ：インド　Ｃ：バングラディシュ　Ｄ：スリランカ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "1番から5番の中から一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。南アジアの国々。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエーからディーの各文は、南アジアの国々について述べたものである。エーからディーに該当する国名の組合せとして正しいものはどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エー 主要産業は、農業、工業、アイ、ティー産業であり、2022年の ジー、ディー、ピー 成長率は7.2パーセントである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビー 主要産業は、農林業、貿易、卸売り業、不動産であり、2022年の ジー、ディー、ピー 成長率は5.6パーセントである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "シー 主要産業は、衣料品、縫製品産業、農業であり、2022年の ジー、ディー、ピー 成長率は7.1パーセントである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ディー 主要産業は、農業、繊維業であり、2022年の ジー、ディー、ピー 成長率はマイナス7.8パーセントである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、インド ビー、ネパール シー、バングラディシュ ディー、スリランカ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、インド ビー、スリランカ シー、バングラディシュ ディー、ネパール。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、インド ビー、バングラディシュ シー、スリランカ ディー、ネパール。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、ネパール ビー、バングラディシュ シー、インド ディー、スリランカ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、ネパール ビー、インド シー、バングラディシュ ディー、スリランカ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1番から5番の中から一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エー、インド ビー、ネパール シー、バングラディシュ ディー、スリランカ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の文を振り返ります。エー、インド ビー、ネパール シー、バングラディシュ ディー、スリランカ。アイ、ティー産業が盛んなエーがインド、農林業、貿易などのビーがネパール、衣料品輸出のシーがバングラディシュ、マイナス成長のディーがスリランカです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の文を振り返ります。エー、インド ビー、スリランカ シー、バングラディシュ ディー、ネパール。ディーの2022年のマイナス成長は、経済危機に見舞われたスリランカの記述です。ビーがネパールに当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の文を振り返ります。エー、インド ビー、バングラディシュ シー、スリランカ ディー、ネパール。バングラディシュでは衣料品、縫製品産業が輸出を支えている。ビーに入る国はネパールです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の文を振り返ります。エー、ネパール ビー、バングラディシュ シー、インド ディー、スリランカ。アイ、ティー産業を主要産業に挙げるエーはインドです。衣料品、縫製品産業が特徴のシーはバングラディシュです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の文を振り返ります。エー、ネパール ビー、インド シー、バングラディシュ ディー、スリランカ。エーはアイ、ティー産業が盛んなインドです。ビーの主要産業の構成はネパールに当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイ、ティー産業が盛んなエーがインド、農林業、貿易などのビーがネパール、衣料品輸出のシーがバングラディシュ、マイナス成長のディーがスリランカです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Ａ：インド　Ｂ：ネパール　Ｃ：バングラディシュ　Ｄ：スリランカ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：インド　Ｂ：スリランカ　Ｃ：バングラディシュ　Ｄ：ネパール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：インド　Ｂ：バングラディシュ　Ｃ：スリランカ　Ｄ：ネパール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：ネパール　Ｂ：バングラディシュ　Ｃ：インド　Ｄ：スリランカ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：ネパール　Ｂ：インド　Ｃ：バングラディシュ　Ｄ：スリランカ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "GDP",
+      "meaning": "略語",
+      "reading": "ジー、ディー、ピー"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "IT",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "アイ、ティー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "−",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.14",
+        "q8.19"
+      ],
+      "kind": "compare",
+      "title": "南アジアの国々",
+      "rows": [
+        [
+          "判断のポイント",
+          "IT産業が盛んなAがインド"
+        ],
+        [
+          "該当する選択肢",
+          "1番 A:インド B:ネパール C:バングラディシュ D:スリランカ"
+        ]
+      ]
+    }
+  ]
+}

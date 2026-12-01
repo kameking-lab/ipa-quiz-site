@@ -1,0 +1,349 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-kyotsu-23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jimondai-1.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jiseitou-1.pdf"
+  },
+  "original": {
+    "prompt": "図のように、９個のビーズが糸でつながっている。９個のビーズは左端が10ｇの黒色のビーズ、右端が10ｇのしま模様のビーズ、残りは３ｇの赤色ビーズ３個、２ｇの青色ビーズ２個、１ｇの黄色ビーズ２個で構成されている。\n　連なっているビーズの中の３個の赤色ビーズのそれぞれ右側（しま模様ビーズ側）で糸を切断すると、重い順に13ｇ、10ｇ、７ｇ、５ｇの４つのまとまりができる。また、連なっているビーズの中の２個の黄色ビーズのそれぞれ右側（しま模様ビーズ側）で糸を切断すると、重い順に18ｇ、14ｇ、３ｇの３つのまとまりができる。このとき、図中のアとイのビーズの色として適切なものはどれか。１～５から一つ選べ。なお、ビーズ間は切断した箇所以外のところでは離れないものとし、糸の重さは考えないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：黄　イ：赤"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：黄　イ：青"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：赤　イ：赤"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：赤　イ：青"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：赤　イ：黄"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ビーズの重さと並びについて、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。ビーズの重さと並び。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、9個のビーズが糸でつながっている。9個のビーズは左端が10グラムの黒色のビーズ、右端が10グラムのしま模様のビーズ、残りは3グラムの赤色ビーズ3個、2グラムの青色ビーズ2個、1グラムの黄色ビーズ2個で構成されている。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q23.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "連なっているビーズの中の3個の赤色ビーズのそれぞれ右側、しま模様ビーズ側、で糸を切断すると、重い順に13グラム、10グラム、7グラム、5グラムの4つのまとまりができる。また、連なっているビーズの中の2個の黄色ビーズのそれぞれ右側、しま模様ビーズ側、で糸を切断すると、重い順に18グラム、14グラム、3グラムの3つのまとまりができる。このとき、図中のアとイのビーズの色として適切なものはどれか。1番から5番の中から一つ選べ。なお、ビーズ間は切断した箇所以外のところでは離れないものとし、糸の重さは考えないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "ビーズは9個で、左端が黒、右端がしま模様。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "中央のアは左から5番目、イは6番目にある。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、黄 イ、赤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、黄 イ、青。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、赤 イ、赤。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、赤 イ、青。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、赤 イ、黄。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーズの重さと並びについて、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ア、黄 イ、赤。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、ア、黄 イ、赤です。赤で切ると、両端は13グラムと10グラムなので、最初は黒、赤、最後は赤、しま模様となります。中間の5グラム、7グラムの並べ方を黄色での切断条件でも絞ると、全体が黒、赤、黄、青、黄、赤、青、赤、しま模様になり、アは黄、イは赤です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、ア、黄 イ、青です。赤の右で切ると、中間は赤の3グラムを除き2グラムと4グラムになります。黄の右で切った重さも照合すると、アの直後のイに入るのは青ではなく赤になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、ア、赤 イ、赤です。赤を区切りとすると、左端は黒、赤の13グラムです。中央を黄の区切りでも確認すると、アは1グラムの黄となり、ア、イとも赤にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、ア、赤 イ、青です。青は二つあり、条件を満たす順序では、左端から数えて4番目と7番目に置かれる。アとイは間の5番目と6番目なので赤、青にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、ア、赤 イ、黄です。黄を右で切ると、左から14グラム、3グラム、18グラムの並びになります。第2の黄はアの位置にあり、その右のイには赤が入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "中間の5グラム、7グラムの並べ方を黄色での切断条件でも絞ると、全体が黒、赤、黄、青、黄、赤、青、赤、しま模様になり、アは黄、イは赤です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア：黄　イ：赤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：黄　イ：青",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：赤　イ：赤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：赤　イ：青",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：赤　イ：黄",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ビーズは9個で、左端が黒、右端がしま模様。中央のアは左から5番目、イは6番目にある",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q23.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q23.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.14",
+        "q23.19"
+      ],
+      "kind": "compare",
+      "title": "ビーズの重さと並び",
+      "rows": [
+        [
+          "対象の選択肢",
+          "1番 ア:黄 イ:赤"
+        ],
+        [
+          "判断のポイント",
+          "両端は13gと10gなので"
+        ]
+      ]
+    }
+  ]
+}

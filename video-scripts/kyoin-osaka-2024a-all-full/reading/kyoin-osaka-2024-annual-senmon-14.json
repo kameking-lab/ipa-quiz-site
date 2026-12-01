@@ -1,0 +1,352 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-senmon-14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-1.pdf"
+  },
+  "original": {
+    "prompt": "下のグラフは、あるマラソン大会に参加している選手Ａの、スタートしてからの時間と進んだ距離との関係を表している。この選手が一定の速さで走り続けたとすると、ゴールするタイムはおよそ何時間何分と予想できるか。もっとも近いものを次の１～５から一つ選べ。ただし、マラソンのコースは 42.195 km であるとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２時間25分"
+      },
+      {
+        "label_official": "2",
+        "text": "２時間33分"
+      },
+      {
+        "label_official": "3",
+        "text": "２時間41分"
+      },
+      {
+        "label_official": "4",
+        "text": "２時間49分"
+      },
+      {
+        "label_official": "5",
+        "text": "２時間57分"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "マラソンを同じ速さで走り続けた場合の予想タイムを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。マラソンの距離と時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題のグラフは、あるマラソン大会に参加している選手エーの、スタートしてからの時間と進んだ距離との関係を表している。この選手が一定の速さで走り続けたとすると、ゴールするタイムはおよそ何時間何分と予想できるか。もっとも近いものを次の1番から5番の中から一つ選べ。ただし、マラソンのコースは 42.195キロメートル であるとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "横軸がスタートからの時間、分、縦軸が進んだ距離かっこ、ケー、エム。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "グラフは原点から20分、約5キロメートルを通る直線。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2時間25分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2時間33分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2時間41分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2時間49分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2時間57分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マラソンを同じ速さで走り続けた場合の予想タイムを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2時間49分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、2時間49分です。条件は、20分で約5キロメートル進み、同じ速さを保つことです。5を20で割ると、1分で約0.25キロメートルです。マラソンの42.195キロメートルを0.25で割ると168.78分。120分と約49分なので、約2時間49分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、2時間25分です。2時間25分は145分です。20分で約5キロメートルの選手が145分で進むのは約36.25キロメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、2時間33分です。2時間33分は153分で、この速さで進む距離は約38.25キロメートルとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、2時間41分です。2時間41分の161分では、毎分約0.25キロメートルで約40.25キロメートル進む。必要な距離は42.195キロメートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、2時間57分です。2時間57分は177分で、毎分約0.25キロメートルなら約44.25キロメートル進むことになり、コースの距離を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "120分と約49分なので、約2時間49分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２時間25分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２時間33分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "２時間41分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "２時間49分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "２時間57分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " km",
+      "meaning": "数値の単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "km",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ケー、エム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸がスタートからの時間（分）、縦軸が進んだ距離（km）。グラフは原点から20分・約５ kmを通る直線",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-14.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-14.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.13",
+      "kind": "calc",
+      "title": "マラソンの距離と時間",
+      "rows": [
+        [
+          "毎分の速さ",
+          "約5 ÷ 20 ＝ 0.25 km"
+        ],
+        [
+          "所要時間",
+          "42.195 ÷ 0.25 ＝ 168.78分"
+        ],
+        [
+          "時間に換算",
+          "約2時間49分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "グラフの読み",
+          "20分で約5 km"
+        ],
+        [
+          "マラソンの距離",
+          "42.195 km"
+        ]
+      ]
+    }
+  ]
+}

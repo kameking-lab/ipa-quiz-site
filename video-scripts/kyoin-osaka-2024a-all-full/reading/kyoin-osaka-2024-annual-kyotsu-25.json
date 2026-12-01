@@ -1,0 +1,375 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-kyotsu-25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jimondai-1.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jiseitou-1.pdf"
+  },
+  "original": {
+    "prompt": "図のように、ある製品は機械ａ～ｄがそれぞれの工程を順に行うことで作られる。図に示す数値は各機械の最高処理速度であり、最高処理速度以下なら、それぞれ自由に処理速度を設定できる。\n\n機械ａ～ｄを計17台任意に用いて30000個の製品を作るとき、必要な時間は最短で約何分と予想できるか。最も近いものを１～５から一つ選べ。ただし、以下の【条件】に従って求めること。\n【条件】\n・処理は１個ずつ行われ、処理が終わったものから次の機械へ送られる。\n・１分間に処理をする数は機械の台数に比例する。\n・次の機械へ送られる時間は考えないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30.0分"
+      },
+      {
+        "label_official": "2",
+        "text": "32.5分"
+      },
+      {
+        "label_official": "3",
+        "text": "35.0分"
+      },
+      {
+        "label_official": "4",
+        "text": "37.5分"
+      },
+      {
+        "label_official": "5",
+        "text": "40.0分"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "17台の機械で3万個作るとき、最短の時間を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。製造工程の処理速度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、ある製品は機械エーからディーがそれぞれの工程を順に行うことで作られる。図に示す数値は各機械の最高処理速度であり、最高処理速度以下なら、それぞれ自由に処理速度を設定できる。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "機械エーからディーを計17台任意に用いて30000個の製品を作るとき、必要な時間は最短で約何分と予想できるか。最も近いものを1番から5番の中から一つ選べ。ただし、以下の、条件、に従って求めること。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "条件。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "処理は1個ずつ行われ、処理が終わったものから次の機械へ送られる。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "1分間に処理をする数は機械の台数に比例する。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q25.08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "次の機械へ送られる時間は考えないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.09",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エー、ビー、シー、ディーの順に処理し製品になる。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.10",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "機械1台当たりの最高処理速度はそれぞれ毎分200個、300個、150個、240個。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30.0分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。32.5分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。35.0分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。37.5分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。40.0分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "17台の機械で3万個作るとき、最短の時間を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.17",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。37.5分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、37.5分です。条件は17台で3万個です。各機械が1分に処理できる数は200、300、150、240です。製品は全部の工程を通るので、一番遅い工程で全体の速さが決まります。4台、3台、6台、4台を割り当てれば、一番遅い工程も毎分800個です。800個を超えるには最初の工程に5台が必要で、ほかの工程も減らせないので、合計18台になります。17台なら毎分800が限界で、3万割る800は37.5分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "17台なら毎分800が限界で、3万割る800は37.5分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30.0分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.18"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "32.5分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "35.0分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "37.5分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "40.0分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "b",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ａ、ｂ、ｃ、ｄの順に処理し製品になる。機械1台当たりの最高処理速度はそれぞれ毎分200個、300個、150個、240個",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q25.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q25.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q25.18",
+      "kind": "calc",
+      "title": "製造工程の処理速度",
+      "rows": [
+        [
+          "台数を割り当てる",
+          "A 4台、B 3台、C 6台、D 4台"
+        ],
+        [
+          "各工程の上限",
+          "毎分800、900、900、960個"
+        ],
+        [
+          "全体の上限",
+          "毎分800個"
+        ],
+        [
+          "時間",
+          "30,000 ÷ 800 ＝ 37.5分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "機械の合計",
+          "17台"
+        ],
+        [
+          "作る数",
+          "30,000個"
+        ],
+        [
+          "A / B / C / Dの上限",
+          "200 / 300 / 150 / 240個毎分"
+        ]
+      ]
+    }
+  ]
+}

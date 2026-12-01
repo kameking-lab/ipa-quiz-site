@@ -1,0 +1,309 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-kyotsu-16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jimondai-1.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jiseitou-1.pdf"
+  },
+  "original": {
+    "prompt": "７セグメントディスプレイは、下図のように七つのセグメントから構成されており、個々のセグメントが点灯したり消灯したりすることで、０～９のアラビア数字を表示する。７セグメントディスプレイで表された数字は、デジタル数字と呼ばれる。\n　ここにデジタル数字で時刻が表される時計があり、24時間が00時00分から23時59分で繰り返し表示されている。この時計のセグメントが最も多く点灯し表示されているとき、その総セグメント数はいくらか。１～５から一つ選べ。ただし、総セグメント数とは、例のように一度に表示される四つの数字のセグメントの合計を意味し、時分の間の：（コロン）は考えないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "24"
+      },
+      {
+        "label_official": "2",
+        "text": "25"
+      },
+      {
+        "label_official": "3",
+        "text": "26"
+      },
+      {
+        "label_official": "4",
+        "text": "27"
+      },
+      {
+        "label_official": "5",
+        "text": "28"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "デジタル時計で同時に点灯する部分の最大本数を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。デジタル時計の点灯本数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "7セグメントディスプレイは、問題の図のように七つのセグメントから構成されており、個々のセグメントが点灯したり消灯したりすることで、0から9のアラビア数字を表示する。7セグメントディスプレイで表された数字は、デジタル数字と呼ばれる。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q16.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ここにデジタル数字で時刻が表される時計があり、24時間が00時00分から23時59分で繰り返し表示されている。この時計のセグメントが最も多く点灯し表示されているとき、その総セグメント数はいくらか。1番から5番の中から一つ選べ。ただし、総セグメント数とは、例のように一度に表示される四つの数字のセグメントの合計を意味し、時分の間の、コロン、は考えないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "0から9の7セグメント表示と、07時15分に16本点灯する例。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "0から9までの点灯本数は順に6、2、5、5、4、5、6、3、7、6。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。24。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。26。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。27。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。28。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル時計で同時に点灯する部分の最大本数を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。26。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、26です。条件は、時と分を2桁ずつ表示する時計です。時の十の位は0、1、2です。図の本数を比べると0が6本で最多です。分の十の位も0から5のうち0が最多です。残る一の位は、8が7本で最多です。08時08分なら4桁とも最多になり、合計26本です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "08時08分なら4桁とも最多になり、合計26本です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "24",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "26",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "27",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "28",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "0～9の7セグメント表示と、07時15分に16本点灯する例。0から9までの点灯本数は順に6、2、5、5、4、5、6、3、7、6",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q16.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/q16.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.14",
+      "kind": "calc",
+      "title": "デジタル時計の点灯本数",
+      "rows": [
+        [
+          "10の位",
+          "時も分も0で最大6本"
+        ],
+        [
+          "1の位",
+          "時も分も8で最大7本"
+        ],
+        [
+          "最大となる表示",
+          "08時08分"
+        ],
+        [
+          "合計",
+          "6 ＋ 7 ＋ 6 ＋ 7 ＝ 26本"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "時刻の表示",
+          "時2桁・分2桁"
+        ],
+        [
+          "0の点灯",
+          "6本"
+        ],
+        [
+          "8の点灯",
+          "7本"
+        ]
+      ]
+    }
+  ]
+}

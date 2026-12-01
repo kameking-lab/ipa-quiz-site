@@ -1,0 +1,316 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-senmon-17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-1.pdf"
+  },
+  "original": {
+    "prompt": "ある養殖池にいるコイの数を推定するために、その養殖池で60匹のコイを無作為に捕獲し、その全部に印をつけて戻した。数日後に同じ養殖池で60匹のコイを捕獲したところ、印のついたコイが15匹いた。このことから、標本調査の考え方を用いて、この養殖池にいるコイの数を推定すると、およそ何匹になるか。次の１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "およそ 60匹"
+      },
+      {
+        "label_official": "2",
+        "text": "およそ120匹"
+      },
+      {
+        "label_official": "3",
+        "text": "およそ240匹"
+      },
+      {
+        "label_official": "4",
+        "text": "およそ360匹"
+      },
+      {
+        "label_official": "5",
+        "text": "およそ600匹"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "印をつけて捕まえ直した結果から、池のコイの数を推定してください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。池にいるコイの数の推定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある養殖池にいるコイの数を推定するために、その養殖池で60匹のコイを無作為に捕獲し、その全部に印をつけて戻した。数日後に同じ養殖池で60匹のコイを捕獲したところ、印のついたコイが15匹いた。このことから、標本調査の考え方を用いて、この養殖池にいるコイの数を推定すると、およそ何匹になるか。次の1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。およそ 60匹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。およそ120匹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。およそ240匹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。およそ360匹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。およそ600匹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "印をつけて捕まえ直した結果から、池のコイの数を推定してください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。およそ240匹。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、およそ240匹です。条件は、60匹に印をつけて戻したことです。2回目に60匹捕まえたとき、15匹に印がありました。印付きは、捕まえた中の4分の1です。池全体でも同じ割合と考えると、印付きの60匹が全体の4分の1になります。60を4倍して、約240匹です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、およそ 60匹です。60匹は最初に印を付けた数です。再捕獲した60匹には印のないコイも含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、およそ120匹です。総数を120匹とすると、印の付いた60匹の割合は半分になります。再捕獲した標本では15割る60イコール4分の1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、およそ360匹です。360匹のうち60匹が印付きなら割合は6分の1となります。再捕獲の標本の割合は4分の1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、およそ600匹です。600匹を総数とすると印付きは10分の1になります。再捕獲の標本からは4分の1程度と推定できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q17.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "60を4倍して、約240匹です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "およそ 60匹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "およそ120匹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "およそ240匹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "およそ360匹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "およそ600匹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・関係・移動",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    },
+    {
+      "literal": "1/6",
+      "meaning": "分数",
+      "reading": "6分の1"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "分数",
+      "reading": "10分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q17.10",
+      "kind": "calc",
+      "title": "池にいるコイの数の推定",
+      "rows": [
+        [
+          "印付きの割合",
+          "15 ÷ 60 ＝ 1/4"
+        ],
+        [
+          "池全体に当てはめる",
+          "全体の1/4が約60匹"
+        ],
+        [
+          "推定",
+          "60 × 4 ＝ 約240匹"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "印をつけて戻した",
+          "60匹"
+        ],
+        [
+          "2回目に捕まえた",
+          "60匹"
+        ],
+        [
+          "2回目の印付き",
+          "15匹"
+        ]
+      ]
+    }
+  ]
+}

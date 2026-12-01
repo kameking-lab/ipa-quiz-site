@@ -1,0 +1,390 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-senmon-20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-1.pdf"
+  },
+  "original": {
+    "prompt": "６種類の音について、マイクロホンを用いてオシロスコープにそれぞれ１種類ずつ入力したところ、空気の振動する様子が図Ａ～Ｆに示すような波形として画面に表示された。\n　これらの波形のうち、図Ａ～Ｃの中から音の大きさが最も小さいものを選び、図Ｄ～Ｆの中から音の高さが最も低いものを選ぶとき、音の大きさが最も小さいものと音の高さが最も低いものの組合せとして正しいものはどれか。１～５から一つ選べ。\n　ただし、オシロスコープの画面の縦軸と横軸の１めもり分が表す大きさは、図Ａ～Ｆのいずれも等しいものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大きさが最小：図Ｃ　高さが最低：図Ｆ"
+      },
+      {
+        "label_official": "2",
+        "text": "大きさが最小：図Ｂ　高さが最低：図Ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "大きさが最小：図Ａ　高さが最低：図Ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "大きさが最小：図Ｂ　高さが最低：図Ｆ"
+      },
+      {
+        "label_official": "5",
+        "text": "大きさが最小：図Ｃ　高さが最低：図Ｄ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "音の波形と音の高さについて、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。音の波形と音の高さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "6種類の音について、マイクロホンを用いてオシロスコープにそれぞれ1種類ずつ入力したところ、空気の振動する様子が図エーからエフに示すような波形として画面に表示された。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "これらの波形のうち、図エーからシーの中から音の大きさが最も小さいものを選び、図ディーからエフの中から音の高さが最も低いものを選ぶとき、音の大きさが最も小さいものと音の高さが最も低いものの組合せとして正しいものはどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ただし、オシロスコープの画面の縦軸と横軸の1めもり分が表す大きさは、図エーからエフのいずれも等しいものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "図は同じ目盛で音の波形を示しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.07",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エー、ビー、シーの波の数はほぼ同じで、高さはビーが最も大きく、シーが最も小さい。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "ディー、イー、エフの山の数は、ディーが最も少なく、次にエフで、イーが最も多くなっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大きさが最小、図シー 高さが最低、図エフ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大きさが最小、図ビー 高さが最低、図ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大きさが最小、図エー 高さが最低、図イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大きさが最小、図ビー 高さが最低、図エフ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大きさが最小、図シー 高さが最低、図ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "音の波形と音の高さについて、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.15",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。大きさが最小、図シー 高さが最低、図ディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、大きさが最小、図シー 高さが最低、図ディーです。音の大きさは振幅で、音の高さは振動数で比較する。シーの振幅が最小であり、ディーは同じ時間内の振動回数が最も少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、大きさが最小、図シー 高さが最低、図エフです。シーは振幅が最も小さい。音が最も低いのは、この図の中で周期が最も長いディーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、大きさが最小、図ビー 高さが最低、図ディーです。ディーの周期が最も長い。エーからシーで振幅が最も小さいのはビーではなくシーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、大きさが最小、図エー 高さが最低、図イーです。エーよりシーの振幅が小さい。イーよりディーの周期が長く、ディーのほうが低音です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、大きさが最小、図ビー 高さが最低、図エフです。ビーは最小振幅ではありません。エフよりディーの波の繰り返しが少ないため、最も低いのはディーです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シーの振幅が最小であり、ディーは同じ時間内の振動回数が最も少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大きさが最小：図Ｃ　高さが最低：図Ｆ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大きさが最小：図Ｂ　高さが最低：図Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "大きさが最小：図Ａ　高さが最低：図Ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.19"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "大きさが最小：図Ｂ　高さが最低：図Ｆ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "大きさが最小：図Ｃ　高さが最低：図Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "F",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図は同じ目盛で音の波形を示しています。エー、ビー、シーの波の数はほぼ同じで、高さはビーが最も大きく、シーが最も小さい。ディー、イー、エフの山の数は、ディーが最も少なく、次にエフで、イーが最も多くなっています。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-20.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2024/senmon-20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.16",
+        "q20.21"
+      ],
+      "kind": "compare",
+      "title": "音の波形と音の高さ",
+      "rows": [
+        [
+          "判断のポイント",
+          "音の大きさは振幅で、音の高さは振動数で比較する。Cの振幅が最小であり、Dは同じ時間内の振動回数が最も少ない"
+        ],
+        [
+          "該当する選択肢",
+          "5番 大きさが最小:図C 高さが最低:図D"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "question_id": "kyoin-osaka-2024-annual-kyotsu-19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jimondai-1.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r07_1jiseitou-1.pdf"
+  },
+  "original": {
+    "prompt": "Ａさんは、家から図書館まで歩いて行くことにした。途中には公園があり、家から公園までは上り坂で、公園から図書館までは下り坂である。また、帰りも同じ経路をたどって家まで帰ってきた。\n　行きも帰りも、上り坂は毎分60ｍの速さで歩き、下り坂は毎分90ｍの速さで歩いたところ、家から図書館に行くときにかかった時間は、図書館から家に帰る時間より５分多くかかった。\n家から公園までの距離と公園から図書館までの距離について言えることをまとめた次の文の空欄に当てはまる言葉はどれか。１～５から一つ選べ。ただし、上り坂を歩く場合も下り坂を歩く場合も、それぞれ常に一定の速さで歩き続けたものとする。\n家から公園までの距離の方が、公園から図書館までの距離より、　。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "600ｍ短い"
+      },
+      {
+        "label_official": "2",
+        "text": "900ｍ短い"
+      },
+      {
+        "label_official": "3",
+        "text": "600ｍ長い"
+      },
+      {
+        "label_official": "4",
+        "text": "900ｍ長い"
+      },
+      {
+        "label_official": "5",
+        "text": "1200ｍ長い"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "坂道の距離と所要時間について、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。坂道の距離と所要時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは、家から図書館まで歩いて行くことにした。途中には公園があり、家から公園までは上り坂で、公園から図書館までは下り坂である。また、帰りも同じ経路をたどって家まで帰ってきた。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "行きも帰りも、上り坂は毎分60メートルの速さで歩き、下り坂は毎分90メートルの速さで歩いたところ、家から図書館に行くときにかかった時間は、図書館から家に帰る時間より5分多くかかった。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "家から公園までの距離と公園から図書館までの距離について言えることをまとめた次の文の空欄に当てはまる言葉はどれか。1番から5番の中から一つ選べ。ただし、上り坂を歩く場合も下り坂を歩く場合も、それぞれ常に一定の速さで歩き続けたものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "家から公園までの距離の方が、公園から図書館までの距離より。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。600メートル短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。900メートル短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。600メートル長い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。900メートル長い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1200メートル長い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "坂道の距離と所要時間について、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。900メートル長い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、900メートル長いと述べていました。条件に出てくる数値は、60メートル、90メートル、5分、1です。家から公園までをエックス エム、公園から図書館までをワイ エムとすると、往路と復路の時間差は、エックス引くワイ、60分の1引く90分の1、イコール、エックス引くワイ、180です。これが5なので、エックスはワイより900メートル長い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、600メートル短いと述べていました。家から公園までが短いと、長い坂を上るのは帰りになるため、帰りの方が長くなる。問題の条件では行きの方が5分長い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、900メートル短いと述べていました。距離の差の大きさは900メートルだが、符号が逆です。行きが長いのは、行きに歩く上り坂が下り坂より長いためです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、600メートル長いと述べていました。行きの上りと下りの距離の差を600メートルとすると、時間差は600かける、60分の1引く90分の1、イコール3分の10分となり、5分より小さい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番では、1200メートル長いと述べていました。距離の差が1,200メートルなら、往復の向きによる時間差は1,200割る180イコール3分の20分です。問題の5分に対応する距離差は900メートルとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これが5なので、エックスはワイより900メートル長い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "600ｍ短い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "900ｍ短い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "600ｍ長い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "900ｍ長い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1200ｍ長い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "1/60",
+      "meaning": "分数",
+      "reading": "60分の1"
+    },
+    {
+      "literal": "1/90",
+      "meaning": "分数",
+      "reading": "90分の1"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・関係・移動",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    },
+    {
+      "literal": "x",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "m",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エム"
+    },
+    {
+      "literal": "y",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "10/3",
+      "meaning": "分数",
+      "reading": "3分の10"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・移動",
+      "reading": "かける"
+    },
+    {
+      "literal": "20/3",
+      "meaning": "分数",
+      "reading": "3分の20"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・関係・移動",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.13",
+      "kind": "calc",
+      "title": "坂道の距離と所要時間",
+      "rows": [
+        [
+          "手順 1",
+          "家から公園までをx m、公園から図書館までをy mとすると、往路と復路の時間差は(x−y)(1/60−1/90)=(x−y)/180です"
+        ],
+        [
+          "手順 2",
+          "これが5なので、xはyより900m長い"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "条件 1",
+          "60m"
+        ],
+        [
+          "条件 2",
+          "90m"
+        ],
+        [
+          "条件 3",
+          "5分"
+        ],
+        [
+          "式の値 4",
+          "1"
+        ]
+      ]
+    }
+  ]
+}
