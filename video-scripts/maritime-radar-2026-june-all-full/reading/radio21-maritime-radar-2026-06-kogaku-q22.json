@@ -141,7 +141,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アンテナの駆動電動機の故障です。",
+      "say": "正解は1番。アンテナを回す駆動電動機の故障です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -153,7 +153,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "スイープの向きはアンテナの方位に同期します。アンテナの駆動電動機が故障してアンテナが回らないと、スイープの向きも変わりません。",
+      "say": "1番はアンテナの駆動電動機の故障でした。スイープとは、表示の中心から外へ伸びる線です。この線の向きは、アンテナが向いている方角に合わせて動きます。モーターが止まるとアンテナの向きが変わらず、線も回転しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。掃引発振器の不良はスイープを形成する時間軸信号そのものに影響するが、図では中心から外周へ延びるスイープが表示されている。",
+      "say": "2番は掃引発振器の不良でした。掃引発振器は、線を中心から外へ動かすための時間の信号を作ります。ここが故障すると、線を正しく引くこと自体に影響します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。掃引増幅器の不良なら偏向に必要な掃引信号を正常に増幅できず、図のような長さを持つスイープの表示自体が損なわれる。",
+      "say": "3番は掃引増幅器の不良でした。掃引増幅器は、線を引くための信号を強くする部分です。異常があれば、線が決まった長さで出なくなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。偏向コイルが断線すると電子ビームを正常に偏向できず、図のような半径方向のスイープを形成できません。",
+      "say": "4番は偏向コイルの断線でした。偏向コイルは、線を描く電子の流れを曲げます。切れると電子の位置を動かせず、中心から外まで線を引く働きが損なわれます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q22-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "画面にスイープの線が出ていて向きだけ変わらないことが判断材料です。",
+      "say": "中心から伸びる線は表示されているので、線を作る回路と、線の向きを変える仕組みを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,6 +255,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-kogaku-q22-11",
+        "radio21-maritime-radar-2026-06-kogaku-q22-12",
+        "radio21-maritime-radar-2026-06-kogaku-q22-13",
+        "radio21-maritime-radar-2026-06-kogaku-q22-14"
+      ],
+      "kind": "compare",
+      "title": "スイープを描く働きと回す働き",
+      "rows": [
+        [
+          "駆動電動機",
+          "アンテナを回して線の向きを変える"
+        ],
+        [
+          "掃引発振器と増幅器",
+          "中心から外へ線を引く信号を作る"
+        ],
+        [
+          "偏向コイル",
+          "線を描く電子の流れを曲げる"
+        ]
+      ],
+      "caption": "表示できている線の向きだけが変わらない"
     }
   ]
 }

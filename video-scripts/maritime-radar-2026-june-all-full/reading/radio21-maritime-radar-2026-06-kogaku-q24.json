@@ -120,7 +120,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エスティーシーです。",
+      "say": "正解は4番。近距離の強い海面反射を抑えるエスティーシーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -132,7 +132,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エスティーシーは送信直後の受信利得を低くし、時間がたつにつれて利得を戻します。近距離の波からの強い反射を抑えるためです。",
+      "say": "4番はエスティーシーでした。船のすぐ近くの波からは、強い反射が早く戻ります。エスティーシーは、電波を出した直後だけ受信感度を低くします。時間がたつと感度が戻り、遠くからの弱い反射を拾いやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーエフシーは自動周波数制御であり、受信周波数のずれを補正する機能なので、近距離の海面反射を抑えるものではありません。",
+      "say": "1番はエーエフシーでした。これは自動周波数制御で、受けたい電波と受信機の周波数のずれを補います。近い反射だけを抑える働きではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エフティーシーは雨や雪などから続いて返る反射を抑えるための回路であり、設問の近距離海面反射を距離に応じて抑える機能ではありません。",
+      "say": "2番はエフティーシーでした。雨や雪などから長く続く反射を抑え、小さな目標を見分けやすくします。送信からの時間で近距離の強い反射を抑える方式とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アイエージーシーは、大きな物標から連続した強い反射波があるとき、それに重なる微弱な信号が失われるのを防ぐため、中間周波増幅器の利得を制御する回路です。設問の、近距離の海面からの強い反射波の影響を小さくする回路はエスティーシーです。",
+      "say": "3番はアイエージーシーでした。強い反射に弱い信号が重なったとき、内部の増幅の強さを調整して弱い信号が埋もれるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q24-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "近距離の反射ほど早く戻るので、送信直後の受信利得を調整します。",
+      "say": "反射が戻る早さで距離が分かるので、送信直後に感度を下げると近くの反射を抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "IAGC",
       "error_span": "IAGC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q24-12"
     },
     {
@@ -250,6 +250,37 @@
     {
       "claim": "エスティーシーは送信直後の受信利得を低くし、時間がたつにつれて利得を戻します。近距離の波からの強い反射を抑えるためです。",
       "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/kaijyo-tu-4-kogaku.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-kogaku-q24-09",
+        "radio21-maritime-radar-2026-06-kogaku-q24-10",
+        "radio21-maritime-radar-2026-06-kogaku-q24-11",
+        "radio21-maritime-radar-2026-06-kogaku-q24-12"
+      ],
+      "kind": "term_list",
+      "title": "レーダーの4つの調整機能",
+      "rows": [
+        [
+          "STC",
+          "送信直後の受信感度を下げる"
+        ],
+        [
+          "AFC",
+          "受信周波数のずれを補正"
+        ],
+        [
+          "FTC",
+          "雨や雪から長く続く反射を抑える"
+        ],
+        [
+          "IAGC",
+          "強い反射があるときの増幅を調整"
+        ]
+      ],
+      "caption": "STCは戻りの早い海面反射を抑える"
     }
   ]
 }

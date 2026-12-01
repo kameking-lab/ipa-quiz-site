@@ -120,7 +120,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。パルス幅を狭くし、パルス繰返し周波数を高くする、という記述です。",
+      "say": "正解は4番。パルス幅を狭くし、繰返し周波数を高くする方法が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -132,7 +132,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "送信電力が一定のときにパルス幅を狭くすると、一つのパルスのエネルギーは減ります。繰返しの間隔を短くすると、次の送信までに遠方からの反射を受ける時間も短くなります。",
+      "say": "4番は、短いパルスをより頻繁に出す方法でした。パルスは、短い時間だけ送る電波です。同じ送信電力で時間を短くすると、1回の電波が運ぶエネルギーは減ります。頻繁に出すと、遠くの反射を次の送信まで待てる時間も短くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。送信電力を大きくすると物標から戻る受信電力も増え、より遠距離の物標を検出しやすくなるため正しい方法です。",
+      "say": "1番は送信電力を上げるでした。出す電波が強ければ、同じ物から戻る反射も強くなるので、遠くの目標を探しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。より弱い反射信号を検出できるようになるため、最大探知距離を長くする方法として正しい。",
+      "say": "2番は受信機の感度をよくするでした。感度を上げると、遠くからの弱い反射も拾いやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アンテナ利得の増大は送受信電力上有利であり、設置位置を高くするとレーダー見通し距離も伸びるためです。",
+      "say": "3番はアンテナの利得と高さを上げるでした。利得は、電波を狙った方向に集中できる度合いです。設置場所が高いほど、海上では遠くまで見通しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q17-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "遠くを探知するには、十分な反射信号と、反射が戻るまでの時間が必要です。",
+      "say": "遠い物を探すには、戻ってくる反射の強さと、その反射を受け取る時間の両方が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "送信電力を大きくする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q17-10"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "受信機の感度を良くする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q17-11"
     },
     {
@@ -219,6 +219,37 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q17-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-kogaku-q17-09",
+        "radio21-maritime-radar-2026-06-kogaku-q17-10",
+        "radio21-maritime-radar-2026-06-kogaku-q17-11",
+        "radio21-maritime-radar-2026-06-kogaku-q17-12"
+      ],
+      "kind": "compare",
+      "title": "遠くの反射を見つける条件",
+      "rows": [
+        [
+          "短いパルス",
+          "同じ電力でも1回のエネルギーが減る"
+        ],
+        [
+          "送信を繰り返す間隔が短い",
+          "遠い反射を待つ時間が短くなる"
+        ],
+        [
+          "強い送信と高い受信感度",
+          "弱い反射を捉えやすい"
+        ],
+        [
+          "アンテナを高く設置",
+          "遠くまで見通しやすい"
+        ]
+      ],
+      "caption": "反射の強さと戻るまでの時間"
     }
   ]
 }

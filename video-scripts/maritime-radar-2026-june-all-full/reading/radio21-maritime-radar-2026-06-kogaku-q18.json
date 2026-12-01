@@ -120,7 +120,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。距離分解能です。",
+      "say": "正解は2番。前後にある物標を見分ける距離分解能です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -132,7 +132,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じ方位で前後にある二つの物標を、別々の反射として識別できる最小の距離差が、距離分解能です。",
+      "say": "2番は距離分解能でした。物標とは、レーダーで探す船などの目標です。同じ方角で前後に並ぶ2つの船からの戻りを、別々に受け取れる最小の距離差を表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。方位分解能は、主として同一距離付近で方位の異なる二つの物標を分離する能力を表すため該当しない。",
+      "say": "1番は方位分解能でした。方位とは向きです。同じくらいの距離にあり、左右の向きが違う目標を見分ける能力です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。最大探知距離は物標を探知できる最大距離を表し、二物標間の分離能力ではありません。",
+      "say": "3番は最大探知距離でした。自船から目標を探せる最も遠い距離を表すので、目標どうしの間隔は問いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。最小探知距離は自船の近くで物標を探知できない範囲の限界を表し、二物標間の最短距離ではありません。",
+      "say": "4番は最小探知距離でした。自船のすぐそばでどこまで近い物を探知できるかを表します。前後の目標を2つに分けられるかとは別の性能です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q18-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "距離分解能は、物標が二つあると分かるための距離の差です。",
+      "say": "物標の間の差を測る性能が分解能で、自船から届く範囲を表す性能が探知距離です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "最大探知距離",
       "error_span": "最大探知距離",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q18-11"
     },
     {
@@ -219,6 +219,37 @@
       "error_span": "最小探知距離",
       "reason_mode": "detailed",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q18-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-kogaku-q18-09",
+        "radio21-maritime-radar-2026-06-kogaku-q18-10",
+        "radio21-maritime-radar-2026-06-kogaku-q18-11",
+        "radio21-maritime-radar-2026-06-kogaku-q18-12"
+      ],
+      "kind": "compare",
+      "title": "分解能と探知距離",
+      "rows": [
+        [
+          "距離分解能",
+          "前後にある2つの物標の距離差"
+        ],
+        [
+          "方位分解能",
+          "左右にある2つの物標の方向の差"
+        ],
+        [
+          "最大探知距離",
+          "自船から探知できる最も遠い距離"
+        ],
+        [
+          "最小探知距離",
+          "自船から探知できる最も近い距離"
+        ]
+      ],
+      "caption": "測るのが物標どうしの差か、自船からの距離か"
     }
   ]
 }

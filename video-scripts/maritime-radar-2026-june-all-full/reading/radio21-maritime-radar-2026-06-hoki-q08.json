@@ -121,7 +121,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。その旨を総務大臣に申し出る、という記述です。",
+      "say": "正解は2番。措置をしたことを総務大臣に申し出ます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "無線局は、電波の質を適合させる措置を取った事実を総務大臣に申し出ます。措置した局の判断だけで直ちに電波を発射する手続ではありません。",
+      "say": "2番は、その旨を総務大臣に申し出るでした。その旨とは、省令の基準を満たすよう対処したことです。停止の命令を受けている段階なので、直したと判断した局がその事実を総務大臣に伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。停止命令は、設備を是正したという無線局側の判断だけでは解除されないため、直ちに発射を再開することはできません。",
+      "say": "1番は直ちに発射するでした。電波の質を直しただけでは停止の命令は解除されないので、すぐには発射できません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。求められる手続は、個別の発射許可を直ちに申請するという表現ではなく、適合措置を講じた旨の申出です。",
+      "say": "3番は発射の許可を受けるでした。この時点で局が行うのは、許可を求める手続ではなく、基準を満たすために対処した事実の申出です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。混信がないことを自局で確認しても、総務大臣による停止命令が当然に失効するわけではなく、発射再開の根拠にはならない。",
+      "say": "4番は、他局に混信がないことを確かめて発射するでした。混信とは、別の信号が重なり通信を妨げることです。その影響を自分で点検しても、停止の命令が解除されたことにはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "radio21-maritime-radar-2026-06-hoki-q08-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "措置を取った後の手続は、総務大臣への申出です。",
+      "say": "電波を止める命令を受けた局は、電波の質を直したら、まず総務大臣に申し出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "直ちにその電波を発射する。",
       "error_span": "直ちにその電波を発射する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-hoki-q08-10"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "電波の発射について総務大臣の許可を受ける。",
       "error_span": "電波の発射について総務大臣の許可を受ける。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-hoki-q08-11"
     },
     {
@@ -220,6 +220,33 @@
       "error_span": "他の無線局の通信に混信を与えないことを確かめた後、電波を発射する。",
       "reason_mode": "detailed",
       "covered_by": "radio21-maritime-radar-2026-06-hoki-q08-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-hoki-q08-09",
+        "radio21-maritime-radar-2026-06-hoki-q08-10",
+        "radio21-maritime-radar-2026-06-hoki-q08-11",
+        "radio21-maritime-radar-2026-06-hoki-q08-12"
+      ],
+      "kind": "steps",
+      "title": "発射を止める命令の後",
+      "rows": [
+        [
+          "発射の停止",
+          "命令を受けて発射を止める"
+        ],
+        [
+          "基準に合わせる",
+          "電波の質を直す"
+        ],
+        [
+          "申出",
+          "対処した旨を総務大臣に伝える"
+        ]
+      ],
+      "caption": "設備を直した事実を申し出る"
     }
   ]
 }

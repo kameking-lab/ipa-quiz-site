@@ -121,7 +121,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、点状、ビー、線状、シー、ビームです。",
+      "say": "正解は3番。エーは点状、ビーは線状、シーはビームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ角度の幅を持つ電波のビームでも、距離が遠くなるほど横方向の幅が大きくなります。そのため、近い物標の像は点状、遠い物標の像は方位方向に伸びた線状になります。",
+      "say": "3番は、中心で点状、外周で線状、原因はビームでした。中心が近く、外周が遠くを表すレーダー表示です。ビームとは、ある方向へまとめて送る電波の束です。遠くではその横幅が広がるため、小さな目標の像が方位方向に伸びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。中心付近と外周での像の形が逆です。中心付近では点状、外周側では線状になるため誤り。",
+      "say": "1番は、中心で線状、外周で点状でした。近いほどビームの横幅は狭いので、像が横へ伸びるのは外周のほうです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。像の形が逆であるうえ、この現象の原因は距離方向に作用するパルス幅ではなく、方位方向のビームの広がりであるため誤り。",
+      "say": "2番は、中心で線状、外周で点状、原因はパルス幅でした。像の並びが逆です。パルス幅は電波を1回出し続ける時間で、主に距離方向の像の長さに関係します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーとビーは合うが、パルス幅は主として距離方向の像の長さや距離分解能に関係する。外周側で方位方向に像が広がる原因ではないため誤り。",
+      "say": "4番は、中心で点状、外周で線状、原因はパルス幅でした。像の形は合っています。外周部で横に伸びる原因は、電波を出す時間の長さではなく、ビームの横方向への広がりです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "radio21-maritime-radar-2026-06-kogaku-q16-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "中心と外周で像の形が変わる理由は、ビームの横方向の広がりです。",
+      "say": "同じ角度に広がる電波でも、遠くに届くほど横に広い範囲を照らします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：線状　B：点状　C：ビーム",
       "error_span": "A：線状　B：点状　C：ビーム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-radar-2026-06-kogaku-q16-10"
     },
     {
@@ -268,6 +268,31 @@
       "literal": ":",
       "meaning": "項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-radar-2026-06-kogaku-q16-09",
+        "radio21-maritime-radar-2026-06-kogaku-q16-12"
+      ],
+      "kind": "compare",
+      "title": "距離とレーダー像の形",
+      "rows": [
+        [
+          "中心付近",
+          "近い。ビームの横幅が狭く点状"
+        ],
+        [
+          "外周側",
+          "遠い。ビームの横幅が広く線状"
+        ],
+        [
+          "パルス幅",
+          "主に距離方向に影響"
+        ]
+      ],
+      "caption": "横の広がりはビーム、前後の長さはパルス幅"
     }
   ]
 }
