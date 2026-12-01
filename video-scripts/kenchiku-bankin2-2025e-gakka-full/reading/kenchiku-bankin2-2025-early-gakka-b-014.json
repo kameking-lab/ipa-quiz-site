@@ -140,7 +140,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。3オームです。",
+      "say": "正解はハ。抵抗一は三オームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じ抵抗を3本並列につなぐと、合成抵抗値は1本の値の3分の1です。合成抵抗が1オームなら、1本の値はその3倍で3オームです。",
+      "say": "条件は、同じ抵抗が三つ並列で、全体が一オームです。並列では電気の通り道が分かれます。同じ抵抗なら、三本の枝に同じだけ電流が流れます。全体には一本の三倍流れるので、全体の抵抗値は一本の三分の一です。したがって一本は一かける三で、ハの三オームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ抵抗が3本並列なら、合成抵抗は1本の3分の1です。",
+      "say": "同じ抵抗を並列につないだら、全体の抵抗に枝の数を掛けると一本分になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -264,6 +264,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "asset_path": "/questions/kenchiku-bankin2/2025-early/b14.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "並列回路の抵抗1",
+      "rows": [
+        [
+          "合成抵抗",
+          "1本の抵抗 ÷ 3"
+        ],
+        [
+          "1本の抵抗",
+          "1 Ω × 3 ＝ 3 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "同じ抵抗の数",
+          "3本"
+        ],
+        [
+          "合成抵抗",
+          "1 Ω"
+        ]
+      ]
     }
   ]
 }

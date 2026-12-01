@@ -88,7 +88,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。固定はしごの上端は原則として床から六十センチメートル以上出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "固定はしごの上端は床から60センチメートル以上突出させるのが原則です。昇降時に上部をつかめるようにするための措置です。",
+      "say": "固定はしごは、建物などに取り付けたまま使うはしごです。問題文は、床より六十センチメートル以上、上に突き出す原則を挙げました。労働安全衛生関係の規則では、これが上端の条件です。床と足を移し替えるときも、上に出た部分を手でつかめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "固定はしごでは、乗り移るときにつかめる高さを上端に確保します。",
+      "say": "はしごから床へ移るときの手掛かりとして、上端を床より高くします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,9 +120,9 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、はしご道（固定はしご）は、原則として、はしごの上端を床から60cm以上突出させることとされている。",
+      "judgement_span": "60cm以上突出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -130,7 +130,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、はしご道（固定はしご）は、原則として、はしごの上端を床から60cm以上突出させることとされている。",
+      "judgement_span": "60cm以上突出",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -159,6 +159,23 @@
     {
       "claim": "労働安全衛生規則第526条（はしご道）・第536条（高所からの物体投下）",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "固定はしごの上端",
+      "rows": [
+        [
+          "床からの突き出し",
+          "原則60 cm以上"
+        ],
+        [
+          "役割",
+          "乗り移るときの手掛かり"
+        ]
+      ]
     }
   ]
 }

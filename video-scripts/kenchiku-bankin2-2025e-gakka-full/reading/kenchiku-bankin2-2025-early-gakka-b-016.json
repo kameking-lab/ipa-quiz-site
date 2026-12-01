@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。3メートルです。",
+      "say": "正解はロ。高さ三メートル以上で物を落とすときに危険防止措置が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "労働安全衛生規則第536条では、3メートル以上の高所から物体を投下するときに、労働者の危険を防止するための措置が必要です。3メートルちょうども含みます。",
+      "say": "高い所から落とした物が、人のいる場所に届くと事故になります。ロは、高さの境目を三メートルとしていました。労働安全衛生規則は、三メートル以上から物を落とすとき、投下設備や監視人などの措置を求めます。以上なので、ちょうど三メートルでも必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規則で定める高さ以上から物体を投下する場合は、労働者の危険を防ぐ措置が必要です。",
+      "say": "物を落とす高さの基準は、三メートルを含む以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,6 +222,23 @@
     {
       "claim": "労働安全衛生規則第526条（はしご道）・第536条（高所からの物体投下）",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "table",
+      "title": "投下作業の危険防止",
+      "rows": [
+        [
+          "規則の高さ",
+          "3 m以上"
+        ],
+        [
+          "主な措置",
+          "投下設備・監視人など"
+        ]
+      ]
     }
   ]
 }

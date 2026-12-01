@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ロールを傾けると円すい状にも曲げられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ロールの傾きを利用して左右で送りや曲率を変え、円錐形状に成形することができます。円筒だけを作る機械というわけではありません。",
+      "say": "ロール機は、回る筒の間に板を通して曲げます。問題文では、四本ロール機でロールを傾け、円すい状にするとしていました。左右で曲げ方を変えれば、板の一方の側の丸みをきつく、反対側をゆるくできます。これで太さの変わる形にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,7 +106,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロールを傾けると、円筒だけでなく円錐も成形できます。",
+      "say": "ロールの左右で曲げ方を変えると、径が片側へ向けて小さくなる形を作れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,9 +117,9 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "4本ロール機は、ロールを傾けることにより、板金を円錐状に曲げることもできる。",
+      "judgement_span": "ロールを傾ける",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -127,7 +127,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "4本ロール機は、ロールを傾けることにより、板金を円錐状に曲げることもできる。",
+      "judgement_span": "ロールを傾ける",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -145,6 +145,23 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ロールの左右の曲げ方",
+      "rows": [
+        [
+          "左右で同じ",
+          "円筒状"
+        ],
+        [
+          "左右で変える",
+          "円すい状"
+        ]
+      ]
     }
   ]
 }

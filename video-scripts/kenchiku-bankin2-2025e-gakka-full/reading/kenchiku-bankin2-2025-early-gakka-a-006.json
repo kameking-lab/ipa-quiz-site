@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。シャー角を付けると切る力を抑えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シャー角を設けると、刃が材料に順に当たり、一度にせん断する範囲が小さくなります。必要なせん断力を軽減するための角度です。",
+      "say": "せん断は、上下の刃で板をはさむように切ることです。問題文は、シャー角を付けると必要な力が大きくなるとしていました。シャー角は、刃を傾ける角度です。刃が端から順に当たり、一度に切る幅が狭くなるので、必要な力の最大値が小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刃を傾けて板に順番に当てると、一度に切る幅が小さくなります。",
+      "say": "刃に角度を付けるのは、板を端から少しずつ切るためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,8 +115,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "スケヤシャーのシャー角は、板金のせん断に要する力を大きくするために付けられている。",
-      "error_span": "スケヤシャーのシャー角は、板金のせん断に要する力を大きくするために付けられている。",
+      "judgement_span": "せん断に要する力を大きく",
+      "error_span": "せん断に要する力を大きく",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-2"
@@ -125,9 +125,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "スケヤシャーのシャー角は、板金のせん断に要する力を大きくするために付けられている。",
+      "judgement_span": "せん断に要する力を大きく",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -143,6 +143,27 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "steps",
+      "title": "シャー角で切る力を抑える",
+      "rows": [
+        [
+          "刃を傾ける",
+          "端から順に当たる"
+        ],
+        [
+          "同時に切る幅",
+          "狭くなる"
+        ],
+        [
+          "必要な最大の力",
+          "小さくなる"
+        ]
+      ]
     }
   ]
 }

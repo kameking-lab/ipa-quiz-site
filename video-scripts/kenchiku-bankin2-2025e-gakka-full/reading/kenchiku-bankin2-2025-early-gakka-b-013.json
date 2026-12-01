@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。かくれ線です。",
+      "say": "正解はニ。かくれ線には細い実線ではなく破線を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "見えない輪郭を示すかくれ線には、破線を用います。",
+      "say": "製図では、線の形を変えて意味を伝えます。ニはかくれ線でした。正面から見えない裏側などの輪郭を示すので、短い線が途切れて並ぶ破線で表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。寸法を示すため輪郭から引き出す寸法補助線は細い実線です。",
+      "say": "イの寸法補助線は、長さを測る両端から外へ伸ばす線です。輪郭との差が分かるよう、細い実線で引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。寸法値と矢印を付ける寸法線には細い実線を用います。",
+      "say": "ロの寸法線は、長さの数字と矢印を付ける線です。これも途切れない細い線で表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。断面部分を示すハッチングは、細い実線を並べて表します。",
+      "say": "ハのハッチングは、物を切った断面を示すために並べる線です。細い実線を重ならないように並べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寸法線やハッチングには細い実線を使い、見えない輪郭には破線を使います。",
+      "say": "切れ目のある破線を見たら、隠れている輪郭を描くかくれ線を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,6 +240,28 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "製図での線の使い分け",
+      "rows": [
+        [
+          "破線",
+          "かくれ線"
+        ],
+        [
+          "細い実線",
+          "寸法補助線・寸法線・ハッチング"
+        ]
+      ]
     }
   ]
 }

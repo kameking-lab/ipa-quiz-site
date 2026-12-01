@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。三相誘導電動機の回転方向は変えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "三相のうち二相の接続を入れ替えると、回転磁界の向きが逆になり、回転方向を変えられる。相順と回転方向の関係を押さえる。",
+      "say": "三相の電源は、ずれた三つの交流で電動機に回る磁界を作ります。問題文は、この回転方向は変えられないとしていました。三つのうち二つの相を入れ替えると、磁界が回る順序が逆になります。磁界の向きに従って、電動機の回転も逆になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相電源の相順が変わると、回転磁界の向きも変わります。",
+      "say": "三相誘導電動機では、相の順序と回転の向きが対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,8 +115,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "三相誘導電動機の回転方向は、変えることができない。",
-      "error_span": "三相誘導電動機の回転方向は、変えることができない。",
+      "judgement_span": "変えることができない",
+      "error_span": "変えることができない",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-2"
@@ -125,9 +125,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "三相誘導電動機の回転方向は、変えることができない。",
+      "judgement_span": "変えることができない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -143,6 +143,23 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "steps",
+      "title": "3相電動機の回転方向",
+      "rows": [
+        [
+          "電源の相順",
+          "磁界が回る順序を決める"
+        ],
+        [
+          "2相を入れ替える",
+          "磁界と回転が逆になる"
+        ]
+      ]
     }
   ]
 }
