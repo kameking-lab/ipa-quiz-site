@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。吸入行程では、吐出量制御バルブはオン、閉、しているので、コモンレールから燃料が吸入される。",
+      "say": "正解は1番。吸入時に制御弁が閉じ、コモンレールから燃料を吸うという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "吸入行程は低圧燃料系から吸い込み、コモンレールから逆流させない。",
+      "say": "1番は、高圧のコモンレール側から燃料を吸うとしていました。サプライ・ポンプが吸うのは、低圧側の燃料です。デリバリ・バルブは送り出し側の弁で、コモンレールから燃料が逆に流れるのを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。無圧送時はバルブを開き戻す。",
+      "say": "2番。無圧送のときは制御弁が開いて燃料が戻るという記述です。戻り道が開いている間は、レールへ高圧で送られません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。閉弁後の圧送行程でレールへ送る。",
+      "say": "3番。圧送するときに制御弁が閉じ、送り出し弁を通るという記述です。戻り道を閉じると圧力が高まり、燃料をレール側へ出せます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。バルブはポンプ吐出量を制御する。",
+      "say": "4番。制御弁で送る量が変わるという記述です。圧送が始まる時点を変えると、その後に押し出す分が変わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "吸入元は低圧燃料系。",
+      "say": "サプライ・ポンプは低圧側から吸い、高圧側へ押し出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "無圧送行程では、吐出量制御バルブがOFF（開）しているので、燃料はリターンされる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "圧送行程では、吐出量制御バルブがON（閉）しているので、燃料はデリバリ・バルブを通りコモンレールへ圧送される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "吐出量制御バルブは、コモンレールに送る燃料の量を制御するために用いられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -236,5 +236,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "吐出量制御式ポンプの行程",
+      "rows": [
+        [
+          "吸入",
+          "低圧側から燃料を入れる"
+        ],
+        [
+          "無圧送",
+          "制御弁が開き、燃料が戻る"
+        ],
+        [
+          "圧送",
+          "制御弁を閉じ、レールへ送る"
+        ]
+      ],
+      "caption": "レールからポンプへの逆流は送り出し弁が防ぐ",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/27c845d7f72a34164bc8163dca3429466bcc8be23517f5567adefa3072f12e90.webp"
+  ],
+  "figure_regions": [
+    [
+      0.396,
+      0.564,
+      0.667,
+      0.7
+    ]
   ]
 }

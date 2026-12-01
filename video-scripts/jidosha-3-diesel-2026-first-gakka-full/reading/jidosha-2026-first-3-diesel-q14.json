@@ -120,7 +120,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは、高圧になった燃料を蓄えておく。",
+      "say": "正解は1番。エーは高圧の燃料を蓄えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "図のエーはコモンレールで、高圧燃料を蓄えて各インジェクタに分配する。",
+      "say": "1番は、エーが高圧の燃料を蓄えるという話です。エーは気筒ごとの配管が集まる共通の管で、コモンレールと呼びます。ポンプが高い圧力にした燃料を受け、各気筒の噴射弁へ分けます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーは高圧を作るサプライ・ポンプ。",
+      "say": "2番。ビーがごみを取るという記述です。タンクとレールの間で燃料を高圧にするポンプを指しています。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。図のシーは燃料中のごみを除くフィルタで、噴射を行うインジェクタではありません。",
+      "say": "3番。シーが信号を受けて噴くという記述です。シーは燃料中の異物を取り除くフィルタです。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図のディーはイーシーユー信号で燃料を噴射するインジェクタで、高圧を作るポンプではありません。",
+      "say": "4番。ディーが高圧を作って量を調整するという記述です。ディーは高圧になった燃料を、電気の信号で噴くインジェクタです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "エーは蓄圧するコモンレール。",
+      "say": "フィルタでこし、ポンプで加圧し、レールに蓄え、噴射弁で噴きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "Bは、燃料中に含まれているごみを取り除く。",
       "error_span": "Bは、燃料中に含まれているごみを取り除く。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "Cは、ECUの信号により燃料を噴射する。",
       "error_span": "Cは、ECUの信号により燃料を噴射する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "Dは、燃料を高圧にして燃料の量を調整する。",
       "error_span": "Dは、燃料を高圧にして燃料の量を調整する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -251,5 +251,42 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "燃料をこしてから噴くまで",
+      "rows": [
+        [
+          "C：フィルタ",
+          "燃料のごみを取る"
+        ],
+        [
+          "B：サプライ・ポンプ",
+          "燃料を加圧"
+        ],
+        [
+          "A：コモンレール",
+          "高圧燃料を蓄え、分ける"
+        ],
+        [
+          "D：インジェクタ",
+          "信号を受け、噴射"
+        ]
+      ],
+      "caption": "高圧を作る位置と蓄える位置",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/cc6c986de716701016bb4e2b8b4616432aca541ac5f732b614c73f01acf67c87.webp"
+  ],
+  "figure_regions": [
+    [
+      0.521,
+      0.125,
+      0.872,
+      0.35
+    ]
   ]
 }

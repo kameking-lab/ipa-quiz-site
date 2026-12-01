@@ -103,7 +103,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エア・クリーナを取り外し、点検するシリンダのみノズル・ホルダまたはグロー・プラグの取り外しを行う。",
+      "say": "正解は2番。点検する気筒だけのノズルなどを取り外すという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "全気筒の圧縮圧力を比較するため、ノズル等も全気筒分外して条件をそろえる。",
+      "say": "2番は、測る気筒だけのノズルやグロー・プラグを外すという話です。ほかの気筒が圧縮したままだと、測定中の回転の負荷が残ります。比較しやすいように、全気筒のノズルなどを外してそろえます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。暖機して測定条件をそろえる。",
+      "say": "1番。先にエンジンを暖めるという記述です。温度をそろえると、冷えたときの影響を減らせます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。複数回測定し平均を基準にする。",
+      "say": "3番。1気筒を2回から3回測って平均を使うという記述です。1回だけの測定値のばらつきを抑えられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -137,7 +137,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。完全充電バッテリで全気筒を測る。",
+      "say": "4番。完全に充電したバッテリを使い、全気筒を測るという記述です。バッテリが弱いと、スタータの回転の条件が変わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "対象気筒だけでなく全気筒のノズル等を外す。",
+      "say": "圧縮圧力を比べるには、エンジンの温度と回転の条件をそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "verdict": "correct",
       "judgement_span": "エンジンを暖機してから行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "測定は、1シリンダ当たり2回～3回行い、その平均値を基準とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "バッテリは、完全充電されたものを使用し、必ず全シリンダの測定を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -198,5 +198,6 @@
       "meaning": "範囲",
       "reading": "から"
     }
-  ]
+  ],
+  "visuals": []
 }

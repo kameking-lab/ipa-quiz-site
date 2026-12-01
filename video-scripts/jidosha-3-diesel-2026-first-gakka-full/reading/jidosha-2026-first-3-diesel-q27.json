@@ -105,7 +105,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。オイルの粘度が高過ぎると、粘性抵抗が大きくなり、動力損失は減少する。",
+      "say": "正解は1番。油の粘度が高過ぎると動力損失が減るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "高すぎる粘度は粘性抵抗を増やし、動力損失も増やす。",
+      "say": "1番は、油が流れにくいほど失う動力が減る、という話でした。粘度は油の流れにくさです。粘りが強過ぎると、部品を動かしたり油を送ったりするのに余分な力が要ります。結果として、動力損失は増えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -123,7 +123,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。粘度指数が高いほど温度変化の影響が小さい。",
+      "say": "2番。粘度指数が高いと温度で粘りが変わりにくいという記述です。指数は、ある温度での粘度の大きさではなく、温度による変わり方を示します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。20ダブリュー、40はマルチ・グレード。",
+      "say": "3番。20ダブリュー40がマルチ・グレードという記述です。寒いときと温まったときの両方で、決められた粘度の条件を満たします。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。後処理装置に適合する油種を使う。",
+      "say": "4番。排気のフィルタや触媒に適合する油があるという記述です。油由来の灰などは、これらの装置の働きに影響するためです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "粘性抵抗増加で動力損失は増えます。",
+      "say": "油には部品を守れる粘りと、流れやすさの両方が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "粘度指数の大きいオイルほど、温度による粘度変化の度合が少ない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "SAE 20W-40のエンジン・オイルは、マルチ・グレード・オイルである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "DPF（ディーゼル微粒子除去装置）や触媒の装着車には、適合性を有しているエンジン・オイルが設定されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -206,6 +206,24 @@
       "literal": "DPF",
       "meaning": "英字の読み",
       "reading": "ディーピーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "油の粘度に関する2つの指標",
+      "rows": [
+        [
+          "粘度",
+          "ある温度での流れにくさ"
+        ],
+        [
+          "粘度指数",
+          "温度で粘度がどれほど変わりにくいか"
+        ]
+      ],
+      "caption": "粘度が高過ぎると余分な力が要る",
+      "after_segment": "reason"
     }
   ]
 }

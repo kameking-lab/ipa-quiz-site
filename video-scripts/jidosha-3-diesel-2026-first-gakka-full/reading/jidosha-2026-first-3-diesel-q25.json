@@ -102,7 +102,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。オパシ・メータは、排気ガス中の一酸化炭素及び炭化水素の濃度測定に用いられる。",
+      "say": "正解は4番。オパシ・メータが一酸化炭素と炭化水素の濃度を測るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "オパシ・メータは排出ガスの光透過率から、ピーエムによる汚染度を光吸収係数として測定する。",
+      "say": "4番は、オパシ・メータが排気中の一酸化炭素と炭化水素を測るという話です。この計器は、排気に光を通して、光がどれだけ弱まったかを測ります。主に排気のすすなどの粒が光を遮ることを利用します。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マイクロメータは外径を測る。",
+      "say": "1番。マイクロメータでピストンの外の直径を測るという記述です。測りたい部品を外から挟んで長さを読みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シリンダ・ゲージは内径を測る。",
+      "say": "2番。シリンダ・ゲージで気筒の内径を測るという記述です。円筒の内側に測定部を当てます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。コンプレッション・ゲージは圧縮圧力を測る。",
+      "say": "3番。コンプレッション・ゲージで圧縮圧力を測るという記述です。気筒で空気が押し縮められたときの圧力を読みます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "オパシ・メータは排出ガスの光吸収係数を測る。",
+      "say": "オパシ・メータは、すすなどで排気がどれだけ光を通しにくいかを測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "correct",
       "judgement_span": "マイクロメータは、ピストンの外径などの測定に用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "シリンダ・ゲージは、シリンダの内径などの測定に用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "コンプレッション・ゲージは、エンジンの圧縮圧力の測定に用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -208,6 +208,32 @@
       "literal": "PM",
       "meaning": "英字の読み",
       "reading": "ピーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "整備用の計器と測る対象",
+      "rows": [
+        [
+          "マイクロメータ",
+          "ピストンなどの外径"
+        ],
+        [
+          "シリンダ・ゲージ",
+          "気筒などの内径"
+        ],
+        [
+          "コンプレッション・ゲージ",
+          "圧縮圧力"
+        ],
+        [
+          "オパシ・メータ",
+          "排気を通る光の弱まり"
+        ]
+      ],
+      "caption": "部品の寸法、圧力、排気の光の測定",
+      "after_segment": "reason"
     }
   ]
 }

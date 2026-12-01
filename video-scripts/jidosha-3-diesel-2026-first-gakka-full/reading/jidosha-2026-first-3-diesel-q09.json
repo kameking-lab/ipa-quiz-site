@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "オイル下がりはバルブ側から燃焼室へのオイル侵入。バルブ・ステムのシール不良が原因。",
+      "say": "4番は、弁の軸の周りの油止めがきかない場合です。弁の上側にある油が、軸に沿って燃焼室へ下りてきます。これがオイル下がりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピストン・ピン摩耗はバルブ側のオイル下がりではありません。",
+      "say": "1番。ピストン・ピンの摩耗です。ピストンをコンロッドにつなぐ軸の摩耗で、弁の軸から油が入る原因ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。オイル・リング不良はオイル上がりの原因。",
+      "say": "2番。オイル・リングの押し付け力不足です。ピストンの横の油をかき落とせず、上側へ油が入りやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。戻し口詰まりはオイル上がりの原因。",
+      "say": "3番。ピストンの油の戻し口の詰まりです。かき落とした油が戻れず、燃焼室へ上がる原因になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "バルブ・ステムのシール不良がオイル下がり。",
+      "say": "燃焼室に油が入る道を、弁側から下がる道と、ピストン側から上がる道に分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピストン・ピンの摩耗",
       "error_span": "ピストン・ピンの摩耗",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "オイル・リングの圧着力不足",
       "error_span": "オイル・リングの圧着力不足",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピストンに設けられたオイル戻し口の詰まり",
       "error_span": "ピストンに設けられたオイル戻し口の詰まり",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -189,6 +189,24 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "燃焼室へ油が入る道",
+      "rows": [
+        [
+          "オイル下がり",
+          "弁の軸側から下へ"
+        ],
+        [
+          "オイル上がり",
+          "ピストン側から上へ"
+        ]
+      ],
+      "caption": "油が燃焼室へ入る向きで名前が変わる",
+      "after_segment": "reason"
     }
   ]
 }

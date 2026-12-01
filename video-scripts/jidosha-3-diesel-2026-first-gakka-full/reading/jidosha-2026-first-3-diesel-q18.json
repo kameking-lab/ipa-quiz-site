@@ -103,7 +103,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電熱式インテーク・エア・ヒータでは、エンジン冷却水温度に応じて、予熱時間を制御する。",
+      "say": "正解は1番。冷却水温度に応じて吸気ヒータの予熱時間を変えるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "正しいのは1番。予熱時間は冷却水温度などのエンジン温度に応じて制御する。",
+      "say": "1番は、冷却水の温度に合わせて、吸い込む空気を温める時間を変えるという話です。ディーゼルでは圧縮して熱くした空気に燃料を噴きます。エンジンが冷たいと熱が逃げやすいので、温度を手がかりに始動前の加熱を調整します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。グロー・プラグは燃焼室側に設ける。",
+      "say": "2番。グロー・プラグが吸気の途中にあるという記述です。グロー・プラグは燃焼室側で、燃料が着火しやすいよう温めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。吸気ヒータは吸気通路の空気を暖める。",
+      "say": "3番。吸気ヒータが渦流室を温めるという記述です。吸気ヒータを置くのは、空気を気筒へ送る通路です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -137,7 +137,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。0オームは短絡を疑い、断線なら無限大。",
+      "say": "4番。抵抗が0オームなら断線という記述です。断線なら電気が通らず、抵抗は非常に大きくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "冷却水温度に応じて予熱時間を変える。",
+      "say": "予熱装置は、冷えたエンジンで燃料が着火しやすいように助けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "グロー・プラグは、吸入空気の通路の途中に設けられ、寒冷時の始動を容易にする。",
       "error_span": "グロー・プラグは、吸入空気の通路の途中に設けられ、寒冷時の始動を容易にする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "インテーク・エア・ヒータ式予熱装置は、シリンダ・ヘッドの渦流室内の空気を暖めて始動を容易にする。",
       "error_span": "インテーク・エア・ヒータ式予熱装置は、シリンダ・ヘッドの渦流室内の空気を暖めて始動を容易にする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "グロー・プラグの点検では、グロー・プラグの抵抗値が0Ωの場合は断線している。",
       "error_span": "グロー・プラグの点検では、グロー・プラグの抵抗値が0Ωの場合は断線している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -199,6 +199,24 @@
       "literal": "Ω",
       "meaning": "数量の単位",
       "reading": "オーム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ディーゼルの2つの予熱装置",
+      "rows": [
+        [
+          "吸気ヒータ",
+          "気筒へ入る前の空気を温める"
+        ],
+        [
+          "グロー・プラグ",
+          "燃焼室側を温める"
+        ]
+      ],
+      "caption": "予熱する場所の違い",
+      "after_segment": "reason"
     }
   ]
 }
