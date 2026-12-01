@@ -130,21 +130,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エー、地球磁界。空欄ビー、だ円。空欄シー、偏波性です。",
+      "say": "正解は2番。地球の磁界の影響でだ円偏波になり、受信の強さが変動します。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "電離層中では地球磁界の影響を受け、送信時の水平偏波がそのまま保たれるとは限らず、だ円偏波となる。偏波の状態が時間とともに変わると、受信アンテナとの偏波の合い方が変化し、偏波性フェージングを生じる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -152,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーは「吸収性」ではなく「偏波性」。",
+      "say": "1番は、だ円偏波までは合っています。電波の向きと受信アンテナの向きの合い方が変わるため、偏波性フェージングです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,10 +149,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、地球の磁界で、電波の電界の向きがだ円を描くようになる説明です。向きが受信アンテナに合う時と合わない時で、強さが変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは「垂直」ではなく「だ円」、シーは「干渉性」ではなく「偏波性」。",
+      "say": "3番は垂直偏波に変わるとしています。電界の向きは単純に縦になるのではなく、だ円を描くことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「第一種減衰」ではなく「地球磁界」、シーは「吸収性」ではなく「偏波性」。",
+      "say": "4番は、減衰がだ円偏波への変化の原因だとしています。電離層の中を通るときに偏波へ影響するのは、地球の磁界です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーは「第一種減衰」ではなく「地球磁界」、ビーは「垂直」ではなく「だ円」。",
+      "say": "5番は偏波性フェージングの名前は合っています。水平からただ垂直に変わるというより、だ円偏波になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "偏波の状態が時間とともに変わると、受信アンテナとの偏波の合い方が変化し、偏波性フェージングを生じる。",
+      "say": "地球磁界、だ円偏波、受信アンテナとの向きのずれの順に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,15 +207,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：地球磁界／B：だ円／C：吸収性",
-      "error_span": "A：地球磁界／B：だ円／C：吸収性",
-      "reason_mode": "brief",
+      "judgement_span": "だ円／C：吸収性",
+      "error_span": "だ円／C：吸収性",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "A：地球磁界／B：だ円／C：偏波性",
+      "judgement_span": "地球磁界／B：だ円／C：偏波性",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -223,25 +223,25 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：地球磁界／B：垂直／C：干渉性",
-      "error_span": "A：地球磁界／B：垂直／C：干渉性",
-      "reason_mode": "brief",
+      "judgement_span": "垂直／C：干渉性",
+      "error_span": "垂直／C：干渉性",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：第一種減衰／B：だ円／C：吸収性",
-      "error_span": "A：第一種減衰／B：だ円／C：吸収性",
-      "reason_mode": "brief",
+      "judgement_span": "A：第一種減衰",
+      "error_span": "A：第一種減衰",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：第一種減衰／B：垂直／C：偏波性",
-      "error_span": "A：第一種減衰／B：垂直／C：偏波性",
-      "reason_mode": "brief",
+      "judgement_span": "B：垂直／C：偏波性",
+      "error_span": "B：垂直／C：偏波性",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -260,6 +260,28 @@
       "literal": "[C]",
       "meaning": "空欄ラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "偏波性フェージングが起きる流れ",
+      "rows": [
+        [
+          "送信時",
+          "水平偏波"
+        ],
+        [
+          "電離層を通る",
+          "地球磁界によりだ円偏波になる"
+        ],
+        [
+          "受信時",
+          "電波の強さが時間とともに変動"
+        ]
+      ],
+      "caption": "偏波と受信アンテナの合い方が変わる"
     }
   ]
 }

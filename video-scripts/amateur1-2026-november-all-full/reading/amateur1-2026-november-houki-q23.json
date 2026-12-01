@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。送信局が発射する電波は、その電波について主管庁が定める周波数の許容偏差に従うよう努力するものとするという選択肢です。",
+      "say": "正解は3番。周波数のずれは、許容範囲に収める義務があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "無線通信規則第3条は、送信局の発射周波数を周波数の許容偏差に従わせる義務を定める。選択肢3の「従うよう努力する」という努力義務への置換が誤りである。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適合する記述。",
+      "say": "1番は、機器を選ぶこと、動かすこと、出る電波を規則に合わせます。無線局の技術特性を守るための一般の条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適合する記述。",
+      "say": "2番は、使う周波数の幅をできるだけ狭くします。ほかの局も同じ電波の資源を使えるよう、通信に必要な幅を効率よく使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、決められた周波数のずれに従うよう努力するとしています。規則は努力するだけでなく、主管庁が決めた許容偏差に従うことを求めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適合する記述。",
+      "say": "4番は、適当な距離にある送信機から混信を受けにくい受信機を使います。規則に従っている周囲の局を妨げとしない性能も求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "装置・発射の規則適合や必要最小限の帯域幅等は同条の趣旨に合う。",
+      "say": "周波数が許容範囲に入ることは、努力の目安ではなく守るべき条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,33 +183,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "局において使用する装置の選択及び動作並びにそのすべての発射は、無線通信規則に適合しなければならない。",
+      "judgement_span": "すべての発射は、無線通信規則に適合",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "発射の周波数帯幅は、スペクトルを最も効率的に使用し得るようなものでなければならない。このためには、一般的には、周波数帯幅を技術の現状及び業務の性質によって可能な最小の値に維持することが必要である。",
+      "judgement_span": "可能な最小の値に維持",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "送信局が発射する電波は、その電波について主管庁が定める周波数の許容偏差に従うよう努力するものとする。",
-      "error_span": "送信局が発射する電波は、その電波について主管庁が定める周波数の許容偏差に従うよう努力するものとする。",
+      "judgement_span": "従うよう努力する",
+      "error_span": "従うよう努力する",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "受信機の動作特性は、その受信機が、そこから適当な距離にあり、かつ、無線通信規則に従って運用している送信機から混信を受けることがないようなものを採用するものとする。",
+      "judgement_span": "適当な距離にあり",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -218,5 +218,6 @@
       "claim": "無線通信規則第3条は、送信局の発射周波数を周波数の許容偏差に従わせる義務を定める。選択肢3の「従うよう努力する」という努力義務への置換が誤りである。",
       "source": "https://www.itu.int/pub/R-REG-RR-2024"
     }
-  ]
+  ],
+  "visuals": []
 }

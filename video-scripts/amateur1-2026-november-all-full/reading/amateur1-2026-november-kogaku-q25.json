@@ -138,7 +138,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、ブイ。空欄ビー、アイ。空欄シー、進行波。空欄ディー、反射波です。",
+      "say": "正解は4番。容量で電圧、誘導で電流の成分を取り出し、検出器の位置で進行波と反射波を分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,21 +146,10 @@
       "choice_label": "4"
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "容量結合では主線路の電圧ブイ、誘導結合では電流アイに比例する検出成分を得る。進行波成分を同相に加算する接続で進行波電力を取り出し、検出器と終端抵抗を入れ替えると反射波電力を取り出せる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは「アイ」ではなく「ブイ」、ビーは「ブイ」ではなく「アイ」、シーは「反射波」ではなく「進行波」、ディーは「進行波」ではなく「反射波」。両電力から反射係数とVSWRを求められる。",
+      "say": "1番は、容量結合を電流、誘導結合を電圧としています。導線の間の容量は、主線路の電圧の変化に応じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +160,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは「アイ」ではなく「ブイ」、ビーは「ブイ」ではなく「アイ」。",
+      "say": "2番は進行波と反射波の順は合っています。ただし、容量結合と誘導結合が何に比例するかが逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +171,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーは「反射波」ではなく「進行波」、ディーは「進行波」ではなく「反射波」。",
+      "say": "3番は、容量と誘導は正しく、検出する波の向きが逆です。設問では、進行波の成分が同じ向きに加わるよう検出器をつないでいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,10 +179,21 @@
       "choice_label": "3"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、容量が電圧に、誘導が電流に比例する組合せです。二つの成分が同じ向きに足される側で進行波を測ります。検出器と終端を入れ替えると、反射波を測ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "両電力から反射係数とVSWRを求められる。",
+      "say": "結合の種類で電圧と電流を分け、二つの成分が足される側で波の向きを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,25 +204,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：i／B：v／C：反射波／D：進行波",
-      "error_span": "A：i／B：v／C：反射波／D：進行波",
+      "judgement_span": "A：i／B：v",
+      "error_span": "A：i／B：v",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：i／B：v／C：進行波／D：反射波",
-      "error_span": "A：i／B：v／C：進行波／D：反射波",
-      "reason_mode": "brief",
+      "judgement_span": "A：i／B：v／C：進行波",
+      "error_span": "A：i／B：v／C：進行波",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：v／B：i／C：反射波／D：進行波",
-      "error_span": "A：v／B：i／C：反射波／D：進行波",
-      "reason_mode": "brief",
+      "judgement_span": "C：反射波／D：進行波",
+      "error_span": "C：反射波／D：進行波",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
@@ -262,5 +262,30 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "方向性結合器で測る波",
+      "rows": [
+        [
+          "容量結合",
+          "主線路の電圧vに比例"
+        ],
+        [
+          "誘導結合",
+          "主線路の電流iに比例"
+        ],
+        [
+          "検出器の位置",
+          "進行波を測る、入替え後は反射波"
+        ]
+      ],
+      "caption": "検出器と終端の位置で進行波と反射波を切り替える"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q25.png"
   ]
 }

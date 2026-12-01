@@ -142,7 +142,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。24450キロヘルツから24600キロヘルツです。",
+      "say": "正解は1番。示された24,450から24,600キロヘルツは、アマチュア業務への分配に入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "24メガヘルツ帯でアマチュア業務に分配されるのは24890から24990キロヘルツであり、選択肢1の24450から24600キロヘルツではない。他の選択肢はそれぞれ10メガヘルツ、14メガヘルツ、18メガヘルツ、28メガヘルツのアマチュア業務の周波数帯に対応する。",
+      "say": "1番は24,450から24,600キロヘルツです。24メガヘルツ付近で分配されるのは、もっと上の24,890から24,990です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -164,7 +164,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、該当する。",
+      "say": "2番は28,000から29,700キロヘルツです。短波の範囲で、アマチュア用に分配される帯域です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、該当する。",
+      "say": "3番は10,100から10,150キロヘルツの狭い範囲です。この範囲はアマチュア業務に分配されています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、該当する。",
+      "say": "4番は14,000から14,350キロヘルツです。この区間もアマチュア業務に分配されています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、該当する。",
+      "say": "5番は18,068から18,168キロヘルツです。18メガヘルツ付近のアマチュア帯に該当します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "24メガヘルツ帯でアマチュア業務に分配されるのは24890から24990キロヘルツであり、選択肢1の24450から24600キロヘルツではない。",
+      "say": "24メガヘルツに近いだけでは判断せず、分配された区間の下限と上限を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "２８,０００ｋＨｚ～２９,７００ｋＨｚ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "１０,１００ｋＨｚ～１０,１５０ｋＨｚ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "１４,０００ｋＨｚ～１４,３５０ｋＨｚ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "１８,０６８ｋＨｚ～１８,１６８ｋＨｚ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -278,6 +278,24 @@
     {
       "claim": "24メガヘルツ帯でアマチュア業務に分配されるのは24890から24990キロヘルツであり、選択肢1の24450から24600キロヘルツではない。他の選択肢はそれぞれ10メガヘルツ、14メガヘルツ、18メガヘルツ、28メガヘルツのアマチュア業務の周波数帯に対応する。",
       "source": "https://www.itu.int/pub/R-REG-RR-2024"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "24MHz付近の周波数",
+      "rows": [
+        [
+          "選択肢1",
+          "24,450〜24,600kHz"
+        ],
+        [
+          "アマチュア業務に分配",
+          "24,890〜24,990kHz"
+        ]
+      ],
+      "caption": "実際のアマチュア帯は選択肢1より上にある"
     }
   ]
 }

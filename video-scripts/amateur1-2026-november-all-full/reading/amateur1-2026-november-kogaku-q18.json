@@ -136,7 +136,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、常時接続されている。空欄ビー、常時。空欄シー、2.0です。",
+      "say": "正解は3番。鉛蓄電池は普段から負荷につなぎ、常時充電します。セル一つの公称電圧は2ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,21 +144,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "浮動充電では蓄電池を負荷に常時接続し、通常は充電器から負荷へ給電しながら蓄電池も常時充電する。停電時は接続を切り替えず蓄電池が給電を引き継ぐ。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは「停電時に接続する」ではなく「常時接続されている」、シーは「1.2」ではなく「2.0」。鉛蓄電池の1セルの公称電圧は約2.0ボルトであり、実際の浮動充電電圧そのものとは区別する。",
+      "say": "1番は停電した時だけ負荷につなぐ方式です。浮動充電では、普段から負荷と蓄電池をつないでおきます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは「停電時に接続する」ではなく「常時接続されている」、ビーは「間欠的に」ではなく「常時」、シーは「1.2」ではなく「2.0」。鉛蓄電池の1セルの公称電圧は約2.0ボルトであり、実際の浮動充電電圧そのものとは区別する。",
+      "say": "2番は停電でつなぎ、時々充電するとしています。浮動充電は、停電してもつなぎ替えずに給電できるよう、両方を常時行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,10 +166,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は蓄電池が常につながり、普段は充電もする方式です。電源が断たれたら、つないだままの蓄電池が電力を供給します。セル一つの公称電圧は2ボルトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シーは「1.2」ではなく「2.0」。鉛蓄電池の1セルの公称電圧は約2.0ボルトであり、実際の浮動充電電圧そのものとは区別する。",
+      "say": "4番は常時充電は合っています。1.2ボルトは鉛蓄電池のセルの公称電圧ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビーは「間欠的に」ではなく「常時」。鉛蓄電池の1セルの公称電圧は約2.0ボルトであり、実際の浮動充電電圧そのものとは区別する。",
+      "say": "5番は、充電をしない時間がある方式です。浮動充電では、通常、充電器をつないだまま蓄電池を充電します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "鉛蓄電池の1セルの公称電圧は約2.0ボルトであり、実際の浮動充電電圧そのものとは区別する。",
+      "say": "普段は充電しながら給電し、停電時に電池が給電を引き継ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,23 +213,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：停電時に接続する／B：常時／C：1.2",
-      "error_span": "A：停電時に接続する／B：常時／C：1.2",
+      "judgement_span": "停電時に接続する／B：常時",
+      "error_span": "停電時に接続する／B：常時",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：停電時に接続する／B：間欠的に／C：1.2",
-      "error_span": "A：停電時に接続する／B：間欠的に／C：1.2",
+      "judgement_span": "停電時に接続する／B：間欠的に",
+      "error_span": "停電時に接続する／B：間欠的に",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "A：常時接続されている／B：常時／C：2.0",
+      "judgement_span": "常時接続されている／B：常時／C：2.0",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -237,16 +237,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：常時接続されている／B：常時／C：1.2",
-      "error_span": "A：常時接続されている／B：常時／C：1.2",
+      "judgement_span": "B：常時／C：1.2",
+      "error_span": "B：常時／C：1.2",
       "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：常時接続されている／B：間欠的に／C：2.0",
-      "error_span": "A：常時接続されている／B：間欠的に／C：2.0",
+      "judgement_span": "B：間欠的に",
+      "error_span": "B：間欠的に",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
@@ -271,6 +271,28 @@
       "literal": "[C]",
       "meaning": "空欄ラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "timeline",
+      "title": "浮動充電の普段と停電時",
+      "rows": [
+        [
+          "普段",
+          "充電器が給電しながら蓄電池を充電"
+        ],
+        [
+          "停電",
+          "蓄電池がそのまま給電"
+        ],
+        [
+          "鉛蓄電池のセル",
+          "公称2.0V"
+        ]
+      ],
+      "caption": "蓄電池は常に負荷につないでおく"
     }
   ]
 }

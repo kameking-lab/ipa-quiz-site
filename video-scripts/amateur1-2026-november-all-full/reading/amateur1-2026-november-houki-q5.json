@@ -121,7 +121,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、高調波。空欄ビー、特性周波数。空欄シー、100万分の100です。",
+      "say": "正解は4番。電波の質には高調波が含まれ、設問の範囲の許容偏差は100万分の100です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,21 +129,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "電波法第28条の電波の質には高調波の強度等が含まれる。周波数の許容偏差は特性周波数の基準周波数からの最大偏差等で、設問の9キロヘルツ超526.5キロヘルツ以下のアマチュア局は100万分の100となる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは「帯域外発射」ではなく「高調波」、シーは「100万分の500」ではなく「100万分の100」。",
+      "say": "1番は、高調波の代わりに帯域外発射を入れています。電波法の電波の質には、基本の周波数の整数倍に現れる高調波の強さが含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは「帯域外発射」ではなく「高調波」、ビーは「代表周波数」ではなく「特性周波数」。",
+      "say": "2番は、基準と比べる周波数を代表周波数としています。規則の語は、発射を代表する特性周波数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +154,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは「代表周波数」ではなく「特性周波数」、シーは「100万分の500」ではなく「100万分の100」。",
+      "say": "3番は、高調波は合っていますが、周波数の用語と許容偏差が違います。設問の9キロヘルツ超、526.5キロヘルツ以下では100万分の100です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,10 +162,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、電波の質に高調波が入り、許容偏差を特性周波数のずれで考えます。示された局と周波数範囲では、100万分の100までです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "周波数の許容偏差は特性周波数の基準周波数からの最大偏差等で、設問の9キロヘルツ超526.5キロヘルツ以下のアマチュア局は100万分の100となる。",
+      "say": "電波の質に含まれるもの、ずれを測る周波数名、帯域ごとの許容値を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,31 +187,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：帯域外発射／B：特性周波数／C：１００万分の５００",
-      "error_span": "A：帯域外発射／B：特性周波数／C：１００万分の５００",
-      "reason_mode": "brief",
+      "judgement_span": "帯域外発射／B：特性周波数",
+      "error_span": "帯域外発射／B：特性周波数",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：帯域外発射／B：代表周波数／C：１００万分の１００",
-      "error_span": "A：帯域外発射／B：代表周波数／C：１００万分の１００",
-      "reason_mode": "brief",
+      "judgement_span": "B：代表周波数",
+      "error_span": "B：代表周波数",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：高調波／B：代表周波数／C：１００万分の５００",
-      "error_span": "A：高調波／B：代表周波数／C：１００万分の５００",
-      "reason_mode": "brief",
+      "judgement_span": "代表周波数／C：１００万分の５００",
+      "error_span": "代表周波数／C：１００万分の５００",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "A：高調波／B：特性周波数／C：１００万分の１００",
+      "judgement_span": "高調波／B：特性周波数／C：１００万分の１００",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -243,6 +243,28 @@
     {
       "claim": "電波法第28条の電波の質には高調波の強度等が含まれる。周波数の許容偏差は特性周波数の基準周波数からの最大偏差等で、設問の9キロヘルツ超526.5キロヘルツ以下のアマチュア局は100万分の100となる。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000018"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "送信設備の電波の質",
+      "rows": [
+        [
+          "電波の質",
+          "高調波の強度など"
+        ],
+        [
+          "許容偏差",
+          "特性周波数のずれの限度"
+        ],
+        [
+          "9kHz超〜526.5kHz以下の条件",
+          "100万分の100"
+        ]
+      ],
+      "caption": "許容偏差は設問の局と周波数帯の条件で読む"
     }
   ]
 }

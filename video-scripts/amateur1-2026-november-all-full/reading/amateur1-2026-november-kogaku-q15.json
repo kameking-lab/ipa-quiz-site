@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、非直線性。空欄ビー、和又は差。空欄シー、中間周波数です。",
+      "say": "正解は1番。回路が入力に比例して動かないと、新たな和や差の周波数が生まれ、混信します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "非直線な回路へ複数の信号が入ると、mf添字1 プラスマイナス nf添字2のような和・差の周波数成分が発生する。これが受信周波数、中間周波数又は影像周波数に重なると混信となる。",
+      "say": "1番は非直線性と、周波数の和や差です。異なる信号の組合せで生まれた周波数が、中間周波数などと重なると、聞きたい信号に混じります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーは「積」ではなく「和又は差」。",
+      "say": "2番は、周波数の値を掛け算するとしています。信号が混ざると、周波数の値は、整数倍したものの和や差として現れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは「積」ではなく「和又は差」、シーは「局部発振周波数」ではなく「中間周波数」。周波数そのものの積を生じるという説明や、直線性を原因とする説明は合わない。",
+      "say": "3番は積と、局部発振器が作る周波数です。ここで重なると困るものには、受信機が信号を処理するときの中間周波数が挙がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「直線性」ではなく「非直線性」、ビーは「積」ではなく「和又は差」。周波数そのものの積を生じるという説明や、直線性を原因とする説明は合わない。",
+      "say": "4番は、入力を倍にすれば出力も倍になる直線的な動きを原因としています。そうした回路では入力にない周波数は生まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーは「直線性」ではなく「非直線性」、シーは「局部発振周波数」ではなく「中間周波数」。周波数そのものの積を生じるという説明や、直線性を原因とする説明は合わない。",
+      "say": "5番は和や差の部分は合っています。ただし、和や差の成分が生まれる原因は、回路の非直線性です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "周波数そのものの積を生じるという説明や、直線性を原因とする説明は合わない。",
+      "say": "大きな不要信号が入ったとき、周波数の和や差が受信機の使う周波数と重なる点が要点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "A：非直線性／B：和又は差／C：中間周波数",
+      "judgement_span": "非直線性／B：和又は差",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -215,32 +215,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：非直線性／B：積／C：中間周波数",
-      "error_span": "A：非直線性／B：積／C：中間周波数",
-      "reason_mode": "brief",
+      "judgement_span": "B：積",
+      "error_span": "B：積",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：非直線性／B：積／C：局部発振周波数",
-      "error_span": "A：非直線性／B：積／C：局部発振周波数",
+      "judgement_span": "B：積／C：局部発振周波数",
+      "error_span": "B：積／C：局部発振周波数",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：直線性／B：積／C：中間周波数",
-      "error_span": "A：直線性／B：積／C：中間周波数",
+      "judgement_span": "A：直線性",
+      "error_span": "A：直線性",
       "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：直線性／B：和又は差／C：局部発振周波数",
-      "error_span": "A：直線性／B：和又は差／C：局部発振周波数",
+      "judgement_span": "直線性／B：和又は差",
+      "error_span": "直線性／B：和又は差",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
@@ -275,6 +275,28 @@
       "literal": "±",
       "meaning": "正負いずれか",
       "reading": "プラスマイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "相互変調で混信が起きるまで",
+      "rows": [
+        [
+          "複数の不要波",
+          "非直線な回路に入る"
+        ],
+        [
+          "新しい周波数",
+          "各周波数の整数倍の和や差"
+        ],
+        [
+          "混信",
+          "受信周波数や中間周波数などに重なる"
+        ]
+      ],
+      "caption": "不要な周波数が受信信号に混じる"
     }
   ]
 }

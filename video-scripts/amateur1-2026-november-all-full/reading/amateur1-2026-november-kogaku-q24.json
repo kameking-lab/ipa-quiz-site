@@ -115,21 +115,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電圧測定において、アナログ方式のテスタ、回路計、に比べて入力インピーダンスが低く、被測定物に接続したときの被測定量の変動が大きいです。",
+      "say": "正解は2番。電圧を測るとき、デジタル計器は入力の抵抗が高く、つないだ回路への影響を抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "デジタルマルチメータの電圧入力は一般に高インピーダンスで、被測定回路から取り出す電流を小さくできる。そのためアナログテスタより負荷による測定値の変化を抑えやすく、入力インピーダンスが低いとする2が誤りである。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -137,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい記述。",
+      "say": "1番は、測った信号を数字で表すための変換器などを使う説明です。電圧の大きさを時間などに置き換えて測る積分形もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +134,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、計器の入口の抵抗が低いとしています。通常は高くしてあります。測る回路から取る電流を少なくでき、回路の電圧を変えにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい記述。",
+      "say": "3番は、さまざまな量をまず直流の電圧に直してから測る説明です。同じ変換器で測れる形にそろえるためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい記述。数字を直接読むため、指針目盛の視差や補間の読取り誤差がない。量子化や器差まで零という意味ではありません。",
+      "say": "4番は数字を直接表示するとしています。目盛りを斜めから見ることで生じる読み取りのずれはありません。計器の精度による誤差とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "そのためアナログテスタより負荷による測定値の変化を抑えやすく、入力インピーダンスが低いとする2が誤りである。",
+      "say": "数字が読みやすいことと、回路に接続したときの影響の小ささを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,31 +181,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "増幅器、A-D変換器、クロック信号発生器、カウンタなどで構成され、A-D変換器の方式には、積分形などがある。",
+      "judgement_span": "A-D変換器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "電圧測定において、アナログ方式のテスタ(回路計)に比べて入力インピーダンスが低く、被測定物に接続したときの被測定量の変動が大きい。",
-      "error_span": "電圧測定において、アナログ方式のテスタ(回路計)に比べて入力インピーダンスが低く、被測定物に接続したときの被測定量の変動が大きい。",
+      "judgement_span": "入力インピーダンスが低く",
+      "error_span": "入力インピーダンスが低く",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "被測定量は、通常、直流電圧に変換して測定される。",
+      "judgement_span": "直流電圧に変換して測定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "測定結果はデジタル表示され、読取り誤差がない。",
+      "judgement_span": "デジタル表示され、読取り誤差がない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -216,6 +216,28 @@
       "literal": "-",
       "meaning": "識別子内のつなぎ",
       "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "デジタルマルチメータの特徴",
+      "rows": [
+        [
+          "電圧の入力",
+          "回路から取り出す電流を抑える"
+        ],
+        [
+          "デジタル表示",
+          "目盛りの視差がない"
+        ],
+        [
+          "計器の精度",
+          "機器ごとの誤差はあり得る"
+        ]
+      ],
+      "caption": "電圧測定では高い入力インピーダンスが役立つ"
     }
   ]
 }

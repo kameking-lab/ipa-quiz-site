@@ -136,7 +136,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エックス添字1、誘導性スラッシュエックス添字2、容量性スラッシュエックス添字3、容量性です。",
+      "say": "正解は4番。エックス1はコイル側の性質で、エックス2と3はコンデンサ側の性質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,21 +144,10 @@
       "choice_label": "4"
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "図の接続ではエックス添字2とエックス添字3が同じ種類、エックス添字1がそれらと逆の種類になると、共振と正帰還の位相条件を満たす。選択肢ではエックス添字1が誘導性、エックス添字2・エックス添字3が容量性の4が該当する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エックス添字3は「誘導性」ではなく「容量性」。",
+      "say": "1番はエックス3がコイル側の性質です。この回路では、エックス2と3の性質がそろう必要があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +158,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エックス添字1は「容量性」ではなく「誘導性」。",
+      "say": "2番は三つともコンデンサ側の性質です。エックス1には、残り二つと逆の性質が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +169,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エックス添字2は「誘導性」ではなく「容量性」、エックス添字3は「誘導性」ではなく「容量性」。リアクタンスの番号と接続位置を対応させる。",
+      "say": "3番は三つともコイル側の性質です。エックス2と3はそろっていますが、エックス1も同じなので条件を満たしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,10 +177,21 @@
       "choice_label": "3"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エックス2と3がコンデンサ側で、エックス1が逆の性質です。この組合せなら、信号を強める向きで戻しながら、特定の周波数で振動できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "リアクタンスの番号と接続位置を対応させる。",
+      "say": "この接続はエックス2と3を同じにし、エックス1を逆にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,24 +202,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
-      "error_span": "X₁：誘導性／X₂：容量性／X₃：誘導性",
-      "reason_mode": "brief",
+      "judgement_span": "X₃：誘導性",
+      "error_span": "X₃：誘導性",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "X₁：容量性／X₂：容量性／X₃：容量性",
-      "error_span": "X₁：容量性／X₂：容量性／X₃：容量性",
-      "reason_mode": "brief",
+      "judgement_span": "X₁：容量性",
+      "error_span": "X₁：容量性",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
-      "error_span": "X₁：誘導性／X₂：誘導性／X₃：誘導性",
+      "judgement_span": "X₂：誘導性／X₃：誘導性",
+      "error_span": "X₂：誘導性／X₃：誘導性",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
@@ -260,5 +260,30 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "table",
+      "title": "発振条件を満たすリアクタンス",
+      "rows": [
+        [
+          "X₁",
+          "誘導性"
+        ],
+        [
+          "X₂",
+          "容量性"
+        ],
+        [
+          "X₃",
+          "容量性"
+        ]
+      ],
+      "caption": "X₂・X₃が同じ特性で、X₁は逆"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q8.png"
   ]
 }

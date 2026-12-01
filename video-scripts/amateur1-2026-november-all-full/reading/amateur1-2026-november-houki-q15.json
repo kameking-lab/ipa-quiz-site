@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。長点、長点、短点、長点。次の字は、短点、長点、短点。次の字は、短点、長点、長点、短点です。",
+      "say": "正解は3番。電力を下げてほしいと伝えるキュー符号は、キュー、アール、ピーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "送信機の電力を減少するよう求める符号はキュー・アール・ピーです。キューは長点、長点、短点、長点。アールは短点、長点、短点。ピーは短点、長点、長点、短点です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、QSWを表す符号の並びであり、電力を減少するQRPではない。",
+      "say": "1番は後半が短短短、短長長です。エス、ダブリューとなるので、電力を減らすアール、ピーと合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、QSPは伝送の中継に関する符号であり、電力を下げる要求ではありません。",
+      "say": "2番は最後のピーは合っています。真ん中が短短短のエスで、アールの短長短ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は長長短長、短長短、短長長短です。キュー、アール、ピーの三文字で、送信機の電力を減らすよう求めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、QRSは送信をもっと遅くしてください、の意味であり、電力の減少とは異なる。",
+      "say": "4番はアールに続き、短短短長のブイです。電力を下げる符号の最後は、短長長短のピーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "電力の減少と、送信速度を落とす要求は別の符号です。",
+      "say": "三文字を順に読み、最後がピーかどうかまで確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,17 +183,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "－－・－ ・・・ ・－－",
-      "error_span": "－－・－ ・・・ ・－－",
-      "reason_mode": "brief",
+      "judgement_span": "・・・ ・－－",
+      "error_span": "・・・ ・－－",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "－－・－ ・・・ ・－－・",
-      "error_span": "－－・－ ・・・ ・－－・",
-      "reason_mode": "brief",
+      "judgement_span": "・・・ ・－－・",
+      "error_span": "・・・ ・－－・",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -207,8 +207,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "－－・－ ・－・ ・・・－",
-      "error_span": "－－・－ ・－・ ・・・－",
+      "judgement_span": "・－・ ・・・－",
+      "error_span": "・－・ ・・・－",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -237,5 +237,30 @@
       "claim": "送信機の電力を減少するよう求める符号はキュー・アール・ピーです。キューは長点、長点、短点、長点。アールは短点、長点、短点。ピーは短点、長点、長点、短点です。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000017"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "電力を下げるQ符号",
+      "rows": [
+        [
+          "Q",
+          "－－・－"
+        ],
+        [
+          "R",
+          "・－・"
+        ],
+        [
+          "P",
+          "・－－・"
+        ]
+      ],
+      "caption": "QRPは送信機の電力を減らす依頼"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-houki-q15.png"
   ]
 }

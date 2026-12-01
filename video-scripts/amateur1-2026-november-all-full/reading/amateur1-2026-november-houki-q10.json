@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エー、特定の相手方に対して。空欄ビー、傍受してその存在若しくは内容。空欄シー、無線通信の業務に従事する者です。",
+      "say": "正解は3番。特定の相手への通信を聞いた場合、その存在や内容を漏らしたり使ったりしてはいけません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "特定の相手方に向けた無線通信を傍受して、その存在又は内容を漏らしたり窃用したりしてはならない。第109条が定める業務上の秘密漏えいの主体は無線通信の業務に従事する者で、免許人・無線従事者だけに限定されない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは「総務省令で定める周波数により」ではなく「特定の相手方に対して」、ビーは「聴守してその秘密」ではなく「傍受してその存在若しくは内容」。",
+      "say": "1番は、省令が決める周波数に限った説明です。条文の条件は、特定の相手にあてた通信であることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーは「聴守してその秘密」ではなく「傍受してその存在若しくは内容」、シーは「免許人又は無線従事者」ではなく「無線通信の業務に従事する者」。",
+      "say": "2番は、聞くために待機する聴守という言葉を使っています。条文は、相手以外が実際に聞いた通信の存在や内容を漏らすことなどを禁じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、特定の相手への通信を聞き、その存在や内容を漏らすなどの行為を扱います。業務上の秘密の規定には、無線通信の業務に従事する人が該当します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「総務省令で定める周波数により」ではなく「特定の相手方に対して」、シーは「免許人又は無線従事者」ではなく「無線通信の業務に従事する者」。",
+      "say": "4番は、保護の義務を負う業務上の主体を免許人や無線従事者だけとしています。法は、無線通信の業務に従事する者と定めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "第109条が定める業務上の秘密漏えいの主体は無線通信の業務に従事する者で、免許人・無線従事者だけに限定されない。",
+      "say": "通信の内容に加え、通信があったという事実も保護の対象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,23 +183,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：総務省令で定める周波数により／B：聴守してその秘密／C：無線通信の業務に従事する者",
-      "error_span": "A：総務省令で定める周波数により／B：聴守してその秘密／C：無線通信の業務に従事する者",
+      "judgement_span": "総務省令で定める周波数により",
+      "error_span": "総務省令で定める周波数により",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：特定の相手方に対して／B：聴守してその秘密／C：免許人又は無線従事者",
-      "error_span": "A：特定の相手方に対して／B：聴守してその秘密／C：免許人又は無線従事者",
+      "judgement_span": "聴守してその秘密",
+      "error_span": "聴守してその秘密",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "A：特定の相手方に対して／B：傍受してその存在若しくは内容／C：無線通信の業務に従事する者",
+      "judgement_span": "特定の相手方に対して／B：傍受してその存在若しくは内容",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -207,8 +207,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：総務省令で定める周波数により／B：傍受してその存在若しくは内容／C：免許人又は無線従事者",
-      "error_span": "A：総務省令で定める周波数により／B：傍受してその存在若しくは内容／C：免許人又は無線従事者",
+      "judgement_span": "免許人又は無線従事者",
+      "error_span": "免許人又は無線従事者",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -230,5 +230,6 @@
       "claim": "特定の相手方に向けた無線通信を傍受して、その存在又は内容を漏らしたり窃用したりしてはならない。第109条が定める業務上の秘密漏えいの主体は無線通信の業務に従事する者で、免許人・無線従事者だけに限定されない。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
     }
-  ]
+  ],
+  "visuals": []
 }

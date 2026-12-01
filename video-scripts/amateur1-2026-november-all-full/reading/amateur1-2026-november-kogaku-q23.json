@@ -146,7 +146,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エー、80マイクロ秒。空欄ビー、12.5キロヘルツ。空欄シー、小さいです。",
+      "say": "正解は4番。周期は80マイクロ秒、周波数は12.5キロヘルツ、平均値は0.6ボルトより小さいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,10 +154,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は周期50マイクロ秒です。横は1目盛り20マイクロ秒で、同じ形が繰り返すまで4目盛りです。20に4を掛けます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は周波数12.5キロヘルツは合っています。その逆数を取ると周期は80マイクロ秒です。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は周期80マイクロ秒は合っています。10キロヘルツなら周期は100マイクロ秒です。80マイクロ秒の逆数を使います。"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "立ち上がりから次の立ち上がりまでは横4目盛なので、周期は80マイクロ秒です。逆数を取ると12.5キロヘルツになります。電圧は3目盛で1.5ボルト、パルス幅は1.5目盛なので、1周期のうち4目盛分の1.5だけ電圧が高くなります。平均は1.5ボルトに、この割合を掛けた約0.56ボルトで、0.6ボルトより小さい値です。",
+      "say": "4番は、周期80、周波数12.5で、平均は0.6ボルトより小さいとしています。縦1目盛りは0.5ボルトで、高さ3目盛りは1.5ボルトです。高い時間は1.5目盛りで、全体の4目盛りのうちの一部です。1.5にその割合を掛けると、約0.56ボルトです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -168,7 +198,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "周期は波形の繰り返しで測り、平均にはパルス幅の割合を使います。",
+      "say": "横目盛りで周期を読み、波が高い時間の割合を高さの電圧に掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,31 +209,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：50〔μs〕／B：10.0〔kHz〕／C：小さい",
-      "error_span": "A：50〔μs〕／B：10.0〔kHz〕／C：小さい",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "judgement_span": "50〔μs〕／B：10.0",
+      "error_span": "50〔μs〕／B：10.0",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：50〔μs〕／B：12.5〔kHz〕／C：大きい",
-      "error_span": "A：50〔μs〕／B：12.5〔kHz〕／C：大きい",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "judgement_span": "50〔μs〕／B：12.5",
+      "error_span": "50〔μs〕／B：12.5",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：80〔μs〕／B：10.0〔kHz〕／C：大きい",
-      "error_span": "A：80〔μs〕／B：10.0〔kHz〕／C：大きい",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "judgement_span": "80〔μs〕／B：10.0",
+      "error_span": "80〔μs〕／B：10.0",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "A：80〔μs〕／B：12.5〔kHz〕／C：小さい",
+      "judgement_span": "80〔μs〕／B：12.5〔kHz〕／C：小さい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -247,5 +277,53 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "パルス波形の周期と平均",
+      "rows": [
+        [
+          "周期",
+          "4×20µs、80µs"
+        ],
+        [
+          "周波数",
+          "1÷80µs、12.5kHz"
+        ],
+        [
+          "波の高さ",
+          "3×0.5V、1.5V"
+        ],
+        [
+          "平均",
+          "1.5V×1.5/4、約0.56V"
+        ]
+      ],
+      "caption": "平均は約0.56Vで0.6V未満",
+      "pinned_numbers": [
+        [
+          "横の目盛り",
+          "20µs/目盛り"
+        ],
+        [
+          "縦の目盛り",
+          "0.5V/目盛り"
+        ],
+        [
+          "周期",
+          "4目盛り"
+        ],
+        [
+          "パルスの幅",
+          "1.5目盛り"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q23.png"
   ]
 }

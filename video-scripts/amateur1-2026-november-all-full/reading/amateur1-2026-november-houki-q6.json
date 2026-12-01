@@ -117,21 +117,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エー、高周波電流。空欄ビー、他の無線設備の機能に支障。空欄シー、了解度です。",
+      "say": "正解は2番。受信設備から出る高周波電流などで、ほかの設備の機能を妨げないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "電波法第29条は副次的な電波又は高周波電流が他の無線設備の機能に支障を与えることを制限する。無線設備規則第25条のその他の条件は内部雑音・感度・選択度・了解度であり、シーは了解度となる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -139,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは「重要無線通信を行う無線局の運用に妨害」ではなく「他の無線設備の機能に支障」、シーは「安定度」ではなく「了解度」。",
+      "say": "1番は、重要な通信をする無線局だけを対象としています。法律はほかの無線設備の機能に支障を与えないように求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,10 +136,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高周波電流などで他の設備に支障を起こさず、受けた通信を理解できる程度も満たす組合せです。その聞き取りやすさを了解度といいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーは「空中線電流」ではなく「高周波電流」、シーは「安定度」ではなく「了解度」。",
+      "say": "3番は、ほかの無線設備の機能に支障を与えない点は合っています。規定の語は高周波電流で、その他の条件は了解度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「空中線電流」ではなく「高周波電流」、ビーは「重要無線通信を行う無線局の運用に妨害」ではなく「他の無線設備の機能に支障」。",
+      "say": "4番は、電流をアンテナに限り、重要無線通信だけを対象とします。条文は、高周波電流による他の無線設備への支障を扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "無線設備規則第25条のその他の条件は内部雑音・感度・選択度・了解度であり、シーは了解度となる。",
+      "say": "受信する機械でも外に影響を与えないことと、受けた内容が分かることが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,15 +183,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：高周波電流／B：重要無線通信を行う無線局の運用に妨害／C：安定度",
-      "error_span": "A：高周波電流／B：重要無線通信を行う無線局の運用に妨害／C：安定度",
+      "judgement_span": "重要無線通信を行う無線局",
+      "error_span": "重要無線通信を行う無線局",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "A：高周波電流／B：他の無線設備の機能に支障／C：了解度",
+      "judgement_span": "高周波電流／B：他の無線設備の機能に支障／C：了解度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -199,16 +199,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：空中線電流／B：他の無線設備の機能に支障／C：安定度",
-      "error_span": "A：空中線電流／B：他の無線設備の機能に支障／C：安定度",
-      "reason_mode": "brief",
+      "judgement_span": "空中線電流／B：他の無線設備の機能に支障",
+      "error_span": "空中線電流／B：他の無線設備の機能に支障",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：空中線電流／B：重要無線通信を行う無線局の運用に妨害／C：了解度",
-      "error_span": "A：空中線電流／B：重要無線通信を行う無線局の運用に妨害／C：了解度",
+      "judgement_span": "空中線電流／B：重要無線通信",
+      "error_span": "空中線電流／B：重要無線通信",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -235,5 +235,6 @@
       "claim": "電波法第29条は副次的な電波又は高周波電流が他の無線設備の機能に支障を与えることを制限する。無線設備規則第25条のその他の条件は内部雑音・感度・選択度・了解度であり、シーは了解度となる。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000018"
     }
-  ]
+  ],
+  "visuals": []
 }

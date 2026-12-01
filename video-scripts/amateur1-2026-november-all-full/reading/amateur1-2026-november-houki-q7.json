@@ -118,7 +118,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。水晶発振回路に使用する水晶発振子は、周波数をその許容偏差内に維持するため、発振周波数が総務大臣の行う検定に合格した検査機器の回路によりあらかじめ試験を行って決定されているものであることという選択肢です。",
+      "say": "正解は3番。水晶を指定の検査器で前もって試験することは、ここで挙げる条件にありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,21 +126,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "温湿度、電源・負荷の変化、移動局の振動・衝撃に対して周波数を許容偏差内に維持することが求められる。一方、水晶発振子について3が述べる総務大臣の検定に合格した機器による試験は、設備規則第15・16条の条件ではありません。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適合する記述。",
+      "say": "1番は、温度や湿度が変わっても周波数を保つ条件です。環境で回路の性質が変わりにくくし、許容範囲内に収めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適合する記述。",
+      "say": "2番は、電源や出力につながる負荷が変動する場面です。そこが変わっても発振周波数に影響が出にくいことが求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,10 +148,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、水晶を定められた検査機器で前もって試験するとしています。挙げられた条文には、その方法で周波数を決める条件はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適合する記述。",
+      "say": "4番は、移動する無線局に起きる振動や衝撃です。実際に起こりうる範囲で揺れても、周波数を許容範囲内に保ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "一方、水晶発振子について3が述べる総務大臣の検定に合格した機器による試験は、設備規則第15・16条の条件ではありません。",
+      "say": "温度や湿度、電源や負荷、移動時の振動や衝撃が変わっても周波数を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,33 +184,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "周波数をその許容偏差内に維持するため、発振回路の方式は、できる限り外囲の温度又は湿度の変化によって影響を受けないものでなければならない。",
+      "judgement_span": "外囲の温度又は湿度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "周波数をその許容偏差内に維持するため、送信装置は、できる限り電源電圧又は負荷の変化によって発振周波数に影響を与えないものでなければならない。",
+      "judgement_span": "電源電圧又は負荷の変化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "水晶発振回路に使用する水晶発振子は、周波数をその許容偏差内に維持するため、発振周波数が総務大臣の行う検定に合格した検査機器の回路によりあらかじめ試験を行って決定されているものであること。",
-      "error_span": "水晶発振回路に使用する水晶発振子は、周波数をその許容偏差内に維持するため、発振周波数が総務大臣の行う検定に合格した検査機器の回路によりあらかじめ試験を行って決定されているものであること。",
+      "judgement_span": "総務大臣の行う検定に合格した検査機器",
+      "error_span": "総務大臣の行う検定に合格した検査機器",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "移動局（移動するアマチュア局を含む。）の送信装置は、実際上起り得る振動又は衝撃によっても周波数をその許容偏差内に維持するものでなければならない。",
+      "judgement_span": "振動又は衝撃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -218,6 +218,28 @@
     {
       "claim": "温湿度、電源・負荷の変化、移動局の振動・衝撃に対して周波数を許容偏差内に維持することが求められる。一方、水晶発振子について3が述べる総務大臣の検定に合格した機器による試験は、設備規則第15・16条の条件ではありません。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000018"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "周波数を安定させる条件",
+      "rows": [
+        [
+          "周囲",
+          "温度や湿度の変化"
+        ],
+        [
+          "回路",
+          "電源電圧や負荷の変化"
+        ],
+        [
+          "移動局",
+          "振動や衝撃"
+        ]
+      ],
+      "caption": "環境や設備の変動に耐える"
     }
   ]
 }

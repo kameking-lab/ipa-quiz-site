@@ -137,21 +137,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エー、無線設備の設置場所。空欄ビー、必要最小のもの。空欄シー、1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "正解は2番。指定の設置場所などを守り、電力は通信に必要な最小限にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "運用時の指定事項には無線設備の設置場所が含まれる。空中線電力は免許記録の範囲内で通信に必要最小としなければならない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -159,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは「送信空中線の型式」ではなく「無線設備の設置場所」、シーは「6月以下の拘禁刑又は30万円以下の罰金」ではなく「1年以下の拘禁刑又は100万円以下の罰金」。設問の目的等・指定事項・電力上限への違反に対する罰則は1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "1番は、空欄にアンテナの型式を入れています。条文でこの箇所に入るのは、無線設備を設置する場所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,10 +156,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、指定された設備の設置場所と、必要最小限の電力です。規定された違反に対する刑の上限は、拘禁刑1年または罰金100万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは「確実かつ十分なもの」ではなく「必要最小のもの」、シーは「6月以下の拘禁刑又は30万円以下の罰金」ではなく「1年以下の拘禁刑又は100万円以下の罰金」。設問の目的等・指定事項・電力上限への違反に対する罰則は1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "3番は、電力は十分ならよいという説明です。他の通信への影響を余計に増やさないよう、必要最小限にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「送信空中線の型式」ではなく「無線設備の設置場所」、ビーは「確実かつ十分なもの」ではなく「必要最小のもの」。設問の目的等・指定事項・電力上限への違反に対する罰則は1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "4番は、アンテナの型式と、確実で十分な電力です。規定に入るのは設置場所と、通信に必要な最小の電力です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビーは「確実かつ十分なもの」ではなく「必要最小のもの」。設問の目的等・指定事項・電力上限への違反に対する罰則は1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "5番は、設置場所と罰則の数値は合っています。電力は必要以上に強くせず、必要最小限とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設問の目的等・指定事項・電力上限への違反に対する罰則は1年以下の拘禁刑又は100万円以下の罰金です。",
+      "say": "運用上の指定と、必要最小限の電力という決まりを別々に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,15 +214,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：送信空中線の型式／B：必要最小のもの／C：６月以下の拘禁刑又は３０万円以下の罰金",
-      "error_span": "A：送信空中線の型式／B：必要最小のもの／C：６月以下の拘禁刑又は３０万円以下の罰金",
+      "judgement_span": "送信空中線の型式",
+      "error_span": "送信空中線の型式",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "A：無線設備の設置場所／B：必要最小のもの／C：１年以下の拘禁刑又は１００万円以下の罰金",
+      "judgement_span": "無線設備の設置場所／B：必要最小のもの",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -230,24 +230,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：無線設備の設置場所／B：確実かつ十分なもの／C：６月以下の拘禁刑又は３０万円以下の罰金",
-      "error_span": "A：無線設備の設置場所／B：確実かつ十分なもの／C：６月以下の拘禁刑又は３０万円以下の罰金",
+      "judgement_span": "確実かつ十分なもの／C：６月以下",
+      "error_span": "確実かつ十分なもの／C：６月以下",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：送信空中線の型式／B：確実かつ十分なもの／C：１年以下の拘禁刑又は１００万円以下の罰金",
-      "error_span": "A：送信空中線の型式／B：確実かつ十分なもの／C：１年以下の拘禁刑又は１００万円以下の罰金",
+      "judgement_span": "送信空中線の型式／B：確実かつ十分なもの",
+      "error_span": "送信空中線の型式／B：確実かつ十分なもの",
       "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A：無線設備の設置場所／B：確実かつ十分なもの／C：１年以下の拘禁刑又は１００万円以下の罰金",
-      "error_span": "A：無線設備の設置場所／B：確実かつ十分なもの／C：１年以下の拘禁刑又は１００万円以下の罰金",
+      "judgement_span": "確実かつ十分なもの／C：１年以下",
+      "error_span": "確実かつ十分なもの／C：１年以下",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
@@ -279,5 +279,6 @@
       "claim": "運用時の指定事項には無線設備の設置場所が含まれる。空中線電力は免許記録の範囲内で通信に必要最小としなければならない。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
     }
-  ]
+  ],
+  "visuals": []
 }

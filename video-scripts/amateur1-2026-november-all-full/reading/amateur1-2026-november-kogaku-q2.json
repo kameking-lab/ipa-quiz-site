@@ -163,7 +163,7 @@
       "id": "11-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。48ミリヘンリーです。",
+      "say": "正解は2番。磁界を打ち消す向きなので、二つの自己インダクタンスの合計から32ミリヘンリーを引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +171,20 @@
       "choice_label": "2"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は40ミリヘンリーです。各コイルは64と16、結合の強さは0.5です。64と16の和80から引く量は40ではなく32です。"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "相互インダクタンスは、64と16を掛けた値の平方根に結合係数0.5を掛けて、16ミリヘンリーです。図の巻線は磁束を打ち消す接続です。64たす16から相互インダクタンスの2倍、32を引くと48ミリヘンリーです。",
+      "say": "2番は48ミリヘンリーです。64と16を掛けて平方根を取ると32です。結合係数0.5を掛け、相互インダクタンスは16。逆向きに巻くので、その二倍を80から引きます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -182,10 +192,40 @@
       "choice_label": "2"
     },
     {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は56ミリヘンリーです。80から24を引くとこの値です。二つのコイルに互いの影響があるため、相互インダクタンス16の二倍、32を引きます。"
+    },
+    {
+      "id": "rev13-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "4番は64ミリヘンリーです。80から16を一回だけ引いた値です。両方のコイルが他方の影響を受けるので、二回分を引きます。"
+    },
+    {
+      "id": "rev13-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "say": "5番は72ミリヘンリーです。80から8を引くとこの値です。16は結合係数を掛けた後の値です。さらに半分にする必要はありません。"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "磁束を打ち消し合う接続では相互インダクタンスの2倍を引きます。",
+      "say": "結合の強さを掛けて相互インダクタンスを出し、巻線の向きで足すか引くか決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,8 +238,8 @@
       "verdict": "incorrect",
       "judgement_span": "40〔mH〕",
       "error_span": "40〔mH〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
@@ -214,24 +254,24 @@
       "verdict": "incorrect",
       "judgement_span": "56〔mH〕",
       "error_span": "56〔mH〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "64〔mH〕",
       "error_span": "64〔mH〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "72〔mH〕",
       "error_span": "72〔mH〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-5"
     }
   ],
   "symbols": [
@@ -247,5 +287,45 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "12-reason",
+      "kind": "calc",
+      "title": "逆向きに巻いた直列コイル",
+      "rows": [
+        [
+          "相互インダクタンス",
+          "0.5×√(64×16)、16mH"
+        ],
+        [
+          "合成",
+          "64＋16−2×16、48mH"
+        ]
+      ],
+      "caption": "2倍の相互インダクタンスを引く",
+      "pinned_numbers": [
+        [
+          "コイルA",
+          "64mH"
+        ],
+        [
+          "コイルB",
+          "16mH"
+        ],
+        [
+          "結合係数",
+          "0.5"
+        ],
+        [
+          "巻線",
+          "磁界が逆向き"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q2.png"
   ]
 }

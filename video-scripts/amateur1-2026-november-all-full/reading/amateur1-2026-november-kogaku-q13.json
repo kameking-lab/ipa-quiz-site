@@ -163,7 +163,7 @@
       "id": "11-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。18730.0キロヘルツです。",
+      "say": "正解は4番。局部発振は18,730キロヘルツです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +171,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は4,498.5キロヘルツです。最初の中心は4,500、次は14,230です。この値から最初の中心を引いても、目標よりはるかに小さくなります。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は9,730キロヘルツです。二つの中心周波数の差に当たります。入力と足して14,230にするだけでは、下側の波が下側のままで、入れ替わりません。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は14,228.5キロヘルツです。必要な出力の中心に近い数です。ただし求めるのは、4,500を引いて14,230になる局部発振の値です。"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "下側波帯を上側波帯に反転させるには、第2局部発振周波数から入力周波数を引いた差を使います。その差が14230キロヘルツで、入力の中心が4500キロヘルツなので、第2局部発振周波数は両者を足した18730キロヘルツです。",
+      "say": "4番は18,730キロヘルツです。局部発振から入力を引くと、入力の中心より低かった成分は、差を取った後は中心より高くなります。14,230に4,500を足すと、局部発振が求まります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -182,10 +212,20 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "say": "5番は23,960キロヘルツです。この周波数から4,500を引くと19,460です。目標の14,230キロヘルツになりません。"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "側波帯が反転するので、差の成分を使います。",
+      "say": "周波数の上下を逆にするには、局部発振の値から入力を引いた差を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,31 +236,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "4,498.5〔kHz〕",
-      "error_span": "4,498.5〔kHz〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "judgement_span": "4,498.5",
+      "error_span": "4,498.5",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "9,730.0〔kHz〕",
-      "error_span": "9,730.0〔kHz〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "judgement_span": "9,730.0",
+      "error_span": "9,730.0",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "14,228.5〔kHz〕",
-      "error_span": "14,228.5〔kHz〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "judgement_span": "14,228.5",
+      "error_span": "14,228.5",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "18,730.0〔kHz〕",
+      "judgement_span": "18,730.0",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -228,10 +268,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "23,960.0〔kHz〕",
-      "error_span": "23,960.0〔kHz〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "judgement_span": "23,960.0",
+      "error_span": "23,960.0",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-5"
     }
   ],
   "symbols": [
@@ -247,5 +287,37 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "12-reason",
+      "kind": "calc",
+      "title": "下側波帯を上側波帯に変える",
+      "rows": [
+        [
+          "出力の中心",
+          "局部発振−4,500kHz"
+        ],
+        [
+          "局部発振",
+          "14,230＋4,500、18,730kHz"
+        ]
+      ],
+      "caption": "差を取ると周波数の高低が逆になる",
+      "pinned_numbers": [
+        [
+          "入力の中心・LSB",
+          "4,500kHz"
+        ],
+        [
+          "出力の中心・USB",
+          "14,230kHz"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q13.png"
   ]
 }

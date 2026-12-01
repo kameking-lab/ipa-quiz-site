@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。総務大臣は、期間を定めて無線局の電波の型式を制限することができるです。",
+      "say": "正解は1番。この条文が期間を定めて制限できる項目に、電波の型式は含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電波法第76条第1項で制限できるのは運用許容時間、周波数又は空中線電力です。電波の型式はこの制限の列挙に含まれないので、該当しないものは1となる。",
+      "say": "1番は、信号をどう電波に載せるかなどの型式を制限します。この条文に列挙された制限の対象ではありません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +139,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、該当する。",
+      "say": "2番は、アンテナへ送る電力の制限です。これは、法律などに違反した局に対し、期間を定めて制限できる項目です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、該当する。",
+      "say": "3番は、使ってよい時間の制限です。無線局を運用できる時間は、この条文で制限できるものに含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、該当する。周波数も制限の列挙に含まれ、電波の型式とは扱いが異なる。",
+      "say": "4番は、使ってよい周波数の制限です。これも、違反した局に対して期間を定めて行える制限です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "免許の指定事項すべてを制限できるという規定ではありません。",
+      "say": "運用時間、使える周波数、アンテナの電力の三つが、この条文の制限の対象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,31 +183,31 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "総務大臣は、期間を定めて無線局の電波の型式を制限することができる。",
-      "error_span": "総務大臣は、期間を定めて無線局の電波の型式を制限することができる。",
+      "judgement_span": "電波の型式を制限",
+      "error_span": "電波の型式を制限",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "総務大臣は、期間を定めて無線局の空中線電力を制限することができる。",
+      "judgement_span": "空中線電力を制限",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "総務大臣は、期間を定めて無線局の運用許容時間を制限することができる。",
+      "judgement_span": "運用許容時間を制限",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "総務大臣は、期間を定めて無線局の周波数を制限することができる。",
+      "judgement_span": "周波数を制限",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -217,6 +217,28 @@
     {
       "claim": "電波法第76条第1項で制限できるのは運用許容時間、周波数又は空中線電力です。電波の型式はこの制限の列挙に含まれないので、該当しないものは1となる。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "法令違反時に制限できる項目",
+      "rows": [
+        [
+          "運用許容時間",
+          "使ってよい時間"
+        ],
+        [
+          "周波数",
+          "使ってよい周波数"
+        ],
+        [
+          "空中線電力",
+          "アンテナへ送る電力"
+        ]
+      ],
+      "caption": "電波の型式は列挙されていない"
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エー、ルート2分の1。空欄ビー、遮断。空欄シー、高いです。",
+      "say": "正解は5番。増幅率が平坦な値のルート2分の1に下がる周波数を、遮断周波数といいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,21 +146,10 @@
       "choice_label": "5"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "平坦部の電流増幅率のルート2分の1となる点は、利得が約3デシベル下がる遮断周波数です。遮断周波数が高ければ、より高い周波数まで増幅率を維持できる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "5"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは「トランジション」ではなく「遮断」、シーは「低い」ではなく「高い」。トランジション周波数は電流増幅率が1となる点なので異なる。",
+      "say": "1番はトランジション周波数と呼び、低いほどよいとしています。問われている約3デシベル低下の境目は遮断周波数です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは「2分の1」ではなく「ルート2分の1」、ビーは「トランジション」ではなく「遮断」。トランジション周波数は電流増幅率が1となる点なので異なる。",
+      "say": "2番は増幅率が半分になる点です。遮断の基準では、電流の振幅は約7割、正確にはルート2分の1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +171,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーは「トランジション」ではなく「遮断」。",
+      "say": "3番は割合は合っています。トランジション周波数は、電流増幅率の大きさが1になる点です。この問の遮断周波数とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +182,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーは「2分の1」ではなく「ルート2分の1」、シーは「低い」ではなく「高い」。トランジション周波数は電流増幅率が1となる点なので異なる。",
+      "say": "4番は遮断の名前は合っていますが、低いほどよいとします。境目が高いほど、より高い周波数まで増幅しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,10 +190,21 @@
       "choice_label": "4"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はルート2分の1の遮断周波数です。もとの増幅率に対し、電流の振幅が約7割まで下がる境目です。その境目が高いほど、高い周波数で使えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "トランジション周波数は電流増幅率が1となる点なので異なる。",
+      "say": "増幅率が何倍になる点かで、遮断周波数とトランジション周波数を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,39 +215,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A：1/√2／B：トランジション／C：低い",
-      "error_span": "A：1/√2／B：トランジション／C：低い",
+      "judgement_span": "トランジション／C：低い",
+      "error_span": "トランジション／C：低い",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A：1/2／B：トランジション／C：高い",
-      "error_span": "A：1/2／B：トランジション／C：高い",
+      "judgement_span": "A：1/2",
+      "error_span": "A：1/2",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A：1/√2／B：トランジション／C：高い",
-      "error_span": "A：1/√2／B：トランジション／C：高い",
-      "reason_mode": "brief",
+      "judgement_span": "B：トランジション",
+      "error_span": "B：トランジション",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：1/2／B：遮断／C：低い",
-      "error_span": "A：1/2／B：遮断／C：低い",
+      "judgement_span": "遮断／C：低い",
+      "error_span": "遮断／C：低い",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "A：1/√2／B：遮断／C：高い",
+      "judgement_span": "A：1/√2／B：遮断",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -283,6 +283,28 @@
       "literal": "dB",
       "meaning": "単位",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "compare",
+      "title": "増幅率で決まる2つの周波数",
+      "rows": [
+        [
+          "遮断周波数",
+          "平坦部の1/√2、約0.707倍"
+        ],
+        [
+          "トランジション周波数",
+          "電流増幅率が1"
+        ],
+        [
+          "遮断周波数が高い",
+          "高い周波数まで増幅しやすい"
+        ]
+      ],
+      "caption": "高周波まで使える目安を読む"
     }
   ]
 }

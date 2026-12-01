@@ -139,7 +139,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。SSB、J3E、波の復調に、変調に使用するリング回路を共用することはできないです。",
+      "say": "正解は1番。信号を作るのに使うリング回路は、受信側で信号を取り出す用途にも使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リング変調器は周波数混合に利用でき、SSB復調時には局部発振信号と受信信号を掛け合わせる検波回路として共用できる。「共用することはできない」という1が誤りである。",
+      "say": "1番は、送信で信号を作るリング回路を受信には使えないとしています。この回路は二つの信号を混ぜる機能です。受信した信号と局部発振を混ぜれば、元の音などを取り出せます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -161,7 +161,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい記述。",
+      "say": "2番は、波の振幅の外形をたどる検波です。平均値検波と比べて検波効率がよいのは、通常の説明どおりです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい記述。",
+      "say": "3番は、送信時に抑えた搬送波に相当する信号を、受信機の中で作る説明です。これを受信した電波と混ぜて、元の信号に戻します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい記述。",
+      "say": "4番は、入力の二乗に応じる検波のひずみです。搬送波の振幅が大きい場合、直線的に変わる検波より信号がゆがみやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい記述。",
+      "say": "5番は、FMの周波数の変化を電圧などの変化に直す回路です。それによって、周波数に載せた音などを取り出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "誤った記述を選ぶ設問なので、他の復調原理と区別する。",
+      "say": "受け取った電波から元の信号を取り出す方法は、送信時に何を変えたかで決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,42 +216,64 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "SSB(J3E)波の復調に、変調に使用するリング回路を共用することはできない。",
-      "error_span": "SSB(J3E)波の復調に、変調に使用するリング回路を共用することはできない。",
+      "judgement_span": "リング回路を共用することはできない",
+      "error_span": "リング回路を共用することはできない",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "DSB(A3E)波の復調に用いられる包絡線検波回路は、平均値検波回路に比較して検波効率が良い。",
+      "judgement_span": "包絡線検波回路",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "SSB(J3E)波の復調においては、抑圧された搬送波に相当する周波数を復元するため、復調用局部発振器が用いられる。",
+      "judgement_span": "復調用局部発振器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "DSB(A3E)波の復調に用いられる二乗検波回路は、搬送波の振幅が大きい場合、直線検波回路に比較して出力のひずみが大きい。",
+      "judgement_span": "二乗検波回路",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "FM(F3E)波の復調には、入力搬送波の周波数変化に比例した電圧又は電流を取り出す回路が必要であり、この作用を行わせる回路が周波数弁別器である。",
+      "judgement_span": "周波数弁別器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "compare",
+      "title": "変調から元の信号を取り出す",
+      "rows": [
+        [
+          "SSB",
+          "局部発振と受信信号を混ぜる"
+        ],
+        [
+          "AM",
+          "振幅の外形を取り出す方式など"
+        ],
+        [
+          "FM",
+          "周波数の変化を電圧などに戻す"
+        ]
+      ],
+      "caption": "SSBはリング回路を復調にも使える"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。「無線設備」とは、無線電信、無線電話その他電波を送り、又は受けるための電気的設備をいうです。",
+      "say": "正解は3番。無線設備は、電波を送ったり受けたりするための電気の設備です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,21 +142,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "電波法第2条の無線設備は、無線電信・無線電話その他電波を送受するための電気的設備をいう。無線従事者は無線設備の操作又はその監督を行い免許を受けた者であり、設備とその操作を行う者の総体である無線局とも区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、無線電話の定義にあるのは音声その他の音響であり、文字・影像まで含める記述ではありません。",
+      "say": "1番は無線電話の定義をラジオ音声としています。電波法は、音声その他の音響を送受する通信設備と定めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +156,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、法定の文言は無線設備の「操作又はその監督」であり、「操作又は管理」ではない。",
+      "say": "2番は、無線設備を操作するか管理する免許を受けた人です。法の語は、操作又はその監督であって、単なる管理ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,10 +164,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、電波を送り、または受け取るための電気の設備です。無線電信や無線電話などもこの定義に入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、無線局は無線設備及びその操作を行う者の総体であり、単に無線従事者とした定義ではありません。",
+      "say": "4番は、設備と無線従事者を合わせたものとしています。無線局とは、設備とその操作を行う者を合わせたものです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、電波法が定義する電波は300万MHz以下であり、400万MHzではない。",
+      "say": "5番は電波の範囲を400万メガヘルツ以下としています。法では300万メガヘルツ以下の周波数の電磁波です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "無線従事者は無線設備の操作又はその監督を行い免許を受けた者であり、設備とその操作を行う者の総体である無線局とも区別する。",
+      "say": "設備だけを指す無線設備、操作する人を含む無線局を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,23 +211,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "「無線電話」とは、電波を利用して、ラジオ音声及びその他の音響を送り、又は受けるための通信設備をいう。",
-      "error_span": "「無線電話」とは、電波を利用して、ラジオ音声及びその他の音響を送り、又は受けるための通信設備をいう。",
-      "reason_mode": "brief",
+      "judgement_span": "ラジオ音声及びその他の音響",
+      "error_span": "ラジオ音声及びその他の音響",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "「無線従事者」とは、無線設備の操作又は管理を行う者であって、総務大臣の免許を受けたものをいう。",
-      "error_span": "「無線従事者」とは、無線設備の操作又は管理を行う者であって、総務大臣の免許を受けたものをいう。",
-      "reason_mode": "brief",
+      "judgement_span": "操作又は管理",
+      "error_span": "操作又は管理",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "「無線設備」とは、無線電信、無線電話その他電波を送り、又は受けるための電気的設備をいう。",
+      "judgement_span": "電波を送り、又は受けるための電気的設備",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -235,17 +235,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "「無線局」とは、無線設備及び無線従事者の総体をいう。ただし、受信のみを目的とするものを含まない。",
-      "error_span": "「無線局」とは、無線設備及び無線従事者の総体をいう。ただし、受信のみを目的とするものを含まない。",
-      "reason_mode": "brief",
+      "judgement_span": "無線設備及び無線従事者の総体",
+      "error_span": "無線設備及び無線従事者の総体",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "「電波」とは、４００万メガヘルツ以下の周波数の電磁波をいう。",
-      "error_span": "「電波」とは、４００万メガヘルツ以下の周波数の電磁波をいう。",
-      "reason_mode": "brief",
+      "judgement_span": "４００万メガヘルツ以下",
+      "error_span": "４００万メガヘルツ以下",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -253,6 +253,32 @@
     {
       "claim": "電波法第2条の無線設備は、無線電信・無線電話その他電波を送受するための電気的設備をいう。無線従事者は無線設備の操作又はその監督を行い免許を受けた者であり、設備とその操作を行う者の総体である無線局とも区別する。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "term_list",
+      "title": "電波法の基本用語",
+      "rows": [
+        [
+          "無線設備",
+          "電波を送受する電気的設備"
+        ],
+        [
+          "無線従事者",
+          "操作または監督を行う免許を受けた者"
+        ],
+        [
+          "無線局",
+          "無線設備とその操作を行う者の総体"
+        ],
+        [
+          "電波",
+          "周波数300万MHz以下の電磁波"
+        ]
+      ],
+      "caption": "設備、人、局を区別する"
     }
   ]
 }

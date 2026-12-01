@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。使用される電気通信のシステムに適合するすべての可能な措置です。",
+      "say": "正解は3番。国際通信の秘密を守るため、使う仕組みに合う、可能な対策を全て取ることを約束しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "国際電気通信連合憲章第37条は、国際通信の秘密を確保するため、使用する電気通信のシステムに適合するすべての可能な措置をとることを構成国に約束させる。技術開発や電波監視など特定の方法だけに狭めていない。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、最新技術の導入という特定の方法を求める文言ではありません。",
+      "say": "1番は、常に最新技術を入れるという説明です。憲章は最新かどうかに限らず、実際に使用する通信の仕組みに合う対策を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、無線通信システムの改善だけに限定する規定ではなく、電気通信システム全体に応じた措置です。",
+      "say": "2番は、無線通信の仕組みを良くすることに絞っています。この規定は、国際的な電気通信の秘密を守るため、可能な対策全体を扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、使っている電気通信の仕組みに合う対策を、できる限り全て行う説明です。憲章の約束はこのように、特定の技術一つに限りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電波監視による通信秩序の維持だけを定める規定ではありません。",
+      "say": "4番は、電波の監視などで通信の秩序を維持します。条文が目的としているのは、国際通信の内容などの秘密を守ることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "技術開発や電波監視など特定の方法だけに狭めていない。",
+      "say": "使う通信の仕組みに合わせて、国際通信の秘密を保護する措置を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,23 +183,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電気通信回線設備の技術開発に関する勧告を踏まえ、最新の技術を導入する措置",
-      "error_span": "電気通信回線設備の技術開発に関する勧告を踏まえ、最新の技術を導入する措置",
-      "reason_mode": "brief",
+      "judgement_span": "最新の技術を導入",
+      "error_span": "最新の技術を導入",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "使用される無線通信のシステムを改善する措置",
-      "error_span": "使用される無線通信のシステムを改善する措置",
-      "reason_mode": "brief",
+      "judgement_span": "無線通信のシステムを改善",
+      "error_span": "無線通信のシステムを改善",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "使用される電気通信のシステムに適合するすべての可能な措置",
+      "judgement_span": "適合するすべての可能な措置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -207,9 +207,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "電波の監視の強化等無線通信の秩序の維持に必要な措置",
-      "error_span": "電波の監視の強化等無線通信の秩序の維持に必要な措置",
-      "reason_mode": "brief",
+      "judgement_span": "電波の監視の強化",
+      "error_span": "電波の監視の強化",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -218,5 +218,6 @@
       "claim": "国際電気通信連合憲章第37条は、国際通信の秘密を確保するため、使用する電気通信のシステムに適合するすべての可能な措置をとることを構成国に約束させる。技術開発や電波監視など特定の方法だけに狭めていない。",
       "source": "https://www.itu.int/en/council/Documents/basic-texts/Constitution-E.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

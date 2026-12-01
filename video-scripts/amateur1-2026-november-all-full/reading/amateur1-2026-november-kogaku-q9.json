@@ -154,7 +154,7 @@
       "id": "11-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。NORです。",
+      "say": "正解は1番。どちらかが1なら、出力で反転して0となるノア回路です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入力ダイオード部はOR動作をし、その出力をトランジスタの接地エミッタ回路で反転する。少なくとも一方の入力が1ならトランジスタが導通して出力0、両入力が0のときだけ出力1となるためNORである。",
+      "say": "1番はノアです。ダイオードでどちらか一方が1かを調べ、次にトランジスタで反転します。両方とも0の場合だけ、出力が1です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -176,7 +176,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ダイオード部はORだが、その後にトランジスタによる出力の反転がある。",
+      "say": "2番はオアです。少なくとも片方が1なら、出力も1です。この回路では最後に信号を反転するので、逆の値が出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、EXハイフンORは二つの入力が異なるとき出力1となるが、この回路ではそのとき出力0になる。",
+      "say": "3番は排他的論理和です。入力のうち片方だけが1なら、出力が1です。この回路では、片方だけが1でも出力は0です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "15-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ANDは両入力が1のとき出力1となる。図ではその場合トランジスタが導通し出力0になる。",
+      "say": "4番はアンドです。二つが両方1の時だけ1を出します。この回路は、逆に両方0の時だけ1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "16-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、NANDは両入力が1のときだけ出力0である。",
+      "say": "5番はナンドです。両方1のときのみ0です。この回路は、片方だけが1でも出力を0にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "17-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "少なくとも一方の入力が1ならトランジスタが導通して出力0、両入力が0のときだけ出力1となるためNORである。",
+      "say": "二つの入力の論理和をとり、その結果を反転するとノアになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "OR",
       "error_span": "OR",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "EX-OR",
       "error_span": "EX-OR",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "NAND",
       "error_span": "NAND",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "16-reason"
     }
   ],
@@ -287,5 +287,30 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "12-reason",
+      "kind": "table",
+      "title": "回路の入力と出力",
+      "rows": [
+        [
+          "入力0・0",
+          "出力1"
+        ],
+        [
+          "入力0・1または1・0",
+          "出力0"
+        ],
+        [
+          "入力1・1",
+          "出力0"
+        ]
+      ],
+      "caption": "少なくとも片方が1なら出力は0"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q9.png"
   ]
 }

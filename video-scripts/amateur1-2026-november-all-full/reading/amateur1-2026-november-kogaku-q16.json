@@ -163,7 +163,7 @@
       "id": "11-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。280ボルトです。",
+      "say": "正解は4番。逆向きにかかる最大の電圧は、約280ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +171,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は100ボルトです。片側の巻線の実効値が100ボルトです。最大値を求めるにはルート2を掛け、さらに両側の電圧の差を取ります。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は140ボルトです。これは片側の最大値に近いです。反対側に同じ大きさの負の電圧がかかるので、最大の差は二倍です。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は200ボルトです。100を二倍しただけの値で、実効値から最大値に直すルート2が抜けています。"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "各半巻線の電圧の最大値は100かけるルート2ボルトです。一方のダイオードが導通して平滑コンデンサがこの値に充電され、反対側の半巻線は負の最大値になります。逆方向電圧の最大値は両者の差の200かけるルート2、約283ボルトなので、最も近いのは280ボルトです。",
+      "say": "4番は280ボルトです。片側100ボルトの実効値を最大値に直すと約141ボルトです。電気をためるコンデンサがその値を保ち、反対側がマイナス141になると、差は約283ボルトです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -182,10 +212,20 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "say": "5番は300ボルトです。片側の最大値を約150とするとこの値です。100にルート2を掛けて二倍すると約283なので、280の方が近いです。"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "中点タップの回路では、各半巻線のピーク電圧の2倍が逆方向にかかります。",
+      "say": "実効値を最大値に直し、正と負の二つの値の差を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,24 +238,24 @@
       "verdict": "incorrect",
       "judgement_span": "100〔V〕",
       "error_span": "100〔V〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "140〔V〕",
       "error_span": "140〔V〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "200〔V〕",
       "error_span": "200〔V〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -230,8 +270,8 @@
       "verdict": "incorrect",
       "judgement_span": "300〔V〕",
       "error_span": "300〔V〕",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "12-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-5"
     }
   ],
   "symbols": [
@@ -247,5 +287,37 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "12-reason",
+      "kind": "calc",
+      "title": "全波整流回路の最大逆電圧",
+      "rows": [
+        [
+          "片側の最大値",
+          "100√2V、約141V"
+        ],
+        [
+          "逆方向の最大値",
+          "200√2V、約283V"
+        ]
+      ],
+      "caption": "正の最大値と負の最大値の差",
+      "pinned_numbers": [
+        [
+          "各巻線の実効値",
+          "100V"
+        ],
+        [
+          "条件",
+          "中点付き、無負荷"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/amateur1/2026-november-kogaku-q16.png"
   ]
 }
