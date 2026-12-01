@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。比重が小さく、断熱性に優れるという組合せです。",
+      "say": "正解は、はです。比重は小さく、断熱性に優れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "内部の多くの空隙によって軽量となり、熱も伝わりにくい。",
+      "say": "選択肢、ハ。、普通の耐火れんがに比べて比重が小さく、断熱性に優れるという内容です。比重が小さいとは、同じ大きさなら軽いということです。耐火断熱れんがには空気を含む細かな穴が多くあります。穴が多いぶん軽く、空気が熱を通しにくくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐火断熱れんがは、内部の空隙で軽くなり、熱も伝えにくくなります。",
+      "say": "小さな穴に入った空気が、軽さと熱の通しにくさの両方につながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,10 +155,7 @@
         "source_ref": "choices[イ]",
         "text": "大きく — 優れて"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "大きく — 優れて"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -169,10 +166,7 @@
         "source_ref": "choices[ロ]",
         "text": "大きく — 劣って"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "大きく — 劣って"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -194,12 +188,26 @@
         "source_ref": "choices[ニ]",
         "text": "小さく — 劣って"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "小さく — 劣って"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "小さな穴が多いと",
+      "rows": [
+        [
+          "重さ",
+          "同じ大きさで軽い"
+        ],
+        [
+          "熱",
+          "空気を含むので伝わりにくい"
+        ]
+      ]
     }
   ]
 }

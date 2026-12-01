@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。一般的な車両では役割が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一般的なカウンタバランス式フォークリフトは前輪駆動、後輪かじ取りである。普通の自動車と旋回時の挙動が異なる点にも注意する。",
+      "say": "フォークリフトは後輪で進み、前輪で向きを変える、という記述です。一般的なカウンタバランス式では、前輪が駆動し、後輪で向きを変えます。曲がると後部が外側に振れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般的なフォークリフトでは、後輪を向けて旋回します。",
+      "say": "前輪は進む力を伝え、後輪は向きを変える役割です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,11 +121,11 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "後輪駆動、前輪かじ取り方式"
+        "text": "後輪駆動、前輪かじ取り"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "後輪駆動、前輪かじ取り方式"
+        "text": "後輪駆動、前輪かじ取り"
       },
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
@@ -135,11 +135,11 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "後輪駆動、前輪かじ取り方式"
+        "text": "後輪駆動、前輪かじ取り"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "後輪駆動、前輪かじ取り方式"
+        "text": "後輪駆動、前輪かじ取り"
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "前輪と後輪の役割",
+      "rows": [
+        [
+          "前輪",
+          "駆動する"
+        ],
+        [
+          "後輪",
+          "向きを変える"
+        ]
+      ]
     }
   ]
 }

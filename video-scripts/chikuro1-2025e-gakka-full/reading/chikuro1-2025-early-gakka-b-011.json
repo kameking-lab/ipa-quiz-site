@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。脚柱ジョイントが張り出した作業床を支えるという記述です。",
+      "say": "正解は、にです。適切でないのは、脚柱ジョイントが張り出した床を支えるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "脚柱ジョイントは上下の建枠の脚柱を接続する部材であり、張出し作業床を支える部材ではない。",
+      "say": "選択肢、ニ。、脚柱ジョイントを作業床の張り出しに使うという内容です。脚柱ジョイントは、上と下の建枠の脚をつなぐ継ぎ手です。壁側に張り出した床を支える部材とは役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。建枠間を対角線方向につなぎ、変形を抑える部材である。",
+      "say": "選択肢、イ。、交さ筋かいで建枠を対角線につなぐという内容です。斜めにつなぐと、四角い枠が横の力で変形しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。建枠の下部で高さを調整し、荷重を支持面へ伝える。",
+      "say": "選択肢、ロ。、ジャッキ型ベース金具が建枠の荷重を地盤などへ伝えるという内容です。足元の高さを調整しながら重みを受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。足場を建物へつなぎ、転倒などを防ぐ。",
+      "say": "選択肢、ハ。、壁つなぎで足場と建物をつなぐという内容です。建物に固定して、足場全体が倒れたり揺れたりするのを抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脚柱ジョイントは、上下の建枠の脚柱をつなぐために使います。",
+      "say": "枠の斜め、足元、建物との間、上下の脚という位置で、部材の役割を整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "交さ筋かいは、建枠と建枠を対角線状に連けいする部材である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "ジャッキ型ベース金具は、建枠にかかる荷重を地盤又は床面に伝達する部材である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -211,7 +211,7 @@
         "text": "壁つなぎは、足場と建物の壁面をつなぐ部材である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,6 +227,36 @@
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "table",
+      "title": "足場の部材と支える場所",
+      "rows": [
+        [
+          "交さ筋かい",
+          "建枠の対角線"
+        ],
+        [
+          "ベース金具",
+          "建枠の足元"
+        ],
+        [
+          "壁つなぎ",
+          "足場と建物"
+        ],
+        [
+          "脚柱ジョイント",
+          "上下の建枠の脚"
+        ]
+      ]
     }
   ]
 }

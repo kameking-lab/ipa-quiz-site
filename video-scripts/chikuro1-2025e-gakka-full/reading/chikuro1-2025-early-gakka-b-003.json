@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。れんが割りは炉の構造的な強度に影響しないという記述です。",
+      "say": "正解は、はです。適切でないのは、強度に影響しないという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "れんがをどう配置するかによって、目地の位置やれんが同士のかみ合わせが変わります。割り付けは炉の構造的な強度にも関係するので、影響しないという記述が適切ではありません。",
+      "say": "選択肢、ハ。、れんがの割り付けが炉の強度に影響しないという内容でした。割り付けとは、れんがの位置や並べ方の計画です。例えば継ぎ目が上下にそろうと、同じところに力が集中しやすくなります。だから並べ方は強度に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。事前に配列を決めておくと、必要な形状や施工順序を準備できる。",
+      "say": "選択肢、イ。配列や積み方を事前に選ぶという内容です。積む前なら、切る必要のあるれんがや作業の順番を決められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。図面による計画を基本に、現場で納まりを指示する場合もある。",
+      "say": "選択肢、ロ。図面や現場で配置を指示するという内容です。図面を基準にし、現場の寸法に合わせて調整する場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。加工量や積む順序に影響するため、作業能率にも関係する。",
+      "say": "選択肢、ニ。割り付けが作業能率に関係するという内容です。配置でれんがを切る回数が変わるため、かかる時間も変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "れんが割りでは、作業手順だけでなく、目地の位置やかみ合わせも決まります。",
+      "say": "れんがをどう並べるかは、完成後の強さと、積むときの手間の両方に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "れんが積みに当たっては、事前にれんがの配列、組積み様式などを選定しておくとよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "れんがの割り付けは、一般に、図面で指示されるが、現場で指示されることもある。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -225,8 +225,34 @@
         "text": "れんが割りは、れんが積み作業の能率にも関係する。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "割り付けで変わること",
+      "rows": [
+        [
+          "強度",
+          "継ぎ目の位置とかみ合わせ"
+        ],
+        [
+          "準備",
+          "れんがの形と作業順"
+        ],
+        [
+          "能率",
+          "加工する数や作業時間"
+        ]
+      ]
     }
   ]
 }

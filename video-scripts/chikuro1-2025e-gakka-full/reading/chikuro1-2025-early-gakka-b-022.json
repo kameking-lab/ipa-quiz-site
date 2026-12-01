@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。両端の補助線が平行で、寸法線が弧に沿うハの図です。",
+      "say": "正解は、はです。弧に沿った寸法線と平行な補助線を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、弧に沿う曲線で寸法線を引き、弧の両端からの補助線を平行に延ばしています。ニも寸法線は曲線ですが、補助線が半径の方向に開くため、本問の表示とは異なります。",
+      "say": "はでは、弧の上に曲がった寸法線を置き、弧の両端から補助線を平行に延ばします。弧の長さは曲線に沿う距離です。いとろは寸法線が直線です。にも曲線を使いますが、両側の補助線が平行ではなく外側に開きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "弧の寸法は、曲線の寸法線と、端点を示す補助線の組合せで見分けます。",
+      "say": "弧に沿う曲線と、両端から平行に伸びる補助線を組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,10 +183,7 @@
         "source_ref": "choices[イ]",
         "text": "図のイ"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "図のイ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -197,10 +194,7 @@
         "source_ref": "choices[ロ]",
         "text": "図のロ"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "図のロ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -222,10 +216,7 @@
         "source_ref": "choices[ニ]",
         "text": "図のニ"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "図のニ"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -248,6 +239,27 @@
     {
       "claim": "ハは、弧に沿う曲線で寸法線を引き、弧の両端からの補助線を平行に延ばしています。ニも寸法線は曲線ですが、補助線が半径の方向に開くため、本問の表示とは異なります。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B64-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "弧の長さの寸法線",
+      "rows": [
+        [
+          "イ・ロ",
+          "寸法線が直線"
+        ],
+        [
+          "ハ",
+          "寸法線が曲線・補助線が平行"
+        ],
+        [
+          "ニ",
+          "寸法線が曲線・補助線が開く"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。壁を厚み方向につなぐ積み方が重要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "イギリス積みは小口積みと長手積みを交互に設け、壁厚方向のつながりを確保する。アメリカ積みの方が一般に強いとする比較は適切でない。",
+      "say": "アメリカ積みの方がイギリス積みより炉壁が強い、という記述です。イギリス積みでは、壁の表かられんがの長い側面が見える段と、短い端面が見える段を交互に積みます。短い端面が見える段のれんがは奥まで入るので、壁の厚み方向がつながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炉壁の強さには、壁厚方向にもれんががつながる積み方が関係します。",
+      "say": "表面の模様だけでなく、れんが同士が奥行き方向でかみ合うかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "イギリス積みの組み方",
+      "rows": [
+        [
+          "長手積みの段",
+          "長い側面が見える"
+        ],
+        [
+          "小口積みの段",
+          "短い端面が見える"
+        ],
+        [
+          "交互に積む",
+          "厚み方向をつなぐ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

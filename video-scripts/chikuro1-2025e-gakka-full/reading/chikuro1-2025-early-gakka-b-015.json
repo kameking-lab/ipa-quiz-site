@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。水分量や混練時間を考慮しなくてもよいという記述です。",
+      "say": "正解は、ろです。水の量と混ぜる時間は施工に影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "添加水量と混練条件は強度や施工性に影響する。材料ごとの条件を守る必要がある。",
+      "say": "選択肢、ロ。、水分量と混練時間を考慮しなくてよいという内容です。混練は、水と粉を練り合わせることです。水が多すぎると、乾いた後にすき間が増えて強度が下がることがあります。材料の指定に従って水量と時間を守ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。型枠などを使い、施工箇所に合う形状を作ることができる。",
+      "say": "選択肢、イ。、比較的自由な形に施工できるという内容です。流せる材料なので、型枠の形に合わせて固められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。アンカーなどによって施工体を保持し、構造を補強する。",
+      "say": "選択肢、ハ。、アンカー金物で構造的強度が上がるという内容です。アンカーは、固まった耐火物を下地へつなぎ留める金具です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。水分による劣化を避けるため、乾燥した場所で保管する。",
+      "say": "選択肢、ニ。、乾燥した場所で保管するという内容です。使う前に湿ると材料の状態が変わるので、湿気を避けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キャスタブル耐火物では、加える水と混練時間が施工性や強度を左右します。",
+      "say": "使う前は乾かして保管し、施工時に決められた量の水で混ぜます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "比較的自由な形状に施工できる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -214,7 +214,7 @@
         "text": "アンカー金物などの補強によって、構造的強度が上がる。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -225,8 +225,39 @@
         "text": "保管は、湿気の少ない乾燥した場所が適している。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "steps",
+      "title": "流し込み耐火物の管理",
+      "rows": [
+        [
+          "保管",
+          "湿気を避ける"
+        ],
+        [
+          "混練",
+          "指定の水分量と時間"
+        ],
+        [
+          "成形",
+          "型枠に流す"
+        ],
+        [
+          "補強",
+          "アンカー金物で保持"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

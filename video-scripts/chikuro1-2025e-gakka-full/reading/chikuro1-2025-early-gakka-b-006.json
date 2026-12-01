@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。施工厚の3分の2です。",
+      "say": "正解は、にです。乾燥孔は施工厚の三分の二ほどです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "一般に施工厚の約3分の2まで設け、内部の水蒸気を逃がしやすくする。",
+      "say": "選択肢、ニ。、施工厚の三分の二という内容です。ベンチングホールは、湿った耐火物の内側から水蒸気を逃がす穴です。表面だけの浅い穴より内部まで水分が出る道を作り、厚み全体は貫きません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乾燥孔を設けると、耐火物内部の水蒸気が外に抜けやすくなります。",
+      "say": "水蒸気の出口を厚みの途中まで確保するため、施工厚に対する割合で指定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,10 +166,7 @@
         "source_ref": "choices[イ]",
         "text": "施工厚の1/2"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "施工厚の1/2"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -180,10 +177,7 @@
         "source_ref": "choices[ロ]",
         "text": "施工厚の1/3"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "施工厚の1/3"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -194,10 +188,7 @@
         "source_ref": "choices[ハ]",
         "text": "施工厚の1/4"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "施工厚の1/4"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -233,6 +224,27 @@
       "literal": "2/3",
       "meaning": "3分の2",
       "reading": "3分の2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "一般的な乾燥孔の深さ",
+      "rows": [
+        [
+          "基準にする長さ",
+          "施工厚"
+        ],
+        [
+          "孔の深さ",
+          "施工厚の2/3"
+        ],
+        [
+          "役割",
+          "内部の水蒸気を逃がす"
+        ]
+      ]
     }
   ]
 }

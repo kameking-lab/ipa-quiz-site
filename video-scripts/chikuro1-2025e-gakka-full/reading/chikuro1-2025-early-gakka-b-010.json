@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。使用材料の品質です。",
+      "say": "正解は、にです。使用材料の品質は品質管理で扱う事項です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "材料の品質は重要だが、主に品質管理で扱う事項であり、この設問の工程表の検討項目からは外れる。",
+      "say": "選択肢、ニ。、使用材料の品質という内容です。工程表は、工事をいつ、どの順番で進めるかを示します。材料が求められる性能を満たすかは、工程の順番と区別して品質管理で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。他業種の作業と干渉しないよう、工程を調整する必要がある。",
+      "say": "選択肢、イ。、関連業種との調整です。同じ場所で作業する業者の仕事が重なると、片方が待つことになります。日程を調整して防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。各工程に必要な人数や技能を配置するため、考慮する。",
+      "say": "選択肢、ロ。、作業員の配置です。必要な人がその日にそろわなければ作業が進まないので、配置を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。前後の依存関係を踏まえ、実施順序を決める必要がある。",
+      "say": "選択肢、ハ。作業順序です。後の作業を始める条件になる工程を、先に予定に入れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工程の調整、作業員の配置、作業順序は、工程表に直接関わります。",
+      "say": "他業者、人員、作業の順番は工程表で整理します。材料そのものの性能は品質管理で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "関連業種との調整"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "作業員の配置"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -211,7 +211,7 @@
         "text": "作業順序"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,6 +227,28 @@
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "compare",
+      "title": "工事の管理項目",
+      "rows": [
+        [
+          "工程管理",
+          "日程・人員・作業順"
+        ],
+        [
+          "品質管理",
+          "材料が要求性能を満たすか"
+        ]
+      ]
     }
   ]
 }

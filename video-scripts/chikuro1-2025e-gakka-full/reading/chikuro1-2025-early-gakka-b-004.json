@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。れんがの選別は工事の規模や内容に関係しないという記述です。",
+      "say": "正解は、ろです。適切でないのは、れんがの選別と工事が無関係という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選別の程度や対象は施工内容と品質要求に関係する。規模や内容に関係しないとはいえない。",
+      "say": "選択肢、ロ。、れんがの選別は工事の規模や内容に関係しない、という内容です。選別は、使う場所に合う寸法や状態のれんがを分けることです。そろえる精度や枚数が工事ごとに違うので、選別の仕方も変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。床面や地上面などの高さの基準を、記号で区別して示す。",
+      "say": "選択肢、イ。、水平基準線をエフエルやジーエルで示すという内容です。床の高さと地面の高さを記号で区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。取合い部の基準の食い違いを避けるため、関係者で確認する。",
+      "say": "選択肢、ハ。、関連工事の責任者と水平・垂直の基準墨を確認するという内容です。一緒に使う線を確かめて、別の工事との位置ずれを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。施工の位置・高さ・垂直などの基準となる定規類を正しく設ける作業である。",
+      "say": "選択肢、ニ。、遣り方で段割り定規や垂直定規などを固定するという内容です。遣り方は、施工位置や高さを決める目印を設ける作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "施工の規模と内容に合わせて、れんがの選別や施工の基準を決めます。",
+      "say": "材料を選ぶ条件と、関係者で共有する位置の基準を先に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
         "text": "水平基準線は、FL、GL等で表している。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -215,7 +215,7 @@
         "text": "水平、垂直の基準墨は、関連工事責任者等の立会いのもとで確認する。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -226,7 +226,7 @@
         "text": "遣り方とは、段割り定規や垂直定規などを正確に固定することをいう。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -240,6 +240,36 @@
       "literal": "GL",
       "meaning": "英字表記",
       "reading": "ジーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "term_list",
+      "title": "工事の前に決めること",
+      "rows": [
+        [
+          "れんがの選別",
+          "使う場所に合わせて分ける"
+        ],
+        [
+          "FL・GL",
+          "床面・地盤面の高さ"
+        ],
+        [
+          "基準墨",
+          "工事の位置を示す線"
+        ],
+        [
+          "遣り方",
+          "位置や高さの目印を設置"
+        ]
+      ]
     }
   ]
 }

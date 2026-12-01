@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。繊維質耐火物、セラミックファイバ、の支持金具を溶接する。",
+      "say": "正解は、いです。耐火物を留める金具を溶接します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "スタッドや支持金具を母材へ溶接して取り付ける装置であり、用途が一致する。",
+      "say": "選択肢、イ。、セラミックファイバの支持金具を溶接するという内容です。スタッドウェルダは、棒状の金具を鋼板などに溶接する機械です。先に金具を固定しておけば、繊維状の耐火物を支えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。突固めにはランマなどを使う。溶接装置の用途ではない。",
+      "say": "選択肢、ロ。、プラスチック耐火物を突き固めるという内容です。突き固めるとは、材料を繰り返し押して密にすることです。打ち固める道具を使う作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。れんがの締付けにはジャッキなどを用いる。",
+      "say": "選択肢、ニ。、大型れんがを締め付けるという内容です。締め付けではジャッキなどで力をかけます。金具を鋼板につなぐ溶接とは、求める働きが違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スタッドウェルダは、金具を母材に溶接で取り付ける工具です。",
+      "say": "ウェルダは溶接機です。材料を詰めたりれんがを締めたりする力とは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[ロ]",
         "text": "プラスチック耐火物を突き固める。"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "プラスチック耐火物を突き固める。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -202,10 +199,7 @@
         "source_ref": "choices[ハ]",
         "text": "不定形耐火物を充てんする。"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "不定形耐火物を充てんする。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -216,12 +210,34 @@
         "source_ref": "choices[ニ]",
         "text": "大型のれんがなどの締め付けに使用する。"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "大型のれんがなどの締め付けに使用する。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "compare",
+      "title": "築炉で使う道具",
+      "rows": [
+        [
+          "スタッドウェルダ",
+          "支持金具を溶接"
+        ],
+        [
+          "ランマ",
+          "材料を突き固める"
+        ],
+        [
+          "ジャッキ",
+          "力をかけて締め付ける"
+        ]
+      ]
     }
   ]
 }

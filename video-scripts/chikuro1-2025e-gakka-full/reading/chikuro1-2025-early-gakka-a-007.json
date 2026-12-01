@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。半径の比で下端の幅を求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "同じ角度で切り取った円弧では、半径が大きいほど対応する幅も比例して大きくなります。上下が同じ中心を持つ扇形として、既知の幅に内外の半径の比をかければ、角度を数値で求めなくても下端の寸法を割り出せます。",
+      "say": "扇形の角度が分からなくても、半径が分かれば下端を比例計算できる、という記述です。条件は、上下の幅が同じ中心と同じ角度に対応し、片方の幅が分かることです。下端の半径を既知の側の半径で割ります。その比を既知の幅に掛ければ下端の幅です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ中心角であれば、内外の寸法は対応する半径の比で求められます。",
+      "say": "同じ角度の扇形では、幅は中心からの距離に比例します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "迫りれんがの加工寸法割出しにおいて、扇形の角度が不明の場合は、半径の寸法が分かれば、比例計算で下端の加工寸法を割り出すことができる。"
+        "text": "比例計算で下端の加工寸法を割り出すことができる"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "迫りれんがの加工寸法割出しにおいて、扇形の角度が不明の場合は、半径の寸法が分かれば、比例計算で下端の加工寸法を割り出すことができる。"
+        "text": "比例計算で下端の加工寸法を割り出すことができる"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,38 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "半径の比を幅に当てはめる",
+      "rows": [
+        [
+          "半径の比",
+          "下端の半径 ÷ 既知側の半径"
+        ],
+        [
+          "下端の幅",
+          "既知の幅 × 半径の比"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "既知の幅",
+          "長さ"
+        ],
+        [
+          "既知側の半径",
+          "長さ"
+        ],
+        [
+          "下端の半径",
+          "長さ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

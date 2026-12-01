@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。放射熱です。",
+      "say": "正解は、いです。離れていても熱線で伝わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電磁波によって離れた物体へ熱が伝わる放射の説明である。",
+      "say": "選択肢、イ。放射熱です。放射では、高い温度の物体から電磁波が出ます。物体が接していなくても伝わります。離れたところで火の暖かさを感じるのが例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。物質内や接触した物体間を熱が伝わる現象である。",
+      "say": "選択肢、ロ。熱伝導です。熱伝導では、金属の棒のように、触れてつながった物質の中を熱が伝わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。流体の移動に伴って熱が運ばれる現象である。",
+      "say": "選択肢、ハ。対流熱です。対流では、水や空気が動いて熱を運びます。温まった空気が上に動くのが例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。壁などを隔てた流体間で、熱伝達と熱伝導を経て熱が移る全体を指す。",
+      "say": "選択肢、ニ。熱貫流です。壁などの片側の空気から壁へ、壁の中を通り、反対側の空気へ熱が移る流れ全体を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱が電磁波として空間を伝わる場合が放射です。",
+      "say": "離れた空間を熱線で渡るなら放射です。物質の中を伝わるのか、物質が動くのかとも区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,11 +199,8 @@
         "source_ref": "choices[ロ]",
         "text": "熱伝導"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "熱伝導"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -213,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "対流熱"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "対流熱"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,12 +221,39 @@
         "source_ref": "choices[ニ]",
         "text": "熱貫流"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "熱貫流"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "term_list",
+      "title": "熱の移り方",
+      "rows": [
+        [
+          "放射",
+          "電磁波で空間を伝わる"
+        ],
+        [
+          "伝導",
+          "物質を通って伝わる"
+        ],
+        [
+          "対流",
+          "水や空気の流れが運ぶ"
+        ],
+        [
+          "貫流",
+          "壁を隔てた流体間で移る"
+        ]
+      ]
     }
   ]
 }

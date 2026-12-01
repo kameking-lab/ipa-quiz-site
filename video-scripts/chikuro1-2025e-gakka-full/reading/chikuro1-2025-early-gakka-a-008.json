@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。熱と重みが同時にかかると起きる損傷です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "荷重を受ける材料が高温で軟化し、変形する損傷である。耐火度だけではなく、荷重下で形状を保てる性能を考慮する必要がある。",
+      "say": "重さがかかった耐火物が、高温で軟らかくなり、へたるという記述です。荷重とは、上からの重さなど、材料にかかる力です。熱で形を保ちにくくなったところに重さが加わると、材料が押されて変形します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高温で荷重がかかる箇所には、形状を保つ性能が求められます。",
+      "say": "耐火物は、熱に耐えるかと、熱いまま重みを支えられるかの両方で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "耐火物における荷重軟化損傷とは、耐火物が荷重を受けている状態で加熱され、高温になったときに、軟化してへたることをいう。"
+        "text": "軟化してへたる"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "耐火物における荷重軟化損傷とは、耐火物が荷重を受けている状態で加熱され、高温になったときに、軟化してへたることをいう。"
+        "text": "軟化してへたる"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "荷重軟化損傷の流れ",
+      "rows": [
+        [
+          "加熱",
+          "耐火物が軟らかくなる"
+        ],
+        [
+          "荷重",
+          "重みで押される"
+        ],
+        [
+          "損傷",
+          "形を保てずへたる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

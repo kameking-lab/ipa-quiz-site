@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。空気は水より熱を伝えにくい物質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "空気は水より熱を伝えにくく、熱伝導率が小さい。多孔質の断熱材では、このような空気を含む空隙を利用して熱の伝わりを抑える。",
+      "say": "同じ温度で、空気の熱伝導率が水より小さい、という記述です。熱伝導率は、温度差があるときの熱の通りやすさを表します。例えば、断熱材は内部の小さなすき間に空気を閉じ込めて、熱が伝わりにくくなる性質を利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱の伝わり方には、材料ごとの熱伝導率の違いが表れます。",
+      "say": "動きにくい空気を細かいすき間に含ませると、熱を通しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "同じ温度で比較した場合、空気の熱伝導率は、水の熱伝導率よりも小さい。"
+        "text": "空気の熱伝導率は、水の熱伝導率よりも小さい"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "同じ温度で比較した場合、空気の熱伝導率は、水の熱伝導率よりも小さい。"
+        "text": "空気の熱伝導率は、水の熱伝導率よりも小さい"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "同じ温度での熱伝導率",
+      "rows": [
+        [
+          "空気",
+          "水より小さい"
+        ],
+        [
+          "水",
+          "空気より大きい"
+        ]
+      ]
     }
   ]
 }

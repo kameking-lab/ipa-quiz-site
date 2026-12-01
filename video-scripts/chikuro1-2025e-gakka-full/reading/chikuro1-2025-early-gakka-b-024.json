@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。粉じん捕集効率が低いものほどよいです。",
+      "say": "正解は、にです。適切でないのは、粉じんを捕まえる効率が低いほどよいという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "粉じんを吸い込まないため、捕集効率は高いことが必要である。低いほどよいという説明は逆である。",
+      "say": "選択肢、ニ。、粉じん捕集効率が低いほどよいという内容です。捕集効率は、空気中の粉をどれだけフィルターで止められるかという割合です。高いほど、マスクを通り抜ける粉を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。粉じんが付着しても、呼吸抵抗が急に増えにくいものが望ましい。",
+      "say": "選択肢、イ。、吸気抵抗の上昇率が低いほどよいという内容です。粉が付いたあとも、息の吸いにくさが急に増えにくいという意味です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。必要な捕集性能を満たした上で、吸気抵抗が低いと呼吸の負担を抑えられる。",
+      "say": "選択肢、ロ。、吸気抵抗が低いほどよいという内容です。必要な捕集性能がある場合、息を吸うときの負担が小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。排気時の抵抗が低いことは、呼吸の負担を抑える上で有利である。",
+      "say": "選択肢、ハ。、排気抵抗が低いほどよいという内容です。こちらは息を吐くときの負担を小さくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マスクの呼吸抵抗と、粉じんを捕集する効率は別の性能です。",
+      "say": "粉を止める効率は高く、息を吸ったり吐いたりするときの抵抗は低い方が望ましくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "吸気抵抗の上昇率が低いものほどよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "吸気抵抗が低いものほどよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -211,7 +211,7 @@
         "text": "排気抵抗が低いものほどよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,6 +227,32 @@
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "compare",
+      "title": "防じんマスクで比べる性質",
+      "rows": [
+        [
+          "粉じん捕集効率",
+          "必要な粉を止めるため高く"
+        ],
+        [
+          "吸気・排気抵抗",
+          "呼吸の負担を減らすため低く"
+        ],
+        [
+          "吸気抵抗の上昇率",
+          "目詰まり時の負担の増え方"
+        ]
+      ]
     }
   ]
 }

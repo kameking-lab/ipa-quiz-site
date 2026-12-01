@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。まとめて処理するたびに条件を変えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "一回分ずつ材料を装入して加熱するため、品種や処理条件を切り替えやすい。連続炉と比較して、多種少量の処理に対応しやすい方式である。",
+      "say": "バッチ式加熱炉は、多くの種類を少しずつ作るのに向く、という記述です。バッチ式は、一回分を入れて加熱し、取り出してから次を入れる方式です。品種が変わっても、回ごとに温度や時間を変えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一回ごとに加熱条件を変えやすいのが、バッチ式の特徴です。",
+      "say": "少量ずつ条件を変えるなら、処理を回ごとに区切る方式が便利です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "バッチ式加熱炉は、多種少量生産を行うのに適している。"
+        "text": "多種少量生産を行うのに適している"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "バッチ式加熱炉は、多種少量生産を行うのに適している。"
+        "text": "多種少量生産を行うのに適している"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "材料を入れる方式",
+      "rows": [
+        [
+          "バッチ式",
+          "回ごとに条件を変えやすい"
+        ],
+        [
+          "連続式",
+          "材料を続けて送る"
+        ]
+      ]
     }
   ]
 }

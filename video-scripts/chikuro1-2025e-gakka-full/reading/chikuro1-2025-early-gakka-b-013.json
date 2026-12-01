@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。バーナの配管を炉殻金物に固定するという記述です。",
+      "say": "正解は、いです。配管を炉殻金物に固定するとした部分が適切ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "炉殻と配管は、加熱によって同じように動くとは限りません。バーナにつながる配管を炉殻金物に固定すると変位を吸収できない場合があるため、一律に固定するとする記述が適切ではありません。",
+      "say": "選択肢、イ。、バーナの配管を炉殻金物に固定するという内容です。炉殻は炉の外側の金属の囲いです。炉殻と配管は熱で別々に伸びます。固く固定すると、その動きの差を配管が受けてしまいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。中心を合わせ、火炎が不適切な方向へ当たることなどを防ぐ。",
+      "say": "選択肢、ロ。、バーナタイルとノズルの中心を合わせるという内容です。炎を出す口と周囲の開口をそろえて、炎が偏らないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。燃焼に必要な二次空気を供給する経路が必要となる。",
+      "say": "選択肢、ハ。、二次空気を自然に吸い込む型では周囲に入口を設けるという内容です。燃え続けるのに必要な空気が、そこから入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。接続部には変位への追従などを考慮した配管を用いる。",
+      "say": "選択肢、ニ。、液体燃料の配管に曲がりに対応できるチューブや接続銅管を使うという内容です。つなぎには、機器の動きや配置に合わせた部材を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バーナの据付けでは、燃料配管が熱による動きに追従できることが大切です。",
+      "say": "火炎の位置と空気の道を確保し、配管には炉の伸びによる無理な力をかけないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
         "text": "バーナタイルの中心とバーナノズルの中心を正確に合わせて設置する。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -214,7 +214,7 @@
         "text": "設置するバーナが二次空気自然吸引形の場合は、バーナ周辺に必ず空気取入口を設ける。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -225,8 +225,34 @@
         "text": "バーナと液体燃料配管とのつなぎには、フレキシブルチューブ又は接続銅管を使用する。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "バーナ設置の確認点",
+      "rows": [
+        [
+          "配管",
+          "炉殻と配管の動きの差"
+        ],
+        [
+          "中心",
+          "タイルとノズルを合わせる"
+        ],
+        [
+          "二次空気",
+          "自然吸引形の取入口"
+        ]
+      ]
     }
   ]
 }

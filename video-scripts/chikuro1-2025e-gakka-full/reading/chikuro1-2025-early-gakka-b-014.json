@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。圧縮力には強いが、曲げや引張り力には弱いです。",
+      "say": "正解は、いです。コンクリートは押す力に強い材料です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コンクリートは圧縮に強く、引張りや曲げには弱い。鉄筋などで補う理由となる性質である。",
+      "say": "選択肢、イ。、圧縮に強く、曲げや引張りに弱いという内容です。圧縮は押し縮める力です。曲げると片側が引き伸ばされます。その側から割れやすいので、鉄筋で引っ張られる力を受け持たせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。硬化の進み方は温度の影響を受ける。一定とはいえない。",
+      "say": "選択肢、ハ。、気温に関わらず硬化時間がほぼ一定という内容です。コンクリートが固まるのはセメントと水が反応するためです。気温が変われば、反応が進む速さも変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンクリートの弱い引張り側は、鉄筋などで補います。",
+      "say": "力を受ける性質は圧縮と引張りを分け、固まる時間を考えるときは気温も見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,10 +177,7 @@
         "source_ref": "choices[ロ]",
         "text": "圧縮力に強く、曲げや引張り力にも強い。"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "圧縮力に強く、曲げや引張り力にも強い。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -191,11 +188,8 @@
         "source_ref": "choices[ハ]",
         "text": "硬化時間は、気温の高低に関わらず、ほぼ一定である。"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "硬化時間は、気温の高低に関わらず、ほぼ一定である。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -205,12 +199,29 @@
         "source_ref": "choices[ニ]",
         "text": "圧縮力には弱いが、曲げや引張り力には強い。"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "圧縮力には弱いが、曲げや引張り力には強い。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_3"
+      ],
+      "kind": "compare",
+      "title": "コンクリートに加わる力",
+      "rows": [
+        [
+          "圧縮",
+          "押し縮める力に強い"
+        ],
+        [
+          "曲げ・引張り",
+          "引き伸ばされる側が割れやすい"
+        ]
+      ]
     }
   ]
 }

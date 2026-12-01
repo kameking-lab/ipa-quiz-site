@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。ハッチングは切って表れた面を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ハッチングは断面で切られた部分を示すために付ける線である。見えない部分の形状を示すかくれ線とは、用途を区別する。",
+      "say": "ハッチングは見えない部分の形を表す、という記述です。ハッチングは、物を切ったと仮定した図で、切り口に並べる斜めの線です。表から隠れた輪郭には、途切れた線で描くかくれ線を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切断された面を示す線と、見えない輪郭を示す線は役割が異なります。",
+      "say": "斜めの線を並べた切り口と、途切れた線の隠れた輪郭を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -123,11 +123,11 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "見えない部分の形状"
+        "text": "見えない部分の形状を表す"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "見えない部分の形状"
+        "text": "見えない部分の形状を表す"
       },
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
@@ -137,11 +137,11 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "見えない部分の形状"
+        "text": "見えない部分の形状を表す"
       },
       "error_span": {
         "source_ref": "prompt",
-        "text": "見えない部分の形状"
+        "text": "見えない部分の形状を表す"
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
@@ -162,6 +162,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "製図で示す場所",
+      "rows": [
+        [
+          "ハッチング",
+          "切り口の面"
+        ],
+        [
+          "かくれ線",
+          "正面から見えない輪郭"
+        ]
+      ]
     }
   ]
 }

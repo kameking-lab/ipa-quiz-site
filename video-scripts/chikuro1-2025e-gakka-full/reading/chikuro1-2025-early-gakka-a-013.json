@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。振動で余分な空気が抜けやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "バイブレータの振動でコンクリートを締め固め、内部の余分な空気を抜きやすくする。空隙を減らし、密実な施工に役立つ。",
+      "say": "基礎にコンクリートを入れるとき、バイブレータが気泡の除去に役立つ、という記述です。バイブレータは振動を与える道具です。やわらかいコンクリートが動いて型の隅まで入り、余分な空気は上へ出やすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "打ち込んだコンクリートを振動で締め固めると、余分な空気が抜けやすくなります。",
+      "say": "中の気泡が抜けると、すき間の少ないコンクリートになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "基礎工事に使用するコンクリートの打設にバイブレータを使用すると、内部の気泡除去に効果がある。"
+        "text": "内部の気泡除去に効果がある"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "基礎工事に使用するコンクリートの打設にバイブレータを使用すると、内部の気泡除去に効果がある。"
+        "text": "内部の気泡除去に効果がある"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "振動で締め固める",
+      "rows": [
+        [
+          "打設",
+          "型にコンクリートを入れる"
+        ],
+        [
+          "振動",
+          "材料が隅まで動く"
+        ],
+        [
+          "脱泡",
+          "余分な空気が上へ出る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

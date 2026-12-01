@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。寒冷時に防寒養生を怠った場合です。",
+      "say": "正解は、ろです。寒さへの対策をしない場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "気温の低い環境では凍結などへの配慮が必要であり、防寒養生を怠ると施工体を傷める。",
+      "say": "選択肢、ロ。、寒冷時に防寒養生を怠った場合です。養生は、施工中の材料や施工後の部分を守る対策です。寒いとモルタルなどに含まれる水分が凍り、固まる前の材料を傷めることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。れんが割りの計画・施工に関する原因である。",
+      "say": "選択肢、イ。、れんがの割り付け方が悪い場合です。れんがの並べ方という施工計画の問題です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。使用するれんがの形状や施工方法に関係する原因である。",
+      "say": "選択肢、ハ。、薄片や小さなれんがを使った場合です。施工に使った部材の形や大きさが原因になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。材料の選定や使用方法に関する原因である。",
+      "say": "選択肢、ニ。、炉材の使い方を誤った場合です。これは使う場所に合う材料を選んだかの問題です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寒冷時の養生は、施工環境が原因となる損傷を抑えます。",
+      "say": "気温のような工事場所の外部条件と、材料や作業方法に由来する原因を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[イ]",
         "text": "れんがの割り付け方が悪かった場合"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "れんがの割り付け方が悪かった場合"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -213,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "薄片や小さなれんがを使用した場合"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "薄片や小さなれんがを使用した場合"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,12 +221,39 @@
         "source_ref": "choices[ニ]",
         "text": "炉材を誤用した場合"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "炉材を誤用した場合"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "損傷原因を分ける",
+      "rows": [
+        [
+          "施工環境",
+          "寒さ・凍結"
+        ],
+        [
+          "施工計画",
+          "れんがの配列"
+        ],
+        [
+          "部材",
+          "れんがの形状"
+        ],
+        [
+          "材料",
+          "炉材の使用箇所"
+        ]
+      ]
     }
   ]
 }

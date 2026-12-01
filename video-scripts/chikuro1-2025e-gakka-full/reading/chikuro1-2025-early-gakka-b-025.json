@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1.8メートルです。",
+      "say": "正解は、はです。通路面から一点八メートル以内です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則第542条では、屋内に設ける通路について、通路面から高さ1.8メートル以内に障害物を置かないこととしています。",
+      "say": "選択肢、ハ。、一点八メートルです。労働安全衛生規則第五百四十二条は、屋内の通路で、床面から一点八メートル以内に障害物を置かないよう定めています。通路の横幅ではなく、足元の面を起点に上へ測る寸法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通路面から規定の高さまで、歩行の妨げになる物を置かないようにします。",
+      "say": "屋内通路の上の空間は、通路面から一点八メートルを基準に確保します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,10 +166,7 @@
         "source_ref": "choices[イ]",
         "text": "2.5"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "2.5"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -180,10 +177,7 @@
         "source_ref": "choices[ロ]",
         "text": "2.0"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "2.0"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -205,10 +199,7 @@
         "source_ref": "choices[ニ]",
         "text": "1.5"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "1.5"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -217,6 +208,23 @@
     {
       "claim": "労働安全衛生規則第542条では、屋内に設ける通路について、通路面から高さ1.8メートル以内に障害物を置かないこととしています。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "屋内通路の障害物",
+      "rows": [
+        [
+          "基準にする面",
+          "通路面"
+        ],
+        [
+          "障害物を置かない高さ",
+          "1.8 m以内"
+        ]
+      ]
     }
   ]
 }
