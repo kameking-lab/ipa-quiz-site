@@ -1,0 +1,192 @@
+{
+  "question_id": "katei-hoiku-2021-first-gakka-q71",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_mondai.pdf#page=10",
+    "answer_url": "https://www.katei-ed.or.jp/custom_contents/cms_rwd/linkfile/R7kango1_kaito.pdf#page=10"
+  },
+  "original": {
+    "prompt": "次の記述の正誤を答えなさい。\n予防接種は病気に対する免疫を体内に人工的につくらせるもので，接種を受ければ絶対にその病気にかかることはない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "記述は正しいですか、誤りですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q71.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。家庭看護。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の正誤を答えなさい。予防接種は病気に対する免疫を体内に人工的につくらせるもので、接種を受ければ絶対にその病気にかかることはない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q71.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q71.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q71.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q71.07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題文は、予防接種は病気に対する免疫を体内に人工的につくらせるもので、接種を受ければ絶対にその病気にかかることはない、と述べていました。接種で発症や重症化の危険を減らせるが、免疫のつき方や感染の状況によって発症することがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q71.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接種で発症や重症化の危険を減らせるが、免疫のつき方や感染の状況によって発症することがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q71.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q71.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q71.07"
+      ],
+      "kind": "compare",
+      "title": "家庭看護",
+      "rows": [
+        [
+          "ばつ",
+          "接種で発症や重症化の危険を減らせるが、免疫のつき方や感染の状況"
+        ]
+      ],
+      "caption": "家庭看護の要点",
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "選択肢の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の記号",
+      "reading": "まる"
+    }
+  ]
+}
