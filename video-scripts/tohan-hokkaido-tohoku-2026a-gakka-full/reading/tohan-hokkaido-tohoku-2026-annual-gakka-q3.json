@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は2番。人を対象にする臨床試験の基準をジーシーピーとしたディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。製造販売後の調査・試験の実施基準はジーピーエスピーである。ビー。ジーエルピーは医薬品の安全性に関する非臨床試験の基準である。シー。製造販売後安全管理の基準はジーブイピーである。",
+      "say": "エーのジーピーエスピーは製造販売後の調査や試験のきまりです。ビーのジーエルピーは、臨床の前などに行う、人を対象にしない安全性試験の基準です。シーのジーブイピーは発売後の安全管理に関する基準です。ディーのジーシーピーは、人を対象とした臨床試験の実施基準です。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ヒトを対象とする臨床試験の基準はジーシーピーである。",
+      "say": "試験が人を対象にするかと、発売後に調査するのか安全を管理するのかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -320,6 +320,32 @@
     {
       "claim": "ａ 製造販売後の調査・試験の実施基準はGPSPである。\nｂ GLPは医薬品の安全性に関する非臨床試験の基準である。\nｃ 製造販売後安全管理の基準はGVPである。\nｄ ヒトを対象とする臨床試験の基準はGCPである。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の試験と管理の4基準",
+      "rows": [
+        [
+          "GPSP",
+          "発売後の調査・試験"
+        ],
+        [
+          "GLP",
+          "非臨床の安全性試験"
+        ],
+        [
+          "GVP",
+          "発売後の安全管理"
+        ],
+        [
+          "GCP",
+          "人を対象にする臨床試験"
+        ]
+      ],
+      "caption": "医薬品の試験と管理の4基準"
     }
   ]
 }

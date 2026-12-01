@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は3番。クレゾール石ケン液がウイルス全般に働くとしたビーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。殺菌・消毒は微生物の数を減らす処置で、すべての微生物を除去する滅菌とは区別される。ビー。クレゾール石ケン液は細菌や真菌に作用するが、多くのウイルスには効果が乏しい。シー。エタノールはタンパク質の変性によって細菌や真菌などに作用する。",
+      "say": "エーの殺菌や消毒は、生きた微生物の数を減らす処置です。ビーのクレゾール石ケン液は細菌や真菌に使いますが、大部分のウイルスには効果を期待できません。シーのエタノールは、微生物のタンパク質の形を変えることで消毒します。ディーの有機塩素系の消毒成分は、塩素のにおいや刺激などが比較的抑えられ、プールなどに用いられます。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "有機塩素系成分には塩素臭や腐食性が比較的抑えられ、プールなどに使われるものがある。",
+      "say": "使用する場所や対象に応じて消毒薬を選びます。どの薬も同じ範囲に働くとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,16 +230,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 殺菌・消毒は微生物の数を減らす処置で、すべての微生物を除去する滅菌とは区別される。\nｂ クレゾール石ケン液は細菌や真菌に作用するが、多くのウイルスには効果が乏しい。\nｃ エタノールはタンパク質の変性によって細菌や真菌などに作用する。\nｄ 有機塩素系成分には塩素臭や腐食性が比較的抑えられ、プールなどに使われるものがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "消毒薬の作用の違い",
+      "rows": [
+        [
+          "クレゾール石ケン液",
+          "細菌・真菌に作用。ウイルス全般には効かない"
+        ],
+        [
+          "エタノール",
+          "タンパク質を変性させる"
+        ],
+        [
+          "有機塩素系",
+          "プールなどの大型設備に使用される"
+        ]
+      ],
+      "caption": "消毒薬の作用の違い"
     }
   ]
 }

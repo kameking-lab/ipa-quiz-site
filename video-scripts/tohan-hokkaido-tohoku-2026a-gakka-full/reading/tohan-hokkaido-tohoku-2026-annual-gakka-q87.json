@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは正しい、ビーは正しい、シーは誤り、ディーは誤りです。",
+      "say": "正解は4番。医薬部外品の例を述べたエーと、小売店でも販売できるビーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。薬用化粧品類、薬用石けん、薬用歯みがきなどとして承認されたものは医薬部外品に該当する。ビー。医薬部外品は医薬品販売業の許可がない一般小売店でも販売できる。シー。衛生害虫類の防除用製品に必要なのは、防除用医薬部外品、の表示である。",
+      "say": "エーでは薬用石けんや薬用歯みがきなど、医薬部外品として承認されたものが対象です。ビーの小売店は医薬品販売業の許可なしで扱えます。シーの衛生害虫用の表示は、防除用医薬部外品です。ディーのように不良品や不正な表示の品は販売できる、というわけではなく、販売は禁止されています。",
       "transform_codes": [
         "label",
         "format"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "不良医薬部外品や不正表示医薬部外品の販売も禁止される。",
+      "say": "医薬部外品でも、表示の区分や、品質に問題がある製品の販売禁止は守らなければなりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +207,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,8 +239,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -281,6 +281,32 @@
     {
       "claim": "ａ 薬用化粧品類、薬用石けん、薬用歯みがきなどとして承認されたものは医薬部外品に該当する。\nｂ 医薬部外品は医薬品販売業の許可がない一般小売店でも販売できる。\nｃ 衛生害虫類の防除用製品に必要なのは「防除用医薬部外品」の表示である。\nｄ 不良医薬部外品や不正表示医薬部外品の販売も禁止される。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬部外品の区分と販売",
+      "rows": [
+        [
+          "承認品の例",
+          "薬用石けん・薬用歯みがき"
+        ],
+        [
+          "販売",
+          "医薬品販売業の許可は不要"
+        ],
+        [
+          "衛生害虫の防除用",
+          "防除用医薬部外品と表示"
+        ],
+        [
+          "不良品・不正表示品",
+          "販売は禁止"
+        ]
+      ],
+      "caption": "医薬部外品の区分と販売"
     }
   ]
 }

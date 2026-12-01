@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は3番。外用液剤で患部が乾きにくい、としたビーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。チュアブル錠はなめたりかみ砕いたりして水なしでも服用できる。ビー。外用液剤は軟膏・クリームよりも患部が乾きやすい。シー。顆粒剤の表面にコーティングがある場合があり、かみ砕かずに服用する。",
+      "say": "エーのチュアブル錠は口の中でなめたり、かんだりして使います。ビーの外用液剤は軟膏やクリームと比べて乾きやすい形です。シーの顆粒剤は表面の加工に意味があり、かまずに飲みます。ディーの経口液剤はすでに液の中に成分が散っているため、比較的すぐに吸収されます。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "内服液剤では有効成分がすでに溶解または分散しているため、比較的速やかに吸収される。",
+      "say": "薬の形に応じて、かんで使うか、水で飲み込むか、皮膚に塗るかが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,16 +230,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,32 @@
     {
       "claim": "ａ チュアブル錠はなめたりかみ砕いたりして水なしでも服用できる。\nｂ 外用液剤は軟膏・クリームよりも患部が乾きやすい。\nｃ 顆粒剤の表面にコーティングがある場合があり、かみ砕かずに服用する。\nｄ 内服液剤では有効成分がすでに溶解または分散しているため、比較的速やかに吸収される。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬の形と使い方",
+      "rows": [
+        [
+          "チュアブル錠",
+          "なめたりかんだりする"
+        ],
+        [
+          "外用液剤",
+          "塗った部分が乾きやすい"
+        ],
+        [
+          "顆粒剤",
+          "かまずに水などで飲む"
+        ],
+        [
+          "経口液剤",
+          "成分が液中に溶けるか分散している"
+        ]
+      ],
+      "caption": "薬の形と使い方"
     }
   ]
 }

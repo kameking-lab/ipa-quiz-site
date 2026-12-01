@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。滋養強壮を目的とする薬用酒は、アルコール含有量が少ないため、服用後に乗り物又は機械類の運転操作等を避ける必要はない、という記述です。",
+      "say": "正解は4番。薬用酒を飲んだ後に運転を避けなくてよい、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "薬用酒にはアルコールが含まれるため、服用後は運転操作を避ける。1番ゴオウやロクジョウを配合できるのは医薬品である。2番しみやそばかすなど特定部位の症状への効能・効果は医薬品に限って認められる。",
+      "say": "4番は滋養強壮を目的とする薬用酒のアルコールを少ないとしています。アルコールが含まれるため、服用後は車や機械を運転しません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -125,10 +125,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番のゴオウやロクジョウは、医薬品でのみ配合が認められる生薬です。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番のシミやそばかすに対する効能は、この区分では医薬品に認められます。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番の脂溶性ビタミンは脂に溶けるビタミンです。取り過ぎると体にたまり、不調を起こすおそれがあります。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番脂溶性ビタミンは過量で蓄積し、過剰症を招き得る。",
+      "say": "滋養強壮を目的に使う製品でも、アルコールや成分の取り過ぎに注意します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -141,32 +171,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "生薬成分であるゴオウ、ロクジョウの配合は、医薬品においてのみ認められている",
-      "error_span": "生薬成分であるゴオウ、ロクジョウの配合は、医薬品においてのみ認められている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "生薬成分であるゴオウ、ロクジョウの配合は、医薬品においてのみ認められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "しみ、そばかすのような特定部位の症状に対する効能・効果は、医薬品においてのみ認められている",
-      "error_span": "しみ、そばかすのような特定部位の症状に対する効能・効果は、医薬品においてのみ認められている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "しみ、そばかすのような特定部位の症状に対する効能・効果は、医薬品においてのみ認められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "脂溶性ビタミンでは、過剰摂取により過剰症を生じるおそれがある",
-      "error_span": "脂溶性ビタミンでは、過剰摂取により過剰症を生じるおそれがある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "脂溶性ビタミンでは、過剰摂取により過剰症を生じるおそれがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "滋養強壮を目的とする薬用酒は、アルコール含有量が少ないため、服用後に乗り物又は機械類の運転操作等を避ける必要はない",
-      "error_span": null,
+      "judgement_span": "運転操作等を避ける必要はない",
+      "error_span": "運転操作等を避ける必要はない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }

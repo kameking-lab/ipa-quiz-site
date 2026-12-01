@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。外箱の表示、開封後の品質、使用期限の規則は、すべて正しい記述です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。外箱の表示は、購入前に自分や家族に適した製品か判断する助けとなる。ビー。開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。シー。表示された期限は通常、未開封で適切に保存した場合の品質を示し、開封後は品質が早く低下することがある。",
+      "say": "エーの外箱の情報は、買う前に本人や家族に使えるかを判断する助けです。ビーの保管上の注意も、開ける前に分かるよう容器などに示します。シーの開封後は湿気などの影響があり、表示の使用期限まで品質が保たれるとは限りません。ディーの製造後3年を超えて安定することを確かめた薬は、使用期限の法的な表示義務がありません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。",
+      "say": "外箱の使用期限は未開封で正しく保管した場合が前提です。開封後の注意も確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,32 +208,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -282,6 +282,32 @@
     {
       "claim": "ａ 外箱の表示は、購入前に自分や家族に適した製品か判断する助けとなる。\nｂ 開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。\nｃ 表示された期限は通常、未開封で適切に保存した場合の品質を示し、開封後は品質が早く低下することがある。\nｄ 使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の外箱や容器の表示",
+      "rows": [
+        [
+          "購入前",
+          "使う人や症状に合うか確認"
+        ],
+        [
+          "保管",
+          "開封前でも注意を読める"
+        ],
+        [
+          "使用期限",
+          "開封後は表示の期限まで品質が保たれない場合"
+        ],
+        [
+          "表示義務の例外",
+          "製造後3年を超えて安定と確認"
+        ]
+      ],
+      "caption": "医薬品の外箱や容器の表示"
     }
   ]
 }

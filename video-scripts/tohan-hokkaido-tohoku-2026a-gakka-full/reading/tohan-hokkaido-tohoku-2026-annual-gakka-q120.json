@@ -159,7 +159,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シー、ディーです。",
+      "say": "正解は4番。肝臓病とアセトアミノフェンのシー、胃や十二指腸の潰瘍とサリチルアミドのディーが合います。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。甲状腺機能障害で相談を求める代表成分はメチルエフェドリンなどであり、アスピリンとの組み合わせは該当しない。ビー。糖尿病の診断を受けた人への注意の例はアドレナリン作動成分にあり、グリチルリチン酸二カリウムは偽アルドステロン症などに注意する成分である。シー。肝臓病がある場合はアセトアミノフェン使用前に相談する。",
+      "say": "エーの甲状腺機能障害や、ビーの糖尿病は、メチルエフェドリンなど交感神経に働く成分で注意します。シーのアセトアミノフェンは主に肝臓で処理されるため、肝臓病の人は相談します。ディーのサリチルアミドは胃腸に影響するおそれがあるので、胃や十二指腸に潰瘍がある人は相談します。",
       "transform_codes": [
         "label",
         "format"
@@ -180,7 +180,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "胃・十二指腸潰瘍がある場合は胃粘膜の防御機能に影響し得るサリチルアミドの使用前に相談する。",
+      "say": "添付文書の「診断を受けた人」は、その成分が症状や治療に影響し得る病気を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,24 +191,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -247,6 +247,28 @@
     {
       "claim": "ａ 甲状腺機能障害で相談を求める代表成分はメチルエフェドリンなどであり、アスピリンとの組み合わせは該当しない。\nｂ 糖尿病の診断を受けた人への注意の例はアドレナリン作動成分にあり、グリチルリチン酸二カリウムは偽アルドステロン症などに注意する成分である。\nｃ 肝臓病がある場合はアセトアミノフェン使用前に相談する。\nｄ 胃・十二指腸潰瘍がある場合は胃粘膜の防御機能に影響し得るサリチルアミドの使用前に相談する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "診断と服用前の相談",
+      "rows": [
+        [
+          "甲状腺機能障害・糖尿病",
+          "交感神経に働く成分など"
+        ],
+        [
+          "肝臓病",
+          "アセトアミノフェン"
+        ],
+        [
+          "胃・十二指腸潰瘍",
+          "サリチルアミド"
+        ]
+      ],
+      "caption": "診断と服用前の相談"
     }
   ]
 }

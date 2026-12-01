@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。食品の定義を述べたエーと、特別用途食品のシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。食品衛生法の食品の定義では医薬品、医薬部外品、再生医療等製品を除く。ビー。健康食品は一般に使われる名称で、法令で定義された区分名ではない。シー。特別用途食品は、許可された特別の用途に適する旨を示し、消費者庁の許可等のマークを付ける。",
+      "say": "エーの食品衛生法の定義は、医薬品、医薬部外品、再生医療等製品を除く飲食物です。ビーの健康食品は一般に使う言葉で、法律で決まった区分名ではありません。シーの特別用途食品では許可などを受けた用途を表示します。ディーの機能性表示食品は、消費者庁に事業者が届け出る制度です。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +182,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "機能性表示食品は、事業者が科学的根拠などを届け出る制度である。",
+      "say": "食品の名称だけで判断せず、制度上の区分と表示の仕方を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -209,16 +209,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -249,6 +249,28 @@
     {
       "claim": "ａ 食品衛生法の食品の定義では医薬品、医薬部外品、再生医療等製品を除く。\nｂ 健康食品は一般に使われる名称で、法令で定義された区分名ではない。\nｃ 特別用途食品は、許可された特別の用途に適する旨を示し、消費者庁の許可等のマークを付ける。\nｄ 機能性表示食品は、事業者が科学的根拠などを届け出る制度である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "食品の種類と表示の制度",
+      "rows": [
+        [
+          "特別用途食品",
+          "特別の用途と許可等の表示"
+        ],
+        [
+          "機能性表示食品",
+          "事業者の責任で消費者庁へ届出"
+        ],
+        [
+          "健康食品",
+          "一般的な呼び方"
+        ]
+      ],
+      "caption": "食品の種類と表示の制度"
     }
   ]
 }

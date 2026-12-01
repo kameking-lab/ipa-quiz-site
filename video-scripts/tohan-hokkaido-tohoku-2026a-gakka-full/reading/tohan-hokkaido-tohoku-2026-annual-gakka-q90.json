@@ -176,7 +176,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は1番。保健機能食品の制度と無承認医薬品の規制について、すべて正しい記述です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。特定保健用食品は特別用途食品制度と保健機能食品制度の両方に位置づけられる。ビー。食品を称していても成分や標榜する効能で医薬品と判断されれば、無承認無許可医薬品として取り締まられる。シー。科学的根拠が通常の許可水準に満たなくても、一定の効果が確認されれば限定的な根拠である旨を表示する条件で許可される場合がある。",
+      "say": "エーの特定保健用食品は、特別用途食品と保健機能食品の両制度に含まれます。ビーのように、食品と表示していても、成分や効能から医薬品と判断されれば取り締まられます。シーの条件付きの許可は、根拠が限られることを表示する条件があります。ディーの栄養機能食品の成分量は、1日の目安量で下限以上、上限以下です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "栄養機能食品は1日の摂取目安量に含まれる栄養成分の量が定められた上下限の範囲内である必要がある。",
+      "say": "食品と称していても、実際の成分や効能をもとに区分が判断されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,32 +217,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -283,6 +283,32 @@
     {
       "claim": "ａ 特定保健用食品は特別用途食品制度と保健機能食品制度の両方に位置づけられる。\nｂ 食品を称していても成分や標榜する効能で医薬品と判断されれば、無承認無許可医薬品として取り締まられる。\nｃ 科学的根拠が通常の許可水準に満たなくても、一定の効果が確認されれば限定的な根拠である旨を表示する条件で許可される場合がある。\nｄ 栄養機能食品は1日の摂取目安量に含まれる栄養成分の量が定められた上下限の範囲内である必要がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "保健機能食品の制度と規制",
+      "rows": [
+        [
+          "特定保健用食品",
+          "2つの制度に位置付けられる"
+        ],
+        [
+          "条件付きの特定保健用食品",
+          "限定的な根拠である旨を表示"
+        ],
+        [
+          "栄養機能食品",
+          "1日目安量に下限・上限"
+        ],
+        [
+          "医薬品に該当する製品",
+          "食品を名乗っても規制される"
+        ]
+      ],
+      "caption": "保健機能食品の制度と規制"
     }
   ]
 }

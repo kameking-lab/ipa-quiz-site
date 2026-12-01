@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は2番。虫よけで刺された後の症状も和らぐとしたエーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。忌避剤は吸血などを防ぐためのもので、虫さされ後の痒みや腫れの治療には使わない。ビー。ダイアジノンは有機リン系成分で、アセチルコリンエステラーゼを不可逆的に阻害する。シー。イエダニの防除では、宿主であるネズミの対策を先に行うことが重要である。",
+      "say": "エーの忌避剤は、虫が寄りにくくして吸血などを防ぐためのものです。刺された後の治療薬ではありません。ビーのダイアジノンは神経の働きに関わる酵素を妨げる有機リン系の殺虫成分です。シーのイエダニはネズミが宿主となるためネズミから対処します。ディーのハエは、幼虫のウジの段階で増えるのを抑えるのが基本です。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ハエは幼虫の段階での防除が基本であり、手引きでは有機リン系殺虫成分が例示されている。",
+      "say": "虫が人に近づくのを防ぐ対策と、害虫が増える場所を管理する対策を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 忌避剤は吸血などを防ぐためのもので、虫さされ後の痒みや腫れの治療には使わない。\nｂ ダイアジノンは有機リン系成分で、アセチルコリンエステラーゼを不可逆的に阻害する。\nｃ イエダニの防除では、宿主であるネズミの対策を先に行うことが重要である。\nｄ ハエは幼虫の段階での防除が基本であり、手引きでは有機リン系殺虫成分が例示されている。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "衛生害虫への対策",
+      "rows": [
+        [
+          "虫よけ",
+          "刺される前に使う"
+        ],
+        [
+          "イエダニ",
+          "宿主となるネズミへの対策"
+        ],
+        [
+          "ハエ",
+          "幼虫が発生する場所を管理"
+        ]
+      ],
+      "caption": "衛生害虫への対策"
     }
   ]
 }

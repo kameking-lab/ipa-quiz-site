@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は5番。鎮咳去痰薬の配合を述べたエーと、気管支を広げるディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。咳を抑える成分のほか、気管支拡張成分や去痰成分などが組み合わされることがある。ビー。コデインは血液の胎盤関門を通過することが知られている。シー。コデインは胃腸の運動を抑えるため、便秘を起こすことがある。",
+      "say": "エーは咳を抑えたり、痰を出しやすくしたりする成分を組み合わせることです。ビーのコデインは成分の一部が胎盤を通ります。シーはコデインで胃腸の動きが活発になるとしますが、抑えるため便秘に注意します。ディーのメチルエフェドリンは交感神経に働き、空気の通り道の気管支を広げます。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "メチルエフェドリンは交感神経系を刺激して気管支を拡張する。",
+      "say": "咳や痰の薬にも、妊娠中の注意や胃腸への影響がある成分があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,32 +206,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 咳を抑える成分のほか、気管支拡張成分や去痰成分などが組み合わされることがある。\nｂ コデインは血液－胎盤関門を通過することが知られている。\nｃ コデインは胃腸の運動を抑えるため、便秘を起こすことがある。\nｄ メチルエフェドリンは交感神経系を刺激して気管支を拡張する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "鎮咳去痰薬の成分と働き",
+      "rows": [
+        [
+          "コデイン",
+          "胎盤を通過し得る。腸の動きを抑える"
+        ],
+        [
+          "メチルエフェドリン",
+          "気管支を広げる"
+        ],
+        [
+          "去痰成分",
+          "痰を出しやすくする"
+        ]
+      ],
+      "caption": "鎮咳去痰薬の成分と働き"
     }
   ]
 }

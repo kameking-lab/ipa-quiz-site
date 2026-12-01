@@ -157,7 +157,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。エーの漢方処方製剤と、シーの歯痛薬です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。漢方処方製剤でも、適正使用による副作用被害が所定の要件を満たせば対象となる。ビー。通常人体に直接使用しない殺菌消毒剤は制度の対象外である。シー。口腔内に直接用いる歯痛薬は、適正使用で一定の副作用被害が生じた場合に対象となる。",
+      "say": "エーの漢方とシーの歯痛薬は、適正に使ったのに一定の副作用被害が出た場合、救済の対象になります。ビーの人の体に直接使わない殺菌消毒剤や、ディーの一般用検査薬は対象外です。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "一般用検査薬は通常人体に直接使用しないため制度の対象外である。",
+      "say": "救済の対象かは、適正な使用と被害の程度に加え、医薬品の種類で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -205,16 +205,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -245,6 +245,24 @@
     {
       "claim": "ａ 漢方処方製剤でも、適正使用による副作用被害が所定の要件を満たせば対象となる。\nｂ 通常人体に直接使用しない殺菌消毒剤は制度の対象外である。\nｃ 口腔内に直接用いる歯痛薬は、適正使用で一定の副作用被害が生じた場合に対象となる。\nｄ 一般用検査薬は通常人体に直接使用しないため制度の対象外である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "副作用被害の救済対象",
+      "rows": [
+        [
+          "対象になり得る",
+          "漢方処方製剤・歯痛薬"
+        ],
+        [
+          "対象外",
+          "人体に直接使わない殺菌消毒剤・一般用検査薬"
+        ]
+      ],
+      "caption": "副作用被害の救済対象"
     }
   ]
 }

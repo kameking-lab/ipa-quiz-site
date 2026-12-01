@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは、正常化する、ビーは、通常用いられる量、シーは、意図しない、という記述です。",
+      "say": "正解は5番。正常化する、通常用いられる量、意図しないの順です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。身体機能については正常化を目的として使用する場合を指す。ビー。ダブリューエイチオーの定義では通常用いられる量で生じる有害かつ意図しない反応を指す。",
+      "say": "5番は、体の機能を通常の状態に戻す目的などで、一般に使う量を使った場合です。それでも、有害で意図していない反応が起こる場合があります。これが世界保健機関の定義する副作用です。",
       "transform_codes": [
         "label",
         "format"
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "薬の使用目的から外れた有害で意図しない反応を副作用とする。",
+      "say": "普通の量を使っても、意図しない有害な反応が出ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：増強させる　ｂ：用いられる最小量　ｃ：意図しない",
-      "error_span": "ａ：増強させる　ｂ：用いられる最小量　ｃ：意図しない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：増強させる　ｂ：通常用いられる量　ｃ：予測できる",
-      "error_span": "ａ：増強させる　ｂ：通常用いられる量　ｃ：予測できる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：正常化する　ｂ：用いられる最小量　ｃ：予測できる",
-      "error_span": "ａ：正常化する　ｂ：用いられる最小量　ｃ：予測できる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：正常化する　ｂ：通常用いられる量　ｃ：予測できる",
-      "error_span": "ａ：正常化する　ｂ：通常用いられる量　ｃ：予測できる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -243,6 +243,28 @@
     {
       "claim": "ａ 身体機能については正常化を目的として使用する場合を指す。\nｂ WHOの定義では通常用いられる量で生じる有害かつ意図しない反応を指す。\nｃ 薬の使用目的から外れた有害で意図しない反応を副作用とする。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "世界保健機関による副作用の定義",
+      "rows": [
+        [
+          "使用目的",
+          "予防・診断・治療・身体機能の正常化"
+        ],
+        [
+          "量",
+          "人に通常用いられる量"
+        ],
+        [
+          "反応",
+          "有害で意図しない"
+        ]
+      ],
+      "caption": "世界保健機関による副作用の定義"
     }
   ]
 }

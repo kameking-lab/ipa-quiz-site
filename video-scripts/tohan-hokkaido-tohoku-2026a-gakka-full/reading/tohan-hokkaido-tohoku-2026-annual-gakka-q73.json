@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は2番。アナフィラキシーを遅延型とした、エーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。アナフィラキシーは即時型のアレルギー反応で、急速に悪化することがある。ビー。どちらも使用開始後の2週間以内に発症することが多いが、より遅く現れる例もある。シー。偽アルドステロン症ではナトリウムと水が貯留し、カリウムが失われる。",
+      "say": "エーのアナフィラキシーは、急に起きる全身のアレルギー反応です。ビーの重い皮膚や粘膜の副作用は、服用開始から2週間以内に出ることが多いものの、遅い場合もあります。シーの偽アルドステロン症では、塩分と水がたまり、カリウムが減ります。ディーのステロイド性の抗炎症薬では、感染に対する体の抵抗力が弱くなることがあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ステロイド性抗炎症薬は感染への抵抗力を弱めることがあり、高熱などが現れる場合がある。",
+      "say": "副作用には急に起きるものと、使用を始めて時間がたってから気付くものがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,8 +208,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -224,24 +224,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -282,6 +282,28 @@
     {
       "claim": "ａ アナフィラキシーは即時型のアレルギー反応で、急速に悪化することがある。\nｂ どちらも使用開始後の2週間以内に発症することが多いが、より遅く現れる例もある。\nｃ 偽アルドステロン症ではナトリウムと水が貯留し、カリウムが失われる。\nｄ ステロイド性抗炎症薬は感染への抵抗力を弱めることがあり、高熱などが現れる場合がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "全身に出る副作用",
+      "rows": [
+        [
+          "アナフィラキシー",
+          "急に起こるアレルギー反応"
+        ],
+        [
+          "皮膚や粘膜の重い異常",
+          "使用開始後2週間以内が多い"
+        ],
+        [
+          "偽アルドステロン症",
+          "塩分と水がたまり、カリウムが減る"
+        ]
+      ],
+      "caption": "全身に出る副作用"
     }
   ]
 }

@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ディーです。",
+      "say": "正解は2番。検査だけでは妊娠を断定できないエーと、検出感度を述べたディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。妊娠検査薬は尿中エイチシージーを検出するもので、結果だけでは妊娠の診断はできない。ビー。採尿後はすみやかに検査し、検体を長時間放置しない。シー。エイチシージーの検出には一般に濃縮された早朝の尿が適している。",
+      "say": "エーの妊娠検査薬は尿に出るエイチシージーというホルモンを調べます。妊娠の診断は医療機関で行います。ビーは採尿後に長時間置く方法ですが、採尿したらすぐに調べます。シーの夕方の尿より、一般に濃い早朝尿が検出に向きます。ディーの感度は、妊娠成立から4週目前後の濃度に当たります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "一般的な製品は妊娠成立後4週目前後の尿中エイチシージー濃度を検出感度としている。",
+      "say": "使用できる時期と検査の手順は製品の説明に従い、結果は診断を受ける目安にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -209,16 +209,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ",
-      "error_span": "ｃ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -254,6 +254,28 @@
     {
       "claim": "ａ 妊娠検査薬は尿中hCGを検出するもので、結果だけでは妊娠の診断はできない。\nｂ 採尿後はすみやかに検査し、検体を長時間放置しない。\nｃ hCGの検出には一般に濃縮された早朝の尿が適している。\nｄ 一般的な製品は妊娠成立後4週目前後の尿中hCG濃度を検出感度としている。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "妊娠検査薬で確認すること",
+      "rows": [
+        [
+          "検出するもの",
+          "尿中のhCG"
+        ],
+        [
+          "採尿後",
+          "速やかに検査する"
+        ],
+        [
+          "結果",
+          "妊娠の確定診断ではない"
+        ]
+      ],
+      "caption": "妊娠検査薬で確認すること"
     }
   ]
 }

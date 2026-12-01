@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、シーです。",
+      "say": "正解は3番。用量と反応の関係を述べたビーと、毒性の指標のシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。少量でも長期投与で慢性毒性を生じることがある。ビー。効果とリスクは投与量と作用の強さの関係から評価する。シー。エルディー50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。",
+      "say": "エーは少なければ長く使っても毒性がないとします。少量でも、使う期間が長くなると害が出る場合があります。ビーは量に応じて働きが変わる関係で、効果や危険性を調べる考え方です。シーのエルディー50は急性毒性を比べる指標です。ディーの無作用量は、調べた限りで薬の働きが現れない量です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "無作用量は薬物の効果が検出されない量をいう。",
+      "say": "安全性の評価では、量と作用の強さに加え、使用が続く期間にも注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,16 +193,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -217,8 +217,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -259,6 +259,28 @@
     {
       "claim": "ａ 少量でも長期投与で慢性毒性を生じることがある。\nｂ 効果とリスクは投与量と作用の強さの関係から評価する。\nｃ LD50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。\nｄ 無作用量は薬物の効果が検出されない量をいう。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "用量と医薬品の反応",
+      "rows": [
+        [
+          "用量・反応関係",
+          "量と作用の強さを比較"
+        ],
+        [
+          "無作用量",
+          "調べた限りで効果などが現れない量"
+        ],
+        [
+          "急性毒性",
+          "LD50は評価指標の1つ"
+        ]
+      ],
+      "caption": "用量と医薬品の反応"
     }
   ]
 }

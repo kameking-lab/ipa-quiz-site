@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ゴオウは、末梢血管を収縮させて血圧を上昇させる作用があるとされるです。",
+      "say": "正解は4番。ゴオウが血管を細くし、血圧を上げるとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ゴオウは末梢血管を拡張し、血圧を下げる方向に作用するとされる。1番センソによる口や舌のしびれを避けるため、かまずに飲む。2番一般用強心薬では、センソの1日用量は5ミリグラム以下とされている。",
+      "say": "4番のゴオウは牛の胆のうの結石をもとにした生薬です。手足などの血管を広げ、血圧を下げる方向に働くとされます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -127,10 +127,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番のセンソが入った錠剤などは、かむと舌がしびれるおそれがあるので、かまずに服用します。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、一般用医薬品に入るセンソの量には上限が設けられていることを述べています。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番のジャコウは、意識をはっきりさせる作用があるとされます。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番ジャコウには意識をはっきりさせる作用が期待される。",
+      "say": "血管が広がるのか、縮むのかを押さえると、血圧にどう作用するかを判断できます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,32 +173,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "センソが配合された丸薬、錠剤等の内服固形製剤は、口中で噛み砕くと舌等が麻痺することがあるため、噛まずに服用することとされている",
-      "error_span": "センソが配合された丸薬、錠剤等の内服固形製剤は、口中で噛み砕くと舌等が麻痺することがあるため、噛まずに服用することとされている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "センソが配合された丸薬、錠剤等の内服固形製剤は、口中で噛み砕くと舌等が麻痺することがあるため、噛まずに服用することとされている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "一般用医薬品では、センソの1日用量は５ｍｇ以下となるよう定められている",
-      "error_span": "一般用医薬品では、センソの1日用量は５ｍｇ以下となるよう定められている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "一般用医薬品では、センソの1日用量は５ｍｇ以下となるよう定められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ジャコウは、意識をはっきりさせる作用があるとされる",
-      "error_span": "ジャコウは、意識をはっきりさせる作用があるとされる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "ジャコウは、意識をはっきりさせる作用があるとされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ゴオウは、末梢血管を収縮させて血圧を上昇させる作用があるとされる",
-      "error_span": null,
+      "judgement_span": "末梢血管を収縮させて血圧を上昇",
+      "error_span": "末梢血管を収縮させて血圧を上昇",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }

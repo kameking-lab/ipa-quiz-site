@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は1番。卵のアレルギーを理由に使用を避けるとしたエーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。タンニン酸アルブミンの原料に乳由来のカゼインが使われるため、牛乳アレルギーでは避ける。ビー。ロペラミドは便秘を起こし得るため、便秘を避ける必要のある肛門疾患では使用を避ける。シー。タンニン酸ベルベリンの抗菌作用は細菌感染による下痢を鎮める目的で用いられる。",
+      "say": "エーのタンニン酸アルブミンには牛乳由来のタンパク質が使われます。牛乳にアレルギーがある場合に避けます。ビーのロペラミドは腸を動きにくくするので、便秘を避けるべき病気があるときは使いません。シーのタンニン酸ベルベリンは細菌を抑える働きを期待します。ディーの木クレオソートは、腸の動きが過剰なときにその動きを抑えます。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "木クレオソートは過剰な腸管の蠕動を正常化する作用を示す。",
+      "say": "下痢止めは、アレルギーの原因となる原料や、腸の動きを抑える成分に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,32 +214,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,32 @@
     {
       "claim": "ａ タンニン酸アルブミンの原料に乳由来のカゼインが使われるため、牛乳アレルギーでは避ける。\nｂ ロペラミドは便秘を起こし得るため、便秘を避ける必要のある肛門疾患では使用を避ける。\nｃ タンニン酸ベルベリンの抗菌作用は細菌感染による下痢を鎮める目的で用いられる。\nｄ 木クレオソートは過剰な腸管の蠕動を正常化する作用を示す。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "下痢止めの成分と注意",
+      "rows": [
+        [
+          "タンニン酸アルブミン",
+          "牛乳由来成分に注意"
+        ],
+        [
+          "ロペラミド",
+          "腸の動きを抑える"
+        ],
+        [
+          "タンニン酸ベルベリン",
+          "細菌を抑える作用"
+        ],
+        [
+          "木クレオソート",
+          "腸の動きが過剰なときに抑える"
+        ]
+      ],
+      "caption": "下痢止めの成分と注意"
     }
   ]
 }

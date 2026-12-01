@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。人工涙液のエーと、目に保持できる量を述べたシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。人工涙液は涙液成分を補い、目の乾きやコンタクトレンズ装着時の不快感などを和らげる。ビー。緑内障は一般用点眼薬の適応外であり、医療機関で診療を受ける。シー。点眼薬1滴は結膜嚢の容積より大きく、滴数を増やしても効果は増えない。",
+      "say": "エーの人工涙液は、涙の成分を補って乾きなどを和らげます。ビーの緑内障は一般用点眼薬の対象外です。シーでは1滴がおよそ50マイクロリットルですが、まぶたの内側にとどめられる量は約30です。何滴も入れてもあふれます。ディーのように何度もまばたきせず、点眼後は静かに目を閉じます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "点眼後はまばたきを繰り返すより、しばらくまぶたを閉じる。",
+      "say": "目の中にとどめられる量より1滴のほうが多いので、滴数を増やしても効き目が増すわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -209,16 +209,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -259,6 +259,28 @@
     {
       "claim": "ａ 人工涙液は涙液成分を補い、目の乾きやコンタクトレンズ装着時の不快感などを和らげる。\nｂ 緑内障は一般用点眼薬の適応外であり、医療機関で診療を受ける。\nｃ 点眼薬1滴は結膜嚢の容積より大きく、滴数を増やしても効果は増えない。\nｄ 点眼後はまばたきを繰り返すより、しばらくまぶたを閉じる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "点眼薬が目にとどまる量",
+      "rows": [
+        [
+          "点眼薬1滴",
+          "約50 μL"
+        ],
+        [
+          "結膜嚢の容積",
+          "約30 μL"
+        ],
+        [
+          "点眼した後",
+          "静かに目を閉じる"
+        ]
+      ],
+      "caption": "点眼薬が目にとどまる量"
     }
   ]
 }

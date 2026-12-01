@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは、心悸亢進、ビーは、血圧上昇、シーは、糖代謝促進です。",
+      "say": "正解は5番。心悸亢進、血圧上昇、糖代謝促進の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。メチルエフェドリンの交感神経刺激作用により動悸が起きることがある。ビー。血管への作用によって血圧が上昇するおそれがある。",
+      "say": "5番のメチルエフェドリンは交感神経を刺激します。心悸亢進とは、動悸がすることです。血圧が上がり、糖の代謝も促す方向に働きます。高齢者ではこうした影響を考え、服用前に相談します。",
       "transform_codes": [
         "label",
         "format"
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "交感神経刺激作用により糖代謝が促進されることがある。",
+      "say": "高齢者では、心臓や血圧、糖の代謝に関わる成分の影響を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：徐脈　ｂ：血圧上昇　ｃ：糖代謝促進",
-      "error_span": "ａ：徐脈　ｂ：血圧上昇　ｃ：糖代謝促進",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：徐脈　ｂ：血圧低下　ｃ：糖代謝抑制",
-      "error_span": "ａ：徐脈　ｂ：血圧低下　ｃ：糖代謝抑制",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：心悸亢進　ｂ：血圧上昇　ｃ：糖代謝抑制",
-      "error_span": "ａ：心悸亢進　ｂ：血圧上昇　ｃ：糖代謝抑制",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：心悸亢進　ｂ：血圧低下　ｃ：糖代謝抑制",
-      "error_span": "ａ：心悸亢進　ｂ：血圧低下　ｃ：糖代謝抑制",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -238,6 +238,28 @@
     {
       "claim": "ａ メチルエフェドリンの交感神経刺激作用により動悸が起きることがある。\nｂ 血管への作用によって血圧が上昇するおそれがある。\nｃ 交感神経刺激作用により糖代謝が促進されることがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "メチルエフェドリンの注意",
+      "rows": [
+        [
+          "心臓",
+          "心悸亢進・動悸"
+        ],
+        [
+          "血管",
+          "血圧上昇のおそれ"
+        ],
+        [
+          "糖",
+          "糖代謝の促進"
+        ]
+      ],
+      "caption": "メチルエフェドリンの注意"
     }
   ]
 }

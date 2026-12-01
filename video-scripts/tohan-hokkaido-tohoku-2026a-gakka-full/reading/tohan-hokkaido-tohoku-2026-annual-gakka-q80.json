@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は2番。接触皮膚炎は周囲との境がはっきりしないとした、エーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。接触皮膚炎では、通常は接触した部位に症状が出て周囲との境界が明瞭になる。ビー。光線過敏症の症状は適用部位を超えて広がり、重篤になることがある。シー。薬疹に発熱や目・口の粘膜症状を伴う場合は、重篤化のおそれがある。",
+      "say": "エーは接触皮膚炎の症状がはっきりしない境目で広がるとします。一般に薬が触れた部分に出て、周囲との境が分かりやすいのが特徴です。ビーの光線過敏症は光で皮膚に異常が出て、薬を塗った所を越えて広がる場合があります。シーの発熱や目、口の粘膜の異常は、重い薬疹の兆しです。ディーのとおり、感染した患部に外用薬を使うことで、悪化する場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "感染している患部への外用薬の使用で白癬などが生じたり、刺激感が続いたりする場合がある。",
+      "say": "広がる皮膚症状や発熱、目や口の異常があれば、副作用が重くなる可能性を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 接触皮膚炎では、通常は接触した部位に症状が出て周囲との境界が明瞭になる。\nｂ 光線過敏症の症状は適用部位を超えて広がり、重篤になることがある。\nｃ 薬疹に発熱や目・口の粘膜症状を伴う場合は、重篤化のおそれがある。\nｄ 感染している患部への外用薬の使用で白癬などが生じたり、刺激感が続いたりする場合がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬で皮膚に出る反応",
+      "rows": [
+        [
+          "接触皮膚炎",
+          "主に触れた部分に出て境目が明確"
+        ],
+        [
+          "光線過敏症",
+          "光に反応し広がる場合がある"
+        ],
+        [
+          "重い薬疹の兆し",
+          "発熱や目・口の粘膜の異常"
+        ]
+      ],
+      "caption": "薬で皮膚に出る反応"
     }
   ]
 }

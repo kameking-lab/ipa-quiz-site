@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは誤り、ビーは誤り、シーは正しい、ディーは誤りです。",
+      "say": "正解は4番。ベンゼトニウム塩化物を殺菌消毒成分として挙げたシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。一般用点鼻薬は急性・アレルギー性鼻炎等を対象とし、蓄膿症等の慢性症状には受診を勧める。ビー。ケトチフェンは抗ヒスタミン成分で、局所麻酔成分の例はリドカインである。シー。ベンゼトニウム塩化物は鼻粘膜の二次感染防止のため配合される殺菌消毒成分である。",
+      "say": "エーの一般用点鼻薬は急性やアレルギー性の鼻炎などを対象とします。慢性的な症状は受診を考えます。ビーのケトチフェンは抗ヒスタミン成分です。感覚を鈍くする局所麻酔成分ではありません。シーのベンゼトニウムは細菌による二次感染を防ぐために配合されます。ディーの治療中は、クロモグリク酸の併用で治療の効果が高まるとは限らず、使用前に相談します。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "減感作療法中にクロモグリク酸ナトリウムを使うと、治療の妨げになる場合があるため事前に相談する。",
+      "say": "点鼻薬では成分が何に働くかに加え、症状の期間と治療中の薬を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,24 +206,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -238,8 +238,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 一般用点鼻薬は急性・アレルギー性鼻炎等を対象とし、蓄膿症等の慢性症状には受診を勧める。\nｂ ケトチフェンは抗ヒスタミン成分で、局所麻酔成分の例はリドカインである。\nｃ ベンゼトニウム塩化物は鼻粘膜の二次感染防止のため配合される殺菌消毒成分である。\nｄ 減感作療法中にクロモグリク酸ナトリウムを使うと、治療の妨げになる場合があるため事前に相談する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "点鼻薬の成分の区別",
+      "rows": [
+        [
+          "ケトチフェン",
+          "抗ヒスタミン成分"
+        ],
+        [
+          "ベンゼトニウム塩化物",
+          "殺菌消毒成分"
+        ],
+        [
+          "クロモグリク酸ナトリウム",
+          "減感作療法中は事前に相談"
+        ]
+      ],
+      "caption": "点鼻薬の成分の区別"
     }
   ]
 }

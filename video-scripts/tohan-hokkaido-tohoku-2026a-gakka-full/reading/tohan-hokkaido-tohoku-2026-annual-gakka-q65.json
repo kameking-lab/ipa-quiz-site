@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は3番。まぶたの裏が赤くなる理由を強膜の充血とした、ビーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。結膜は薄く透明で、その中を通る血管を外から確認しやすい。ビー。まぶたの裏が赤くなるのは眼瞼結膜の充血による。シー。涙器は涙液を作る涙腺と、鼻腔に涙液を導く涙道からなる。",
+      "say": "エーの結膜は薄く透明なので、中の血管が見えます。ビーのまぶたの裏で赤くなるのはその面を覆う結膜です。強膜は眼球の白い部分を作る膜です。シーでは涙腺が涙を作り、涙道が鼻の方へ運びます。ディーの眼筋は、同じ場所を見続けても疲れる場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "眼球を同じ位置に保持し続けると、眼筋が疲労する。",
+      "say": "結膜はまぶたの裏や白目の表面を覆い、涙は涙道を通って鼻へ流れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,16 +230,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 結膜は薄く透明で、その中を通る血管を外から確認しやすい。\nｂ まぶたの裏が赤くなるのは眼瞼結膜の充血による。\nｃ 涙器は涙液を作る涙腺と、鼻腔に涙液を導く涙道からなる。\nｄ 眼球を同じ位置に保持し続けると、眼筋が疲労する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "目を覆う膜と涙の流れ",
+      "rows": [
+        [
+          "結膜",
+          "薄い膜。まぶたの裏と白目の前面を覆う"
+        ],
+        [
+          "強膜",
+          "眼球の白い部分を作る"
+        ],
+        [
+          "涙腺と涙道",
+          "涙を作り鼻の方へ流す"
+        ]
+      ],
+      "caption": "目を覆う膜と涙の流れ"
     }
   ]
 }
