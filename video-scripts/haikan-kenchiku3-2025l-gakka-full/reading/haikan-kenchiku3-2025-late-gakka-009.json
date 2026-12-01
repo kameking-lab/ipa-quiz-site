@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。図面上の50ミリメートルは、実物で1,000ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -95,7 +95,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "20分の1の縮尺では、図面上の長さを20倍すると実物の長さになります。50ミリメートルの20倍は1000ミリメートルです。",
+      "say": "「縮尺は20分の1、図面上の長さは50ミリメートル」という条件でした。図面では、実物の長さを20で割って描きます。図から実物に戻すときは反対に、20を掛けます。50ミリメートルかける20で、1,000ミリメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "縮尺は図面と実物の長さの比です。",
+      "say": "縮尺が20分の1なら、図面の寸法を20倍して実物の長さを求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "縮尺1/20で表されている図面中の長さ50mmは、実物では1000mmである。",
+      "judgement_span": "縮尺1/20で表されている図面中の長さ50mmは、実物では1000mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -124,7 +124,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "縮尺1/20で表されている図面中の長さ50mmは、実物では1000mmである。",
+      "judgement_span": "縮尺1/20で表されている図面中の長さ50mmは、実物では1000mm",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -155,6 +155,32 @@
       "literal": "＝",
       "meaning": "記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "図面の長さから実物の長さへ",
+      "rows": [
+        [
+          "縮尺",
+          "1/20"
+        ],
+        [
+          "実物への倍率",
+          "20倍"
+        ],
+        [
+          "実物の長さ",
+          "50 mm × 20 ＝ 1,000 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "縮尺 1/20",
+        "図面上 50 mm"
+      ],
+      "progressive": true
     }
   ]
 }

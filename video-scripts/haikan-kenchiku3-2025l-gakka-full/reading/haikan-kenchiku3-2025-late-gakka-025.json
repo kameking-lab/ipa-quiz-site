@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。水に沈めて使う水中ポンプにフート弁は必須ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "水中ポンプにフート弁が必須という記述は誤りです。",
+      "say": "「水中ポンプにフート弁が必要」とありました。フート弁は、吸込管の先から水が逆に流れ落ちるのを止める弁です。水面より上のポンプでは、吸込管に水を残すために使います。水中ポンプの吸込口は水の中にあり、水に直接触れています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フート弁は一般に吸込管の下端で水を保持するためのもので、水中で運転するポンプと区別します。",
+      "say": "フート弁は、水上にあるポンプの吸込管に水を保持する役目があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -114,16 +114,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "水中ポンプには、フート弁が必要である。",
-      "error_span": "水中ポンプには、フート弁が必要である。",
+      "judgement_span": "フート弁が必要",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "水中ポンプには、フート弁が必要である。",
-      "error_span": null,
+      "judgement_span": "フート弁が必要",
+      "error_span": "フート弁が必要",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -138,6 +138,23 @@
       "literal": "×",
       "meaning": "真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "ポンプの吸込口",
+      "rows": [
+        [
+          "水面より上のポンプ",
+          "吸込管に水を保つためフート弁を使用することがある"
+        ],
+        [
+          "水中ポンプ",
+          "水中から直接吸い込む"
+        ]
+      ]
     }
   ]
 }
