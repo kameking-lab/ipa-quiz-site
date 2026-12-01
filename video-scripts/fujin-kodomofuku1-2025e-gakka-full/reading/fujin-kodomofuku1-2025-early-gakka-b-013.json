@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ケージドレスです。",
+      "say": "正解はニ。細身の服に透ける布を重ねる構成はケージドレスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ケージドレスは細身の内側のワンピースに透ける布を重ねた構成です。設問の形に一致します。",
+      "say": "ニのケージドレスは、細身の内側の服に、透ける布を重ねた形です。外側の布を通して、内側の形が見えるのが手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ブライダルガウンは婚礼衣装の名称で、設問の重ね構造を特定しません。",
+      "say": "イのブライダルガウンは、結婚式の花嫁衣装を表す名前です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ウェディングガウンも婚礼衣装の用途を表す名称です。",
+      "say": "ロのウェディングガウンも、結婚式で着るドレスの呼び名です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ローブドマリエは花嫁衣装を指し、設問の重ね構造を表す名称ではありません。",
+      "say": "ハのローブドマリエは、花嫁衣装を指す言葉です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "重ね仕立てでは、内側のシルエットと外側の布の透け方に注目します。",
+      "say": "ドレスの名前は、何のために着るかを示す場合と、布の重ね方を示す場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブライダルガウン",
       "error_span": "ブライダルガウン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウェディングガウン",
       "error_span": "ウェディングガウン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "ローブドマリエ",
       "error_span": "ローブドマリエ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -209,6 +209,23 @@
       "literal": "B群 13",
       "meaning": "公式問題用紙の群と問番号",
       "reading": "ビー群13番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "ドレスの名前が表すこと",
+      "rows": [
+        [
+          "ケージドレス",
+          "細身の服に透ける布を重ねる構造"
+        ],
+        [
+          "ブライダルガウンなど",
+          "婚礼で着る用途"
+        ]
+      ]
     }
   ]
 }
