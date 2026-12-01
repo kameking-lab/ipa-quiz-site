@@ -1,0 +1,211 @@
+{
+  "question_id": "jidosha-2026-first-body-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_bo.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 自動車車体 No.18"
+  },
+  "original": {
+    "prompt": "防錆、防水作業に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "浸透しやすく乾かないのが特長の車体防錆剤は、内部防錆剤とも呼ぶ。"
+      },
+      {
+        "label_official": "2",
+        "text": "各接合部品の継ぎ合わせ部の周囲は防水や防湿のため、すき間がないようにスプレ式防食剤（車体防食剤）を塗布する。"
+      },
+      {
+        "label_official": "3",
+        "text": "溶接組み付けをする新部品の取り替え作業の場合、その接合部は塗膜や汚れを完全に除去し、平滑仕上げを行った後に必ずスポット・シーラを塗布してから溶接する。"
+      },
+      {
+        "label_official": "4",
+        "text": "発泡充てん剤は、すき間を無くすことにより、水分の浸入を防いで錆を防ぐだけではなく、しゃ音対策や強度を維持する役目も果たしている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "防錆、防水作業に関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。防錆と防水。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防錆、防水作業に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。浸透しやすく乾かないのが特長の車体防錆剤は、内部防錆剤とも呼ぶ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。各接合部品の継ぎ合わせ部の周囲は防水や防湿のため、すき間がないようにスプレ式防食剤、車体防食剤、を塗布する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。溶接組み付けをする新部品の取り替え作業の場合、その接合部は塗膜や汚れを完全に除去し、平滑仕上げを行った後に必ずスポットシーラを塗布してから溶接する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。発泡充てん剤は、すき間を無くすことにより、水分の浸入を防いで錆を防ぐだけではなく、しゃ音対策や強度を維持する役目も果たしている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "防錆、防水作業に関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。各接合部品の継ぎ合わせ部の周囲は防水や防湿のため、すき間がないようにスプレ式防食剤、車体防食剤、を塗布する、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "継ぎ合わせ部の防水防湿はシーラで隙間をふさぐ作業で、浸透型のスプレ防食剤を隙間封止の材料とするのは誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、内部防錆剤は浸透残留して閉断面を保護する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、溶接する接合面を指定手順で下処理し、スポット溶接に対応するシーラを使用して腐食を防ぐ。実際の材料塗布箇所は車種修理書と製品手順に従う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、指定位置の発泡充てん材は水分侵入の抑制、遮音に用いられ、指定された構造では強度維持にも寄与する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防錆と防水の記述で、誤りに当たるのは2番です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "浸透しやすく乾かないのが特長の車体防錆剤は、内部防錆剤とも呼ぶ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "各接合部品の継ぎ合わせ部の周囲は防水や防湿のため、すき間がないようにスプレ式防食剤（車体防食剤）を塗布する。",
+      "error_span": "各接合部品の継ぎ合わせ部の周囲は防水や防湿のため、すき間がないようにスプレ式防食剤（車体防食剤）を塗布する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "溶接組み付けをする新部品の取り替え作業の場合、その接合部は塗膜や汚れを完全に除去し、平滑仕上げを行った後に必ずスポット・シーラを塗布してから溶接する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "発泡充てん剤は、すき間を無くすことにより、水分の浸入を防いで錆を防ぐだけではなく、しゃ音対策や強度を維持する役目も果たしている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ]
+}

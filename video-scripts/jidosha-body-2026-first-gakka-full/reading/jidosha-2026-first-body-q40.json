@@ -1,0 +1,234 @@
+{
+  "question_id": "jidosha-2026-first-body-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_bo.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 自動車車体 No.40"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、最高速度100km/h、車幅1.69mの四輪の小型自動車に備える灯火の基準に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "方向指示器は、方向の指示を表示する方向100mの位置から、昼間において点灯を確認できるものであること。"
+      },
+      {
+        "label_official": "2",
+        "text": "車幅灯は、夜間にその前方300mの距離から点灯を確認できるものであること。"
+      },
+      {
+        "label_official": "3",
+        "text": "制動灯は、夜間にその後方300mの距離から点灯を確認できるものであること。"
+      },
+      {
+        "label_official": "4",
+        "text": "前部霧灯は、同時に3個以上点灯しないように取り付けられていること。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準と道路運送車両の保安基準の細目を定める告示に照らし、灯火で不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。小型四輪自動車の灯火。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、最高速度100キロメートル毎時、車幅1.69メートルの四輪の小型自動車に備える灯火の基準に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。方向指示器は、方向の指示を表示する方向100メートルの位置から、昼間において点灯を確認できるものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。車幅灯は、夜間にその前方300メートルの距離から点灯を確認できるものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。制動灯は、夜間にその後方300メートルの距離から点灯を確認できるものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。前部霧灯は、同時に3個以上点灯しないように取り付けられていること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準と道路運送車両の保安基準の細目を定める告示に照らし、灯火で不適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。制動灯は、夜間にその後方300メートルの距離から点灯を確認できるものであることです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "制動灯の視認距離を夜間後方300メートルとする記述は基準に合わないです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、昼間100メートルから方向指示の点灯確認が求められる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、車幅灯の夜間前方視認性の条件を示す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、前部霧灯の同時点灯数は2個まで。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小型四輪自動車の灯火の記述で、誤りに当たるのは3番です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "方向指示器は、方向の指示を表示する方向100mの位置から、昼間において点灯を確認できるものであること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "車幅灯は、夜間にその前方300mの距離から点灯を確認できるものであること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "制動灯は、夜間にその後方300mの距離から点灯を確認できるものであること。",
+      "error_span": "制動灯は、夜間にその後方300mの距離から点灯を確認できるものであること。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "前部霧灯は、同時に3個以上点灯しないように取り付けられていること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "制動灯の視認距離を夜間後方300メートルとする記述は基準に合わないです。",
+      "source": "https://laws.e-gov.go.jp/law/326M50000800067"
+    }
+  ]
+}
