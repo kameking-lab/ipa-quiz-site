@@ -31,7 +31,7 @@
     "answer_official_label": "ハ"
   },
   "ask": {
-    "text": "図のようにについて、条件に合うものを1つ選んでください。",
+    "text": "2つの点電荷に働く力の大きさは、何に比例しますか。",
     "direction": "other",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "q1.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問1。図のように。",
+      "say": "問1。点電荷どうしに働く力。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "q1.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のようにについて、条件に合うものを1つ選んでください。",
+      "say": "2つの点電荷に働く力の大きさは、何に比例しますか。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "q1.reason2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エフイコールキューかけるキュー割る、4パイイプシロン0アールの2乗、なので、キューの2乗に比例しアールの2乗に反比例する。",
+      "say": "点電荷は、電気を帯びた物を点として考えたものです。クーロンの法則では、力の大きさは電荷の大きさの積に比例します。距離が2倍になると力は4分の1です。電荷の大きさはどちらもキュー、距離はアールなので、キューの2乗をアールの2乗で割った値に比例します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "q1.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問は大きさキューの電荷が2つなので、力の大きさはキューかけるキュー割るアールの2乗イコールキューの2乗割るアールの2乗に比例する。",
+      "say": "符号が反対なので引き合います。力の大きさは、電荷の大きさの積を距離の2乗で割った値に比例します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -385,33 +385,30 @@
     {
       "after_segment": [
         "q1.reason2",
-        "q1.reason4",
-        "q1.reason6",
-        "q1.reason8"
+        "q1.summary1"
       ],
-      "kind": "compare",
-      "title": "図のように",
+      "kind": "steps",
+      "title": "点電荷どうしに働く力",
+      "pinned_numbers": [
+        "電荷 +Q・−Q [C]",
+        "距離 r [m]"
+      ],
       "rows": [
         [
-          "ハ",
-          "F=Q×Q/(4πε0r²)なので、Q²に比例しr²に反比例する"
+          "電荷の大きさの積",
+          "Q × Q = Q²"
         ],
         [
-          "イ",
-          "距離の2乗に反比例する点は合っているが、電荷は2つともQなので積Q×Q=Q²に比例する"
+          "距離の影響",
+          "距離の2乗 r² で割る"
         ],
         [
-          "ロ",
-          "電荷の積Q²ではなくQの1乗とし、距離も2乗ではなく1乗としている"
-        ],
-        [
-          "ニ",
-          "電荷は2つなので積はQ²でありQ³にはならない"
+          "力の大きさ",
+          "Q²/r² に比例"
         ]
       ],
-      "progressive": true,
-      "caption": "条件と判断の根拠"
+      "progressive": true
     }
   ],
-  "display_title": "問1。図のように。"
+  "display_title": "問1。点電荷どうしに働く力。"
 }
