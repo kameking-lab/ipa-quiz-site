@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。キークロークです。",
+      "say": "正解はイ。複数のサイトのログインをまとめる、キークロークです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "一度のログインで複数のサイトを利用する仕組みは、シングルサインオンです。キークロークは認証情報を集中管理し、この機能を提供できます。",
+      "say": "イはキークロークでした。シングルサインオンは、一度の本人確認で複数のサービスを使う仕組みです。キークロークに本人確認をまとめると、各サイトがそれぞれ別にログインを求める必要を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "バインドは、ドメイン名を扱うディーエヌエスサーバのソフトウェアです。",
+      "say": "アはバインドでした。ディーエヌエスという、サイトの名前から通信先を見つける仕組みを提供します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ログスタッシュは、ログなどのデータを収集し、加工して送り出すためのソフトウェアです。",
+      "say": "ウはログスタッシュでした。動作の記録などを集め、形を整えて次の場所へ送るソフトウェアです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "オープンエスエスエルは、暗号化通信などの機能を提供するライブラリやツールで、複数サイトのログイン管理そのものとは用途が異なります。",
+      "say": "エはオープンエスエスエルでした。通信に必要な暗号化などの機能を提供します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一度の認証で複数のサービスを使う要件には、シングルサインオンを対応させます。",
+      "say": "複数のサイトで使う本人確認を一か所にまとめられるソフトウェアが、キークロークです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,6 +286,37 @@
     {
       "claim": "シングルサインオンの提供",
       "source": "https://www.keycloak.org/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "4つのOSSが担う機能",
+      "rows": [
+        [
+          "Keycloak",
+          "本人確認をまとめ、シングルサインオンを提供"
+        ],
+        [
+          "BIND",
+          "DNSによる名前解決"
+        ],
+        [
+          "Logstash",
+          "ログなどを収集・加工"
+        ],
+        [
+          "OpenSSL",
+          "暗号化などの機能を提供"
+        ]
+      ],
+      "caption": "設問は複数のサイトの認証をまとめる"
     }
   ]
 }

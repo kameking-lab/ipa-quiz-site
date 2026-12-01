@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ニモニックコードです。",
+      "say": "正解はウ。番号や文字から対象を連想しやすい、ニモニックコードです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ニモニックコードは、名称や特徴を連想しやすい文字などを使うコードです。例えば色を名称に結び付く文字で表すように、コードを見て対象を思い出しやすくします。",
+      "say": "ウは、ニモニックコードでした。例えば赤をレッドの頭文字のアールで表すと、文字から色を思い出せます。名前や特徴に結び付く文字を使って、内容を見分けやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シーケンスコードは、順に連番を割り当てます。",
+      "say": "アはシーケンスコードでした。登録する順に番号を増やします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "デシマルコードは、十進法で分類を階層化して表します。",
+      "say": "イはデシマルコードでした。十進数を使って、大きい分類から細かい分類へ段階的に示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ブロックコードは、分類ごとに一定の番号の範囲を割り当てます。",
+      "say": "エはブロックコードでした。分類ごとに、使う番号の範囲を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対象を連想できるように付けるのが、ニモニックコードです。",
+      "say": "コードを見て、名前や特徴を思い出しやすくする方式がニモニックコードです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "シーケンスコード",
       "error_span": "シーケンスコード",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -240,6 +240,37 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "コードの値に表れるもの",
+      "rows": [
+        [
+          "ニモニック",
+          "名前や特徴を連想できる文字"
+        ],
+        [
+          "シーケンス",
+          "登録の順などで連番"
+        ],
+        [
+          "デシマル",
+          "十進数で段階的に分類"
+        ],
+        [
+          "ブロック",
+          "分類に番号の範囲を割当て"
+        ]
+      ],
+      "caption": "名称や特徴から決めるのがニモニック"
     }
   ]
 }

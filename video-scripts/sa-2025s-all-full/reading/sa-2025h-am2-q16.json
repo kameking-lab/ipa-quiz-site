@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。送信元を偽装したディーエヌエス問合せによって、大量の応答を攻撃対象に送る攻撃です。",
+      "say": "正解はウ。名前を調べるディーエヌエスの応答が、被害を受ける側に集中する攻撃です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オープンリゾルバは、外部の任意の相手からの名前解決要求にも応答するディーエヌエスサーバです。送信元を攻撃対象のアドレスに偽装して問合せを送ると、応答が攻撃対象に集中します。",
+      "say": "ウは、ディーエヌエスへの問合せの応答が、ある相手に大量に集中する、でした。リゾルバは、サイト名に対応する通信先を調べる仕組みです。外部の誰からの問合せにも答えてしまう設定を、オープンリゾルバと呼びます。管理では、再帰的に名前を調べる機能を、許可された利用者に限ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、アイシーエムピーの応答を集中させる攻撃で、ディーエヌエスのオープンリゾルバは使いません。",
+      "say": "アは、通信の状態の確認に使うアイシーエムピーの応答が集まる場合でした。ここで注目するサービスは、名前を調べるディーエヌエスです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは端末内の名前とアドレスの対応を書き換える手口です。ディーエヌエスサーバの応答を悪用する手口と区別します。",
+      "say": "イは、端末に保存された名前とアドレスの対応が書き換わる場合でした。管理では、端末の設定ファイルの変更を監視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、第三者のメール送信を中継するオープンリレーの悪用です。",
+      "say": "エは、誰でも使えるメールの中継が悪用される場合でした。メールサーバでは、中継を許可した利用者に限ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "応答を被害者へ送り返させる、ディーエヌエスの反射攻撃です。",
+      "say": "オープンリゾルバ対策では、名前を調べる機能を、必要な利用者にだけ開きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "ICMP パケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽の ICMP パケットの応答を送る。",
       "error_span": "ICMP パケットの送信元を偽装し、多数の宛先に送ることによって、攻撃対象のコンピュータに大量の偽の ICMP パケットの応答を送る。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "PC内の hosts ファイルにある、ドメインとIPアドレスとの対応付けを大量に書き換え、偽の Web サイトに誘導し、大量のコンテンツをダウンロードさせる。",
       "error_span": "PC内の hosts ファイルにある、ドメインとIPアドレスとの対応付けを大量に書き換え、偽の Web サイトに誘導し、大量のコンテンツをダウンロードさせる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -276,6 +276,33 @@
     {
       "claim": "外部の再帰問合せに応答するオープンリゾルバとDDoS悪用",
       "source": "https://www.jpcert.or.jp/magazine/security/openresolver.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "保護するサービスと管理する範囲",
+      "rows": [
+        [
+          "DNSリゾルバ",
+          "再帰的な名前解決を許可した利用者に限定"
+        ],
+        [
+          "端末の名前解決設定",
+          "端末上の設定ファイルの変更を管理"
+        ],
+        [
+          "メール中継",
+          "送信の中継を許可した利用者に限定"
+        ]
+      ],
+      "caption": "設問はDNSの応答が集中する場合"
     }
   ]
 }

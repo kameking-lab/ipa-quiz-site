@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。購買行動が似た顧客の購入商品を勧める例です。",
+      "say": "正解はア。買い方が似ている別の顧客が選んだ商品を勧めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "協調フィルタリングでは、多くの利用者の行動の類似性を手掛かりに商品を勧めます。購買行動が似た別の顧客の購入商品を勧めるアが、その例です。",
+      "say": "アは、買い方が似た人を探し、その人が買った商品を勧める、でした。協調フィルタリングは、多くの人の購入や評価の履歴から似た傾向を見つけ、まだ知らないものを勧める方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、顧客間の類似性を使わない売れ筋ランキングです。",
+      "say": "イは、分類ごとに売れ筋を並べて知らせる、でした。みんなの売上で作る順位表です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、年齢や性別などの属性によるセグメント分けです。購買行動の類似性による推薦と区別します。",
+      "say": "ウは、年齢や性別で人を分け、グループ向けの商品を出す、でした。買ったものが似ているかより、顧客の属性で分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは商品間の関連に着目しています。購買履歴から商品間の類似性を計算する協調フィルタリングもありますが、この記述だけではその計算をしているとはいえません。",
+      "say": "エは、バットとボールのように関係がある商品を勧める、でした。この記述では、多くの人の購入履歴から似た傾向を調べたとは示されていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "似た行動をした利用者の情報を使って、商品を推薦します。",
+      "say": "協調フィルタリングでは、多くの利用者の行動の履歴から似た傾向を見つけて推薦します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "カテゴリ別に売れ筋商品のランキングを自動抽出し、リアルタイムで売れ筋情報を発信する。",
       "error_span": "カテゴリ別に売れ筋商品のランキングを自動抽出し、リアルタイムで売れ筋情報を発信する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -240,6 +240,37 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "商品を勧めるときに使う情報",
+      "rows": [
+        [
+          "協調フィルタリング",
+          "行動が似る顧客の購入・評価の履歴"
+        ],
+        [
+          "売れ筋ランキング",
+          "商品ごとの売上"
+        ],
+        [
+          "属性で分ける方法",
+          "年齢など、顧客が持つ属性"
+        ],
+        [
+          "関連商品",
+          "商品の用途などの関係"
+        ]
+      ],
+      "caption": "設問では購入行動が似ているかを見る"
     }
   ]
 }

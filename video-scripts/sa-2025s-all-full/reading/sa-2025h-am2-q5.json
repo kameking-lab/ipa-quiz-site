@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。状態が変化したとき、依存する全てのオブジェクトに自動的に通知することです。",
+      "say": "正解はア。ある物の状態が変わったら、それを待つ相手に自動で知らせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オブザーバーパターンは、通知先を登録し、監視されるオブジェクトの状態変化を、それに依存するオブジェクトへ知らせる仕組みです。",
+      "say": "アは、状態が変わったときに、それに依存する相手へ自動で知らせる、でした。オブザーバーは見張る人という意味です。例えば温度が変わったら、温度を使う表示や記録に知らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オブジェクトを包んで機能を動的に追加するのは、デコレーターパターンです。",
+      "say": "イは、既存の部品を別の部品で包み、働きを足す、でした。これはデコレーターパターンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "インスタンスを一つに制限するのは、シングルトンパターンです。",
+      "say": "ウは、同じクラスから作った実体が一つだけと保証する、でした。これはシングルトンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "異なるコンテナの要素を共通の操作で順に扱うのは、イテレーターパターンです。",
+      "say": "エは、並べ方の異なるデータの集まりに、同じやり方で順にアクセスする、でした。これはイテレーターです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "状態が変わったら依存する相手へ通知するのが、オブザーバーパターンです。",
+      "say": "状態の変化を、知りたいと登録した相手に通知するのがオブザーバーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,37 @@
     {
       "claim": "登録された監視者への状態変化の通知",
       "source": "https://learn.microsoft.com/en-us/dotnet/standard/events/observer-design-pattern"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "設計パターンごとにできること",
+      "rows": [
+        [
+          "Observer",
+          "状態が変わったら登録先に通知"
+        ],
+        [
+          "Decorator",
+          "部品を包んで働きを追加"
+        ],
+        [
+          "Singleton",
+          "実体が1つだけになるようにする"
+        ],
+        [
+          "Iterator",
+          "異なる集まりの要素を同じ操作で順に扱う"
+        ]
+      ],
+      "caption": "通知を行うのがObserver"
     }
   ]
 }

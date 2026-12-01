@@ -183,7 +183,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。記述ディーの、理解度確認テストの実施です。",
+      "say": "正解はエ。ディーの、理解度をテストする活動です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "レベル2のラーニングは、知識や技能などをどれだけ習得したかの評価です。理解度確認テストを行う記述ディー、選択肢エが対応します。",
+      "say": "エのディーは、理解を確かめるテストを行い、結果を受講者に返す、でした。レベル2のラーニングは、教わった知識や技能が身に付いたかを測ります。テストなら、その場でどれだけ理解したかを確かめられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記述エーのアンケートによる受講者の反応は、レベル1です。",
+      "say": "エーは、受講者に研修の感想を聞く、でした。レベル1、反応の評価です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記述ビーの実務での活用状況は、レベル3の行動です。",
+      "say": "ビーは、後日に仕事で使っているかを見る、でした。レベル3、実際の行動の評価です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記述シーの組織業績や投資対効果は、レベル4の成果です。",
+      "say": "シーは、業績への効果や研修に使ったお金に対する効果を測る、でした。レベル4、成果の評価です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反応、学習、行動、成果のうち、学習は習得した内容を測ります。",
+      "say": "研修評価のレベル2は、感想や仕事での結果より先に、教わった内容が身に付いたかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -352,6 +352,37 @@
     {
       "claim": "Reaction、Learning、Behavior、Resultsの4段階",
       "source": "https://www.kirkpatrickpartners.com/the-kirkpatrick-model/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "研修の効果を測る4段階",
+      "rows": [
+        [
+          "1｜反応",
+          "受講者の感想など"
+        ],
+        [
+          "2｜学習",
+          "理解度テストで知識や技能を確認"
+        ],
+        [
+          "3｜行動",
+          "研修の内容を実務で使うか"
+        ],
+        [
+          "4｜成果",
+          "業績や投資対効果を確認"
+        ]
+      ],
+      "caption": "理解度のテストはレベル2"
     }
   ]
 }

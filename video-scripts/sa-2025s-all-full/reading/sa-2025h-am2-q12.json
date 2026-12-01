@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。比較しやすい一方で、特定の回答から深い洞察を引き出しにくいという特徴です。",
+      "say": "正解はエ。複数人の答えを比べやすく、個々の答えを深く掘り下げるのは難しい方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "構造化インタビューでは、質問の内容や順序をあらかじめそろえます。同じ観点で複数の回答を比較しやすい反面、特定の回答を自由に掘り下げる柔軟さは小さくなります。",
+      "say": "エは、回答を比べやすい一方で、一人の答えを深く聞き出しにくい、でした。構造化インタビューは、質問と順番をあらかじめ決めてそろえます。全員に同じことを聞けるので比べやすくなりますが、途中で質問を足す自由は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア、イ、ウにある自由な質問や臨機応変な変更は、構造化の程度が低いインタビューの特徴です。柔軟さの代わりに、質問内容や成果にばらつきが出やすくなります。",
+      "say": "アは自由に質問する、イは答えに合わせて掘り下げる、ウは途中で質問を変える、でした。どれも質問の自由度が高い場合の特徴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "質問をそろえると比較しやすくなり、自由な掘り下げは制約されます。",
+      "say": "質問をそろえると比較しやすくなり、答えに合わせて質問を変える自由は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "回答者に自由に質問することによって深い洞察を得られるが、準備をうまくしなければヒアリングしたい内容を聞きそびれてしまうことがある。",
       "error_span": "回答者に自由に質問することによって深い洞察を得られるが、準備をうまくしなければヒアリングしたい内容を聞きそびれてしまうことがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "回答に基づいて知りたいことを深く掘り下げられるが、インタビュアーの技量によって成果が左右されることがある。",
       "error_span": "回答に基づいて知りたいことを深く掘り下げられるが、インタビュアーの技量によって成果が左右されることがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "状況に応じて臨機応変に質問を変更できるが、複数人にインタビューする場合にヒアリング内容にずれが生じることがある。",
       "error_span": "状況に応じて臨機応変に質問を変更できるが、複数人にインタビューする場合にヒアリング内容にずれが生じることがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -218,6 +218,27 @@
     {
       "claim": "主催団体が公表した正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sa_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "構造化インタビューの比較と掘り下げ",
+      "rows": [
+        [
+          "比較",
+          "質問と順番がそろい、答えを比べやすい"
+        ],
+        [
+          "掘り下げ",
+          "予定にない質問を追加しにくい"
+        ]
+      ],
+      "caption": "同じ質問で聞くことが両方の理由"
     }
   ]
 }
