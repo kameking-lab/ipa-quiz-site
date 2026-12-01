@@ -145,7 +145,7 @@
       "id": "q38-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番、鋼管と塩化ビニル管。3番、銅管とステンレス鋼管。4番、ステンレス鋼管と塩化ビニル管。この三つのうち、いずれか一つです。",
+      "say": "正解は2番、3番、4番のいずれか一つです。この問いでは、配管を電気的に絶縁する必要がない組合せを選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q38-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "鋼管と銅管は異種金属接触腐食を防ぐ絶縁が必要です。一方、塩化ビニル管は樹脂管なので、金属同士の接触とは区別します。銅管とステンレス鋼管の3番も、公式では絶縁が必要な組合せに該当しないものとして正答に含まれています。",
+      "say": "2番は鋼と塩化ビニル、4番はステンレスと塩化ビニルでした。塩化ビニルは金属ではなく、電気を通しにくい材料です。3番の銅とステンレスも、設問の扱いでは接合での絶縁は不要です。1番の鋼管と銅管では、水を介した電気的な作用で鋼が腐食するおそれがあるため、絶縁します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q38-10-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "異種管の絶縁では材質を確認し、この問は公式の複数正答の扱いにも注意しましょう。",
+      "say": "配管で金属同士が水を介して接する場合は、組合せによって腐食を防ぐ対策が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "鋼管と銅管",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q38-09-reason"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "鋼管と塩化ビニル管",
       "error_span": "鋼管と塩化ビニル管",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q38-09-reason"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "銅管とステンレス鋼管",
       "error_span": "銅管とステンレス鋼管",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q38-09-reason"
       ],
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ステンレス鋼管と塩化ビニル管",
       "error_span": "ステンレス鋼管と塩化ビニル管",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q38-09-reason"
       ],
@@ -248,6 +248,28 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q38-09-reason",
+      "kind": "compare",
+      "title": "接合部の電気的な絶縁",
+      "rows": [
+        [
+          "鋼管と銅管",
+          "異種金属の接触による腐食を防ぐため絶縁"
+        ],
+        [
+          "鋼管・ステンレスと塩化ビニル",
+          "樹脂は電気を通しにくい"
+        ],
+        [
+          "銅管とステンレス鋼管",
+          "設問の扱いでは絶縁不要"
+        ]
+      ],
+      "caption": "この問は絶縁不要の組合せのうち、1つを選べばよい"
     }
   ]
 }

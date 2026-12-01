@@ -136,7 +136,7 @@
       "id": "q41-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。2メートル突き出たひさし全体を建築面積に算入しないという記述です。",
+      "say": "正解は1番。壁の中心から2メートル出たひさしは、全てを建築面積から除くわけではありません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q41-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ひさし等が外壁などの中心線から1メートル以上突出する場合、先端から1メートル後退した線より内側が建築面積に含まれる。2メートル突出した部分をすべて算入しないとする第1肢は誤り。",
+      "say": "1番は、壁の中心から2メートル出たひさしを建築面積に入れない、でした。設問の基準では、ひさしの先端から1メートル分を除き、残りは建築面積に入れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q41-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。床面積は、壁などの区画の中心線で囲まれた部分の水平投影面積である。",
+      "say": "2番は、各階の床面積を壁などの中心で囲まれた部分の水平投影で求める、でした。真上から見た面積を使います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q41-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。階段室等の屋上部分には面積等の条件があり、その条件下では高さに算入しない場合がある。",
+      "say": "3番は、屋上の階段室などは条件を満たすと建物の高さに入れない場合がある、でした。屋上部分の面積などに条件があります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q41-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。床が地盤面下にあり、床面から地盤面までが天井高さの3分の1以上なら地階に該当する。",
+      "say": "4番は、床が地面より下で、床から地面までが天井までの高さの3分の1以上なら地階、でした。下に入っている長さの割合で見ます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q41-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "大きく突き出すひさしは、その全体が建築面積から除かれるわけではありません。",
+      "say": "建築面積、各階の床面積、建物の高さは、それぞれ違う条件で求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,6 +279,38 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20250401_506CO0000000172"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q41-09-reason",
+        "q41-10-reason",
+        "q41-11-reason",
+        "q41-12-reason"
+      ],
+      "kind": "calc",
+      "title": "ひさしの建築面積への算入",
+      "rows": [
+        [
+          "壁の中心線から先まで",
+          "水平に2 m突出"
+        ],
+        [
+          "面積に入れない側",
+          "ひさしの先端から1 mの範囲"
+        ],
+        [
+          "建築面積に算入",
+          "残る1 m分の水平投影面積"
+        ]
+      ],
+      "caption": "2 mの突き出し全部を建築面積から除くわけではない",
+      "pinned_numbers": [
+        "突出距離2 m",
+        "先端から1 mを除外"
+      ],
+      "progressive": true
     }
   ]
 }

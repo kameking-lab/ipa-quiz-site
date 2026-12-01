@@ -136,7 +136,7 @@
       "id": "q18-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。瞬間式湯沸器の能力を時間平均給湯量で算定するという記述です。",
+      "say": "正解は3番。瞬間式湯沸器は、短時間に必要になる最大の給湯量で能力を決めます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q18-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "瞬間式湯沸器は使用時の給湯量をその場で加熱するため、瞬間最大給湯量に対応する能力が必要。時間平均給湯量だけでの能力算定では不足する。",
+      "say": "3番は、瞬間式の加熱能力を時間平均で決める、でした。瞬間式は湯を使うときにその場で温めます。最も多く使う時点にも必要な量を温められるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q18-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空気熱源ヒートポンプユニットで加熱し、貯湯タンクに湯を蓄える構成である。",
+      "say": "1番は、空気の熱を使うヒートポンプと貯湯タンクを組み合わせる、でした。集めた熱で作った湯をタンクにためます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q18-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。保温材などを介して、コンクリートの拘束による熱伸縮時の破損を防ぐ。",
+      "say": "2番は、コンクリートに埋める湯の管で保温材などに伸び縮みを受けさせる、でした。管が温度で動いたときに、無理な力が掛かるのを抑えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q18-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。循環ポンプで配管内の湯を循環させることで、配管からの放熱による供給温度の低下を抑える。",
+      "say": "4番は、中央式の給湯設備で供給温度を保つため循環ポンプを設ける、でした。湯を配管に循環させ、冷めにくくします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q18-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "瞬間式湯沸器は、瞬間最大給湯量に対応する能力が必要です。",
+      "say": "その場で湯を作る方式では、平均の使用量より、いちばん多く使う時点の量が大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=18].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18-09-reason",
+        "q18-10-reason",
+        "q18-11-reason",
+        "q18-12-reason"
+      ],
+      "kind": "compare",
+      "title": "給湯の方法と能力の考え方",
+      "rows": [
+        [
+          "瞬間式",
+          "最も多く使うときの量を温められる能力が必要"
+        ],
+        [
+          "貯湯式",
+          "温めた湯をタンクにためて使う"
+        ],
+        [
+          "循環ポンプ",
+          "湯を循環させ配管内の温度を保つ"
+        ]
+      ],
+      "caption": "瞬間式は、時間の平均だけで選ばない"
     }
   ]
 }

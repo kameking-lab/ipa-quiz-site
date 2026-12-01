@@ -136,7 +136,7 @@
       "id": "q28-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。入札時積算数量書です。",
+      "say": "正解は2番。入札時積算数量書は、約款でいう設計図書に含まれません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q28-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "公共工事標準請負契約約款でいう設計図書には図面・仕様書・現場説明書とその質問回答書が含まれる。入札時積算数量書はこれに含まれない。",
+      "say": "2番は、入札時積算数量書でした。入札の費用を考えるために、材料や工事の数量を示した資料です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q28-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。仕様書は、材料や施工方法などの要求を示す設計図書の一つ。",
+      "say": "1番は、仕様書でした。材料や仕上げなど、工事で満たす条件を記した設計図書です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q28-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。図面は、工事内容を示す設計図書の一つである。",
+      "say": "3番は、図面でした。工事する場所や寸法など、設計を目で確認できる資料です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q28-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。現場説明に対する質問回答書は、設計図書の内容を補足する資料として含まれる。",
+      "say": "4番は、現場説明への質問回答書でした。事前の説明に対する質問と回答で、工事の条件を確認する設計図書に含まれます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q28-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "設計図書に含まれる文書と、積算数量を示す文書を区別します。",
+      "say": "どのように工事するかを定める図書と、入札のために数量を示した資料を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,6 +267,29 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/gobuild_tk2_000035.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28-09-reason",
+        "q28-10-reason",
+        "q28-11-reason",
+        "q28-12-reason"
+      ],
+      "kind": "compare",
+      "title": "公共工事の設計図書と入札資料",
+      "rows": [
+        [
+          "設計図書",
+          "仕様書・図面・現場説明に対する質問回答書など"
+        ],
+        [
+          "入札資料",
+          "入札時積算数量書は設計図書に含まれない"
+        ]
+      ],
+      "caption": "工事の設計・条件と、入札の金額を積算する資料を区別"
     }
   ]
 }

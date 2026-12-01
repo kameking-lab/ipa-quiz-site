@@ -136,7 +136,7 @@
       "id": "q46-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。化学的酸素要求量と大気汚染防止法の組合せです。",
+      "say": "正解は4番。化学的酸素要求量は水質の項目で、大気汚染防止法との組合せは合いません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q46-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "シーオーディーは水中の有機物などによる汚濁を示す指標。大気汚染防止法上の測定項目とする組合せが誤り。水質と大気の指標を区別する。",
+      "say": "4番は、化学的酸素要求量と大気汚染防止法の組合せでした。シーオーディーは、水に含まれる汚れを化学的に酸化するときに必要な酸素の量を表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q46-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。建築物環境衛生管理の空気環境の基準には、一酸化炭素の含有量がある。",
+      "say": "1番は、一酸化炭素と建築物の衛生的環境に関する法律、でした。人が過ごす室内の空気で確認する項目です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q46-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水質汚濁防止法による排水基準には、水素イオン濃度の項目がある。",
+      "say": "2番は、水素イオン濃度と水質汚濁防止法、でした。水の酸性やアルカリ性を判断する項目です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q46-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。浄化槽の処理性能の評価では、ビーオーディーを用いる基準が定められている。",
+      "say": "3番は、ビーオーディーと浄化槽法、でした。微生物が水中の汚れを分解するときに使う酸素の量を見る項目です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q46-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "水質の指標と、大気の測定項目を区別します。",
+      "say": "空気の汚れを調べる項目と、水の汚れを調べる項目を分けると判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -280,6 +280,37 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=46].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46-09-reason",
+        "q46-10-reason",
+        "q46-11-reason",
+        "q46-12-reason"
+      ],
+      "kind": "compare",
+      "title": "環境を測る項目と対象",
+      "rows": [
+        [
+          "一酸化炭素",
+          "室内の空気の衛生に関わる"
+        ],
+        [
+          "水素イオン濃度",
+          "水の酸性・アルカリ性を見る"
+        ],
+        [
+          "BOD",
+          "浄化槽の処理に関わる水質の指標"
+        ],
+        [
+          "COD",
+          "水の汚れの指標。大気汚染の測定項目ではない"
+        ]
+      ],
+      "caption": "酸素要求量は、空気中の酸素の量を調べる指標ではない"
     }
   ]
 }

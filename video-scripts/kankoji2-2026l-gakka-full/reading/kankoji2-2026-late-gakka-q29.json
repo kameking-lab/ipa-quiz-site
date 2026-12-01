@@ -136,7 +136,7 @@
       "id": "q29-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。工事安全衛生日誌などの安全関係書類の控えです。",
+      "say": "正解は2番。安全衛生日誌などの控えは、設問の完成時提出図書には当たりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q29-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "工事完成時には届出の控え、機器の試験成績書・取扱説明書、試運転調整報告書などを提出する。安全衛生日誌などの控えは、この完成図書の提出対象とは区別される。",
+      "say": "2番は、工事安全衛生日誌などの控えでした。工事中の安全管理のために作る記録で、設問が問う完成時の提出図書とは扱いが異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q29-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。官公署へ提出した届出書類の控えは、必要な手続を確認する完成時の提出図書となる。",
+      "say": "1番は、官公署に届け出た書類の控えでした。必要な手続を行ったことを確認できます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q29-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。機器の性能試験成績書や取扱説明書は、性能確認と引渡し後の運用に必要な提出図書。",
+      "say": "3番は、機器の性能試験の成績書と取扱説明書でした。引渡しのとき、性能と使い方が分かる資料です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q29-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。測定した風量や温湿度をまとめた報告書は、設備全体の性能確認のため提出する。",
+      "say": "4番は、風量や温湿度を測った総合試運転調整報告書でした。設備を組み合わせて動かした結果を伝えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q29-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "完成図書は、届出、機器の資料、試運転調整の記録を中心に確認します。",
+      "say": "工事が完了したら、手続を行った証拠、設備の性能、使い方が分かる図書などを提出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,6 +267,33 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29-09-reason",
+        "q29-10-reason",
+        "q29-11-reason",
+        "q29-12-reason"
+      ],
+      "kind": "compare",
+      "title": "完成時に提出する資料",
+      "rows": [
+        [
+          "手続の証拠",
+          "官公署へ提出した届出の控え"
+        ],
+        [
+          "機器の資料",
+          "性能試験の成績書・取扱説明書"
+        ],
+        [
+          "設備全体の結果",
+          "風量や温湿度を含む試運転調整の報告"
+        ]
+      ],
+      "caption": "工事中の安全衛生日誌とは目的が異なる"
     }
   ]
 }

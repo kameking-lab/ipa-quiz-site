@@ -147,7 +147,7 @@
       "id": "q1-09-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。微小粒子状物質の濃度です。",
+      "say": "正解は4番。暑さ指数の計算には、空気中の細かい粒の濃度は使いません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q1-10-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "日射のある場所のダブリュービージーティーは、湿球温度・黒球温度・乾球温度、気温、から求める。ピーエム2点5濃度は計算要素に含まれない。",
+      "say": "4番は、ピーエム2点5の濃度でした。空気の汚れを調べる数値で、暑さの計算には使いません。1番の気温、2番の湿球温度、3番の黒球温度は、日差しがあるときに使います。湿球は水の蒸発で下がる温度を測り、黒球は日差しなど周囲から受ける熱の影響を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "q1-11-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "暑さ指数に必要な温度と、大気汚染の指標を区別しましょう。",
+      "say": "日差しがある場所の暑さ指数は、気温、湿り具合、周囲から受ける熱を合わせて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "気温",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-10-reason"
       ],
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "湿球温度",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-10-reason"
       ],
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "黒球温度",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-10-reason"
       ],
@@ -254,6 +254,28 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.wbgt.env.go.jp/wbgt_detail.php"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1-10-reason",
+      "kind": "table",
+      "title": "日射がある場所で暑さ指数に使う温度",
+      "rows": [
+        [
+          "気温",
+          "空気の温度"
+        ],
+        [
+          "湿球温度",
+          "水の蒸発で下がる温度"
+        ],
+        [
+          "黒球温度",
+          "日差しなどの熱を受ける黒い球の温度"
+        ]
+      ],
+      "caption": "PM2.5は空気の汚れを調べる指標で、暑さ指数には使わない"
     }
   ]
 }

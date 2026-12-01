@@ -136,7 +136,7 @@
       "id": "q40-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。労働組合との協定で深夜の業務に就かせるという記述です。",
+      "say": "正解は4番。労働組合との協定だけで、未成年者を深夜に働かせることはできません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q40-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "労働組合との協定だけで、年少者の深夜業の制限を解除することはできません。満18歳未満の深夜業は原則として禁止されており、4番の説明は誤りです。",
+      "say": "4番は、労働組合との協定を結べば深夜業が可能、でした。18歳未満の深夜業には法律による制限があり、組合との協定だけで認められるものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q40-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。親権者や後見人が未成年者本人に代わって労働契約を締結することは禁止されている。",
+      "say": "1番は、親権者や後見人が本人に代わって労働契約を結べない、でした。働く本人が契約の当事者です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q40-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。本人に不利な労働契約と認める場合、親権者・後見人や行政官庁は将来に向けて解除できる。",
+      "say": "2番は、契約が本人に不利なら親権者などが将来に向かって解除できる、でした。不利な労働から本人を守るための扱いです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q40-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。未成年者は自分で賃金を請求でき、親権者や後見人が代わりに受け取ることはできない。",
+      "say": "3番は、未成年者が自分で賃金を請求できる、でした。働いた対価を本人が請求できます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q40-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "未成年者の契約や賃金の保護と、年少者の深夜業の制限を確認しましょう。",
+      "say": "働く本人の契約と賃金を守り、年少者の深夜業は労働基準法の条件で制限されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,6 +267,37 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://laws.e-gov.go.jp/document?lawid=322AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q40-09-reason",
+        "q40-10-reason",
+        "q40-11-reason",
+        "q40-12-reason"
+      ],
+      "kind": "compare",
+      "title": "年少者の労働を保護する決まり",
+      "rows": [
+        [
+          "契約",
+          "親権者などが本人に代わって結ばない"
+        ],
+        [
+          "不利な契約",
+          "親権者などが将来に向かって解除できる"
+        ],
+        [
+          "賃金",
+          "働いた本人が自分で請求できる"
+        ],
+        [
+          "深夜業",
+          "組合との協定だけで制限は外れない"
+        ]
+      ],
+      "caption": "契約の当事者と、年少者を保護する決まりを区別"
     }
   ]
 }

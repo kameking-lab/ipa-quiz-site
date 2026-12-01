@@ -142,7 +142,7 @@
       "id": "q49-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。バナナ曲線をバーチャートの進捗表示とする記述。3番。ガントチャートでは作業の前後関係が明確という記述です。",
+      "say": "正解は1番と3番。バナナ曲線とガントチャートの説明が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q49-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "工程表は、進捗の管理に使うものと、作業同士の順序を表すものを区別します。",
+      "say": "工程表では、日程や進み具合を見たいのか、作業同士のつながりを見たいのかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "q49-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バナナ曲線は、累積出来高の上限と下限の二つの曲線で、進捗を管理するものです。バーチャートに進捗度を書き込んだものとは区別します。",
+      "say": "1番は、バーチャートに進み具合を書いたものをバナナ曲線とする、でした。バナナ曲線は、積み上げた出来高の上限と下限を描き、その範囲に実績が入るかを見ます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q49-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ネットワーク工程表は作業間の順序を明示し、変更による全体日数への影響も追える。",
+      "say": "2番は、ネットワーク工程表で作業の順序が分かり、計画を変えやすい、でした。作業のつながりから変更の影響を追えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -189,7 +189,7 @@
       "id": "q49-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ガントチャートで各作業の前後関係が明確になるとはいえず、ネットワーク工程表と性質を取り違えている。",
+      "say": "3番は、ガントチャートで作業の前後関係がはっきり分かる、でした。各作業の進み具合を見るのに向きます。前後関係を明確にするのはネットワーク工程表です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q49-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。関連業者と調整し、作業上の制限や季節ごとの天候を考慮して工程を計画する。",
+      "say": "4番は、ほかの業者と調整し、作業制限や季節の天気も考える、でした。実際の工事を進める条件として考慮します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -213,7 +213,7 @@
       "id": "q49-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "累積出来高の管理と、作業相互の順序の管理を区別します。",
+      "say": "どれだけ工事が進んだかと、作業の順序がどうなっているかは、別の情報です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワーク工程表は、作業順序の関係が明確であり、計画変更に対処できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q49-11-reason"
       ],
@@ -260,7 +260,7 @@
       "verdict": "correct",
       "judgement_span": "工程表作成時には、関連業者とも協議し、作業制限や季節による天候も考慮する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q49-13-reason"
       ],
@@ -289,6 +289,38 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=49].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49-09-reason",
+        "q49-10-reason",
+        "q49-11-reason",
+        "q49-12-reason",
+        "q49-13-reason"
+      ],
+      "kind": "compare",
+      "title": "工程表から分かること",
+      "rows": [
+        [
+          "バナナ曲線",
+          "出来高の累計を、計画の上限と下限に照らす"
+        ],
+        [
+          "ネットワーク工程表",
+          "作業の順序と変更による影響"
+        ],
+        [
+          "ガントチャート",
+          "作業ごとの進み具合を把握"
+        ],
+        [
+          "工程の計画",
+          "関連業者・作業制限・季節の天候を考慮"
+        ]
+      ],
+      "caption": "バナナ曲線とガントチャートを、作業の前後関係を示す図と混同しない"
     }
   ]
 }

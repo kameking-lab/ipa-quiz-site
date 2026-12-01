@@ -136,7 +136,7 @@
       "id": "q9-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。電気集じん器と有害ガスの組合せです。",
+      "say": "正解は4番。電気集じん器が主に集めるのは、粒状のほこりです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q9-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "電気集じん器は粒子を帯電させて捕集する装置であり、有害ガスの除去を主目的とする装置ではない。ガス状物質の除去と粉じんの捕集を区別する。",
+      "say": "4番は、電気集じん器で有害ガスを取り除く、でした。電気で粒に電荷を持たせ、ほこりを集めます。ガスには、種類に合う吸着材など、別の処理が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q9-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。粗じん用フィルターは大きな粒子を捕集し、後段のフィルターを保護するプレフィルターに使う。",
+      "say": "1番は、粗じん用のパネル形をプレフィルターに使う、でした。大きめのほこりを先に取ります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q9-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。中性能フィルターは、一般の空調で浮遊粒子を除去する用途に使う。",
+      "say": "2番は、折込み形の中性能フィルターを一般空調で使う、でした。室内へ送る空気に含まれる粒を取り除きます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q9-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヘパフィルターは高い粒子捕集性能を持ち、クリーンルームなどに使う。",
+      "say": "3番は、高性能のヘパフィルターをクリーンルームで使う、でした。細かな粒を取り、空気の清浄さを保ちます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q9-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "空気清浄装置は、粒子を取る装置か、ガスを除く装置かを区別します。",
+      "say": "目に見えないほど細かくても、空気中の粒と気体では取り除く方法が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,6 +275,37 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=9].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9-09-reason",
+        "q9-10-reason",
+        "q9-11-reason",
+        "q9-12-reason"
+      ],
+      "kind": "compare",
+      "title": "空気から取り除くもの",
+      "rows": [
+        [
+          "粗じん用・中性能",
+          "大きめのほこりや、一般空調の粒を除去"
+        ],
+        [
+          "HEPA",
+          "細かい粒を捕らえ、クリーンルームなどに使用"
+        ],
+        [
+          "電気集じん器",
+          "電気を利用して粒を集める"
+        ],
+        [
+          "有害ガス",
+          "性質に合った吸着などの処理が必要"
+        ]
+      ],
+      "caption": "電気集じん器の対象は、気体ではなく空気中の粒"
     }
   ]
 }

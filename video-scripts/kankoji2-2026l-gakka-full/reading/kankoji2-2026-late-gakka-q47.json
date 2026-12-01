@@ -136,7 +136,7 @@
       "id": "q47-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。3点7キロワットの機器の簡易点検を6か月に1回以上とする組合せです。",
+      "say": "正解は1番。設問の簡易点検は、3か月に1回以上です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q47-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "常時監視システムを用いない、という条件が判断の前提です。簡易点検は原則3か月に1回以上なので、3点7キロワットの機器でも6か月に1回以上では足りません。空調機の定期点検は、定格出力7点5キロワット以上50キロワット未満なら3年に1回以上です。",
+      "say": "1番は、3点7キロワットの空調機の簡易点検が6か月に1回以上、でした。常時監視システムを使っていない条件なので、簡易点検は3か月に1回以上です。2番の5点5キロワットも同じ間隔です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q47-10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。内燃機関で駆動する空調機にも定格出力による区分があり、10キロワットでは定期点検を3年に1回以上行う。",
+      "say": "3番は、エンジンの出力が10キロワットの空調機の定期点検が3年に1回以上、でした。設問の出力区分でこの間隔です。4番の11キロワットの電動機の空調機も、定期点検は3年に1回以上です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q47-11-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "簡易点検の間隔と、出力区分による定期点検の間隔を分けて覚えます。",
+      "say": "簡易点検は3か月ごとを基準とし、定期点検は機器の種類や出力に応じて期間を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "圧縮機を駆動する電動機の定格出力の合計が5.5 kWのエアコンディショナーの簡易点検 ― 3月に1回以上",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q47-09-reason"
       ],
@@ -218,7 +218,7 @@
       "verdict": "correct",
       "judgement_span": "圧縮機を駆動する電動機の定格出力の合計が11 kWのエアコンディショナーの定期点検 ― 3年に1回以上",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q47-09-reason"
       ],
@@ -263,6 +263,27 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.pref.ishikawa.lg.jp/kankyo/shiryo/flon/flonruihou.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q47-09-reason",
+        "q47-10-reason"
+      ],
+      "kind": "table",
+      "title": "業務用空調機の点検間隔",
+      "rows": [
+        [
+          "簡易点検",
+          "常時監視なし。3.7 kWも5.5 kWも3か月に1回以上"
+        ],
+        [
+          "定期点検",
+          "設問の10 kW・11 kWの空調機は3年に1回以上"
+        ]
+      ],
+      "caption": "同じ機器でも簡易点検と定期点検の間隔を分けて考える"
     }
   ]
 }

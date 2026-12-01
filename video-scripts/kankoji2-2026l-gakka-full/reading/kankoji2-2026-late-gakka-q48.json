@@ -136,7 +136,7 @@
       "id": "q48-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。産業廃棄物、特別管理産業廃棄物を除くです。",
+      "say": "正解は3番。改修で撤去した硬質塩化ビニル管は、通常の産業廃棄物です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q48-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "事業活動に伴って発生した硬質塩化ビニル管は廃プラスチック類に該当する。設問では特別管理に該当する条件がないため、通常の産業廃棄物となる。",
+      "say": "3番は、特別管理に当たらない産業廃棄物、でした。ビニル管はプラスチックで、事業として行う工事で撤去しました。設問には、特別に危険な性質など、特別管理とする条件がありません。1番と2番の一般廃棄物や、4番の特別管理産業廃棄物には当たりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q48-10-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "事業由来の廃プラスチック類は、産業廃棄物に分類されます。",
+      "say": "工事で外した硬質塩化ビニル管は、事業で出た廃プラスチック類として分類します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般廃棄物（特別管理一般廃棄物を除く。）",
       "error_span": "一般廃棄物（特別管理一般廃棄物を除く。）",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q48-09-reason"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "特別管理一般廃棄物",
       "error_span": "特別管理一般廃棄物",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q48-09-reason"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "特別管理産業廃棄物",
       "error_span": "特別管理産業廃棄物",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q48-09-reason"
       ],
@@ -227,6 +227,28 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=48].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q48-09-reason",
+      "kind": "steps",
+      "title": "工事で撤去した管の分類",
+      "rows": [
+        [
+          "発生の経緯",
+          "事務所の排水管を改修工事で撤去"
+        ],
+        [
+          "材質",
+          "硬質塩化ビニルなので廃プラスチック類"
+        ],
+        [
+          "区分",
+          "特別管理の条件はなく、通常の産業廃棄物"
+        ]
+      ],
+      "caption": "事業で出た廃棄物を、材質と処理上の性質で判断する"
     }
   ]
 }

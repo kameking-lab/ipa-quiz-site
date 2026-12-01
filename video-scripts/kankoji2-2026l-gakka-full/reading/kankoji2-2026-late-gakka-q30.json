@@ -159,7 +159,7 @@
       "id": "q30-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。作業イーを2日延ばしても全体日数は変わらないという記述です。",
+      "say": "正解は3番。作業イーが2日長くなると、工事全体は17日になります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "q30-11-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "クリティカルパスは、全体の完了までで最も長い経路です。作業エー、シー、イー、エフ、エイチの順に、5日、2日、2日、3日、3日を足すと15日になります。この経路上のイーを2日延ばすと17日となり、全体の所要日数も延びます。",
+      "say": "3番は、イーが2日増えても全体は変わらない、でした。条件は、最長経路のエー、シー、イー、エフ、エイチが、順に5日、2日、2日、3日、3日です。足すと15日です。この経路のイーを2日延ばすと、17日になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "q30-12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、作業エーの終了するイベント2から、シーの開始するイベント3へダミーの矢印があります。そのため、シーはエーとビーの両方が終わってから開始します。",
+      "say": "1番は、シーを始めるにはエーとビーの両方の完了が必要、でした。エーの終了はダミーと呼ばれる点線で、ビーの終わる節点につながっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "q30-13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エイチの着手を2日遅らせると、エフを通る最長経路がさらに長くなります。ほかの経路が追い付く変更ではないので、クリティカルパスの本数は変わりません。",
+      "say": "2番は、エフの後でエイチを2日遅らせても、最長経路の数は変わらない、でした。もともと最長の経路がさらに長くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "q30-14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の15日は、最長経路の作業日数の合計と一致します。",
+      "say": "4番は、クリティカルパスが15日、でした。変更前は、エー、シー、イー、エフ、エイチの合計の15日です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "q30-15-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "最長経路にある作業を延ばすと、工期も延びます。",
+      "say": "最も時間の掛かる経路にある作業が延びると、全体の所要日数も延びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -372,5 +372,45 @@
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=30].explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30-11-reason",
+        "q30-12-reason",
+        "q30-13-reason",
+        "q30-14-reason"
+      ],
+      "kind": "calc",
+      "title": "最長経路にある作業が遅れるとき",
+      "rows": [
+        [
+          "最長の経路",
+          "A → C → E → F → H"
+        ],
+        [
+          "変更前",
+          "5 ＋ 2 ＋ 2 ＋ 3 ＋ 3 ＝ 15日"
+        ],
+        [
+          "Eが2日長くなる",
+          "15 ＋ 2 ＝ 17日"
+        ],
+        [
+          "Hの着手が2日遅れる",
+          "もともとの最長経路がさらに長くなる"
+        ]
+      ],
+      "caption": "クリティカルパスにある作業の延長は、全体の日数に影響する",
+      "pinned_numbers": [
+        "A 5日／C 2日／E 2日／F 3日／H 3日",
+        "Eの延長 2日",
+        "Hの着手遅れ 2日"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kankoji2/2026-late-q30.png"
   ]
 }

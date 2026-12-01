@@ -143,7 +143,7 @@
       "id": "q52-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。ダクトを30度以上の急拡大とする記述。3番。消音内張材にポリスチレンフォームを使うという記述です。",
+      "say": "正解は1番と3番。ダクトの急な拡大と、消音用の内張りに使う材料が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "q52-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ダクトは気流の乱れを抑え、消音には吸音性のある材料を使います。公式の正答訂正版に従い、1番と3番を正解とします。",
+      "say": "ダクトでは、風の流れに関する条件と、音や振動を抑える条件の両方を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "q52-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。急拡大は気流の剥離や圧力損失を生じやすい。30度以上の急拡大とする記述は不適当。",
+      "say": "1番は、断面を30度以上で急に広げる、でした。急に広げると流れが壁からはがれ、渦や圧力損失が起きます。拡大は緩やかにします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -178,7 +178,7 @@
       "id": "q52-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。長方形ダクトは幅と高さの比を過大にしないよう、原則としてアスペクト比を4以下とする。",
+      "say": "2番は、長辺を短辺で割った値を原則4以下にする、でした。断面が極端に平たくならないようにします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -190,7 +190,7 @@
       "id": "q52-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ポリスチレンフォームは主に断熱に用いる材料で、消音内張材にはグラスウールなどの吸音材料を用いる。",
+      "say": "3番は、消音する曲がり部分の内張りに発泡ポリスチレンを使う、でした。設問の消音用の内張りには、グラスウールなど音を吸収する材料を使います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -202,7 +202,7 @@
       "id": "q52-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。振動がダクトを介して躯体へ伝わることを防ぐため、防振吊りを用いる。",
+      "say": "4番は、振動が伝わるのを防ぐ必要がある場合、防振つりにする、でした。ダクトをつりながら、建物に振動が伝わりにくいようにします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -214,7 +214,7 @@
       "id": "q52-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ダクトの急拡大を避け、消音内張材は断熱性だけでなく吸音性で選びます。",
+      "say": "流れを乱さない形にし、音や振動はそれぞれに合う材料や支持の方法で抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -272,7 +272,7 @@
       "verdict": "correct",
       "judgement_span": "ダクトからの振動伝播を防ぐ必要がある場合、ダクトの吊りは防振吊りとする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q52-13-reason"
       ],
@@ -305,6 +305,38 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q52-09-reason",
+        "q52-10-reason",
+        "q52-11-reason",
+        "q52-12-reason",
+        "q52-13-reason"
+      ],
+      "kind": "compare",
+      "title": "気流・音・振動を抑える施工",
+      "rows": [
+        [
+          "断面の拡大",
+          "急に広げず、流れの乱れを抑える"
+        ],
+        [
+          "長辺÷短辺",
+          "長方形の断面では原則4以下"
+        ],
+        [
+          "消音用の内張り",
+          "グラスウールなどの吸音材"
+        ],
+        [
+          "防振つり",
+          "建物へ振動を伝えにくくする"
+        ]
+      ],
+      "caption": "急拡大と、消音部への発泡ポリスチレンの使用が誤り"
     }
   ]
 }

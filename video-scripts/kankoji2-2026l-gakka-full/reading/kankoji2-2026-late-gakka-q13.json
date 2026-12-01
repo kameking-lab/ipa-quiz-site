@@ -136,7 +136,7 @@
       "id": "q13-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。臭気や有害ガスのある室を第二種機械換気方式にするという記述です。",
+      "say": "正解は1番。臭いなどが出る部屋には、空気を押し出す方向になりやすい第二種換気は適しません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q13-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "臭気や有害ガスのある室は、周囲へ汚染空気が流出しないよう室内を負圧に保つ。給気ファンで正圧にする第二種換気とする第1肢は不適当。",
+      "say": "1番は、臭いや有害ガスが出る部屋を第二種換気にする、でした。第二種は機械で給気し、室内の圧力を周囲より高くします。空気を外の部屋に押し出すことがあるので、汚れを広げない目的に合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q13-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。必要換気量は、室内の空気を適正に保つために取り入れる外気量を指す。",
+      "say": "2番は、必要換気量が空気を適切に保つために入れる外気の量、でした。必要な外気が入るように容量を決めます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q13-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。性質の異なる汚染源を独立系統にすると、混合や他室への汚染拡大を防ぎやすい。",
+      "say": "3番は、汚れの種類ごとに独立した換気の経路にする、でした。異なる系統を通じて汚れが広がるのを防ぎます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q13-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。汚染源を近くで囲んで捕集することで、発生した汚染物質の室内拡散を抑える。",
+      "say": "4番は、排気フードを発生源の近くに置き、囲むようにする、でした。広がる前に汚れを捕らえやすくします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q13-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "臭気や有害ガスのある室では、汚染空気を周囲に押し出さないことが大切です。",
+      "say": "汚れた空気をほかの部屋に広げないよう、発生した部屋から外へ排気します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=13].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13-09-reason",
+        "q13-10-reason",
+        "q13-11-reason",
+        "q13-12-reason"
+      ],
+      "kind": "compare",
+      "title": "部屋の空気をどちらへ動かすか",
+      "rows": [
+        [
+          "第2種換気",
+          "機械で給気し、周囲より高い圧力になる"
+        ],
+        [
+          "第3種換気",
+          "機械で排気し、周囲より低い圧力になる"
+        ],
+        [
+          "局所排気",
+          "発生源の近くで汚れを捕らえる"
+        ]
+      ],
+      "caption": "臭いや有害ガスを室外へ広げないようにする"
     }
   ]
 }

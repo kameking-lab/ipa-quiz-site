@@ -136,7 +136,7 @@
       "id": "q16-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。汚水と雑排水で合流方式と分流方式を分ける記述です。",
+      "say": "正解は1番。合流方式と分流方式が分ける対象は、汚水と雨水です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q16-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "合流式・分流式は、汚水と雨水を同じ管で流すか、別の管で流すかの区別。汚水と雑排水で区別した第1肢は不適当。",
+      "say": "1番は、汚水と雑排水を同じ管にするか、別にするかで方式を分ける、でした。公共下水の合流と分流で考えるのは、汚水と雨水です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q16-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。公共下水道は、主として市街地の下水を排除・処理するための施設である。",
+      "say": "2番は、公共下水道が主に市街地の下水を運び、または処理する、でした。地域の下水を受け持ちます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q16-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。流域下水道は複数市町村にまたがる区域の下水を扱う。",
+      "say": "3番は、流域下水道が二つ以上の市町村の下水を扱う、でした。市町村の区域をまたいで集めます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q16-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。都市下水路は、設問に示した区域における雨水排除を主な目的とする。",
+      "say": "4番は、都市下水路が主に公共下水道の排水区域外で雨水を運ぶ、でした。市街地の雨水を流すために使います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q16-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "合流方式と分流方式で区別するのは、汚水と雨水です。",
+      "say": "家庭などから出る汚水と、雨で流れ込む水を、同じ管で運ぶか別の管で運ぶかを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=16].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16-09-reason",
+        "q16-10-reason",
+        "q16-11-reason",
+        "q16-12-reason"
+      ],
+      "kind": "compare",
+      "title": "汚水と雨水を流す方式",
+      "rows": [
+        [
+          "合流式",
+          "汚水と雨水を同じ管路に流す"
+        ],
+        [
+          "分流式",
+          "汚水と雨水を別の管路に流す"
+        ],
+        [
+          "流域下水道",
+          "2つ以上の市町村から下水を集める"
+        ]
+      ],
+      "caption": "合流・分流は「汚水と雨水」の組合せで考える"
     }
   ]
 }

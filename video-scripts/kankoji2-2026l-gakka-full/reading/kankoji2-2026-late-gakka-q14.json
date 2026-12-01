@@ -136,7 +136,7 @@
       "id": "q14-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。ボイラー室です。",
+      "say": "正解は1番。ボイラー室では、機械で排気して負圧にする方式は適しません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q14-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "第三種換気は機械排気で室内を負圧にする。燃焼機器のあるボイラー室では燃焼空気の不足や排ガスの逆流を招くため、この方式を用いるのは不適当。",
+      "say": "1番は、ボイラー室でした。第三種換気は機械で空気を出し、室内の圧力を周囲より下げます。ボイラー室では、燃焼用の空気が足りなくなったり、排気が戻ったりするおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q14-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。湯沸室では水蒸気や臭気を排出し、周囲へ流出させない第三種換気を用いる。",
+      "say": "2番は、湯沸室でした。第三種で室内を負圧にすると、発生した蒸気や臭いが周囲に広がりにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q14-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。更衣室は臭気が他室へ広がらないよう、排気を主体とする第三種換気を用いる。",
+      "say": "3番は、更衣室でした。臭いが廊下や別の部屋に流れ出ないよう、排気を主体にできます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q14-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。書庫・倉庫の換気には、機械排気による第三種換気を採用できる。",
+      "say": "4番は、書庫や倉庫でした。設問の用途では第三種換気を採用できます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q14-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ボイラー室では、燃焼空気と排ガスの流れを妨げない換気を考えます。",
+      "say": "燃焼に必要な空気を確保し、排気が戻らないようにすることが大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "書庫・倉庫",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q14-12-reason"
       ],
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=14].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14-09-reason",
+        "q14-10-reason",
+        "q14-11-reason",
+        "q14-12-reason"
+      ],
+      "kind": "compare",
+      "title": "第3種換気を使うときの判断",
+      "rows": [
+        [
+          "機械で排気",
+          "部屋の圧力を周囲より低くする"
+        ],
+        [
+          "臭いなどが出る部屋",
+          "周囲へ流れ出るのを抑えやすい"
+        ],
+        [
+          "ボイラー室",
+          "燃焼用の空気を確保し、排気の逆流を防ぐ必要がある"
+        ]
+      ],
+      "caption": "排気を増やしたときに燃焼へ影響しないかを確認"
     }
   ]
 }

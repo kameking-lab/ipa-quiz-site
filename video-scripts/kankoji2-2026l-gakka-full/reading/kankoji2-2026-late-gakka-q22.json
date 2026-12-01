@@ -136,7 +136,7 @@
       "id": "q22-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。液化天然ガスのほうが二酸化炭素発生量が多いという記述です。",
+      "say": "正解は4番。天然ガスは、同じ熱を得る場合に石炭や石油より二酸化炭素が少なくなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q22-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "天然ガスは石炭や石油と比べ、同じ熱量を得る際の二酸化炭素排出量が少ない。エルエヌジーのほうが多いとする第4肢は逆。",
+      "say": "4番は、エルエヌジーは石炭や石油より燃焼時の二酸化炭素が多い、でした。発生する熱を同じにして比べると、天然ガスの方が二酸化炭素の発生が少なくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q22-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。特定ガス用品は、ガス事業法による適合性の表示としてピーエスマークが付される。",
+      "say": "1番は、特定ガス用品の基準に適合した器具にピーエスマークを表示する、でした。対象の器具が法の基準に適合することを示します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q22-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。気体の比重は、同じ条件・同じ体積の空気を基準にした質量の比で表す。",
+      "say": "2番は、ガスの比重を同じ体積の空気に対する質量の比で表す、でした。空気を1として重さを比べます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q22-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設問のエルピージーは、金属に対する腐食性がないガスとして扱う。",
+      "say": "3番は、液化石油ガスには金属を腐食させる性質がない、でした。設問が問うガス自体の性質です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q22-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "天然ガスは、同じ熱量で比べると石炭や石油より二酸化炭素排出量が少なくなります。",
+      "say": "燃料の比較では、得られる熱をそろえ、そのときに出る二酸化炭素の量を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -280,6 +280,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=22].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22-09-reason",
+        "q22-10-reason",
+        "q22-11-reason",
+        "q22-12-reason"
+      ],
+      "kind": "compare",
+      "title": "ガスを比べるときの基準",
+      "rows": [
+        [
+          "比重",
+          "同じ体積の空気の質量を1として比較"
+        ],
+        [
+          "二酸化炭素",
+          "同じ熱を得るのに出る量を比較"
+        ],
+        [
+          "燃焼時の比較",
+          "天然ガスは石炭や石油よりCO₂排出が少ない"
+        ]
+      ],
+      "caption": "同じ体積で比べる比重と、同じ発熱量で比べる排出を区別"
     }
   ]
 }

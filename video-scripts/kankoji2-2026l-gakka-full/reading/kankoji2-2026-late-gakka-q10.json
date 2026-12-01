@@ -136,7 +136,7 @@
       "id": "q10-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。人体による冷房負荷は顕熱のみという記述です。",
+      "say": "正解は3番。人から出る冷房負荷には、顕熱に加えて潜熱もあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q10-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "人体からは、体温による顕熱と、発汗・呼吸による水蒸気に伴う潜熱の両方が発生する。冷房負荷を顕熱だけとする第3肢が不適当。",
+      "say": "3番は、人から出る熱の負荷が顕熱だけ、でした。顕熱は空気の温度を上げます。人は呼吸や汗でも空気に水蒸気を加えるので、湿度に関わる潜熱も生じます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q10-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。暖房負荷では、日射による取得熱を一般に安全側に見込まず、日射負荷を考慮しない。",
+      "say": "1番は、暖房負荷では一般に日射を考慮しない、でした。暖房が必要な厳しい条件を見積もるため、日射の助けを見込まない計算です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q10-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。冷房負荷は日射や外気条件の時間変化を踏まえ、設問の代表時刻ごとに計算する。",
+      "say": "2番は、冷房負荷を9時、12時、14時、16時で計算する、でした。日差しなどの影響が時間で変わるためです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q10-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エスエイチエフは顕熱負荷を全熱負荷、顕熱と潜熱の合計、で割った割合を表す。",
+      "say": "4番は、顕熱比が全熱に占める顕熱の割合、でした。全熱は顕熱と潜熱を合わせた量です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q10-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "人体の冷房負荷には、顕熱と潜熱の両方があります。",
+      "say": "人の体温で部屋が暖まり、呼吸や汗の蒸発で空気に水蒸気が増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "冷房負荷計算は、一般的に、9 時、12 時、14 時及び 16 時における熱負荷を計算する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q10-11-reason"
       ],
@@ -270,6 +270,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=10].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10-09-reason",
+        "q10-10-reason",
+        "q10-11-reason",
+        "q10-12-reason"
+      ],
+      "kind": "compare",
+      "title": "人から出る冷房負荷",
+      "rows": [
+        [
+          "顕熱",
+          "体から伝わり、室内の温度を上げる"
+        ],
+        [
+          "潜熱",
+          "呼吸や汗の蒸発で空気の水蒸気が増える"
+        ],
+        [
+          "顕熱比",
+          "顕熱負荷 ÷ 全熱負荷"
+        ]
+      ],
+      "caption": "全熱負荷は顕熱と潜熱を合わせたもの"
     }
   ]
 }

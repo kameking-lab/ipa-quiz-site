@@ -142,7 +142,7 @@
       "id": "q50-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。ポンプの現場での調整は不要という記述。4番。屋上の冷却塔は周囲への騒音を考慮しなくてよいという記述です。",
+      "say": "正解は3番と4番。ポンプの現場調整と、屋上の冷却塔の騒音対策を省けるとした記述が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q50-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "機器を据え付けるときは、工場での調整だけで十分か、周囲への影響がないかを確認します。",
+      "say": "機器が正しい位置で動くか、動かしたときに周囲へどんな影響が出るかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "q50-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。機器を安定させ、正しい姿勢で据え付けるため、基礎の据付け面を水平に仕上げる。",
+      "say": "1番は、据え付ける面を水平に仕上げる、でした。機器が傾かないよう土台を整えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q50-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。縦長の自立機器は転倒しやすいので、頂部を躯体に支持するなどの対策を行う。",
+      "say": "2番は、縦長の自立機器の上部を転倒防止金物で支える、でした。頂部を建物の構造部分に支持して倒れるのを防ぎます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -189,7 +189,7 @@
       "id": "q50-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。工場で調整されていても輸送・据付け後の確認と調整が必要で、現場調整不要とはいえない。",
+      "say": "3番は、直結ポンプは工場で軸をそろえたので現場で調整は不要、でした。運ぶ間や据付けの際にずれることがあり、現場で確認して必要に応じ調整します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q50-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。冷却塔のファンや落水による騒音は周囲に影響するため、屋上設置でも対策を考慮する。",
+      "say": "4番は、屋上に置く冷却塔の騒音は考えなくてよい、でした。水が落ちる音や送風機の音は屋上から周囲に届くことがあります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -213,7 +213,7 @@
       "id": "q50-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ポンプは据付け後の心出しを確認し、冷却塔は周囲への騒音も考慮します。",
+      "say": "工場で調整済みでも現場で確かめ、屋上に置く場合も周囲への影響を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "verdict": "correct",
       "judgement_span": "機器を据え付けるコンクリート基礎は、据付け面を水平に仕上げる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q50-10-reason"
       ],
@@ -238,7 +238,7 @@
       "verdict": "correct",
       "judgement_span": "縦横比の大きい自立機器は、転倒防止金物等で機器頂部を構造躯体に支持する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q50-11-reason"
       ],
@@ -293,6 +293,38 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q50-09-reason",
+        "q50-10-reason",
+        "q50-11-reason",
+        "q50-12-reason",
+        "q50-13-reason"
+      ],
+      "kind": "compare",
+      "title": "機器を置いた現場で確認すること",
+      "rows": [
+        [
+          "基礎",
+          "据付け面を水平に仕上げる"
+        ],
+        [
+          "縦長の機器",
+          "頂部を建物の構造部分に支持"
+        ],
+        [
+          "直結ポンプ",
+          "据付け後に軸の中心を確認・調整"
+        ],
+        [
+          "屋上の冷却塔",
+          "落水やファンの騒音を考慮"
+        ]
+      ],
+      "caption": "設置後の状態と周囲への影響を確認する"
     }
   ]
 }

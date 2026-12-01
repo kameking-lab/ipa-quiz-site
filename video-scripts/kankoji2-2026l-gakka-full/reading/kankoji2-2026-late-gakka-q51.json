@@ -142,7 +142,7 @@
       "id": "q51-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。汚水排水ますに泥溜りを設けるという記述。2番。配管から更に配管を吊る共吊りを行うという記述です。",
+      "say": "正解は1番と2番。汚水ますの泥だめと、配管を別の配管からつるす共づりが誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -154,7 +154,7 @@
       "id": "q51-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "排水ますは用途ごとの構造、配管は荷重の支え方が判断の軸です。",
+      "say": "排水の流れを保つ部品と、配管を安全に支える部品を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "q51-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。150ミリメートル以上の泥溜りは雨水ます等の扱いと区別する。汚水ますには泥溜りを設けない。",
+      "say": "1番は、汚水ますに150ミリメートル以上の泥だめを設ける、でした。泥だめで砂などを沈めるのは雨水ますの考え方です。汚水ますでは、底に流れを導く溝を設けます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -177,7 +177,7 @@
       "id": "q51-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。他の管に荷重をかける共吊りは行わず、躯体等から適切な支持材で支持する。",
+      "say": "2番は、並ぶ配管の一つから別の配管をつるす、でした。ほかの管に重さを掛けるのを避け、建物から支持します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -189,7 +189,7 @@
       "id": "q51-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。保護プレートを介して、支持部で断熱材がつぶれて厚さが不足することを防ぐ。",
+      "say": "3番は、冷媒の銅管を支える部分に保護プレートを置く、でした。断熱材が押され、薄くなるのを抑えます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -201,7 +201,7 @@
       "id": "q51-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ステンレス鋼管と鋼製支持金物の間には、異種金属の接触を防ぐ絶縁材を介する。",
+      "say": "4番は、ステンレスと鋼製金物の間にゴムなどを挟む、でした。異なる金属が直接触れないよう絶縁します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -213,7 +213,7 @@
       "id": "q51-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "汚水ますには泥溜りを設けず、配管を別の配管から吊る共吊りは行いません。",
+      "say": "排水ますは用途に合わせて作り、配管の重さは建物から適切な部材で支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "verdict": "correct",
       "judgement_span": "冷媒用断熱材被覆銅管は、断熱材の厚みが減少しないよう支持部に保護プレートを設ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q51-12-reason"
       ],
@@ -260,7 +260,7 @@
       "verdict": "correct",
       "judgement_span": "ステンレス鋼管を鋼製金物で支持する場合、ゴム等の絶縁材を介して支持する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q51-13-reason"
       ],
@@ -300,6 +300,38 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q51-09-reason",
+        "q51-10-reason",
+        "q51-11-reason",
+        "q51-12-reason",
+        "q51-13-reason"
+      ],
+      "kind": "compare",
+      "title": "排水ますと配管の支持方法",
+      "rows": [
+        [
+          "汚水ます",
+          "底の溝で汚水を流す"
+        ],
+        [
+          "雨水ます",
+          "泥だめで雨水の土砂を受ける"
+        ],
+        [
+          "配管のつり方",
+          "他の配管に荷重を掛けず、建物から支持"
+        ],
+        [
+          "保温・金属の保護",
+          "保護プレートや絶縁材を介して支持"
+        ]
+      ],
+      "caption": "汚水ますと雨水ますを区別し、共づりは避ける"
     }
   ]
 }

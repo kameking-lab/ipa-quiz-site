@@ -163,7 +163,7 @@
       "id": "q8-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。丸4、室内から戻る還気の位置です。",
+      "say": "正解は4番。ビー点は、室内から空調機へ戻る空気の位置、丸4です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q8-11-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "線図のビー点は、室内で熱と水蒸気を受け取った後の空気の状態です。システム図では、室内から戻る還気の丸4が対応します。",
+      "say": "4番は、丸4でした。冷やした空気が部屋に入ると、熱と水蒸気を受け取ります。その後に戻ってくる空気が還気です。その状態がビー点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "q8-12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。丸1は外気オーエーの位置で、線図では高温・高湿のエー点に対応する。",
+      "say": "1番は、丸1でした。屋外から入ってくる空気で、線図ではエー点です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -198,7 +198,7 @@
       "id": "q8-13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。丸2はコイル入口付近の混合空気で、外気エーと還気ビーを結ぶ線上のシー点に対応する。",
+      "say": "2番は、丸2でした。外気と室内から戻る空気が混ざって冷却器へ入る場所で、シー点です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -210,7 +210,7 @@
       "id": "q8-14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。丸3はコイルで冷却除湿した後の送風側で、線図のディー点に対応する。",
+      "say": "3番は、丸3でした。冷却器を通って温度が下がり、水分も減った空気で、ディー点です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -222,7 +222,7 @@
       "id": "q8-15-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "外気、混合空気、冷却後の空気、還気の順で状態点を対応させましょう。",
+      "say": "調整した空気が部屋で熱と水蒸気を受け取り、戻ってくる場所をたどります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -364,5 +364,39 @@
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=8].explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8-11-reason",
+        "q8-12-reason",
+        "q8-13-reason",
+        "q8-14-reason"
+      ],
+      "kind": "steps",
+      "title": "冷房時の位置と空気の状態",
+      "rows": [
+        [
+          "丸1・A点",
+          "屋外から入ってくる外気"
+        ],
+        [
+          "丸2・C点",
+          "外気と還気が混ざり、冷却器へ入る"
+        ],
+        [
+          "丸3・D点",
+          "冷却・除湿後に室内へ送る空気"
+        ],
+        [
+          "丸4・B点",
+          "室内から戻る還気"
+        ]
+      ],
+      "caption": "空気を冷やす箇所と、部屋の後で戻る箇所を分ける"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kankoji2/2026-late-q8.png"
   ]
 }

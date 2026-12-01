@@ -136,7 +136,7 @@
       "id": "q4-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。暖房運転中のルームエアコンの吹出口です。",
+      "say": "正解は1番。暖房中のエアコンの吹出口は、冷たい面になりにくい場所です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q4-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "結露は空気に接する表面が露点温度を下回ると生じる。暖房中の吹出口は暖められており、他の三つのように冷えた表面となる箇所ではない。",
+      "say": "1番は、暖房中のエアコンの吹出口でした。暖かい空気が出る場所なので、空気を冷やして水滴を作る面にはなりにくいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q4-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。冬季の外気に面した窓は表面が冷たくなり、室内の水蒸気が結露しやすい。",
+      "say": "2番は、冬に外気に面する窓、でした。室内の空気が、外の寒さで冷えたガラスに触れます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q4-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。夏季に湿った空気が冷たい地下室の壁に触れると、露点を下回って結露しやすい。",
+      "say": "3番は、夏の密閉された地下室の壁、でした。地面に接する壁が冷たいままで、湿った空気が触れると水滴が付きやすくなります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q4-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。熱橋部は周辺より熱が伝わりやすく、冬季には室内側表面温度が低下しやすい。",
+      "say": "4番は、熱橋部でした。断熱が弱いなど、熱が通りやすいところです。寒い時期には室内側の面が冷えやすくなります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q4-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "結露は、空気が触れる表面の温度と露点の関係で考えます。",
+      "say": "結露は、湿った空気に触れる面が、露点より冷えたときに起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,37 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=4].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4-09-reason",
+        "q4-10-reason",
+        "q4-11-reason",
+        "q4-12-reason"
+      ],
+      "kind": "compare",
+      "title": "結露が起きやすい面",
+      "rows": [
+        [
+          "冬の窓",
+          "外気でガラスが冷える"
+        ],
+        [
+          "夏の地下室",
+          "地面に接する壁が冷たい"
+        ],
+        [
+          "熱橋部",
+          "熱を通しやすい部分の表面が冷える"
+        ],
+        [
+          "暖房の吹出口",
+          "暖かい空気が出て、冷えにくい"
+        ]
+      ],
+      "caption": "空気が面に触れて露点を下回るかで考える"
     }
   ]
 }

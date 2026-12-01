@@ -159,7 +159,7 @@
       "id": "q44-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。エー社、シー社です。",
+      "say": "正解は3番。主任技術者を置く必要があるのは、エー社とシー社です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "q44-11-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "管工事業の許可を受けたエー社とシー社は、請負金額にかかわらず主任技術者の配置が必要です。ビー社は許可がなく、300万円の軽微な工事を請け負う者なので、設問で主任技術者を置かなければならない社には含まれません。",
+      "say": "3番は、エー社とシー社でした。エー社とシー社は、どちらも管工事業の許可を受けています。許可を受けた建設業者が工事を施工するので、ここでは両社が主任技術者を配置します。ビー社には建設業の許可がないので、ビー社を含めた組合せは当たりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "q44-12-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "許可を受けた建設業者かどうかを確認して、主任技術者の配置を判断します。",
+      "say": "下請であっても、建設業の許可を受けて工事を行う業者には技術上の管理を行う人が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ社",
       "error_span": "Ａ社",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-11-reason"
       ],
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ社、Ｂ社",
       "error_span": "Ａ社、Ｂ社",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-11-reason"
       ],
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ社、Ｂ社、Ｃ社",
       "error_span": "Ａ社、Ｂ社、Ｃ社",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-11-reason"
       ],
@@ -298,5 +298,30 @@
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://laws.e-gov.go.jp/law/324AC0000000100"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q44-11-reason",
+      "kind": "table",
+      "title": "下請会社が主任技術者を置く条件",
+      "rows": [
+        [
+          "A社",
+          "管工事業の許可あり → 配置が必要"
+        ],
+        [
+          "B社",
+          "建設業の許可なし → この条件の対象外"
+        ],
+        [
+          "C社",
+          "管工事業の許可あり → 配置が必要"
+        ]
+      ],
+      "caption": "建設業の許可があるA社とC社が該当"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kankoji2/2026-late-q44.png"
   ]
 }

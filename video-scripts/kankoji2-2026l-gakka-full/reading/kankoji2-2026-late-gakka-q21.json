@@ -136,7 +136,7 @@
       "id": "q21-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。放水後の消灯でポンプの停止を確認するという記述です。",
+      "say": "正解は3番。放水後に位置表示灯を消して、ポンプ停止を確認するものではありません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q21-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "位置表示灯は屋内消火栓の場所を赤色で示し、点滅によってポンプの始動を確認することもできる。ポンプ停止を確認するために消灯する扱いではない。",
+      "say": "3番は、放水した後に灯りを消してポンプ停止を確かめる、でした。消火栓箱を見つける灯りで、放水後に消灯させて停止を判断するものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q21-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。位置表示灯の点滅を用いて、ポンプが始動したことを確認できる。",
+      "say": "1番は、放水前の点滅でポンプ始動を確認する、でした。消火用の水を送る装置が動いたことを知らせます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q21-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。屋内消火栓の位置を示す表示灯は赤色とされている。",
+      "say": "2番は、表示灯が赤色、でした。消火栓の位置を知らせる灯りの色に決まりがあります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q21-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。消火栓箱の位置を、離れた場所からでも見つけやすくする役割がある。",
+      "say": "4番は、消火栓箱の場所を見つけやすくする、でした。暗いときなどにも、どこから使えるか分かるようにします。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q21-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "消火栓の位置表示灯は、場所の表示とポンプ始動の確認を区別して考えます。",
+      "say": "位置表示灯は、消火栓を見つけるために使います。点滅でポンプの始動を知らせることもあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,6 +267,33 @@
     {
       "claim": "解説に用いる法令・数値・仕様の参照資料",
       "source": "https://laws.e-gov.go.jp/law/336M50000008006"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21-09-reason",
+        "q21-10-reason",
+        "q21-11-reason",
+        "q21-12-reason"
+      ],
+      "kind": "compare",
+      "title": "屋内消火栓の位置表示灯",
+      "rows": [
+        [
+          "通常",
+          "赤色で消火栓箱の場所を伝える"
+        ],
+        [
+          "使用開始",
+          "点滅でポンプの始動を確認できる"
+        ],
+        [
+          "放水後",
+          "消灯させてポンプ停止を確認する仕組みではない"
+        ]
+      ],
+      "caption": "位置の表示とポンプの始動の合図を区別"
     }
   ]
 }

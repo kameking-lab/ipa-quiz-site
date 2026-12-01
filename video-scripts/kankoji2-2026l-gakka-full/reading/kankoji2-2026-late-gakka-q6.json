@@ -136,7 +136,7 @@
       "id": "q6-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。スランプの値が大きいほど流動性が低いという記述です。",
+      "say": "正解は2番。スランプが大きいほど、コンクリートは流れやすいと判断します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q6-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "スランプはコンクリートの軟らかさの指標で、値が大きいほど流動性が高い。大きいほど低いとした第2肢は関係が逆。",
+      "say": "2番は、スランプが大きいと流動性が低い、でした。型を外したときに大きく沈むものほど、柔らかく、流れやすいと判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q6-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。コンクリートの硬化を進める水和反応は、一般に温度が高いほど速く進む。",
+      "say": "1番は、気温が高い方が早く固まる、でした。一般に、セメントと水の反応が速く進むためです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q6-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鉄筋は加熱による材質への影響を避け、原則として常温で曲げ加工する。",
+      "say": "3番は、急な加熱による品質への影響を避け、常温で鉄筋を曲げる、でした。通常は熱を加えずに曲げます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q6-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。打重ねの時間などを管理し、コンクリートが一体化しないコールドジョイントを防ぐ。",
+      "say": "4番は、打込みでコールドジョイントを作らない、でした。先に入れた部分が固まり始める前に次を打ち、境目が弱くなるのを防ぎます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q6-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "スランプが大きいほど流動性は高くなります。",
+      "say": "スランプは、まだ固まっていないコンクリートが自分の重さで沈んだ高さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=6].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6-09-reason",
+        "q6-10-reason",
+        "q6-11-reason",
+        "q6-12-reason"
+      ],
+      "kind": "compare",
+      "title": "コンクリートを打ち込むときの確認",
+      "rows": [
+        [
+          "スランプ",
+          "沈んだ量が大きいほど流れやすい"
+        ],
+        [
+          "気温",
+          "高いと一般に硬化が早い"
+        ],
+        [
+          "打継ぎ",
+          "先の部分が固まり過ぎる前に続けて打つ"
+        ]
+      ],
+      "caption": "コールドジョイントは、打った層の境目が十分に一体化しない状態"
     }
   ]
 }

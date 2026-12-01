@@ -136,7 +136,7 @@
       "id": "q7-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。各室ごとの部分的な温度制御が容易という記述です。",
+      "say": "正解は1番。部屋ごとの温度調整は、定風量単一ダクト方式では容易ではありません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -148,7 +148,7 @@
       "id": "q7-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "定風量単一ダクト方式は一定量の空気を一つの系統から各室へ送り、送風温湿度を調節する。系統内の各室を独立して細かく制御するのは難しい。",
+      "say": "1番は、部屋ごとの温度を簡単に変えられる、でした。定風量単一ダクト方式では、中央の空調機で調整した空気を部屋に送ります。各室で別々に温度を調整する仕組みがありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "q7-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。送風量を一定とし、吹出し空気の温度・湿度を調節して負荷に対応する方式である。",
+      "say": "2番は、風量を一定にし、吹き出す空気の温度と湿度を変える、でした。空気の状態を中央で調整します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -171,7 +171,7 @@
       "id": "q7-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。室内負荷も空気で処理するため送風量が多く、清浄な空気の供給によって清浄度を保ちやすい。",
+      "say": "3番は、ファンコイル併用より風量が多く、部屋の清浄度を保ちやすい、でした。多くの空気を中央でろ過して循環させます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -183,7 +183,7 @@
       "id": "q7-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。各室に独立したファンコイルを置く方式とは異なり、室単位の運転・停止は難しい。",
+      "say": "4番は、部屋ごとの運転と停止が難しい、でした。中央の空調機が複数の部屋に空気を送るためです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "q7-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "定風量単一ダクト方式では、各室を独立して制御するのは難しくなります。",
+      "say": "中央で調整した空気を複数の部屋に送るので、1部屋だけ温度を変えるのは難しくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,33 @@
     {
       "claim": "解説と各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=7].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7-09-reason",
+        "q7-10-reason",
+        "q7-11-reason",
+        "q7-12-reason"
+      ],
+      "kind": "compare",
+      "title": "定風量単一ダクト方式の構成",
+      "rows": [
+        [
+          "中央の空調機",
+          "空気の温度と湿度を調整"
+        ],
+        [
+          "ダクト",
+          "空気を一定の量で各部屋に送る"
+        ],
+        [
+          "各部屋",
+          "温度の個別調整や、個別の運転・停止が難しい"
+        ]
+      ],
+      "caption": "風の量は一定で、吹出し空気の温度と湿度を調整"
     }
   ]
 }
