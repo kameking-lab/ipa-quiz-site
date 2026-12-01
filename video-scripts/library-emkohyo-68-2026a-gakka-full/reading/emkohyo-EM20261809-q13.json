@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述のイとハです。",
+      "say": "正解は一番。試料を発光する液に混ぜるイと、外部標準で計数効率を求めるハが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イのように、試料はシンチレータを含む液に溶かすか乳化します。ハのとおり、外部ガンマ線源を使って計数効率を求められます。ロの化学発光は計数を増やし得るので、過小評価をもたらすという説明は誤りです。ニの水素三と炭素十四は、出力パルスのエネルギー分布の違いを利用すれば同時測定できます。",
+      "say": "一番は、イとハの組合せです。イは、試料液を発光する液に混ぜるという文でした。試料のすぐ近くで光が出るので、届く距離が短いベータ線も数えられます。ハは、外部のガンマ線源で計数効率を求めるという文です。実際の壊変のうち、どの割合を数えられるかを調べます。ロの化学発光では、放射線がなくても化学反応で光が生じます。余分に数えるので、過小ではなく過大評価につながります。ニは、水素三と炭素十四を同時に測れないという文でした。二つの信号のエネルギー分布の違いを利用すれば、同時に評価できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "試料を溶液中に混ぜた状態で測り、計数効率や化学発光の影響を確認します。",
+      "say": "液体シンチレーション測定は放射線が出す光を数えるので、余分な発光と数え落としの両方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,16 +171,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "㋑ ㋥",
-      "error_span": "㋑ ㋥",
+      "judgement_span": "㋥",
+      "error_span": "㋥",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "㋺ ㋩",
-      "error_span": "㋺ ㋩",
+      "judgement_span": "㋺",
+      "error_span": "㋺",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -284,6 +284,32 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://www.envraddb.go.jp/wp-content/uploads/2020/12/No23.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "液体シンチレーション測定",
+      "caption": "発光の原因と計数効率を確認",
+      "rows": [
+        [
+          "イ",
+          "試料を発光する液に溶かすか乳化"
+        ],
+        [
+          "ハ",
+          "外部標準で計数効率を求める"
+        ],
+        [
+          "ロ",
+          "化学発光は余分な計数になる"
+        ],
+        [
+          "ニ",
+          "エネルギー分布を使えば同時測定できる"
+        ]
+      ]
     }
   ]
 }

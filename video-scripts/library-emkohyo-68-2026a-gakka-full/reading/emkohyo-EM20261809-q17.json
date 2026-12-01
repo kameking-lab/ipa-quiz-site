@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。エーはガス捕集用電離箱、ビーは振動容量電位計です。",
+      "say": "正解は四番。ガスを捕集する電離箱と、振動容量電位計の組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "捕集用の電離箱に試料空気を取り込むと、箱の中でトリチウムの放射線が気体を電離します。生じた微小な電離電流を測る組合せが、ガス捕集用電離箱と振動容量電位計です。",
+      "say": "四番は、ガス捕集用電離箱と振動容量電位計でした。電離箱の中で、トリチウムから出る低いエネルギーのベータ線が空気に当たります。空気の粒子が電気を帯びるので、かすかな電流が生じます。その弱い電気の信号を測れる組合せです。二番のコールドトラップは水蒸気の捕集に使えますが、一緒に挙げられた表面障壁型シリコン検出器は、ここでは適する組合せではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "捕集器具と測定器は、試料の形態と、取り出す信号に合わせて組み合わせます。",
+      "say": "トリチウムの測定では、捕集器具が空気中の形に合うかと、検出器がベータ線の信号を測れるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,9 +171,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ⓐ コールドトラップ ／ Ⓑ 表面障壁型Si 半導体検出器",
-      "error_span": "Ⓐ コールドトラップ ／ Ⓑ 表面障壁型Si 半導体検出器",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "表面障壁型Si 半導体検出器",
+      "error_span": "表面障壁型Si 半導体検出器",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -264,6 +264,28 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_11-03-01-09.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "電離箱でトリチウムを測る",
+      "caption": "捕集する器具と信号を読む機器を対にする",
+      "rows": [
+        [
+          "空気を取り込む",
+          "ガス捕集用電離箱"
+        ],
+        [
+          "β線が気体に当たる",
+          "電気を帯びた粒子が生じる"
+        ],
+        [
+          "信号を読む",
+          "振動容量電位計"
+        ]
+      ]
     }
   ]
 }

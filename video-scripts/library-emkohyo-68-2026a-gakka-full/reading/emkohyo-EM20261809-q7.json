@@ -139,7 +139,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「銀を添加した硫化亜鉛シンチレーション式サーベイメータを用いて、水素三を測定する」です。",
+      "say": "正解は四番。アルファ線用の硫化亜鉛の測定器をトリチウムに使う組合せが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "銀を加えた硫化亜鉛を用いるシンチレーション式サーベイメータは主にアルファ線用です。水素三、つまりトリチウムの放射線は低エネルギーのベータ線で、この組合せでは適切に測定できません。",
+      "say": "四番は、銀を加えた硫化亜鉛の検出器で水素三を測るという文でした。水素三はトリチウムとも呼び、低いエネルギーのベータ線を出します。硫化亜鉛の測定器は主にアルファ線に反応するので、この組合せは合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。液体シンチレーション検出器では、試料を発光する液に混ぜてベータ線を測れます。",
+      "say": "一番は、リン三十二を液体シンチレーション検出器で測る組合せでした。放射線が通ると光を出す液を使って、リン三十二のベータ線を捉えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。ヨウ化ナトリウムを用いた計測器は、コバルト六十のガンマ線の測定に使えます。",
+      "say": "二番は、ヨウ化ナトリウムでコバルト六十を測る組合せでした。この材料は、ガンマ線が当たったときに出る光で測定します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "検出器と核種の対応は、放射線の種類とエネルギーから判断します。",
+      "say": "検出器を選ぶには、核種が出す放射線の種類と、検出器がどの種類に反応するかを照らし合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,8 +217,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ZnS(Ag)シンチレーション式サーベイメータを用いて、³H を測定する。",
-      "error_span": "ZnS(Ag)シンチレーション式サーベイメータを用いて、³H を測定する。",
+      "judgement_span": "ZnS(Ag)シンチレーション式サーベイメータ",
+      "error_span": "ZnS(Ag)シンチレーション式サーベイメータ",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -309,6 +309,36 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_09-04-03-04.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "核種が放出する線と検出器",
+      "caption": "シンチレーションは放射線による発光を利用",
+      "rows": [
+        [
+          "水素3",
+          "低エネルギーのβ線"
+        ],
+        [
+          "硫化亜鉛の測定器",
+          "主にα線"
+        ],
+        [
+          "リン32",
+          "β線を液体検出器で測れる"
+        ],
+        [
+          "コバルト60",
+          "γ線をヨウ化ナトリウムで測れる"
+        ]
+      ]
     }
   ]
 }

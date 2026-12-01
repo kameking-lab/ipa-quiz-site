@@ -139,7 +139,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。マンガン五十四、カドミウム百九、アメリシウム二百四十一です。",
+      "say": "正解は三番。校正に使える組合せは、マンガン五十四、カドミウム百九、アメリシウム二百四十一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "マンガン五十四、カドミウム百九、アメリシウム二百四十一は、既知の光子エネルギーを利用でき、校正用線源に用いられます。ベータ線を主に測る核種や、ベリリウムと組み合わせた中性子線源を含む組合せは、ここでは該当しません。",
+      "say": "三番のマンガン五十四、カドミウム百九、アメリシウム二百四十一では、決まったエネルギーの光子を利用できます。校正では、既知のエネルギーの光で、装置が示す値の目盛を合わせます。ベータ線の測定が主な核種を混ぜた組合せは、この校正用には合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。ベリリウムとの組合せで示された三つは、中性子線源として使われる組合せです。",
+      "say": "四番は、ベリリウムと組み合わせた線源でした。ここで挙げられた組合せは中性子線源です。ガンマ線のエネルギー目盛を合わせる選択肢からは外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エネルギーの校正には、既知のエネルギーの光子を出す線源を使います。",
+      "say": "エネルギー分析装置の校正は、既知のエネルギーに対してどこにピークが出るかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "¹²⁴Sb-Be、²²⁶Ra-Be、²⁴¹Am-Be",
-      "error_span": "¹²⁴Sb-Be、²²⁶Ra-Be、²⁴¹Am-Be",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -343,6 +343,27 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_08-01-03-16.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "校正したい放射線に線源を合わせる",
+      "caption": "基準となる光子のエネルギーが既知",
+      "rows": [
+        [
+          "3番",
+          "既知の光子エネルギーを使える核種"
+        ],
+        [
+          "4番",
+          "中性子線源の組合せ"
+        ]
+      ]
     }
   ]
 }

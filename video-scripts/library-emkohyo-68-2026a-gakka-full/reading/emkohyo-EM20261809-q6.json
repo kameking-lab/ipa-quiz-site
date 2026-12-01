@@ -155,7 +155,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。百です。",
+      "say": "正解は四番。対象のガンマ線は一秒当たり約百個です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "〇点四四一メガ電子ボルトの準位には、直接の六十八パーセントと、上の準位に入る二十四パーセントの半分が入ります。合計八十パーセントのうち半分は内部転換電子になるので、ガンマ線は壊変一回当たり〇点四個です。毎秒二百五十回の壊変では毎秒百個です。",
+      "say": "四番の毎秒百個を計算します。初めの放射能は二百五十ベクレル、つまり一秒に二百五十回の壊変です。条件は、目標の準位へ直接入る割合が六十八パーセント。上の準位に入る割合は二十四パーセントで、二つの経路に等しく分かれます。目標へ来るのはその半分の十二パーセントなので、直接の分と足して八十パーセントです。目標から原子核が低い状態へ移るとき、その半分が内部転換電子という別の粒子に当たります。ガンマ線になるのは残りの半分。二百五十に〇点八と〇点五を掛けて、毎秒百個です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "目標の準位に入る割合を合計し、そのうちガンマ線として出る割合を掛けます。",
+      "say": "壊変の経路が枝分かれするときは、目標の状態に来る割合を足し、そこから目的の放射線が出る割合を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "85",
-      "error_span": "85",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "200",
-      "error_span": "200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -310,6 +310,39 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://www.envraddb.go.jp/wp-content/uploads/2020/12/No7.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "0.441 MeVのγ線の個数",
+      "caption": "目標へ入る割合とγ線として出る割合を掛ける",
+      "pinned_numbers": [
+        "壊変 250 Bq",
+        "直接 68%",
+        "上の準位 24%",
+        "内部転換電子 50%"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "上から目標に来る",
+          "24% × 1/2 ＝ 12%"
+        ],
+        [
+          "目標への割合",
+          "68% ＋ 12% ＝ 80%"
+        ],
+        [
+          "γ線として出る割合",
+          "80% × 1/2 ＝ 40%"
+        ],
+        [
+          "1秒当たり",
+          "250 × 0.40 ＝ 100個"
+        ]
+      ]
     }
   ]
 }

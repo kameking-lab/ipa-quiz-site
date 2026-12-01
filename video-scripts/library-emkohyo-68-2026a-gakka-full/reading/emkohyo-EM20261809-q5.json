@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。「ストロンチウム九十の壊変核種であるイットリウム九十からのベータ線の空気中における最大飛程は、八十センチメートル程度である」です。",
+      "say": "正解は一番。イットリウム九十のベータ線が空気中で届く最大距離を、八十センチ程度とした説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イットリウム九十が放出するベータ線には、最大で約二点二八メガ電子ボルトのものがあります。空気中での最大飛程はメートル単位なので、約八十センチメートルとした一番は小さすぎます。",
+      "say": "一番は、イットリウム九十から出るベータ線は空気中で最大八十センチほど進むという文でした。最大飛程は、飛び出した粒子が進める最大の距離を指します。この核種には高いエネルギーのベータ線があり、空気中ではメートル単位まで届きます。四番のアルファ粒子は、人体組織では数十マイクロメートルほどの短い距離でエネルギーを失います。そのため、短い距離で多くの原子を電離させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ベータ線の飛程を考えるときは、粒子のエネルギーと通過する物質を確認します。",
+      "say": "放射線がどこまで届くかは、出るときのエネルギーと、通る物質の両方で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,8 +166,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "⁹⁰Sr の壊変核種である⁹⁰Y からのβ線の空気中における最大飛程は、80cm 程度である。",
-      "error_span": "⁹⁰Sr の壊変核種である⁹⁰Y からのβ線の空気中における最大飛程は、80cm 程度である。",
+      "judgement_span": "80cm 程度",
+      "error_span": "80cm 程度",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -190,9 +190,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "α粒子は人体組織中で数十µm 程度の飛程を持つが、この距離で全エネルギーを失うことから比電離は大きい。",
+      "judgement_span": "数十µm 程度の飛程",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -297,6 +297,24 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_08-01-02-02.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "放射線の飛程と物質",
+      "caption": "粒子の種類と通る物質を確認",
+      "rows": [
+        [
+          "イットリウム90のβ線・空気中",
+          "最大飛程はメートル単位"
+        ],
+        [
+          "α粒子・人体組織中",
+          "飛程は数十 µm程度"
+        ]
+      ]
     }
   ]
 }

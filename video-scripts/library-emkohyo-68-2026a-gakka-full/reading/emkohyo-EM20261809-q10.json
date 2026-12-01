@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。空欄イは表面障壁型、空欄ロはイオン注入型、空欄ハは五点四九メガ電子ボルト、空欄ニはアルファ反跳です。",
+      "say": "正解は五番。表面障壁型からイオン注入型へ移り、五点四九メガ電子ボルトのアルファ線とアルファ反跳が入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "以前の表面障壁型に代わり、堅牢で安定なイオン注入型が主流です。分解能の評価は、アメリシウム二百四十一が出す五点四九メガ電子ボルトのアルファ線のピークの半値幅で行います。真空中では、アルファ壊変に伴う反跳で検出器が汚染されることがあります。",
+      "say": "五番では、従来が表面障壁型、最近の主流がイオン注入型でした。イオン注入型は壊れにくく、測定が安定します。分解能は、近いエネルギーを見分ける力です。基準には、アメリシウム二百四十一の五点四九メガ電子ボルトのアルファ線を使い、信号の山の高さが半分の所で幅を測ります。最後のアルファ反跳とは、粒子を放出した反動で残った原子核が逆に動くことです。その原子核が検出器に付着することがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "検出器の方式、分解能を測る線、試料からの反跳を一組で確認します。",
+      "say": "アルファ線の測定では、基準の線で分解能を評価し、反跳で検出器が汚れないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,8 +176,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "㋑ イオン注入型 ／ ㋺ 表面障壁型 ／ ㋩ 59.5 keV ／ ㋥ α反跳",
-      "error_span": "㋑ イオン注入型 ／ ㋺ 表面障壁型 ／ ㋩ 59.5 keV ／ ㋥ α反跳",
+      "judgement_span": "59.5 keV",
+      "error_span": "59.5 keV",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -192,8 +192,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "㋑ 表面障壁型 ／ ㋺ アモルファス ／ ㋩ 1.02 MeV ／ ㋥ 波高欠損",
-      "error_span": "㋑ 表面障壁型 ／ ㋺ アモルファス ／ ㋩ 1.02 MeV ／ ㋥ 波高欠損",
+      "judgement_span": "波高欠損",
+      "error_span": "波高欠損",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -310,6 +310,32 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://atomica.jaea.go.jp/data/detail/dat_detail_08-04-03-03.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "α線検出器の方式と分解能",
+      "caption": "基準の線のピーク幅を測る",
+      "rows": [
+        [
+          "従来型",
+          "表面障壁型Si"
+        ],
+        [
+          "現在の主流",
+          "イオン注入型Si"
+        ],
+        [
+          "基準のα線",
+          "アメリシウム241の5.49 MeV"
+        ],
+        [
+          "汚染の原因の1つ",
+          "α反跳による付着"
+        ]
+      ]
     }
   ]
 }
