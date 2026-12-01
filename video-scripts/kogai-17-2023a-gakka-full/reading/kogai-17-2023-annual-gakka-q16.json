@@ -1,0 +1,282 @@
+{
+  "question_id": "kogai-17-2023-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20240724190442id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R05_17.pdf",
+    "answer_url": "https://web.archive.org/web/20240724173311id_/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR05_20231019.pdf"
+  },
+  "original": {
+    "prompt": "ダスト濃度測定において，全断面を断面積10 m²のA区画，断面積15 m²のB区画，断面積20 m²のC区画に三分割し，各断面の排ガス流速とダスト濃度の測定値として下表のような数値を得た。このときの平均ダスト濃度（g/m³）は，およそいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4.0"
+      },
+      {
+        "label_official": "2",
+        "text": "4.3"
+      },
+      {
+        "label_official": "3",
+        "text": "4.8"
+      },
+      {
+        "label_official": "4",
+        "text": "5.1"
+      },
+      {
+        "label_official": "5",
+        "text": "5.4"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "全断面の平均ダスト濃度はおよそいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。区画別の流量と濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダスト濃度測定において、全断面を断面積10平方メートルのエー区画、断面積15平方メートルのビー区画、断面積20平方メートルのシー区画に三分割し、各断面の排ガス流速とダスト濃度の測定値として下表のような数値を得た。このときの平均ダスト濃度、グラム毎立方メートル、は、およそいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_overview01",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の列は、区画、断面積、排ガス流速、ダスト濃度です。エーは10平方メートル、毎秒8点ゼロメートル、1立方メートルあたり3点ごグラム。ビーは15平方メートル、毎秒10メートル、1立方メートルあたり6点よんグラム。シーは20平方メートル、毎秒12メートル、1立方メートルあたり5点よんグラムです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1立方メートルあたり4点ゼログラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1立方メートルあたり4点さんグラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1立方メートルあたり4点はちグラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1立方メートルあたり5点いちグラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、1立方メートルあたり5点よんグラム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全断面の平均ダスト濃度はおよそいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。答えの選択肢は、1立方メートルあたり5点よんグラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.reason01",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1立方メートルあたり5点よんグラムでした。条件を区画ごとに見ます。エーの面積は10、流速は8点ゼロ、濃度は3点ごです。ビーは15、10、6点よんです。シーは20、12、5点よんです。まず面積に流速を掛けます。1秒あたり80、150、240立方メートルが通ります。それぞれの流量に濃度を掛けると、毎秒280、960、1296グラムです。合計2536グラムを流量の合計470立方メートルで割り、1立方メートルあたり約5点よんグラムです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず区画ごとの流量を求め、全ダスト量を全流量で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason01"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4.3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason01"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason01"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason01"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "5.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kogai-17/2023-q16.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.reason01",
+      "kind": "calc",
+      "title": "区画別の流量と濃度",
+      "rows": [
+        [
+          "排ガス流量",
+          "80 + 150 + 240 = 470 m³/s"
+        ],
+        [
+          "ダスト量",
+          "280 + 960 + 1296 = 2536 g/s"
+        ],
+        [
+          "平均濃度",
+          "2536 ÷ 470 ≈ 5.4 g/m³"
+        ]
+      ],
+      "pinned_numbers": [
+        "A 10 m²・8.0 m/s・3.5 g/m³",
+        "B 15 m²・10 m/s・6.4 g/m³",
+        "C 20 m²・12 m/s・5.4 g/m³"
+      ],
+      "progressive": true,
+      "caption": "濃度は区画別の流量で重みを付ける"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g/m³",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "グラム毎立方メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字記号",
+      "reading": "シー"
+    }
+  ]
+}
