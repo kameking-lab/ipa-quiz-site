@@ -122,6 +122,16 @@
     {
       "id": "s09",
       "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "打継部はコンクリートの連続性が変わり、ひび割れが発生しやすい箇所です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イについて。下面を覆うデッキプレートがあると、下面から水分が抜けにくくなります。",
       "transform_codes": [
@@ -130,7 +140,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "s10",
+      "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
       "say": "ロについて。埋込み配管があることを、ひび割れを防ぐ条件にはできません。",
@@ -140,7 +150,7 @@
       "choice_label": "ロ"
     },
     {
-      "id": "s11",
+      "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
       "say": "ニについて。下面の断熱材は下面からの乾燥を妨げるため、記述は不適切です。",
@@ -150,10 +160,10 @@
       "choice_label": "ニ"
     },
     {
-      "id": "s12",
+      "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "打継部はコンクリートの連続性が変わり、ひび割れが発生しやすい箇所です。",
+      "say": "コンクリートを別の時点で打ち込んだ境は、ひび割れを点検する箇所です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,17 +175,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "デッキプレート型枠に打ち込まれた場合は、乾燥しやすい。",
-      "error_span": null,
+      "error_span": "デッキプレート型枠に打ち込まれた場合は、乾燥しやすい。",
       "reason_mode": "brief",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スラブ内に配管が打ち込まれている場合は、ひび割れが発生しにくい。",
-      "error_span": null,
+      "error_span": "スラブ内に配管が打ち込まれている場合は、ひび割れが発生しにくい。",
       "reason_mode": "brief",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
@@ -183,15 +193,15 @@
       "judgement_span": "コンクリートの打継部は、ひび割れが発生しやすい。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "s12"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "スラブ下に断熱材がある場合は、乾燥しやすい。",
-      "error_span": null,
+      "error_span": "スラブ下に断熱材がある場合は、乾燥しやすい。",
       "reason_mode": "brief",
-      "covered_by": "s11"
+      "covered_by": "s12"
     }
   ]
 }

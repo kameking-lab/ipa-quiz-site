@@ -29,7 +29,7 @@
     "answer_official_label": "ハ"
   },
   "ask": {
-    "text": "エム45かける1.5引く6エイチと表記されたねじの呼び方として、正しいものを一つ選んでください。",
+    "text": "エム45、ピッチ1.5、公差域クラスは6、大文字のエイチと表記されたねじの呼び方として、正しいものを一つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -48,11 +48,9 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "エム45かける1.5引く6エイチと表記されたねじの呼び方として、正しいものはどれか。",
+      "say": "エム45、ピッチ1.5、公差域クラスは6、大文字のエイチと表記されたねじの呼び方として、正しいものはどれか。",
       "transform_codes": [
-        "format",
-        "formula",
-        "label"
+        "format"
       ],
       "choice_label": null
     },
@@ -60,7 +58,7 @@
       "id": "s03",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。メートル並目ねじ、めねじの等級6大文字のエイチ。",
+      "say": "イ。メートル並目ねじ、めねじの等級6、大文字のエイチ。",
       "transform_codes": [
         "label",
         "format"
@@ -71,7 +69,7 @@
       "id": "s04",
       "role": "choice",
       "source_ref": "choices[ロ]",
-      "say": "ロ。メートル細目ねじ、おねじの等級6大文字のエイチ。",
+      "say": "ロ。メートル細目ねじ、おねじの等級6、大文字のエイチ。",
       "transform_codes": [
         "label",
         "format"
@@ -82,7 +80,7 @@
       "id": "s05",
       "role": "choice",
       "source_ref": "choices[ハ]",
-      "say": "ハ。メートル細目ねじ、めねじの等級6大文字のエイチ。",
+      "say": "ハ。メートル細目ねじ、めねじの等級6、大文字のエイチ。",
       "transform_codes": [
         "label",
         "format"
@@ -93,7 +91,7 @@
       "id": "s06",
       "role": "choice",
       "source_ref": "choices[ニ]",
-      "say": "ニ。メートル並目ねじ、おねじの等級6大文字のエイチ。",
+      "say": "ニ。メートル並目ねじ、おねじの等級6、大文字のエイチ。",
       "transform_codes": [
         "label",
         "format"
@@ -104,7 +102,7 @@
       "id": "s07",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "エム45かける1.5引く6エイチと表記されたねじの呼び方として、正しいものを一つ選んでください。",
+      "say": "エム45、ピッチ1.5、公差域クラスは6、大文字のエイチと表記されたねじの呼び方として、正しいものを一つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -114,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。メートル細目ねじ、めねじの等級6大文字のエイチです。",
+      "say": "正解はハ。メートル細目ねじ、めねじの等級6、大文字のエイチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +145,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "メートル並目ねじ、めねじの等級6H",
-      "error_span": null,
+      "error_span": "メートル並目ねじ、めねじの等級6H",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -155,7 +153,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "メートル細目ねじ、おねじの等級6H",
-      "error_span": null,
+      "error_span": "メートル細目ねじ、おねじの等級6H",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -171,36 +169,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "メートル並目ねじ、おねじの等級6H",
-      "error_span": null,
+      "error_span": "メートル並目ねじ、おねじの等級6H",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
   ],
   "symbols": [
     {
-      "literal": "×",
-      "meaning": "乗算または寸法の組合せ",
-      "reading": "かける"
+      "literal": "M45×1.5－6H",
+      "meaning": "メートルねじの呼び・ピッチ・公差域クラス",
+      "reading": "エム45、ピッチ1.5、公差域クラスは6、大文字のエイチ"
     },
     {
-      "literal": "M",
-      "meaning": "略語・型番または文字ラベル",
-      "reading": "エム"
+      "literal": "6H",
+      "meaning": "ねじの公差域クラス",
+      "reading": "6、大文字のエイチ"
     },
     {
       "literal": "H",
       "meaning": "略語・型番または文字ラベル",
       "reading": "エイチ"
-    },
-    {
-      "literal": "－",
-      "meaning": "記号",
-      "reading": "引く"
-    },
-    {
-      "literal": "6H",
-      "meaning": "ねじの公差域クラス",
-      "reading": "6大文字のエイチ"
     }
   ]
 }
