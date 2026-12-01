@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-tochigi-2025-annual-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r7chouri_moudai.pdf#page=5",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r7chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2025-08-06"
+  },
+  "original": {
+    "prompt": "次の穀類に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "穀類は、外皮、胚芽、胚乳の3つの部分からできていて、そのうち胚芽はでん粉を多く含んでいるが、たんぱく質、脂質、ビタミン B1 は少ない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "うるち米のアミロースとアミロペクチンの割合は、およそ2：8程度である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "日本酒の醸造には、一般にもち米が使われる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "麦には、小麦、大麦、えん麦、ライ麦などがあり、米と比較すると、たんぱく質、脂質が極めて少ない。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "穀類に関する記述のうち、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。穀類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の穀類に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、穀類は、外皮、胚芽、胚乳の3つの部分からできていて、そのうち胚芽はでん粉を多く含んでいるが、たんぱく質、脂質、ビタミン、ビー1は少ない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、うるち米のアミロースとアミロペクチンの割合は、およそ2対8程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、日本酒の醸造には、一般にもち米が使われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、麦には、小麦、大麦、えん麦、ライ麦などがあり、米と比較すると、たんぱく質、脂質が極めて少ない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "穀類に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。うるち米のアミロースとアミロペクチンの割合は、およそ2対8程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、うるち米のアミロースとアミロペクチンの割合は、およそ2対8程度であるという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "一般的なうるち米のでん粉は、アミロース約2割とアミロペクチン約8割からなる。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、穀類は、外皮、胚芽、胚乳の3つの部分からできていて、そのうち胚芽はでん粉を多く含んでいるが、たんぱく質、脂質、ビタミン、ビー1は少ないという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "穀類のでん粉は主として胚乳にあり、胚芽には脂質やビタミンBサブ1などが含まれる。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、日本酒の醸造には、一般にもち米が使われるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "日本酒の醸造には一般にうるち米から選ばれた酒造用の米などを使います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、麦には、小麦、大麦、えん麦、ライ麦などがあり、米と比較すると、たんぱく質、脂質が極めて少ないという内容でした。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "小麦などの麦類には、精白米よりたんぱく質などを多く含むものがある。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "一般的なうるち米のでん粉は、アミロース約2割とアミロペクチン約8割からなる。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "穀類は、外皮、胚芽、胚乳の3つの部分からできていて、そのうち胚芽はでん粉を多く含んでいるが、たんぱく質、脂質、ビタミン B1 は少ない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "うるち米のアミロースとアミロペクチンの割合は、およそ2：8程度である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "日本酒の醸造には、一般にもち米が使われる",
+      "error_span": "日本酒の醸造には、一般にもち米が使われる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "麦には、小麦、大麦、えん麦、ライ麦などがあり、米と比較すると、たんぱく質、脂質が極めて少ない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "数の比",
+      "reading": "対"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "穀類",
+      "rows": [
+        [
+          "イ",
+          "一般的なうるち米のでん粉は、アミロース約2割とアミロペクチン約8割からなる"
+        ],
+        [
+          "ア",
+          "穀類のでん粉は主として胚乳にあり、胚芽には脂質やビタミンB₁などが含まれる"
+        ],
+        [
+          "ウ",
+          "日本酒の醸造には一般にうるち米から選ばれた酒造用の米などを使う"
+        ],
+        [
+          "エ",
+          "小麦などの麦類には、精白米よりたんぱく質などを多く含むものがある"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "chori-tochigi-2025-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.tochigi.lg.jp/e07/documents/r7chouri_moudai.pdf#page=5",
+    "answer_url": "https://www.pref.tochigi.lg.jp/e07/documents/r7chouri_kaitou.pdf#page=1",
+    "law_reference_date": "2025-08-06"
+  },
+  "original": {
+    "prompt": "次の野菜類に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "野菜類は、一般に水分が 80～90％前後と多く、たんぱく質、脂質、炭水化物が少ない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "えだまめやかぼちゃは、果菜類に分類される。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "だいこんは、でんぷん分解酵素であるアリシンを含む。"
+      },
+      {
+        "label_official": "エ",
+        "text": "緑黄色野菜は、原則として、可食部 100g あたりカロテンを 600μg 以上含む。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "野菜類に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。野菜類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の野菜類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、野菜類は、一般に水分が、80から90パーセント前後と多く、たんぱく質、脂質、炭水化物が少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、えだまめやかぼちゃは、果菜類に分類される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、だいこんは、でんぷん分解酵素であるアリシンを含む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、緑黄色野菜は、原則として、可食部、100グラム、あたりカロテンを、600マイクログラム、以上含む。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "野菜類に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。だいこんは、でんぷん分解酵素であるアリシンを含む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "酵素は、体の中などで化学反応を助ける物質です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、だいこんは、でんぷん分解酵素であるアリシンを含むという内容でした。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "だいこんに含まれるでん粉分解酵素はアミラーゼです。アリシンはにんにくなどの香りに関わる成分です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、野菜類は、一般に水分が、80から90パーセント前後と多く、たんぱく質、脂質、炭水化物が少ないという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "多くの野菜は水分が多く、一般にたんぱく質や脂質は少ない。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、えだまめやかぼちゃは、果菜類に分類されるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "枝豆はさやの中の未熟な種子、かぼちゃは果実を食べる野菜であり、果菜類として扱われる。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、緑黄色野菜は、原則として、可食部、100グラム、あたりカロテンを、600マイクログラム、以上含むという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "緑黄色野菜は原則として可食部100グラム当たり600µg以上のカロテンを含み、食べる量などを考慮した例外もある。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "アリシンはにんにくなどの香りに関わる成分です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "野菜類は、一般に水分が 80～90％前後と多く、たんぱく質、脂質、炭水化物が少ない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "えだまめやかぼちゃは、果菜類に分類される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "だいこんは、でんぷん分解酵素であるアリシンを含む",
+      "error_span": "だいこんは、でんぷん分解酵素であるアリシンを含む",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10",
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "緑黄色野菜は、原則として、可食部 100g あたりカロテンを 600μg 以上含む",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "野菜類",
+      "rows": [
+        [
+          "酵素",
+          "体の中などで化学反応を助ける物質"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}
