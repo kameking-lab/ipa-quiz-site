@@ -1,0 +1,210 @@
+{
+  "question_id": "chori-nara-2024-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nara.jp/secure/313671/R6cyori.pdf#page=7",
+    "answer_url": "https://www.pref.nara.jp/secure/313671/R6cyorikai.pdf#page=1",
+    "law_reference_date": "2024-07-14"
+  },
+  "original": {
+    "prompt": "じゃがいもに関する記述として、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "貯蔵温度は、25℃が最適温度である。"
+      },
+      {
+        "label_official": "2",
+        "text": "加熱すると、含まれていたビタミンＣが全て失われる。"
+      },
+      {
+        "label_official": "3",
+        "text": "皮の緑色の部分や芽に、ソラニンという有毒物質が含まれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "メークインは、煮物に向いていない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "じゃがいもに関する記述として、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。じゃがいもの特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "じゃがいもに関する記述として、正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。貯蔵温度は、25度が最適温度である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加熱すると、含まれていたビタミンシーが全て失われる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。皮の緑色の部分や芽に、ソラニンという有毒物質が含まれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。メークインは、煮物に向いていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "じゃがいもに関する記述として、正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。皮の緑色の部分や芽に、ソラニンという有毒物質が含まれるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "じゃがいもの芽と緑色になった部分には、ソラニンなどが多い。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、25度では発芽や品質低下が進みやすい。じゃがいもは一般に光を避けて涼しく保管する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、加熱中にビタミンシーが減ることはあるが、すべてが失われるわけではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、メークインは粘質で煮くずれしにくいため、煮物に向く。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "じゃがいもの芽や緑色の部分は、調理前に除きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "貯蔵温度は、25℃が最適温度である。",
+      "error_span": "貯蔵温度は、25℃が最適温度である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "加熱すると、含まれていたビタミンＣが全て失われる。",
+      "error_span": "加熱すると、含まれていたビタミンＣが全て失われる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "皮の緑色の部分や芽に、ソラニンという有毒物質が含まれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "メークインは、煮物に向いていない。",
+      "error_span": "メークインは、煮物に向いていない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字または識別子",
+      "reading": "シー"
+    }
+  ]
+}

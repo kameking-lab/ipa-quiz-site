@@ -1,0 +1,206 @@
+{
+  "question_id": "chori-nara-2024-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nara.jp/secure/313671/R6cyori.pdf#page=3",
+    "answer_url": "https://www.pref.nara.jp/secure/313671/R6cyorikai.pdf#page=1",
+    "law_reference_date": "2024-07-14"
+  },
+  "original": {
+    "prompt": "環境衛生に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般廃棄物は、市町村の責任で処理しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "ホルムアルデヒドは、シックハウス症候群の原因となる化学物質の一つである。"
+      },
+      {
+        "label_official": "3",
+        "text": "一酸化炭素は、無味、無臭の猛毒の気体であり、頭痛、めまい、吐き気等を引き起こす。"
+      },
+      {
+        "label_official": "4",
+        "text": "室内の快適な湿度の目安は、20～30％である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "環境衛生に関する記述について、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": null,
+      "say": "問4。室内の環境衛生。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "環境衛生に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般廃棄物は、市町村の責任で処理しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ホルムアルデヒドは、シックハウス症候群の原因となる化学物質の一つである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一酸化炭素は、無味、無臭の猛毒の気体であり、頭痛、めまい、吐き気等を引き起こす。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。室内の快適な湿度の目安は、20から30パーセントである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環境衛生に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。室内の快適な湿度の目安は、20から30パーセントであるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "20から30パーセントは乾燥し過ぎる。建築物環境衛生管理基準の相対湿度の範囲は40から70パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、市町村は区域内の一般廃棄物を適正に処理する責任を負う。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、建材などから放散されるホルムアルデヒドはシックハウス症候群の原因の一つです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、一酸化炭素は無色無臭の気体で、中毒による頭痛や吐き気などを起こす。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築物の環境基準は、相対湿度の下限と上限を一組で押さえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般廃棄物は、市町村の責任で処理しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ホルムアルデヒドは、シックハウス症候群の原因となる化学物質の一つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一酸化炭素は、無味、無臭の猛毒の気体であり、頭痛、めまい、吐き気等を引き起こす。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "室内の快適な湿度の目安は、20～30％である。",
+      "error_span": "室内の快適な湿度の目安は、20～30％である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}
