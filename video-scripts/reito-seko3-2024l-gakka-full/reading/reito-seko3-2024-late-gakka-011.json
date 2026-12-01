@@ -1,0 +1,172 @@
+{
+  "question_id": "reito-seko3-2024-late-gakka-011",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D11-3%E7%B4%9A%E3%80%80%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D11-%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "title": "問11。断熱。",
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、ロックウール保温材は、発泡プラスチック保温材の一つとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "11"
+  },
+  "ask": {
+    "text": "日本産業規格についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。断熱。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、ロックウール保温材は、発泡プラスチック保温材の一つとされている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q11.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、日本産業規格、ジス、によれば、ロックウール保温材は、発泡プラスチック保温材の一つとされているという内容でした。ロックウールは無機繊維系の保温材です。樹脂を発泡させるプラスチック系保温材とは材料の分類が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q11.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "樹脂を発泡させるプラスチック系保温材とは材料の分類が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.reason1",
+        "q11.summary1"
+      ],
+      "kind": "table",
+      "title": "断熱",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断の根拠",
+          "ロックウールは無機繊維系の保温材です"
+        ],
+        [
+          "補足",
+          "樹脂を発泡させるプラスチック系保温材とは材料の分類が異なります"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "略称または単位",
+      "reading": "ジス"
+    }
+  ]
+}
