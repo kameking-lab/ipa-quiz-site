@@ -1,0 +1,250 @@
+{
+  "question_id": "au-2023a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "債権管理システムから出力された債権残高の集計処理結果を用いて,経理部門が事後的に実施できる、債権残高に関する異常の有無の検証に有効な方法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "債権データ生成時における、得意先コードを用いた得意先マスターと債権データとの自動マッチング"
+      },
+      {
+        "label_official": "イ",
+        "text": "債権データの金額項目のフォーマットチェック"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スプレッドシートを用いた売掛債権回転期間の前年同期比較チェック"
+      },
+      {
+        "label_official": "エ",
+        "text": "正規の権限者による操作に限定するアクセスコントロール"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "債権残高に関する異常の有無の検証に有効な方法について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。内部統制。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "債権管理システムから出力された債権残高の集計処理結果を用いて、経理部門が事後的に実施できる、債権残高に関する異常の有無の検証に有効な方法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。債権データ生成時における、得意先コードを用いた得意先マスターと債権データとの自動マッチング。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。債権データの金額項目のフォーマットチェック。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。スプレッドシートを用いた売掛債権回転期間の前年同期比較チェック。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。正規の権限者による操作に限定するアクセスコントロール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "債権残高に関する異常の有無の検証に有効な方法について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。スプレッドシートを用いた売掛債権回転期間の前年同期比較チェックという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、スプレッドシートを用いた売掛債権回転期間の前年同期比較チェックという内容でした。正しいです。残高と売上の関係から売掛債権回転期間を求め、前年同期と比較します。取引量の変動も踏まえた上で、回収遅延などの異常の兆候を経理部門が事後的に検討できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、債権データ生成時における、得意先コードを用いた得意先マスターと債権データとの自動マッチングという内容でした。誤りです。得意先マスターとの自動照合は、取引データを作る時点での入力・生成時の統制です。出力された残高集計を使って経理部門が事後的に分析する手続とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、債権データの金額項目のフォーマットチェックという内容でした。誤りです。金額欄の形式を調べるチェックは、データの桁数や文字種などの検証です。集計済みの債権残高の増減や回収状況の異常を、事後的に分析する方法ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、正規の権限者による操作に限定するアクセスコントロールという内容でした。誤りです。権限のある人だけが操作できるようにするのは、不正なアクセスを防ぐ予防的な統制です。既に出力された残高の集計結果に異常があるかを分析する事後確認とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "事後的な債権残高の異常検証には、過去のデータとの比較や分析が有効です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "債権データ生成時における、得意先コードを用いた得意先マスターと債権データとの自動マッチング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "債権データの金額項目のフォーマットチェック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "スプレッドシートを用いた売掛債権回転期間の前年同期比較チェック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "正規の権限者による操作に限定するアクセスコントロール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "内部統制",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "question_id": "au-2023a-am1-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "DKIM (DomainKeys Identified Mail) に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "送信側のメールサーバで電子メールにデジタル署名を付与し、受信側のメールサーバでそのデジタル署名を検証して送信元ドメインの認証を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "送信者が電子メールを送信するとき、送信側のメールサーバは、送信者が正規の利用者かどうかの認証を利用者IDとパスワードによって行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "送信元ドメイン認証に失敗した際の電子メールの処理方法を記載したポリシーを DNS サーバに登録し、電子メールの認証結果を監視する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールの送信元ドメインでメール送信に使うメールサーバの IP アドレスを DNS サーバに登録しておき、受信側で送信元ドメインの DNS サーバに登録されているIPアドレスと電子メールの送信元メールサーバのIPアドレスとを照合する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・ケー・アイ・エム 、DomainKeys Identified Mail、 に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。送信側のメールサーバで電子メールにデジタル署名を付与し、受信側のメールサーバでそのデジタル署名を検証して送信元ドメインの認証を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。送信者が電子メールを送信するとき、送信側のメールサーバは、送信者が正規の利用者かどうかの認証を利用者アイ・ディーとパスワードによって行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。送信元ドメイン認証に失敗した際の電子メールの処理方法を記載したポリシーをディー・エヌ・エスサーバに登録し、電子メールの認証結果を監視する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電子メールの送信元ドメインでメール送信に使うメールサーバのアイ・ピー アドレスをディー・エヌ・エスサーバに登録しておき、受信側で送信元ドメインのディー・エヌ・エスサーバに登録されているアイ・ピーアドレスと電子メールの送信元メールサーバのアイ・ピーアドレスとを照合する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。受信側のメールサーバでそのデジタル署名を検証して送信元ドメインの認証を行うという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、受信側のメールサーバでそのデジタル署名を検証して送信元ドメインの認証を行うという内容でした。送信側がメールへ署名を付け、受信側がディー・エヌ・エスなどから得る公開鍵で検証します。署名ドメインを確認し、署名の対象部分が変更されていないかを判断できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、送信側のメールサーバはという内容でした。利用者のアイ・ディーやパスワードでメール投稿を認証するのはエス・エム・ティー・ピー-エー・ユー・ティー・エイチです。ディー・ケー・アイ・エムは送信側が付けた署名を受信側で検証する送信ドメイン認証です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、電子メールの認証結果を監視するという内容でした。認証失敗時の扱いをディー・エヌ・エスで宣言し結果を報告する仕組みはディー・エム・エー・アール・シーに関する説明です。ディー・ケー・アイ・エム自体はメールに付けた署名を検証する役割を持ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、電子メールの送信元ドメインでメール送信に使うメールサーバのアイ・ピー アドレスをディー・エヌ・エスサーバに登録しておきという内容でした。送信に使用するアイ・ピーアドレスをディー・エヌ・エスに登録して照合するのはエス・ピー・エフです。ディー・ケー・アイ・エムではアイ・ピーの一致ではなく、付与された署名を公開鍵で検証します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・ケー・アイ・エム 、DomainKeys Identified Mail、 は、電子メールの送信元ドメインを認証する技術です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "送信側のメールサーバで電子メールにデジタル署名を付与し、受信側のメールサーバでそのデジタル署名を検証して送信元ドメインの認証を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "送信者が電子メールを送信するとき、送信側のメールサーバは、送信者が正規の利用者かどうかの認証を利用者IDとパスワードによって行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "送信元ドメイン認証に失敗した際の電子メールの処理方法を記載したポリシーを DNS サーバに登録し、電子メールの認証結果を監視する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールの送信元ドメインでメール送信に使うメールサーバの IP アドレスを DNS サーバに登録しておき、受信側で送信元ドメインの DNS サーバに登録されているIPアドレスと電子メールの送信元メールサーバのIPアドレスとを照合する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DKIM",
+      "meaning": "ディー・ケー・アイ・エム",
+      "reading": "ディー・ケー・アイ・エム"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイ・ディー",
+      "reading": "アイ・ディー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "エス・エム・ティー・ピー",
+      "reading": "エス・エム・ティー・ピー"
+    },
+    {
+      "literal": "AUTH",
+      "meaning": "エー・ユー・ティー・エイチ",
+      "reading": "エー・ユー・ティー・エイチ"
+    },
+    {
+      "literal": "DMARC",
+      "meaning": "ディー・エム・エー・アール・シー",
+      "reading": "ディー・エム・エー・アール・シー"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "エス・ピー・エフ",
+      "reading": "エス・ピー・エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ア",
+          "送信側がメールへ署名を付け、受信側がDNSなどから得る公開鍵で検証します"
+        ],
+        [
+          "イ",
+          "利用者のIDやパスワードでメール投稿を認証するのはSMTP-AUTHです"
+        ],
+        [
+          "ウ",
+          "認証失敗時の扱いをDNSで宣言し結果を報告する仕組みはDMARCに関する説明です"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

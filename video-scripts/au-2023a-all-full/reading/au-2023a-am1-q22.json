@@ -1,0 +1,256 @@
+{
+  "question_id": "au-2023a-am1-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "販売管理システムにおいて、起票された受注伝票の入力が、漏れなく,かつ,重複することなく実施されていることを確かめる監査手続として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受注データから値引取引データなどの例外取引データを抽出し、承認の記録を確かめる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "受注伝票の入力時に論理チェック及びフォーマットチェックが行われているか、テストデータ法で確かめる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "販売管理システムから出力したプルーフリストと受注伝票との照合が行われているか、プルーフリストと受注伝票上の照合印を確かめる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "並行シミュレーション法を用いて、受注伝票を処理するプログラムの論理の正確性を確かめる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "販売管理システムに関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。販売管理システム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "販売管理システムにおいて、起票された受注伝票の入力が、漏れなく、かつ、重複することなく実施されていることを確かめる監査手続として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。受注データから値引取引データなどの例外取引データを抽出し、承認の記録を確かめる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。受注伝票の入力時に論理チェック及びフォーマットチェックが行われているか、テストデータ法で確かめる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。販売管理システムから出力したプルーフリストと受注伝票との照合が行われているか、プルーフリストと受注伝票上の照合印を確かめる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。並行シミュレーション法を用いて、受注伝票を処理するプログラムの論理の正確性を確かめる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "販売管理システムに関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。プルーフリストと受注伝票上の照合印を確かめるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、プルーフリストと受注伝票上の照合印を確かめるという内容でした。入力結果のプルーフリストを元の受注伝票と照合すると、抜けや二重入力を確認できます。照合印などの記録を調べ、その確認手続が実施されたか監査します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、受注データから値引取引データなどの例外取引データを抽出し、承認の記録を確かめるという内容でした。例外取引の承認を調べるのは、権限や承認手続の適切さの確認です。通常取引も含む全伝票の入力漏れや重複を、元の伝票との対応で確かめる手続ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、受注伝票の入力時に論理チェック及びフォーマットチェックが行われているかという内容でした。論理や形式のチェックは入力値の妥当性を確認します。存在する伝票が全て一度ずつ入力されたかは、それだけでは分からず、元伝票と出力の照合が必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、並行シミュレーション法を用いて、受注伝票を処理するプログラムの論理の正確性を確かめるという内容でした。別のプログラムで再処理して計算結果を比較するのは、処理論理の正確さを確かめる方法です。そもそも入力しなかった伝票を見つけるには元の伝票との照合が要ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受注伝票の入力が漏れなく重複なく実施されていることを確認するには、入力された全てのデータが記載されたプルーフリスト、照合表、を原典である受注伝票と照合する手続きが有効です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受注データから値引取引データなどの例外取引データを抽出し、承認の記録を確かめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "受注伝票の入力時に論理チェック及びフォーマットチェックが行われているか、テストデータ法で確かめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "販売管理システムから出力したプルーフリストと受注伝票との照合が行われているか、プルーフリストと受注伝票上の照合印を確かめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "並行シミュレーション法を用いて、受注伝票を処理するプログラムの論理の正確性を確かめる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "販売管理システム",
+      "rows": [
+        [
+          "ウ",
+          "入力結果のプルーフリストを元の受注伝票と照合すると、抜けや二重入力を確認できます"
+        ],
+        [
+          "ア",
+          "例外取引の承認を調べるのは、権限や承認手続の適切さの確認です"
+        ],
+        [
+          "イ",
+          "論理や形式のチェックは入力値の妥当性を確認します"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

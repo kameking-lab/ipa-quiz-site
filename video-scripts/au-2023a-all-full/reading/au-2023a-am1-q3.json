@@ -1,0 +1,266 @@
+{
+  "question_id": "au-2023a-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるデータ列を整列したら状態0から順に状態 1,2,・・・、Nへと推移した。整列に使ったアルゴリズムはどれか。\n状態 0 3,5, 9, 6, 1, 2\n状態 1 3,5, 6, 1, 2, 9\n状態 2 3,5, 1, 2, 6, 9\n:\n状態 N 1, 2, 3, 5, 6, 9",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クイックソート"
+      },
+      {
+        "label_official": "イ",
+        "text": "挿入ソート"
+      },
+      {
+        "label_official": "ウ",
+        "text": "バブルソート"
+      },
+      {
+        "label_official": "エ",
+        "text": "ヒープソート"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "整列に使ったアルゴリズムはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。基礎理論。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるデータ列を整列したら状態0から順に状態 1、2、・、エヌへと推移した。整列に使ったアルゴリズムはどれか。状態 0 3、5、 9、 6、 1、 2。状態 1 3、5、 6、 1、 2、 9。状態 2 3、5、 1、 2、 6、 9。、。状態エヌ 1、 2、 3、 5、 6、 9。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クイックソート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。挿入ソート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。バブルソート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ヒープソート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "整列に使ったアルゴリズムはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。バブルソートです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、バブルソートという内容でした。隣接要素を比較して逆順なら交換すると、最初の一巡で9が末尾へ移ります。次の一巡で6がその手前へ移るため、提示された状態の推移になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、クイックソートという内容でした。クイックソートは基準値の大小でグループを分割します。提示された推移は、隣同士を比較して最大値9、次に6を右端側へ送るバブルソートの形です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、挿入ソートという内容でした。挿入ソートは整列済みの部分へ次の値を挿入し、通常は左側の整列範囲を広げます。ここでは一巡ごとに大きな値が右側へ確定していきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ヒープソートという内容でした。ヒープソートは木構造の大小関係を利用して最大値などを取り出します。提示された隣接交換に伴う移動の推移は、ヒープの再構成ではなくバブルソートです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "バブルソートは、隣接する要素を繰り返し比較・交換することで、配列の最大、または最小、要素を端に移動させる整列アルゴリズムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クイックソート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "挿入ソート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "バブルソート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ヒープソート",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "エヌ",
+      "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "ウ",
+          "隣接要素を比較して逆順なら交換すると、最初の一巡で9が末尾へ移ります"
+        ],
+        [
+          "ア",
+          "クイックソートは基準値の大小でグループを分割します"
+        ],
+        [
+          "イ",
+          "挿入ソートは整列済みの部分へ次の値を挿入し、通常は左側の整列範囲を広げます"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

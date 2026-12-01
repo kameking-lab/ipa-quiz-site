@@ -1,0 +1,257 @@
+{
+  "question_id": "au-2023a-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ITの統制活動のうち、ITに係る全般統制に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "出力情報の受渡し、配布を管理する受渡簿の作成"
+      },
+      {
+        "label_official": "イ",
+        "text": "データを検証するコントロールトータルの組込み"
+      },
+      {
+        "label_official": "ウ",
+        "text": "入力画面における商品コードの実在性チェック"
+      },
+      {
+        "label_official": "エ",
+        "text": "プログラム作成における上位者によるロジックのレビュー"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "アイ・ティーの統制活動のうち、アイ・ティーに係る全般統制に該当するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。内部統制。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・ティーの統制活動のうち、アイ・ティーに係る全般統制に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。出力情報の受渡し、配布を管理する受渡簿の作成。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データを検証するコントロールトータルの組込み。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。入力画面における商品コードの実在性チェック。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。プログラム作成における上位者によるロジックのレビュー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイ・ティーの統制活動のうち、アイ・ティーに係る全般統制に該当するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。プログラム作成における上位者によるロジックのレビューという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、プログラム作成における上位者によるロジックのレビューという内容でした。正しいです。上位者によるプログラムのレビューは、システム開発の適切性や品質を確保する管理です。個々の取引データの入力チェックではなく、開発を支える全般統制に当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、出力情報の受渡し、配布を管理する受渡簿の作成という内容でした。誤りです。出力情報の受渡しを記録するのは、個々の業務出力の配布先や受領を管理する統制です。開発や運用の共通基盤を支える全般統制ではなく、業務処理側の管理に当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、データを検証するコントロールトータルの組込みという内容でした。誤りです。コントロールトータルは、件数や金額の合計で処理の漏れなどを確かめます。個々のデータ処理の完全性・正確性を直接検証する業務処理統制であり、全般統制ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、入力画面における商品コードの実在性チェックという内容でした。誤りです。入力商品コードの実在性チェックは、業務データが正しいかを入力時に確認する機能です。システム開発・運用の管理である全般統制とは、統制を適用する対象が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイ・ティーに係る全般統制は、システム開発・保守、運用、セキュリティなど、情報システム全体に共通して適用される統制です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "出力情報の受渡し、配布を管理する受渡簿の作成",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "データを検証するコントロールトータルの組込み",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "入力画面における商品コードの実在性チェック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プログラム作成における上位者によるロジックのレビュー",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IT",
+      "meaning": "アイ・ティー",
+      "reading": "アイ・ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "内部統制",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

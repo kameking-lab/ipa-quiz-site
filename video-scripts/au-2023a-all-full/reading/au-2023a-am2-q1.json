@@ -1,0 +1,257 @@
+{
+  "question_id": "au-2023a-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "AI システムが読み込む画像などの学習データの管理を対象としてシステム監査を実施した。判明した状況のうち、監査人が,指摘事項として監査報告書に記載すべきものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AI システムの学習期間中における学習データの責任追跡性を確保するために、当該データを保管するサーバのアクセスログを取得し、定期的に確認を行っていた。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習データが消失した場合、当該データを保管するサーバのバックアップを利用し、AI システムで学習を再開することを定めていた。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "学習データの機密性の確保に際して、データを保管するサーバでアクセス制御の仕組みを実装していた。"
+      },
+      {
+        "label_official": "エ",
+        "text": "学習の基礎となるデータの信頼性の確保について, AI であれば問題ないとの憶測に基づき、実績のないAIシステムに判断させたデータを利用していた。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "判明した状況のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。システム監査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー・アイシステムが読み込む画像などの学習データの管理を対象としてシステム監査を実施した。判明した状況のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー・アイシステムの学習期間中における学習データの責任追跡性を確保するために、当該データを保管するサーバのアクセスログを取得し、定期的に確認を行っていた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習データが消失した場合、当該データを保管するサーバのバックアップを利用し、エー・アイシステムで学習を再開することを定めていた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。学習データの機密性の確保に際して、データを保管するサーバでアクセス制御の仕組みを実装していた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。学習の基礎となるデータの信頼性の確保について、 エー・アイであれば問題ないとの憶測に基づき、実績のないエー・アイシステムに判断させたデータを利用していた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "判明した状況のうち、監査人が、指摘事項として監査報告書に記載すべきものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。学習の基礎となるデータの信頼性の確保について、 エー・アイであれば問題ないとの憶測に基づきという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、学習の基礎となるデータの信頼性の確保について、 エー・アイであれば問題ないとの憶測に基づきという内容でした。正しいです。エー・アイだから正しいという憶測だけでは、学習の基礎となるデータの信頼性を確認できません。実績のない判断結果を検証せず使うと、誤ったデータが学習へ混入するおそれがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、当該データを保管するサーバのアクセスログを取得しという内容でした。誤りです。アクセスログを取得し定期的に確認すれば、誰がデータを扱ったか追跡する助けになります。責任追跡性を確保する目的に合う管理であり、この記述は不備には当たりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、学習データが消失した場合という内容でした。誤りです。学習データの消失に備えてバックアップから再開する方法を定めています。データを失った場合の可用性を確保する対策であり、この取決め自体を指摘事項とはしません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、学習データの機密性の確保に際して、データを保管するサーバでアクセス制御の仕組みを実装していたという内容でした。誤りです。学習データを保管するサーバのアクセス制御は、権限のない者による閲覧などを防ぐ対策です。機密性を確保する目的に合っており、この実装自体は適切です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エは、学習の基礎となるデータの信頼性確保において、根拠のない憶測に基づき実績のないエー・アイシステムに判断させたデータを利用している状況です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "AI システムの学習期間中における学習データの責任追跡性を確保するために、当該データを保管するサーバのアクセスログを取得し、定期的に確認を行っていた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "学習データが消失した場合、当該データを保管するサーバのバックアップを利用し、AI システムで学習を再開することを定めていた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "学習データの機密性の確保に際して、データを保管するサーバでアクセス制御の仕組みを実装していた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "学習の基礎となるデータの信頼性の確保について, AI であれば問題ないとの憶測に基づき、実績のないAIシステムに判断させたデータを利用していた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "エー・アイ",
+      "reading": "エー・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "システム監査",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}
