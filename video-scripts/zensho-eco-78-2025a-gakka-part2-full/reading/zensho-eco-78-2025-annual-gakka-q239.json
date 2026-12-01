@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、労働協約です。",
+      "say": "正解はア。労働組合と使用者が合意して書面にする労働協約です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "労働協約は、労働組合と使用者などが労働条件等について合意し、書面に作成する取り決めです。",
+      "say": "アは労働協約でした。協約は合意して結ぶ取決めです。労働組合と使用者が賃金などについて合意し、書面にします。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。労働紛争は労働条件などについて生じる対立を広く指し、書面で交わした合意そのものではありません。",
+      "say": "イは労働紛争でした。働く人と使用者の間で意見や利害が対立して争いになることです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。労働争議は、労働関係の当事者間で主張が一致せず、争議行為が発生しているか、そのおそれがある状態などを指します。",
+      "say": "ウは労働争議でした。労働条件などで労使が対立する状態で、合意した書面を指す言葉ではありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "労働紛争は労働条件などについて生じる対立を広く指し、書面で交わした合意そのものではありません。",
+      "say": "会社と労働組合が労働条件などについて合意し、書面にした取決めが労働協約です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "労働紛争",
       "error_span": "労働紛争",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "労働争議",
       "error_span": "労働争議",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -205,6 +205,28 @@
       "literal": "⒟",
       "meaning": "原文の記号または識別子",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "労働条件をめぐる合意と対立",
+      "rows": [
+        [
+          "労働協約",
+          "労働組合と使用者が合意し書面にする"
+        ],
+        [
+          "労働紛争など",
+          "労使の間で争いが起こる状態"
+        ]
+      ],
+      "caption": "労働協約は合意した取決め"
     }
   ]
 }

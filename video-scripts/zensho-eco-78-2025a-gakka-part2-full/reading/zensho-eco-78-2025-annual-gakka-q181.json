@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、営業利益を売上高で割った値に100をかけたパーセントです。",
+      "say": "正解はイ。営業利益を売上高で割り、100を掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "売上高営業利益率は、営業利益を売上高で割って求めます。本業で売上高の何パーセントを営業利益にできたかが分かります。",
+      "say": "イは営業利益を売上高で割り、100を掛けるでした。営業利益とは、本業の売上から仕入れや販売などの費用を引いた利益です。例えば売上100万円、営業利益10万円なら、10を100で割って100を掛け、10パーセントです。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。売上高を営業利益で割ると分子と分母が逆になり、売上高に占める営業利益の割合になりません。",
+      "say": "アは売上高を営業利益で割るでした。売上のうち利益がどれだけかを求めるので、上下が逆です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。売上原価を売上高で割る式は売上高に占める原価の割合を示します。",
+      "say": "ウは売上原価を売上高で割るでした。売上原価は売った品の仕入れなどの費用です。利益の代わりに費用の割合を出しています。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "売上高営業利益率の分母には売上高を置きます。",
+      "say": "売上高営業利益率は、売上100円あたり本業の利益が何円残るかを示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "売上高 ÷ 営業利益 × 100（％）",
       "error_span": "売上高 ÷ 営業利益 × 100（％）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "売上原価 ÷ 売上高 × 100（％）",
       "error_span": "売上原価 ÷ 売上高 × 100（％）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     }
   ],
@@ -236,6 +236,29 @@
       "literal": "%",
       "meaning": "原文の記号または識別子",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "売上高営業利益率を求める",
+      "rows": [
+        [
+          "式",
+          "営業利益 ÷ 売上高 × 100"
+        ],
+        [
+          "計算例",
+          "10万円 ÷ 100万円 × 100 ＝ 10％"
+        ]
+      ],
+      "caption": "本業の利益が売上の何％かを示す",
+      "pinned_numbers": [
+        "例の売上高 100万円",
+        "例の営業利益 10万円"
+      ],
+      "progressive": true
     }
   ]
 }

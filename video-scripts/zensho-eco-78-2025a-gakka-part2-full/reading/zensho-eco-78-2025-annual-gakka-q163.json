@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、アパレル事業です。",
+      "say": "正解はア。市場が成熟していて占有率が高いアパレル事業です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アパレル事業は市場占有率が高く、市場が成熟しています。低成長、高占有率の、金のなる木、に当たります。",
+      "say": "アはアパレル事業でした。市場成長率は市場全体の伸び、市場占有率はそのうち自社が占める割合です。アパレルは市場が成熟して伸びにくい一方、占有率が高い事業です。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。化粧品事業は成長率と市場占有率が共に高く、花形、に当たります。",
+      "say": "イは化粧品事業でした。市場の伸びも占有率も高いので、花形の位置です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。飲食事業は市場が成長していますが市場占有率は低く、問題児、に当たります。",
+      "say": "ウは飲食事業でした。市場は伸びていますが、自社の占有率はまだ高くありません。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。ホテル監修事業は市場の成長が予測しにくく、市場占有率も低い事業です。市場で高い占有率を持つ事業ではありません。",
+      "say": "エはホテル監修事業でした。市場の伸びが見通せず、占有率も低い事業です。安定した収益源という条件に合いません。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "低成長、高占有率の、金のなる木、に当たります。",
+      "say": "成長率と占有率を別々に見れば、今は成長しにくくても安定した収益を得る事業を見分けられます。",
       "transform_codes": [
         "format"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "化粧品事業",
       "error_span": "化粧品事業",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "飲食事業",
       "error_span": "飲食事業",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -282,6 +282,37 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "事業ごとの市場での位置",
+      "rows": [
+        [
+          "アパレル",
+          "成長率は低く、占有率は高い"
+        ],
+        [
+          "化粧品",
+          "成長率と占有率が高い"
+        ],
+        [
+          "飲食",
+          "成長率は高く、占有率は低い"
+        ],
+        [
+          "ホテル監修",
+          "成長が読みにくく、占有率は低い"
+        ]
+      ],
+      "caption": "市場の伸びと自社の占有率を比べる"
     }
   ]
 }

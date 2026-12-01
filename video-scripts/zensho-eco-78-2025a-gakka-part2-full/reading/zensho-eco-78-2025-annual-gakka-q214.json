@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、6万円です。",
+      "say": "正解はイ。日割りで計算すると6万円です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "民法89条2項により法定果実は権利の存続期間に応じ日割りします。公式解答の計算は9万円に20日割る30日を掛けて6万円です。",
+      "say": "イは6万円でした。条件は1か月の対価が9万円で、30日間のうち権利があったのは20日間です。法定果実は、使用料などの対価です。9万円を30日で割り、20日分を掛けると6万円になります。",
       "transform_codes": [
         "formula"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。3万円は9万円の30分の10で、契約の切替え後の期間に帰属する金額ではありません。",
+      "say": "アは3万円でした。これは30日間のうち10日分に当たります。ここで求めるのは20日分です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。9万円は1か月分の家賃の全額です。権利を持った期間で日割りして、譲渡後の分を計算します。",
+      "say": "ウは9万円でした。月の全額なので、権利が続いた20日分へ日割りできていません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "公式解答の計算は9万円に20日割る30日を掛けて6万円です。",
+      "say": "1か月分の対価を期間で分けるときは、権利があった日数を月の日数で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "９万円",
       "error_span": "９万円",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -229,6 +229,30 @@
       "literal": "÷",
       "meaning": "式の項または演算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "月の対価を日割りする",
+      "rows": [
+        [
+          "1日分",
+          "9万円 ÷ 30日 ＝ 3,000円"
+        ],
+        [
+          "20日分",
+          "3,000円 × 20日 ＝ 6万円"
+        ]
+      ],
+      "caption": "権利がある20日分を求める",
+      "pinned_numbers": [
+        "1か月の額 9万円",
+        "月の日数 30日",
+        "権利の期間 20日"
+      ],
+      "progressive": true
     }
   ]
 }

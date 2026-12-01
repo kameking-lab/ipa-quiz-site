@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、シー乳牛ディー牛乳です。",
+      "say": "正解はア。元になる物は乳牛で、そこから得られる天然果実は牛乳です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "乳牛が元物で、物の用法に従って得られる牛乳は天然果実です。",
+      "say": "アは乳牛と牛乳でした。元物は産物が生まれる元の物です。乳牛が元物で、その使い方に従って得られる牛乳は天然果実です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。貸付金に対して支払われる利息は、金銭の利用の対価として得られる法定果実に当たります。",
+      "say": "イは貸付金と利息でした。利息はお金を貸した対価なので、自然に得られる産物ではなく法定果実です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。駐車場代は土地を使わせる対価なので法定果実であり、天然果実ではありません。",
+      "say": "ウは土地と駐車場代でした。駐車場代は土地を使わせた対価で、法定果実の例です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "貸付金に対して支払われる利息は、金銭の利用の対価として得られる法定果実に当たります。",
+      "say": "元の物から取れる産物と、貸したり使わせたりした対価は種類が違います。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "⒞貸付金⒟利息",
       "error_span": "⒞貸付金⒟利息",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "⒞土地⒟駐車場代",
       "error_span": "⒞土地⒟駐車場代",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -224,6 +224,32 @@
       "literal": "⒟",
       "meaning": "原文の記号または識別子",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "天然果実と法定果実",
+      "rows": [
+        [
+          "天然果実",
+          "乳牛から得る牛乳など"
+        ],
+        [
+          "法定果実",
+          "貸付金の利息など"
+        ],
+        [
+          "法定果実",
+          "土地を使わせて受け取る駐車場代など"
+        ]
+      ],
+      "caption": "物から得る産物と使用料を分ける"
     }
   ]
 }

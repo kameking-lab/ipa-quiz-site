@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、募集設立です。",
+      "say": "正解はイ。発起人が一部を引き受け、残りを外部から募る募集設立です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "募集設立では、発起人が一部の株式を引き受けたうえで、残りの引受人を外部から募集します。",
+      "say": "イは募集設立でした。発起人は会社を設立する準備をする人です。株式の一部を発起人が引き受け、残る分を外の人に募集します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。発起設立では、発起人が設立時に発行する株式のすべてを引き受けます。",
+      "say": "アは発起設立でした。設立時に発行する株式を、発起人が全部引き受ける方法です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。設立登記は、株式会社を成立させるために本店所在地で行う登記です。設立時発行株式の引受方法の名称ではありません。",
+      "say": "ウは設立登記でした。できる会社の情報を公の記録に登録する手続で、株式を誰が引き受けるかの方法ではありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "発起設立では、発起人が設立時に発行する株式のすべてを引き受けます。",
+      "say": "設立時に発行する株式を、発起人だけが引き受けるか、外部にも募るかで区別します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "verdict": "incorrect",
       "judgement_span": "発起設立",
       "error_span": "発起設立",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "設立登記",
       "error_span": "設立登記",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -199,6 +199,32 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "設立時の株式と手続",
+      "rows": [
+        [
+          "募集設立",
+          "発起人が一部を引き受け、残りを募集"
+        ],
+        [
+          "発起設立",
+          "発起人が全部引き受ける"
+        ],
+        [
+          "設立登記",
+          "会社の情報を公の記録に登録する"
+        ]
+      ],
+      "caption": "株式を外部から募るのが募集設立"
     }
   ]
 }

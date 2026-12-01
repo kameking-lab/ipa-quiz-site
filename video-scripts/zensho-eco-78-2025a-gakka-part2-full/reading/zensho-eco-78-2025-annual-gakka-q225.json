@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、株式交換です。",
+      "say": "正解はウ。発行済みの株式全部をすでにある別会社に取得させる株式交換です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "株式交換は、株式会社の発行済株式の全部を既存の他の会社に取得させ、完全親子会社関係をつくる制度です。",
+      "say": "ウは株式交換でした。すでにある会社が別の株式会社の発行済み株式をすべて得ます。株式を全部持つ側が完全親会社になり、持たれる側は完全子会社になります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。会社分割は会社の事業に関する権利義務の一部または全部を別の会社に引き継がせる手続です。",
+      "say": "アは会社分割でした。事業につく契約などの権利や義務を、別の会社に引き継がせる制度です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。事業譲渡では事業の資産や契約などを相手方に移します。譲渡会社の発行済株式を全部取得させる手続ではありません。",
+      "say": "イは事業譲渡でした。事業を契約で別の会社に譲る方法で、会社の株式すべてを取得させる仕組みとは違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "株式交換は、株式会社の発行済株式の全部を既存の他の会社に取得させ、完全親子会社関係をつくる制度です。",
+      "say": "株式交換では会社が別に存続したまま、すべての株式を取得した会社が完全親会社になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "会社分割",
       "error_span": "会社分割",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "事業譲渡",
       "error_span": "事業譲渡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,6 +207,32 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "会社を組み替える方法",
+      "rows": [
+        [
+          "株式交換",
+          "他社の発行済み株式をすべて取得する"
+        ],
+        [
+          "会社分割",
+          "事業に関する権利義務を引き継がせる"
+        ],
+        [
+          "事業譲渡",
+          "契約で事業を譲る"
+        ]
+      ],
+      "caption": "引き継ぐ対象が株式か事業かを確認"
     }
   ]
 }

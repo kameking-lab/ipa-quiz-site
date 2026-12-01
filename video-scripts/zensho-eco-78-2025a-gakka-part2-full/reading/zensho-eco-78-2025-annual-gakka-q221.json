@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、取締役です。",
+      "say": "正解はイ。株式会社の経営や業務を担う取締役です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "取締役は株式会社の業務執行を担う機関です。取締役会の有無などにより、個々の取締役の執行権限は異なります。",
+      "say": "イは取締役でした。取締役は株式会社の経営に関わる役職です。誰が具体的な業務を実行するかは、取締役会の有無など会社の仕組みで異なります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。指名委員会は、指名委員会等設置会社で、株主総会に提出する取締役選任、解任議案の内容を決めます。",
+      "say": "アは指名委員会でした。適用される会社で、株主総会に出す取締役の選任や解任の議案の内容を決める機関です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。会計監査人は計算書類などを監査する機関です。株式会社の業務を執行する役割とは異なります。",
+      "say": "ウは会計監査人でした。会社の決算の書類が正しく作られているか、専門的な立場で確認します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "取締役会の有無などにより、個々の取締役の執行権限は異なります。",
+      "say": "取締役、指名委員会、会計監査人は、業務の執行、役員候補の決定、会計の確認で役割が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "verdict": "incorrect",
       "judgement_span": "指名委員会",
       "error_span": "指名委員会",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "会計監査人",
       "error_span": "会計監査人",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -199,6 +199,32 @@
       "literal": "⒟",
       "meaning": "原文の記号または識別子",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "株式会社の機関と役割",
+      "rows": [
+        [
+          "取締役",
+          "会社の経営や業務に関わる"
+        ],
+        [
+          "指名委員会",
+          "取締役の選任などの議案の内容を決める"
+        ],
+        [
+          "会計監査人",
+          "会計や決算を専門的に確認する"
+        ]
+      ],
+      "caption": "誰が何を担当するかを確認"
     }
   ]
 }

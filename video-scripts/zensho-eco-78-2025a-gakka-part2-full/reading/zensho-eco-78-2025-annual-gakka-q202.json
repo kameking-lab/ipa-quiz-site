@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、公布です。",
+      "say": "正解はウ。成立した法令を広く知らせる公布です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "公布とは、成立した法令を官報などで国民に広く知らせることです。効力が発生する施行とは時点が異なる場合があります。",
+      "say": "ウは公布でした。公布は、成立した法令を官報などで広く知らせることです。知らせた日と、実際に効力が生まれる日は違うことがあります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。給付とは、義務の内容として金銭を支払ったり、物を引き渡したりする行為を指します。",
+      "say": "アは給付でした。お金や物などを渡すことで、法令を知らせる手続の名前ではありません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。通達は一般に行政機関の上級機関が下級機関に対し事務処理の方針などを知らせる文書です。",
+      "say": "イは通達でした。例えば上の行政機関から下の機関に、法律の扱い方を伝える文書です。一般に向けた公布とは違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "効力が発生する施行とは時点が異なる場合があります。",
+      "say": "法令を知らせる公布と、法令が効力を持ち始める施行は、別の段階です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "給付",
       "error_span": "給付",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -197,6 +197,27 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "timeline",
+      "title": "法令が成立した後",
+      "rows": [
+        [
+          "公布",
+          "官報などで成立した法令を知らせる"
+        ],
+        [
+          "施行",
+          "法令が効力を持ち始める"
+        ]
+      ],
+      "caption": "公布日と施行日が違うことがある"
     }
   ]
 }

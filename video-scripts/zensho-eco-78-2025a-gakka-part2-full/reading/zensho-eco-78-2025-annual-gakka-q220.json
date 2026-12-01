@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、単元未満株式の株主は、議決権が認められないです。",
+      "say": "正解はア。単元未満株式については、株主総会で議決権を行使できません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "単元未満の株式しか持たない株主は、原則としてその株式について株主総会で議決権を行使できません。",
+      "say": "アは単元未満株式に議決権がないでした。単元は会社が定めた株式のまとまりです。それに届かない株式については、株主総会で議案に投票する権利を行使できません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。単元未満であっても株式の処分は可能です。会社への買取請求ができる場合もあります。",
+      "say": "イは持っている株を売れないでした。議決権を使えないことは、株式を売ることができないという意味ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。単元未満の株主にも、原則として保有株数に応じて配当を受け取る権利があります。",
+      "say": "ウは配当金を受け取れないでした。利益の一部を受け取る配当は議決権と別の権利です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "会社への買取請求ができる場合もあります。",
+      "say": "単元未満でも売却や配当の権利とは別に、議決権には株式数の条件があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "単元未満株式の株主は，所有する株式を売却することができない。",
       "error_span": "単元未満株式の株主は，所有する株式を売却することができない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "単元未満株式の株主は，配当金を受け取る権利がない。",
       "error_span": "単元未満株式の株主は，配当金を受け取る権利がない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -200,6 +200,28 @@
       "literal": "⒞",
       "meaning": "原文の記号または識別子",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "単元未満株式と権利",
+      "rows": [
+        [
+          "議決権",
+          "その株式について行使できない"
+        ],
+        [
+          "売却や配当",
+          "議決権とは別に考える"
+        ]
+      ],
+      "caption": "総会での投票と、株式から得る権利を区別"
     }
   ]
 }

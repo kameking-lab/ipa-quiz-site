@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、10割です。",
+      "say": "正解はウ。事業主が全額、10割を負担します。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "労災保険の保険料は、事業主が全額負担します。したがって事業主の負担割合は10割です。",
+      "say": "ウは10割でした。労災保険は、仕事や通勤中のけがなどに給付する制度です。保険料は社員と分けず、働く人を雇う事業主がすべて負担します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。3割ではありません。労災保険料は、健康保険の窓口自己負担とは別の費用です。",
+      "say": "アは3割でした。事業主は一部だけでなく、労災保険の保険料をすべて負担します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。労災保険料は労使折半しません。健康保険などの保険料の負担方法と区別します。",
+      "say": "イは5割でした。事業主と働く人で半分ずつ払う制度ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "労災保険料は、健康保険の窓口自己負担とは別の費用です。",
+      "say": "仕事や通勤によるけがなどに備える労災保険の保険料は、事業主が全額を負担します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "verdict": "incorrect",
       "judgement_span": "３割",
       "error_span": "３割",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "５割",
       "error_span": "５割",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,6 +199,28 @@
       "literal": "⒜",
       "meaning": "原文の記号または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "労災保険の保険料を負担する人",
+      "rows": [
+        [
+          "事業主",
+          "全額の10割"
+        ],
+        [
+          "労働者",
+          "負担なし"
+        ]
+      ],
+      "caption": "設問は給付額ではなく保険料の負担割合"
     }
   ]
 }
