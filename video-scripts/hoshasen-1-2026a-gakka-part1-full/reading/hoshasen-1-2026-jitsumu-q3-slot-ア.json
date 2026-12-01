@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。1です。",
+      "say": "正解は6番。核種ごとの限度に対する濃度の比を足し、1以下にします。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "各アール、アイ濃度割る各アール、アイ濃度限度の和を1以下にして排水濃度を管理します。",
+      "say": "6番の1です。放射性物質は種類によって濃度の限度が違います。各種類について、実際の濃度がその限度の何割かを求めます。全部の割合を足して、全体の1を超えないようにします。",
       "transform_codes": [
         "formula"
       ],
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[6]",
-      "say": "空欄アは、1です。",
+      "say": "濃度の数字を直接足すのでなく、それぞれを限度で割ってから足します。",
       "transform_codes": [],
       "choice_label": "6"
     }
@@ -336,6 +336,26 @@
     {
       "claim": "各アール、アイ濃度割る各アール、アイ濃度限度の和を1以下にして排水濃度を管理する",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "複数核種が混ざった排水",
+      "rows": [
+        [
+          "核種ごとに",
+          "濃度 ÷ その核種の濃度限度"
+        ],
+        [
+          "全体の評価",
+          "各比の合計が1以下"
+        ]
+      ]
     }
   ]
 }

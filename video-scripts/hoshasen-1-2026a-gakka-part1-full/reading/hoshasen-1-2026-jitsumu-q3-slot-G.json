@@ -254,7 +254,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1センチメートル線量当量率です。",
+      "say": "正解は1番。容器の表面などで記録するのは、1センチメートル線量当量率の最大値です。",
       "transform_codes": [
         "format",
         "label",
@@ -266,7 +266,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ドラム缶表面等で測る1センチメートル線量当量率の最大値を記録します。",
+      "say": "1番の1センチメートル線量当量率です。放射線のある場所で、一定時間当たりどのくらい線量を受けるかを見るための量です。容器の位置によって値が異なる場合は、最大の値を記録します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -277,7 +277,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄ジー、ドラム缶表面等で測る1センチメートル線量当量率の最大値を記録する。肢2計数率、計数率のみでは管理用線量率を直接表さない。",
+      "say": "2番の計数率は、検出器が1秒に何回反応したかです。線量の単位に直した値ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -289,7 +289,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3照射線量率、照射線量率は空気電離量に関する量。",
+      "say": "3番の照射線量率は、放射線で空気に生じた電気の量をもとにした別の指標です。",
       "transform_codes": [
         "format",
         "label"
@@ -300,7 +300,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4実効線量率、実効線量は直接測定できる量ではありません。",
+      "say": "4番の実効線量率は人体全体への影響の考え方で、容器表面を計器で測るときの値ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -311,7 +311,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5表面汚染密度、表面汚染密度も別に確認するが本空欄は表面の線量率最大値。",
+      "say": "5番の表面汚染密度は、表面の面積当たりに放射性物質がどれだけ付いたかです。",
       "transform_codes": [
         "format",
         "label"
@@ -322,7 +322,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄ジーは、1センチメートル線量当量率です。",
+      "say": "容器の外の放射線の強さと、表面に物質が付いている程度を表す量は別です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -365,7 +365,7 @@
       "verdict": "incorrect",
       "judgement_span": "表面汚染密度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s26"
     }
   ],
@@ -444,6 +444,34 @@
     {
       "claim": "ドラム缶表面等で測る1センチメートル線量当量率の最大値を記録する",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ],
+      "kind": "compare",
+      "title": "容器の表面で記録する量",
+      "rows": [
+        [
+          "外部からの放射線",
+          "1 cm線量当量率"
+        ],
+        [
+          "位置による違い",
+          "最大値を記録"
+        ],
+        [
+          "別の確認項目",
+          "表面汚染密度"
+        ]
+      ]
     }
   ]
 }

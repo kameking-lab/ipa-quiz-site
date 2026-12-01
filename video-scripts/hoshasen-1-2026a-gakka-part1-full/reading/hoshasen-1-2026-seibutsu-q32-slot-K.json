@@ -420,7 +420,7 @@
       "id": "s36",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。フレームシフトです。",
+      "say": "正解は5番。5つの塩基が抜け、3つずつ読む組がずれるのはフレームシフト変異です。",
       "transform_codes": [
         "label"
       ],
@@ -430,7 +430,7 @@
       "id": "s37",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5塩基欠失は3の倍数でなく、翻訳の読み枠がずれるフレームシフト。",
+      "say": "5番のフレームシフトです。アミノ酸を決めるときは塩基を3つのまとまりで読みます。失われた5つは3の倍数ではありません。欠けた所の後ろで、3つの区切りがずれます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -438,7 +438,7 @@
       "id": "s38",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同義置換でアミノ酸が変わらないもの。",
+      "say": "1番のサイレント変異は、塩基が変わっても指定するアミノ酸が変わらないものです。",
       "transform_codes": [
         "label"
       ],
@@ -448,7 +448,7 @@
       "id": "s39",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。同種塩基間の置換で、欠失ではありません。",
+      "say": "2番のトランジションは、同じ仲間の塩基同士で置き換わることです。5塩基が消える変化ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -458,7 +458,7 @@
       "id": "s40",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アミノ酸を1つ置換する変異。",
+      "say": "3番のミスセンス変異では、ある組が別のアミノ酸を指定するようになります。3つずつの区切りは変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -468,7 +468,7 @@
       "id": "s41",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。コドンが終止コドンになる置換等。",
+      "say": "4番のナンセンス変異では、置換などにより、アミノ酸を指定していた組自体が終止の合図になります。",
       "transform_codes": [
         "label"
       ],
@@ -478,7 +478,7 @@
       "id": "s42",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "空欄ケーは、フレームシフトです。",
+      "say": "塩基が抜けたときに3の倍数でなければ、その後のまとまりの境がずれます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -497,7 +497,7 @@
       "verdict": "incorrect",
       "judgement_span": "トランジション",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s39"
     },
     {
@@ -505,7 +505,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミスセンス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s40"
     },
     {
@@ -708,6 +708,34 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s37",
+        "s38",
+        "s39",
+        "s40",
+        "s41",
+        "s42"
+      ],
+      "kind": "compare",
+      "title": "塩基が欠けたときの読み枠",
+      "rows": [
+        [
+          "通常",
+          "塩基3つでアミノ酸を指定"
+        ],
+        [
+          "設問",
+          "5塩基が抜ける。3の倍数でない"
+        ],
+        [
+          "変化",
+          "その先の3つずつの区切りがずれる"
+        ]
+      ]
     }
   ]
 }

@@ -238,7 +238,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。排水設備に連結した流し台です。",
+      "say": "正解は1番。汚染のおそれがある水は、放射性物質の排水設備につながる流し台へ送ります。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "汚染のおそれがあるエアコンドレイン水はアール、アイ排水設備に連結した流し台へ流す。",
+      "say": "1番の排水設備に連結した流し台です。冷房から出た水も、使った場所によっては汚染のおそれがあります。水を管理する専用の系統へ送り、濃度を確認できるようにします。",
       "transform_codes": [
         "formula"
       ],
@@ -258,7 +258,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄ビー、汚染のおそれがあるエアコンドレイン水はアール、アイ排水設備に連結した流し台へ流す。肢2屋外の排水溝、未確認の水をそのまま屋外へ出さない。",
+      "say": "2番の屋外排水溝では、汚染の可能性がある水が確認されずに外に出ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -270,7 +270,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3非汚染用流し台、汚染のおそれがある排水を非汚染経路へ流さない。",
+      "say": "3番の非汚染用の流し台は、汚染の可能性がない水の経路です。",
       "transform_codes": [
         "format",
         "label"
@@ -281,7 +281,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4有機廃液容器、エアコンのドレイン水を有機廃液として管理する設問ではありません。",
+      "say": "4番の有機廃液容器は、有機溶剤などの廃液用です。問われている冷房の排水の経路とは違います。",
       "transform_codes": [
         "format",
         "label"
@@ -292,7 +292,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄ビーは、排水設備に連結した流し台です。",
+      "say": "透明な水でも見た目では放射性物質の有無は分かりません。発生した場所に応じて管理します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -311,7 +311,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋外の排水溝",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -319,7 +319,7 @@
       "verdict": "incorrect",
       "judgement_span": "非汚染用流し台",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -401,6 +401,33 @@
     {
       "claim": "汚染のおそれがあるエアコンドレイン水はアール、アイ排水設備に連結した流し台へ流す",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "kind": "compare",
+      "title": "作業室で生じた排水の経路",
+      "rows": [
+        [
+          "確認対象",
+          "空調のドレン水も含む"
+        ],
+        [
+          "汚染のおそれあり",
+          "専用排水設備に連結した流し台"
+        ],
+        [
+          "目的",
+          "専用系統で管理・測定できるようにする"
+        ]
+      ]
     }
   ]
 }

@@ -252,7 +252,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。大量の温水で洗い流すです。",
+      "say": "正解は3番。設問の初期対応では、患部を大量の温水で洗い流します。",
       "transform_codes": [
         "label"
       ],
@@ -262,7 +262,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設問のアール、アイ汚染針刺し等の初期対応では患部を大量の温水で洗い流して汚染を除く。",
+      "say": "3番の大量の温水で洗い流す、です。放射性物質が傷に付いたおそれがあるため、まず洗い流して汚染を減らします。この場合は速やかに施設の放射線管理担当者へ連絡し、状態を確認します。",
       "transform_codes": [
         "formula"
       ],
@@ -272,7 +272,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肢1アルコールで消毒する、消毒のみではアール、アイを十分除去できない。",
+      "say": "1番のアルコール消毒は感染対策です。付いた放射性物質を洗い流す操作とは違います。",
       "transform_codes": [
         "format",
         "formula",
@@ -284,7 +284,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2止血する、直ちに止血だけすることはアール、アイ除去の設問の回答ではありません。",
+      "say": "2番の止血は出血への対応です。選択肢は設問の汚染除去を問うています。",
       "transform_codes": [
         "format",
         "formula",
@@ -296,7 +296,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ハンドブラシでこする、強くこすると皮膚を傷め汚染取り込みを増やすおそれがあります。",
+      "say": "4番のブラシでこする方法は、傷を広げて汚染を取り込みやすくするおそれがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -307,7 +307,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5冷却する、冷却のみではアール、アイを除去できない。",
+      "say": "5番の冷却は温度を下げますが、患部から物質を洗い出しません。",
       "transform_codes": [
         "format",
         "formula",
@@ -319,7 +319,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄ディーは、大量の温水で洗い流すです。",
+      "say": "設問は傷への汚染を急いで減らす初動を問います。施設の手順に従って、汚染とけがの両方を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -354,7 +354,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハンドブラシでこする",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s25"
     },
     {
@@ -431,6 +431,34 @@
     {
       "claim": "設問のアール、アイ汚染針刺し等の初期対応では患部を大量の温水で洗い流して汚染を除く",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ],
+      "kind": "compare",
+      "title": "針刺しなどで汚染のおそれがあるとき",
+      "rows": [
+        [
+          "初期対応",
+          "患部の汚染を洗い流す"
+        ],
+        [
+          "連絡",
+          "放射線管理担当へ速やかに報告"
+        ],
+        [
+          "確認",
+          "患部を強くこすらず、汚染とけがを評価"
+        ]
+      ]
     }
   ]
 }

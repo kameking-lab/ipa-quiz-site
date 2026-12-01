@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。イー、シーです。",
+      "say": "正解は1番。カリウム40からアルゴン40への主な壊変は、電子捕獲です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カリウム40からアルゴン40へは主に電子捕獲イー、シーで原子番号が19から18になります。",
+      "say": "1番の電子捕獲です。核が原子の電子を取り込むと、核の陽子1個が中性子に変わります。陽子数は19から18へ減り、核子の合計は40のままです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄ケー、カリウム40からアルゴン40へは主に電子捕獲イー、シーで原子番号が19から18になる。肢2ベータマイナス、ベータマイナス壊変ではゼットが増えカルシウム40になります。",
+      "say": "2番のベータマイナスでは陽子が1個増えるので、アルゴンの方向には変わりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3ベータプラス、ベータプラス壊変もゼットが減るがカリウム40から次にアルゴン40の主分岐はイー、シー。",
+      "say": "3番のベータプラスでも陽子は1個減りますが、この核種でアルゴンに変わる主な経路は電子捕獲です。",
       "transform_codes": [
         "format",
         "formula",
@@ -228,7 +228,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4アルファ、アルファ壊変ではエーが4、ゼットが2減りアルゴン40にならない。",
+      "say": "4番のアルファでは質量数が4減るので、質量数40は保てません。",
       "transform_codes": [
         "format",
         "formula",
@@ -241,7 +241,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄ケーは、イー、シーです。",
+      "say": "質量数が同じで陽子数が1減る変化の中から、設問が聞く主な経路を選びます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "β⁻",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "β⁺",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -385,6 +385,33 @@
       "literal": "A",
       "meaning": "英字・変数",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "カリウム40の電子捕獲",
+      "rows": [
+        [
+          "カリウム40",
+          "陽子数19"
+        ],
+        [
+          "電子捕獲",
+          "陽子1個が中性子に変わる"
+        ],
+        [
+          "アルゴン40",
+          "陽子数18、質量数40"
+        ]
+      ]
     }
   ]
 }

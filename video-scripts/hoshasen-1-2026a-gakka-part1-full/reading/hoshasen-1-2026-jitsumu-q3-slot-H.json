@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。排水トラップです。",
+      "say": "正解は3番。流し台の下で水をためて空気の逆流を防ぐのは、排水トラップです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "流し台下の排水トラップは水封で排水設備内空気の室内侵入を防ぐ。",
+      "say": "3番の排水トラップです。排水管の途中に少量の水を残し、空気の通り道を水で塞ぎます。この水のふたで、排水設備側の空気が室内へ上がるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エイチ、流し台下の排水トラップは水封で排水設備内空気の室内侵入を防ぐ。肢1活性炭トラップ、活性炭はガス等を吸着します。",
+      "say": "1番の活性炭トラップは、表面の広い炭に気体などを付けて捕まえます。",
       "transform_codes": [
         "format",
         "label"
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2コールドトラップ、冷却による凝縮捕集装置。",
+      "say": "2番のコールドトラップは、気体を冷やして凝縮させる方法です。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4防虫トラップ、虫の捕集等を目的とします。",
+      "say": "4番の防虫トラップは、虫を捕まえるなどの機器です。排水管の空気を水で遮る仕組みを問うています。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄エイチは、排水トラップです。",
+      "say": "排水トラップは、排水は通しても、たまった水で空気の通り道を塞ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "活性炭トラップ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "防虫トラップ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -279,6 +279,33 @@
     {
       "claim": "流し台下の排水トラップは水封で排水設備内空気の室内侵入を防ぐ",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "排水トラップの水封",
+      "rows": [
+        [
+          "位置",
+          "流し台と排水設備の間"
+        ],
+        [
+          "しくみ",
+          "管の曲がりなどに水を残す"
+        ],
+        [
+          "目的",
+          "排水側の空気が室内へ戻るのを防ぐ"
+        ]
+      ]
     }
   ]
 }

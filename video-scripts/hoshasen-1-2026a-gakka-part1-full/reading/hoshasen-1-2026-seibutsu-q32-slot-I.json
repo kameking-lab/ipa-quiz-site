@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1割る3です。",
+      "say": "正解は2番。健康なきょうだいに変異が1つもない確率は、3分の1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "健常であると分かる兄弟姉妹のエー、エー、エー、エーは1対2なので非保因の確率は1割る3。",
+      "say": "2番の3分の1です。両親とも正常な写しと変化のある写しを1つずつ持ちます。子が受け取る組合せは同じ確率の4通りです。そのうち両方に変化がある1通りを、健康だと分かっているので除きます。残る3通りで、両方とも正常なのは1通りです。",
       "transform_codes": [
         "format",
         "formula"
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。数値1割る4を、エー、エーかけるエー、エーの健常児エー、エー、エー、エー、エー、エーのうちエー、エーは1割る3に照らして比較します。",
+      "say": "1番の4分の1は、症状の有無が分かる前に、4通り全部から選ぶ場合です。",
       "transform_codes": [
         "format",
         "formula",
@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。数値1割る2を、エー、エーかけるエー、エーの健常児エー、エー、エー、エー、エー、エーのうちエー、エーは1割る3に照らして比較します。",
+      "say": "3番の2分の1は、健康な3通りから選ぶ計算になっていません。",
       "transform_codes": [
         "format",
         "formula",
@@ -239,7 +239,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。数値2割る3を、エー、エーかけるエー、エーの健常児エー、エー、エー、エー、エー、エーのうちエー、エーは1割る3に照らして比較します。",
+      "say": "4番の3分の2は、健康な中で片方に変化がある確率です。",
       "transform_codes": [
         "format",
         "formula",
@@ -251,7 +251,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。数値3割る4を、エー、エーかけるエー、エーの健常児エー、エー、エー、エー、エー、エーのうちエー、エーは1割る3に照らして比較します。",
+      "say": "5番の4分の3は、両親から生まれる子が健康である確率です。",
       "transform_codes": [
         "format",
         "formula",
@@ -263,7 +263,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空欄アイは、1割る3です。",
+      "say": "健康だと分かった後なので、4通り全部ではなく、症状のない3通りを分母に置きます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -290,7 +290,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -298,7 +298,7 @@
       "verdict": "incorrect",
       "judgement_span": "2/3",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -306,7 +306,7 @@
       "verdict": "incorrect",
       "judgement_span": "3/4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -404,6 +404,39 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "calc",
+      "title": "健康と分かっているきょうだいの確率",
+      "rows": [
+        [
+          "両親から受け取る組合せ",
+          "等確率の4通り"
+        ],
+        [
+          "条件で除く",
+          "変化を2つ持つ1通り"
+        ],
+        [
+          "残る3通りで正常な写し2つ",
+          "1通り。確率1/3"
+        ]
+      ],
+      "pinned_numbers": [
+        "両親はともに保因者",
+        "きょうだいは症状がない"
+      ],
+      "progressive": true
     }
   ]
 }

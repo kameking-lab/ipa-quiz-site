@@ -288,7 +288,7 @@
       "id": "s23",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。常に小さくなるです。",
+      "say": "正解は3番。設問と同じ距離で平行に置くと、面状試料の方が幾何学的効率は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -298,7 +298,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正誤票の平行・同距離条件では軸上点状試料が最大の窓立体角を持ち、面状試料は常に小さくなる。",
+      "say": "3番の常に小さくなる、です。同じ距離の平面では、検出窓を正面の真ん中から見る点が、窓をいちばん広く見込めます。試料が面に広がると、横にずれた点も含むので、平均で小さくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -306,7 +306,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肢1ほぼ同じである、同じ垂直距離で円形窓の中心軸上にある点が最大の立体角を持つ。面上に広がると軸外点の寄与を平均して効率が低下します。",
+      "say": "1番のほぼ同じでは、この位置の違いが入っていません。",
       "transform_codes": [
         "format",
         "label"
@@ -317,7 +317,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2常に大きくなる、同じ垂直距離で円形窓の中心軸上にある点が最大の立体角を持つ。",
+      "say": "2番の常に大きくなる、では、端の方からは窓を小さく見込むことと逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -328,7 +328,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4試料面が検出窓面よりも小さい試料では大きくなるが、大きい試料では小さくなる、同じ垂直距離で円形窓の中心軸上にある点が最大の立体角を持つ。",
+      "say": "4番は試料が窓より小さければ効率が大きいとしています。小さな面でも、中心から外れた位置が入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -339,7 +339,7 @@
       "id": "s28",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄ジーは、常に小さくなるです。",
+      "say": "中心軸上の1点が基準です。同じ距離で平行な面に広げると、その点より窓が小さく見える位置を含みます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -350,7 +350,7 @@
       "verdict": "incorrect",
       "judgement_span": "ほぼ同じである",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s25"
     },
     {
@@ -358,7 +358,7 @@
       "verdict": "incorrect",
       "judgement_span": "常に大きくなる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s26"
     },
     {
@@ -541,6 +541,33 @@
       "literal": "[G]",
       "meaning": "識別記号",
       "reading": "空欄ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "compare",
+      "title": "点状試料と面状試料の比較",
+      "rows": [
+        [
+          "軸上の点",
+          "円形窓を最も広く見込む"
+        ],
+        [
+          "平行な面",
+          "中心からずれた点を含む"
+        ],
+        [
+          "同じ垂直距離",
+          "面状試料の平均効率が小さい"
+        ]
+      ]
     }
   ]
 }

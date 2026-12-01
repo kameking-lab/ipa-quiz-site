@@ -248,7 +248,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。連続分布です。",
+      "say": "正解は1番。ベータ線のエネルギーは、連続分布になります。",
       "transform_codes": [
         "label"
       ],
@@ -258,7 +258,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ベータ線と反ニュートリノがエネルギーを分けるのでベータ線のスペクトルは連続分布。",
+      "say": "1番の連続分布です。出せるエネルギーを、電子と反ニュートリノがいろいろな割合で分けます。電子の取り分は決まった値だけではなく、上限までの間で変わります。",
       "transform_codes": [
         "formula"
       ],
@@ -268,7 +268,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄アイ、ベータ線と反ニュートリノがエネルギーを分けるのでベータ線のスペクトルは連続分布。肢2離散分布、固定された離散的エネルギーではありません。",
+      "say": "2番の離散分布は、値が飛び飛びになる分布です。電子の取り分はその間も取り得ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -280,7 +280,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3単色、ベータ線は単色ではありません。",
+      "say": "3番の単色では、粒がそろって1種類のエネルギーを持ちます。ベータ線は複数の値を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -292,7 +292,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ボルツマン分布、熱平衡の占有確率を表しベータスペクトルではありません。",
+      "say": "4番のボルツマン分布は、温度が決まった状態などでのエネルギーの割合を表します。",
       "transform_codes": [
         "format",
         "formula",
@@ -304,7 +304,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5マクスウェル分布、熱運動の速度分布です。",
+      "say": "5番のマクスウェル分布は、熱で動く気体分子などの速さの分布です。",
       "transform_codes": [
         "format",
         "label"
@@ -315,7 +315,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。肢6一様分布、ベータスペクトルは一定密度の一様分布ではありません。",
+      "say": "6番の一様分布では、範囲のどこでも同じ割合です。ベータ線では値によって出やすさが変わります。",
       "transform_codes": [
         "format",
         "formula",
@@ -327,7 +327,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "7番。肢7矩形分布、ベータスペクトルは矩形形状ではありません。",
+      "say": "7番の矩形分布は、一定の高さが続いて端で急にゼロになる形です。ベータ線の曲線とは異なります。",
       "transform_codes": [
         "format",
         "formula",
@@ -339,7 +339,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄アイは、連続分布です。",
+      "say": "エネルギーの上限があっても、その範囲内に飛び飛びの値しかないとは限りません。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -366,7 +366,7 @@
       "verdict": "incorrect",
       "judgement_span": "単色",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -374,7 +374,7 @@
       "verdict": "incorrect",
       "judgement_span": "ボルツマン分布",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -390,7 +390,7 @@
       "verdict": "incorrect",
       "judgement_span": "一様分布",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s25"
     },
     {
@@ -398,7 +398,7 @@
       "verdict": "incorrect",
       "judgement_span": "矩形分布",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s26"
     }
   ],
@@ -520,6 +520,36 @@
       "literal": "β",
       "meaning": "式・化学式の記号",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ],
+      "kind": "compare",
+      "title": "β⁻線が連続スペクトルになる理由",
+      "rows": [
+        [
+          "1回の壊変",
+          "電子と反ニュートリノなどがエネルギーを分ける"
+        ],
+        [
+          "分け方",
+          "1回ずつ異なる"
+        ],
+        [
+          "電子のエネルギー",
+          "上限まで連続した範囲"
+        ]
+      ]
     }
   ]
 }

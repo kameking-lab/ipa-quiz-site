@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。排水の都度です。",
+      "say": "正解は6番。排水口などでの確認は、排水の都度行います。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "排水中アール、アイ濃度等の測定確認は排水の都度行う。",
+      "say": "6番の排水の都度、です。汚染の程度は、排水するものによって変わります。決まった曜日だけに測るのではなく、それぞれの排水に対して確認します。連続して排水する場合は連続して確認します。",
       "transform_codes": [
         "formula"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肢11週間に1回は、排水口等の汚染の測定は排水の都度行い、連続排水の場合は連続して行う。一定周期だけで各排水の確認を代替しません。",
+      "say": "1番の1週間に1回では、同じ週に別の排水があった場合を確認できません。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄アイ、排水中アール、アイ濃度等の測定確認は排水の都度行う。肢22週間に1回は、排水口等の汚染の測定は排水の都度行い、連続排水の場合は連続して行う。",
+      "say": "2番の2週間に1回では、間の排水を確認できません。",
       "transform_codes": [
         "format",
         "formula",
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢31月に1回は、排水口等の汚染の測定は排水の都度行い、連続排水の場合は連続して行う。",
+      "say": "3番の毎月1回は、月を単位にしています。規定は排水という行為に合わせます。",
       "transform_codes": [
         "format",
         "label"
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢43月に1回は、排水口等の汚染の測定は排水の都度行い、連続排水の場合は連続して行う。",
+      "say": "4番の3か月に1回は、個々の排水の状態を調べる取扱いと異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢56月に1回は、排水口等の汚染の測定は排水の都度行い、連続排水の場合は連続して行う。",
+      "say": "5番の6か月に1回も、期日を決める方法で、排水ごとに確認する条件と合いません。",
       "transform_codes": [
         "format",
         "label"
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[6]",
-      "say": "空欄アイは、排水の都度です。",
+      "say": "排水の確認は日数の間隔ではなく、いつ流すかで行う時点を決めます。",
       "transform_codes": [],
       "choice_label": "6"
     }
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "1週間に1回は",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "2週間に1回は",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "3月に1回は",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "6月に1回は",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -343,6 +343,31 @@
     {
       "claim": "排水中アール、アイ濃度等の測定確認は排水の都度行う",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "排水の測定時期",
+      "rows": [
+        [
+          "まとめて排水",
+          "排水の都度"
+        ],
+        [
+          "連続して排水",
+          "連続して測定"
+        ]
+      ]
     }
   ]
 }

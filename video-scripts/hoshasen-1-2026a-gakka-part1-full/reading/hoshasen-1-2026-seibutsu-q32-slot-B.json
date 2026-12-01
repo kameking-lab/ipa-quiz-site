@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。相同組換え修復です。",
+      "say": "正解は3番。もう一方にある同じ配列を手本に使うのは、相同組換え修復です。",
       "transform_codes": [
         "label"
       ],
@@ -216,7 +216,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エヌビーエスワンはエム、アール、エヌ複合体に含まれ、相同組換え修復に関与します。",
+      "say": "3番の相同組換え修復です。切れたディーエヌエーを直すとき、コピーしてできた姉妹染色分体の同じ場所を手本にします。エヌビーエスワンは、切れた場所を見つけて修復を進めるタンパク質の組に入ります。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エヌ、イー、アールはかさ高い損傷等を除去します。",
+      "say": "1番のヌクレオチド除去修復は、大きく形がゆがんだ部分を周りごと取り除いて直します。",
       "transform_codes": [
         "formula",
         "label"
@@ -238,7 +238,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ミスマッチ修復は複製時の塩基対の不一致等を修復します。",
+      "say": "2番のミスマッチ修復は、コピーしたときの塩基の組合せの間違いを直します。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビー、イー、アールは塩基損傷を除去・修復します。",
+      "say": "4番の塩基除去修復は、傷ついた塩基を外すところから始める修復です。",
       "transform_codes": [
         "formula",
         "label"
@@ -259,7 +259,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エヌ、エイチ、イー、ジェーは切断末端を直接結合し、姉妹染色分体を鋳型としません。",
+      "say": "5番の非相同末端結合修復は、切れた端同士を直接つなぐ方法です。",
       "transform_codes": [
         "formula",
         "label"
@@ -270,7 +270,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。光回復は光依存的な二量体修復等で、ヒトのこの修復ではありません。",
+      "say": "6番の光回復では、光を使って特定の損傷を元に戻します。このヒト細胞の二本鎖切断の修復方法ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -280,7 +280,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄ビーは、相同組換え修復です。",
+      "say": "切れた2本鎖を手本の配列で直す方法と、切れた端を直接つなぐ方法を区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -331,7 +331,7 @@
       "verdict": "incorrect",
       "judgement_span": "光回復",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     }
   ],
@@ -434,6 +434,35 @@
       "literal": "NHEJ",
       "meaning": "英字・変数",
       "reading": "エヌ、エイチ、イー、ジェー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "DNA 2本鎖切断の修復",
+      "rows": [
+        [
+          "相同組換え",
+          "姉妹染色分体の同じ配列を手本にする"
+        ],
+        [
+          "非相同末端結合",
+          "切れた端同士を直接つなぐ"
+        ],
+        [
+          "NBS1",
+          "相同組換え修復に関わるタンパク質"
+        ]
+      ]
     }
   ]
 }

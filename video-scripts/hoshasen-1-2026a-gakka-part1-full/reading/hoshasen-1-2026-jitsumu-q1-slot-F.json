@@ -316,7 +316,7 @@
       "id": "s25",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。立体角です。",
+      "say": "正解は6番。試料から検出窓がどれだけ広く見えるかを表す量は、立体角です。",
       "transform_codes": [
         "label"
       ],
@@ -326,7 +326,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "試料から検出窓を見込む球面積をアールの2乗で割った量は立体角。",
+      "say": "6番の立体角です。普通の角が1本の線の広がりを表すのに対し、立体角は三次元で見える広がりです。同じ点を中心にした球に写し、切り取った球面の面積を半径の2乗で割ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -337,7 +337,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エフ、試料から検出窓を見込む球面積をアールの2乗で割った量は立体角。肢1機器効率、検出器への入射に対する計数など装置側の効率。",
+      "say": "1番の機器効率は、入ってきた放射線のうち装置が数えられた割合などを表します。",
       "transform_codes": [
         "format",
         "formula",
@@ -349,7 +349,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2投射率、投射率はここでの球面積割るアールの2乗の定義ではありません。",
+      "say": "2番の投射率は、ここで定義する球面上の広がりの名前ではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -361,7 +361,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3入射率、入射率は単位時間の入射などを表す。",
+      "say": "3番の入射率は、何個入るかなど入射を数える量です。ここでは形で決まる角度を問います。",
       "transform_codes": [
         "format",
         "label"
@@ -372,7 +372,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4平面角、平面角は弧長割る半径で定義します。",
+      "say": "4番の平面角は、円の弧の長さを半径で割った角度です。",
       "transform_codes": [
         "format",
         "formula",
@@ -384,7 +384,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5面積投影率、投影面積の比で立体角そのものではありません。",
+      "say": "5番の面積投影率は面に写した面積の比です。立体角の計算は球の曲面を使います。",
       "transform_codes": [
         "format",
         "label"
@@ -395,7 +395,7 @@
       "id": "s32",
       "role": "summary",
       "source_ref": "choices[6]",
-      "say": "空欄エフは、立体角です。",
+      "say": "検出器が試料の周りのどれだけの方向を覆うかを表すには、平面の角でなく立体角を使います。",
       "transform_codes": [],
       "choice_label": "6"
     }
@@ -406,7 +406,7 @@
       "verdict": "incorrect",
       "judgement_span": "機器効率",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s27"
     },
     {
@@ -422,7 +422,7 @@
       "verdict": "incorrect",
       "judgement_span": "入射率",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s29"
     },
     {
@@ -438,7 +438,7 @@
       "verdict": "incorrect",
       "judgement_span": "面積投影率",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s31"
     },
     {
@@ -618,6 +618,35 @@
       "literal": "F",
       "meaning": "英字・変数",
       "reading": "エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s26",
+        "s27",
+        "s28",
+        "s29",
+        "s30",
+        "s31",
+        "s32"
+      ],
+      "kind": "compare",
+      "title": "立体角の定義",
+      "rows": [
+        [
+          "平面角",
+          "弧の長さ ÷ 半径"
+        ],
+        [
+          "立体角",
+          "球面の面積 ÷ 半径²"
+        ],
+        [
+          "全球の立体角",
+          "4π sr"
+        ]
+      ]
     }
   ]
 }

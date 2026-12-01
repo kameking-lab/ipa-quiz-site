@@ -238,7 +238,7 @@
       "id": "s22",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。負圧です。",
+      "say": "正解は2番。作業室の圧力は廊下より低い、負圧にします。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "非密封アール、アイ室は廊下より負圧にして汚染空気の外部流出を防ぐ。",
+      "say": "2番の負圧です。空気は圧力が高い方から低い方へ流れます。室内を低くすると、すき間では廊下の空気が作業室へ入り、室内の空気が外へ出にくくなります。",
       "transform_codes": [
         "formula"
       ],
@@ -258,7 +258,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄エー、非密封アール、アイ室は廊下より負圧にして汚染空気の外部流出を防ぐ。肢1正圧、正圧では汚染空気が廊下へ流れ出しやすい。",
+      "say": "1番の正圧では作業室の方が高く、すき間から廊下へ流れます。",
       "transform_codes": [
         "format",
         "formula",
@@ -270,7 +270,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3等圧、等圧では確実な気流方向を維持しにくい。",
+      "say": "3番の等圧では、すき間を通る流れを内向きに保つための圧力差がありません。",
       "transform_codes": [
         "format",
         "label"
@@ -281,7 +281,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空欄エーは、負圧です。",
+      "say": "外へ漏らしたくない汚染がある部屋では、すき間の空気を部屋の内向きに保ちます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -292,7 +292,7 @@
       "verdict": "incorrect",
       "judgement_span": "正圧",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s24"
     },
     {
@@ -402,6 +402,32 @@
     {
       "claim": "非密封アール、アイ室は廊下より負圧にして汚染空気の外部流出を防ぐ",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "非密封線源を扱う室の圧力",
+      "rows": [
+        [
+          "作業室",
+          "廊下より低い負圧"
+        ],
+        [
+          "すき間の流れ",
+          "廊下から作業室へ"
+        ],
+        [
+          "目的",
+          "汚染空気が廊下へ出るのを防ぐ"
+        ]
+      ]
     }
   ]
 }

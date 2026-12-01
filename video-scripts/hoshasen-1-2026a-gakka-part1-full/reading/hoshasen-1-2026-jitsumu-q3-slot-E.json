@@ -238,7 +238,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。作業室の出入口の閉鎖を確認です。",
+      "say": "正解は3番。最初に作業室の出入口が閉まっていることを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "逸走マウスが室外へ出ないよう出入口の閉鎖を確認してから速やかに捕獲します。",
+      "say": "3番の出入口の閉鎖を確認する、です。管理下で使う動物が逃げたら、まず外へ出てしまわないよう部屋の境を確保します。その後、施設の手順に従って担当者が対応します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -256,7 +256,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空欄イー、逸走マウスが室外へ出ないよう出入口の閉鎖を確認してから速やかに捕獲する。肢1原子力規制庁に通報、逸走の初動としてまず外へ逃げない封じ込めを確保します。",
+      "say": "1番の規制当局への連絡は、事態に応じて施設が行います。この設問の最初の行動は外への逸走を防ぐことです。",
       "transform_codes": [
         "format",
         "label"
@@ -267,7 +267,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肢2作業者の退避、全員の退避のみでは捕獲や拡散防止にならない。",
+      "say": "2番の退避だけでは、動物が部屋を出ないようにする措置ができません。",
       "transform_codes": [
         "format",
         "label"
@@ -278,7 +278,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4表面汚染の検査、汚染検査前にマウスの外部逸走防止を優先します。",
+      "say": "4番の表面汚染の検査は必要に応じて行いますが、先に出入口を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -289,7 +289,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄イーは、作業室の出入口の閉鎖を確認です。",
+      "say": "影響を部屋の外へ広げない初動を行ってから、施設の手順に従い記録や汚染確認を進めます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -308,7 +308,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業者の退避",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -324,7 +324,7 @@
       "verdict": "incorrect",
       "judgement_span": "表面汚染の検査",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s24"
     }
   ],
@@ -398,6 +398,33 @@
     {
       "claim": "逸走マウスが室外へ出ないよう出入口の閉鎖を確認してから速やかに捕獲する",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "kind": "compare",
+      "title": "逸走時に最初に確認すること",
+      "rows": [
+        [
+          "出入口",
+          "閉まっていることを確認"
+        ],
+        [
+          "狙い",
+          "作業室の外へ出るのを防ぐ"
+        ],
+        [
+          "続く対応",
+          "施設の手順に従う"
+        ]
+      ]
     }
   ]
 }

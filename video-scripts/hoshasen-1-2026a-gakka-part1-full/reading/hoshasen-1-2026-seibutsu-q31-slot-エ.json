@@ -267,7 +267,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。140から160です。",
+      "say": "正解は6番。大気の酸素分圧は、水銀柱140から160ミリメートルの範囲です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -278,7 +278,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "大気中の酸素分圧は全圧760ミリメートル水銀柱の約21パーセントで約160ミリメートル水銀柱。",
+      "say": "6番の140から160です。分圧は混ざった気体の中で、成分ごとに受け持つ圧力です。全体の圧力は水銀柱760ミリメートルで、酸素は約21パーセントです。760に0.21を掛けると約160です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -289,7 +289,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "choices[6]",
-      "say": "空欄エは、140から160です。",
+      "say": "酸素だけの圧力を求めるには、空気全体の圧力に、酸素の占める割合を掛けます。",
       "transform_codes": [],
       "choice_label": "6"
     }
@@ -435,6 +435,35 @@
       "literal": "%",
       "meaning": "数値、単位又は核種",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22"
+      ],
+      "kind": "calc",
+      "title": "大気中の酸素の分圧",
+      "rows": [
+        [
+          "全圧",
+          "760 mmHg"
+        ],
+        [
+          "酸素の割合",
+          "約21%"
+        ],
+        [
+          "酸素分圧",
+          "760 × 0.21 ≈ 160 mmHg"
+        ]
+      ],
+      "pinned_numbers": [
+        "大気圧760 mmHg",
+        "酸素約21%"
+      ],
+      "progressive": true
     }
   ]
 }

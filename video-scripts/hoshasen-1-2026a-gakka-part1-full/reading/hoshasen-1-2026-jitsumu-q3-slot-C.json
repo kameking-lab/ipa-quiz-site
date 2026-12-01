@@ -252,7 +252,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。コールドランです。",
+      "say": "正解は1番。放射性同位元素を使わない予行演習は、コールドランです。",
       "transform_codes": [
         "label"
       ],
@@ -262,7 +262,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アール、アイを用いず実験手順を試す予行をコールドランという。",
+      "say": "1番のコールドランです。本番と同じように、器具の位置や作業の順を先に試します。この予行では、放射性物質を使わずに、操作で迷う場所などを確認します。",
       "transform_codes": [
         "formula"
       ],
@@ -272,7 +272,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄シー、アール、アイを用いず実験手順を試す予行をコールドランという。肢2ブリーフィング、実験前の説明・打合せ。",
+      "say": "2番のブリーフィングは、作業の前に担当や手順を説明する打合せです。",
       "transform_codes": [
         "format",
         "formula",
@@ -284,7 +284,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3ヒアリング、聞き取り調査等。",
+      "say": "3番のヒアリングは、話を聞いて状況を確認することです。操作を試すこととは違います。",
       "transform_codes": [
         "format",
         "label"
@@ -295,7 +295,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ホットラン、実際のアール、アイを使った運転・実験。",
+      "say": "4番のホットランは、実際の放射性物質を使う試験などです。",
       "transform_codes": [
         "format",
         "formula",
@@ -307,7 +307,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。肢5モニタリング、線量や汚染等の監視。",
+      "say": "5番のモニタリングは、汚染や線量などを監視して記録することです。",
       "transform_codes": [
         "format",
         "label"
@@ -318,7 +318,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄シーは、コールドランです。",
+      "say": "放射性物質を使う前に動きを試すと、本番で余計な時間をかけずに作業できます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -337,7 +337,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブリーフィング",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -345,7 +345,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒアリング",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -435,6 +435,34 @@
     {
       "claim": "アール、アイを用いず実験手順を試す予行をコールドランという",
       "source": "https://www.nra.go.jp/activity/ri_kisei/kanrenhourei/anzenkisei1-3.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27"
+      ],
+      "kind": "compare",
+      "title": "コールドランで確認するもの",
+      "rows": [
+        [
+          "前提",
+          "放射性物質は使わない"
+        ],
+        [
+          "確認",
+          "器具、役割、作業順"
+        ],
+        [
+          "目的",
+          "本番前に手順の問題を見つける"
+        ]
+      ]
     }
   ]
 }

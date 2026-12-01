@@ -223,7 +223,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2.5から3です。",
+      "say": "正解は3番。ガンマ線での酸素増感比の代表的な最大値は、約2.5から3です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -234,7 +234,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ガンマ線の細胞致死に対する最大オーイーアールの代表値は約2.5から3。",
+      "say": "3番の2.5から3です。酸素増感比は、同じ細胞への影響を出すために、酸素が少ないときに何倍の線量が必要かを表します。ガンマ線での代表値は、およそ3倍までです。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -246,7 +246,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。数値0.2から0.4を、ガンマ線の細胞致死オーイーアールはおよそ2.5から3に照らして比較します。",
+      "say": "1番の0.2から0.4では1を下回り、酸素がある方で線量が多く必要という逆の関係です。",
       "transform_codes": [
         "formula",
         "label",
@@ -259,7 +259,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。数値1から2を、ガンマ線の細胞致死オーイーアールはおよそ2.5から3に照らして比較します。",
+      "say": "2番の1から2は、差がないか2倍までです。設問の最大値より小さくなります。",
       "transform_codes": [
         "formula",
         "label",
@@ -272,7 +272,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。数値3.5から4を、ガンマ線の細胞致死オーイーアールはおよそ2.5から3に照らして比較します。",
+      "say": "4番の3.5から4は、この条件での最大値の目安より大きいです。",
       "transform_codes": [
         "formula",
         "label",
@@ -285,7 +285,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。数値4.5から5を、ガンマ線の細胞致死オーイーアールはおよそ2.5から3に照らして比較します。",
+      "say": "5番の4.5から5では、必要な線量の差をさらに大きく見積もっています。",
       "transform_codes": [
         "formula",
         "label",
@@ -298,7 +298,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空欄ウは、2.5から3です。",
+      "say": "酸素増感比が1より大きいと、酸素がある方が、同じ影響を少ない線量で生じることを表します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -309,7 +309,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.2〜0.4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -333,7 +333,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.5〜4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -341,7 +341,7 @@
       "verdict": "incorrect",
       "judgement_span": "4.5〜5",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     }
   ],
@@ -415,6 +415,34 @@
       "literal": "[E]",
       "meaning": "識別記号",
       "reading": "空欄イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "ガンマ線での酸素増感比",
+      "rows": [
+        [
+          "比較する条件",
+          "同じ程度の細胞への影響"
+        ],
+        [
+          "計算",
+          "低酸素の線量 ÷ 酸素があるときの線量"
+        ],
+        [
+          "代表的な最大値",
+          "約2.5〜3"
+        ]
+      ]
     }
   ]
 }

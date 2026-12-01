@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ウランです。",
+      "say": "正解は1番。鉛214とビスマス214が属するのは、ウラン系列です。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "鉛214とビスマス214はウラン238に始まるウラン系列の核種。",
+      "say": "1番のウラン系列です。親から子へ何度も壊変するうちに、鉛214やビスマス214が現れます。出発点はウラン238です。どれも質量数を4で割ったときの余りが2です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。空欄ビー、鉛214とビスマス214はウラン238に始まるウラン系列の核種。肢2トリウム、トリウム232に始まる4エヌ系列にタリウム208が属す。",
+      "say": "2番のトリウム系列では、質量数が4で割り切れます。",
       "transform_codes": [
         "format",
         "label",
@@ -254,7 +254,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肢3アクチニウム、ウラン235に始まる4エヌプラス3系列。",
+      "say": "3番のアクチニウム系列はウラン235から始まり、4で割った余りは3です。",
       "transform_codes": [
         "format",
         "formula",
@@ -267,7 +267,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肢4ネプツニウム、ネプツニウム237に始まる4エヌプラス1系列。",
+      "say": "4番のネプツニウム系列は4で割った余りが1で、この2つとは異なります。",
       "transform_codes": [
         "format",
         "formula",
@@ -280,7 +280,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "空欄ビーは、ウランです。",
+      "say": "ウランを出発点にする系列は2種類あります。ウラン238とウラン235では、質量数を4で割った余りが異なります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -299,7 +299,7 @@
       "verdict": "incorrect",
       "judgement_span": "トリウム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -439,6 +439,33 @@
       "literal": "²³⁷Np",
       "meaning": "核種の元素と質量数",
       "reading": "ネプツニウム237"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "鉛214とビスマス214の系列",
+      "rows": [
+        [
+          "核種",
+          "鉛214、ビスマス214"
+        ],
+        [
+          "質量数",
+          "214 = 4 × 53 ＋ 2"
+        ],
+        [
+          "出発点",
+          "ウラン238（ウラン系列）"
+        ]
+      ]
     }
   ]
 }

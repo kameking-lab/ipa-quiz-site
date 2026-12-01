@@ -218,7 +218,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2.5です。",
+      "say": "正解は4番。酸素増感比は2.5です。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同じ効果の低酸素下線量5グレイを酸素存在下線量2グレイで割り2.5。",
+      "say": "4番の2.5です。同じ影響が出る条件で、酸素が少ない場合は5グレイ、酸素がある場合は2グレイです。酸素の有無で、必要な量が何倍違うかを求めます。5を2で割ると2.5です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -239,7 +239,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄イは、2.5です。",
+      "say": "比を求めるときは、同じ影響を示す2つの線量を使い、酸素が少ない側を分子に置きます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -356,6 +356,35 @@
       "literal": "[E]",
       "meaning": "識別記号",
       "reading": "空欄イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19"
+      ],
+      "kind": "calc",
+      "title": "酸素増感比の計算",
+      "rows": [
+        [
+          "酸素が少ない",
+          "5 Gy"
+        ],
+        [
+          "酸素がある",
+          "2 Gy"
+        ],
+        [
+          "酸素増感比",
+          "5 ÷ 2 = 2.5"
+        ]
+      ],
+      "pinned_numbers": [
+        "同じ影響で比較",
+        "低酸素5 Gy、酸素あり2 Gy"
+      ],
+      "progressive": true
     }
   ]
 }
