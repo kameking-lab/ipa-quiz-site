@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ケーモールド法です。",
+      "say": "正解はイ。溶けたアルミニウムの中の混ざり物は、炉の近くでケーモールド法を使って調べられます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ケーモールド法は、炉前で溶湯中の介在物を簡便に評価するための方法です。",
+      "say": "イのケーモールド法では、採った溶湯を型で固め、割った面を見ます。非金属介在物とは、酸化物などの金属でない混ざり物です。割った面でその混ざり物を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、ガスの抽出による分析と、非金属介在物の簡便な炉前評価とは目的が異なります。",
+      "say": "ロの真空加熱抽出法は、試料から加熱で出てくるガスなどを調べる方法です。炉の近くで破面を見て評価する方法とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、酸素の分析値を求める方法は、設問で求める簡便な介在物評価法とは異なります。",
+      "say": "ハの酸素分析法は、酸素の量などから酸化物を調べる方法です。設問が問う現場での簡単な割れ面の検査には当たりません。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、ろ過後の組織観察は、ケーモールド法ほど簡便な炉前検査には当たりません。",
+      "say": "ニのフィルタろ過法による組織観察は、ろ過で集めたものを詳しく観察します。設問の炉前での簡便な評価にはケーモールド法です。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ケーモールド法は、炉前で溶湯中の介在物を簡便に評価するための方法です。",
+      "say": "ケーモールド法は、溶けた金属を取って固め、割った面から混ざり物を調べます。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "真空加熱抽出法",
-      "error_span": "真空加熱抽出法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "酸素分析法",
-      "error_span": "酸素分析法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "フィルタろ過法による組織観察",
-      "error_span": "フィルタろ過法による組織観察",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -203,6 +203,32 @@
       "literal": "K",
       "meaning": "文字、略号または型番",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "炉前で混ざり物を調べる",
+      "rows": [
+        [
+          "採取",
+          "溶けた金属を型に取る"
+        ],
+        [
+          "冷却",
+          "試料を固める"
+        ],
+        [
+          "評価",
+          "割った面から介在物を調べる"
+        ]
+      ]
     }
   ]
 }

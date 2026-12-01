@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。85から105度、3から10時間です。",
+      "say": "正解はロ。摂氏85度から105度で、3時間から10時間が一般的な条件です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "85から105度で3から10時間という温度と時間の組合せを選びます。",
+      "say": "ロは85度から105度で3時間から10時間です。亜鉛合金は鋳造の後に寸法が少し変わることがあります。寸法安定化処理では、加熱してこの変化が使用中に起きにくくします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、60から75度は、本問の一般的な寸法安定化処理温度には当たりません。",
+      "say": "イは時間が3時間から10時間で合いますが、温度が60度から75度で、この設問の一般的な条件より低いです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、時間は正答と同じですが、温度が異なります。",
+      "say": "ハは同じ時間で、温度が120度から140度です。指定された合金の一般的な範囲より高い値です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、温度と時間の双方が、本問の一般的な条件と異なります。",
+      "say": "ニは175度から200度で2時間から4時間です。温度と時間の組み合わせが本問の条件と異なります。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "85から105度で3から10時間という温度と時間の組合せを選びます。",
+      "say": "寸法安定化処理では、合金の種類に合う加熱温度と時間を組み合わせます。",
       "transform_codes": [
         "number_unit"
       ]
@@ -171,8 +171,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "60〜75℃／3〜10時間",
-      "error_span": "60〜75℃／3〜10時間",
+      "judgement_span": "60〜75℃",
+      "error_span": "60〜75℃",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -187,16 +187,16 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "120〜140℃／3〜10時間",
-      "error_span": "120〜140℃／3〜10時間",
+      "judgement_span": "120〜140℃",
+      "error_span": "120〜140℃",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "175〜200℃／2〜4時間",
-      "error_span": "175〜200℃／2〜4時間",
+      "judgement_span": "175〜200℃",
+      "error_span": "175〜200℃",
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -246,6 +246,28 @@
       "literal": "200 °C",
       "meaning": "数値と単位",
       "reading": "200度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ZDC2の寸法安定化処理",
+      "rows": [
+        [
+          "温度",
+          "85〜105 ℃"
+        ],
+        [
+          "時間",
+          "3〜10時間"
+        ]
+      ]
     }
   ]
 }

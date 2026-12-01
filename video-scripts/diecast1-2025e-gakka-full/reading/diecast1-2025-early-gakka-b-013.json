@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。打ち抜いた後に製品を押し出す、はね出し式プレス型です。",
+      "say": "正解はロ。内側と外側を同時に抜き、製品を押し出す、はね出し式です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "内外周を同時に打ち抜き、加工後に製品を押し出す構造です。",
+      "say": "ロのはね出し式では、外側の縁と内側の縁を同時に切り抜きます。鋳ばりは、型のすき間から金属がはみ出してできた薄い出っ張りです。加工後の製品は型から押し出します。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、製品を下へ落とす構造は、設問の内外周同時加工に対応する型ではありません。",
+      "say": "イの抜落し式は、打ち抜いた製品を下へ落とす構造です。設問の内外を同時に抜いて押し出す型とは構造が違います。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、内周と外周を順に加工するため、同時、という条件に合いません。",
+      "say": "ハの順送り式は、板を送り、内周の後に外周を順番に抜きます。同時に加工する条件に合いません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、雄型が二段であることは、内外周を同時に打ち抜く説明には当たりません。",
+      "say": "ニの段付き式は、上側の型に段を付けます。この形だけで、内外の鋳ばりを同時に抜いて押し出すとは言えません。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内外周を同時に打ち抜き、加工後に製品を押し出す構造です。",
+      "say": "プレス型の構造は、内外を同時に切るか、加工物をどう取り出すかで区別します。",
       "transform_codes": []
     }
   ],
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "打ち抜いた後に製品が下に落ちる、抜落しプレス型",
-      "error_span": "打ち抜いた後に製品が下に落ちる、抜落しプレス型",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "内周を抜いた後に外周を抜く、順送りプレス型",
-      "error_span": "内周を抜いた後に外周を抜く、順送りプレス型",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "打抜き力を増すために雄型が二段になっている、段付きプレス型",
-      "error_span": "打抜き力を増すために雄型が二段になっている、段付きプレス型",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -203,6 +203,28 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "鋳ばりを抜くプレス型",
+      "rows": [
+        [
+          "はね出し式",
+          "内外を同時に抜き、製品を押し出す"
+        ],
+        [
+          "順送り式",
+          "内周と外周を順番に加工"
+        ]
+      ]
     }
   ]
 }

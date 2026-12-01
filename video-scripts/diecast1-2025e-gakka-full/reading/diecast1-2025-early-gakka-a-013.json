@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。引張試験では、引張強さや伸び、絞り、耐力などを調べられます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "引張試験では、荷重と変形、破断後の試験片の寸法から材料を評価します。",
+      "say": "引張強さや伸び、絞り、耐力が分かる、という記述でした。引張試験は試験片を引いて力と変形を測ります。伸びは長さが増えた割合です。絞りは切れる位置の断面が細くなった割合です。耐力は、元に戻らない変形が一定量に達したときの応力です。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "強さだけでなく、伸びや絞りといった変形の指標も求められます。",
+      "say": "試験片を引っ張ると、耐えられる力だけでなく、どれだけ形を変えられるかも分かります。",
       "transform_codes": []
     }
   ],
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "引張試験で判定できる材料の諸性質として、引張強さ、伸び、絞り、耐力などがある。",
+      "judgement_span": "引張強さ、伸び、絞り、耐力",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -115,7 +115,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "引張試験で判定できる材料の諸性質として、引張強さ、伸び、絞り、耐力などがある。",
+      "judgement_span": "引張強さ、伸び、絞り、耐力",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -131,6 +131,33 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "term_list",
+      "title": "引張試験で分かること",
+      "rows": [
+        [
+          "引張強さ",
+          "引っ張りに対する強さ"
+        ],
+        [
+          "伸び",
+          "長さの変化の割合"
+        ],
+        [
+          "絞り",
+          "切れた部分の断面の減少割合"
+        ],
+        [
+          "耐力",
+          "一定の永久変形での応力"
+        ]
+      ]
     }
   ]
 }

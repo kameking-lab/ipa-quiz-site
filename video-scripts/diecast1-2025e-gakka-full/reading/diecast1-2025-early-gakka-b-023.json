@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。10パーセントです。",
+      "say": "正解はニ。示された割合では、ケイ素10パーセントが最も流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢の3、6、8、10パーセントの中では10パーセントを選びます。",
+      "say": "ニはケイ素10パーセントです。この選択肢の範囲では、アルミニウムにケイ素を多く加えると、型の中で流れやすくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、提示された4条件では、3パーセントは最も流動性が良い条件ではありません。",
+      "say": "イの3パーセントは、4つの中でケイ素が最も少なく、流動性が最もよい条件ではありません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、6パーセントよりも、正答の10パーセントの方が本問では流動性が良くなります。",
+      "say": "ロの6パーセントは3よりケイ素が多いですが、この範囲で最も流れやすいのは10パーセントです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、8パーセントも、提示された条件での最大の流動性には当たりません。",
+      "say": "ハは8パーセントで10に近い値ですが、示された比較で選ぶのはケイ素がより多い10です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢の3、6、8、10パーセントの中では10パーセントを選びます。",
+      "say": "合金の流動性とは、溶けた金属が冷えて止まる前に、型の奥へどれだけ流れ込めるかです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -176,7 +176,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "3％",
-      "error_span": "3％",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "6％",
-      "error_span": "6％",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -192,7 +192,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "8％",
-      "error_span": "8％",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -230,6 +230,28 @@
       "literal": "10%",
       "meaning": "数値と単位",
       "reading": "10パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "設問のケイ素の割合と流れやすさ",
+      "rows": [
+        [
+          "比較した割合",
+          "3%・6%・8%・10%"
+        ],
+        [
+          "選択肢で最も流れやすい",
+          "10%"
+        ]
+      ]
     }
   ]
 }

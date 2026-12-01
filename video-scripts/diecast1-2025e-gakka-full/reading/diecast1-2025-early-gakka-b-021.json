@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。焼戻しです。",
+      "say": "正解はイ。焼入れ後にもう一度温めて硬さやじん性を整えるのは、焼戻しです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "焼入れ後に加熱し、靭性や硬さを調整する操作は焼戻しです。",
+      "say": "イの焼戻しでは、焼入れで硬くした鋼をもう一度温めて冷まします。じん性とは、衝撃を受けても割れにくい性質です。必要な硬さと割れにくさを両立させます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、焼なましは、設問にある焼入れ後の性質調整の操作名とは異なります。",
+      "say": "ロの焼なましは、加熱してゆっくり冷まし、加工しやすい状態にする処理です。焼入れ後に行う操作の名前としては焼戻しです。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、サブゼロ処理は低温で行う処理で、特定温度に加熱する説明とは一致しません。",
+      "say": "ハのサブゼロ処理は、材料を低い温度に冷やす処理です。設問のように再加熱して性質を整える操作とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、焼ならしは、ここで説明する焼入れ後の操作ではありません。",
+      "say": "ニの焼ならしは、加熱してから空気中で冷まし、組織を整える処理です。焼入れの後で硬さやじん性を調整する焼戻しと区別します。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼入れ後に加熱し、靭性や硬さを調整する操作は焼戻しです。",
+      "say": "焼入れで硬くした鋼は、焼戻しで折れにくさなどの性質を整えます。",
       "transform_codes": []
     }
   ],
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "焼なまし",
-      "error_span": "焼なまし",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "サブゼロ処理",
-      "error_span": "サブゼロ処理",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "焼ならし",
-      "error_span": "焼ならし",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -198,6 +198,36 @@
       "literal": "( )",
       "meaning": "記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "鋼の熱処理",
+      "rows": [
+        [
+          "焼戻し",
+          "焼入れ後に再加熱して性質を調整"
+        ],
+        [
+          "焼なまし",
+          "ゆっくり冷まして軟化など"
+        ],
+        [
+          "サブゼロ処理",
+          "低温へ冷やす"
+        ],
+        [
+          "焼ならし",
+          "空気中で冷まして組織を整える"
+        ]
+      ]
     }
   ]
 }

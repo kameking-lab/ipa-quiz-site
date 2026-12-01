@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。増圧タイムラグです。",
+      "say": "正解はニ。充填が終わってから増圧が始まるまでの遅れです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "プランジャーが停止してキャビティを充填し終えた後、増圧で圧力が再び上がり始めるまでに短い遅れがあります。ティーはこの遅れを表すので、増圧タイムラグです。",
+      "say": "ニの増圧タイムラグは、金属が型をいっぱいにして押し棒が止まってから、再び圧力が上がり始めるまでです。ロの充填時間は、型を満たしている間です。イとハの昇圧時間は、圧力が実際に上がっている間なので、待ち時間ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "増圧の始まりを基準に、手前の待ち時間と、その後に圧力が上がる時間を区別します。",
+      "say": "金属が型を満たす時間と、満ちた後に再び圧力を上げるまでの待ち時間を区別します。",
       "transform_codes": [
         "format"
       ]
@@ -154,7 +154,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "増圧昇圧時間",
-      "error_span": "増圧昇圧時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "充填時間",
-      "error_span": "充填時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "充填昇圧時間",
-      "error_span": "充填昇圧時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -207,5 +207,31 @@
       "audio_mode": "overview",
       "image_url": "/questions/diecast1/2025-early/b-002.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "timeline",
+      "title": "金型を満たした後の圧力",
+      "rows": [
+        [
+          "充填完了",
+          "押し棒が止まる"
+        ],
+        [
+          "増圧タイムラグ",
+          "圧力が再び上がるまでの遅れ"
+        ],
+        [
+          "昇圧",
+          "圧力が上がる区間"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/diecast1/2025-early/b-002.png"
   ]
 }

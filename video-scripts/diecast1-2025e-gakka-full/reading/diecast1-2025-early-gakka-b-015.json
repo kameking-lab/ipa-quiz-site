@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1は原価管理。空欄2はアイイー。空欄3はブイイー、という選択肢です。",
+      "say": "正解はハ。原価管理、アイイー、ブイイーの順に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "原価管理では製造原価を把握し、改善します。アイイーは主に製造工程や作業を分析し、現場を改善します。ブイイーは製品の機能と原価の関係に着目し、設計段階にもさかのぼります。",
+      "say": "ハは原価管理のため、現場にはアイイー、設計までの見直しにはブイイーを対応させます。原価管理は製品を作る費用を管理することです。アイイーは作業の流れや時間を調べ、現場の無駄を減らします。ブイイーは必要な働きを残しながら、設計や材料で費用を下げる工夫です。生産管理を最初に入れたり、イーとブイの位置を逆にしたりする組み合わせは合いません。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生産現場の工程を扱うアイイーと、設計段階も対象とするブイイーを対応させます。",
+      "say": "工場の作業を見直す方法と、製品の設計まで戻って見直す方法があります。",
       "transform_codes": [
         "format"
       ]
@@ -140,16 +140,16 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "① 生産管理／② IE／③ VE",
-      "error_span": "① 生産管理／② IE／③ VE",
+      "judgement_span": "① 生産管理",
+      "error_span": "① 生産管理",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "① 生産管理／② VE／③ IE",
-      "error_span": "① 生産管理／② VE／③ IE",
+      "judgement_span": "① 生産管理",
+      "error_span": "① 生産管理",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -164,8 +164,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "① 原価管理／② VE／③ IE",
-      "error_span": "① 原価管理／② VE／③ IE",
+      "judgement_span": "② VE",
+      "error_span": "② VE",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
@@ -175,6 +175,25 @@
       "literal": "( )",
       "meaning": "記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "工学的な原価改善",
+      "rows": [
+        [
+          "IE",
+          "製造現場の作業方法などを改善"
+        ],
+        [
+          "VE",
+          "製品の機能を保ち、設計などから原価を見直す"
+        ]
+      ]
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。射出スリーブです。",
+      "say": "正解はニ。破断チル層のもとは、射出スリーブの内側で先に固まった層です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "射出スリーブ内にできた凝固層がチップで破られ、製品内へ運ばれる現象です。",
+      "say": "ニの射出スリーブは、押し棒が溶けた金属を送り出す筒です。金属が筒の冷たい壁に触れて薄く固まります。押し棒でその層が砕けて流れに入り、製品の中へ運ばれます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、ビスケットは、この説明で凝固層が生じる場所の名称ではありません。",
+      "say": "イのビスケットは、押し出した後に筒の先に残る金属です。筒の壁で先に固まってはがれる層とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、ランナーは湯道であり、チップが直接凝固層を破断する場所とは異なります。",
+      "say": "ロのランナーは、金属が筒から出た後に型へ向かう通路です。設問では、その前に筒でできる層を問うています。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、ラドルは溶湯を扱う容器で、プランジャーチップが動く場所ではありません。",
+      "say": "ハのラドルは、金属をすくって運ぶ容器です。押し棒が動くところではないので、この設問の場所とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "射出スリーブ内にできた凝固層がチップで破られ、製品内へ運ばれる現象です。",
+      "say": "金属が射出スリーブの壁で先に固まり、はがれて製品に混じると異常組織になります。",
       "transform_codes": []
     }
   ],
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ビスケット",
-      "error_span": "ビスケット",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ランナー",
-      "error_span": "ランナー",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ラドル",
-      "error_span": "ラドル",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -198,6 +198,32 @@
       "literal": "( )",
       "meaning": "記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "破断チル層が混じる順番",
+      "rows": [
+        [
+          "凝固",
+          "射出スリーブの壁で薄い層ができる"
+        ],
+        [
+          "破断",
+          "押し棒で層がはがれる"
+        ],
+        [
+          "巻込み",
+          "金属の流れに運ばれ製品へ入る"
+        ]
+      ]
     }
   ]
 }
