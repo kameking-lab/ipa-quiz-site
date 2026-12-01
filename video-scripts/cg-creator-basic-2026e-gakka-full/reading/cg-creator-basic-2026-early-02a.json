@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。回転軸の片側に底と側壁の厚みを持つ断面です。",
+      "say": "正解はエ。回転軸の片側に、底と側壁の厚みを持つ断面です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "軸の片側で底と側壁の厚みを持たせた断面を一周させると、図1のような底のある容器になります。",
+      "say": "エは、軸の片側に容器の底と壁の断面を置く案です。陶芸でろくろを回すように、断面を一周させます。底と壁がぐるりとつながり、上が開いた容器になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。対称な断面を複数置く必要はなく、回転軸から片側の断面を回せば回転体ができます。",
+      "say": "アは、断面を四方向に並べる案でした。一つの断面を一周させれば、途中の方向も同時に作れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。輪郭が軸に向かって上部まで閉じており、開口した容器の側壁の厚みを表しません。",
+      "say": "ウは、上のほうまで軸に向かって閉じる輪郭でした。開いた口と、その周りの壁の厚みを示せません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。上下の円は回転後の水平断面に当たり、軸に沿った側壁や底の厚みを定める形状ではありません。",
+      "say": "イは、上下に水平な円を置く案でした。円は輪切りの形です。軸に沿ってどこに底と壁があるかを示していません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "軸の片側で底と側壁の厚みを持たせた断面を一周させると、図1のような底のある容器になります。",
+      "say": "回転体を作る断面では、軸からの距離と高さの両方を決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -224,7 +224,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "4方向に並べた断面",
-      "error_span": "4方向に並べた断面",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -232,15 +232,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "上下の二つの水平な円",
-      "error_span": "上下の二つの水平な円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "回転軸の片側を閉じた輪郭",
-      "error_span": "回転軸の片側を閉じた輪郭",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -248,8 +248,8 @@
       "choice_label": "エ",
       "verdict": "correct",
       "judgement_span": "回転軸の片側に底と側壁の厚みを持つ断面",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason"
     }
   ],
@@ -267,5 +267,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "容器を回転で作る",
+      "rows": [
+        [
+          "断面",
+          "底と側壁の厚みを描く"
+        ],
+        [
+          "回転",
+          "軸の片側を1周"
+        ],
+        [
+          "完成",
+          "上が開いた容器"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/cg-creator-basic/2026-early/02a-1.webp"
   ]
 }

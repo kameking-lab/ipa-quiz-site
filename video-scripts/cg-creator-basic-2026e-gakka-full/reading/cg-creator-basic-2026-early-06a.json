@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。中央が明るく中心から外側へ伸びる影です。",
+      "say": "正解はイ。中央が明るく、影が中心から外へ伸びる画像です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "円柱の内側が照らされ、影が中心から外側へ伸びているので、中心の点光源と一致します。",
+      "say": "イは、中心側が明るく、物の影が外に向かって伸びます。点光源とは、一点からいろいろな方向へ光を出す光源です。物をはさんで光と反対側にできる影は、中心から遠ざかる向きになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。明るい領域が中央からずれているため、図の中心にある光源と一致しません。",
+      "say": "エは、明るい部分が中心からずれています。中央に光源を一つ置いた配置と合いません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。影がほぼ互いに平行で、中心の一点から光が放射する配置に合いません。",
+      "say": "アは、複数の影がほぼ平行です。同じ一点から広がる光では、物の位置によって影の向きが変わります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。広い範囲が照らされ、図の中心に光が集中して外側が暗くなる分布と異なります。",
+      "say": "ウは、床が広く明るくなっています。中心から外に向かう影の分布を確認できません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "円柱の内側が照らされ、影が中心から外側へ伸びているので、中心の点光源と一致します。",
+      "say": "点光源の位置を探すときは、影の向きを逆にたどります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -224,31 +224,31 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "ほぼ平行な影",
-      "error_span": "ほぼ平行な影",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "中央が明るく中心から外側へ伸びる影",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "広く照らされた床と影",
-      "error_span": "広く照らされた床と影",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "中心からずれた明部と影",
-      "error_span": "中心からずれた明部と影",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     }
@@ -282,5 +282,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "中心に置いた点光源",
+      "rows": [
+        [
+          "光",
+          "中心の1点から広がる"
+        ],
+        [
+          "物体",
+          "中心側が照らされる"
+        ],
+        [
+          "影",
+          "物体から外へ伸びる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/cg-creator-basic/2026-early/06a-1.webp"
   ]
 }
