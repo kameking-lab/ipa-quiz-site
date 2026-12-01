@@ -1,0 +1,241 @@
+{
+  "question_id": "sasshi2-2023-early-gakka-b-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "サッシ施工図において、姿図に含まれているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "作業順序"
+      },
+      {
+        "label_official": "ロ",
+        "text": "作業方法"
+      },
+      {
+        "label_official": "ハ",
+        "text": "搬入経路"
+      },
+      {
+        "label_official": "ニ",
+        "text": "製品の数量"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "サッシ施工図において、姿図に含まれているものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。サッシ施工図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サッシ施工図において、姿図に含まれているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。作業順序。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。作業方法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。搬入経路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。製品の数量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サッシ施工図において、姿図に含まれているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は選択肢ニ、製品の数量です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、製品の数量という内容でした。姿図では製品の形状・符号とともに数量などを確認します。作業計画の項目と区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、作業順序という内容でした。作業順序は工程や施工手順で確認する内容です。製品の姿図に含む数量とは区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、作業方法という内容でした。作業方法は施工要領などで確認します。本問で姿図に含まれるものは製品の数量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、搬入経路という内容でした。搬入経路は現場の運搬計画に関わります。姿図に含まれる製品情報とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "姿図では製品の形状・符号とともに数量などを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "作業順序",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "作業方法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "搬入経路",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "製品の数量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.10",
+        "q21.11",
+        "q21.12",
+        "q21.09",
+        "q21.13"
+      ],
+      "kind": "compare",
+      "title": "サッシ施工図",
+      "rows": [
+        [
+          "イ",
+          "作業順序は工程や施工手順で確認する内容です"
+        ],
+        [
+          "ロ",
+          "作業方法は施工要領などで確認します"
+        ],
+        [
+          "ハ",
+          "搬入経路は現場の運搬計画に関わります"
+        ],
+        [
+          "ニ",
+          "姿図では製品の形状・符号とともに数量などを確認します"
+        ]
+      ],
+      "active": {
+        "q21.10": 0,
+        "q21.11": 1,
+        "q21.12": 2,
+        "q21.09": 3
+      }
+    }
+  ]
+}
