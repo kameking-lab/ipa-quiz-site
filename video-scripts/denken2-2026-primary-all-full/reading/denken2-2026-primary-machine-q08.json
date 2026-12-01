@@ -1,0 +1,629 @@
+{
+  "question_id": "denken2-2026-primary-machine-q08",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20260830_ch_second_a01.pdf",
+    "question_data_path": "data/questions/denken2/native-2026-theory-machine.json"
+  },
+  "original": {
+    "prompt": "次の文章は，メカトロニクス機器の制御に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "問7及び問8は選択問題であり、問7又は問8のどちらかを選んで解答すること。両方解答すると採点されません。",
+      "　ファクトリーオートメーションでは，各種工程の自動化のために複雑多様な動作を実現する必要があり，各種センサと各種アクチュエータを組み合わせたメカトロニクス機器に種々の制御が用いられる。具体的には各種センサ等からの入力信号に制御演算を施して各種アクチュエータへの出力信号を決定する。このような制御演算は近年では ［1］ を用いて行われることが多い。",
+      "　各種センサやタイマからの信号を基に，工程の決められた手順に従い順次アクチュエータを駆動する制御方式は ［2］ と呼ばれる。また，制御量をセンサで計測し，目標値との偏差が0になるようアクチュエータを駆動する方式は ［3］ と呼ばれる。",
+      "　正確なモータ角度位置決めが必要な場合，［4］ で制御量を検出して ［3］ を行うこともある。［4］ の分解能で角度位置決め精度が決まる。",
+      "　また，［5］ は ［4］ なしでも簡便に角度位置決めができるが，過大な負荷，急加速などで脱調する可能性がある。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "角速度センサ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "角度センサ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "加速度センサ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ステッピングモータ"
+      },
+      {
+        "label_official": "ホ",
+        "text": "誘導モータ"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "ボイスコイルモータ"
+      },
+      {
+        "label_official": "ト",
+        "text": "フィードフォワード制御"
+      },
+      {
+        "label_official": "チ",
+        "text": "速度制御"
+      },
+      {
+        "label_official": "リ",
+        "text": "フィードバック制御"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "マイクロコンピュータ"
+      },
+      {
+        "label_official": "ル",
+        "text": "シーケンス制御"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "経路生成手法"
+      },
+      {
+        "label_official": "ワ",
+        "text": "適応制御"
+      },
+      {
+        "label_official": "カ",
+        "text": "リレー回路"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "アナログ回路"
+      }
+    ],
+    "answer_official_label": {
+      "空欄1": "ヌ",
+      "空欄2": "ル",
+      "空欄3": "リ",
+      "空欄4": "ロ",
+      "空欄5": "ニ"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "空欄1",
+        "answer_official_label": "ヌ"
+      },
+      {
+        "slot_label": "空欄2",
+        "answer_official_label": "ル"
+      },
+      {
+        "slot_label": "空欄3",
+        "answer_official_label": "リ"
+      },
+      {
+        "slot_label": "空欄4",
+        "answer_official_label": "ロ"
+      },
+      {
+        "slot_label": "空欄5",
+        "answer_official_label": "ニ"
+      }
+    ]
+  },
+  "ask": {
+    "text": "機器制御とセンサについて、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問8。機器制御とセンサ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、メカトロニクス機器の制御に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問7及び問8は選択問題であり、問7又は問8のどちらかを選んで解答すること。両方解答すると採点されません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ファクトリーオートメーションでは、各種工程の自動化のために複雑多様な動作を実現する必要があり、各種センサと各種アクチュエータを組み合わせたメカトロニクス機器に種々の制御が用いられる。具体的には各種センサ等からの入力信号に制御演算を施して各種アクチュエータへの出力信号を決定する。このような制御演算は近年では空欄1 を用いて行われることが多い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "各種センサやタイマからの信号を基に、工程の決められた手順に従い順次アクチュエータを駆動する制御方式は空欄2 と呼ばれる。また、制御量をセンサで計測し、目標値との偏差が0になるようアクチュエータを駆動する方式は空欄3 と呼ばれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "正確なモータ角度位置決めが必要な場合、空欄4 で制御量を検出して空欄3 を行うこともある。空欄4 の分解能で角度位置決め精度が決まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "また、空欄5 は空欄4 なしでも簡便に角度位置決めができるが、過大な負荷、急加速などで脱調する可能性がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。角速度センサ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。角度センサ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。加速度センサ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ステッピングモータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。誘導モータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ホ"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。ボイスコイルモータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ヘ"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。フィードフォワード制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ト"
+    },
+    {
+      "id": "s15",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。速度制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "s16",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。フィードバック制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "リ"
+    },
+    {
+      "id": "s17",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。マイクロコンピュータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ヌ"
+    },
+    {
+      "id": "s18",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。シーケンス制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ル"
+    },
+    {
+      "id": "s19",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。経路生成手法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ヲ"
+    },
+    {
+      "id": "s20",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。適応制御。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ワ"
+    },
+    {
+      "id": "s21",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。リレー回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s22",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。アナログ回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ヨ"
+    },
+    {
+      "id": "s23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "機器制御とセンサについて、各空欄に当てはまる最も適切なものを一つずつ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s24",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、空欄1はヌ、マイクロコンピュータ。空欄2はル、シーケンス制御。空欄3はリ、フィードバック制御。空欄4はロ、角度センサ。空欄5はニ、ステッピングモータです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s25",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄1。センサ入力に制御演算を施してアクチュエータへの出力を決める処理は、近年はマイクロコンピュータ、マイコン、のソフトウェアで行うことが多い。プログラムの変更だけで複雑な制御や仕様変更に対応でき、小形、低コストで実現できる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ヌ"
+    },
+    {
+      "id": "s26",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄2。センサやタイマの信号に基づき、あらかじめ決められた手順、順序で次々にアクチュエータを動作させる制御方式はシーケンス制御である。工場の自動搬送、加工ラインなどで広く使われる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ル"
+    },
+    {
+      "id": "s27",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄3。制御量をセンサで計測し、目標値との偏差が0になるようにアクチュエータを駆動する方式はフィードバック制御である。外乱や特性変動があっても目標値に追従させることができる。",
+      "transform_codes": [],
+      "choice_label": "リ"
+    },
+    {
+      "id": "s28",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄4。モータの角度位置決めを行うフィードバック制御では、制御量である回転角度を検出する角度センサ、エンコーダ、レゾルバなど、を用いる。その分解能が角度位置決め精度を決める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s29",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空欄5。ステッピングモータは入力パルス数に比例した角度だけ回転するため、角度センサがなくても開ループで簡便に位置決めできる。一方、過大な負荷や急加速でパルスに追従できなくなると脱調する。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s30",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "制御で何を測り、どのように動作を指示するかを装置ごとに押さえましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "角速度センサ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "角度センサ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s28"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "加速度センサ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "ステッピングモータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "incorrect",
+      "judgement_span": "誘導モータ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "ボイスコイルモータ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "フィードフォワード制御",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "速度制御",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "correct",
+      "judgement_span": "フィードバック制御",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s27"
+      ]
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "correct",
+      "judgement_span": "マイクロコンピュータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s25"
+      ]
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "correct",
+      "judgement_span": "シーケンス制御",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s26"
+      ]
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "経路生成手法",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "適応制御",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "リレー回路",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "アナログ回路",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s25",
+        "s26",
+        "s27",
+        "s28",
+        "s29"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "［1］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "［2］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "［3］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "［4］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄4"
+    },
+    {
+      "literal": "［5］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄5"
+    }
+  ]
+}
