@@ -79,7 +79,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。失透はガラスの中に結晶ができる現象です。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "失透はガラス中に結晶が析出する現象です。内部応力の発生をそのまま失透とは呼びません。結晶化による透明性の変化と、応力の影響を区別します。",
+      "say": "ガラスに内部応力が生じ、透明さが損なわれるのが失透、という記述でした。内部応力は材料の中で引っ張ったり押したりする力です。失透では、ガラスの中に結晶が生じます。その結晶で光が散らばると、透明さが低下します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガラスの透明さが失われる原因の一つが、内部にできた結晶です。",
+      "say": "失透を見分ける手掛かりは、ガラスの中に結晶ができることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "verdict": "correct",
       "judgement_span": "失透とは、ガラスの中に内部応力が生じ、透明さが損なわれることである。",
       "error_span": "失透とは、ガラスの中に内部応力が生じ、透明さが損なわれることである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -132,6 +132,26 @@
       "literal": "×",
       "meaning": "正答表の真偽ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "ガラスに起こる2つの変化",
+      "rows": [
+        [
+          "失透",
+          "結晶化で透明さが低下"
+        ],
+        [
+          "内部応力",
+          "内部に残る引張りや圧縮"
+        ]
+      ]
     }
   ]
 }

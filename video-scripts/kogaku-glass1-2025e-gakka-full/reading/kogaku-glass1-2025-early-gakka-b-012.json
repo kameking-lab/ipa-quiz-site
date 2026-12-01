@@ -113,7 +113,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。約0.3パーセントです。",
+      "say": "正解はイ。両側を合わせて約0.3パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "平均からプラスマイナス3シグマの範囲外は両側合計で約0.27パーセントとなり、約0.3パーセントです。",
+      "say": "イは約0.3パーセントでした。シグマはデータの散らばりを表す標準偏差です。正規分布は、平均を中心とする左右対称の山です。平均から両側に3シグマまでの範囲には、約99.73パーセントが入ります。100からそれを引くと、外にある割合は約0.27パーセントです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均から離れたデータの割合は、片側か両側かを確かめて求めます。",
+      "say": "3シグマより外れる割合は、左右を合わせて約0.3パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "verdict": "correct",
       "judgement_span": "約0.3%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -190,6 +190,37 @@
       "literal": "±",
       "meaning": "式、記号、または表記の文脈上の読み",
       "reading": "プラスマイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "正規分布の±3σの外側",
+      "rows": [
+        [
+          "範囲内",
+          "約99.73%"
+        ],
+        [
+          "外側の両側合計",
+          "100% − 99.73% ≈ 0.27%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "中心",
+          "平均"
+        ],
+        [
+          "範囲",
+          "±3σ"
+        ]
+      ]
     }
   ]
 }

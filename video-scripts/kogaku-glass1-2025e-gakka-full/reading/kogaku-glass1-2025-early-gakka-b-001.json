@@ -115,7 +115,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。10のマイナス8乗秒です。",
+      "say": "正解はハ。約10のマイナス8乗秒です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "設問が引用する蛍光の定義では約10のマイナス8乗秒を用います。",
+      "say": "ハは10のマイナス8乗秒でした。ルミネセンスは、ある物質が吸収したエネルギーを光として出す現象です。この問題が引用する蛍光の定義では、励起、つまりエネルギーを受けたあとに光る時間が約10のマイナス8乗秒以内です。",
       "transform_codes": [
         "formula"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題の定義は、励起を終えてから発光が続く時間に着目しています。",
+      "say": "ここでの蛍光の数値は、引用された規格での発光の持続時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "verdict": "correct",
       "judgement_span": "10⁻⁸ s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -211,6 +211,26 @@
       "literal": "10⁻⁸",
       "meaning": "10の負のべきと時間の単位",
       "reading": "10のマイナス8乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "蛍光の持続時間",
+      "rows": [
+        [
+          "起点",
+          "励起後"
+        ],
+        [
+          "引用された定義",
+          "約10⁻⁸ s以内"
+        ]
+      ]
     }
   ]
 }

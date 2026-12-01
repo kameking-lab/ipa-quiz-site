@@ -111,7 +111,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。25メートル毎秒です。",
+      "say": "正解はハ。砥石の外周で毎秒25メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この選択肢では、といしの外周で毎秒25メートルが正答です。回転数を周速度に換算する場合は、といしの外周の長さを一秒間の回転数にかけます。",
+      "say": "ハは毎秒25メートルでした。周速度は、回る砥石の外側が1秒に進む長さです。回転数とは別の量で、大きな砥石は同じ回転数でも外側が速く動きます。このガラス研削の設問で最も適した選択肢が25です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周速度は外周での速さなので、回転数とは単位も意味も異なります。",
+      "say": "加工条件を読むときは、毎秒の長さを示す周速度と毎分の回転数を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "verdict": "correct",
       "judgement_span": "25m/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -177,6 +177,26 @@
       "literal": "m/s",
       "meaning": "計量単位",
       "reading": "メートル毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "ダイヤモンド砥石でガラスを研削",
+      "rows": [
+        [
+          "選択肢の適値",
+          "25 m/s"
+        ],
+        [
+          "周速度の意味",
+          "砥石外周の移動距離 ÷ 時間"
+        ]
+      ]
     }
   ]
 }

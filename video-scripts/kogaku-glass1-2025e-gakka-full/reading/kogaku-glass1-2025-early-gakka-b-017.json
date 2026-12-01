@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。浸透作用です。",
+      "say": "正解はロ。研磨が進む作用に浸透作用は含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "研磨面では、表面と研磨液の化学作用、表面層の流動、微小な材料の除去が考えられます。浸透作用は本問の研磨の作用には含まれません。",
+      "say": "ロは浸透作用でした。研磨では液とガラス表面が反応し、表面の薄い層が動いたり、ごく少し削られたりします。この試験で区別するのは、表面で進むこれらの作用です。液などが内部に染み込む浸透作用は該当しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "研磨を考えるときは、と粒と加工面の接触や表面での作用に着目します。",
+      "say": "ガラス研磨の作用は、化学反応、表面層の流動、わずかな除去で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "verdict": "correct",
       "judgement_span": "浸透作用",
       "error_span": "浸透作用",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -166,6 +166,30 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "term_list",
+      "title": "ガラス表面で進む研磨",
+      "rows": [
+        [
+          "化学作用",
+          "研磨液と表面が反応"
+        ],
+        [
+          "流動作用",
+          "表面の薄い層が動く"
+        ],
+        [
+          "微小除去作用",
+          "表面が少し削られる"
+        ]
+      ]
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。海域以外への排水のピーエイチは5.8以上8.6以下です。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "環境省の一律排水基準では、海域以外の公共用水域への排出で、ピーエイチの許容限度は5.8以上8.6以下です。",
+      "say": "海域以外の公共用水域への排出水が、5.8以上8.6以下という記述でした。ピーエイチは水が酸性かアルカリ性かを示す指標です。川など海域以外への一律排水基準は、下限が5.8で上限が8.6です。どちらも範囲に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ排出水の項目でも、放流先が海域かどうかで基準を分けます。",
+      "say": "一律排水基準は、まず排出先が海域かどうかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,7 +115,7 @@
       "verdict": "correct",
       "judgement_span": "水質汚濁防止法関係法令によれば、海域以外の公共用水域に排出される排出水に含まれる水素イオン濃度(pH)の許容限度は、5.8以上8.6以下である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -148,6 +148,26 @@
     {
       "claim": "海域以外の公共用水域へ排出する水の水素イオン濃度の許容限度は5.8以上8.6以下。",
       "source": "https://www.env.go.jp/water/impure/haisui.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "海域以外への一律排水基準",
+      "rows": [
+        [
+          "pHの下限",
+          "5.8以上"
+        ],
+        [
+          "pHの上限",
+          "8.6以下"
+        ]
+      ]
     }
   ]
 }

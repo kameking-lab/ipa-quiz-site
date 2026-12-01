@@ -115,7 +115,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。40度です。",
+      "say": "正解はニ。反射光は40度振れます。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "反射角は、鏡の面に垂直な法線を基準にします。鏡を20度回すと法線も20度回り、入射光と反射光の両側でその変化が効くので、反射光は40度振れます。",
+      "say": "ニは40度でした。条件は平面鏡を20度傾けることです。反射では、鏡に垂直な線を挟んで入射角と反射角が等しくなります。鏡を20度回すと垂直な線が20度回り、その線から反射光までの角度も20度変わります。20を2倍すると40度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鏡面を回すと、反射角の基準になる法線も同じ角度だけ回ります。",
+      "say": "平面鏡を回すと、反射光の向きはその2倍の角度だけ変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "40°",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -186,6 +186,33 @@
       "literal": "°",
       "meaning": "計量単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "鏡の回転と反射光の角度",
+      "rows": [
+        [
+          "鏡に垂直な線の回転",
+          "20°"
+        ],
+        [
+          "反射光の振れ",
+          "20° × 2 ＝ 40°"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "鏡の回転",
+          "20°"
+        ]
+      ]
     }
   ]
 }

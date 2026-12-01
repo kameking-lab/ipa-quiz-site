@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。温度はガラスの種類によって異なるが、粘度は一定である、という記述です。",
+      "say": "正解はニ。転移点の温度はガラスによって変わり、粘度は共通の目安になります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "転移点の温度は種類によって異なる一方、対応する粘度は共通の目安となります。",
+      "say": "ニは、温度が異なり粘度は一定という記述でした。粘度は流れにくさです。ガラスは温めると少しずつ変形しやすくなります。その変わり目に対応する粘度には共通の目安がありますが、同じ状態に達する温度は成分によって変わります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粘度を目安にしても、その粘度に達する温度はガラスによって異なります。",
+      "say": "ガラスの転移点では、材料が違えば同じ粘度の目安に達する温度も違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,8 +162,28 @@
       "verdict": "correct",
       "judgement_span": "温度はガラスの種類によって異なるが、粘度は一定である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "ガラスの転移点",
+      "rows": [
+        [
+          "温度",
+          "種類により異なる"
+        ],
+        [
+          "粘度",
+          "共通の目安"
+        ]
+      ]
     }
   ]
 }
