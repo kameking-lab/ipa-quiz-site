@@ -3,6 +3,7 @@ import { AU_QUESTIONS } from "@/data/questions/au";
 import { BY_YEAR_QUESTIONS } from "@/data/questions/au/by-year";
 import { applyIpaCorrections } from "@/data/questions/corrections";
 import { publishedQuestions } from "@/data/questions/published";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import overlay from "@/data/questions/au/choice-explanations-cx-k6au.json";
 import type { ChoiceKey } from "@/lib/questions/types";
@@ -21,6 +22,20 @@ const entries: Record<string, Record<string, string>> = overlay;
 describe("AU morning II choice explanations", () => {
   it("serves the same explanations through the lazy exam loader", async () => {
     expect(await getQuestionsForExam("au")).toEqual(publishedQuestions(AU_QUESTIONS));
+  });
+
+  it("serves all 25 questions from the 2023 autumn morning II paper", async () => {
+    const questions = (await getQuestionsForExam("au"))
+      .filter(q => q.year === 2023 && q.season === "autumn" && q.session === "am2")
+      .sort((a, b) => a.qNumber - b.qNumber);
+    expect(questions.map(q => q.qNumber)).toEqual(Array.from({ length: 25 }, (_, i) => i + 1));
+    const [tco, uml, review, forces] = [12, 21, 23, 24].map(n => questions[n - 1]!);
+    expect([tco, uml, review, forces].every(isPracticeReadyQuestion)).toBe(true);
+    expect([tco.answer, uml.answer, review.answer, forces.answer]).toEqual(["ウ", "ウ", "エ", "イ"]);
+    expect(tco.question).toContain("| システム開発費用 | 30 | 50 | 30 | 40 |");
+    expect(review.question).toContain("資料を事前に準備し");
+    expect(uml.imageUrls).toHaveLength(1);
+    expect(forces.imageUrls).toHaveLength(1);
   });
 
   it("accounts for every morning-II question across all eight years", () => {

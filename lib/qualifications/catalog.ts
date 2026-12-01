@@ -1623,7 +1623,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2025年10月・2026年4月公表版各44問と、2026年10月公表版の労働生理10問を部分収録。計98問。",
+    reuseSummary: "2025年10月・2026年4月・2026年10月公表版を各44問収録。計132問。",
 
     attributionTemplate: "出典：安全衛生技術試験協会 令和8年4月公表 第一種衛生管理者免許試験",
 
