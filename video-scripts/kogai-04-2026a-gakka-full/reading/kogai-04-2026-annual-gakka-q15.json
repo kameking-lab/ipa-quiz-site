@@ -1,0 +1,233 @@
+{
+  "question_id": "kogai-04-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_04.pdf#page=8",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "湿り排ガス流量7000 m3/h のダクトにおいて，測定されたダスト濃度は，標準状態（温度0 ℃，圧力101.32 kPa）の乾きガス基準で10 mg/m3 であった。このダクトを流れるダストの総流量（g/h）は，おおよそいくらか。なお，ダクト内の排ガス温度は130 ℃，静圧（ゲージ圧）は－4.3 kPa，排ガス中の水分の体積分率は12 ％，大気圧は101.3 kPa とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "40"
+      },
+      {
+        "label_official": "2",
+        "text": "44"
+      },
+      {
+        "label_official": "3",
+        "text": "52"
+      },
+      {
+        "label_official": "4",
+        "text": "70"
+      },
+      {
+        "label_official": "5",
+        "text": "87"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ダクトを流れるダストの総流量は、おおよそいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。排ガスのダスト総流量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "湿り排ガス流量7000立方メートル毎時のダクトにおいて、測定されたダスト濃度は、標準状態、温度0度、圧力101点32キロパスカル、の乾きガス基準で10ミリグラム毎立方メートルであった。このダクトを流れるダストの総流量、グラム毎時、は、おおよそいくらか。なお、ダクト内の排ガス温度は130度、静圧、ゲージ圧、はマイナス4点3キロパスカル、排ガス中の水分の体積分率は12パーセント、大気圧は101点3キロパスカルとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。40。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。44。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。52。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。70。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。87。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダクトを流れるダストの総流量は、おおよそいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、1番。おおよそ毎時40グラムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "まず絶対圧は101点3から4点3を引いた97キロパスカルです。7000立方メートル毎時に、絶対温度の比403点15分の273点15、圧力の比101点32分の97、乾きガスの割合0点88を順に掛けると、約4000立方メートル毎時です。濃度10ミリグラム毎立方メートルを掛け、グラムに直すと約40グラム毎時になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ダスト濃度とガス流量は、乾湿と温度、圧力の基準をそろえてから掛け合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "44",
+      "error_span": "44",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "52",
+      "error_span": "52",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": "70",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "87",
+      "error_span": "87",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kPa",
+      "meaning": "圧力",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "°C",
+      "meaning": "温度",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ]
+}
