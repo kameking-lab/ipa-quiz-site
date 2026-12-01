@@ -1,0 +1,233 @@
+{
+  "question_id": "jidosha-2025-second-2-chassis-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_2c.pdf#page=7",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "次の諸元の自動車がトランスミッションのギヤを第3速にして、エンジン回転速度2,000 min⁻¹、エンジン軸トルク160 N・mで走行しているとき、駆動輪の駆動力として、適切なものは次のうちどれか。ただし、伝達による機械損失及びタイヤのスリップはないものとする。第3速の変速比1.5、ファイナル・ギヤの減速比4.2、駆動輪の有効半径30 cm。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "903 N"
+      },
+      {
+        "label_official": "2",
+        "text": "2,050 N"
+      },
+      {
+        "label_official": "3",
+        "text": "3,360 N"
+      },
+      {
+        "label_official": "4",
+        "text": "5,490 N"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "第3速で走るときの駆動輪の駆動力として、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問21。駆動輪の駆動力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の諸元の自動車がトランスミッションのギヤを第3速にして、エンジン回転速度2000毎分回転、エンジン軸トルク160ニュートンメートルで走行しているとき、駆動輪の駆動力として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、伝達による機械損失及びタイヤのスリップはないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "第3速の変速比は1.5、ファイナル・ギヤの減速比は4.2、駆動輪の有効半径は30センチメートルです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。903ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2050ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3360ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5490ニュートン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第3速で走るときの駆動輪の駆動力として、適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-3",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3360ニュートンです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "エンジン軸のトルク160ニュートンメートルに、第3速の変速比1.5とファイナル・ギヤの減速比4.2を掛けます。駆動輪のトルクは1008ニュートンメートルです。有効半径30センチメートルは0.30メートルなので、1008を0.30で割って3360ニュートンになります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "駆動力は、変速比と減速比を反映した車輪のトルクを、有効半径で割って求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "903 N",
+      "error_span": "903 N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2,050 N",
+      "error_span": "2,050 N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3,360 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5,490 N",
+      "error_span": "5,490 N",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " min⁻¹",
+      "meaning": "数量の単位",
+      "reading": "毎分回転"
+    },
+    {
+      "literal": " N・m",
+      "meaning": "数量の単位",
+      "reading": "ニュートンメートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数量の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": " N",
+      "meaning": "数量の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "m",
+      "meaning": "数量の単位",
+      "reading": "メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
