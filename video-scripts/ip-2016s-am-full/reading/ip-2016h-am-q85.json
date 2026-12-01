@@ -1,0 +1,193 @@
+{
+  "question_id": "ip-2016h-am-q85",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "利用者がPCの電源を入れてから、そのPCが使える状態になるまでを四つの段階に分けたとき、最初に実行される段階はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "BIOSの読込み"
+      },
+      {
+        "label_official": "イ",
+        "text": "OSの読込み"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ウイルス対策ソフトなどの常駐アプリケーションソフトの読込み"
+      },
+      {
+        "label_official": "エ",
+        "text": "デバイスドライバの読込み"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "利用者がPCの電源を入れてから、そのPCが使える状態になるまでを四つの段階に分けたとき、最初に実行される段階はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。ピーシーの起動順序。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "利用者がピーシーの電源を入れてから、そのピーシーが使える状態になるまでを四つの段階に分けたとき、最初に実行される段階はどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ビーアイオーエスの読込み。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オーエスの読込み。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ウイルス対策ソフトなどの常駐アプリケーションソフトの読込み。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。デバイスドライバの読込み。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "利用者がピーシーの電源を入れてから、そのピーシーが使える状態になるまでを四つの段階に分けたとき、最初に実行される段階はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア、ビーアイオーエスの読込みです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ビーアイオーエスの読込み、という内容でした。電源を入れるとファームウェアであるビーアイオーエスが起動し、機器を確認してオーエスの起動へ進む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "電源を入れるとファームウェアであるビーアイオーエスが起動し、機器を確認してオーエスの起動へ進む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "BIOSの読込み",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "OSの読込み",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ウイルス対策ソフトなどの常駐アプリケーションソフトの読込み",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "デバイスドライバの読込み",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q085.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "英字ラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "BIOS",
+      "meaning": "英字ラベル",
+      "reading": "ビーアイオーエス"
+    },
+    {
+      "literal": "OS",
+      "meaning": "英字ラベル",
+      "reading": "オーエス"
+    }
+  ]
+}

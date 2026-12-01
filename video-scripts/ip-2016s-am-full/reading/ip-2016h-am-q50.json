@@ -1,0 +1,208 @@
+{
+  "question_id": "ip-2016h-am-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム開発プロジェクトの工程を、システム要件定義、システム設計、プログラミング、テストの順に進めるとき、a～dのうち、品質の管理を実施する必要がある工程として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "システム要件定義システム設計プログラミングテスト"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a、b、c、d"
+      },
+      {
+        "label_official": "イ",
+        "text": "b、c、d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "c、d"
+      },
+      {
+        "label_official": "エ",
+        "text": "d"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "開発工程の品質管理について、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。開発工程の品質管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム開発プロジェクトの工程を、システム要件定義、システム設計、プログラミング、テストの順に進めるとき、エーからディーのうち、品質の管理を実施する必要がある工程として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "システム要件定義システム設計プログラミングテスト。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、ビー、シー、ディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー、シー、ディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー、ディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発工程の品質管理について、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア、エー、ビー、シー、ディーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、ビー、シー、ディー、という内容でした。要件定義、設計、実装、テストの各工程で成果物を確認し、欠陥が後工程に流れるのを防ぐ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "要件定義、設計、実装、テストの各工程で成果物を確認し、欠陥が後工程に流れるのを防ぐ。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a、b、c、d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b、c、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "c、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q050.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    }
+  ]
+}

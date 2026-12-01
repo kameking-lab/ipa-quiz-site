@@ -1,0 +1,265 @@
+{
+  "question_id": "ip-2016h-am-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "地点Xから出発してA、B、Cの3地点の全てを経由して地点Yまで行きたい。各地点間の経路と所要時間が図及び表のとおりであるとき、地点Xから地点Yまで行く最短の時間は何分か。ここで、3地点A、B、Cはどのような順番で経由してもよいものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "110分"
+      },
+      {
+        "label_official": "イ",
+        "text": "130分"
+      },
+      {
+        "label_official": "ウ",
+        "text": "140分"
+      },
+      {
+        "label_official": "エ",
+        "text": "150分"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "各地点間の経路と所要時間が図及び表のとおりであるとき、地点Xから地点Yまで行く最短の時間は何分か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。最短経路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地点エックスから出発してエー、ビー、シーの3地点の全てを経由して地点ワイまで行きたい。各地点間の経路と所要時間が図及び表のとおりであるとき、地点エックスから地点ワイまで行く最短の時間は何分か。ここで、3地点エー、ビー、シーはどのような順番で経由してもよいものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "経路と所要時間です。エックスからエーとビーは各20分、シーへは40分、ワイへは直接行けません。エーからビーは40分、シーへは30分、ワイへは直接行けません。ビーからエーは40分、シーへは20分、ワイへは60分です。シーからエーは30分、ビーへは20分、ワイへは60分です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。110分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。130分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。140分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。150分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各地点間の経路と所要時間が図及び表のとおりであるとき、地点エックスから地点ワイまで行く最短の時間は何分か。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ、130分です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、130分、という内容でした。条件を整理します。必ず通る地点はエー、ビー、シー。ワイへ直接行ける地点はビーとシー。ビー・シーからワイは各60分。エックスからエー、ビー、シーの順は、20たす40たす20たす60イコール140分。エックスからエー、シー、ビーの順は、20たす30たす20たす60イコール130分。他の通れる順序は、エックス・ビー・エー・シー・ワイは150分。エックス・シー・エー・ビー・ワイは170分。実際に通れる経路だけを対象に、エー・ビー・シーを通る順番ごとの時間を合計して最小値を取る。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "実際に通れる経路だけを対象に、エー・ビー・シーを通る順番ごとの時間を合計して最小値を取る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "130分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "110分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "140分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "150分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字ラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・対応を示す記号",
+      "reading": "たす"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q033.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "経路と所要時間です。XからAとBは各20分、Cへは40分、Yへは直接行けません。AからBは40分、Cへは30分、Yへは直接行けません。BからAは40分、Cへは20分、Yへは60分です。CからAは30分、Bへは20分、Yへは60分です。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "最短経路",
+      "rows": [
+        [
+          "XからA、B、Cの順",
+          "20 + 40 + 20 + 60 = 140分"
+        ],
+        [
+          "XからA、C、Bの順",
+          "20 + 30 + 20 + 60 = 130分"
+        ],
+        [
+          "他の通れる順序",
+          "X・B・A・C・Yは150分。X・C・A・B・Yは170分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "必ず通る地点",
+          "A、B、C"
+        ],
+        [
+          "Yへ直接行ける地点",
+          "BとC"
+        ],
+        [
+          "B・CからY",
+          "各60分"
+        ]
+      ]
+    }
+  ]
+}

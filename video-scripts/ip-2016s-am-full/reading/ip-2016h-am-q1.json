@@ -1,0 +1,254 @@
+{
+  "question_id": "ip-2016h-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "連結会計システムの開発に当たり、機能要件と非機能要件を次の表のように分類した。aに入る要件として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "故障などによる年間停止時間が、合計で10時間以内であること"
+      },
+      {
+        "label_official": "イ",
+        "text": "誤入力した伝票は、訂正用伝票で訂正すること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "法定帳票以外に、役員会用資料作成のためのデータを自動抽出できること"
+      },
+      {
+        "label_official": "エ",
+        "text": "連結対象とする会社は毎年変更できること"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "aに入る要件として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。機能要件と非機能要件。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "連結会計システムの開発に当たり、機能要件と非機能要件を次の表のように分類した。エーに入る要件として、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "機能要件は3つです。国際会計基準にのっとった会計処理ができること。決算処理結果は経理部長が確認すること。決算処理の過程をすべて記録すること。非機能要件は、最も時間のかかるバッチ処理でも8時間以内に終わること。空欄エー。そして、保存するデータをすべて暗号化すること。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。故障などによる年間停止時間が、合計で10時間以内であること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。誤入力した伝票は、訂正用伝票で訂正すること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。法定帳票以外に、役員会用資料作成のためのデータを自動抽出できること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。連結対象とする会社は毎年変更できること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーに入る要件として、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア、故障などによる年間停止時間が、合計で10時間以内であることです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、故障などによる年間停止時間が、合計で10時間以内であること、という内容でした。何時間使えなくてもよいかは、使える時間の水準です。処理内容を定める機能要件とは区別します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、誤入力した伝票は、訂正用伝票で訂正すること、という内容でした。間違えた伝票を修正するという業務の操作です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、法定帳票以外に、役員会用資料作成のためのデータを自動抽出できること、という内容でした。別の資料に使うデータを取り出すという機能です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、連結対象とする会社は毎年変更できること、という内容でした。対象会社を変更するという機能です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "処理内容を定める機能要件とは区別します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "故障などによる年間停止時間が、合計で10時間以内であること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "誤入力した伝票は、訂正用伝票で訂正すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "法定帳票以外に、役員会用資料作成のためのデータを自動抽出できること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "連結対象とする会社は毎年変更できること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q001.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "機能要件は3つです。国際会計基準にのっとった会計処理ができること。決算処理結果は経理部長が確認すること。決算処理の過程をすべて記録すること。非機能要件は、最も時間のかかるバッチ処理でも8時間以内に終わること。空欄a。そして、保存するデータをすべて暗号化すること。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "機能要件と非機能要件",
+      "rows": [
+        [
+          "故障などによる年間停止時間が",
+          "何時間使えなくてもよいかは、使える時間の水準です"
+        ],
+        [
+          "誤入力した伝票は、訂正用伝票で訂正すること",
+          "間違えた伝票を修正するという業務の操作です"
+        ],
+        [
+          "法定帳票以外に、役員会用資料作成のためのデータ",
+          "別の資料に使うデータを取り出すという機能です"
+        ],
+        [
+          "連結対象とする会社は毎年変更できること",
+          "対象会社を変更するという機能です"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

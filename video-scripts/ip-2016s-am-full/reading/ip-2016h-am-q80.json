@@ -1,0 +1,292 @@
+{
+  "question_id": "ip-2016h-am-q80",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "表計算ソフトを用いて、買い物金額に応じたポイント数を計算する。買い物金額が1,000円以下では買い物金額の1%、買い物金額が1,000円を超え3,000円以下では買い物金額の2%、買い物金額が3,000円を超える場合は買い物金額の3%のポイントを付与する。ワークシートのセル A2 に買い物金額が入力されるとき、ポイント数が表示されるセル B2 に入る数式はどれか。ここで、ポイント数の小数点以下は切捨てとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "もしA2が3,000以上ならA2の3パーセントの整数部。そうでなく、もしA2が1,000以上ならA2の1パーセントの整数部。どちらでもなければA2の2パーセントの整数部。"
+      },
+      {
+        "label_official": "イ",
+        "text": "もしA2が3,000を超えるならA2の3パーセントの整数部。そうでなく、もしA2が1,000を超えるならA2の1パーセントの整数部。どちらでもなければA2の2パーセントの整数部。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "もしA2が1,000以下ならA2の1パーセントの整数部。そうでなく、もしA2が3,000以下ならA2の2パーセントの整数部。どちらでもなければA2の3パーセントの整数部。"
+      },
+      {
+        "label_official": "エ",
+        "text": "もしA2が1,000未満ならA2の1パーセントの整数部。そうでなく、もしA2が3,000未満ならA2の2パーセントの整数部。どちらでもなければA2の3パーセントの整数部。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ワークシートのセル A2 に買い物金額が入力されるとき、ポイント数が表示されるセル B2 に入る数式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。表計算の条件分岐。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表計算ソフトを用いて、買い物金額に応じたポイント数を計算する。買い物金額が1000円以下では買い物金額の1パーセント、買い物金額が1000円を超え3000円以下では買い物金額の2パーセント、買い物金額が3000円を超える場合は買い物金額の3パーセントのポイントを付与する。ワークシートのセルエー2に買い物金額が入力されるとき、ポイント数が表示されるセルビー2に入る数式はどれか。ここで、ポイント数の小数点以下は切捨てとする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "セルエー1の見出しは買い物金額で、ビー1はポイント数です。例ではエー2が3350円、ビー2が100ポイントです。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。もしエー2が3000以上ならエー2の3パーセントの整数部。そうでなく、もしエー2が1000以上ならエー2の1パーセントの整数部。どちらでもなければエー2の2パーセントの整数部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。もしエー2が3000を超えるならエー2の3パーセントの整数部。そうでなく、もしエー2が1000を超えるならエー2の1パーセントの整数部。どちらでもなければエー2の2パーセントの整数部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。もしエー2が1000以下ならエー2の1パーセントの整数部。そうでなく、もしエー2が3000以下ならエー2の2パーセントの整数部。どちらでもなければエー2の3パーセントの整数部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。もしエー2が1000未満ならエー2の1パーセントの整数部。そうでなく、もしエー2が3000未満ならエー2の2パーセントの整数部。どちらでもなければエー2の3パーセントの整数部。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ワークシートのセルエー2に買い物金額が入力されるとき、ポイント数が表示されるセルビー2に入る数式はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、もしエー2が1000以下ならエー2の1パーセントの整数部。そうでなく、もしエー2が3000以下ならエー2の2パーセントの整数部。どちらでもなければエー2の3パーセントの整数部です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、もしエー2が1000以下ならエー2の1パーセントの整数部。そうでなく、もしエー2が3000以下ならエー2の2パーセントの整数部。どちらでもなければエー2の3パーセントの整数部、という内容でした。条件を整理します。境界の金額は1000円、3000円。区分ごとの付与率は1パーセント、2パーセント、3パーセント。例の金額は3350円。最初の条件は、1000円以下なら1パーセント。次の条件は、3000円以下なら2パーセント。3000円超の例は、3350かける0.03イコール100.5から、次に100ポイント。1000円以下を最初に判定した後、3000円以下には2パーセント、残りには3パーセントを使います。整数部を取れば端数を切り捨てられます。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、もしエー2が3000以上ならエー2の3パーセントの整数部。そうでなく、もしエー2が1000以上ならエー2の1パーセントの整数部。どちらでもなければエー2の2パーセントの整数部、という内容でした。1000円ちょうどなら1パーセントで合いますが、1000円未満には2パーセントを使ってしまいます。さらに3000円ちょうどを3パーセントにしています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、もしエー2が3000を超えるならエー2の3パーセントの整数部。そうでなく、もしエー2が1000を超えるならエー2の1パーセントの整数部。どちらでもなければエー2の2パーセントの整数部、という内容でした。3000円を超える条件は合います。残りの2区分の率が逆になっています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、もしエー2が1000未満ならエー2の1パーセントの整数部。そうでなく、もしエー2が3000未満ならエー2の2パーセントの整数部。どちらでもなければエー2の3パーセントの整数部、という内容でした。不等号が未満なので、1000円ちょうども3000円ちょうども、1つ上の区分に入ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "整数部を取れば端数を切り捨てられます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "もしA2が1,000以下ならA2の1パーセントの整数部。そうでなく、もしA2が3,000以下ならA2の2パーセントの整数部。どちらでもなければA2の3パーセントの整数部。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "もしA2が3,000以上ならA2の3パーセントの整数部。そうでなく、もしA2が1,000以上ならA2の1パーセントの整数部。どちらでもなければA2の2パーセントの整数部。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "もしA2が3,000を超えるならA2の3パーセントの整数部。そうでなく、もしA2が1,000を超えるならA2の1パーセントの整数部。どちらでもなければA2の2パーセントの整数部。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "もしA2が1,000未満ならA2の1パーセントの整数部。そうでなく、もしA2が3,000未満ならA2の2パーセントの整数部。どちらでもなければA2の3パーセントの整数部。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・対応を示す記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から、次に"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q080.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "セルA1の見出しは買い物金額で、B1はポイント数です。例ではA2が3,350円、B2が100ポイントです。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "表計算の条件分岐",
+      "rows": [
+        [
+          "最初の条件",
+          "1,000円以下なら1%"
+        ],
+        [
+          "次の条件",
+          "3,000円以下なら2%"
+        ],
+        [
+          "3,000円超の例",
+          "3,350 × 0.03 = 100.5 → 100ポイント"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "境界の金額",
+          "1,000円、3,000円"
+        ],
+        [
+          "区分ごとの付与率",
+          "1%、2%、3%"
+        ],
+        [
+          "例の金額",
+          "3,350円"
+        ]
+      ]
+    }
+  ]
+}

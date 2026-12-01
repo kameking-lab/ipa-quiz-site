@@ -1,0 +1,277 @@
+{
+  "question_id": "ip-2016h-am-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "組立生産される製品W、X、Y、Zの1個当たりの利益、1個当たりの組立作業時間、組立作業1分当たりの利益、1週間の最大生産可能数は表のとおりである。1週間の利益を最大にするように生産計画を立てるとき、製品Zの生産個数は幾つか。ここで、1週間の総組立作業時間は40時間であり、製品W、X、Y、Zの全てを生産する必要はなく、同時には一つの製品しか組立生産できないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0個"
+      },
+      {
+        "label_official": "イ",
+        "text": "8個"
+      },
+      {
+        "label_official": "ウ",
+        "text": "20個"
+      },
+      {
+        "label_official": "エ",
+        "text": "45個"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "1週間の利益を最大にするように生産計画を立てるとき、製品Zの生産個数は幾つか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。組立時間と利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組立生産される製品ダブリュー、エックス、ワイ、ゼットの1個当たりの利益、1個当たりの組立作業時間、組立作業1分当たりの利益、1週間の最大生産可能数は表のとおりである。1週間の利益を最大にするように生産計画を立てるとき、製品ゼットの生産個数は幾つか。ここで、1週間の総組立作業時間は40時間であり、製品ダブリュー、エックス、ワイ、ゼットの全てを生産する必要はなく、同時には一つの製品しか組立生産できないものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "製品ごとに、1個の利益、1個の組立時間、1分あたりの利益、1週間の最大個数を示します。ダブリューは50千円、20分、2.5千円毎分、40個。エックスは60千円、40分、1.5千円毎分、50個。ワイは90千円、30分、3千円毎分、20個。ゼットは100千円、50分、2千円毎分、45個です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。8個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。20個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。45個。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1週間の利益を最大にするように生産計画を立てるとき、製品ゼットの生産個数は幾つか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、20個です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、20個、という内容でした。条件を整理します。組立時間の上限は40時間イコール2400分。ダブリュー・ワイの最大数は40個、20個。ダブリュー・ワイ・ゼットの組立時間は20、30、50分と個。1分当たり利益が大きいワイは、20かける30イコール600分。次いでダブリューは、40かける20イコール800分。ゼットの残り時間は、2400ひく600ひく800イコール1000分。ゼットを組み立てる個数は、1000わる50イコール20個。製品1個当たりの利益を組立時間で割って比べ、時間当たりの利益が高い製品から配分する。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "製品1個当たりの利益を組立時間で割って比べ、時間当たりの利益が高い製品から配分する。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "20個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "8個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "45個",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "英字ラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字ラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "英字ラベル",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・対応を示す記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・対応を示す記号",
+      "reading": "わる"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・対応を示す記号",
+      "reading": "ひく"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q018.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "製品ごとに、1個の利益、1個の組立時間、1分あたりの利益、1週間の最大個数を示します。Wは50千円、20分、2.5千円毎分、40個。Xは60千円、40分、1.5千円毎分、50個。Yは90千円、30分、3千円毎分、20個。Zは100千円、50分、2千円毎分、45個です。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "組立時間と利益",
+      "rows": [
+        [
+          "1分当たり利益が大きいY",
+          "20 × 30 = 600分"
+        ],
+        [
+          "次いでW",
+          "40 × 20 = 800分"
+        ],
+        [
+          "Zの残り時間",
+          "2,400 − 600 − 800 = 1,000分"
+        ],
+        [
+          "Zを組み立てる個数",
+          "1,000 ÷ 50 = 20個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "組立時間の上限",
+          "40時間 = 2,400分"
+        ],
+        [
+          "W・Yの最大数",
+          "40個、20個"
+        ],
+        [
+          "W・Y・Zの組立時間",
+          "20、30、50分/個"
+        ]
+      ]
+    }
+  ]
+}

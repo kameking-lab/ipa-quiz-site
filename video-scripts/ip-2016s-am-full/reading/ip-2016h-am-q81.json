@@ -1,0 +1,248 @@
+{
+  "question_id": "ip-2016h-am-q81",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "PCに接続された周辺装置と、OSやアプリケーションソフトとを仲介して、周辺装置を制御・操作するソフトウェアはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アーカイバ"
+      },
+      {
+        "label_official": "イ",
+        "text": "インストーラ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "デバイスドライバ"
+      },
+      {
+        "label_official": "エ",
+        "text": "ミドルウェア"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "PCに接続された周辺装置と、OSやアプリケーションソフトとを仲介して、周辺装置を制御・操作するソフトウェアはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問81。オーエスと周辺装置の間のソフト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーシーに接続された周辺装置と、オーエスやアプリケーションソフトとを仲介して、周辺装置を制御・操作するソフトウェアはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アーカイバ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インストーラ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。デバイスドライバ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ミドルウェア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーシーに接続された周辺装置と、オーエスやアプリケーションソフトとを仲介して、周辺装置を制御・操作するソフトウェアはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、デバイスドライバです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、デバイスドライバ、という内容でした。デバイスドライバは、オーエスなどの指示を機器が扱える形にして動かします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アーカイバ、という内容でした。アーカイバは、複数のファイルをまとめるソフトです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、インストーラ、という内容でした。インストーラはソフトを利用できるように設置します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ミドルウェア、という内容でした。ミドルウェアは、オーエスとアプリケーションの間で共通の機能を提供します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "デバイスドライバは、オーエスなどの指示を機器が扱える形にして動かします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "デバイスドライバ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アーカイバ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インストーラ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ミドルウェア",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q081.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "OS",
+      "meaning": "英字ラベル",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "PC",
+      "meaning": "英字ラベル",
+      "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "OSと周辺装置の間のソフト",
+      "rows": [
+        [
+          "デバイスドライバ",
+          "デバイスドライバは、OSなどの指示を機器が扱える形にして動かします"
+        ],
+        [
+          "アーカイバ",
+          "アーカイバは、複数のファイルをまとめるソフトです"
+        ],
+        [
+          "インストーラ",
+          "インストーラはソフトを利用できるように設置します"
+        ],
+        [
+          "ミドルウェア",
+          "ミドルウェアは、OSとアプリケーションの間で共通の機能を提供します"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

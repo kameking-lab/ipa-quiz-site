@@ -1,0 +1,221 @@
+{
+  "question_id": "ip-2016h-am-q51",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2016h28h_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ある企業では、現在使用しているメールシステムのサポート終了に伴い、新メールシステムに移行する移行プロジェクトを実施している。プロジェクトの要件定義工程において、新メールシステムとして採用する市販のソフトウェアパッケージを選定し、そのパッケージを利用する際に考慮する必要がある条件を整理した。今回のプロジェクトは、移行作業を現行システムのサポート終了までに確実に実施する必要があるが、外部へ支出する費用はできるだけ安くしたい。次のa～dのうち、条件を考慮した上で外部から調達する必要があるものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "〔条件〕新メールシステムは自社の既存サーバで稼働させる。採用するソフトウェアパッケージは自社で保有していない。採用するソフトウェアパッケージを利用して新メールシステムを構築するスキルをもった要員が、自社にはいない。移行するメールのデータには、機密データが含まれている。メールのデータを移行するためのツールが市販されており、そのツールは自社の要員が使用することができる。新メールシステムが稼働するサーバ新メールシステムの構築作業新メールシステムのソフトウェアパッケージ新メールシステムへのデータ移行作業"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a、b、c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a、b、c、d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b、c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "次のa～dのうち、条件を考慮した上で外部から調達する必要があるものだけを全て挙げたものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。移行プロジェクトの調達。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある企業では、現在使用しているメールシステムのサポート終了に伴い、新メールシステムに移行する移行プロジェクトを実施している。プロジェクトの要件定義工程において、新メールシステムとして採用する市販のソフトウェアパッケージを選定し、そのパッケージを利用する際に考慮する必要がある条件を整理した。今回のプロジェクトは、移行作業を現行システムのサポート終了までに確実に実施する必要があるが、外部へ支出する費用はできるだけ安くしたい。次のエーからディーのうち、条件を考慮した上で外部から調達する必要があるものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件、新メールシステムは自社の既存サーバで稼働させる。採用するソフトウェアパッケージは自社で保有していない。採用するソフトウェアパッケージを利用して新メールシステムを構築するスキルをもった要員が、自社にはいない。移行するメールのデータには、機密データが含まれている。メールのデータを移行するためのツールが市販されており、そのツールは自社の要員が使用することができる。新メールシステムが稼働するサーバ新メールシステムの構築作業新メールシステムのソフトウェアパッケージ新メールシステムへのデータ移行作業。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、ビー、シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ビー、シー、ディー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー、シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のエーからディーのうち、条件を考慮した上で外部から調達する必要があるものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、ビー、シーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー、シー、という内容でした。内製できる作業と、期限や技術上の条件から外部調達が必要な作業を切り分ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "内製できる作業と、期限や技術上の条件から外部調達が必要な作業を切り分ける。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "b、c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a、b、c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a、b、c、d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/ip/2016-spring-am/q051.webp"
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "〔",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "〕",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    }
+  ]
+}
