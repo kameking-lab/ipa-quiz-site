@@ -1,0 +1,425 @@
+{
+  "question_id": "kogai-12-2024-annual-kogai-noise-technology-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=16",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf",
+    "law_reference_date": "2024-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20250214040752/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R06_12.pdf#page=16",
+    "answer_archive_url": "https://web.archive.org/web/20241108075658/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR06.pdf"
+  },
+  "original": {
+    "prompt": "工場敷地境界線上において測定した振動レベルを5 秒間隔で100 個読取り、下表の度数分布の結果を得た。この地点における80 パーセントレンジの上端値と下端値の差は約何dB か。\n\n| 振動レベル（dB） | 度数（個） |\n| ---: | ---: |\n| 49 | 3 |\n| 50 | 4 |\n| 51 | 7 |\n| 52 | 8 |\n| 53 | 10 |\n| 54 | 8 |\n| 55 | 13 |\n| 56 | 10 |\n| 57 | 12 |\n| 58 | 6 |\n| 59 | 7 |\n| 60 | 8 |\n| 61 | 4 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "5"
+      },
+      {
+        "label_official": "4",
+        "text": "7"
+      },
+      {
+        "label_official": "5",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この地点における80 パーセントレンジの上端値と下端値の差は約何dB か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。振動レベルのレンジ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場敷地境界線上において測定した振動レベルを5秒間隔で100個読取り、条件の表の度数分布の結果を得た。この地点における80パーセントレンジの上端値と下端値の差は約何デシベルか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "振動レベル、デシベルが度数、個。49は3。50は4。51は7。52は8。53は10。54は8。55は13。56は10。57は12。58は6。59は7。60は8。61は4。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この地点における80パーセントレンジの上端値と下端値の差は約何デシベルか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。9デシベル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、測定した振動レベルは5秒。測定した振動レベルを5秒間隔では100個。49は度数、個、3。50は度数、個、4。51は度数、個、7。52は度数、個、8。53は度数、個、10。54は度数、個、8。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、9デシベル、という内容でした。小さい側の累積10番目は51デシベルで、大きい側の累積10番目は60デシベルに入る。差は60、引く、51、イコール、9デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "差は60、引く、51、イコール、9デシベルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "デシベル",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "51 dB",
+      "meaning": "51デシベル",
+      "reading": "51デシベル"
+    },
+    {
+      "literal": "60 dB",
+      "meaning": "60デシベル",
+      "reading": "60デシベル"
+    },
+    {
+      "literal": "9 dB",
+      "meaning": "9デシベル",
+      "reading": "9デシベル"
+    },
+    {
+      "literal": "60−51=9",
+      "meaning": "60、引く、51、イコール、9",
+      "reading": "60、引く、51、イコール、9"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "測定した振動レベル",
+      "5秒"
+    ],
+    [
+      "測定した振動レベルを5 秒間隔で",
+      "100個"
+    ],
+    [
+      "49",
+      "度数（個） 3"
+    ],
+    [
+      "50",
+      "度数（個） 4"
+    ],
+    [
+      "51",
+      "度数（個） 7"
+    ],
+    [
+      "52",
+      "度数（個） 8"
+    ],
+    [
+      "53",
+      "度数（個） 10"
+    ],
+    [
+      "54",
+      "度数（個） 8"
+    ],
+    [
+      "55",
+      "度数（個） 13"
+    ],
+    [
+      "56",
+      "度数（個） 10"
+    ],
+    [
+      "57",
+      "度数（個） 12"
+    ],
+    [
+      "58",
+      "度数（個） 6"
+    ],
+    [
+      "59",
+      "度数（個） 7"
+    ],
+    [
+      "60",
+      "度数（個） 8"
+    ],
+    [
+      "61",
+      "度数（個） 4"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q30.12",
+      "kind": "calc",
+      "title": "振動レベルのレンジ",
+      "rows": [
+        [
+          "条件",
+          "5秒 / 100個 / 度数（個） 3 / 度数（個） 4"
+        ],
+        [
+          "計算 1",
+          "小さい側の累積10番目は51 dBで、大きい側の累積10番目は60 dBに入る"
+        ],
+        [
+          "計算 2",
+          "差は60−51＝9 dBである"
+        ]
+      ],
+      "progressive": true,
+      "caption": "差は60−51＝9 dBである",
+      "pinned_numbers": [
+        [
+          "測定した振動レベル",
+          "5秒"
+        ],
+        [
+          "測定した振動レベルを5 秒間隔で",
+          "100個"
+        ],
+        [
+          "49",
+          "度数（個） 3"
+        ],
+        [
+          "50",
+          "度数（個） 4"
+        ],
+        [
+          "51",
+          "度数（個） 7"
+        ],
+        [
+          "52",
+          "度数（個） 8"
+        ],
+        [
+          "53",
+          "度数（個） 10"
+        ],
+        [
+          "54",
+          "度数（個） 8"
+        ],
+        [
+          "55",
+          "度数（個） 13"
+        ],
+        [
+          "56",
+          "度数（個） 10"
+        ],
+        [
+          "57",
+          "度数（個） 12"
+        ],
+        [
+          "58",
+          "度数（個） 6"
+        ],
+        [
+          "59",
+          "度数（個） 7"
+        ],
+        [
+          "60",
+          "度数（個） 8"
+        ],
+        [
+          "61",
+          "度数（個） 4"
+        ]
+      ]
+    }
+  ]
+}
