@@ -156,7 +156,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。五度です。",
+      "say": "正解は一番。十分に時間がたつと、室内外の温度差は五度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "六面の総面積は六掛ける四の二乗で九十六平方メートルです。加熱の九百六十ワットは、熱貫流率二点ゼロと総面積九十六と温度差の積に等しくなります。九百六十を、二点ゼロと九十六の積で割ると、五度です。",
+      "say": "一辺は四メートルで、天井や床を含む六面が外気に面します。面積は四掛ける四の六倍で、九十六平方メートルです。熱貫流率は二点ゼロです。加熱の九百六十ワットを、二点ゼロ掛ける九十六で割り、温度差は五度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "定常状態では、加えた熱量と壁から逃げる熱量がつり合います。",
+      "say": "室温が安定したときは、加熱した熱がそのまま六つの面から逃げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -284,6 +284,34 @@
     {
       "claim": "計算式または判定に用いた設問の条件",
       "source": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_am.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "立方体の室の内外温度差",
+      "caption": "加熱と6面から逃げる熱がつり合う",
+      "pinned_numbers": [
+        "一辺 4 m",
+        "熱貫流率 2.0 W/(m²·K)",
+        "加熱 960 W"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "外に面する面積",
+          "6 × 4² ＝ 96 m²"
+        ],
+        [
+          "温度差1 K当たりの放熱",
+          "2.0 × 96 ＝ 192 W/K"
+        ],
+        [
+          "温度差",
+          "960 ÷ 192 ＝ 5 K、温度差で5 ℃"
+        ]
+      ]
     }
   ]
 }

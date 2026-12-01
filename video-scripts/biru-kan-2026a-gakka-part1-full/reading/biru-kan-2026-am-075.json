@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。横流式送風機は、空気が羽根車の外周の一部から入り、軸方向へ通り抜けるです。",
+      "say": "正解は四番。横流式で空気が軸方向へ抜ける、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "横流式は羽根車を横切る流れです。軸方向に抜けるとする説明は不適当です。軸流、遠心、斜流、横流の名称を、羽根車への流入と流出の方向に対応させます。",
+      "say": "横流式では、空気が羽根車の外周から入ります。羽根車を横切り、別の外周部分から出るので、回転軸に沿って抜ける説明は合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。斜流式では、空気が軸方向から入り、軸に対して斜めの方向へ流れます。",
+      "say": "一番の斜流式は、空気を回転軸の向きから取り込みます。出る向きは、軸に対して斜めです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。遠心式では、空気が軸方向から入り、羽根車で径方向へ送り出されます。",
+      "say": "二番の遠心式も軸方向から取り込みます。出口では、羽根車の中心から外側へ向かいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "羽根車への流入と流出の向きから送風機の種類が分かります。",
+      "say": "羽根車に入る向きと、出ていく向きの両方を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,8 +207,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "横流式送風機は、空気が羽根車の外周の一部から入り、軸方向へ通り抜ける。",
-      "error_span": "横流式送風機は、空気が羽根車の外周の一部から入り、軸方向へ通り抜ける。",
+      "judgement_span": "軸方向へ通り抜ける",
+      "error_span": "軸方向へ",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -246,6 +246,36 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "送風機の種類と空気の向き",
+      "caption": "羽根車への入口と出口を比べる",
+      "rows": [
+        [
+          "横流",
+          "外周から入り、横切って別の外周へ"
+        ],
+        [
+          "斜流",
+          "軸方向から入り、斜めへ"
+        ],
+        [
+          "遠心",
+          "軸方向から入り、半径方向へ"
+        ],
+        [
+          "軸流",
+          "軸方向から入り、軸方向へ"
+        ]
+      ]
     }
   ]
 }

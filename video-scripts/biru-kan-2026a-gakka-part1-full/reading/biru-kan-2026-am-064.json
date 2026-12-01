@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「自然冷媒、アンモニア、シーオーツー等、を使用する機種では、通常の冷媒を使用する場合よりも低い圧縮比で使用される」です。",
+      "say": "正解は四番。自然冷媒なら圧縮比が通常より低い、という説明が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自然冷媒を使うと圧縮比が通常より低くなる、と一般化する説明は不適当です。冷媒特性と運転条件で判断します。",
+      "say": "圧縮比は、圧縮機の出口の圧力を入口の圧力で割った値です。入口と出口の圧力は冷媒の性質と運転条件で決まります。自然冷媒という分類だけでは大小を決められません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "圧縮比は自然冷媒かどうかだけでは決まりません。",
+      "say": "圧縮比は、冷媒の種類と、冷やす側や熱を捨てる側の温度条件で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "自然冷媒(アンモニア、CO₂等)を使用する機種では、通常の冷媒を使用する場合よりも低い圧縮比で使用される。",
-      "error_span": "自然冷媒(アンモニア、CO₂等)を使用する機種では、通常の冷媒を使用する場合よりも低い圧縮比で使用される。",
+      "judgement_span": "低い圧縮比で使用される",
+      "error_span": "低い圧縮比",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,6 +230,24 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "冷凍機の圧縮比",
+      "caption": "自然冷媒かどうかだけでは判断できない",
+      "rows": [
+        [
+          "計算",
+          "出口の絶対圧力 ÷ 入口の絶対圧力"
+        ],
+        [
+          "関係する要因",
+          "冷媒の性質、運転条件"
+        ]
+      ]
     }
   ]
 }

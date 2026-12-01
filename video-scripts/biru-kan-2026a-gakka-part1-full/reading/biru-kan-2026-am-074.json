@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「グリル型は、面状吹出口に分類される」です。",
+      "say": "正解は二番。グリル型は面状ではなく軸流吹出口です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "グリル型は軸流吹出口に分類します。面状吹出口とする分類が不適当です。面全体から供給する天井パネル型と、方向をもって吹き出すグリル型を区別します。",
+      "say": "グリル型は、格子などで空気を決まった方向に送ります。天井パネル型のように、面全体で空気を出す面状吹出口とは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。ノズル型は、軸方向に気流を吹き出す軸流吹出口に分類されます。",
+      "say": "一番のノズル型は、筒の軸に沿って空気を遠くへ送るため、軸流吹出口に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。パンカルーバ型は、軸流吹出口に分類されます。",
+      "say": "三番のパンカルーバ型も、空気を向けたい方向へ吹き出すので軸流に分類されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "グリル型は向きをもって吹き出す軸流吹出口です。",
+      "say": "吹き出す向きが決まっているか、広い面から出すかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,8 +191,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "グリル型は、面状吹出口に分類される。",
-      "error_span": "グリル型は、面状吹出口に分類される。",
+      "judgement_span": "グリル型は、面状吹出口に分類される",
+      "error_span": "面状吹出口",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -246,6 +246,32 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "吹出口の分類",
+      "caption": "吹き出す空気の方向で区別",
+      "rows": [
+        [
+          "軸流",
+          "グリル、ノズル、パンカルーバ"
+        ],
+        [
+          "面状",
+          "天井パネル"
+        ],
+        [
+          "ふく流",
+          "アネモ"
+        ]
+      ]
     }
   ]
 }

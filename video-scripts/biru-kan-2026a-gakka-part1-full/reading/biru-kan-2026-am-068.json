@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「蒸発器により冷媒の比エンタルピーが減少する」です。",
+      "say": "正解は三番。蒸発器では冷媒の比エンタルピーが増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "蒸発器では冷媒が熱を吸収し、比エンタルピーは増加します。減少という向きが逆です。熱を外へ放出する凝縮器と、周囲から熱を取り込む蒸発器の向きが対照になります。",
+      "say": "蒸発器で冷媒は周囲の熱を受け取って蒸発します。比エンタルピーは単位質量当たりの熱の状態を表すので、熱を取り込んだ冷媒では増えます。凝縮器では反対に、熱を渡すので減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "蒸発器で冷媒は周囲から熱を取り込みます。",
+      "say": "蒸発器で室内などから熱を吸い、凝縮器で外へ熱を捨てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,8 +177,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "蒸発器により冷媒の比エンタルピーが減少する。",
-      "error_span": "蒸発器により冷媒の比エンタルピーが減少する。",
+      "judgement_span": "蒸発器により冷媒の比エンタルピーが減少する",
+      "error_span": "減少する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -224,6 +224,35 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "蒸気圧縮冷凍サイクル",
+      "caption": "蒸発器は吸熱、凝縮器は放熱",
+      "rows": [
+        [
+          "蒸発器",
+          "吸熱し、比エンタルピーが増加"
+        ],
+        [
+          "圧縮機",
+          "圧力と比エンタルピーが上昇"
+        ],
+        [
+          "凝縮器",
+          "放熱・液化し、比エンタルピーが減少"
+        ],
+        [
+          "膨張弁",
+          "圧力が低下"
+        ]
+      ]
     }
   ]
 }

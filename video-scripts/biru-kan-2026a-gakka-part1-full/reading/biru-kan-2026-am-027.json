@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「青石綿の発がん性はロックウールと同等である」です。",
+      "say": "正解は四番。青石綿とロックウールの発がん性を同等とする点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "青石綿とロックウールを同じ発がん性として扱うことはできません。材質と有害性を区別します。",
+      "say": "青石綿は発がん性が確認された石綿の一種です。ロックウールは岩石などを原料とした人工の繊維で、同じ発がん性と評価されてはいません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。石綿曝露は、悪性中皮腫の原因となることが知られています。",
+      "say": "一番の悪性中皮腫は、肺を包む膜などにできるがんです。石綿を吸い込むことが原因になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。アモサイトは石綿の一種で、茶石綿とも呼ばれます。",
+      "say": "三番のアモサイトは茶石綿です。色を表す呼び方は違いますが、青石綿と同じく石綿の一種です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "繊維材料の有害性は素材ごとに評価します。",
+      "say": "繊維の見た目が似ていても、健康への影響は材料ごとに違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,8 +207,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "青石綿の発がん性はロックウールと同等である。",
-      "error_span": "青石綿の発がん性はロックウールと同等である。",
+      "judgement_span": "青石綿の発がん性はロックウールと同等",
+      "error_span": "ロックウールと同等",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -246,6 +246,28 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "石綿とロックウール",
+      "caption": "繊維の材質と有害性を確認する",
+      "rows": [
+        [
+          "青石綿・茶石綿",
+          "天然の石綿"
+        ],
+        [
+          "ロックウール",
+          "人工の鉱物繊維"
+        ]
+      ]
     }
   ]
 }

@@ -140,7 +140,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空欄アは単位面積、空欄イは光束、空欄ウは光度、空欄エは平方メートル当たりカンデラです。",
+      "say": "正解は三番。照度は面積当たりの光束で、輝度の単位は平方メートル当たりカンデラです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "照度は単位面積当たりの光束、輝度は見かけの面積当たりの光度で、単位は平方メートル当たりカンデラです。",
+      "say": "照度は、入ってくる光の量を面積で割った値です。光の量を光束と呼び、単位はルーメンです。輝度は、見る方向への光の強さを、その方向から見た面積で割った値です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -163,7 +163,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "照度は入射する光束、輝度は見る方向の光度から求めます。",
+      "say": "照度は面に届く光、輝度は見る方向からの明るさを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：単位面積／イ：光束／ウ：光度／エ：lm/m²",
-      "error_span": "ア：単位面積／イ：光束／ウ：光度／エ：lm/m²",
+      "judgement_span": "エ：lm/m²",
+      "error_span": "エ：lm/m²",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -198,8 +198,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：単位立体角／イ：光束／ウ：光度／エ：cd/m²",
-      "error_span": "ア：単位立体角／イ：光束／ウ：光度／エ：cd/m²",
+      "judgement_span": "ア：単位立体角",
+      "error_span": "ア：単位立体角",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -284,6 +284,24 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "照度と輝度の違い",
+      "caption": "照らされる面と見る方向を区別する",
+      "rows": [
+        [
+          "照度",
+          "入射光束 ÷ 面積、lx＝lm/m²"
+        ],
+        [
+          "輝度",
+          "その方向の光度 ÷ 見かけの面積、cd/m²"
+        ]
+      ]
     }
   ]
 }

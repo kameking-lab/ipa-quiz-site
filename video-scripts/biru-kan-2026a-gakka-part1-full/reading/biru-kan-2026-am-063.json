@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「熱水分比は、加湿による水蒸気分圧の変化を絶対湿度の変化に対する比で表したものである」です。",
+      "say": "正解は三番。熱水分比の分子は、水蒸気分圧の変化ではなく比エンタルピーの変化です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "熱水分比は比エンタルピーの変化を絶対湿度の変化で割った値です。水蒸気分圧の変化ではありません。",
+      "say": "比エンタルピーは、乾き空気一キログラム当たりの熱量を表す値です。熱水分比はその増減を、乾き空気一キログラム当たりの水分量の増減で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "熱水分比は加湿時の比エンタルピーと絶対湿度の変化で表します。",
+      "say": "熱水分比は、加えた水分に対して空気が受け取る熱の変化を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "熱水分比は、加湿による水蒸気分圧の変化を絶対湿度の変化に対する比で表したものである。",
-      "error_span": "熱水分比は、加湿による水蒸気分圧の変化を絶対湿度の変化に対する比で表したものである。",
+      "judgement_span": "水蒸気分圧の変化を絶対湿度の変化に対する比",
+      "error_span": "水蒸気分圧の変化",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -231,6 +231,33 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "熱水分比の求め方",
+      "caption": "熱量の変化と水分量の変化を比べる",
+      "pinned_numbers": [
+        "比エンタルピー kJ/kg(DA)",
+        "絶対湿度 kg/kg(DA)"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "分子",
+          "比エンタルピーの変化"
+        ],
+        [
+          "分母",
+          "絶対湿度の変化"
+        ],
+        [
+          "熱水分比",
+          "分子 ÷ 分母"
+        ]
+      ]
     }
   ]
 }

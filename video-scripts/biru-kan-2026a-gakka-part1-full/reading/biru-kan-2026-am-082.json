@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。用語は、時間率レベル、定義は、あるレベル以下の振動に曝露される時間の、観測時間内に占める割合です。",
+      "say": "正解は五番。時間率レベルを、ある値以下になる時間の割合とする定義が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "時間率レベルは、観測時間の一定割合で超過するレベルを表します。以下の時間割合という定義が不適当です。",
+      "say": "騒音が時々刻々と変わる場合、音がある大きさを超えた時間を合計できます。時間率レベルは、指定された割合の時間だけ超える騒音や振動の大きさです。たとえば五パーセント時間率レベルなら、測定時間の五パーセントで超える値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "時間率レベルは、測定時間の一定の割合で超過する値です。",
+      "say": "測定時間のうち、どの割合でその値を超えていたかを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "時間率レベル ― あるレベル以下の振動に曝露される時間の、観測時間内に占める割合",
-      "error_span": "時間率レベル ― あるレベル以下の振動に曝露される時間の、観測時間内に占める割合",
+      "judgement_span": "あるレベル以下の振動に曝露される時間の、観測時間内に占める割合",
+      "error_span": "以下",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -231,6 +231,20 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "時間率レベルの読み方",
+      "caption": "基準はそのレベルを超えた時間",
+      "rows": [
+        [
+          "L₅の例",
+          "測定時間の5 %で超えるレベル"
+        ]
+      ]
     }
   ]
 }

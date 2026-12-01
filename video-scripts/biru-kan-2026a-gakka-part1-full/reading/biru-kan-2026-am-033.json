@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「聴力レベルがマイナスの値であれば、基準値からの聴力の低下を意味する」です。",
+      "say": "正解は四番。聴力レベルがマイナスでも、聴力が低下したという意味にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "マイナスの聴力レベルは、基準より小さい音が聞こえることを示します。聴力低下ではありません。",
+      "say": "聴力を測るときは、聞こえ始める音の大きさを基準と比べます。マイナスの値なら、基準より小さな音を聞き取れています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "聴力レベルの符号は、基準となる音に対する大小を示します。",
+      "say": "聴力レベルのマイナスは、基準より小さい音で聞こえ始めることを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "聴力レベルがマイナスの値であれば、基準値からの聴力の低下を意味する。",
-      "error_span": "聴力レベルがマイナスの値であれば、基準値からの聴力の低下を意味する。",
+      "judgement_span": "聴力レベルがマイナスの値",
+      "error_span": "マイナスの値",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -231,6 +231,24 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "聴力レベルの符号",
+      "caption": "聞こえ始める音を基準と比べる",
+      "rows": [
+        [
+          "マイナス",
+          "基準より小さい音で聞こえる"
+        ],
+        [
+          "プラス",
+          "聞こえるために基準より大きい音が要る"
+        ]
+      ]
     }
   ]
 }

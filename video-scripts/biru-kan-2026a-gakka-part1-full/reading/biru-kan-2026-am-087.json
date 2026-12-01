@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「点光源から発する光による照度は、光源からの距離に反比例する」です。",
+      "say": "正解は四番。点光源の照度は、距離そのものではなく距離の二乗に反比例します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "点光源による照度は、同じ方向、入射条件なら距離の二乗に反比例します。距離への反比例ではありません。",
+      "say": "照度は、一平方メートルにどれだけ光が届くかを示します。同じ方向、同じ入射角で距離を二倍にすると、光が広がる面積は縦横が二倍で、四倍になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。演色評価数は、基準光と比べて物の色がどの程度忠実に見えるかを表します。",
+      "say": "二番の演色評価数は、光を当てたときの物の色の見え方を、基準となる光で見た色と比べる指標です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "点光源からの距離が二倍になると、同じ入射条件での照度は四分の一です。",
+      "say": "距離が二倍になると同じ光が四倍の面積に広がるので、照度は四分の一です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,8 +198,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "点光源から発する光による照度は、光源からの距離に反比例する。",
-      "error_span": "点光源から発する光による照度は、光源からの距離に反比例する。",
+      "judgement_span": "光源からの距離に反比例する",
+      "error_span": "距離に反比例する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,6 +242,29 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "点光源からの距離と照度",
+      "caption": "入射する角度が同じ場合",
+      "pinned_numbers": [
+        "距離 2倍",
+        "照度は距離の2乗に反比例"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "光が広がる面積",
+          "2 × 2 ＝ 4倍"
+        ],
+        [
+          "照度の比",
+          "1 ÷ 4 ＝ 1/4"
+        ]
+      ]
     }
   ]
 }

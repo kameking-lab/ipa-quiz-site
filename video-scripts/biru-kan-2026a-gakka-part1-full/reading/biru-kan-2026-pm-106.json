@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。用語は、給湯器の加熱能力、単位は、キロジュールです。",
+      "say": "正解は四番。給湯器の加熱能力を、キロジュールだけで表すのは不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "加熱能力は単位時間当たりの熱量なので、キロワットや毎時キロジュール等で表します。キロジュールだけでは熱量になり、時間の次元が不足します。",
+      "say": "同じ量の熱でも、短い時間で出す給湯器の方が加熱能力は大きくなります。能力には時間が関わるので、キロワットや一時間当たりのキロジュールで表します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。比体積は単位質量当たりの体積であり、水についてもキログラム当たり立方メートルで表せます。",
+      "say": "二番の水の比体積は、一キログラム当たりの体積です。単位はキログラム当たり立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。総アルカリ度は水中の酸を中和する能力を濃度として表し、リットル当たりミリグラムを用います。",
+      "say": "三番の総アルカリ度は、水が酸を打ち消す能力の尺度です。濃度に換算し、一リットル当たりのミリグラムで表します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "加熱能力は熱量を時間で割った量です。",
+      "say": "熱量にはキロジュール、加熱能力には単位時間当たりの熱量を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "給湯器の加熱能力 — kJ",
-      "error_span": "給湯器の加熱能力 — kJ",
+      "error_span": "kJ",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -298,6 +298,36 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "給排水で使う量と単位",
+      "caption": "何を基準に測る量か確認する",
+      "rows": [
+        [
+          "熱量",
+          "kJ"
+        ],
+        [
+          "加熱能力",
+          "kW、kJ/hなど"
+        ],
+        [
+          "水の比体積",
+          "m³/kg"
+        ],
+        [
+          "総アルカリ度",
+          "mg/L"
+        ]
+      ]
     }
   ]
 }

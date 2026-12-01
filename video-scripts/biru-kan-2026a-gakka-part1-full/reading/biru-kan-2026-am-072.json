@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。「空欄アは間接、空欄イは増加、空欄ウは少ない」です。",
+      "say": "正解は五番。間接熱交換で、通風抵抗と送風機動力は増え、散布水の保有水量は少なくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "密閉型は間接熱交換となり、通風抵抗と送風機動力が増加し、散布水の保有水量は少なくなります。",
+      "say": "冷却水は管の中にあり、外気に直接触れないので間接熱交換です。管が空気の流れを妨げる分、ファンの動力は増えます。管の外にかける散布水は別系統で、その保有水量は開放型より少なくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "密閉型冷却塔では循環する水と外気が間接的に熱を交換します。",
+      "say": "冷却したい循環水を管の中に通し、管の外側で空気や散布水と熱をやりとりします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,8 +169,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：間接／イ：減少／ウ：少ない",
-      "error_span": "ア：間接／イ：減少／ウ：少ない",
+      "judgement_span": "イ：減少",
+      "error_span": "イ：減少",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -185,8 +185,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：直接／イ：増加／ウ：多い",
-      "error_span": "ア：直接／イ：増加／ウ：多い",
+      "judgement_span": "ア：直接",
+      "error_span": "ア：直接",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -251,6 +251,28 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "密閉型冷却塔の特徴",
+      "caption": "循環水と散布水は別系統",
+      "rows": [
+        [
+          "熱交換",
+          "管を挟んだ間接方式"
+        ],
+        [
+          "通風抵抗・送風機動力",
+          "増加"
+        ],
+        [
+          "散布水の保有水量",
+          "開放型より少ない"
+        ]
+      ]
     }
   ]
 }

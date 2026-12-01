@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空気調和方式は、ダクト併用ファンコイルユニット方式、設備の構成要素は、室外機です。",
+      "say": "正解は三番。ファンコイルユニットに室外機を対応させた点が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ファンコイルは冷温水で処理する機器です。冷媒系統をもつ室外機との組合せは不適当です。",
+      "say": "ファンコイルは水で熱を運ぶ方式です。ダクトで換気用の空気なども送れますが、冷媒を使うエアコンの室外機を直接つなぐ方式とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。変風量単一ダクト方式は、ブイエーブイで吹出し側の風量を調整する方式です。",
+      "say": "一番のブイエーブイは、部屋の負荷に合わせて送る空気の量を変える装置です。変風量単一ダクト方式に用います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。デシカント空調は、除湿ロータ等によって空気中の水分を処理します。",
+      "say": "四番の除湿ロータは、空気中の水分を取り込む材料を持つ回転体です。水分を取り除くデシカント空調で使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ファンコイルユニットは冷温水で空気を処理します。",
+      "say": "ファンコイルは冷温水を受け、送風機で空気をコイルに通して冷暖房します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "ダクト併用ファンコイルユニット方式 ― 室外機",
-      "error_span": "ダクト併用ファンコイルユニット方式 ― 室外機",
+      "error_span": "室外機",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -260,6 +260,32 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "term_list",
+      "title": "空調方式と構成要素",
+      "caption": "何を使って空気を処理するか",
+      "rows": [
+        [
+          "ファンコイル",
+          "冷温水を通すコイル"
+        ],
+        [
+          "変風量単一ダクト方式",
+          "VAVで風量調整"
+        ],
+        [
+          "デシカント空調",
+          "除湿ロータで水分を取り込む"
+        ]
+      ]
     }
   ]
 }

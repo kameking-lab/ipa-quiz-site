@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。空欄アは処分、空欄イは生活環境を清潔に、空欄ウは生活環境の保全です。",
+      "say": "正解は四番。処分、生活環境を清潔に、生活環境の保全です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "処分、生活環境を清潔に、生活環境の保全が、廃棄物処理法第一条の目的に対応します。処理の方法だけでなく、清潔保持と生活環境保全という法律の目的まで一組で確認します。",
+      "say": "空欄アには、焼却だけでなく処理の最後を広く指す処分が入ります。空欄イでは生活環境を清潔にすることを述べます。その目的の一つが、空欄ウの生活環境の保全です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "廃棄物処理法の目的には、適正な処理と生活環境の保全が含まれます。",
+      "say": "廃棄物の適正な処理と清潔の保持で、生活環境を守り公衆衛生を高めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,24 +164,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：焼却／イ：生活環境を清潔に／ウ：生活環境の保全",
-      "error_span": "ア：焼却／イ：生活環境を清潔に／ウ：生活環境の保全",
+      "judgement_span": "ア：焼却",
+      "error_span": "ア：焼却",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：焼却／イ：資源を有効に活用／ウ：生活環境の保全",
-      "error_span": "ア：焼却／イ：資源を有効に活用／ウ：生活環境の保全",
+      "judgement_span": "ア：焼却／イ：資源を有効に活用",
+      "error_span": "ア：焼却／イ：資源を有効に活用",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ア：焼却／イ：生活環境を清潔に／ウ：経済の発展",
-      "error_span": "ア：焼却／イ：生活環境を清潔に／ウ：経済の発展",
+      "judgement_span": "ウ：経済の発展",
+      "error_span": "ウ：経済の発展",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -196,8 +196,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：処分／イ：資源を有効に活用／ウ：経済の発展",
-      "error_span": "ア：処分／イ：資源を有効に活用／ウ：経済の発展",
+      "judgement_span": "イ：資源を有効に活用／ウ：経済の発展",
+      "error_span": "イ：資源を有効に活用／ウ：経済の発展",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -255,6 +255,28 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/345AC0000000137"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "廃棄物処理法第1条",
+      "caption": "処理・清潔・保全の語を対応させる",
+      "rows": [
+        [
+          "ア・処理の内容",
+          "処分"
+        ],
+        [
+          "イ・行うこと",
+          "生活環境を清潔に"
+        ],
+        [
+          "ウ・目的",
+          "生活環境の保全"
+        ]
+      ]
     }
   ]
 }

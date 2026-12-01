@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「冷却塔について、当該冷却塔の使用開始時及び使用を開始した後、六か月以内ごとに一回、定期に、その汚れの状況を点検し、必要に応じ、その清掃及び換水を行う」です。",
+      "say": "正解は二番。冷却塔を使用中に六か月ごとに点検する、という間隔が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "冷却塔の使用期間中の点検は一か月以内ごとに一回です。六か月間隔では不適当です。使用中の点検周期と、冷却塔、冷却水管の年一回の清掃周期を区別します。",
+      "say": "冷却塔は、空調で使った水の熱を外に捨てる設備です。使用中は汚れを一か月以内ごとに点検します。必要ならその都度、清掃や換水をします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。冷却塔への補給水は、水道法の水質基準に適合する必要があります。",
+      "say": "一番の冷却塔に入れる水には、水道法の水質基準を使います。設備へ入る水自体の衛生を確保するためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。加湿装置は使用開始時と使用中の一か月以内ごとに点検し、必要に応じて清掃します。",
+      "say": "三番の加湿装置も、使い始めと使用中の一か月以内ごとに点検します。水を使う装置なので、汚れがあれば清掃します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "冷却塔の使用中の点検と定期清掃では、実施する間隔が異なります。",
+      "say": "使用開始時と使用中の一か月以内ごとの点検、年一回以内ごとの定期清掃を分けて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,8 +198,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "冷却塔について、当該冷却塔の使用開始時及び使用を開始した後、6か月以内ごとに1回、定期に、その汚れの状況を点検し、必要に応じ、その清掃及び換水を行う。",
-      "error_span": "冷却塔について、当該冷却塔の使用開始時及び使用を開始した後、6か月以内ごとに1回、定期に、その汚れの状況を点検し、必要に応じ、その清掃及び換水を行う。",
+      "judgement_span": "6か月以内ごとに1回",
+      "error_span": "6か月以内ごとに1回",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -222,10 +222,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "冷却塔及び冷却水の水管の清掃を、それぞれ1年以内ごとに1回、定期に、行う。",
+      "judgement_span": "冷却塔及び冷却水の水管の清掃",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "summary-1"
     }
   ],
   "symbols": [
@@ -259,6 +259,33 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei10/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "冷却塔と加湿装置の管理",
+      "caption": "使用中の点検と定期清掃の頻度を区別",
+      "rows": [
+        [
+          "冷却塔・加湿装置の点検",
+          "使用開始時・使用中は1か月以内ごと"
+        ],
+        [
+          "冷却塔と冷却水管の定期清掃",
+          "1年以内ごと"
+        ],
+        [
+          "冷却塔への供給水",
+          "水道法の水質基準に適合"
+        ]
+      ]
     }
   ]
 }

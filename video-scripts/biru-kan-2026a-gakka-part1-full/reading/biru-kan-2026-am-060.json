@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「湿り空気を加熱すると、露点温度は低下する」です。",
+      "say": "正解は三番。水分量を変えずに加熱しても、露点温度は下がりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水分量を変えない加熱では、水蒸気分圧と露点温度は変わりません。露点が下がるとはいえません。",
+      "say": "露点は、空気が冷えて水滴ができ始める温度です。水を足さずに温めても、空気に含まれる水蒸気の量は同じです。冷やし直したときに水滴ができ始める温度も変わりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "水分を加えずに加熱した場合、露点温度は変わりません。",
+      "say": "加熱で下がるのは相対湿度です。水蒸気量が同じなら露点は変わりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,8 +177,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "湿り空気を加熱すると、露点温度は低下する。",
-      "error_span": "湿り空気を加熱すると、露点温度は低下する。",
+      "judgement_span": "露点温度は低下する",
+      "error_span": "低下する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -224,6 +224,27 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "加熱した湿り空気の変化",
+      "caption": "水分量を変えずに温める場合",
+      "rows": [
+        [
+          "相対湿度",
+          "低下する"
+        ],
+        [
+          "露点温度",
+          "変わらない"
+        ]
+      ]
     }
   ]
 }

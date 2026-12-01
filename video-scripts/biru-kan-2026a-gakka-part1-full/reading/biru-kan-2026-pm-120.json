@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ポリブテン管の線膨張係数は、銅管と比較して小さいです。",
+      "say": "正解は四番。ポリブテン管の線膨張係数は、銅管より大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ポリブテン等の樹脂管は、銅管より線膨張係数が大きくなります。伸縮を吸収する配管計画が必要です。",
+      "say": "線膨張係数は、一度温度が変わると長さがどの割合で変わるかを表します。ポリブテン管は銅管よりその割合が大きく、配管の曲がりや継手で伸縮を受けられるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "樹脂管の熱による伸びは、配管の取り回しや継手で吸収します。",
+      "say": "同じ長さと同じ温度変化なら、より伸びるポリブテン管の動きに配慮します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ポリブテン管の線膨張係数は、銅管と比較して小さい。",
-      "error_span": "ポリブテン管の線膨張係数は、銅管と比較して小さい。",
+      "judgement_span": "銅管と比較して小さい",
+      "error_span": "小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,6 +230,24 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03c.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ポリブテン管と銅管の熱伸縮",
+      "caption": "同じ長さ・同じ温度変化で比べる",
+      "rows": [
+        [
+          "ポリブテン管",
+          "線膨張係数が大きく、伸びが大きい"
+        ],
+        [
+          "銅管",
+          "ポリブテン管より伸びが小さい"
+        ]
+      ]
     }
   ]
 }

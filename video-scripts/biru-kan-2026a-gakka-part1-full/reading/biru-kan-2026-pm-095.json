@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。「鋼材の降伏強さは、一般に応力ーひずみ曲線の最大強さとして求められる」です。",
+      "say": "正解は五番。応力とひずみの曲線で一番高い値は、降伏強さではなく引張強さです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "応力ひずみ曲線で最大となる強さは引張強さです。塑性変形が進み始める降伏強さとは区別します。",
+      "say": "鋼材を引っ張って、力を抜いても伸びが残る変形が進み始めるところが降伏です。そこから引っ張り続けた試験で、応力が最も大きくなった値を引張強さと呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "降伏強さは塑性変形の始まりに関わり、引張強さは最大の応力に関わります。",
+      "say": "変形がもとに戻らなくなる始まりと、引っ張る試験で記録した最大の強さを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "鋼材の降伏強さは、一般に応力ーひずみ曲線の最大強さとして求められる。",
-      "error_span": "鋼材の降伏強さは、一般に応力ーひずみ曲線の最大強さとして求められる。",
+      "judgement_span": "応力ーひずみ曲線の最大",
+      "error_span": "最大",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -241,6 +241,24 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "鋼材の降伏強さと引張強さ",
+      "caption": "曲線のどの場所を指すかを見る",
+      "rows": [
+        [
+          "降伏強さ",
+          "元に戻らない変形が進み始めるときの応力"
+        ],
+        [
+          "引張強さ",
+          "試験中の応力の最大値"
+        ]
+      ]
     }
   ]
 }

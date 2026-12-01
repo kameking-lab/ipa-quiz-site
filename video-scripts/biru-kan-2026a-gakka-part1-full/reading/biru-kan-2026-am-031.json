@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「喫煙専用室の出入口においては、室外から室内に流入する気流をゼロ点一メートル毎秒以上確保する」です。",
+      "say": "正解は三番。喫煙専用室の入口で必要な流入気流は毎秒〇点二メートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "喫煙専用室への流入気流はゼロ点二メートル毎秒以上が必要です。ゼロ点一メートル毎秒では基準を満たしません。",
+      "say": "三番の毎秒〇点一メートルは、出入口で求める速さに届きません。煙が人のいる側へ出るのを抑えるため、喫煙専用室へ向けて毎秒〇点二メートル以上です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。禁煙場所の喫煙者に対し、管理権原者は中止を求めるよう努める必要があります。",
+      "say": "一番の禁煙区域で喫煙している人には、施設の管理権原者が中止を求めるよう努めます。管理権原者とは、施設の管理を決める権限のある人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。二十歳未満の立入りは禁止され、清掃等の業務を理由とする例外もありません。",
+      "say": "二番の二十歳未満は、仕事で清掃をする場合でも喫煙専用室には入れません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "喫煙専用室への気流は、室外から室内へ向かう速さで判断します。",
+      "say": "煙が室外へ漏れにくいよう、入口で外から中へ向かう空気の流れを確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,8 +203,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "喫煙専用室の出入口においては、室外から室内に流入する気流を0.1メートル毎秒以上確保する。",
-      "error_span": "喫煙専用室の出入口においては、室外から室内に流入する気流を0.1メートル毎秒以上確保する。",
+      "judgement_span": "室外から室内に流入する気流を0.1メートル毎秒以上",
+      "error_span": "0.1メートル毎秒以上",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -261,6 +261,32 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc4773&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "喫煙専用室と禁煙区域の管理",
+      "caption": "煙の流出と受動喫煙を防ぐ",
+      "rows": [
+        [
+          "出入口の気流",
+          "外から内へ0.2 m/s以上"
+        ],
+        [
+          "立入禁止",
+          "20歳未満、業務の場合も含む"
+        ],
+        [
+          "禁煙場所での喫煙",
+          "管理権原者は中止を求めるよう努める"
+        ]
+      ]
     }
   ]
 }

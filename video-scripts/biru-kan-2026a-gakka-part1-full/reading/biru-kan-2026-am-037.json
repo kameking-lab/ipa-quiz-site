@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。「低周波電磁場は、国際がん研究機関によりグループ一、ヒトに対する発がん性あり、に分類されている」です。",
+      "say": "正解は五番。公式正答は、低周波電磁場を発がん性のグループ一とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "超低周波磁場は国際がん研究機関のグループ二ビー、超低周波電場はグループ三です。低周波電磁場をグループ一とした五番が公式正答です。なお、国土地理院の説明では地球磁場は時間とともに変化します。三番の断定にも、この点で疑義があります。",
+      "say": "グループ一は、人に対する発がん性が確認された分類です。国際がん研究機関は、超低周波磁場をグループ二ビー、超低周波電場をグループ三に分類します。一方、国土地理院の観測では、地球磁場にも短期や長期の変化があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電磁場の分類と、地球磁場の時間変化は別々の資料で確認できます。",
+      "say": "試験では五番が公式正答です。三番の、地球磁場が時間で変動しないという記述にも注意してください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,9 +179,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "地球磁場は時間によって変動しない。",
-      "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "地球磁場は時間によって変動しない",
+      "error_span": "変動しない",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -195,8 +195,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "低周波電磁場は、国際がん研究機関によりグループ1(ヒトに対する発がん性あり)に分類されている。",
-      "error_span": "グループ1(ヒトに対する発がん性あり)に分類されている。",
+      "judgement_span": "グループ1(ヒトに対する発がん性あり)",
+      "error_span": "グループ1",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -246,6 +246,28 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://inchem.org/documents/iarc/vol80/80.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "電磁場の分類と地球磁場の変化",
+      "caption": "試験の公式正答は5番",
+      "rows": [
+        [
+          "超低周波磁場",
+          "IARCグループ2B"
+        ],
+        [
+          "超低周波電場",
+          "IARCグループ3"
+        ],
+        [
+          "地球磁場",
+          "時間とともに変動する"
+        ]
+      ]
     }
   ]
 }

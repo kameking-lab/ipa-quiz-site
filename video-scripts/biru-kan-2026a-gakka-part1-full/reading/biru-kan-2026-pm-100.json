@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「火勢は、窓などの開口条件によらず、建物内部の可燃物量が多いほど激しくなる」です。",
+      "say": "正解は三番。火勢は窓などの開口条件にも左右されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "火勢は可燃物量だけでなく、開口から供給される空気にも左右されます。開口条件によらないという断定が誤りです。",
+      "say": "可燃物が多くても、燃えるのに必要な酸素が不足すれば、燃え方は変わります。窓などの開き方によって空気が入る量も変わるので、開口条件を無視できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "火の強さは燃える物と空気の供給の両方に左右されます。",
+      "say": "燃えやすい物の量と、燃焼に使われる空気の入り方の両方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,8 +177,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "火勢は、窓などの開口条件によらず、建物内部の可燃物量が多いほど激しくなる。",
-      "error_span": "火勢は、窓などの開口条件によらず、建物内部の可燃物量が多いほど激しくなる。",
+      "judgement_span": "窓などの開口条件によらず",
+      "error_span": "開口条件によらず",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -224,6 +224,24 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "建物内の火勢に関わる条件",
+      "caption": "火の強さを左右する量",
+      "rows": [
+        [
+          "可燃物",
+          "燃えるものの量"
+        ],
+        [
+          "開口部",
+          "空気の入り方に影響"
+        ]
+      ]
     }
   ]
 }

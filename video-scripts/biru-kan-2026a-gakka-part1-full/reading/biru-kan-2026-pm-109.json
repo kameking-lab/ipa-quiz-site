@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。「一般に水質の官能検査では、味覚による確認は衛生上の支障があるため、水の色、濁り、臭いを確認する」です。",
+      "say": "正解は五番。給水の官能検査から、味の確認を一律に除く点が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "官能検査には色、濁り、臭いに加えて味の確認も含まれます。味を一律に検査から外す説明が不適当です。",
+      "say": "五番は、水の色や臭いを調べても味は確認しないとしています。飲料水の官能検査では、味も品質を判断する項目に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "給水の官能検査には臭いに加え、味の確認も含まれます。",
+      "say": "官能検査とは、人の感覚を使って色、濁り、臭い、味などを調べることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "一般に水質の官能検査では、味覚による確認は衛生上の支障があるため、水の色、濁り、臭いを確認する。",
-      "error_span": "一般に水質の官能検査では、味覚による確認は衛生上の支障があるため、水の色、濁り、臭いを確認する。",
+      "judgement_span": "味覚による確認は衛生上の支障があるため",
+      "error_span": "味覚による確認は衛生上の支障がある",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -230,6 +230,24 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb3778&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "給水で確認する官能検査の項目",
+      "caption": "人の感覚で水の異常を確認",
+      "rows": [
+        [
+          "目で見る",
+          "色・濁り"
+        ],
+        [
+          "感覚で確認",
+          "臭い・味"
+        ]
+      ]
     }
   ]
 }

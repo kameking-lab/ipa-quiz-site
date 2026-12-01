@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。空欄アは指定確認検査機関、空欄イは保健所長、空欄ウは意見を述べるです。",
+      "say": "正解は三番。指定確認検査機関、保健所長、意見を述べる、の組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "指定確認検査機関が保健所長に通知し、保健所長は確認等について意見を述べられます。通知を受ける主体と、確認等について意見を述べる主体は、いずれも保健所長です。",
+      "say": "指定確認検査機関は、建築確認の審査を担う機関です。特定建築物の確認申請を受理したら、工事場所などを管轄する保健所長に通知します。保健所長には、確認などに意見を述べることが認められています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "建築の確認をめぐる通知先と意見を述べる主体は、ともに保健所長です。",
+      "say": "建築確認を受理した側は保健所長に知らせ、保健所長は必要に応じて意見を述べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,16 +162,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：都道府県知事／イ：保健所長／ウ：改善を求める",
-      "error_span": "ア：都道府県知事／イ：保健所長／ウ：改善を求める",
+      "judgement_span": "ア：都道府県知事",
+      "error_span": "ア：都道府県知事",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：都道府県知事／イ：市町村長／ウ：意見を述べる",
-      "error_span": "ア：都道府県知事／イ：市町村長／ウ：意見を述べる",
+      "judgement_span": "イ：市町村長",
+      "error_span": "イ：市町村長",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -186,16 +186,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：指定確認検査機関／イ：市町村長／ウ：改善を求める",
-      "error_span": "ア：指定確認検査機関／イ：市町村長／ウ：改善を求める",
+      "judgement_span": "イ：市町村長／ウ：改善を求める",
+      "error_span": "イ：市町村長／ウ：改善を求める",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：指定確認検査機関／イ：保健所長／ウ：改善を求める",
-      "error_span": "ア：指定確認検査機関／イ：保健所長／ウ：改善を求める",
+      "judgement_span": "ウ：改善を求める",
+      "error_span": "ウ：改善を求める",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -253,6 +253,28 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "特定建築物の建築確認と保健所",
+      "caption": "通知する側と、通知を受ける側を整理",
+      "rows": [
+        [
+          "受理",
+          "建築主事等・指定確認検査機関"
+        ],
+        [
+          "通知先",
+          "管轄する保健所長"
+        ],
+        [
+          "衛生面の対応",
+          "保健所長が意見を述べる"
+        ]
+      ]
     }
   ]
 }

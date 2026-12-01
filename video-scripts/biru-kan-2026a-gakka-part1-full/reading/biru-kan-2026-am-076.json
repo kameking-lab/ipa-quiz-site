@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「玉形弁は圧力損失が小さく、高粘性流体の配管に適している」です。",
+      "say": "正解は四番。玉形弁の圧力損失が小さい、という説明は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "玉形弁は流路が曲がるため圧力損失が大きくなります。小さいとする説明が不適当です。玉形弁の流路による抵抗と、バタフライ弁、ボール弁等の構造上の特徴を分けて判断します。",
+      "say": "玉形弁の中で、水は向きを変えて狭いところを通ります。直線に近い流路の弁と比べ、その曲がりが流れの抵抗になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。ボール弁は、弁体を九十度回して流路を開閉します。",
+      "say": "二番のボール弁には、孔の開いた球があります。球を九十度回すと孔の向きが変わり、流路を開けたり閉めたりできます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。逆止弁は流れの向き等で自動的に開閉し、操作用ハンドルを必要としません。",
+      "say": "三番の逆止弁は、順方向に流れる力で開き、逆流すると閉じます。手で操作するハンドルは要りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "玉形弁は内部で流れの向きが変わり、圧力損失が大きくなります。",
+      "say": "玉形弁では流れが内部で曲がるため、弁の前後で圧力が大きく下がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,8 +209,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "玉形弁は圧力損失が小さく、高粘性流体の配管に適している。",
-      "error_span": "玉形弁は圧力損失が小さく、高粘性流体の配管に適している。",
+      "judgement_span": "圧力損失が小さく、高粘性流体の配管に適している",
+      "error_span": "圧力損失が小さく",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -253,6 +253,32 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "term_list",
+      "title": "配管の弁の特徴",
+      "caption": "構造は開閉の仕方や圧力損失に関係する",
+      "rows": [
+        [
+          "玉形弁",
+          "内部で流れが曲がり圧力損失が大きい"
+        ],
+        [
+          "ボール弁",
+          "球を90°回して開閉"
+        ],
+        [
+          "逆止弁",
+          "流れの向きに応じて自動で開閉"
+        ]
+      ]
     }
   ]
 }

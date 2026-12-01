@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。専用駐車場です。",
+      "say": "正解は三番。専用駐車場は、この問題で尋ねる駐車場法の区分には入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "専用駐車場は、ここで問う駐車場法上の駐車場、駐車施設の区分には該当しません。一番は、道路の路面に一定の区画を設ける路上駐車場は、駐車場法の区分にあります。",
+      "say": "専用駐車場は、特定の人などが使う駐車場を指す日常の言い方です。一番の路上駐車場は、道路上に区画を設ける駐車場として法律上の区分があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。一定の建築物に条例等で設置を義務付ける附置義務駐車施設は、同法の制度です。",
+      "say": "二番の附置義務駐車施設は、一定の条件の建築物に駐車施設を設けるよう求める制度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "駐車場法で用いる区分を日常の呼び名と区別します。",
+      "say": "ふだんの呼び名と、法律で設置や届出の根拠になる呼び名を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "路上駐車場",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -190,7 +190,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "専用駐車場",
-      "error_span": "専用駐車場",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,6 +242,31 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/332AC0000000106"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "term_list",
+      "title": "駐車場法に出てくる区分",
+      "caption": "使い方の日常名と法律の制度を区別",
+      "rows": [
+        [
+          "路上駐車場",
+          "道路上に区画を設ける"
+        ],
+        [
+          "附置義務駐車施設",
+          "建築物に設置が求められる"
+        ],
+        [
+          "専用駐車場",
+          "設問の法令の区分にない"
+        ]
+      ]
     }
   ]
 }

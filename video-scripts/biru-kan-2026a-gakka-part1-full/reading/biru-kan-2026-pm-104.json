@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。ホテルの宴会場です。",
+      "say": "正解は五番。ホテルの宴会場は居室に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "宴会場は集会や娯楽等のため継続的に使用する室であり、居室に該当します。一番は、廊下は主に通行のための空間で、継続して執務等に使う居室に該当しません。",
+      "say": "宴会場は、人が集まって食事や催しを続ける室です。そのため居室に当たります。一番の廊下は、人が別の場所へ移動するために使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。車庫は自動車を収容する用途であり、ここで問う居室に該当しません。",
+      "say": "二番の車庫の用途は車の収容です。人がそこで継続して執務したり集まったりする場所とは扱いが異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "居室に当たるかは、その室の用途と継続的な使用で判断します。",
+      "say": "部屋の名前ではなく、そこで人が集まり、継続して使う用途かどうかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,8 +174,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "事務所ビルの廊下",
-      "error_span": "事務所ビルの廊下",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -242,6 +242,31 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "居室に当たる使い方",
+      "caption": "利用目的と継続性で判定する",
+      "rows": [
+        [
+          "宴会場",
+          "集会などに継続して使う"
+        ],
+        [
+          "廊下",
+          "通行に使う"
+        ],
+        [
+          "車庫",
+          "自動車の収容に使う"
+        ]
+      ]
     }
   ]
 }

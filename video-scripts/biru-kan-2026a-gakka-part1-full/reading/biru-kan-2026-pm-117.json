@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「清掃終了後の消毒は、有効塩素濃度十から二十リットル当たりミリグラムの次亜塩素酸ナトリウム溶液などの塩素剤を用いる」です。",
+      "say": "正解は四番。貯水槽の消毒で、有効塩素濃度を十から二十とする点が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "槽内消毒に使う塩素剤は有効塩素濃度五十から百リットル当たりミリグラムが目安です。原文の十から二十リットル当たりミリグラムは低すぎます。",
+      "say": "清掃後は槽の壁や床も消毒します。有効塩素濃度とは、消毒に働く塩素の量を示す値です。設問の一リットル当たり十から二十ミリグラムでは、槽内消毒に用いる濃度より低くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。清掃終了後の水質確認では、色度五度以下という基準に対応します。",
+      "say": "二番の色度は、水の色の程度を示します。清掃を終えて確認するときの基準は五度以下です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "貯水槽を消毒するときは有効塩素濃度を確認します。",
+      "say": "清掃後に槽内を消毒する塩素剤は、一リットル当たり五十から百ミリグラムが目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,8 +203,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "清掃終了後の消毒は、有効塩素濃度10~20mg/Lの次亜塩素酸ナトリウム溶液などの塩素剤を用いる。",
-      "error_span": "清掃終了後の消毒は、有効塩素濃度10~20mg/Lの次亜塩素酸ナトリウム溶液などの塩素剤を用いる。",
+      "judgement_span": "有効塩素濃度10~20mg/L",
+      "error_span": "10~20mg/L",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -267,6 +267,27 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/02a.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "貯水槽の清掃後に確認する値",
+      "caption": "槽内消毒と水質確認では見る量が違う",
+      "rows": [
+        [
+          "槽内消毒の有効塩素濃度",
+          "50〜100 mg/L"
+        ],
+        [
+          "水質検査の色度",
+          "5度以下"
+        ]
+      ]
     }
   ]
 }

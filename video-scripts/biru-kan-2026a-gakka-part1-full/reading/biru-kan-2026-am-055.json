@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。室内空気汚染物質は、アセトアルデヒド、発生源は、コンクリートです。",
+      "say": "正解は二番。アセトアルデヒドの発生源をコンクリートと組み合わせた点が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "コンクリートとの組合せが不適当です。アセトアルデヒドと、建材由来の他の汚染物質を区別します。",
+      "say": "アセトアルデヒドには、たばこの煙などから出るものがあります。設問のコンクリートは、アセトアルデヒドの典型的な発生源とはいえません。一方、石材から出ることがあるのはラドンです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "汚染物質ごとに典型的な発生源を対応させます。",
+      "say": "建物の材料だけでなく、燃焼やたばこなどの発生源も照合します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "アセトアルデヒド ― コンクリート",
-      "error_span": "アセトアルデヒド ― コンクリート",
+      "error_span": "コンクリート",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -231,6 +231,28 @@
       "id": "table-1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "汚染物質と発生源の例",
+      "caption": "物質ごとに発生源を見分ける",
+      "rows": [
+        [
+          "アセトアルデヒド",
+          "たばこの煙など"
+        ],
+        [
+          "ラドン",
+          "石材など"
+        ],
+        [
+          "窒素酸化物",
+          "燃焼器具など"
+        ]
+      ]
     }
   ]
 }

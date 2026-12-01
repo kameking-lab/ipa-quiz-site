@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。事務所付属の、当該建築物の地下階に設置された駐車場です。",
+      "say": "正解は四番。事務所に付属する地下駐車場は、特定用途の面積に含めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "事務所の付属部分である地下駐車場は、特定用途に付随する部分として算入します。特定用途そのものに加え、その用途に付随する部分を含めるかどうかが判断の要点です。",
+      "say": "事務所は特定用途です。その事務所の利用に付随する駐車場も、事務所とひとまとまりとして数えます。建物の中にあっても、別の用途で独立した部分まで自動的に足すわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "特定用途に付随する部分も延べ面積に算入します。",
+      "say": "地下か地上かよりも、特定用途に付属する部分かどうかで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,6 +230,24 @@
     {
       "claim": "設問の判定に用いた参照資料",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00ta5315&dataType=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "特定用途の面積に含める範囲",
+      "caption": "特定用途との関係を確認する",
+      "rows": [
+        [
+          "事務所付属の地下駐車場",
+          "含める"
+        ],
+        [
+          "独立した診療所など",
+          "特定用途に当たらない"
+        ]
+      ]
     }
   ]
 }

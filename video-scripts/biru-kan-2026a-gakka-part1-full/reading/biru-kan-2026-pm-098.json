@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。「都市ガス、十三アンペア、の低位発熱量とは、水蒸気の潜熱を含む場合の発熱量のことである」です。",
+      "say": "正解は一番。水蒸気の凝縮で得る熱を含めるのは、高位発熱量です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水蒸気の凝縮潜熱を含めるのは高位発熱量です。低位発熱量はその潜熱を差し引いた値です。",
+      "say": "ガスが燃えて生じた水蒸気は、水滴に戻ると熱を出します。その熱を回収できると見込む値が高位発熱量です。その分を含めないのが低位発熱量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。エルエヌジーは天然ガスを低温で液化したもので、原文の無色透明な液体という説明に対応します。",
+      "say": "二番のエルエヌジーは天然ガスを冷やして液体にしたものです。気体のときより小さな体積で運べます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "高位発熱量には水蒸気が凝縮するときの熱を含めます。",
+      "say": "低位発熱量では、燃焼で生じた水が水蒸気のまま出るとして考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "都市ガス(13A)の低位発熱量とは、水蒸気の潜熱を含む場合の発熱量のことである。",
-      "error_span": "都市ガス(13A)の低位発熱量とは、水蒸気の潜熱を含む場合の発熱量のことである。",
+      "judgement_span": "水蒸気の潜熱を含む場合の発熱量",
+      "error_span": "潜熱を含む",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -256,6 +256,24 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "高位発熱量と低位発熱量",
+      "caption": "燃焼後の水蒸気をどう扱うかで区別",
+      "rows": [
+        [
+          "高位発熱量",
+          "水蒸気が凝縮するときに出る熱を含む"
+        ],
+        [
+          "低位発熱量",
+          "凝縮による熱を含まない"
+        ]
+      ]
     }
   ]
 }
