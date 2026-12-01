@@ -1,0 +1,257 @@
+{
+  "question_id": "sg-2016a-am-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "PKI(公開鍵基盤)における認証局が果たす役割はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "共通鍵を生成する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "公開鍵を利用してデータを暗号化する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "失効したディジタル証明書の一覧を発行する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データが改ざんされていないことを検証する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "PKI、公開鍵基盤、における認証局が果たす役割はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。セキュリティ技術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "PKI、公開鍵基盤、における認証局が果たす役割はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。共通鍵を生成する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。公開鍵を利用してデータを暗号化する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。失効したディジタル証明書の一覧を発行する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データが改ざんされていないことを検証する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "PKI、公開鍵基盤、における認証局が果たす役割はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。失効したディジタル証明書の一覧を発行する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、失効したディジタル証明書の一覧を発行するという内容でした。認証局は証明書を発行し、期限内に失効した証明書の一覧も発行します。受信者はその一覧を参照して、使用する証明書が失効していないか確認できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、共通鍵を生成するという内容でした。共通鍵を生成する処理は、暗号化して通信する当事者などが行います。認証局は公開鍵の所有者に関する証明書を扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、公開鍵を利用してデータを暗号化するという内容でした。データを暗号化するのは通信する側が行う処理です。認証局の役割は、使用する公開鍵が誰に属するかを検証できるようにすることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、データが改ざんされていないことを検証するという内容でした。データのディジタル署名を検証するのは、そのデータを受け取った側です。認証局は検証に使う公開鍵の証明書や失効情報を提供します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q29.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信者はその一覧を参照して、使用する証明書が失効していないか確認できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "共通鍵を生成する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "公開鍵を利用してデータを暗号化する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "失効したディジタル証明書の一覧を発行する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "データが改ざんされていないことを検証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.09",
+        "q29.10",
+        "q29.11",
+        "q29.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ技術",
+      "rows": [
+        [
+          "ウ",
+          "認証局は証明書を発行し、期限内に失効した証明書の一覧も発行します"
+        ],
+        [
+          "ア",
+          "共通鍵を生成する処理は、暗号化して通信する当事者などが行います"
+        ],
+        [
+          "イ",
+          "データを暗号化するのは通信する側が行う処理です"
+        ],
+        [
+          "エ",
+          "データのディジタル署名を検証するのは、そのデータを受け取った側です"
+        ]
+      ],
+      "active": {
+        "q29.09": 0,
+        "q29.10": 1,
+        "q29.11": 2,
+        "q29.12": 3
+      }
+    }
+  ]
+}

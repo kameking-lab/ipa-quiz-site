@@ -1,0 +1,253 @@
+{
+  "question_id": "sg-2016a-am-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "インターネットと社内サーバの間にファイアウォールが設置されている環境で、時刻同期の通信プロトコルを用いて社内サーバがもつ時計をインターネット上の時刻サーバの正確な時刻に同期させる。このとき、ファイアウォールで許可すべき時刻サーバとの間の通信プロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FTP (TCP, ポート番号21)"
+      },
+      {
+        "label_official": "イ",
+        "text": "NTP (UDP, ポート番号123)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP (TCP, ポート番号25)"
+      },
+      {
+        "label_official": "エ",
+        "text": "SNMP (TCP及びUDP, ポート番号 161及び162)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "このとき、ファイアウォールで許可すべき時刻サーバとの間の通信プロトコルはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。セキュリティ技術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネットと社内サーバの間にファイアウォールが設置されている環境で、時刻同期の通信プロトコルを用いて社内サーバがもつ時計をインターネット上の時刻サーバの正確な時刻に同期させる。このとき、ファイアウォールで許可すべき時刻サーバとの間の通信プロトコルはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。FTP 、TCP、 ポート番号21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。NTP 、UDP、 ポート番号123。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。SMTP 、TCP、 ポート番号25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。SNMP 、TCP及びUDP、 ポート番号 161及び162。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、ファイアウォールで許可すべき時刻サーバとの間の通信プロトコルはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。NTP 、UDP、 ポート番号123です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、NTP 、UDP、 ポート番号123という内容でした。NTPはネットワークを介して機器の時刻を合わせます。NTPサーバとの時刻同期の通信に使うのはUDPの123番です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、FTP 、TCP、 ポート番号21という内容でした。FTPはファイル転送に使います。TCPの21番はFTPの制御用で、社内の時計をインターネット上の時刻に合わせるものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、SMTP 、TCP、 ポート番号25という内容でした。SMTPはメールを中継・配送するためのプロトコルです。TCPの25番を許可しても、時刻情報をやり取りするNTPの通信は通りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、SNMP 、TCP及びUDP、 ポート番号 161及び162という内容でした。SNMPは機器の状態などを監視・管理するために使います。時計の同期には管理データの取得ではなく、NTPの通信を許可します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "NTPサーバとの時刻同期の通信に使うのはUDPの123番です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FTP (TCP, ポート番号21)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "NTP (UDP, ポート番号123)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP (TCP, ポート番号25)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SNMP (TCP及びUDP, ポート番号 161及び162)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.09",
+        "q19.10",
+        "q19.11",
+        "q19.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ技術",
+      "rows": [
+        [
+          "イ",
+          "NTPはネットワークを介して機器の時刻を合わせます"
+        ],
+        [
+          "ア",
+          "FTPはファイル転送に使います"
+        ],
+        [
+          "ウ",
+          "SMTPはメールを中継・配送するためのプロトコルです"
+        ],
+        [
+          "エ",
+          "SNMPは機器の状態などを監視・管理するために使います"
+        ]
+      ],
+      "active": {
+        "q19.09": 0,
+        "q19.10": 1,
+        "q19.11": 2,
+        "q19.12": 3
+      }
+    }
+  ]
+}

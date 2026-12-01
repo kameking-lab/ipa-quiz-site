@@ -1,0 +1,257 @@
+{
+  "question_id": "sg-2016a-am-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "SPF (Sender Policy Framework)を利用する目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "HTTP 通信の経路上での中間者攻撃を検知する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "LANへのPCの不正接続を検知する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "内部ネットワークへの侵入を検知する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "メール送信元のなりすましを検知する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "SPF 、Sender Policy Framework、を利用する目的はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。セキュリティ技術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "SPF 、Sender Policy Framework、を利用する目的はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。HTTP 通信の経路上での中間者攻撃を検知する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。LANへのPCの不正接続を検知する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。内部ネットワークへの侵入を検知する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。メール送信元のなりすましを検知する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SPF 、Sender Policy Framework、を利用する目的はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は、エ。メール送信元のなりすましを検知する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、メール送信元のなりすましを検知するという内容でした。受信側が、送信元ドメインのDNSに載る許可情報と、実際に接続したメールサーバのIPアドレスを照合します。ドメインのなりすまし対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、HTTP 通信の経路上での中間者攻撃を検知するという内容でした。HTTPSの相手を確かめるには、接続先サーバの証明書などの確認が必要です。SPFは電子メールの送信元ドメインを検査する仕組みです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、LANへのPCの不正接続を検知するという内容でした。LANに接続できる端末を制御するには、端末などを接続時に認証します。SPFは社内LANの端末を認証するものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、内部ネットワークへの侵入を検知するという内容でした。内部ネットワークの不審な通信はIDSなどで監視します。SPFで確認するのは、メールの送信元が名乗るドメインに許可されているかです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ドメインのなりすまし対策です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "HTTP 通信の経路上での中間者攻撃を検知する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "LANへのPCの不正接続を検知する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "内部ネットワークへの侵入を検知する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "メール送信元のなりすましを検知する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.09",
+        "q16.10",
+        "q16.11",
+        "q16.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ技術",
+      "rows": [
+        [
+          "エ",
+          "受信側が、送信元ドメインのDNSに載る許可情報と、実際に接続したメールサーバのIPアドレスを照合します"
+        ],
+        [
+          "ア",
+          "HTTPSの相手を確かめるには、接続先サーバの証明書などの確認が必要です"
+        ],
+        [
+          "イ",
+          "LANに接続できる端末を制御するには、端末などを接続時に認証します"
+        ],
+        [
+          "ウ",
+          "内部ネットワークの不審な通信はIDSなどで監視します"
+        ]
+      ],
+      "active": {
+        "q16.09": 0,
+        "q16.10": 1,
+        "q16.11": 2,
+        "q16.12": 3
+      }
+    }
+  ]
+}

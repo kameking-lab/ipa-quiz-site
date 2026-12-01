@@ -1,0 +1,253 @@
+{
+  "question_id": "sg-2016a-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "IP アドレスの自動設定をするために DHCP サーバが設置された LAN 環境の説明のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DHCP による自動設定を行う PCでは、IP アドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DHCPによる自動設定を行う PCと, IPアドレスが固定のPCを混在させることはできない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DHCP による自動設定を行う PC に, DHCP サーバのアドレスを設定しておく必要はない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一度 IP アドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティ技術について、当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q47.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。セキュリティ技術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IP アドレスの自動設定をするために DHCP サーバが設置された LAN 環境の説明のうち、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q47.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。DHCP による自動設定を行う PCでは、IP アドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。DHCPによる自動設定を行う PCと、 IPアドレスが固定のPCを混在させることはできない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。DHCP による自動設定を行う PC に、 DHCP サーバのアドレスを設定しておく必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。一度 IP アドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティ技術について、当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。DHCP による自動設定を行う PC に、 DHCP サーバのアドレスを設定しておく必要はない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q47.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、DHCP による自動設定を行う PC に、 DHCP サーバのアドレスを設定しておく必要はないという内容でした。PCは初期状態でネットワーク上にDHCPサーバを探すための要求を送ります。特定のサーバのIPアドレスを端末に設定しておく必要はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q47.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、DHCP による自動設定を行う PCでは、IP アドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できないという内容でした。DHCPではIPアドレスと併せて、サブネットマスクやデフォルトゲートウェイなどの設定値も配布できます。配布する情報はサーバ側で定めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q47.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、DHCPによる自動設定を行う PCと、 IPアドレスが固定のPCを混在させることはできないという内容でした。配布するIPアドレスの範囲から固定で使うIPアドレスを外せば、両方の端末を同じLANに置けます。アドレスの重複を避けることが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q47.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、一度 IP アドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられるという内容でした。DHCPで貸し出したアドレスには利用期間があるので、再接続時に別のアドレスになることがあります。常に同じ値が割り当てられるとは限りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q47.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特定のサーバのIPアドレスを端末に設定しておく必要はありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DHCP による自動設定を行う PCでは、IP アドレスは自動設定できるが、サブネットマスクやデフォルトゲートウェイアドレスは自動設定できない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DHCPによる自動設定を行う PCと, IPアドレスが固定のPCを混在させることはできない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "DHCP による自動設定を行う PC に, DHCP サーバのアドレスを設定しておく必要はない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "一度 IP アドレスを割り当てられたPCは、その後電源が切られた期間があっても必ず同じIPアドレスを割り当てられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q47.09",
+        "q47.10",
+        "q47.11",
+        "q47.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ技術",
+      "rows": [
+        [
+          "ウ",
+          "PCは初期状態でネットワーク上にDHCPサーバを探すための要求を送ります"
+        ],
+        [
+          "ア",
+          "DHCPではIPアドレスと併せて、サブネットマスクやデフォルトゲートウェイなどの設定値も配布できます"
+        ],
+        [
+          "イ",
+          "配布するIPアドレスの範囲から固定で使うIPアドレスを外せば、両方の端末を同じLANに置けます"
+        ],
+        [
+          "エ",
+          "DHCPで貸し出したアドレスには利用期間があるので、再接続時に別のアドレスになることがあります"
+        ]
+      ],
+      "active": {
+        "q47.09": 0,
+        "q47.10": 1,
+        "q47.11": 2,
+        "q47.12": 3
+      }
+    }
+  ]
+}

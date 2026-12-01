@@ -1,0 +1,253 @@
+{
+  "question_id": "sg-2016a-am-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "クロスサイトスクリプティングの手口はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Web アプリケーションに用意された入力フィールドに、悪意のある JavaScript コードを含んだデータを入力する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インターネットなどのネットワークを通じてサーバに不正にアクセスしたり、データの改ざんや破壊を行ったりする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "大量のデータを Web アプリケーションに送ることによって、用意されたバッファ領域をあふれさせる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "パス名を推定することによって,本来は認証された後にしかアクセスが許可されないページに直接ジャンプする。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "クロスサイトスクリプティングの手口はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。クロスサイトスクリプティング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クロスサイトスクリプティングの手口はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Web アプリケーションに用意された入力フィールドに、悪意のある JavaScript コードを含んだデータを入力する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インターネットなどのネットワークを通じてサーバに不正にアクセスしたり、データの改ざんや破壊を行ったりする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。大量のデータを Web アプリケーションに送ることによって、用意されたバッファ領域をあふれさせる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。パス名を推定することによって、本来は認証された後にしかアクセスが許可されないページに直接ジャンプする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クロスサイトスクリプティングの手口はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。Web アプリケーションに用意された入力フィールドに、悪意のある JavaScript コードを含んだデータを入力する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、Web アプリケーションに用意された入力フィールドに、悪意のある JavaScript コードを含んだデータを入力するという内容でした。入力がWebページ上でデータとして扱われず、閲覧者のブラウザで意図しないスクリプトとして動作するのがXSSです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q22.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、インターネットなどのネットワークを通じてサーバに不正にアクセスしたり、データの改ざんや破壊を行ったりするという内容でした。不正アクセス全般の説明です。XSSを区別するには、Webアプリケーションを通じて、利用者のブラウザが意図しない処理を行う点に着目します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、大量のデータを Web アプリケーションに送ることによって、用意されたバッファ領域をあふれさせるという内容でした。確保した範囲を超えてデータを書き込む説明はバッファオーバフローです。ブラウザが入力をスクリプトとして処理するXSSとは仕組みが違います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、パス名を推定することによって、本来は認証された後にしかアクセスが許可されないページに直接ジャンプするという内容でした。認証が必要なページへ直接アクセスしてしまうのは、アクセス制御に関する問題です。XSSは別の利用者のブラウザでスクリプトが実行されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q22.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入力がWebページ上でデータとして扱われず、閲覧者のブラウザで意図しないスクリプトとして動作するのがXSSです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "Web アプリケーションに用意された入力フィールドに、悪意のある JavaScript コードを含んだデータを入力する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットなどのネットワークを通じてサーバに不正にアクセスしたり、データの改ざんや破壊を行ったりする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "大量のデータを Web アプリケーションに送ることによって、用意されたバッファ領域をあふれさせる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "パス名を推定することによって,本来は認証された後にしかアクセスが許可されないページに直接ジャンプする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.09",
+        "q22.10",
+        "q22.11",
+        "q22.12"
+      ],
+      "kind": "compare",
+      "title": "クロスサイトスクリプティング",
+      "rows": [
+        [
+          "ア",
+          "入力がWebページ上でデータとして扱われず、閲覧者のブラウザで意図しないスクリプトとして動作するのがXSSです"
+        ],
+        [
+          "イ",
+          "不正アクセス全般の説明です"
+        ],
+        [
+          "ウ",
+          "確保した範囲を超えてデータを書き込む説明はバッファオーバフローです"
+        ],
+        [
+          "エ",
+          "認証が必要なページへ直接アクセスしてしまうのは、アクセス制御に関する問題です"
+        ]
+      ],
+      "active": {
+        "q22.09": 0,
+        "q22.10": 1,
+        "q22.11": 2,
+        "q22.12": 3
+      }
+    }
+  ]
+}

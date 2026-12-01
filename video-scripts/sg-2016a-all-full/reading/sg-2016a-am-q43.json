@@ -1,0 +1,253 @@
+{
+  "question_id": "sg-2016a-am-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "メールサーバのディスクに障害が発生して多数の電子メールが消失した。消失した電子メールの復旧を試みたが、2週間ごとに行っている磁気テープへのフルバックアップしかなかったので、最後のフルバックアップ以降 1 週間分の電子メールが回復できなかった。そこで、今後は前日の状態までには復旧できるようにしたい。対応策として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2週間ごとの磁気テープへのフルバックアップに加え、毎日,磁気テープへの差分バックアップを行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "電子メールを複数のディスクに分散して蓄積する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "バックアップ方法は今のままとして、メールサーバのディスクをミラーリングするようにし、信頼性を高める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "毎日、メールサーバのディスクにフルバックアップを行い、2週間ごとに、バックアップしたデータを磁気テープにコピーして保管する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "対応策として、適切なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。メールサーバ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メールサーバのディスクに障害が発生して多数の電子メールが消失した。消失した電子メールの復旧を試みたが、2週間ごとに行っている磁気テープへのフルバックアップしかなかったので、最後のフルバックアップ以降 1 週間分の電子メールが回復できなかった。そこで、今後は前日の状態までには復旧できるようにしたい。対応策として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2週間ごとの磁気テープへのフルバックアップに加え、毎日、磁気テープへの差分バックアップを行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。電子メールを複数のディスクに分散して蓄積する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。バックアップ方法は今のままとして、メールサーバのディスクをミラーリングするようにし、信頼性を高める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。毎日、メールサーバのディスクにフルバックアップを行い、2週間ごとに、バックアップしたデータを磁気テープにコピーして保管する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対応策として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。2週間ごとの磁気テープへのフルバックアップに加え、毎日、磁気テープへの差分バックアップを行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、2週間ごとの磁気テープへのフルバックアップに加え、毎日、磁気テープへの差分バックアップを行うという内容でした。毎日の差分を障害の影響を受けないテープに保管します。最後のフルバックアップと前日までの変更を含む差分を使うと前日の状態へ戻せます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、電子メールを複数のディスクに分散して蓄積するという内容でした。複数のディスクに分散して保存しても、消失したメールを過去の状態から復元するための写しは残りません。日ごとのバックアップが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、バックアップ方法は今のままとして、メールサーバのディスクをミラーリングするようにし、信頼性を高めるという内容でした。ミラーリングは片方のディスクの故障に備えられますが、削除や破損が複製にも反映される場合があります。前日の状態を別に保存する方法ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、毎日、メールサーバのディスクにフルバックアップを行い、2週間ごとに、バックアップしたデータを磁気テープにコピーして保管するという内容でした。メールサーバのディスクに保存したバックアップは、同じ障害で失われるおそれがあります。テープへの保存が2週間ごとでは前日に戻せません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q43.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最後のフルバックアップと前日までの変更を含む差分を使うと前日の状態へ戻せます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "2週間ごとの磁気テープへのフルバックアップに加え、毎日,磁気テープへの差分バックアップを行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールを複数のディスクに分散して蓄積する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "バックアップ方法は今のままとして、メールサーバのディスクをミラーリングするようにし、信頼性を高める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "毎日、メールサーバのディスクにフルバックアップを行い、2週間ごとに、バックアップしたデータを磁気テープにコピーして保管する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.09",
+        "q43.10",
+        "q43.11",
+        "q43.12"
+      ],
+      "kind": "compare",
+      "title": "メールサーバ",
+      "rows": [
+        [
+          "ア",
+          "毎日の差分を障害の影響を受けないテープに保管します"
+        ],
+        [
+          "イ",
+          "複数のディスクに分散して保存しても、消失したメールを過去の状態から復元するための写しは残りません"
+        ],
+        [
+          "ウ",
+          "ミラーリングは片方のディスクの故障に備えられますが、削除や破損が複製にも反映される場合があります"
+        ],
+        [
+          "エ",
+          "メールサーバのディスクに保存したバックアップは、同じ障害で失われるおそれがあります"
+        ]
+      ],
+      "active": {
+        "q43.09": 0,
+        "q43.10": 1,
+        "q43.11": 2,
+        "q43.12": 3
+      }
+    }
+  ]
+}

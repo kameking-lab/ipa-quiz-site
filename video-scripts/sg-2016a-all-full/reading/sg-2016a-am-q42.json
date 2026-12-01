@@ -1,0 +1,257 @@
+{
+  "question_id": "sg-2016a-am-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_sg_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるデータセンタでは、受発注管理システムの運用サービスを提供している。次の“受発注管理システムの運用中の事象”において、インシデントに該当するものはどれか。\n[受発注管理システムの運用中の事象〕\n夜間バッチ処理において、注文トランザクションデータから注文書を出力するプログラムが異常終了した。異常終了を検知した運用担当者から連絡を受けた保守担当者は、緊急出社してサービスを回復し、後日,異常終了の原因となったプログラムの誤りを修正した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "異常終了の検知"
+      },
+      {
+        "label_official": "イ",
+        "text": "プログラムの誤り"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プログラムの異常終了"
+      },
+      {
+        "label_official": "エ",
+        "text": "保守担当者の緊急出社"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "次の“受発注管理システムの運用中の事象”において、インシデントに該当するものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。あるデータセンタで。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるデータセンタでは、受発注管理システムの運用サービスを提供している。次の“受発注管理システムの運用中の事象”において、インシデントに該当するものはどれか。受発注管理システムの運用中の事象。夜間バッチ処理において、注文トランザクションデータから注文書を出力するプログラムが異常終了した。異常終了を検知した運用担当者から連絡を受けた保守担当者は、緊急出社してサービスを回復し、後日、異常終了の原因となったプログラムの誤りを修正した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。異常終了の検知。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。プログラムの誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プログラムの異常終了。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。保守担当者の緊急出社。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の“受発注管理システムの運用中の事象”において、インシデントに該当するものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。プログラムの異常終了です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、プログラムの異常終了という内容でした。注文書を出力する処理が予定外に停止し、提供するサービスが中断しました。この実際に起きた事象がインシデントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q42.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、異常終了の検知という内容でした。担当者が異常終了に気付いたことは、発生した事象を検知する活動です。サービスに影響した事象そのものは、先に起きた異常終了です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q42.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、プログラムの誤りという内容でした。プログラムに含まれている誤りは、異常終了を引き起こした原因です。運用中にサービスを中断させた事象そのものとは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q42.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、保守担当者の緊急出社という内容でした。保守担当者の緊急出社は、既に起きた障害を復旧するための対応です。インシデントは出社より先に発生した処理の異常終了です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q42.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この実際に起きた事象がインシデントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "異常終了の検知",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラムの誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "プログラムの異常終了",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "保守担当者の緊急出社",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.09",
+        "q42.10",
+        "q42.11",
+        "q42.12"
+      ],
+      "kind": "compare",
+      "title": "あるデータセンタで",
+      "rows": [
+        [
+          "ウ",
+          "注文書を出力する処理が予定外に停止し、提供するサービスが中断しました"
+        ],
+        [
+          "ア",
+          "担当者が異常終了に気付いたことは、発生した事象を検知する活動です"
+        ],
+        [
+          "イ",
+          "プログラムに含まれている誤りは、異常終了を引き起こした原因です"
+        ],
+        [
+          "エ",
+          "保守担当者の緊急出社は、既に起きた障害を復旧するための対応です"
+        ]
+      ],
+      "active": {
+        "q42.09": 0,
+        "q42.10": 1,
+        "q42.11": 2,
+        "q42.12": 3
+      }
+    }
+  ]
+}
