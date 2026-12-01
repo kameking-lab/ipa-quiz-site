@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。魚肉の重量と体積が増大する。",
+      "say": "正解は3番。魚肉は加熱で縮むため、重量と体積が増えるとした説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加熱により水分が抜けて魚肉が収縮し、通常は重量と体積が減る。",
+      "say": "3番は、魚肉の重量と体積が増大するとしています。たんぱく質が熱で変化して縮み、水分が外へ出るため、重さや体積は減る方向です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加熱でたんぱく質が変性、収縮すると、水分や溶けた成分が流出する。",
+      "say": "2番は、成分を含む液が魚肉から流出するという説明です。水分とともに、溶けた成分が出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加熱により筋繊維が固まり、ほぐれたり割れたりしやすくなる。",
+      "say": "4番は、魚肉が硬くもろくなるとしています。たんぱく質が熱で固まることで、身の硬さや割れ方が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "加熱で色素や筋肉たんぱく質が変性し、赤身は灰褐色、白身は不透明な白色になります。",
+      "say": "加熱前後では色や硬さだけでなく、流れ出た水分の分だけ重さも変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "judgement_span": "魚肉の色が変化して、赤身魚の肉は灰褐色になり、白身魚の肉は不透明な白色になる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "魚肉の重量と体積が増大する。",
       "error_span": "魚肉の重量と体積が増大する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -221,6 +221,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "魚肉を加熱したときの変化",
+      "rows": [
+        [
+          "加熱",
+          "たんぱく質が変性する"
+        ],
+        [
+          "収縮",
+          "水分などが流出する"
+        ],
+        [
+          "結果",
+          "重さと体積が減る"
+        ]
+      ],
+      "caption": "水分が出ると重さと体積は減る方向"
     }
   ]
 }

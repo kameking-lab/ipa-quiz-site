@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。労働安全衛生法に基づき、事業者は有害な業務に従事する者に対して一般健康診断を実施することになっている。",
+      "say": "正解は3番。有害業務に対応する健診を一般健康診断とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "法令で定める有害業務には、その業務の危険に応じた特殊健康診断が必要になります。",
+      "say": "3番は、有害な仕事をする人に一般健康診断を行うとしています。有害業務の内容に応じた項目を調べるのは特殊健康診断です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。作業環境管理、作業管理、健康管理を労働衛生の三管理という。",
+      "say": "1番は、作業環境管理、作業管理、健康管理です。設備や環境、作業のやり方、働く人の健康の3つから職場の衛生を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。トータル、ヘルスプロモーション、プランは、働く人の身体と心の健康保持、増進を進める取り組みです。",
+      "say": "4番は、職場で心と体の健康づくりを進める取り組みです。厚生労働省が進めている職場の健康保持増進の考え方です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "仕事に特有の環境や作業によって生じる疾患は、職業性疾病にあたる。",
+      "say": "健康診断は、一般的な健康状態を調べるものと、特定の有害業務に応じて行うものを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,14 +177,14 @@
       "judgement_span": "職業に特有な環境条件、作業方法によって引き起こされる疾患を職業病という。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "労働安全衛生法に基づき、事業者は有害な業務に従事する者に対して一般健康診断を実施することになっている。",
       "error_span": "労働安全衛生法に基づき、事業者は有害な業務に従事する者に対して一般健康診断を実施することになっている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -237,6 +237,24 @@
     {
       "claim": "法令で定める有害業務には、その業務の危険に応じた特殊健康診断が必要になります。",
       "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "職場の健診の目的",
+      "rows": [
+        [
+          "一般健康診断",
+          "働く人の一般的な健康状態を確認"
+        ],
+        [
+          "特殊健康診断",
+          "特定の有害業務に応じて確認"
+        ]
+      ],
+      "caption": "検査項目が業務に特有かを考える"
     }
   ]
 }

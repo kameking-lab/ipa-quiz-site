@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述ア、記述イです。",
+      "say": "正解は1番。消化後の吸収と、複合たんぱく質を説明したアとイが正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アミノ酸に加え短いペプチドも吸収される。",
+      "say": "1番は、アミノ酸や小さなペプチドとして吸収される点と、糖などが結合した複合たんぱく質の定義を選んでいます。どちらも正しい説明です。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。短いペプチドも吸収されるが、たんぱく質1グラムのエネルギーは一般に9キロカロリーではなく約4キロカロリーです。",
+      "say": "2番は、吸収に関するアと、1グラムが9キロカロリーというウです。たんぱく質は1グラム約4キロカロリーで、9は脂質の目安です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。複合たんぱく質の説明は合うが、9キロカロリー毎グラムは脂質のエネルギー換算値です。",
+      "say": "3番は、複合たんぱく質のイと、1グラムが9キロカロリーというウです。複合たんぱく質の定義は合っていますが、エネルギー量は脂質と取り違えています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。複合たんぱく質の説明は合うが、アミノ酸代謝に関わる代表的な補酵素の由来はビタミンビー6です。",
+      "say": "4番は、イと、ビタミンビーワンを挙げたエです。アミノ酸の代謝に主に関わるのはビタミンビーシックスです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "複合たんぱく質には糖たんぱく質などがあります。",
+      "say": "たんぱく質は消化で小さくなって吸収され、エネルギーに換算すると1グラム約4キロカロリーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "ア、イ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -286,6 +286,32 @@
       "literal": "kcal/g",
       "meaning": "単位",
       "reading": "キロカロリー毎グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "たんぱく質の吸収と代謝",
+      "rows": [
+        [
+          "吸収",
+          "アミノ酸や小さなペプチド"
+        ],
+        [
+          "たんぱく質",
+          "約4 kcal/g"
+        ],
+        [
+          "脂質",
+          "約9 kcal/g"
+        ],
+        [
+          "アミノ酸の代謝",
+          "ビタミンB₆"
+        ]
+      ],
+      "caption": "脂質のエネルギー量と区別する"
     }
   ]
 }

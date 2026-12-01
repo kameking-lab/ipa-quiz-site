@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。高血圧症の主な要因となる生活習慣は、ナトリウム、塩分、やアルコールの過剰摂取、運動不足などである。",
+      "say": "正解は4番。塩分やアルコールの取り過ぎと運動不足は、高血圧の要因です。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "塩分やアルコールの過剰摂取、運動不足などは高血圧のリスクを高める。",
+      "say": "4番は、高血圧につながる生活習慣を挙げています。塩分を取り過ぎると体が水分を保ちやすくなり、血圧が上がる要因になります。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。近年の胃がん死亡数を男女とも増加傾向とするのは適切でない。",
+      "say": "1番は、男女とも胃がんによる死亡数が増えているとしています。設問が前提とする傾向として、男女とも増加とはいえません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。糖尿病の診断は血糖値に加え、エイチビーエー1シーや再検査の結果などを考慮する。",
+      "say": "2番は、糖尿病を血糖値だけで判定するとしています。一定期間の血糖の状態を示すヘモグロビンエーワンシーなども使って判断します。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "日本の腹囲の目安は男性85センチメートル以上、女性90センチメートル以上で、男女の数値が逆です。",
+      "say": "3番の腹囲は男女が逆です。設問で使う基準は男性85センチ以上、女性90センチ以上です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -187,14 +187,14 @@
       "judgement_span": "内臓脂肪型肥満とは、腹囲が男性で 90cm 以上、女性で 85cm 以上の者をいう。",
       "error_span": "内臓脂肪型肥満とは、腹囲が男性で 90cm 以上、女性で 85cm 以上の者をいう。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "高血圧症の主な要因となる生活習慣は、ナトリウム（塩分）やアルコールの過剰摂取、運動不足などである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -248,6 +248,28 @@
       "literal": "c",
       "meaning": "英字の略語またはラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "生活習慣病で混同しやすい数値と指標",
+      "rows": [
+        [
+          "腹囲",
+          "男性85 cm以上、女性90 cm以上"
+        ],
+        [
+          "糖尿病",
+          "血糖値やHbA1cなどで判断"
+        ],
+        [
+          "高血圧の要因",
+          "塩分・飲酒の過剰、運動不足"
+        ]
+      ],
+      "caption": "腹囲の基準は男女を取り違えない"
     }
   ]
 }

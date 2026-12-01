@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは、放射。空欄ビーは、対流。空欄シーは、伝導です。",
+      "say": "正解は1番。壁面は放射、空気は対流、天板は伝導です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "庫壁からの放射、空気の対流、接触した天板からの伝導が食品に熱を伝える。",
+      "say": "1番は、放射、対流、伝導の順です。壁の熱は離れた食品にも届き、熱い空気は食品のまわりを動き、天板の熱は接しているところから伝わります。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。天板からの伝導は合うが、庫壁からは放射、空気からは対流で熱が伝わる。",
+      "say": "3番は、壁面を対流、空気を放射としています。空気そのものが動いて熱を運ぶのが対流です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。庫壁からの放射は合うが、空気は対流、天板の接触部分は伝導で熱を伝える。",
+      "say": "4番は、空気を伝導、天板を対流としています。動く空気は対流、直接触れる天板は伝導です。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空気は対流で熱を伝えるが、庫壁と天板の伝熱の種類が逆です。",
+      "say": "離れた面から熱が届くか、空気が動くか、固体が接触するかで選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "放射 － 対流 － 伝導",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -180,7 +180,7 @@
       "judgement_span": "伝導 － 対流 － 放射",
       "error_span": "伝導 － 対流 － 放射",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -254,6 +254,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "オーブン内の熱の伝わり方",
+      "rows": [
+        [
+          "壁面",
+          "放射"
+        ],
+        [
+          "熱い空気",
+          "対流"
+        ],
+        [
+          "天板",
+          "伝導"
+        ]
+      ],
+      "caption": "熱を運ぶ相手の動きや接触を見る"
     }
   ]
 }

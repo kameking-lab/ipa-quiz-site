@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ネズミ、デング熱です。",
+      "say": "正解は1番。ネズミとデング熱の組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "デングウイルスは、主にヒトスジシマカなどの蚊を介して感染する。",
+      "say": "1番は、ネズミがデング熱を媒介するとしています。デング熱のウイルスは、主に感染した蚊に刺されることで人にうつります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ゴキブリは汚染箇所から消化器系感染症の病原体を食品などに運ぶことがあります。",
+      "say": "2番は、ゴキブリと消化器系感染症です。ごみや排水まわりから移動し、体に付いた病原体を食品などに運ぶことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。感染したネズミなどの血を吸ったノミが、ペスト菌を媒介することがあります。",
+      "say": "3番は、ノミとペストです。病原体を持つネズミなどについたノミを通じて、人に感染することがあります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。マラリア原虫は、ハマダラカの雌を介してヒトに伝わる。",
+      "say": "4番は、蚊とマラリアです。マラリアの原虫を持つハマダラカが人を刺すことで感染します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "疾病の媒介動物は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "デング熱とマラリアはどちらも蚊が媒介します。原因はそれぞれウイルスと原虫です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "ネズミ － デング熱",
       "error_span": "ネズミ － デング熱",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "蚊 － マラリア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "媒介する生き物と病気",
+      "rows": [
+        [
+          "デング熱",
+          "蚊、ウイルス"
+        ],
+        [
+          "マラリア",
+          "蚊、原虫"
+        ],
+        [
+          "ペスト",
+          "ノミ、細菌"
+        ]
+      ],
+      "caption": "同じ蚊でも運ぶ病原体は異なる"
     }
   ]
 }

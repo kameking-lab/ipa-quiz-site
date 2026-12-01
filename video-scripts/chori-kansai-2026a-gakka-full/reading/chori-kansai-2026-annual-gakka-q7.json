@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述ウ、記述エです。",
+      "say": "正解は4番。カンジダ症と真菌、マラリアと原虫が正しい対応です。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "カンジダ症は真菌による感染症で、マラリアは原虫による感染症です。",
+      "say": "4番は、カンジダ症とマラリアの組合せです。カンジダは真菌の仲間で、マラリア原虫は単細胞の原虫です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。コレラはコレラ菌、アメーバ赤痢は赤痢アメーバという原虫が原因で、両方とも分類が違う。",
+      "say": "1番は、コレラとアメーバ赤痢を選んでいます。コレラの病原体はコレラ菌という細菌で、アメーバ赤痢は赤痢アメーバという原虫です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。マラリアの病原体は原虫だが、アメーバ赤痢も細菌ではなく原虫による。",
+      "say": "3番は、アメーバ赤痢とマラリアを選んでいます。マラリアの原虫は合っていますが、アメーバ赤痢も原虫によって起こります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "カンジダは真菌だが、コレラを起こすのはウイルスではなく細菌です。",
+      "say": "病気の名前と、細菌、真菌、原虫という病原体の種類を結びつけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "judgement_span": "ア、ウ",
       "error_span": "ア、ウ",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "ウ、エ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -253,6 +253,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "感染症と病原体の種類",
+      "rows": [
+        [
+          "コレラ",
+          "細菌"
+        ],
+        [
+          "アメーバ赤痢",
+          "原虫"
+        ],
+        [
+          "カンジダ症",
+          "真菌"
+        ],
+        [
+          "マラリア",
+          "原虫"
+        ]
+      ],
+      "caption": "それぞれの病原体を分類する"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イタイイタイ病は、工場排水に含まれるメチル、有機、水銀が原因である。",
+      "say": "正解は4番。誤りは、イタイイタイ病をメチル水銀と結びつけた説明です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イタイイタイ病の原因はカドミウムで、メチル水銀は水俣病の原因です。",
+      "say": "4番は、原因をメチル水銀としています。イタイイタイ病はカドミウムによる公害病です。メチル水銀は水俣病の原因です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。一酸化炭素については、環境基本法に基づく大気の環境基準が設けられている。",
+      "say": "1番は、一酸化炭素などの環境基準です。人の健康を守るうえで維持することが望ましい大気の状態を、数値で示します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。光化学オキシダントには刺激性があり、目の痛みやのどの痛みを起こすことがあります。",
+      "say": "2番は、光化学スモッグによる目や喉の刺激です。大気中の物質が日光の影響で反応して生じ、目や喉に症状が出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ダイオキシン類は分解されにくく、脂溶性で食物などを通じて体に取り込まれる。",
+      "say": "3番は、ダイオキシン類が分解されにくく体に蓄積するという説明です。食べ物などから取り込まれ、体内に残りやすい性質があります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公害と健康被害は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "公害病は、イタイイタイ病とカドミウム、水俣病とメチル水銀を対応させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "イタイイタイ病は、工場排水に含まれるメチル（有機）水銀が原因である。",
       "error_span": "イタイイタイ病は、工場排水に含まれるメチル（有機）水銀が原因である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -242,6 +242,24 @@
     {
       "claim": "イタイイタイ病の原因はカドミウムで、メチル水銀は水俣病の原因です。",
       "source": "https://laws.e-gov.go.jp/law/405AC0000000091"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "公害病と原因物質",
+      "rows": [
+        [
+          "イタイイタイ病",
+          "カドミウム"
+        ],
+        [
+          "水俣病",
+          "メチル水銀"
+        ]
+      ],
+      "caption": "どちらも工場排水が関係した公害病"
     }
   ]
 }

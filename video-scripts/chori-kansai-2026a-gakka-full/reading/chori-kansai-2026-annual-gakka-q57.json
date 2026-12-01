@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。冬至、栗ごはんです。",
+      "say": "正解は2番。冬至と栗ごはんの組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "冬至の代表的な行事食はかぼちゃで、栗ごはんは秋の食材を使う料理です。",
+      "say": "2番は、冬至の行事食を栗ごはんとしています。冬至にはかぼちゃを食べる風習が知られています。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1月7日の人日には七草がゆを食べる習慣があります。",
+      "say": "1番は、人日と七草がゆです。1月7日に七草を入れたかゆを食べる風習があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鏡開きでは鏡餅を割り、汁粉などに入れて食べる。",
+      "say": "3番は、鏡開きと汁粉です。お供えした鏡餅を分け、汁粉などに入れて食べます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。春の彼岸にはぼた餅を供えたり食べたりする。",
+      "say": "4番は、春分とぼた餅です。春の彼岸の行事食で、春に咲くぼたんの名と結びつきます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "行事と行事食は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "1月の七草と鏡開き、春の彼岸、冬至で、食べるものを季節と結びつけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "人日 － 七草がゆ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "冬至 － 栗ごはん",
       "error_span": "冬至 － 栗ごはん",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "鏡開き － 汁粉",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "春分 － ぼた餅",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "行事と食べ物",
+      "rows": [
+        [
+          "人日",
+          "七草がゆ"
+        ],
+        [
+          "鏡開き",
+          "汁粉など"
+        ],
+        [
+          "春分のころ",
+          "ぼた餅"
+        ],
+        [
+          "冬至",
+          "かぼちゃ"
+        ]
+      ],
+      "caption": "行事がある時期と一緒に覚える"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述エです。",
+      "say": "正解は2番。白双糖は大きな無色の結晶、三温糖は細かい黄褐色の結晶です。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "白双糖は大きな無色結晶、三温糖は細かい黄褐色の結晶です。",
+      "say": "2番は、白双糖と三温糖の特徴を正しく選んでいます。白双糖は粒が大きく、三温糖は黄褐色です。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。白双糖の粗い無色結晶は合うが、グラニュー糖は上白糖よりさらさらしている。",
+      "say": "1番は、白双糖と、しっとりしたグラニュー糖を選んでいます。グラニュー糖はさらさらした結晶で、しっとりした食感は上白糖の手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。グラニュー糖はしっとりした細粒ではなく、上白糖もグラニュー糖を加工して製造するという説明は適切でない。",
+      "say": "3番は、しっとりしたグラニュー糖と、グラニュー糖を加工して上白糖を作るという説明です。どちらも製品の特徴や製造を正しく表していません。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "三温糖の特徴は合うが、上白糖は糖液から結晶化させる砂糖です。",
+      "say": "色だけでなく、結晶の大きさと、さらさらしているかも確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "verdict": "correct",
       "judgement_span": "ア、エ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -191,7 +191,7 @@
       "judgement_span": "ウ、エ",
       "error_span": "ウ、エ",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -279,6 +279,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "砂糖の粒と色",
+      "rows": [
+        [
+          "白双糖",
+          "1.0〜3.0 mm、無色"
+        ],
+        [
+          "三温糖",
+          "0.1〜0.2 mm、黄褐色"
+        ],
+        [
+          "グラニュー糖",
+          "さらさら"
+        ],
+        [
+          "上白糖",
+          "しっとり"
+        ]
+      ],
+      "caption": "白双糖は結晶が大きい"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。フグ、テトロドトキシンです。",
+      "say": "正解は3番。フグとテトロドトキシンが正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ふぐ毒の代表がテトロドトキシンで、神経の働きを妨げる。",
+      "say": "3番は、フグの毒成分をテトロドトキシンとしています。神経の働きに影響するため、ふつうの調理で安全にできるとは考えません。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ムラサキイガイなどの二枚貝には麻痺性貝毒などが蓄積し得る。ムスカリンは一部の毒きのこの成分です。",
+      "say": "2番は、ムラサキイガイとムスカリンです。イガイ類で問題となるのは貝毒で、ムスカリンは一部の毒キノコに含まれる成分です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。青梅の種子などには青酸配糖体が含まれ、ソラニンは主にジャガイモで問題になります。",
+      "say": "4番は、青梅とソラニンです。青梅にはアミグダリンなどが含まれ、ソラニンはジャガイモの芽などと結びつきます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ジャガイモの芽や緑化した部分では、ソラニンやチャコニンなどのグリコアルカロイドが問題になります。",
+      "say": "天然毒は食品ごとに異なります。ジャガイモと青梅の成分は選択肢で入れ替わっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "judgement_span": "ジャガイモ － アミグダリン",
       "error_span": "ジャガイモ － アミグダリン",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "フグ － テトロドトキシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -221,6 +221,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品と天然毒の組合せ",
+      "rows": [
+        [
+          "フグ",
+          "テトロドトキシン"
+        ],
+        [
+          "ジャガイモの芽など",
+          "ソラニンなど"
+        ],
+        [
+          "青梅",
+          "アミグダリンなど"
+        ],
+        [
+          "一部の毒キノコ",
+          "ムスカリン"
+        ]
+      ],
+      "caption": "食品ごとの成分を照合する"
     }
   ]
 }

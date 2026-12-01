@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。えん麦は、押し麦の主な原料である。",
+      "say": "正解は4番。押し麦の主な原料は大麦です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "押し麦は一般に大麦を押しつぶしたもので、えん麦はオートミールの原料になります。",
+      "say": "4番は、押し麦の原料をえん麦としています。押し麦は大麦を平たく加工したものです。えん麦はオートミールなどに使われます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。大麦を発芽させた麦芽はビールの主要原料です。",
+      "say": "1番は、ビールの主な原料に大麦を挙げています。大麦を発芽させて作る麦芽は、ビールの原料になります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。清酒は米と米こうじ、水などを原料として醸造する。",
+      "say": "2番は、清酒の主な原料として米を挙げています。米のでん粉が糖に変わり、その糖が発酵してアルコールができます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "パン生地に用いる小麦粉は小麦を製粉したものです。",
+      "say": "パンの主原料は小麦です。押し麦とオートミールは、どちらも平たい粒があっても原料が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "大麦は、ビールの主な原料である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "米は、清酒の主な原料である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -185,14 +185,14 @@
       "judgement_span": "小麦は、パンの主な原料である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "えん麦は、押し麦の主な原料である。",
       "error_span": "えん麦は、押し麦の主な原料である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -216,6 +216,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "穀類と加工品",
+      "rows": [
+        [
+          "大麦",
+          "押し麦、ビール"
+        ],
+        [
+          "えん麦",
+          "オートミール"
+        ],
+        [
+          "米",
+          "清酒"
+        ],
+        [
+          "小麦",
+          "パン"
+        ]
+      ],
+      "caption": "似た形の加工品でも原料を確かめる"
     }
   ]
 }

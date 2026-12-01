@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アルファリノレン酸、エヌマイナス6系脂肪酸です。",
+      "say": "正解は3番。アルファリノレン酸はエヌスリー系です。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アルファ、リノレン酸はエヌマイナス3系脂肪酸です。",
+      "say": "3番は、アルファリノレン酸をエヌシックス系としています。分子の端から数えて最初の二重結合が3つ目の炭素から始まるため、エヌスリー系です。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。リノール酸はメチル末端から数えて6番目に最初の二重結合を持つエヌマイナス6系脂肪酸です。",
+      "say": "1番は、リノール酸をエヌシックス系としています。名前が似ていますが、最初の二重結合の位置はリノール酸が6つ目です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。レシチンはホスファチジルコリンなどのリン脂質を指し、乳化性を持つ。",
+      "say": "2番は、レシチンをリン脂質としています。リンを含む部分を持ち、水となじむ部分と油になじむ部分があります。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イーピーエーは、魚油などに含まれるエヌマイナス3系の多価不飽和脂肪酸です。",
+      "say": "4番は、イーピーエーをエヌスリー系としています。魚の脂などに含まれるエヌスリー系脂肪酸です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名称の似たリノール酸はエヌマイナス6系に属する。",
+      "say": "リノール酸の6と、アルファリノレン酸の3を取り違えないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "α-リノレン酸 － n-6 系脂肪酸",
       "error_span": "α-リノレン酸 － n-6 系脂肪酸",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -273,6 +273,24 @@
       "literal": "-",
       "meaning": "項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "似た名前の脂肪酸",
+      "rows": [
+        [
+          "リノール酸",
+          "n-6系"
+        ],
+        [
+          "α-リノレン酸、EPA",
+          "n-3系"
+        ]
+      ],
+      "caption": "nの後ろの数字は分子の端から数えた位置"
     }
   ]
 }

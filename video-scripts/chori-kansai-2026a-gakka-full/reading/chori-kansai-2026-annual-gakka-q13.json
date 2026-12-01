@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。製造工程で乳酸菌を使用する。",
+      "say": "正解は3番。ヨーグルトの製造に使うのは乳酸菌です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ヨーグルトは乳酸菌が乳を発酵させた発酵乳です。",
+      "say": "3番は、乳酸菌を使うとしています。乳酸菌が乳糖を利用して乳酸を作ると、酸で乳のたんぱく質が固まり、酸味ととろみが生まれます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。レンネットは主にチーズ製造で乳を凝固させるために使う。",
+      "say": "2番は、レンネットです。レンネットは乳を固める酵素の製剤で、主にチーズ造りに使います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ヨーグルトは乳を発酵させた乳製品にあたる。",
+      "say": "4番は、油脂類としています。ヨーグルトは乳を発酵させたもので、乳類に分類します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "脱脂した乳を乾燥させるのは脱脂粉乳の製法です。",
+      "say": "乳脂肪を分けた残りを乾燥させる説明は脱脂粉乳です。ヨーグルトの手がかりは乳酸菌による発酵です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "牛乳から乳脂肪を分離した残りを乾燥させたものである。",
       "error_span": "牛乳から乳脂肪を分離した残りを乾燥させたものである。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "製造工程でレンネットを使用する。",
       "error_span": "製造工程でレンネットを使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "製造工程で乳酸菌を使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "油脂類に分類される。",
       "error_span": "油脂類に分類される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

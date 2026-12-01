@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。7原則、12手順です。",
+      "say": "正解は2番。ハサップの組合せは7原則、12手順です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "製品の説明や工程図の作成などの準備5手順と、危害要因分析などの7原則を合わせて12手順になります。",
+      "say": "2番は、7原則と12手順です。作業の準備にあたる5つの手順に、7原則を実施する手順を加えて、全部で12手順になります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。7原則は合うが、導入時の準備を含めて12手順で構成する。",
+      "say": "1番は、7原則と10手順です。原則数は合いますが、手順は12です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。原則は8ではなく7で、準備を含む手順は11ではなく12です。",
+      "say": "3番は、8原則と11手順です。危害を調べるところから記録まで、原則は7つです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ハサップは7原則を基礎とし、準備工程を加えた12手順で整理されています。",
+      "say": "4番は、10原則と10手順です。原則数と、準備も含む手順の総数がどちらも合いません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製造工程の把握などの準備を終えてから、危害要因の分析に進みます。",
+      "say": "12手順のすべてが原則というわけではありません。前半の準備と後半の7原則に分かれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "7 原則 － 10 手順",
       "error_span": "7 原則 － 10 手順",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "7 原則 － 12 手順",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -247,6 +247,24 @@
     {
       "claim": "製品の説明や工程図の作成などの準備5手順と、危害要因分析などの7原則を合わせて12手順になります。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000161539.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "HACCPの7原則と12手順",
+      "rows": [
+        [
+          "手順1〜5",
+          "準備"
+        ],
+        [
+          "手順6〜12",
+          "7原則を実施"
+        ]
+      ],
+      "caption": "準備5手順と7原則を合わせる"
     }
   ]
 }

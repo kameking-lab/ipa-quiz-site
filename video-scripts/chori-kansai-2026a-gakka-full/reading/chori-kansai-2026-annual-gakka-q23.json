@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。グルカゴンです。",
+      "say": "正解は1番。血糖値を上げるホルモンはグルカゴンです。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "グルカゴンは肝臓でのグリコーゲン分解や糖新生を促し、血糖値を上げる。",
+      "say": "1番は、グルカゴンです。血糖値が下がったときに、肝臓に蓄えられた糖を血液中に出す方向に働きます。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。インスリンは細胞への糖の取り込みなどを促して血糖値を下げる。",
+      "say": "3番は、インスリンです。血液中の糖が細胞に取り込まれるのを助けるため、血糖値は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アルドステロンは腎臓でナトリウムの再吸収などを調節する。",
+      "say": "4番は、アルドステロンです。腎臓でナトリウムなどの出入りを調節し、主に体液量に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ガストリンは主に胃酸分泌を促す消化管ホルモンです。",
+      "say": "ガストリンは胃酸の分泌に関わります。血糖の調節では、グルカゴンとインスリンの働く向きが対になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "verdict": "correct",
       "judgement_span": "グルカゴン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -173,7 +173,7 @@
       "judgement_span": "ガストリン",
       "error_span": "ガストリン",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルドステロン",
       "error_span": "アルドステロン",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -212,6 +212,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "血糖値を調節するホルモン",
+      "rows": [
+        [
+          "グルカゴン",
+          "血糖値を上げる"
+        ],
+        [
+          "インスリン",
+          "血糖値を下げる"
+        ]
+      ],
+      "caption": "血液中のブドウ糖が増えるか減るかを考える"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述イ、記述エです。",
+      "say": "正解は3番。料理の着色に使う組合せはサフランとパプリカです。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "サフランは黄色、パプリカは赤色を付ける用途に用いられる。",
+      "say": "3番は、サフランとパプリカです。サフランは料理を黄に、パプリカは赤から橙色に色づける用途があります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。セージとコリアンダーはいずれも主に香り付けに用いる。",
+      "say": "2番は、セージとコリアンダーです。どちらも、主に料理に香りを加える目的で使われます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。パプリカは着色に用いるが、コリアンダーは主に香り付けに使う。",
+      "say": "4番は、コリアンダーとパプリカです。パプリカは着色に使えますが、コリアンダーは香りが手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "サフランは色付けに用いるが、セージの主な用途は芳香付けです。",
+      "say": "着色で使う香辛料は、料理に加わる色を具体的に思い浮かべると判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,14 +166,14 @@
       "judgement_span": "ア、イ",
       "error_span": "ア、イ",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
       "error_span": "ア、ウ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "イ、エ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -238,6 +238,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "香辛料の着色と香り",
+      "rows": [
+        [
+          "サフラン",
+          "黄色"
+        ],
+        [
+          "パプリカ",
+          "赤〜橙色"
+        ],
+        [
+          "セージ、コリアンダー",
+          "主に香り"
+        ]
+      ],
+      "caption": "見た目より料理に与える効果を考える"
     }
   ]
 }

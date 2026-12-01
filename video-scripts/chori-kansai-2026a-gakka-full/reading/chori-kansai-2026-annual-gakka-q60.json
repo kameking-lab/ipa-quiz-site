@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。家庭内の台所で調理された食事を家の食卓で食べるです。",
+      "say": "正解は2番。家庭で調理した食事を家で食べるのが内食です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "家庭で調理した食事を家庭で食べることが内食です。",
+      "say": "2番は、家庭の台所で作ったものを家庭で食べる説明です。調理した場所も、食べる場所も家庭です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。飲食店など家庭外の店舗で食べる食事は外食です。",
+      "say": "3番は、レストランや食堂で食べる説明です。店で作られた料理を店で食べるので外食です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。調理済みの弁当を購入し、店舗以外で食べる形態は中食にあたる。",
+      "say": "4番は、工場の弁当を家や職場で食べる説明です。調理済みの食品を持ち帰って食べる形なので中食です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "買った総菜などを家に持ち帰って食べる形態は中食にあたる。",
+      "say": "持ち帰りそうざいも中食です。家で食べる場合は、家で作ったか、外で作られたものを買ったかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "市販の持ち帰りそうざいなどの調理済み食品を持ち帰り、家などで食べる。",
       "error_span": "市販の持ち帰りそうざいなどの調理済み食品を持ち帰り、家などで食べる。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "家庭内の台所で調理された食事を家の食卓で食べる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "レストラン、食堂などで食事をする。",
       "error_span": "レストラン、食堂などで食事をする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "内食・中食・外食の違い",
+      "rows": [
+        [
+          "内食",
+          "家庭で作って家で食べる"
+        ],
+        [
+          "中食",
+          "外で作られた料理を持ち帰って食べる"
+        ],
+        [
+          "外食",
+          "飲食店などで食べる"
+        ]
+      ],
+      "caption": "調理する場所と食べる場所の両方を確認する"
     }
   ]
 }

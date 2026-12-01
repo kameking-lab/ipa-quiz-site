@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。潜伏期間は、通常3から7日である。",
+      "say": "正解は4番。ノロウイルスの潜伏期間を通常3日から7日とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "潜伏期間は通常24から48時間程度で、3から7日より短い。",
+      "say": "4番は、通常3日から7日としています。ノロウイルスの食中毒では、一般に感染から24時間から48時間で症状が出ます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。吐き気、嘔吐、下痢、腹痛が主な症状で、発熱する場合もある。",
+      "say": "1番は、吐き気、嘔吐、腹痛、下痢、発熱です。消化器の症状が中心で、発熱を伴う場合もあります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ノロウイルスはヒトの腸管で増殖し、便などとともに排出される。",
+      "say": "2番は、人の小腸で増殖するとしています。ノロウイルスは人の細胞の中で増え、食品の中で菌のように増殖するわけではありません。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。器具類では洗浄後の適切な次亜塩素酸ナトリウム処理が、一般的なアルコール消毒より有効です。",
+      "say": "3番は、器具の洗浄後の消毒に次亜塩素酸ナトリウムを挙げています。ノロウイルスを対象とする器具の消毒では、設問の比較では次亜塩素酸ナトリウムが適しています。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "潜伏期間は感染から症状が出るまでの時間です。",
+      "say": "潜伏期間は感染から症状までの時間です。症状が続く期間とは分けて覚えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "潜伏期間は、通常 3～7 日である。",
       "error_span": "潜伏期間は、通常 3～7 日である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -244,6 +244,28 @@
     {
       "claim": "潜伏期間は通常24～48時間程度で、3～7日より短い。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ノロウイルス食中毒の特徴",
+      "rows": [
+        [
+          "潜伏期間",
+          "通常24〜48時間"
+        ],
+        [
+          "主な症状",
+          "嘔吐、下痢、腹痛など"
+        ],
+        [
+          "予防",
+          "手洗い、適切な加熱と器具の衛生管理"
+        ]
+      ],
+      "caption": "潜伏期間は感染から発症まで"
     }
   ]
 }

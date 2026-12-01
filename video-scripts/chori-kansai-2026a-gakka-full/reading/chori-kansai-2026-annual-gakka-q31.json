@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。埃がたまらないように、調理場や製造室の窓は開放する。",
+      "say": "正解は3番。異物を防ぐために窓を開け放す、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "窓を開放したままでは外のほこりや虫が入るため、防虫網などで侵入を防ぐ必要があります。",
+      "say": "3番は、ほこりを減らすために窓を開けるとしています。何も対策せずに開放すると、外からほこりや虫が入ります。換気と異物の侵入防止は両方必要です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。土砂や破損したガラス、金属片は、鉱物性の異物に分類される。",
+      "say": "2番は、土砂、ガラス、金属片を鉱物性異物としています。ふるいや器具を点検すると、傷みから生じる金属片などを防げます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。帽子などで髪を覆うと、毛髪の落下と食品への混入を抑えられる。",
+      "say": "4番は、帽子で頭を覆う対策です。髪が抜けても、食品や作業台へ落ちにくくします。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "定期的な清掃や消毒は、汚れや異物の混入を防ぐ衛生管理の一環です。",
+      "say": "清掃や消毒に加え、屋外から入る異物と作業中に生じる異物の両方を防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "judgement_span": "調理場や製造室では、よく清掃し、定期消毒をする。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "埃 がたまらないように、調理場や製造室の窓は開放する。",
       "error_span": "埃 がたまらないように、調理場や製造室の窓は開放する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "異物の入り方と防止策",
+      "rows": [
+        [
+          "外からの虫やほこり",
+          "開口部の侵入防止"
+        ],
+        [
+          "器具からの金属片",
+          "作業前後の器具点検"
+        ],
+        [
+          "頭髪",
+          "帽子などで覆う"
+        ]
+      ],
+      "caption": "入ってくる経路を断つ"
     }
   ]
 }

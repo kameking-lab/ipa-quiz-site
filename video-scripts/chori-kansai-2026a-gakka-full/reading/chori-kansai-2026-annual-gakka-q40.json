@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イノシン酸です。",
+      "say": "正解は2番。うま味を感じさせる成分はイノシン酸です。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イノシン酸は肉やかつお節などに含まれる核酸系のうま味成分です。",
+      "say": "2番は、イノシン酸です。かつお節や肉に含まれ、だしなどのうま味になります。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。グリチルリチンは甘草に含まれる甘味成分です。",
+      "say": "1番は、グリチルリチンです。甘草に含まれ、甘味を示します。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シニグリンは、酵素で分解されるとからしなどの辛味のもとになります。",
+      "say": "4番は、シニグリンです。からしなどでは、シニグリンが分解されると辛味を持つ成分が生じます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "テオブロミンはカカオなどに含まれる苦味成分です。",
+      "say": "イノシン酸はうま味です。3番のテオブロミンはカカオなどに含まれる苦味成分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリチルリチン",
       "error_span": "グリチルリチン",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "イノシン酸",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -181,7 +181,7 @@
       "judgement_span": "テオブロミン",
       "error_span": "テオブロミン",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -212,6 +212,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "成分と味の対応",
+      "rows": [
+        [
+          "イノシン酸",
+          "うま味、かつお節など"
+        ],
+        [
+          "グリチルリチン",
+          "甘味、甘草"
+        ],
+        [
+          "テオブロミン",
+          "苦味、カカオなど"
+        ],
+        [
+          "シニグリンの分解物",
+          "辛味、からしなど"
+        ]
+      ],
+      "caption": "食品の例を手がかりにする"
     }
   ]
 }

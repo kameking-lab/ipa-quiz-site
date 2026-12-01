@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。サルモネラ菌は、熱に弱いため、食品などを十分加熱すれば安全である。",
+      "say": "正解は3番。サルモネラは熱に弱いため、十分な加熱が予防になります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "十分に加熱するとサルモネラは死滅する。",
+      "say": "3番は、食品の十分な加熱を挙げています。表面だけでなく、食品の中心まで必要な温度に達することが大切です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。典型的な症状は下痢や腹痛、発熱で、複視などの神経麻痺はボツリヌス症で見られる。",
+      "say": "1番は、複視や呼吸困難などの神経麻痺を主な症状としています。これはボツリヌス食中毒の特徴です。サルモネラでは下痢や腹痛、発熱などが中心です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。サルモネラは芽胞を形成しない細菌です。",
+      "say": "2番は、サルモネラが芽胞を作るとしています。サルモネラには、熱などに耐える芽胞を作る性質はありません。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ベロ毒素による溶血性尿毒症症候群は、腸管出血性大腸菌感染症で起こり得る。",
+      "say": "4番は、ベロ毒素と溶血性尿毒症症候群を挙げています。この組合せは腸管出血性大腸菌を指します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱後の食品への二次汚染にも注意が必要です。",
+      "say": "原因菌と症状を対応させると、サルモネラと他の食中毒を区別できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "サルモネラ菌は、有芽胞菌のため消毒用エタノールでは、十分な予防にならない。",
       "error_span": "サルモネラ菌は、有芽胞菌のため消毒用エタノールでは、十分な予防にならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "サルモネラ菌は、熱に弱いため、食品などを十分加熱すれば安全である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食中毒で見分ける手がかり",
+      "rows": [
+        [
+          "サルモネラ",
+          "下痢、腹痛、発熱"
+        ],
+        [
+          "ボツリヌス",
+          "神経麻痺"
+        ],
+        [
+          "腸管出血性大腸菌",
+          "ベロ毒素、溶血性尿毒症症候群"
+        ]
+      ],
+      "caption": "原因によって主な症状や特徴が違う"
     }
   ]
 }

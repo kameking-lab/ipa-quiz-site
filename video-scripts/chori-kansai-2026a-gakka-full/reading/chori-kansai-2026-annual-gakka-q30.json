@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。食品の安全性を確保するために、特に重要な工程を管理する衛生管理手法である。",
+      "say": "正解は4番。食品の安全に重要な工程を管理する衛生管理手法です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "危害要因を分析し、安全確保に特に重要な工程を継続的に管理する手法です。",
+      "say": "4番は、特に重要な工程を管理するとしています。たとえば加熱が重要なら、必要な温度に達したかを作業中に確かめて記録します。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ハサップは米国の宇宙食の安全確保の取り組みを背景に発展した。",
+      "say": "1番は、ドイツで開発されたとしています。ハサップはアメリカの宇宙食の安全を確保する取り組みから発展しました。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。小規模な営業者にも事業の規模や業態に応じたハサップの考え方を取り入れた衛生管理が求められる。",
+      "say": "3番は、大きな工場だけの制度としています。小規模な店舗も対象で、規模に応じた衛生管理の方法を使います。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "製品ができてからの検査だけに頼らず、製造中の重要な工程を監視する手法です。",
+      "say": "完成品だけを調べる2番の方法では、途中の異常を見落とすことがあります。ハサップは工程の中で危害を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "judgement_span": "HACCPによる衛生管理は「ファイナルチェック方式」である。",
       "error_span": "HACCPによる衛生管理は「ファイナルチェック方式」である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "食品の安全性を確保するために、特に重要な工程を管理する衛生管理手法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -230,6 +230,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "HACCPによる工程の管理",
+      "rows": [
+        [
+          "見つける",
+          "食品の安全を損なう原因"
+        ],
+        [
+          "決める",
+          "特に重要な工程と管理基準"
+        ],
+        [
+          "確かめる",
+          "温度などを測り、結果を記録"
+        ]
+      ],
+      "caption": "完成後だけでなく工程の途中で確認する"
     }
   ]
 }

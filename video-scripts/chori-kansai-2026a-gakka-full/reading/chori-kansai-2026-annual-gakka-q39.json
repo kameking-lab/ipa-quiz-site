@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。わさびやしょうゆ、酢にはアニサキスを死滅させる効果がある。",
+      "say": "正解は2番。わさび、しょうゆ、酢でアニサキスが死ぬ、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "調理に通常用いる量や濃さのわさび、しょうゆ、酢では幼虫は死滅しない。",
+      "say": "2番は、調味料でアニサキスを死滅させるとしています。通常の調理で使う濃さや時間では、これらの調味料で予防できません。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マイナス20度で24時間以上の冷凍は、アニサキスの予防方法として示されています。",
+      "say": "1番は、マイナス20度以下で24時間以上冷凍する対策です。食品全体が必要な冷凍条件を満たすことが前提です。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。幼虫が胃や腸の壁に入り込むと、激しい腹痛などを起こし得る。",
+      "say": "3番は、激しい腹痛です。生きた幼虫が胃などの壁に入り込むと、強い痛みを起こすことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。サバ、アジ、イカなどさまざまな魚介類に幼虫が寄生することがあります。",
+      "say": "4番は、サバ、アジ、イカなどに寄生するとしています。生で食べる魚介類を扱うときは、これらにも注意が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アニサキスの食中毒を防ぐには、適切な冷凍や加熱が有効です。",
+      "say": "味付けと寄生虫対策は別です。予防には適切な冷凍や加熱を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "わさびやしょうゆ、酢にはアニサキスを死滅させる効果がある。",
       "error_span": "わさびやしょうゆ、酢にはアニサキスを死滅させる効果がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -254,8 +254,26 @@
   ],
   "evidence": [
     {
-      "claim": "調理に通常用いる量や濃さのわさび、しょうゆ、酢では幼虫は死滅しない。",
+      "claim": "アニサキスによる食中毒を予防する方法",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "アニサキス食中毒の予防",
+      "rows": [
+        [
+          "冷凍の目安",
+          "−20℃以下で24時間以上"
+        ],
+        [
+          "ほかの対策",
+          "十分な加熱、新鮮なうちに内臓を除く"
+        ]
+      ],
+      "caption": "調味料で死滅させることはできない"
     }
   ]
 }

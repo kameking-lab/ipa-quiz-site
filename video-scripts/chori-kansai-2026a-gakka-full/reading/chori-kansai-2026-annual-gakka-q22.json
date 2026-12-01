@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。初乳は成乳に比べて、乳糖含量が多いです。",
+      "say": "正解は1番。初乳は成乳より乳糖が少ないため、多いとした1番が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "初乳は成乳に比べて免疫成分やたんぱく質に富む一方、乳糖の含量は一般に少ない。",
+      "say": "1番は、初乳の乳糖が多いとしています。出産直後の初乳は、乳糖は比較的少なく、免疫に関わる成分などが多い乳です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。母乳や育児用ミルク以外から栄養の大部分を摂れる状態を離乳の完了という。",
+      "say": "2番は、離乳の完了を、栄養の大部分を食べ物から取れる段階としています。母乳などを飲む機会が完全になくなることとは別です。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乳児ボツリヌス症を防ぐため、1歳未満の乳児にははちみつを与えない。",
+      "say": "3番は、満1歳までははちみつを与えないという説明です。乳児ボツリヌス症の予防のため、1歳未満には与えません。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。幼児は一度に食べられる量が少ないため、総エネルギーのおおむね10から20パーセントを間食で補う。",
+      "say": "4番は、幼児の間食を1日の総エネルギーの1割から2割程度としています。幼児は1回の食事で食べられる量が少なく、間食が食事の補いになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乳幼児期の栄養は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "乳の変化、離乳、幼児の間食は、子どもの成長段階を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "初乳は成乳に比べて、乳糖含量が多い。",
       "error_span": "初乳は成乳に比べて、乳糖含量が多い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -242,6 +242,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "乳幼児の栄養で見る時期",
+      "rows": [
+        [
+          "初乳",
+          "成乳より乳糖が少ない"
+        ],
+        [
+          "1歳未満",
+          "はちみつを与えない"
+        ],
+        [
+          "幼児の間食",
+          "総エネルギーの10〜20%が目安"
+        ]
+      ],
+      "caption": "成長に合わせて食事の役割が変わる"
     }
   ]
 }

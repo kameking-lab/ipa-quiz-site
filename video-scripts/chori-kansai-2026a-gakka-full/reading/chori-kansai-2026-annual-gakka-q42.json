@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述ウです。",
+      "say": "正解は2番。紅藻を主原料とするアと、常温で固まるウが正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原料はともに紅藻で、ゲル化する種類のカラギーナンは常温でも固まる。",
+      "say": "2番は、原料が紅藻で、カラギーナンを使うゼリーが常温で固まるという組合せです。紅藻から取り出した成分が、水分を抱え込む構造を作ります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。寒天もカラギーナンも紅藻に由来するが、砂糖を加えると通常は寒天ゲルの離漿が抑えられる。",
+      "say": "1番は、紅藻と、砂糖を増やすと離漿しやすいという組合せです。離漿はゼリーから水分が出ることです。寒天ゼリーでは、砂糖は一般に離漿を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。砂糖は離漿を抑えやすく、酸性の果汁と寒天を長く煮るとゲルが弱くなりやすい。",
+      "say": "3番は、離漿と、果汁入りの寒天を長く煮るほど固まりやすいという組合せです。酸を含む果汁を入れて長く煮ると、寒天が分解して固まりにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。カラギーナンの記述は合うが、酸性条件で寒天を長く煮ると分解が進み、固まりにくくなる。",
+      "say": "4番は、常温で固まるウと、果汁入り寒天を長く煮るエの組合せです。常温で固まる点は合っていますが、エの加熱は逆効果です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寒天とカラギーナンは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "原料の紅藻と、固める工程での砂糖や酸の影響を分けて覚えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "ア、ウ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -248,6 +248,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "寒天・カラギーナンの設問",
+      "rows": [
+        [
+          "主原料",
+          "紅藻"
+        ],
+        [
+          "寒天に砂糖",
+          "離漿を抑える"
+        ],
+        [
+          "寒天と酸を長く加熱",
+          "固まりにくくなる"
+        ]
+      ],
+      "caption": "離漿とはゼリーから水分が出ること"
     }
   ]
 }

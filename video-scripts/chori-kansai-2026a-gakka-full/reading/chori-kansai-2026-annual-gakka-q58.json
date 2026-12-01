@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。インディカ種です。",
+      "say": "正解は4番。設問で世界の生産の大部分を占めるとされるのはインディカ種です。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "インディカは南アジアや東南アジアなどで広く栽培され、世界の米生産の大部分を占める。",
+      "say": "4番は、インディカ種です。アジアの暖かい地域などで広く栽培され、細長い粒のものが多い系統です。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジャポニカは日本などで広く栽培されるが、世界の生産の約8割を占める系統ではありません。",
+      "say": "1番は、ジャポニカ種です。日本でよく食べられる米は主にこの系統ですが、世界全体では最多ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジャバニカは熱帯ジャポニカとも呼ばれ、インディカほど世界の生産量は多くない。",
+      "say": "2番は、ジャバニカ種です。熱帯ジャポニカと呼ばれることもある系統です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。きびはイネとは別の穀物なので、イネの系統に当てはまらない。",
+      "say": "3番は、きび種です。きびは穀物の一つですが、イネの系統ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イネの系統は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "日本でよく食べる系統と、世界全体で多く生産される系統を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "verdict": "correct",
       "judgement_span": "インディカ種",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -234,6 +234,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "世界と日本でよく見られる米",
+      "rows": [
+        [
+          "インディカ種",
+          "世界で広く生産される"
+        ],
+        [
+          "ジャポニカ種",
+          "日本でよく食べられる"
+        ]
+      ],
+      "caption": "設問の約80%に当てはまるのはインディカ種"
     }
   ]
 }

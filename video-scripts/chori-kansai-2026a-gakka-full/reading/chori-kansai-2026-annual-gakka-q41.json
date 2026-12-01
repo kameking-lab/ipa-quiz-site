@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。生食する冷凍魚介類は、組織の破壊や汁の流出が起きないよう、なるべく低温で、時間をかけて解凍する。",
+      "say": "正解は4番。生で食べる冷凍魚介類は、低温で解凍するという説明が正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この設問では、生食用魚介を低温で解凍し、組織や品質の変化を抑える方法が該当する。",
+      "say": "4番は、低温で時間をかけて解凍するとしています。急な温度上昇を避けながら戻し、解凍時に汁が流れ出るのを抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。氷水で0度近くまで冷やす操作は氷冷で、通常の水冷と区別される。",
+      "say": "1番は、氷水で0度近くまで冷やす方法を水冷としています。この条件で氷を併用する操作は氷水冷却と区別します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ゼロ点ゴパーセントという濃度で一律に凝固するとはいえず、ゼラチンの種類や温度などで凝固条件が変わる。",
+      "say": "2番は、ゼラチンが0.5パーセント以上あれば必ず固まるとしています。ゼリーの固まり方は濃度だけでなく、温度や材料の条件にも左右されます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ブランチングは短時間の湯通しや蒸気加熱によって酵素を失活させる下処理です。",
+      "say": "青菜のブランチングは短時間の加熱です。魚介類の低温解凍とは、目的も温度の扱いも違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,14 +188,14 @@
       "judgement_span": "青菜類を冷凍する際に、色を保持するには、ブランチングとよばれるゆっくりと 60℃以上に加熱し、酵素を失活させる方法が重要である。",
       "error_span": "青菜類を冷凍する際に、色を保持するには、ブランチングとよばれるゆっくりと 60℃以上に加熱し、酵素を失活させる方法が重要である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "生食する冷凍魚介類は、組織の破壊や汁の流出が起きないよう、なるべく低温で、時間をかけて解凍する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -239,6 +239,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "冷凍の前と後で使う操作",
+      "rows": [
+        [
+          "青菜を冷凍する前",
+          "短時間加熱し酵素の働きを抑える"
+        ],
+        [
+          "生食用魚介類の解凍",
+          "低温で品質と衛生を保つ"
+        ]
+      ],
+      "caption": "野菜と魚介類で操作の目的が異なる"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。こしょう、着色性です。",
+      "say": "正解は2番。こしょうの特徴を着色性とした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "こしょうはピペリンの辛味などを付ける香辛料で、通常は色付けを目的に使わない。",
+      "say": "2番は、こしょうを着色性としています。こしょうを加える主な目的は、ぴりっとする辛味や香りをつけることです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。しょうがはジンゲロールなどによる辛味を持つ。",
+      "say": "1番は、しょうがと辛味です。しょうがを口にすると感じる刺激が、料理の辛味や風味になります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ローリエの葉は香りを付けるため、煮込み料理などに用いる。",
+      "say": "3番は、ローリエと芳香です。葉を煮込み料理などに入れて香りを移します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ターメリックはクルクミンによる黄色を付けるために使う。",
+      "say": "4番は、ターメリックと着色です。黄色い色素を含み、料理を黄色くします。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "香辛料の特徴は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "香辛料の見た目の色より、料理に加えたときに働く辛味、香り、色で分類します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "しょうが － 辛味性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "こしょう － 着色性",
       "error_span": "こしょう － 着色性",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ローリエ － 芳香性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ターメリック － 着色性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "香辛料を使う目的",
+      "rows": [
+        [
+          "こしょう、しょうが",
+          "辛味"
+        ],
+        [
+          "ローリエ",
+          "香り"
+        ],
+        [
+          "ターメリック",
+          "黄色の着色"
+        ]
+      ],
+      "caption": "素材自体の色と着色の用途を区別する"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ピラフは、洗米した生米を油脂で炒めて炊く、炒め飯に分類されるです。",
+      "say": "正解は2番。ピラフは、生米を油脂で炒めてから炊く調理です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピラフは生米を油脂で炒めてから、だしなどを加えて炊く。",
+      "say": "2番は、洗った生米を油脂で炒めて炊くとしています。すでに炊いた飯を炒めるチャーハンと、作業の順序が違います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浸漬時に調味料を加えると米への吸水を妨げる場合があるため、通常は吸水後に調味する。",
+      "say": "1番は、浸漬時に調味料を加えると柔らかくなるとしています。塩分などを最初から加えると米が水を吸いにくいため、十分に吸水させてから調味します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。チャーハンは水分を飛ばして粒をほぐすため、十分に熱した鍋で手早く炒める。",
+      "say": "3番は、チャーハンを低温で炒める方法です。ぱらりと仕上げるためには、十分に熱した鍋で短時間に炒めます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。合わせ酢は飯が熱いうちに混ぜると、全体になじみやすい。",
+      "say": "4番は、飯を冷ましてから合わせ酢を混ぜるとしています。すし飯は飯が熱いうちに合わせ酢を混ぜます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "味付け飯の調理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "米を加熱する前、炊いた直後、炒めるときのどこで調味するかを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "ピラフは、洗米した生米を油脂で炒めて炊く、炒め飯に分類される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。",
       "error_span": "すし飯を作る際、飯を冷ましてから合わせ酢を混ぜると、調味料の浸透が良い。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "米料理の工程の違い",
+      "rows": [
+        [
+          "ピラフ",
+          "生米を油脂で炒めてから炊く"
+        ],
+        [
+          "チャーハン",
+          "炊いた飯を炒める"
+        ],
+        [
+          "すし飯",
+          "熱い飯に合わせ酢を混ぜる"
+        ]
+      ],
+      "caption": "米が生か炊いた後かに注目する"
     }
   ]
 }

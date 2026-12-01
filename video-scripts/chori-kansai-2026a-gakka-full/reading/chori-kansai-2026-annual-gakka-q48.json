@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。グルテンの多い強力粉は、主に天ぷらの衣や菓子などに使用されるです。",
+      "say": "正解は2番。天ぷらの衣や菓子に主に使うのは薄力粉です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "強力粉は主にパンなどに使う。",
+      "say": "2番は、強力粉を主に天ぷらや菓子に使うとしています。衣やケーキでは粘りが強すぎないよう、グルテンの少ない薄力粉を使います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。小麦粉に水を加えて混ぜると、グルテンが形成されて生地の粘弾性が増す。",
+      "say": "1番は、水を加えて混ぜるとグルテンができるという説明です。小麦粉のたんぱく質がつながることが、生地の粘りや弾力につながります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。デュラム小麦のセモリナは、スパゲティなど乾燥パスタに適している。",
+      "say": "3番は、デュラム小麦をスパゲティに使うという説明です。デュラム小麦は歯ごたえのあるパスタに向きます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。砂糖や油脂の添加はグルテン生地の性質を変え、伸ばしやすくする。",
+      "say": "4番は、砂糖や油脂でドウの伸びやすさが増すという説明です。ドウは手でこねられる程度の硬さを持つ小麦粉生地です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "天ぷら衣や菓子にはグルテンの少ない薄力粉が向く。",
+      "say": "弾力を出したいパンには強力粉、粘りを抑えたい衣や菓子には薄力粉が目安です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "グルテンの多い強力粉は、主に天ぷらの衣や菓子などに使用される。",
       "error_span": "グルテンの多い強力粉は、主に天ぷらの衣や菓子などに使用される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "グルテンの量と小麦粉の用途",
+      "rows": [
+        [
+          "強力粉",
+          "グルテンが多い、パンなど"
+        ],
+        [
+          "薄力粉",
+          "グルテンが少ない、天ぷらの衣や菓子など"
+        ]
+      ],
+      "caption": "欲しい食感から粉を選ぶ"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。家畜の感染症予防に関する事項です。",
+      "say": "正解は3番。保健所の事業として誤っているのは、家畜の感染症予防です。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "家畜の伝染性疾病の予防は家畜衛生の分野で、同条の列挙には含まれない。",
+      "say": "3番は、家畜の感染症予防としています。保健所は地域の人々の健康や生活衛生を担当します。家畜の病気に関する防疫は、家畜保健衛生所などの仕事です。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。栄養改善と食品衛生はいずれも地域保健法第6条に規定される。",
+      "say": "1番は、栄養の改善と食品衛生です。食事の改善や、食品を扱う施設の衛生を通じて住民の健康を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。地域住民の健康の保持、増進に関する事項は同条に含まれます。",
+      "say": "4番は、住民の健康の保持と増進です。病気を防ぐだけでなく、住民が健康に暮らすための取り組みも保健所の事業です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "精神保健は地域保健法に定められた保健所の事業です。",
+      "say": "心の健康に関する2番も保健所の事業です。設問では、地域住民の保健と家畜の防疫を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,14 +173,14 @@
       "judgement_span": "精神保健に関する事項",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "家畜の感染症予防に関する事項",
       "error_span": "家畜の感染症予防に関する事項",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域住民の健康の保持及び増進に関する事項",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -221,8 +221,26 @@
   ],
   "evidence": [
     {
-      "claim": "家畜の伝染性疾病の予防は家畜衛生の分野で、同条の列挙には含まれない。",
+      "claim": "保健所の事業",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "保健所と家畜保健衛生所",
+      "rows": [
+        [
+          "保健所",
+          "地域住民の保健、食品衛生など"
+        ],
+        [
+          "家畜保健衛生所",
+          "家畜の防疫など"
+        ]
+      ],
+      "caption": "担当する対象で区別する"
     }
   ]
 }

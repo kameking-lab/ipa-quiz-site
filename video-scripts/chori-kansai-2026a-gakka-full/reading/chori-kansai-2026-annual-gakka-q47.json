@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ケルセチンは酸性で青色に変化する。",
+      "say": "正解は2番。ケルセチンが酸性で青色に変わる、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ケルセチンはフラボノール系の黄色系色素で、酸性で青くなる性質はない。",
+      "say": "2番は、ケルセチンを酸性で青くなる色素としています。ケルセチンはタマネギなどにも含まれる黄色系のフラボノイドです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。クロロフィルは光などで退色し、酸や加熱でフェオフィチン化して黄褐色がかった色になります。",
+      "say": "3番は、クロロフィルが黄褐色になる変化です。野菜の緑色を作るクロロフィルは、酸や加熱などで色が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アントシアニンには金属イオンと結びつくと発色が強くなるものがあります。",
+      "say": "4番は、アントシアニンが金属イオンと反応するという説明です。なすなどの色素は鉄やアルミニウムなどの影響で色が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ベータ、カロテン、リコピン、クリプトキサンチンはいずれもカロテノイド系の色素です。",
+      "say": "カロテノイドにはベータカロテンやリコピンが入ります。色素の種類によって、酸、熱、金属への反応が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -170,14 +170,14 @@
       "judgement_span": "カロテノイドには、β-カロテンやリコピン、クリプトキサンチンなどの種類がある。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "ケルセチンは酸性で青色に変化する。",
       "error_span": "ケルセチンは酸性で青色に変化する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -227,6 +227,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品の色素と特徴",
+      "rows": [
+        [
+          "ケルセチン",
+          "黄色系のフラボノイド"
+        ],
+        [
+          "クロロフィル",
+          "緑色、酸などで黄褐色に変化"
+        ],
+        [
+          "アントシアニン",
+          "金属イオンなどで色が変化"
+        ]
+      ],
+      "caption": "酸性で青になるという説明をケルセチンに当てはめない"
     }
   ]
 }
