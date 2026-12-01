@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピートモスです。",
+      "say": "正解は、いです。ピートモスは植物の堆積物を原料にします。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピートモスは、水ごけなどの植物が堆積してできた泥炭を原料にします。そのため、有機質の土壌改良剤に当たります。",
+      "say": "選択肢、イ。ピートモスです。水ごけなどの植物が積もり、完全に分解しないまま残ったものが原料です。植物由来なので有機質です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。パーライトは、鉱物を加熱して多孔質にした資材で、通気性などの改善に使います。",
+      "say": "選択肢、ロ。パーライトです。鉱物を加熱し、細かな空洞を多くして、土に空気が通りやすくします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。バーミキュライトは鉱物を加熱して膨らませたもので、水持ちなどの改善に使います。",
+      "say": "選択肢、ハ。バーミキュライトです。鉱物を加熱して膨らませた資材です。土の水持ちなどを改善します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ゼオライトは鉱物質の資材で、土の保肥性の改善に使われます。",
+      "say": "選択肢、ニ。ゼオライトです。鉱物質の資材で、肥料の成分を土にとどめやすくする用途があります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "植物由来の改良剤と、鉱物由来の改良剤を区別します。",
+      "say": "土の水持ちや通気性を変える資材のうち、原料が植物に由来するものを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "パーライト",
-      "error_span": "パーライト",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "バーミキュライト",
-      "error_span": "バーミキュライト",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -189,9 +189,39 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ゼオライト",
-      "error_span": "ゼオライト",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "土壌改良剤の原料と用途",
+      "rows": [
+        [
+          "ピートモス",
+          "植物由来"
+        ],
+        [
+          "パーライト",
+          "鉱物由来・通気"
+        ],
+        [
+          "バーミキュライト",
+          "鉱物由来・保水"
+        ],
+        [
+          "ゼオライト",
+          "鉱物由来・保肥"
+        ]
+      ]
     }
   ]
 }

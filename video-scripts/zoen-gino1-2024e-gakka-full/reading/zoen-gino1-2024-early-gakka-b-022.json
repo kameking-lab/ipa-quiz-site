@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ダブリューエルと水面の組合せです。",
+      "say": "正解は、ろです。ダブリューエルは水面を表します。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ダブリューエルは水の高さを示す略号で、設問では水面との組合せが適切です。",
+      "say": "選択肢、ロ。ダブリューエルと水面です。水を表す英語のウォーターと、高さを表すレベルに対応します。池などで水面の高さを示す略号です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ファイは直径を表す記号です。設問の半径との組合せは不適切です。",
+      "say": "選択肢、イ。ファイと半径です。ファイが示すのは円の中心を通って端から端までの直径です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ジーピーを塩ビ管とする組合せは適切ではありません。",
+      "say": "選択肢、ハ。ジーピーと塩ビ管です。塩ビ管を示す略号としてこの組合せは選べません。配管の種類は図面の凡例でも確かめます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。シャープ形の記号を体積とする組合せは適切ではありません。",
+      "say": "選択肢、ニ。シャープ形の記号と体積です。体積は立方メートルなどの単位で表し、この対応は適切ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "略号は、線や記号の用途と図面の凡例に照らして読みます。",
+      "say": "水面ならダブリューエルです。円の寸法なら、直径と半径の記号を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "φ ― 半径",
-      "error_span": "φ ― 半径",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -184,16 +184,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "GP ― 塩ビ管",
-      "error_span": "GP ― 塩ビ管",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "♯ ― 体積",
-      "error_span": "♯ ― 体積",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -222,6 +222,32 @@
       "literal": "GP",
       "meaning": "原文の英字表記",
       "reading": "ジーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "図面に出る略号",
+      "rows": [
+        [
+          "WL",
+          "水面の高さ"
+        ],
+        [
+          "φ",
+          "直径"
+        ],
+        [
+          "R",
+          "半径"
+        ]
+      ]
     }
   ]
 }

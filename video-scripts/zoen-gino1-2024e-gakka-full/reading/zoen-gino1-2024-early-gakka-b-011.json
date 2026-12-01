@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。てんぐす病です。",
+      "say": "正解は、いです。小枝がほうきのようにまとまって出るてんぐす病です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "てんぐす病では、枝の一部が変形し、そこから多数の小枝がまとまって発生します。ほうきのような姿になることが特徴です。",
+      "say": "選択肢、イ。てんぐす病です。枝の一部から細い枝がたくさん出て、ほうきの先のような形になります。葉の色の変化より、枝のつき方に特徴がある病気です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。さび病では、葉などにさび色の胞子のかたまりが見られることがあります。",
+      "say": "選択肢、ハ。さび病です。葉などに、鉄さびの色に似た胞子のかたまりができることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。炭そ病では、葉などに褐色の病斑が出ることがあります。",
+      "say": "選択肢、ロ。炭そ病です。葉などに茶色く変色した病斑ができることがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。うどんこ病では、葉などの表面に白い粉のような菌が広がります。",
+      "say": "選択肢、ニ。うどんこ病です。葉などに白い粉をまぶしたように見えるのが特徴です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ場所から小枝がまとまって伸びる症状は、枝の付き方を観察します。",
+      "say": "枝がほうきのようになる症状と、葉の色や表面に出る症状を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,15 +173,15 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "炭そ病",
-      "error_span": "炭そ病",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "さび病",
-      "error_span": "さび病",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -189,9 +189,39 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "うどんこ病",
-      "error_span": "うどんこ病",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "樹木の病気と見分け方",
+      "rows": [
+        [
+          "てんぐす病",
+          "小枝がほうき状に集まる"
+        ],
+        [
+          "さび病",
+          "さび色の胞子のかたまり"
+        ],
+        [
+          "炭そ病",
+          "葉などに褐色の病斑"
+        ],
+        [
+          "うどんこ病",
+          "表面が白い粉状に見える"
+        ]
+      ]
     }
   ]
 }

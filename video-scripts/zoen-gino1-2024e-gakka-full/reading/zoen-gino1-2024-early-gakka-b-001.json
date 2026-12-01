@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。旧古河庭園と、小堀遠州の組合せです。",
+      "say": "正解は、ろです。旧古河庭園と小堀遠州の組合せが適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "旧古河庭園では、洋館と洋風庭園をジョサイア・コンドル、日本庭園を小川治兵衛が手掛けました。小堀遠州とする組合せは適切でありません。",
+      "say": "選択肢、ロ。旧古河庭園の作者を小堀遠州としています。旧古河庭園の日本庭園を作ったのは小川治兵衛です。洋館と洋風の庭園はジョサイア・コンドルが設計しました。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ベルサイユ宮苑とル・ノートルの組合せは適切です。",
+      "say": "選択肢、イ。ベルサイユ宮苑とアンドレ・ル・ノートルです。フランスの宮苑の大きな庭を手掛けた造園家です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。セントラルパークとオルムステッドの組合せは適切です。",
+      "say": "選択肢、ハ。セントラルパークとフレデリック・ロー・オルムステッドです。オルムステッドはカルヴァート・ヴォーとともに設計しています。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。西芳寺庭園と夢窓疎石の組合せは適切です。",
+      "say": "選択肢、ニ。西芳寺庭園と夢窓疎石です。夢窓疎石が中世に寺と庭を整えました。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "旧古河庭園は、洋風庭園と日本庭園で設計を担当した人物が異なります。",
+      "say": "旧古河庭園は、日本庭園の作者と洋風部分の設計者を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベルサイユ宮苑 ― アンドレ・ル・ノートル",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "セントラルパーク ― フレデリック・ロー・オルムステッド",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "西芳寺庭園 ― 夢窓疎石（国師）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -206,6 +206,36 @@
     {
       "claim": "旧古河庭園の設計者は、洋館と洋風庭園がジョサイア・コンドル、日本庭園が小川治兵衛。",
       "source": "https://www.tokyo-park.or.jp/park/kyu-furukawa/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "庭園と設計者",
+      "rows": [
+        [
+          "旧古河庭園の日本庭園",
+          "小川治兵衛"
+        ],
+        [
+          "旧古河庭園の洋館・洋風庭園",
+          "ジョサイア・コンドル"
+        ],
+        [
+          "ベルサイユ宮苑",
+          "アンドレ・ル・ノートル"
+        ],
+        [
+          "西芳寺庭園",
+          "夢窓疎石"
+        ]
+      ]
     }
   ]
 }

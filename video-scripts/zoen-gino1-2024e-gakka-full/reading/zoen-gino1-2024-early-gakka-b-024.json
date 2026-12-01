@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。市町村の区域は10平方メートル、市街地は5平方メートルの組合せです。",
+      "say": "正解は、ろです。市町村全体が十平方メートル、市街地が五平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "都市公園法施行令の原則では、市町村の区域全体で住民一人当たり10平方メートル以上、その市街地では市街地の住民一人当たり5平方メートル以上が標準です。",
+      "say": "選択肢、ロ。一つ目が十、二つ目が五です。都市公園法施行令の原則では、市町村全体はそこの住民一人当たり十平方メートル以上です。その中の市街地については、市街地の住民一人当たり五平方メートル以上です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "市町村の区域全体と、その市街地だけの場合で、面積の標準が異なります。",
+      "say": "面積を誰の人数で割っているかに注目します。市町村全体と市街地では対象も基準も違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①6 ②3",
-      "error_span": "①6 ②3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -169,7 +169,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①12 ②6",
-      "error_span": "①12 ②6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①20 ②10",
-      "error_span": "①20 ②10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -198,6 +198,23 @@
     {
       "claim": "住民一人当たりの敷地面積の標準は都市公園法施行令第1条の2。市民緑地がある場合の控除規定がある。",
       "source": "https://laws.e-gov.go.jp/law/331CO0000000290#Mp-At_1_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "都市公園の住民1人当たりの標準",
+      "rows": [
+        [
+          "市町村全体",
+          "その住民に対して10 m²以上"
+        ],
+        [
+          "市街地",
+          "市街地の住民に対して5 m²以上"
+        ]
+      ]
     }
   ]
 }

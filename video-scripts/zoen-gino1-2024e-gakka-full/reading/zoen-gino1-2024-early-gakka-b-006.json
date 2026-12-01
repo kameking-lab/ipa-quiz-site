@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。矢線の長さが工期の長さを表すという記述です。",
+      "say": "正解は、ろです。矢印の長さは工期の長さを表しません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ネットワーク工程表の矢線は、どの作業の前に何が終わっている必要があるかを示します。矢線の長さ自体が工期を表すわけではありません。",
+      "say": "選択肢、ロ。矢線の長短が工期の長短を示す、という内容です。ネットワーク工程表の矢印は、作業をどの順で行うかを示します。所要時間は、矢印の長さを定規で測るのではなく、添えられた数字などで読みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。工程のつながりを把握できるため、遅れへの対処がしやすい特徴は適切です。",
+      "say": "選択肢、ニ。工期の遅れに対処しやすいという内容です。遅れた作業の先に何があるかを追えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。工種が多い工事の工程管理に向くという記述は適切です。",
+      "say": "選択肢、イ。工種の多い公園工事に向くという内容です。植栽や舗装など、前後の条件がある作業を整理できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。工種相互の関係を把握しやすい特徴は適切です。",
+      "say": "選択肢、ハ。工種同士の関連が分かりやすいという内容です。矢印を追えば、どの作業の完了を待つかが分かります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "矢線は工程どうしの順序やつながりを表し、所要日数は別に示します。",
+      "say": "矢印で読むのは作業のつながりです。長さではなく、所要時間の表示を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "工種の多い、大規模な公園工事の工程管理に向いている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "各工種の相互の関連性が分かりやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク工程表の読み方",
+      "rows": [
+        [
+          "矢印",
+          "作業の関係と順序"
+        ],
+        [
+          "時間の数字",
+          "その作業にかかる時間"
+        ]
+      ]
     }
   ]
 }

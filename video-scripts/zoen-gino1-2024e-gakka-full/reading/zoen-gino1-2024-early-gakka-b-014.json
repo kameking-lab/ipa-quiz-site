@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。無筋れんが積みの作業終了時に、積み終わり面を段逃げとする方法です。",
+      "say": "正解は、にです。積み終わりを階段状に残す段逃げです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "無筋れんが積みで作業を終えるときは、終了する端を階段状に残す段逃げが適切です。次に積むときに前の部分とつなげやすくなります。",
+      "say": "選択肢、ニ。無筋のれんが積みで、その日の端を段逃げにするという内容です。段逃げでは、端を上から下まで縦にそろえず、階段状にします。次に積むれんがが前の部分とかみ合います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。乾いたれんががモルタルの水分を吸い過ぎないよう、使用前の状態を調整します。",
+      "say": "選択肢、ハ。使用前に十分に乾かすという内容です。乾いたれんがは、目地に入れるモルタルの水を吸いすぎることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。一日に高く積みすぎると、固まる前の目地や壁が不安定になります。",
+      "say": "選択肢、イ。一日で二メートルから二点五メートル積むという内容です。高く積みすぎると、下の目地が固まる前に重さがかかります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。縦の目地が上下で重ならないよう、れんがの位置をずらして組みます。",
+      "say": "選択肢、ロ。縦の目地を一直線に通すという内容です。つなぎ目が重ならないよう、段ごとに位置をずらせば、力を分散できます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業を中断した面は、次の作業でなじむ形に残します。",
+      "say": "作業を中断する端も、積み重ねる途中の目地も、れんが同士のかみ合わせを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,23 +166,23 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1日の積み高さは、2～2.5mとする。",
-      "error_span": "1日の積み高さは、2～2.5mとする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "縦の目地は、一直線に通す。",
-      "error_span": "縦の目地は、一直線に通す。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "使用前にれんがを十分に乾燥させておく。",
-      "error_span": "使用前にれんがを十分に乾燥させておく。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -205,6 +205,28 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "れんがの目地と積み終わり",
+      "rows": [
+        [
+          "縦の目地",
+          "段ごとにずらす"
+        ],
+        [
+          "積み終わり",
+          "段逃げで階段状にする"
+        ]
+      ]
     }
   ]
 }

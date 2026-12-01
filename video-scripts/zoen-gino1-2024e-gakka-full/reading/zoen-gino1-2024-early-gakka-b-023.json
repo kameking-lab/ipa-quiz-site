@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。消点、または消失点です。",
+      "say": "正解は、にです。消点は透視図に出る言葉です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "消点、または消失点は、透視図で平行な線が見かけ上一点に集まるときの点です。前視、後視、盛替点とは違い、水準測量の作業を指しません。",
+      "say": "選択肢、ニ。消点、または消失点です。奥へ向かう平行線が、透視図で一つに集まって見える場所です。高さを測る作業の用語ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。盛替点は、器械を移動する前後に同じ標尺位置を読んで高さを引き継ぐ点です。",
+      "say": "選択肢、ロ。盛替点です。水準儀を移す前後に同じ点を読み、高さを受け渡します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。後視は、既知の高さの点や、直前の器械位置から高さを引き継いだ点の標尺を読む観測です。",
+      "say": "選択肢、ハ。後視です。高さが分かっている点などの標尺を読み、器械の視線の高さを求めます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。前視は、標高を求めようとする点の標尺を読む観測です。",
+      "say": "選択肢、イ。前視です。高さを求めたい点の標尺を読みます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水準測量で使う観測や器械の移動の用語と、透視図の用語を区別します。",
+      "say": "実際の高さを引き継ぐ測量の用語と、遠近を描くときの消点を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "前視",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": "消点（消失点）",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "水準測量での読み方",
+      "rows": [
+        [
+          "後視",
+          "高さが分かっている点を読む"
+        ],
+        [
+          "前視",
+          "高さを求めたい点を読む"
+        ],
+        [
+          "盛替点",
+          "器械を移動するときに高さを引き継ぐ"
+        ]
+      ]
     }
   ]
 }

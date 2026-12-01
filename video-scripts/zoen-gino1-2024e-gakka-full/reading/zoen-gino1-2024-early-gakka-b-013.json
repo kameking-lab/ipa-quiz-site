@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ワイヤロープの安全係数は6以上とする記述です。",
+      "say": "正解は、にです。ワイヤロープの安全係数は六以上です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "クレーン等安全規則では、移動式クレーンの玉掛用ワイヤロープの安全係数は6以上です。切断荷重を、そのロープにかかる最大荷重で割った値です。",
+      "say": "選択肢、ニ。玉掛け用ワイヤロープの安全係数は六以上という内容です。安全係数は、ロープが切れる荷重を、そのロープにかかる最大荷重で割った値です。クレーン等安全規則は、六以上を求めています。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。つりチェーンは、規則に定める条件に該当するものは4以上、それ以外は5以上です。",
+      "say": "選択肢、ロ。つりチェーンは六以上という内容です。つりチェーンでは規則の条件に合えば四以上、それ以外は五以上です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。フックには、5以上の安全係数が必要です。",
+      "say": "選択肢、イ。フックは四以上という内容です。規則は五以上を求めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。シャックルに必要な安全係数は、フックと同じく5以上です。",
+      "say": "選択肢、ハ。シャックルは四以上という内容です。輪の形でつり具をつなぐ金具で、フックと同じく五以上が必要です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全係数の下限は用具の種類によって異なります。",
+      "say": "荷の重さとロープ一本にかかる最大荷重は区別し、用具ごとに定められた基準を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,15 +165,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "フックの安全係数については、4以上でなければ使用してはならないと規定されている。",
-      "error_span": "フックの安全係数については、4以上でなければ使用してはならないと規定されている。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "つりチェーンの安全係数については、6以上でなければ使用してはならないと規定されている。",
-      "error_span": "つりチェーンの安全係数については、6以上でなければ使用してはならないと規定されている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -181,8 +181,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シャックルの安全係数については、4以上でなければ使用してはならないと規定されている。",
-      "error_span": "シャックルの安全係数については、4以上でなければ使用してはならないと規定されている。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -198,6 +198,32 @@
     {
       "claim": "ワイヤロープとつりチェーン、フック・シャックルの係数はクレーン等安全規則第213条、第213条の2、第214条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034#Mp-At_213"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "玉掛け用具の安全係数",
+      "rows": [
+        [
+          "ワイヤロープ",
+          "6以上"
+        ],
+        [
+          "つりチェーン",
+          "条件により4以上または5以上"
+        ],
+        [
+          "フック・シャックル",
+          "5以上"
+        ]
+      ]
     }
   ]
 }

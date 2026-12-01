@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。りん酸肥料です。",
+      "say": "正解は、いです。花や実の成長を助けるりん酸肥料です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "実肥といわれるのは、りん酸肥料です。開花や結実を助ける成分として、花や実を育てる用途との関係で覚えます。",
+      "say": "選択肢、イ。りん酸肥料です。花を付け、実や種を育てるのに必要な養分として、実肥と呼ばれます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。カリは、根の生育などに関わる成分です。",
+      "say": "選択肢、ロ。カリ肥料です。水分の調節や根の生育などに関係する養分です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。窒素は、葉や茎の生長に関わる成分です。",
+      "say": "選択肢、ハ。窒素肥料です。葉や茎を伸ばすために大切な養分です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。石灰肥料は、カルシウムの補給や、酸性に傾いた土の調整に使います。",
+      "say": "選択肢、ニ。石灰肥料です。カルシウムを補い、酸性に傾いた土の調整などにも使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "俗称を、どの生育段階を助ける成分かと対応させます。",
+      "say": "実肥という呼び名から、花が咲いて実が育つ段階に着目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,25 +173,55 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "カリ肥料",
-      "error_span": "カリ肥料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "窒素肥料",
-      "error_span": "窒素肥料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "石灰肥料",
-      "error_span": "石灰肥料",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "肥料の主な働き",
+      "rows": [
+        [
+          "りん酸",
+          "花や実の成長を助ける"
+        ],
+        [
+          "カリ",
+          "水分の調節や根の生育"
+        ],
+        [
+          "窒素",
+          "葉や茎を伸ばす"
+        ],
+        [
+          "石灰",
+          "カルシウム補給・酸性土壌の調整"
+        ]
+      ]
     }
   ]
 }

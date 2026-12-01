@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。チャドクガです。",
+      "say": "正解は、ろです。チャドクガの幼虫が葉をかじります。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "チャドクガの幼虫は、ツバキなどの葉を食べます。葉そのものを食害する虫を問うので、チャドクガが当てはまります。",
+      "say": "選択肢、ロ。チャドクガです。幼虫がツバキなどの葉を食べ、葉そのものが欠けます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。クリタマバチはクリの芽などに虫こぶを作ります。",
+      "say": "選択肢、イ。クリタマバチです。幼虫が育つクリの芽などに、丸くふくらんだ虫こぶができます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ハダニは葉をかじり取るのではなく、葉の汁を吸って害を与えます。",
+      "say": "選択肢、ハ。ハダニ類です。葉に口を差して汁を吸うので、細かな変色が出ることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ゴマダラカミキリの幼虫は、樹幹の内部などを食べ進みます。",
+      "say": "選択肢、ニ。ゴマダラカミキリです。幼虫は主に幹の内部などに入り込んで食べ進みます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "葉をかじる害と、葉の汁を吸う害や幹の中を食べる害を区別します。",
+      "say": "葉をかじる、葉から汁を吸う、幹の中を食べるという違いに注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,8 +165,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "クリタマバチ",
-      "error_span": "クリタマバチ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -181,17 +181,47 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ハダニ類",
-      "error_span": "ハダニ類",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ゴマダラカミキリ",
-      "error_span": "ゴマダラカミキリ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "樹木を害する虫",
+      "rows": [
+        [
+          "チャドクガ",
+          "幼虫が葉を食べる"
+        ],
+        [
+          "クリタマバチ",
+          "クリの芽などに虫こぶ"
+        ],
+        [
+          "ハダニ",
+          "葉の汁を吸う"
+        ],
+        [
+          "ゴマダラカミキリ",
+          "幼虫が幹の内部などに入る"
+        ]
+      ]
     }
   ]
 }

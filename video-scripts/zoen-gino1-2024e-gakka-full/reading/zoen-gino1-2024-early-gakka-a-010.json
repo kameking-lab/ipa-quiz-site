@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。客が来る側と迎える側で石を分けます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "外露地は客が入ってくる側なので客石、内露地は亭主が迎える側なので亭主石が据えられます。",
+      "say": "茶庭の中門で、外露地側が客石、内露地側が亭主石という記述です。露地は茶室へ続く庭です。客は外から来て中門に近づきます。亭主は茶室のある内側から客を迎えます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中門を境に、外露地と内露地で役石の名称が変わります。",
+      "say": "中門を境に、客が立つ外側と、亭主が迎える内側を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "茶庭の中門の役石として、外露地側に客石、内露地側に亭主石が据えられる。",
+      "judgement_span": "外露地側に客石、内露地側に亭主石",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "茶庭の中門の役石として、外露地側に客石、内露地側に亭主石が据えられる。",
+      "judgement_span": "外露地側に客石、内露地側に亭主石",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "中門の前後に据える石",
+      "rows": [
+        [
+          "外露地・客が来る側",
+          "客石"
+        ],
+        [
+          "内露地・亭主が迎える側",
+          "亭主石"
+        ]
+      ]
     }
   ]
 }

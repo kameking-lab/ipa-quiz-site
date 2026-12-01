@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。同じ大きさ、同じ形の石をそろえるという記述です。",
+      "say": "正解は、ろです。自然な石組では形と大きさの違いを生かします。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "大きさや形の同じ石をそろえると、配置が単調になりやすくなります。自然な石組では石のまとまりに合う範囲で、大きさや形の違いを生かします。",
+      "say": "選択肢、ロ。同じ大きさ、同じ形の石をそろえるという内容です。自然風石組は、岩が自然にあるように見せる配置です。同じものを並べると規則的に見えすぎるので、まとまりを保ちながら違いを生かします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。産地や性質の違う石を混用しない配慮は適切です。",
+      "say": "選択肢、イ。山石、川石、海石を一緒に組まないという内容です。出来方が違う石は姿が異なるので、混ぜるとまとまりを作りにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。立石の使い過ぎを避ける配慮は適切です。",
+      "say": "選択肢、ハ。立石をむやみに使わないという内容です。立った石は目立つので、使う位置を選びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。色彩が極端に異なる石を組み合わせない配慮は適切です。",
+      "say": "選択肢、ニ。全く違う色の石を組み合わせないという内容です。色の差が強すぎると、自然なまとまりが崩れます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自然風の石組では、石どうしが調和しながら変化も出るように組みます。",
+      "say": "色や性質にはまとまりを持たせ、形と大きさには自然な変化を付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "山石、川石、海石を一緒に組まない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "立石をむやみに使わない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,34 @@
       "verdict": "incorrect",
       "judgement_span": "色彩の全く異なる石を組み合わせない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "自然風石組の考え方",
+      "rows": [
+        [
+          "変化を生かす",
+          "石の形と大きさ"
+        ],
+        [
+          "まとまりを保つ",
+          "石の色と性質"
+        ],
+        [
+          "目立つ石",
+          "立石の位置を選ぶ"
+        ]
+      ]
     }
   ]
 }

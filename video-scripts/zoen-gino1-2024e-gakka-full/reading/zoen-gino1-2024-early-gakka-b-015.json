@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。しがらみ護岸で、留め杭の背後に細身の丸太を水平に積むという記述です。",
+      "say": "正解は、いです。しがらみ護岸は杭に枝などを編み付けます。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "しがらみ護岸では、杭に枝などを編み付けます。留め杭の背後に細身の丸太を水平に積むという説明は適切でありません。",
+      "say": "選択肢、イ。留め杭の後ろに丸太を水平に積むという内容です。しがらみ護岸では、水辺の土が流れないよう、立てた杭に枝などを編み付けます。丸太を後ろに積むという説明とは、作り方が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。草止め護岸の勾配と使用材料の説明は適切です。",
+      "say": "選択肢、ロ。草止め護岸です。勾配が緩い所を、芝やコケなどの植物で覆って土を守ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。州浜護岸に玉石などを敷き詰める説明は適切です。",
+      "say": "選択肢、ハ。州浜護岸です。特に緩い池の縁に、丸い石などを敷きます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。乱杭護岸を不揃いに打ち込む説明は適切です。",
+      "say": "選択肢、ニ。乱杭護岸です。丸太や六方石などをそろえずに打ち込み、自然な見え方にします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "護岸の工法は、材料の種類と、材料をどう据えるかで区別します。",
+      "say": "護岸は土を守る工事です。編む、植物で覆う、石を敷く、杭を打つという施工の違いで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "草止め護岸は、緩やかな勾配の護岸に適した、シバ、コケ、セキショウなどを用いる工法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "州浜護岸は、特に緩やかな勾配の池縁に玉石、ごろた石などを敷き詰める工法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,38 @@
       "verdict": "incorrect",
       "judgement_span": "乱杭護岸は、丸太、六方石等を用い、不揃いに打ち込む工法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "護岸の種類と作り方",
+      "rows": [
+        [
+          "しがらみ",
+          "杭に枝などを編む"
+        ],
+        [
+          "草止め",
+          "緩い斜面を植物で覆う"
+        ],
+        [
+          "州浜",
+          "緩い池縁に石を敷く"
+        ],
+        [
+          "乱杭",
+          "杭を不揃いに打つ"
+        ]
+      ]
     }
   ]
 }
