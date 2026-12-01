@@ -1,0 +1,327 @@
+{
+  "question_id": "dekyo-charge-1-2025-round1-kogaku-q5-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648881d9e8.pdf#page=13",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364982e423d.pdf"
+  },
+  "original": {
+    "prompt": "図に示すアローダイアグラムにおいて、フリーフロートが最も大きい作業は、作業 (オ) である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "C"
+      },
+      {
+        "label_official": "2",
+        "text": "E"
+      },
+      {
+        "label_official": "3",
+        "text": "I"
+      },
+      {
+        "label_official": "4",
+        "text": "J"
+      },
+      {
+        "label_official": "5",
+        "text": "K"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "後続作業に影響を出さずに許される遅れが、最も大きい作業は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "47.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。工程のフリーフロート。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "47.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "47.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すアローダイアグラムにおいて、フリーフロートが最も大きい作業は、作業空欄オである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "47.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "点1から点2、3、4へ、作業エーが5日、ビーが4日、シーが3日です。点2から点5にディーが6日、点3から点7にイーが6日、点4から点6にエフが5日です。点5から点8にジーが6日、点7から点8にエイチが5日、点6から点7にアイが3日です。点8から終点9にジェーが4日、点6から点9にケーが9日です。点3から点4、点5から点7には、時間がかからない関係があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "47.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "47.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "47.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "47.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジェー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "47.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ケー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "47.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "後続作業に影響を出さずに許される遅れが、最も大きい作業は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "47.11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番です。「ケー」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "47.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「ケー」という内容でした。フリーフロートは、次の点に最も早く着ける時刻から、その作業の最も早い完了時刻を引いた値です。点4はビーからの経路で4日、点6は9日です。点7は点6からアイを通って12日です。点8には17日、点9には21日で着けます。ケーは9日から始めて9日かかるので18日で終わります。次の点の21日との差は3日です。ほかの候補はシーが1日、イーが2日、アイとジェーは0日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "47.13",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "各作業が終わる時刻と、次の点に到達できる時刻を比較します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "47.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "E",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "47.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "I",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "47.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "J",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "47.12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "K",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "47.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "47.12",
+        "47.13"
+      ],
+      "kind": "calc",
+      "title": "工程のフリーフロート",
+      "rows": [
+        [
+          "C",
+          "4−(0＋3) = 1日"
+        ],
+        [
+          "E",
+          "12−(4＋6) = 2日"
+        ],
+        [
+          "I・J",
+          "各0日"
+        ],
+        [
+          "K",
+          "21−(9＋9) = 3日"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "作業C・E・I",
+          "3日・6日・3日"
+        ],
+        [
+          "作業J・K",
+          "4日・9日"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    },
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "J",
+      "meaning": "記号、単位または略称",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "K",
+      "meaning": "記号、単位または略称",
+      "reading": "ケー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q47-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}
