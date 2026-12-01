@@ -1,0 +1,310 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q61",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf#page=26",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "末梢血検査で赤血球数310 万/μL、ヘモグロビン濃度6.2 g/dL、ヘマトクリット値21.7％を認めた。原因の特定に有用な検査項目はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "銅"
+      },
+      {
+        "label_official": "2",
+        "text": "フェリチン"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンB12"
+      },
+      {
+        "label_official": "4",
+        "text": "ハプトグロビン"
+      },
+      {
+        "label_official": "5",
+        "text": "エリスロポエチン"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "原因の特定に有用な検査項目はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "銅",
+      "error_span": "銅",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "フェリチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB12",
+      "error_span": "ビタミンB12",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ハプトグロビン",
+      "error_span": "ハプトグロビン",
+      "reason_mode": "detailed",
+      "covered_by": "reason_4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "エリスロポエチン",
+      "error_span": "エリスロポエチン",
+      "reason_mode": "detailed",
+      "covered_by": "reason_5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。貧血の検査所見。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "末梢血検査で赤血球数310万毎マイクロリットル、ヘモグロビン濃度6点2グラム毎デシリットル、ヘマトクリット値21点7パーセントを認めた。原因の特定に有用な検査項目はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。銅",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フェリチン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンビー12",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ハプトグロビン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エリスロポエチン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原因の特定に有用な検査項目はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。フェリチンです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ヘマトクリット値21点7に10を掛け、赤血球数を百万単位で表した3点10で割ると、平均赤血球容積は70フェムトリットルです。小球性の貧血なので、鉄欠乏の鑑別に貯蔵鉄を反映するフェリチンが役立ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番について。銅欠乏でも貧血は起こるが、本例ではまず小球性低色素性貧血と鉄の状態を結び付ける。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番について。ビタミンビー12欠乏では、典型的には大球性の巨赤芽球性貧血となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番について。ハプトグロビンは、主に溶血を評価する際に用いる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番について。エリスロポエチンは赤血球産生を促すホルモンで、鉄貯蔵量の直接の指標ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "赤血球の大きさから貧血の原因検索につなげましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g/dL",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "グラム毎デシリットル"
+    },
+    {
+      "literal": "/μL",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "毎マイクロリットル"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "B12",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ビー12"
+    },
+    {
+      "literal": "L",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エル"
+    },
+    {
+      "literal": "dL",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ディーエル"
+    },
+    {
+      "literal": "g",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ジー"
+    },
+    {
+      "literal": "％",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q61/explanation,choiceExplanations"
+    }
+  ]
+}

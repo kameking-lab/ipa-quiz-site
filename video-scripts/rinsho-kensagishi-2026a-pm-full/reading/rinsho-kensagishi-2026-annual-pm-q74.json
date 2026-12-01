@@ -1,0 +1,232 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q74",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "メチシリン耐性黄色ブドウ球菌〈MRSA〉の判定に用いられるのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イミペネム"
+      },
+      {
+        "label_official": "2",
+        "text": "アンピシリン"
+      },
+      {
+        "label_official": "3",
+        "text": "オキサシリン"
+      },
+      {
+        "label_official": "4",
+        "text": "セファゾリン"
+      },
+      {
+        "label_official": "5",
+        "text": "セフォキシチン"
+      }
+    ],
+    "answer_official_label": "35"
+  },
+  "ask": {
+    "text": "メチシリン耐性黄色ブドウ球菌の判定に用いられるのはどれか。二つ選べ。",
+    "direction": "other",
+    "selection": "count",
+    "required_count": 2
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イミペネム",
+      "error_span": "イミペネム",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アンピシリン",
+      "error_span": "アンピシリン",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "オキサシリン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "セファゾリン",
+      "error_span": "セファゾリン",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "セフォキシチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問74。薬剤耐性菌の判定。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メチシリン耐性黄色ブドウ球菌、エムアールエスエー、の判定に用いられるのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イミペネム",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アンピシリン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オキサシリン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。セファゾリン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。セフォキシチン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "メチシリン耐性黄色ブドウ球菌の判定に用いられるのはどれか。二つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3,5]",
+      "say": "正解は3番と5番。オキサシリン、セフォキシチンです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "35"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "メチシリン耐性を評価する判定用の薬剤として、オキサシリンとセフォキシチンを使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "薬剤耐性の判定に用いる代表薬を押さえましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRSA",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エムアールエスエー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q74/explanation,choiceExplanations"
+    }
+  ]
+}

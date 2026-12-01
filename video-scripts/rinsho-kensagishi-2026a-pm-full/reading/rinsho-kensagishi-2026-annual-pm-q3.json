@@ -1,0 +1,264 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "経口摂取した薬剤と便の色調の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄　剤 ― 赤　色"
+      },
+      {
+        "label_official": "2",
+        "text": "蒼　鉛 ― 白　色"
+      },
+      {
+        "label_official": "3",
+        "text": "葉緑素製剤 ― 黒　色"
+      },
+      {
+        "label_official": "4",
+        "text": "硫酸バリウム ― 白　色"
+      },
+      {
+        "label_official": "5",
+        "text": "ケイ酸アルミニウム ― 黒　色"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "経口摂取した薬剤と便の色調の組合せで正しいのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄　剤 ― 赤　色",
+      "error_span": "鉄　剤 ― 赤　色",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "蒼　鉛 ― 白　色",
+      "error_span": "蒼　鉛 ― 白　色",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "葉緑素製剤 ― 黒　色",
+      "error_span": "葉緑素製剤 ― 黒　色",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "硫酸バリウム ― 白　色",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ケイ酸アルミニウム ― 黒　色",
+      "error_span": "ケイ酸アルミニウム ― 黒　色",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。薬剤と便の色調。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "経口摂取した薬剤と便の色調の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄剤、赤色",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。蒼鉛、白色",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。葉緑素製剤、黒色",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。硫酸バリウム、白色",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ケイ酸アルミニウム、黒色",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "経口摂取した薬剤と便の色調の組合せで正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。硫酸バリウム、白色です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "硫酸バリウムは消化管の造影に使われ、排泄されると便が白くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番について。鉄剤を飲むと便は黒色になります。赤色ではないので、選びません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番について。蒼鉛、ビスマス、製剤は硫化ビスマスができるため便が黒色になります。白色ではないので、選びません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番について。葉緑素、クロロフィル、製剤では便が緑色になります。黒色ではないので、選びません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "便の色は出血だけでなく薬剤でも変化します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "―",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "語句の区切り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q3/explanation,choiceExplanations"
+    }
+  ]
+}
