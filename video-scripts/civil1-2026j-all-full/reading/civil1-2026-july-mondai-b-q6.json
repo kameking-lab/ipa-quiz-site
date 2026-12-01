@@ -1,0 +1,362 @@
+{
+  "question_id": "civil1-2026-july-mondai-b-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_mondaib.pdf#page=5",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/07/20260706d_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図のネットワーク式工程表に関する記述のうち，適当でないものはどれか。ただし，図中のイベント間のＡ～Ｋは作業内容，数字は作業日数を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリティカルパスは，⓪→①→②→④→⑦→⑧→⑨である。"
+      },
+      {
+        "label_official": "2",
+        "text": "作業Ｉの最早開始時刻は，工事開始後 18 日である。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事開始⓪から工事完了⑨までの必要日数（工期）は 33 日である。"
+      },
+      {
+        "label_official": "4",
+        "text": "作業Ｅが3 日遅れると工期は当初工期より2 日遅れる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ネットワーク式工程表について、適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ネットワーク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明する図のネットワーク式工程表に関する記述のうち、適当でないものはどれか。ただし、節点間のエーからケーは作業内容、数字は作業日数を示す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "工程表の節点と作業日数です。ゼロから一までエーが五日、一から二までビーが七日、二から三までシーが七日、三から五までディーが六日。二から四までイーが六日、四から五までエフが五日、五から九までジェーが六日。一から六までジーが五日、六から七までエイチが六日、七から八までアイが七日、八から九までケーが八日です。四から七、八から五は日数ゼロのダミーです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クリティカルパスは、節点ゼロ、次いで、一番、次いで、二番、次いで、四番、次いで、七番、次いで、八番、次いで、九番である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。作業アイの最早開始時刻は、工事開始後18日である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工事開始節点ゼロから工事完了九番までの必要日数、工期、は33日である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業イーが3日遅れると工期は当初工期より2日遅れる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワーク式工程表について、適当でないものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。作業イーが3日遅れると工期は当初工期より2日遅れる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "最早結合点時刻を計算すると、工期は33日、クリティカルパスは節点ゼロ、次いで、一番、次いで、二番、次いで、四番、次いで、七番、次いで、八番、次いで、九番となります。作業イーはクリティカルパス上にあり余裕がないため、3日遅れれば工期も3日遅れる。よって「2日遅れる」が適当でない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、適当です。経路節点ゼロ、次いで、一番、次いで、二番、次いで、四番、次いで、七番、次いで、八番、次いで、九番の日数は、エー5プラスビー7プラスイー6プラスダミー0プラスアイ7プラスケー8イコール33日で、全経路のうち最長となります。したがってクリティカルパスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、適当です。結合点七番の最早時刻は、四番経由、ダミー、の18日と六番経由の16日の大きい方で18日となります。したがって作業アイの最早開始時刻は18日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、適当です。九番に至る経路は、五番、次いで、九番経由が25プラス6イコール31日、八番、次いで、九番経由が25プラス8イコール33日です。大きい方をとり、工期は33日となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "クリティカルパス上で余裕のない作業が遅れると、その分だけ工期が延びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クリティカルパスは，⓪→①→②→④→⑦→⑧→⑨である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｉの最早開始時刻は，工事開始後 18 日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "工事開始⓪から工事完了⑨までの必要日数（工期）は 33 日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "作業Ｅが3 日遅れると工期は当初工期より2 日遅れる。",
+      "error_span": "作業Ｅが3 日遅れると工期は当初工期より2 日遅れる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "図中のイベント間",
+      "meaning": "この問での記号または書面参照",
+      "reading": "節点間"
+    },
+    {
+      "literal": "下図の",
+      "meaning": "この問での記号または書面参照",
+      "reading": "説明する図の"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字の記号または略号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・比較または範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "⓪",
+      "meaning": "この問での記号または書面参照",
+      "reading": "節点ゼロ"
+    },
+    {
+      "literal": "→",
+      "meaning": "この問での記号または書面参照",
+      "reading": "、次いで、"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸付き番号",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸付き番号",
+      "reading": "二番"
+    },
+    {
+      "literal": "④",
+      "meaning": "丸付き番号",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑦",
+      "meaning": "丸付き番号",
+      "reading": "七番"
+    },
+    {
+      "literal": "⑧",
+      "meaning": "丸付き番号",
+      "reading": "八番"
+    },
+    {
+      "literal": "⑨",
+      "meaning": "丸付き番号",
+      "reading": "九番"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の記号または略号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "（",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "書式または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の記号または略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・比較または範囲",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・比較または範囲",
+      "reading": "プラス"
+    },
+    {
+      "literal": "⑥",
+      "meaning": "丸付き番号",
+      "reading": "六番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸付き番号",
+      "reading": "五番"
+    }
+  ]
+}
