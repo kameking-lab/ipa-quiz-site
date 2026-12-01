@@ -1,0 +1,342 @@
+{
+  "question_id": "aigan-kangoshi-2023-annual-ippan-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ccrvn.jp/aigan_shiken/1kokkasiken-ippan.pdf",
+    "answer_url": "https://www.ccrvn.jp/aigan_shiken/1kokkasiken-seitou.pdf"
+  },
+  "original": {
+    "prompt": "3.5 kg の猫に薬物Ａを 80 mg/kg で投与したい時、濃度 0.2 g/mL の薬物Ａ溶液の投与量はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.2 mL"
+      },
+      {
+        "label_official": "2",
+        "text": "1.4 mL"
+      },
+      {
+        "label_official": "3",
+        "text": "1.6 mL"
+      },
+      {
+        "label_official": "4",
+        "text": "1.8 mL"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0 mL"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一般問題について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。一般問題。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3.5 キログラムの猫に薬物エーを 80 ミリグラム、キログラムで投与したい時、濃度 0.2 g、ミリリットルの薬物エー溶液の投与量はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.2 ミリリットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.4 ミリリットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.6 ミリリットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.8 ミリリットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.0 ミリリットル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一般問題について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1.4 ミリリットルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1.4 ミリリットルという内容でした。設問では3.5 キログラム掛ける80 ミリグラム、キログラムイコール280 ミリグラムが必要です。濃度200 ミリグラム、ミリリットルで割ると1.4 ミリリットルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1.2 ミリリットルという内容でした。1.2 ミリリットルには240 ミリグラムが含まれ、設問で計算した280 ミリグラムには足りません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1.6 ミリリットルという内容でした。1.6 ミリリットルは320 ミリグラムに相当し、設問での必要量を上回ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1.8 ミリリットルという内容でした。1.8 ミリリットルを濃度200 ミリグラム、ミリリットルで計算すると360 ミリグラムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2.0 ミリリットルという内容でした。2.0 ミリリットルには400 ミリグラムが含まれるため、設問の条件とは一致しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問では3.5 キログラム掛ける80 ミリグラム、キログラムイコール280 ミリグラムが必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.2 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1.4 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.6 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.8 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 mL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "キログラム",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "ミリリットル",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "mg",
+      "meaning": "ミリグラム",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "一般問題",
+      "rows": [
+        [
+          "2番",
+          "設問では3.5 kg×80 mg/kg=280 mgが必要です"
+        ],
+        [
+          "1番",
+          "1.2 mLには240 mgが含まれ、設問で計算した280 mgには足りません"
+        ],
+        [
+          "3番",
+          "1.6 mLは320 mgに相当し、設問での必要量を上回ります"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}
