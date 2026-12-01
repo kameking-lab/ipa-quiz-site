@@ -198,7 +198,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エー。ゼロデイ攻撃、ビー。ディードス攻撃、シー。ブルートフォース攻撃です。",
+      "say": "正解はウ。エーはゼロデイ、ビーはディードス、シーはブルートフォースです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エーは修正プログラムの提供前に脆弱性を突くので、ゼロデイ攻撃。ビーは複数のコンピュータから大量の通信を送るので、ディードス攻撃。シーはパスワードの候補を順次試すので、ブルートフォース攻撃です。この三つが対応するのはウです。",
+      "say": "ウは、ゼロデイ、ディードス、ブルートフォースの順でした。エーは、公式の修正がまだ出ていない点に着目します。ビーは、複数の機器から通信が集中し、サービスが止まる被害です。シーは、認証が繰り返し試される種類の攻撃です。ほかの組合せは、この三つの対応が入れ替わっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "修正前の攻撃、大量通信、総当たりの三つを対応付けます。",
+      "say": "修正が出る前の弱点、通信の集中、繰り返される認証の失敗を、それぞれ別の種類として扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,16 +234,20 @@
       "verdict": "incorrect",
       "judgement_span": "a：DDoS攻撃，b：ゼロデイ攻撃，c：ブルートフォース攻撃",
       "error_span": "a：DDoS攻撃，b：ゼロデイ攻撃，c：ブルートフォース攻撃",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a：DDoS攻撃，b：ブルートフォース攻撃，c：ゼロデイ攻撃",
       "error_span": "a：DDoS攻撃，b：ブルートフォース攻撃，c：ゼロデイ攻撃",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -251,15 +255,19 @@
       "judgement_span": "a：ゼロデイ攻撃，b：DDoS攻撃，c：ブルートフォース攻撃",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "a：ゼロデイ攻撃，b：ブルートフォース攻撃，c：DDoS攻撃",
       "error_span": "a：ゼロデイ攻撃，b：ブルートフォース攻撃，c：DDoS攻撃",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -308,5 +316,30 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=35"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "事故を区別するための手掛かり",
+      "rows": [
+        [
+          "ゼロデイ",
+          "修正が提供される前の弱点が悪用される"
+        ],
+        [
+          "DDoS",
+          "多くの場所からの通信でサービスが利用しにくくなる"
+        ],
+        [
+          "ブルートフォース",
+          "認証情報への繰り返しの試行が見られる"
+        ]
+      ],
+      "caption": "違いは、対策の提供前か、サービス妨害か、認証への試行か"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q073.webp"
   ]
 }

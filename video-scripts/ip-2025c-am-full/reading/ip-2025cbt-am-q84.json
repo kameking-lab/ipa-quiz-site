@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。継続的な改善のコミットメントを方針に含めることです。",
+      "say": "正解はイ。組織として、情報を守る仕組みを改善し続けると方針に示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "情報セキュリティ方針には、情報セキュリティマネジメントシステムを継続的に改善するコミットメント、つまり組織として改善を続ける意思を含めます。対策を一度実施して終えるのではなく、運用しながら改善していくためです。",
+      "say": "イは、継続的に改善すると約束する、でした。情報を守る仕組みを作った後も、仕事や危険の変化に合わせて、より安全に使えるように見直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのように伝達先を社内だけに限定する必要はありません。情報セキュリティ方針は、必要に応じて社外の利害関係者にも利用可能にします。",
+      "say": "アは、方針を社内だけに伝える、でした。必要に応じて社外の関係者にも利用できるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは組織全体の方針と部門の具体策を取り違えています。情報セキュリティ方針は、適用する組織全体について定めます。",
+      "say": "ウは、部門ごとに方針を定める、でした。適用する組織全体の方針を定め、各部門はそれに沿った対策を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの各職場の管理者ではなく、トップマネジメントが方針を確立します。組織の経営として情報セキュリティへの取組を示すためです。",
+      "say": "エは、職場の管理者が承認する、でした。全体の方針は、組織の経営を担う人が定めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "情報セキュリティ方針には、改善を続ける意思を含めます。",
+      "say": "情報セキュリティ方針には、現状の対策を見直し、改善を続ける組織の約束を含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "機密事項が記載されているので，伝達する範囲を社内に限定する必要がある。",
       "error_span": "機密事項が記載されているので，伝達する範囲を社内に限定する必要がある。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "情報セキュリティ対策は一度実施したら終わりではないので，ISMSを継続的に改善するコミットメントを含める必要がある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "部門の特性に応じて最適化するので，ISMSを適用する組織全体ではなく，部門ごとに定める必要がある。",
       "error_span": "部門の特性に応じて最適化するので，ISMSを適用する組織全体ではなく，部門ごとに定める必要がある。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "ボトムアップを前提としているので，各職場の管理者によって承認される必要がある。",
       "error_span": "ボトムアップを前提としているので，各職場の管理者によって承認される必要がある。",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -248,6 +256,33 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.ipa.go.jp/about/security_policy.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "情報セキュリティ方針を運用する",
+      "rows": [
+        [
+          "経営層",
+          "組織全体の方針として定める"
+        ],
+        [
+          "伝達",
+          "組織内と、必要に応じて外部の関係者に伝える"
+        ],
+        [
+          "見直し",
+          "運用を評価し、継続して改善する"
+        ]
+      ],
+      "caption": "改善を続けるという組織の約束を方針に含める"
     }
   ]
 }

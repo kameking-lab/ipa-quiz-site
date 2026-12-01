@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ディープラーニングです。",
+      "say": "正解はエ。画像から特徴を学習して種類を見分ける、ディープラーニングです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ディープラーニングは、多層のニューラルネットワークを使って、画像などのデータから特徴を学習する技術です。犬や猫を見分ける特徴を大量の画像から自動的に抽出するという設問に当たります。",
+      "say": "エは、ディープラーニングでした。たくさんの画像から、色の境目や形のような特徴を学びます。それらを組み合わせ、犬か猫かを見分けるのに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "イーラーニングは、情報通信技術を使って学ぶ方法を指します。画像から動物の特徴を自動抽出する人工知能の技術ではありません。",
+      "say": "アは、イーラーニングでした。インターネットなどを使って人が学ぶ方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アクティブラーニングは、学習者の能動的な参加を重視する教育方法などで使われる用語です。設問の、大量の画像から特徴を自動抽出する技術の名称ではありません。",
+      "say": "イは、アクティブラーニングでした。教育では、学ぶ人が自分で考えたり話し合ったりする学び方です。機械学習でも使う言葉ですが、画像から特徴を抽出する手法の名前ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "アダプティブラーニングは、学習者の理解度などに応じて学習内容や進め方を調整する考え方です。動物の特徴を画像から抽出する技術の名称ではありません。",
+      "say": "ウは、アダプティブラーニングでした。人の学習の進み具合に合わせて、出す教材や問題を変えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "データから特徴を学ぶ、多層のニューラルネットワークが鍵です。",
+      "say": "ディープラーニングでは、学習した特徴を組み合わせ、初めての画像の種類も判定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,9 @@
       "judgement_span": "ラーニング",
       "error_span": "ラーニング",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -210,7 +212,9 @@
       "judgement_span": "アクティブラーニング",
       "error_span": "アクティブラーニング",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -218,7 +222,9 @@
       "judgement_span": "アダプティブラーニング",
       "error_span": "アダプティブラーニング",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -226,7 +232,9 @@
       "judgement_span": "ディープラーニング",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -244,6 +252,33 @@
     {
       "claim": "解説に用いた用語・仕組みの確認資料。",
       "source": "https://www.pref.hiroshima.lg.jp/site/kyouiku17/kobetu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "何が学び、何に使うか",
+      "rows": [
+        [
+          "ディープラーニング",
+          "機械が画像から特徴を学ぶ"
+        ],
+        [
+          "eラーニング",
+          "人がネットなどを使って学ぶ"
+        ],
+        [
+          "アダプティブラーニング",
+          "学習者の理解に応じて教材を変える"
+        ]
+      ],
+      "caption": "犬や猫の特徴を機械が学ぶ技術を選ぶ"
     }
   ]
 }

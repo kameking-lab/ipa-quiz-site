@@ -164,7 +164,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。エーは、エスエルエー、ビーは、エスエルエムです。",
+      "say": "正解はエ。合意書はエスエルエー、品質を保つ活動はエスエルエムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "サービス提供者と顧客が合意した品質を記す文書がエスエルエー、サービスレベル合意書です。合意した水準の達成状況を確認し、品質を維持、改善する活動がエスエルエム、サービスレベル管理です。",
+      "say": "エは、エーがエスエルエー、ビーがエスエルエム、でした。合意書には、例えばサービスを使える時間や、障害にどのくらいの時間で対応するかを書きます。管理の活動では、達成できたか測り、足りなければ改善します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エヌディーエーは秘密保持契約です。エスシーエムは原材料の調達から販売までの供給網を管理する考え方です。いずれも、サービス品質の合意書とその維持、改善活動には対応しません。",
+      "say": "アは、エヌディーエーとエスシーエムの組合せでした。前者は秘密保持の契約、後者は調達や販売までの供給網の管理です。イとウにも、サービス品質ではない言葉が一つずつ入っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "品質の合意書と、その水準を維持、改善する活動を対応付けましょう。",
+      "say": "達成すべき水準を文書で合意し、その水準を保つように、実際の結果を管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：NDA，b：SLM",
       "error_span": "a：NDA，b：SLM",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：SLA，b：SCM",
       "error_span": "a：SLA，b：SCM",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -302,5 +302,29 @@
       "claim": "SLAは合意文書、SLMはサービスレベル管理。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "サービス水準の合意と管理",
+      "rows": [
+        [
+          "SLA",
+          "提供者と顧客が、品質の水準を文書で合意"
+        ],
+        [
+          "SLM",
+          "実績を測り、達成状況を確かめて改善"
+        ]
+      ],
+      "caption": "合意書がSLA、合意を守るための活動がSLM"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q037.webp"
   ]
 }

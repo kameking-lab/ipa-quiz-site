@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エスエムエスを用いた認証です。",
+      "say": "正解はア。エスエムエスを受け取れる携帯電話などを持っていることを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エスエムエスを受信できる端末を持っていることを確かめる認証は、所有物を用いた認証です。本人が何を知っているか、身体にどんな特徴があるかとは、確認する要素が異なります。",
+      "say": "アは、エスエムエスを使う認証でした。登録した電話番号でメッセージを受け取れることを使い、端末などを持つか確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "虹彩は身体の特徴なので、バイオメトリクスによる認証です。",
+      "say": "イは、目の虹彩の特徴、でした。身体にある特徴を使う生体認証です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "筆跡や筆圧、書く速さなどは行動上の特徴なので、バイオメトリクスによる認証です。",
+      "say": "ウは、文字を書くときの筆跡や力の入れ方、でした。人の行動の特徴を使う生体認証です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "事前に設定した質問への答えは、本人が知っていることを使う知識の要素です。",
+      "say": "エは、前もって決めた質問への答え、でした。本人が知っている内容を使う認証です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "持っている物、知っていること、身体や行動の特徴の違いを押さえます。",
+      "say": "本人しか知らない情報と、本人が持つ端末、本人の身体や行動の特徴は、それぞれ別の認証の要素です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,9 @@
       "judgement_span": "SMSを用いた認証",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
@@ -220,7 +222,9 @@
       "judgement_span": "虹彩の特徴を用いた認証",
       "error_span": "虹彩の特徴を用いた認証",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -228,7 +232,9 @@
       "judgement_span": "筆跡や筆圧，スピードなど，文字を書くときの特徴を用いた認証",
       "error_span": "筆跡や筆圧，スピードなど，文字を書くときの特徴を用いた認証",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -236,7 +242,9 @@
       "judgement_span": "本人が事前に設定した質問とそれに対する答えを用いた認証",
       "error_span": "本人が事前に設定した質問とそれに対する答えを用いた認証",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -250,6 +258,33 @@
     {
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "本人確認に使う3つの要素",
+      "rows": [
+        [
+          "知識",
+          "秘密の質問への答えなど、知っている情報"
+        ],
+        [
+          "所有物",
+          "SMSを受け取れる端末など、持っているもの"
+        ],
+        [
+          "生体の特徴",
+          "虹彩・筆跡など、身体や行動の特徴"
+        ]
+      ],
+      "caption": "SMSを受け取れる端末などを持っていることを確認"
     }
   ]
 }

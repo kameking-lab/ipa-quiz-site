@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。インデックスです。",
+      "say": "正解はア。探したい行の場所をすばやく見つける索引、インデックスです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "インデックスは、検索対象の値を探すための索引です。全ての行を順に調べる負担を減らし、必要なデータを探しやすくします。",
+      "say": "アは、インデックスでした。例えば本の最後の索引で、語句からページを知るように、データベースでも値から保存された行を探しやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。外部キーは、別の表などを参照し、データ同士の対応に整合性をもたせる制約です。検索を高速化する索引とは役割が異なります。",
+      "say": "イは、外部キーでした。別の表の行などを参照し、表同士の関係を保ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。主キーは、表の各行を一意に識別するためのキーです。",
+      "say": "ウは、主キーでした。一つの表にある各行を一意に区別する値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。スキーマは、表や列などデータベースの構造を定義したものです。",
+      "say": "エは、スキーマでした。表の列やデータ型など、データベースの構造を定義したものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検索の手掛かりを索引として用意するのがインデックスです。",
+      "say": "インデックスは本の索引と同じように、探す手掛かりから目的のデータに案内します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,6 +243,37 @@
     {
       "claim": "インデックスによる行の検索の効率化。",
       "source": "https://www.postgresql.org/docs/current/indexes-intro.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "データベースで使う情報",
+      "rows": [
+        [
+          "インデックス",
+          "目的のデータを探しやすくする索引"
+        ],
+        [
+          "外部キー",
+          "別の行との関係を定める"
+        ],
+        [
+          "主キー",
+          "表の中の行を1つに特定する"
+        ],
+        [
+          "スキーマ",
+          "表などの構造を定義する"
+        ]
+      ],
+      "caption": "検索の速さという目的にはインデックス"
     }
   ]
 }

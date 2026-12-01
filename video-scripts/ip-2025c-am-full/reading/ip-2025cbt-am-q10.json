@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ハルシネーションです。",
+      "say": "正解はエ。もっともらしい誤りを生成する現象は、ハルシネーションです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ハルシネーションは、生成エーアイが事実と異なる内容を、もっともらしく出力する現象です。文章が自然でも、内容が正しいとは限りません。",
+      "say": "エは、ハルシネーションでした。例えば、引用元として実際には存在しない本を挙げることです。文章が自然でも、事実が確認されたとは限りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エコーチェンバーは、似た意見に囲まれて、その意見が増幅する現象です。生成した内容の事実誤認とは、問題の起こる仕組みが異なります。",
+      "say": "アは、エコーチェンバーでした。似た考えの人同士が意見を繰り返し、自分たちの考えが強まる現象です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "シンギュラリティは、エーアイなどの技術の発展が大きな転換点に達するという考え方です。個々の出力の事実誤認を表す言葉ではありません。",
+      "say": "イは、シンギュラリティでした。技術が大きく変わる節目を指し、出力の誤りを表す言葉ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ディープフェイクは、エーアイなどで本物のような画像や音声、映像を合成する技術です。もっともらしい誤情報の出力一般を指す言葉ではありません。",
+      "say": "ウは、ディープフェイクでした。実在する人が話しているように見える映像などを、加工して作る技術です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生成エーアイの自然な出力にも、事実誤認が混ざることがあります。",
+      "say": "生成エーアイが自然な文章を書いても、内容が事実かどうかは、資料に当たって確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "エコーチェンバー",
       "error_span": "エコーチェンバー",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "シンギュラリティ",
       "error_span": "シンギュラリティ",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "ディープフェイク",
       "error_span": "ディープフェイク",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "ハルシネーション",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -256,6 +264,33 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "生成AIに関わる用語の違い",
+      "rows": [
+        [
+          "ハルシネーション",
+          "事実と異なるもっともらしい出力"
+        ],
+        [
+          "ディープフェイク",
+          "本物に見えるように加工した映像など"
+        ],
+        [
+          "エコーチェンバー",
+          "似た意見が繰り返され強まる"
+        ]
+      ],
+      "caption": "出力の見た目の自然さと、事実の正しさを分けて確かめる"
     }
   ]
 }

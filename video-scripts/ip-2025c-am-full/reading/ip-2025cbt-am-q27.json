@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。イーエー、エンタープライズ、アーキテクチャー、です。",
+      "say": "正解はイ。現在の姿と目指す姿を定め、移行の計画を作るイーエーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イーエーは、業務と情報システムの現状と理想像を整理し、差を埋める移行計画を定めて全体最適を目指す手法です。個別のシステムだけでなく、組織全体を対象にします。",
+      "say": "イは、イーエーでした。エンタープライズアーキテクチャは、会社全体の業務と情報システムの構造を整理します。今のやり方と目標を描き、何をどう変えるかを計画します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ビーアイは、蓄積したデータを分析し、経営などの意思決定に役立てる考え方です。業務と情報システムの理想像を定める全体設計そのものとは異なります。",
+      "say": "アは、ビーアイでした。売上などのデータを分析し、意思決定に役立てます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エムオーティーは技術経営です。技術を経営に生かす観点であり、業務と情報システムの全体像や移行計画を体系化するイーエーとは対象が異なります。",
+      "say": "ウは、エムオーティーでした。技術の開発や活用を経営に結び付けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エスオーエーは、機能をサービスとして組み合わせる設計の考え方です。組織全体の現状と理想像の差から移行計画を定めるイーエーとは、扱う範囲が異なります。",
+      "say": "エは、エスオーエーでした。業務の機能を、互いに組み合わせやすいサービスに分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーエーでは、業務と情報システムの現状、理想像、移行計画をつなげます。",
+      "say": "業務とシステムを全社で見渡し、今と将来の差を埋める道筋を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "BI（Business Intelligence）",
       "error_span": "BI（Business Intelligence）",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "EA（Enterprise Architecture）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "MOT（Management of Technology）",
       "error_span": "MOT（Management of Technology）",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "SOA（Service Oriented Architecture）",
       "error_span": "SOA（Service Oriented Architecture）",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -291,6 +299,37 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "EAで決める移行の道筋",
+      "rows": [
+        [
+          "現状",
+          "今の業務とシステムを整理"
+        ],
+        [
+          "目標",
+          "将来の理想の構成を描く"
+        ],
+        [
+          "差を確認",
+          "足りない機能や問題を明確にする"
+        ],
+        [
+          "移行計画",
+          "何をどの順で変えるか決める"
+        ]
+      ],
+      "caption": "業務と情報システムを同時に見直す"
     }
   ]
 }

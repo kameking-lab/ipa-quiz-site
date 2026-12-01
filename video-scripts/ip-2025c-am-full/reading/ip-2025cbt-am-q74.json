@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。電子的な証拠を収集し保全することです。",
+      "say": "正解はア。デジタル機器の記録などから、証拠を集めて保全することです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "デジタルフォレンジックスは、電子的な証拠を収集し、保全して調査する取組です。削除された電子メールの復元などを通じて証拠を集めるアが該当します。",
+      "say": "アは、消されたメールなどから証拠を集め、保全する、でした。保全とは、後から確認できるように、証拠の内容や状態を適切に保存することです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イはペネトレーションテスト、侵入テストの説明です。実際に攻撃を試して脆弱性を調べるもので、事件後の証拠の収集や保全とは目的が異なります。",
+      "say": "イは、システムの弱点を点検する、でした。危険な点があるかを調べる診断で、すでに起きたことの証拠を保つ活動とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはブイピーエヌの説明です。公衆回線上で暗号化などによって仮想的な専用の通信経路を実現します。",
+      "say": "ウは、公共の回線を仮想の専用回線として使う、でした。これはブイピーエヌの考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エはデジタル署名を作る処理に関係します。ハッシュデータを秘密鍵で処理し、対応する公開鍵で検証することで、改ざんの検出や作成者の確認に役立てます。",
+      "say": "エは、データの特徴を表す値を秘密鍵で処理する、でした。デジタル署名の説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "電子的な証拠の収集と保全が、デジタルフォレンジックスの要点です。",
+      "say": "フォレンジックスでは、機器に残る証拠を、調査で使える形に保って事実を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "コンピュータに関する犯罪や法的紛争が生じた際に，コンピュータから削除された電子メールを復元するなどして，証拠を収集し保全すること",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "システムを実際に攻撃して脆弱性の有無を調べること",
       "error_span": "システムを実際に攻撃して脆弱性の有無を調べること",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "通信経路を暗号化するなどして，公衆回線をあたかも専用回線であるかのように利用すること",
       "error_span": "通信経路を暗号化するなどして，公衆回線をあたかも専用回線であるかのように利用すること",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "電子メールやファイルなどのハッシュデータを本人の秘密鍵で暗号化すること",
       "error_span": "電子メールやファイルなどのハッシュデータを本人の秘密鍵で暗号化すること",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "evidence": [
@@ -240,6 +248,33 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.nic.ad.jp/ja/tech/glos-security.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "デジタル証拠を扱う目的",
+      "rows": [
+        [
+          "収集",
+          "記録や端末の情報から証拠を集める"
+        ],
+        [
+          "保全",
+          "内容が変わらないように保管する"
+        ],
+        [
+          "調査",
+          "何が起きたかを証拠から確認する"
+        ]
+      ],
+      "caption": "証拠として使える状態で記録を保つ"
     }
   ]
 }

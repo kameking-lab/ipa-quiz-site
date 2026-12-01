@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。オーシーアールです。",
+      "say": "正解はエ。画像の中の文字を、編集できるテキストにするオーシーアールです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "オーシーアールは文字認識の技術です。画像として取り込まれた印刷文字や手書き文字を認識し、テキストデータへ変換します。",
+      "say": "エは、オーシーアールでした。紙の画像を見て、印刷や手書きの形がどの文字かを識別します。結果は検索や編集ができる文字データになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シーシーディーは、光を電気信号へ変える撮像素子に用いられます。画像の文字をテキストに変える技術の名称ではありません。",
+      "say": "アは、シーシーディーでした。光を電気信号にして画像を得るための部品に使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ディーブイアイは、映像信号を伝えるための接続規格です。文字を認識する技術とは役割が異なります。",
+      "say": "イは、ディーブイアイでした。映像信号を伝える接続の決まりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ジーピーユーは、画像処理などの演算を行う装置です。文字認識の計算に使われることはあっても、その技術自体の名称ではありません。",
+      "say": "ウは、ジーピーユーでした。画像などに必要な多くの計算を処理する装置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "文字の画像をテキストへ変える技術がオーシーアールです。",
+      "say": "スキャナーで画像にした後、文字を識別して入力済みの文章のように使えるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "CCD",
       "error_span": "CCD",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "DVI",
       "error_span": "DVI",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "GPU",
       "error_span": "GPU",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "OCR",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -254,6 +262,33 @@
     {
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=38"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "紙の文章をテキストにする",
+      "rows": [
+        [
+          "読み取る",
+          "スキャナーで紙を画像にする"
+        ],
+        [
+          "文字を認識",
+          "OCRで画像から文字を識別"
+        ],
+        [
+          "利用する",
+          "検索・編集できる文字データにする"
+        ]
+      ],
+      "caption": "画像にする工程と、画像から文字を書き起こす工程は別"
     }
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。可用性です。",
+      "say": "正解はア。サービスを使えるはずの時間のうち、実際に使えた割合は可用性です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "可用性は、合意した時間帯にサービスを利用できる性質です。利用できた時間を、合意したサービス提供時間で割った割合で表します。",
+      "say": "アは、可用性でした。例えば営業時間の中で、障害で使えない時間があると、この割合は下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。機能性は、利用者に必要な機能を備えるかという観点です。",
+      "say": "イは、機能性でした。利用者が必要な機能を備えているかという観点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。効率性は、使う資源と得られる性能との関係を扱います。",
+      "say": "ウは、効率性でした。処理に使う時間や機器の資源が適切かという観点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。使用性は、利用者にとっての理解や操作のしやすさを扱います。",
+      "say": "エは、使用性でした。利用者が操作を覚えやすく、使いやすいかという観点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合意した時間に利用できるかが可用性の観点です。",
+      "say": "可用性は、約束した時間帯にサービスをどのくらい利用できたかを見る指標です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,6 +243,37 @@
     {
       "claim": "合意したサービス水準とサービスの品質特性。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "サービスで測る品質",
+      "rows": [
+        [
+          "可用性",
+          "利用できた時間 ÷ 提供を約束した時間"
+        ],
+        [
+          "機能性",
+          "必要な機能を備えているか"
+        ],
+        [
+          "効率性",
+          "時間や資源の使い方"
+        ],
+        [
+          "使用性",
+          "利用者の使いやすさ"
+        ]
+      ],
+      "caption": "停止が少ないほど、利用できた時間の割合は高い"
     }
   ]
 }

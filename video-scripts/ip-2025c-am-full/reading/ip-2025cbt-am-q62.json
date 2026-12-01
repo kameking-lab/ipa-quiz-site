@@ -164,7 +164,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーは、主記憶、ビーは、物理的、シーは、論理的です。",
+      "say": "正解はア。主記憶の物理的な大きさに縛られない、論理的なアドレス空間を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "仮想記憶方式は、主記憶装置の物理的な容量に制約されない、論理的なアドレス空間をプログラムへ提供します。エーは主記憶、ビーは物理的、シーは論理的です。",
+      "say": "アは、主記憶、物理的、論理的の組合せでした。主記憶は、動いているプログラムなどを置く記憶です。仮想記憶では、今必要な部分を主記憶へ置き、それ以外は必要に応じて補助記憶との間で移します。実際の装置より広い領域を使えるように見せます。イとエは物理的と論理的が逆です。ウは制約の対象を補助記憶としています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プログラムの論理的な空間と、主記憶の物理的な容量を分けましょう。",
+      "say": "実際に備えた記憶の容量と、プログラムが使えるように見える範囲を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：主記憶，b：論理的，c：物理的",
       "error_span": "a：主記憶，b：論理的，c：物理的",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：補助記憶，b：物理的，c：論理的",
       "error_span": "a：補助記憶，b：物理的，c：論理的",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：補助記憶，b：論理的，c：物理的",
       "error_span": "a：補助記憶，b：論理的，c：物理的",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -281,5 +281,30 @@
       "claim": "OSによる主記憶の管理と仮想記憶。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "仮想記憶で区別する空間",
+      "rows": [
+        [
+          "物理的な主記憶",
+          "機器に実際に備わっている記憶"
+        ],
+        [
+          "論理的なアドレス空間",
+          "プログラムから使えるように見える範囲"
+        ],
+        [
+          "補助記憶",
+          "使っていない部分を必要に応じて待避"
+        ]
+      ],
+      "caption": "OSが見えている住所と実際の置き場所を対応付ける"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q062.webp"
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。基盤モデルです。",
+      "say": "正解はウ。広い分野のデータで訓練し、さまざまな目的に調整できる基盤モデルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "基盤モデルは、幅広く大量のデータで訓練されたモデルです。ファインチューニングなどで個別の用途に適応させられることが、設問の特徴に当たります。",
+      "say": "ウは、基盤モデルでした。最初に多くの種類の情報で訓練し、広い用途に使える土台を作ります。その後、例えば文章の要約といった仕事に合わせて調整できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アノテーションは、学習データなどに正解ラベルや説明を付ける作業です。大量のデータで訓練されたモデルそのものの名称ではありません。",
+      "say": "アは、アノテーションでした。写真に名前を付けるように、学習に使うデータに説明や正解を付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エキスパートシステムは、専門家の知識などをルールとして使い、推論するシステムです。幅広いデータで訓練し様々な用途に適応させる基盤モデルとは仕組みが異なります。",
+      "say": "イは、エキスパートシステムでした。専門家の知識や判断の決まりを利用し、特定の仕事を助けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "畳み込みニューラルネットワークは、画像処理などに使うニューラルネットワークの構造の一つです。幅広い用途への適応を特徴とするモデルの総称を問う設問には当たりません。",
+      "say": "エは、畳み込みニューラルネットワークでした。画像の近くにある点などの関係から特徴を取り出すモデルの作り方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "幅広い用途への適応を土台として支えるのが基盤モデルです。",
+      "say": "基盤モデルを土台にすれば、特定の仕事に合わせて追加の学習などで調整できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "アノテーション",
       "error_span": "アノテーション",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "エキスパートシステム",
       "error_span": "エキスパートシステム",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "基盤モデル",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "畳み込みニューラルネットワーク",
       "error_span": "畳み込みニューラルネットワーク",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -247,6 +255,33 @@
     {
       "claim": "解説に用いた用語・仕組みの確認資料。",
       "source": "https://www.ipa.go.jp/digital/kaihatsu/rqr7mi000000f5up-att/req-mgmt-hb.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "基盤モデルを仕事に合わせる",
+      "rows": [
+        [
+          "最初の学習",
+          "広範囲の大量データで訓練"
+        ],
+        [
+          "基盤モデル",
+          "幅広い用途に使う出発点"
+        ],
+        [
+          "用途に合わせる",
+          "追加学習などで具体的な仕事に適応"
+        ]
+      ],
+      "caption": "ファインチューニングは目的に合わせて既存のモデルを調整すること"
     }
   ]
 }

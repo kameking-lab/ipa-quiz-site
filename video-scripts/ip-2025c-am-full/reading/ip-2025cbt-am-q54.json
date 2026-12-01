@@ -194,7 +194,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。30パーセントです。",
+      "say": "正解はア。1000件を扱うのにかかる時間は、全体で30パーセント短くなりました。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "導入前の総対応時間を100とすると、グループエーが60、グループビーが40です。エーの時間だけが半分になるので、導入後は30と40を足した70です。100から70への減少なので、全体では30パーセント短縮です。件数の割合である80パーセントを、そのまま時間の割合として使わないことがポイントです。",
+      "say": "条件は、1000件のうち、エーが800件で元の時間の60パーセント、ビーは200件で40パーセントです。導入後、エーの時間は半分、ビーは同じです。元の時間を100とすると、エーは60から30、ビーは40のままです。合計は70です。100から30減ったので、アの30パーセント短縮です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全体の時間の短縮率は、導入前の時間配分から求めます。",
+      "say": "件数ではなく、もともと各グループが使っていた時間の割合を使って計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "40",
       "error_span": "40",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "50",
       "error_span": "50",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "60",
       "error_span": "60",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -311,5 +311,40 @@
       "claim": "正解の数値・部署は原文の条件及び全表データから算出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "問い合わせ対応全体の時間を比べる",
+      "rows": [
+        [
+          "グループA",
+          "元の60 × 0.5 ＝ 30"
+        ],
+        [
+          "グループB",
+          "元の40から変化なし"
+        ],
+        [
+          "導入後の合計",
+          "30 ＋ 40 ＝ 70"
+        ],
+        [
+          "減った割合",
+          "(100 − 70) ÷ 100 ＝ 30%"
+        ]
+      ],
+      "caption": "件数800件を、元の時間の80%と読み替えない",
+      "pinned_numbers": [
+        "全1,000件：A 800件・B 200件",
+        "元の時間の割合 A 60%・B 40%",
+        "Aの時間は50%短縮、Bは同じ"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q054.webp"
   ]
 }

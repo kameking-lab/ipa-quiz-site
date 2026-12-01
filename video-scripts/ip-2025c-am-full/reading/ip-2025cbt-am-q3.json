@@ -190,7 +190,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー、ビー、シー、ディーです。",
+      "say": "正解はイ。県庁、大学、電力事業者、独立行政法人の全てです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "官民データ活用推進基本法の定義は、国や地方公共団体に加え、独立行政法人やその他の事業者が管理、利用、提供するデータを含みます。したがって、県庁、大学、電力事業者、独立行政法人の四つとも該当します。",
+      "say": "イは、県庁、大学、電力事業者、独立行政法人を全て挙げていました。官民データ活用推進基本法は、地方公共団体や独立行政法人、その他の事業者などが管理、利用、提供するデータを対象に含めます。大学や電力事業者のような組織が扱うデータも含むので、どれかを外した組合せでは足りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "官民データには、公的機関だけでなく事業者のデータも含まれます。",
+      "say": "官民データという名前のとおり、行政機関が扱うデータと民間事業者が扱うデータを含みます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,8 +232,10 @@
       "verdict": "incorrect",
       "judgement_span": "a，b，c",
       "error_span": "a，b，c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -241,23 +243,29 @@
       "judgement_span": "a，b，c，d",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a，b，d",
       "error_span": "a，b，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "a，c，d",
       "error_span": "a，c，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [

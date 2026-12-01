@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ゴーグルで仮想の災害現場を体験する防災訓練です。",
+      "say": "正解はア。作られた空間に入り、防災訓練をする事例です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ブイアールは、仮想空間を体験する技術です。アではゴーグル内の仮想の災害現場を体験しています。イ、ウ、エはいずれも現実の映像に家具、建物、生物の動画などを重ねるエーアールの事例です。",
+      "say": "アは、ゴーグルの中の仮想空間で、火災や地震から避難する練習、でした。周囲の光景そのものを作って体験するので、ブイアールです。イの実際の部屋に家具を置く、ウの風景に昔の建物を重ねる、エの図鑑に動画を重ねる、という事例は、現実の映像に追加するエーアールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仮想空間を体験するブイアールと、現実に情報を重ねるエーアールを整理しましょう。",
+      "say": "周囲を仮想の世界に置き換えるのがブイアール、現実の映像に情報を重ねるのがエーアールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,31 +175,39 @@
       "judgement_span": "顔を覆うように頭部にゴーグルを装着し，そのゴーグル内に投影された仮想空間に広がる火災や地震の映像を見ながら避難方法をイメージすることによって，防災訓練が行える。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "家具をオンラインで購入するときに，スマートフォンのカメラを通して画面に映っている現実の自分の部屋に，購入したい家具をリアルタイムに重ねて試し置きできる。",
       "error_span": "家具をオンラインで購入するときに，スマートフォンのカメラを通して画面に映っている現実の自分の部屋に，購入したい家具をリアルタイムに重ねて試し置きできる。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "史跡などにスマートフォンを向けることによって，昔あった建物の画像や説明情報が現実の風景と重なって画面に表示される。",
       "error_span": "史跡などにスマートフォンを向けることによって，昔あった建物の画像や説明情報が現実の風景と重なって画面に表示される。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "図鑑にスマートフォンをかざすことによって，図鑑の絵や写真に重なって生物の動画が見られる。",
       "error_span": "図鑑にスマートフォンをかざすことによって，図鑑の絵や写真に重なって生物の動画が見られる。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -218,6 +226,24 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "現実の映像と作られた映像",
+      "rows": [
+        [
+          "VR",
+          "作られた空間全体を体験する"
+        ],
+        [
+          "AR",
+          "実際の部屋・風景・図鑑に別の情報を重ねる"
+        ]
+      ],
+      "caption": "現実が土台に残るかで見分ける"
     }
   ]
 }

@@ -238,7 +238,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。2300万円です。",
+      "say": "正解はウ。5月31日に残っている売掛金は2300万円です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -251,7 +251,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "売掛金は、売上げを計上していて、まだ回収していない金額です。取引その一とその二は4月30日に全額回収済みです。取引その三の1300万円と取引その四の1000万円が残るので、合計2300万円です。取引その五は受注だけで、売上計上していないため含めません。",
+      "say": "条件は、4月1日の残高が0で、5月31日の残高を求めることです。取引1の800万円と取引2の500万円は、4月中に回収しました。取引3の1300万円と取引4の1000万円は、売上にしていて、5月末までに現金を受け取っていません。取引5の400万円は注文を受けただけです。残る二つを足し、ウの2300万円です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -264,7 +264,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "売上計上済みで未回収の金額だけを足すと、売掛金は2300万円です。",
+      "say": "売掛金に足すのは売上にした金額です。そのうち、すでに代金を受け取った分は除きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -280,16 +280,20 @@
       "verdict": "incorrect",
       "judgement_span": "1,000",
       "error_span": "1,000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1,400",
       "error_span": "1,400",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -297,15 +301,19 @@
       "judgement_span": "2,300",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "2,700",
       "error_span": "2,700",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -349,5 +357,40 @@
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "5月31日に回収していない売上",
+      "rows": [
+        [
+          "取引1・2",
+          "800万円と500万円は4月に回収済み"
+        ],
+        [
+          "取引3・4",
+          "未回収の1,300万円と1,000万円を数える"
+        ],
+        [
+          "取引5",
+          "400万円は受注だけで、売上計上なし"
+        ],
+        [
+          "残高",
+          "1,300 ＋ 1,000 ＝ 2,300万円"
+        ]
+      ],
+      "caption": "売上を計上済みで、まだ回収していない取引を合計",
+      "pinned_numbers": [
+        "4月1日の売掛金 0円",
+        "集計日 5月31日",
+        "取引3 1,300万円・取引4 1,000万円"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q026.webp"
   ]
 }

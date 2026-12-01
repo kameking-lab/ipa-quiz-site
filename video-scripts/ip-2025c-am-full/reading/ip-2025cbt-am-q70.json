@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。バッファオーバーフローです。",
+      "say": "正解はエ。ソフトウェアの弱点が原因の、バッファオーバーフローに有効です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "バッファオーバーフローは、用意された記憶領域を超えるデータの扱いなど、ソフトウェアの欠陥を悪用します。その脆弱性を修正するセキュリティパッチの適用が、直接の対策になります。",
+      "say": "エは、バッファオーバーフローでした。バッファは、データを一時的に入れておく記憶の場所です。入る量を正しく確かめない欠陥があると、周囲の領域にも影響します。修正プログラムで原因の欠陥を直せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "総当たり攻撃は、パスワードなどの候補を次々に試す攻撃です。ソフトウェアの欠陥を修正するだけでなく、試行回数の制限や認証の強化が対策になります。",
+      "say": "アは、総当たり攻撃でした。パスワードなどの照合を繰り返される問題には、試行回数を制限するなどの方法を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ソーシャルエンジニアリングは、人の心理や行動につけ込んで情報を得る手口です。人への働き掛けなので、パッチ適用だけでは防げません。",
+      "say": "イは、ソーシャルエンジニアリングでした。人がだまされて情報を渡す危険への対策には、別の方法で相手を確かめるなどの手続が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "パスワードリスト攻撃は、別のサービスなどから流出した識別情報とパスワードの組合せを使います。パスワードの使い回しを避けることや、多要素認証が対策になります。",
+      "say": "ウは、パスワードリスト攻撃でした。漏れた認証情報による被害は、サービスごとに異なるパスワードと、多要素認証で抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "欠陥を悪用する攻撃には、その欠陥を修正することが対策になります。",
+      "say": "セキュリティパッチは、ソフトウェアにある欠陥を直すための更新です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "総当たり攻撃",
       "error_span": "総当たり攻撃",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "ソーシャルエンジニアリング",
       "error_span": "ソーシャルエンジニアリング",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "パスワードリスト攻撃",
       "error_span": "パスワードリスト攻撃",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "バッファオーバーフロー",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "evidence": [
@@ -240,6 +248,37 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.nic.ad.jp/ja/tech/glos-security.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "危険の原因に合わせた対策",
+      "rows": [
+        [
+          "ソフトウェアの弱点",
+          "修正プログラムを適用"
+        ],
+        [
+          "照合の繰り返し",
+          "試行回数の制限など"
+        ],
+        [
+          "人へのだまし",
+          "別の方法で相手や依頼を確認"
+        ],
+        [
+          "認証情報の流出",
+          "パスワードの使い回しを避け、多要素認証を使う"
+        ]
+      ],
+      "caption": "パッチはソフトウェアにある弱点を修正する"
     }
   ]
 }

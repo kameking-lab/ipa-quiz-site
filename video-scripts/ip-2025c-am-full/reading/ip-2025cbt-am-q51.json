@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。経理とアイティーの知識を有する経営者直轄組織の従業員です。",
+      "say": "正解はエ。経理と技術を理解し、経営者の直轄組織にいる人です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "監査人には、対象を理解する知識と、監査対象から独立した立場が必要です。経理とアイティーの知識があり、対象の開発、運用、利用から独立した経営者直轄組織の従業員が最も適切です。",
+      "say": "エは、経理とアイティーの知識を持つ、経営者直轄組織の従業員、でした。システムの仕組みと経理の仕事を理解し、開発や日々の利用から離れて判断できます。アは運用、イは開発、ウは利用の当事者です。いずれも調べる対象と直接関わっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "監査人は専門知識と独立性の両方で判断します。",
+      "say": "監査人には、内容を理解する知識と、対象の仕事から独立した立場が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "経理システムの運用担当者",
       "error_span": "経理システムの運用担当者",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "経理システムの開発を担当した委託会社の従業員",
       "error_span": "経理システムの開発を担当した委託会社の従業員",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "経理システムの利用者である経理担当者",
       "error_span": "経理システムの利用者である経理担当者",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -210,6 +210,24 @@
     {
       "claim": "システム監査人の独立性、客観性及び能力。",
       "source": "https://www.meti.go.jp/policy/netsecurity/sys-kansa/sys-kansa-2023r.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "内部監査人を選ぶ観点",
+      "rows": [
+        [
+          "知識",
+          "経理業務とITの両方を理解している"
+        ],
+        [
+          "独立性",
+          "開発・運用・利用に直接関わっていない"
+        ]
+      ],
+      "caption": "当事者以外の立場から公平に判断する"
     }
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。3000円です。",
+      "say": "正解はウ。賞金の合計は3000円です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "改善額20万円では、10万より小さいという条件を満たしません。短縮期間3日は7より小さいので、賞金は2000円です。改善額5万円は10万より小さく、短縮期間14日は7より小さいという条件を満たさないので、賞金は1000円です。合計は3000円です。",
+      "say": "条件は、改善額の境目が10万円、短縮期間の境目が7日です。二つの事例は20万円で3日と、5万円で14日です。20万円は10万円未満ではなく、3日は7日未満なので、賞金は2000円です。5万円は10万円未満で、14日は7日未満ではないので、賞金は1000円です。二つを足すと、ウの3000円です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "条件分岐を案件ごとにたどり、得られた賞金を足します。",
+      "say": "改善額で進む先を選び、その先で短縮した期間を比べてから、二つの賞金を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,16 +184,20 @@
       "verdict": "incorrect",
       "judgement_span": "1,000",
       "error_span": "1,000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1,500",
       "error_span": "1,500",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -201,15 +205,19 @@
       "judgement_span": "3,000",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "5,500",
       "error_span": "5,500",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -254,5 +262,36 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=46"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "改善額と短縮期間で賞金を決める",
+      "rows": [
+        [
+          "20万円・3日",
+          "改善額は10万円以上、期間は7日未満 → 2,000円"
+        ],
+        [
+          "5万円・14日",
+          "改善額は10万円未満、期間は7日以上 → 1,000円"
+        ],
+        [
+          "合計",
+          "2,000 ＋ 1,000 ＝ 3,000円"
+        ]
+      ],
+      "caption": "最初に改善額、次に短縮期間を比べる",
+      "pinned_numbers": [
+        "改善額の境目10万円",
+        "短縮期間の境目7日",
+        "事例：20万円・3日と5万円・14日"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q099.webp"
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。3台です。",
+      "say": "正解はイ。必要な装置は最低3台です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1台の不稼働率は、1引く0.9で0.1です。各装置の稼働が独立している通常の計算では、2台とも停止する確率は0.01で、稼働率は0.99です。3台全てが停止する確率は0.001となり、少なくとも1台が動く確率は0.999になります。よって最低3台です。",
+      "say": "条件は、1台の稼働率が0.9で、1台でも動けば全体が使えることです。目標は0.999です。1台が止まる確率は0.1です。それぞれが独立に止まるとして考えます。2台とも止まる確率は0.01なので、稼働率は0.99です。3台とも止まる確率は0.001なので、稼働率は0.999です。ここで初めて届くので、イの3台です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "並列システムは、全台が止まる確率から稼働率を求めます。",
+      "say": "全ての装置が止まる確率を求め、その確率を1から引くと全体の稼働率になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,8 +167,10 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
@@ -176,29 +178,63 @@
       "judgement_span": "3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": "5",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "evidence": [
     {
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=43"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "並列の装置が全て止まる確率",
+      "rows": [
+        [
+          "1台が停止",
+          "1 − 0.9 ＝ 0.1"
+        ],
+        [
+          "2台が全て停止",
+          "0.1² ＝ 0.01 → 稼働率0.99"
+        ],
+        [
+          "3台が全て停止",
+          "0.1³ ＝ 0.001 → 稼働率0.999"
+        ]
+      ],
+      "caption": "装置の停止は独立とし、全停止の確率を1から引く",
+      "pinned_numbers": [
+        "各装置の稼働率0.9",
+        "少なくとも1台動けば稼働",
+        "目標稼働率0.999"
+      ],
+      "progressive": true
     }
   ]
 }

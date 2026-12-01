@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。空欄エーは、ソースプログラム、空欄ビーは、通信プロトコルです。",
+      "say": "正解はエ。保護の対象にソースプログラム、対象外に通信プロトコルを入れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "著作権で保護するのは具体的な表現です。ソースプログラムはその表現に当たります。一方、通信プロトコルはプログラムを作るための規約に当たり、著作権法による保護の対象にはなりません。",
+      "say": "エは、エーがソースプログラム、ビーが通信プロトコル、でした。人が書いたプログラムは、工夫を形にした具体的な表現です。通信プロトコルは、機器同士が通信するときの決まりで、その決まり自体は保護の対象外です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アルゴリズムは解法であり、それ自体は著作権法による保護の対象にはなりません。一方、操作マニュアルは創作性のある表現なら保護の対象となるので、空欄の関係が逆です。",
+      "say": "アは、エーにアルゴリズム、ビーに操作マニュアル、でした。アルゴリズムは問題を解く考え方や手順です。マニュアルには創作性のある文章が含まれる場合があります。イのエーとウのビーもこの点で合いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -187,7 +187,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "著作権法では、具体的な表現と、解法や規約を分けます。",
+      "say": "著作権が保護するのは創作性のある表現です。考え方や、通信の決まりそのものとは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -204,17 +204,18 @@
       "judgement_span": "a：アルゴリズム，b：操作マニュアル",
       "error_span": "a：アルゴリズム，b：操作マニュアル",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a：アルゴリズム，b：通信プロトコル",
       "error_span": "a：アルゴリズム，b：通信プロトコル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
@@ -222,10 +223,9 @@
       "verdict": "incorrect",
       "judgement_span": "a：ソースプログラム，b：操作マニュアル",
       "error_span": "a：ソースプログラム，b：操作マニュアル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-1",
-        "reason-2"
+        "reason-1"
       ]
     },
     {
@@ -234,7 +234,9 @@
       "judgement_span": "a：ソースプログラム，b：通信プロトコル",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -253,6 +255,27 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048#Mp-At_10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "著作権で区別する表現と決まり",
+      "rows": [
+        [
+          "具体的な表現",
+          "創作性のあるプログラムや説明文"
+        ],
+        [
+          "解き方・規約",
+          "アルゴリズム・通信プロトコル"
+        ]
+      ],
+      "caption": "プログラムという表現と、作るときの考え方や規約を区別"
     }
   ]
 }

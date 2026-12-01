@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ノートピーシーの持出し管理を厳重にするリスク低減です。",
+      "say": "正解はエ。ノートパソコンの持出しを厳しく管理するのは、リスク低減です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "移転、回避、低減、保有は、決まった順に実行する手順ではなく、リスクに応じて選ぶ対応です。持出しの管理を厳重にして、紛失や盗難の起きる可能性を抑えることは、リスク低減に該当します。",
+      "say": "エは、持出しを厳しく管理して、紛失や盗難を減らす、でした。持出しは続けながら、起こる可能性を下げるので、低減です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "保険によって、損害発生時の金銭的な負担を他者と分担するのはリスク移転です。リスク回避は、危険を伴う活動そのものを取りやめるなどの対応です。",
+      "say": "ウは、保険を掛けるのをリスク回避とする、でした。保険は、事故の負担の一部を保険会社に引き受けてもらう移転です。アとイがいう決まった実施順ではなく、どの方法を使うかリスクに応じて選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "リスク低減は、発生の可能性や影響を小さくする対応です。",
+      "say": "危険を伴う仕事を取りやめるか、対策を加えるか、負担を分けるか、受け入れるかを考えて対応を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,16 +178,20 @@
       "verdict": "incorrect",
       "judgement_span": "リスク対応の実施手順であり，リスク回避，リスク移転，リスク低減，リスク保有の順番で進める。",
       "error_span": "リスク対応の実施手順であり，リスク回避，リスク移転，リスク低減，リスク保有の順番で進める。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "リスク対応の実施手順であり，リスク保有，リスク低減，リスク移転，リスク回避の順番で進める。",
       "error_span": "リスク対応の実施手順であり，リスク保有，リスク低減，リスク移転，リスク回避の順番で進める。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -195,7 +199,9 @@
       "judgement_span": "リスク対応の選択肢であり，管理対象としたリスクの顕在化に備えて保険を掛けておくことは，リスク回避に該当する。",
       "error_span": "リスク対応の選択肢であり，管理対象としたリスクの顕在化に備えて保険を掛けておくことは，リスク回避に該当する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -203,7 +209,9 @@
       "judgement_span": "リスク対応の選択肢であり，ノートPCの紛失や盗難に備えて社外への持出しをより厳重に管理することは，リスク低減に該当する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -221,6 +229,35 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.mhlw.go.jp/content/10904750/001392095.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "4種類のリスク対応",
+      "rows": [
+        [
+          "低減",
+          "持出しを管理し、紛失の可能性を下げる"
+        ],
+        [
+          "移転",
+          "保険によって事故の負担の一部を移す"
+        ],
+        [
+          "回避",
+          "持出しなど、リスクの原因になる活動をやめる"
+        ],
+        [
+          "保有",
+          "残るリスクを認識した上で引き受ける"
+        ]
+      ],
+      "caption": "4つはリスクに応じて選ぶ対応方法"
     }
   ]
 }

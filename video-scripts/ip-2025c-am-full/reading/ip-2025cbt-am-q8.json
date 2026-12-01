@@ -190,7 +190,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー、ビー、シー、ディーです。",
+      "say": "正解はイ。目的、データの来歴、ラベル付け、不明瞭な画像の4つを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エーは学習目的との適合性、ビーは出所と来歴、シーは目的に合うアノテーションを確認する対策です。ディーも、正解の同定が困難な画像を除き、誤った教師データが混ざることを避けます。四つとも、バイアスの低減や品質の確保に役立ちます。",
+      "say": "イは、エーからディーまで全て、でした。エーは、学ばせたい内容に資料が合うか確認します。ビーは、どこから手に入れ、どう作られたかを調べて偏りを見つけます。シーは、写真に名前を付けるなどのアノテーションを学習目的に合わせます。ディーは、人にも判別できない画像を除外し、曖昧な正解を付けるのを避けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "目的、来歴、正解付け、同定可能性を確認して学習データの品質を整えます。",
+      "say": "学習の結果を良くするには、モデルの作り方だけでなく、資料の選び方と正解の付け方も大切です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,8 +232,10 @@
       "verdict": "incorrect",
       "judgement_span": "a，b",
       "error_span": "a，b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -241,23 +243,29 @@
       "judgement_span": "a，b，c，d",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a，d",
       "error_span": "a，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "b，c，d",
       "error_span": "b，c，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -291,6 +299,32 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "学習データの質を確かめる",
+      "rows": [
+        [
+          "a：目的",
+          "学習の目的に合うデータか"
+        ],
+        [
+          "b：来歴",
+          "どこから来て、どう作られたか"
+        ],
+        [
+          "c：注釈",
+          "学習に合ったラベルを付ける"
+        ],
+        [
+          "d：判別困難",
+          "人に見分けられない画像を除く"
+        ]
+      ],
+      "caption": "偏りや不確かなラベルを学習前に見つける"
     }
   ]
 }

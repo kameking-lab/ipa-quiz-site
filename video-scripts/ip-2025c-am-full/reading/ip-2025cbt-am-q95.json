@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。必要なデータ項目を洗い出し、項目間の関連を整理することです。",
+      "say": "正解はウ。必要なデータ項目を挙げ、項目同士の関係を整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "データベースの設計段階では、業務に必要なデータ項目を洗い出し、その項目の間にどのような関連があるかを整理します。設計のためのデータ分析を問うので、ウが該当します。",
+      "say": "ウは、必要な項目を洗い出し、項目の関連を整理する、でした。例えば、注文と商品をどの番号で結び付けるかを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはデータウェアハウスから用途に応じたデータを取り出す処理です。設計で必要な項目や関連を整理する作業とは段階が異なります。",
+      "say": "アは、データを集めた倉庫から、仕事に必要な情報を取り出す、でした。すでにあるデータを活用する作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは条件に合う行を抽出する処理で、関係データベースでは選択と呼びます。設計する項目や関連を洗い出すこととは異なります。",
+      "say": "イは、条件に合う行を取り出す、でした。出来上がった表から必要な行を探します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは蓄積された大量のデータから有用な知見を探す分析です。データベースを設計するためのデータ項目の整理とは目的が異なります。",
+      "say": "エは、大量の情報から役に立つ傾向を探す、でした。蓄積したデータを分析して新しい知識を得る作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "設計のデータ分析は、必要な項目とその関連の整理です。",
+      "say": "データベースを作る前に、何の情報を記録し、それがほかの情報とどうつながるかを決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "データウェアハウスから業務ごとに必要な情報を抽出する。",
       "error_span": "データウェアハウスから業務ごとに必要な情報を抽出する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "データ項目の内容が，指定された条件を満足する行だけを抽出する。",
       "error_span": "データ項目の内容が，指定された条件を満足する行だけを抽出する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "必要なデータ項目を洗い出し，項目間の関連を整理する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,13 +231,42 @@
       "judgement_span": "膨大な情報から統計的手法などを用いて，ビジネスに活用できる情報を探索する。",
       "error_span": "膨大な情報から統計的手法などを用いて，ビジネスに活用できる情報を探索する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "evidence": [
     {
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=44"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "設計前に整理する情報",
+      "rows": [
+        [
+          "必要な項目",
+          "注文番号・商品番号など、残すものを挙げる"
+        ],
+        [
+          "項目の関連",
+          "どの注文にどの商品があるかを整理"
+        ],
+        [
+          "設計",
+          "関係を記録できる表の構造を考える"
+        ]
+      ],
+      "caption": "既存のデータから検索・分析する前に、保存の構造を決める"
     }
   ]
 }

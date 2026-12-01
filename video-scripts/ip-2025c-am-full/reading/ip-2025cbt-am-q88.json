@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アイシーカードで入退室管理を行うことです。",
+      "say": "正解はイ。カードを使って、サーバー室などに入れる人を管理する対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "物理的対策は、建物や部屋などへの物理的な接近を管理する対策です。アイシーカードで部屋への入退室を管理するイが該当します。",
+      "say": "イは、部屋ごとに、アイシーカードで入退室を管理する、でした。カードは電子機器ですが、守る対象は部屋への出入りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの通信ログの取得と通信の遮断は、システムの機能で通信を制御する技術的対策です。",
+      "say": "アは、アクセスを記録し、必要なら通信を止める、でした。通信を仕組みで制御する技術的対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの守秘義務の契約や教育、啓発は、人の行動や意識に働き掛ける人的対策です。",
+      "say": "ウは、秘密を守る契約や教育を行う、でした。人の行動に働き掛ける対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのアカウント削除は、システムの利用権限を取り除く技術的対策です。部屋への入退室を管理する物理的対策とは対象が異なります。",
+      "say": "エは、退職した人のアカウントを消す、でした。システムを使える権限を制限する技術的対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "部屋への立入りを管理する対策は物理的対策です。",
+      "say": "物理的な対策は、建物や機器に直接近付けるかを管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "業務に関係のない掲示板やSNSなどへの従業員による書込み，閲覧を防止するために，Webサーバへのアクセスログを取得し，必要に応じて通信を遮断する。",
       "error_span": "業務に関係のない掲示板やSNSなどへの従業員による書込み，閲覧を防止するために，Webサーバへのアクセスログを取得し，必要に応じて通信を遮断する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "サーバ室，執務室などの場所ごとにセキュリティレベルを設定し，従業員ごとのアクセス権が付与されたICカードで入退室管理を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "従業員の採用時には，守秘義務に関する契約書を取り交わし，在籍中は機密情報の取扱いに関する教育，啓発を実施する。",
       "error_span": "従業員の採用時には，守秘義務に関する契約書を取り交わし，在籍中は機密情報の取扱いに関する教育，啓発を実施する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "退職者が，在籍中のアカウントを用いた不正アクセスを行わないように，従業員の退職時にアカウントを削除する。",
       "error_span": "退職者が，在籍中のアカウントを用いた不正アクセスを行わないように，従業員の退職時にアカウントを削除する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -253,6 +261,33 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/ps6vr7000000i9d6-att/syllabus_fe_ver7_2.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "何を守るかで対策を区別",
+      "rows": [
+        [
+          "物理的",
+          "部屋や機器への接近を管理"
+        ],
+        [
+          "人的",
+          "契約や教育を通じて行動に働き掛ける"
+        ],
+        [
+          "技術的",
+          "通信やシステムの権限を制御"
+        ]
+      ],
+      "caption": "カードの技術ではなく、部屋への出入りを守る点を見る"
     }
   ]
 }

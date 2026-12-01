@@ -168,7 +168,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー。安全性、ビー。利便性です。",
+      "say": "正解はイ。他人を受け入れないことは安全性、本人を拒否しないことは利便性につながります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "他人を本人と誤認しにくくすれば、安全性が高まります。本人を誤って拒否しにくくすれば、本人が利用しやすくなるので利便性が高まります。したがって空欄エーは安全性、空欄ビーは利便性です。",
+      "say": "イは、エーが安全性、ビーが利便性、でした。指紋などで本人を確認するとき、他人を誤って通す割合が低いほど、安全性が高まります。本人を誤って止める割合が低いほど、毎回使いやすくなります。アやエは使いやすさを可用性としています。ウは安全性と利便性が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "他人を通さない安全性と、本人を通しやすい利便性を押さえます。",
+      "say": "登録された人を誤って止めることと、他の人を誤って通すことの両方を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,8 +204,10 @@
       "verdict": "incorrect",
       "judgement_span": "a：安全性，b：可用性",
       "error_span": "a：安全性，b：可用性",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
@@ -213,23 +215,29 @@
       "judgement_span": "a：安全性，b：利便性",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a：利便性，b：安全性",
       "error_span": "a：利便性，b：安全性",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "a：利便性，b：可用性",
       "error_span": "a：利便性，b：可用性",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -268,5 +276,26 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=32"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "生体認証で起こる2種類の誤り",
+      "rows": [
+        [
+          "他人受入率を下げる",
+          "他人を誤って通しにくい → 安全性"
+        ],
+        [
+          "本人拒否率を下げる",
+          "本人を誤って拒まない → 利便性"
+        ]
+      ],
+      "caption": "どちら側の人をどのように誤判定するかを見る"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q069.webp"
   ]
 }

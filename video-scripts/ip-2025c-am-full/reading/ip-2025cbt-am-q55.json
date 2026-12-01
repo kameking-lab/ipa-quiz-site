@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーです。",
+      "say": "正解はア。必要な技能が足りない人には、先に研修を計画します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "必要なスキルが要員に不足していれば、トレーニングを計画して補います。したがってエーが適切です。",
+      "say": "アは、エーだけを選んでいました。エーは、仕事に必要な技能が足りなければ研修を計画する、でした。たとえば使ったことがない道具を使うなら、作業までに習う時間を設けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ビーは、必要なスキルより人数確保を常に優先するとしています。人数が足りても必要な作業ができるとは限りません。シーは、役割と責任を計画時に明確にしない点が不適切です。",
+      "say": "イは、エーにビーとシーを加えていました。ビーは、技能より人数を常に優先する、でした。シーは、役割と責任を始まった後で決める、でした。人数がそろっても技能が足りなければ困りますし、役割は計画段階で明らかにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "要員計画では、人数だけでなく必要な技能と役割も定めます。",
+      "say": "要員の計画では、担当する役割、責任、仕事に必要な技能を明らかにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "a，c",
       "error_span": "a，c",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "c",
       "error_span": "c",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -277,6 +277,31 @@
     {
       "claim": "プロジェクトの要員、役割、責任と必要な資源の管理。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "人を配置する前に決めること",
+      "rows": [
+        [
+          "役割",
+          "誰が何を受け持つか明らかにする"
+        ],
+        [
+          "必要な技能",
+          "仕事で使う技術を調べる"
+        ],
+        [
+          "不足する技能",
+          "研修で補う計画を立てる"
+        ]
+      ],
+      "caption": "人数を確保するだけでは、必要な作業ができるとは限らない"
     }
   ]
 }

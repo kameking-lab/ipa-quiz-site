@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。9です。",
+      "say": "正解はエ。出力は9です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "初期値は0です。アイが1から7までのうち、3で割った余りが0になるのは3と6です。この二つを加算するので、トータルバリューは0足す3足す6で9となり、9を出力します。",
+      "say": "条件は、合計を0にして、1から7までを順番に調べ、3で割った余りが0の数だけ足すことです。1と2は足しません。3で初めて足します。4と5は足さず、6を足し、7は足しません。最後の合計は0に3と6を足した、エの9です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "条件を満たす3と6だけを足す処理です。",
+      "say": "3で割り切れる数を選び、選ばれた3と6だけを足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,24 +184,30 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "7",
       "error_span": "7",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -209,7 +215,9 @@
       "judgement_span": "9",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -244,5 +252,40 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=37"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "3で割った余りを調べる",
+      "rows": [
+        [
+          "1・2",
+          "余りがあるので、合計は0のまま"
+        ],
+        [
+          "3",
+          "余りが0なので、合計は3"
+        ],
+        [
+          "4・5・6",
+          "4と5は足さず、6を足して合計9"
+        ],
+        [
+          "7",
+          "足さない。合計9を出力"
+        ]
+      ],
+      "caption": "足すのは1～7の中で3で割り切れる数だけ",
+      "pinned_numbers": [
+        "調べる数 1～7",
+        "初期値 0",
+        "3で割った余りが0の数を加える"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q078.webp"
   ]
 }

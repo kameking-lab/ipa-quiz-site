@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ビーエルイーです。",
+      "say": "正解はア。電力を抑えるブルートゥースの仕様は、ビーエルイーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ビーエルイーは、ブルートゥースの低消費電力向けの仕様です。小さな電力で通信でき、位置や距離の把握にも利用されます。",
+      "say": "アは、ビーエルイーでした。ブルートゥースローエナジーの略で、小さな電力で通信するための仕様です。機器の距離を推定する用途でも使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アイアールディーエーは赤外線を利用する通信です。ブルートゥースの省電力向け仕様ではありません。",
+      "say": "イは、アイアールディーエーでした。赤外線でデータを伝える通信です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エヌエフシーは近距離の無線通信の規格です。ブルートゥースの追加仕様とは別です。",
+      "say": "ウは、エヌエフシーでした。端末を読み取り機に近付けて使う近距離の通信です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ピーエルシーは、電力線を通信に利用する仕組みです。無線通信であるブルートゥースとは異なります。",
+      "say": "エは、ピーエルシーでした。電気を送る電力線を通信にも使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブルートゥースの省電力向け仕様がビーエルイーです。",
+      "say": "小さな電力で通信できるので、電池で長く使うセンサーなどに向いています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -268,6 +268,37 @@
     {
       "claim": "Bluetooth LEの低消費電力と測位への利用。",
       "source": "https://www.bluetooth.com/learn-about-bluetooth/tech-overview/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "機器が通信する方式",
+      "rows": [
+        [
+          "BLE",
+          "ブルートゥースの省電力向け仕様"
+        ],
+        [
+          "IrDA",
+          "赤外線で通信"
+        ],
+        [
+          "NFC",
+          "機器を近付けて通信"
+        ],
+        [
+          "PLC",
+          "電力線を使って通信"
+        ]
+      ],
+      "caption": "電池で長く使うIoT機器に向くのはBLE"
     }
   ]
 }

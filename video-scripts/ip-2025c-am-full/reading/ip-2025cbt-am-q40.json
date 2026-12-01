@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。コストの増加や期日の延期を理由に変更要求を却下してよい、という記述です。",
+      "say": "正解はイ。費用の増加や納期の延期を理由に、変更要求を却下できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "変更管理委員会は、変更による影響を検討して承認又は却下を判断します。コストの増加や期日の延期も判断材料なので、それらを理由に却下してよいといえます。",
+      "say": "イは、費用の増加や予定の遅れを理由に却下できる、でした。例えば小さな機能の追加でも、多くの費用が必要なら、期待する効果と比べて見送ることができます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。変更管理委員会を、プロジェクトのステークホルダ以外の第三者だけで構成する必要はありません。影響を判断できる関係者が審議に参加します。",
+      "say": "アは、関係者以外の第三者で審議する、でした。関係者も委員会で変更の影響を検討できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。スコープに影響する変更も審議の対象になり得ます。スコープを変えない要求に限定するものではありません。",
+      "say": "ウは、作業の範囲を変えない要求だけ受け付ける、でした。作業の範囲に影響する要求も審議の対象になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。変更管理委員会の審議に先立ち、全ての変更をプロジェクトマネージャが承認するという一律の順番ではありません。委員会が承認又は却下を判断します。",
+      "say": "エは、全てを責任者が承認した後で委員会が審議する、でした。決められた手続で、委員会に承認や却下を判断する役割があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変更は影響を評価してから承認又は却下します。",
+      "say": "変更管理委員会は、変更の内容と影響を見て、実施してよいかを判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,6 +236,33 @@
     {
       "claim": "プロジェクトにおける変更要求とその影響の管理。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "変更要求を判断する流れ",
+      "rows": [
+        [
+          "要求",
+          "変えたい内容と目的を伝える"
+        ],
+        [
+          "影響を調べる",
+          "費用・納期・作業範囲などを確認"
+        ],
+        [
+          "決定",
+          "費用と効果を比べて承認・却下を判断"
+        ]
+      ],
+      "caption": "変更の影響が大きければ、委員会で見送ることもある"
     }
   ]
 }

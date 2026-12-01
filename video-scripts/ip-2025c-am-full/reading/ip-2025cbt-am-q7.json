@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピーオーシーです。",
+      "say": "正解はイ。アイデアが実現できそうかを先に試す、ピーオーシーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピーオーシーは、新しい概念やアイディアが実現できるかを、開発前に試して確かめる概念実証です。本格的な開発の前に、成立する見込みを検証する点が特徴です。",
+      "say": "イは、ピーオーシーでした。概念実証という意味です。例えば教室の空き状況をセンサーで調べたいとき、まず一部屋だけで人の出入りを把握できるか試します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シーアールエムは顧客関係管理です。顧客との関係を深めるための考え方で、開発前の実現可能性の検証とは異なります。",
+      "say": "アは、シーアールエムでした。顧客の情報を使って、関係を維持したり深めたりする方法です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "アールエーエスは、信頼性、可用性、保守性をまとめた呼び方です。システムの品質の観点を表し、概念の実証を表す用語ではありません。",
+      "say": "ウは、アールエーエスでした。機器が故障しにくいか、必要なとき使えるか、直しやすいかを表す考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エスエルエーは、提供するサービスの品質などについての合意です。利用者と提供者の間で、サービス水準を明確にするために使います。",
+      "say": "エは、エスエルエーでした。サービスの提供者と利用者が、稼働率などの水準を合意することです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本格開発の前に概念の実現可能性を確かめるのがピーオーシーです。",
+      "say": "本格的に作る前に、中心となる考えがうまくいくかを小さく試します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "CRM",
       "error_span": "CRM",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "PoC",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "RAS",
       "error_span": "RAS",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "SLA",
       "error_span": "SLA",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -271,6 +279,33 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "本格開発の前に小さく試す",
+      "rows": [
+        [
+          "アイデア",
+          "何を実現したいか決める"
+        ],
+        [
+          "PoC",
+          "大切な部分が実際に動くか確かめる"
+        ],
+        [
+          "次の判断",
+          "結果を見て本格開発に進むか決める"
+        ]
+      ],
+      "caption": "概念実証では製品全体を完成させる必要はない"
     }
   ]
 }

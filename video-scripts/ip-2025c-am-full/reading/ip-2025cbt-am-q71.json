@@ -168,7 +168,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。エー。低い、ビー。メガヘルツです。",
+      "say": "正解はエ。回り込みやすいのは周波数が低い電波で、単位はメガヘルツです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "周波数が低い電波ほど障害物の裏側へ回り込みやすくなります。携帯電話のプラチナバンドの700から900という値の単位はメガヘルツです。したがって空欄エーは低い、空欄ビーはメガヘルツです。",
+      "say": "エは、周波数が低く、単位はメガヘルツ、でした。周波数は、電波が1秒に何回振動するかです。低い周波数の電波ほど、障害物の裏に回り込みやすい傾向があります。設問の700から900はメガヘルツ帯です。アとイの高いという部分、アとウのギガヘルツという単位は合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "プラチナバンドは低い周波数の回り込みやすさが特徴です。",
+      "say": "プラチナバンドは、携帯電話の電波のうち、障害物があっても届きやすい周波数帯です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,24 +204,30 @@
       "verdict": "incorrect",
       "judgement_span": "a：高い，b：GHz",
       "error_span": "a：高い，b：GHz",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a：高い，b：MHz",
       "error_span": "a：高い，b：MHz",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a：低い，b：GHz",
       "error_span": "a：低い，b：GHz",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -229,7 +235,9 @@
       "judgement_span": "a：低い，b：MHz",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -283,5 +291,30 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=33"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "プラチナバンドの周波数と特徴",
+      "rows": [
+        [
+          "周波数が低い",
+          "障害物の裏側に回り込みやすい"
+        ],
+        [
+          "設問の範囲",
+          "700 MHz帯～900 MHz帯"
+        ],
+        [
+          "名称",
+          "携帯電話で使うプラチナバンド"
+        ]
+      ],
+      "caption": "700～900の単位はMHz"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q071.webp"
   ]
 }

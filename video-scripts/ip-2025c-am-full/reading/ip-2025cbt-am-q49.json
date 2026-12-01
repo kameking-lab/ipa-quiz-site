@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。問合せの受付時間を拡大することが可能になる、という効果です。",
+      "say": "正解はウ。電話の受付時間を過ぎても、問い合わせを受けられるようになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "自動応答するチャットボットなら、オペレーターが対応する午前9時から午後6時までの時間帯以外にも問合せを受け付けられます。人のスキルやエフエーキューの内容は、導入だけで自動的に充実するものではありません。",
+      "say": "ウは、問い合わせを受け付ける時間を広げられる、でした。電話対応は午前9時から午後6時までです。チャットボットは人が席にいなくても、自動で質問に応えられます。アやイのように、人の技能が自動で上がる仕組みではありません。エの質問集を充実させるには、別に内容を考える作業が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自動応答によって問合せを受け付けられる時間が広がります。",
+      "say": "自動応答なら、人が対応できない時間帯にも、よくある質問を受け付けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "オペレーターのチャットのスキルが向上する。",
       "error_span": "オペレーターのチャットのスキルが向上する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "オペレーターの電話対応のスキルが向上する。",
       "error_span": "オペレーターの電話対応のスキルが向上する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホームページ上に掲載しているFAQの内容が充実する。",
       "error_span": "ホームページ上に掲載しているFAQの内容が充実する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -215,6 +215,24 @@
     {
       "claim": "サービスデスクの役割とFAQ、チャットボット。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "電話とチャットボットの対応",
+      "rows": [
+        [
+          "電話",
+          "オペレーターが9時～18時に応答"
+        ],
+        [
+          "チャットボット",
+          "営業時間外にも自動で質問を受け付ける"
+        ]
+      ],
+      "caption": "人が対応できない時間にも窓口を広げられる"
     }
   ]
 }

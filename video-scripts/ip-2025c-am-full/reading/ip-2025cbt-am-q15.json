@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。カンパニー制組織です。",
+      "say": "正解はア。社内で事業ごとに独立性を持たせるカンパニー制組織です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "カンパニー制組織は、事業領域ごとの組織を、独立した会社のように運営する形態です。各組織に権限と採算責任を持たせることで、意思決定の迅速化と独立採算を進めます。",
+      "say": "アは、カンパニー制組織でした。一つの会社の中でも事業を別々の会社のように運営し、事業ごとの収支や意思決定に責任を持たせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "機能別組織は、営業、開発、人事などの職能で分けます。事業ごとに独立した会社のような単位を置く形態とは、組織を分ける軸が異なります。",
+      "say": "イは、機能別組織でした。製造、販売、経理など、仕事の種類で組織を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "プロジェクト組織は、特定の課題や目的のために編成します。事業領域ごとに独立採算の単位を設けることが中心ではありません。",
+      "say": "ウは、プロジェクト組織でした。特定の目的のために人を集める組織です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "マトリックス組織は、職能と事業など複数の組織の軸を組み合わせます。事業ごとの独立性を高めるカンパニー制とは構造が異なります。",
+      "say": "エは、マトリックス組織でした。所属部署とプロジェクトなど、二つの軸で管理します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事業領域ごとの自立と採算責任に着目するのがカンパニー制です。",
+      "say": "事業の責任者に判断と収支の責任を持たせ、現場で決められることを増やします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "カンパニー制組織",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "機能別組織",
       "error_span": "機能別組織",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "プロジェクト組織",
       "error_span": "プロジェクト組織",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "マトリックス組織",
       "error_span": "マトリックス組織",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "evidence": [
@@ -249,6 +257,37 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "人や仕事の分け方",
+      "rows": [
+        [
+          "カンパニー制",
+          "事業ごとに独立した単位で進める"
+        ],
+        [
+          "機能別",
+          "製造・販売など仕事の種類で分ける"
+        ],
+        [
+          "プロジェクト",
+          "特定の目的に合わせて集める"
+        ],
+        [
+          "マトリックス",
+          "部署と事業など複数の軸で管理"
+        ]
+      ],
+      "caption": "収支の責任を事業ごとに持つのがカンパニー制の手掛かり"
     }
   ]
 }

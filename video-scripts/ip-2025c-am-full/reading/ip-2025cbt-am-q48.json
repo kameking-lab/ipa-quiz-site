@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーです。",
+      "say": "正解はア。対象になるのは、プロジェクトで作る成果物です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "プロジェクトのスコープは、そのプロジェクトで作成する成果物や実施する作業の範囲です。エーの成果物は対象です。ビーの市販ツールは作業に使う道具、シーの顧客の要求文書は範囲を定めるための入力情報です。",
+      "say": "アは、エーの成果物だけを選んでいました。完成したプログラムなど、プロジェクトが作って顧客へ渡すものは範囲に入ります。ビーの市販ツールは作業に使う道具です。シーの顧客が作った要求書も、プロジェクトが作る成果物ではなく、仕事の出発点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作成する成果物と、作業に使う道具や入力情報を分けましょう。",
+      "say": "プロジェクトのスコープは、引き受けて実行する作業と、その結果として作るものの範囲です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "a，b",
       "error_span": "a，b",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "b，c",
       "error_span": "b，c",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "c",
       "error_span": "c",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -266,6 +266,28 @@
     {
       "claim": "プロジェクトの成果物と作業の範囲。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "成果物と作業の材料を区別",
+      "rows": [
+        [
+          "a：成果物",
+          "プロジェクトで作るもの"
+        ],
+        [
+          "b：市販ツール",
+          "仕事を進めるために使うもの"
+        ],
+        [
+          "c：顧客の要求書",
+          "必要な内容を把握するための資料"
+        ]
+      ],
+      "caption": "成果物として引き受けた範囲に着目する"
     }
   ]
 }

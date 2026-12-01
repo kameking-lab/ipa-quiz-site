@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アイピーランドスケープ、インテレクチュアル、プロパティー、ランドスケープ、です。",
+      "say": "正解はイ。事業情報に知財情報を加えて、経営の判断に使う分析です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アイピーランドスケープは、事業や経営に関する情報に知財情報を組み込んで分析し、その結果を事業戦略や経営戦略に反映させる取組です。知財情報を経営判断と結び付ける点が決め手です。",
+      "say": "イは、アイピーランドスケープでした。知財とは、発明や商標などです。売上や市場の情報と特許の情報を合わせ、今の立ち位置や今後の可能性を経営者と共有します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シーブイシーは、事業会社がベンチャー企業などへ投資する取組です。知財情報を事業情報と組み合わせて分析すること自体を指す用語ではありません。",
+      "say": "アは、シーブイシーでした。企業が主に新しい事業会社へ投資し、連携などを目指します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エムオーティーは技術経営です。技術を経営に生かす広い考え方で、知財情報を組み込んだ分析を指す今回の用語とは範囲が異なります。",
+      "say": "ウは、エムオーティーでした。企業の成長に向けて、技術の開発や活用を経営に結び付けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "スウォット分析では、強み、弱み、機会、脅威を整理します。知財情報を組み合わせて戦略に反映するという今回の定義そのものではありません。",
+      "say": "エは、スウォット分析でした。強みと弱み、機会と脅威を整理する枠組みです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "知財情報を経営判断に結び付けるのがアイピーランドスケープです。",
+      "say": "事業のデータに特許なども組み合わせると、自社や競合の技術を踏まえて将来を考えられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "CVC（Corporate Venture Capital）",
       "error_span": "CVC（Corporate Venture Capital）",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "IPランドスケープ（Intellectual Property Landscape）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "MOT（Management of Technology）",
       "error_span": "MOT（Management of Technology）",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "SWOT分析",
       "error_span": "SWOT分析",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -286,6 +294,33 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "IPランドスケープで組み合わせる情報",
+      "rows": [
+        [
+          "事業・経営",
+          "売上・市場・競合などの情報"
+        ],
+        [
+          "知的財産",
+          "自社や他社の特許・商標などの情報"
+        ],
+        [
+          "まとめる",
+          "現在の立ち位置と将来の選択肢を共有"
+        ]
+      ],
+      "caption": "分析結果を事業戦略や経営戦略の判断に使う"
     }
   ]
 }

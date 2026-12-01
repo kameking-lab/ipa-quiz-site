@@ -177,7 +177,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー、シーです。",
+      "say": "正解はイ。規制の対象は、エーとシーの組合せです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エーは他人の識別符号を、正当な理由なく第三者に提供する行為です。シーは他人のアイディーとパスワードを無断で使用してアクセスする行為です。どちらも不正アクセス禁止法の規制対象です。",
+      "say": "イは、エーとシーでした。エーは、正当な理由がないまま他人の認証情報を第三者へ渡すことです。シーは、本人の許可なく認証情報を使ってメールを閲覧することです。前者は不正に情報を提供する行為、後者は不正にサービスを使う行為に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ビーのマルウェア作成は、他人の識別符号の提供や無断アクセスそのものではありません。この問では、他の法令で問題になる可能性と、不正アクセス禁止法の規制対象かどうかを分けます。",
+      "say": "ウは、ビーとシーを選ぶ組合せでした。ビーが挙げる悪意あるソフトの作成自体は、この法律で問われている不正アクセスなどの行為とは区別されます。エーが抜け、ビーが入るので合いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "識別符号の無断提供と無断使用を、不正アクセス禁止法の対象として押さえます。",
+      "say": "本人の許可なく認証情報を渡したり、使ったりする行為には、不正アクセス禁止法の規制が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,8 +232,10 @@
       "verdict": "incorrect",
       "judgement_span": "a，b，c",
       "error_span": "a，b，c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -241,7 +243,9 @@
       "judgement_span": "a，c",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -249,15 +253,19 @@
       "judgement_span": "b",
       "error_span": "b",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "c",
       "error_span": "c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -286,6 +294,31 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://laws.e-gov.go.jp/law/411AC0000000128"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "認証情報を扱う行為の区別",
+      "rows": [
+        [
+          "a",
+          "正当な理由なく他人の認証情報を第三者に提供"
+        ],
+        [
+          "c",
+          "本人の許可なく認証情報を使用"
+        ],
+        [
+          "b",
+          "悪意あるソフトの作成自体は設問の規制と別"
+        ]
+      ],
+      "caption": "不正アクセス禁止法で問われる行為を見分ける"
     }
   ]
 }

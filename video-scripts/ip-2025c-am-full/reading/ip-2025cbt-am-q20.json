@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。システム化する業務の分野に関する情報技術動向です。",
+      "say": "正解はイ。取り組む業務で、どんな情報技術が使われているかを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "システム化構想では、業務をどのようにシステム化するか、方向性を考えます。そこで必要なのは、対象業務に活用できる情報技術の動向です。具体的な開発見積りや発注元の役割、技術者の資格は、方向性が定まった後の計画や調達で検討する情報です。",
+      "say": "イは、業務の分野に関する技術の動向、でした。構想の段階では、どんな仕事を、どんな技術で変えられそうかの材料を集めます。アの詳しい費用の見積りや、ウの発注側の役割は、計画や実施の内容が固まってから検討します。エの資格は技術者個人の情報で、将来の構想を考えるための技術の動向とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "構想段階では、業務に使える技術の動向から方向性を検討します。",
+      "say": "構想を練るときは、実現できそうな方法を知ってから、費用や役割を具体的に詰めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,8 +174,10 @@
       "verdict": "incorrect",
       "judgement_span": "システム化計画に基づいた開発コストの見積り",
       "error_span": "システム化計画に基づいた開発コストの見積り",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -183,23 +185,29 @@
       "judgement_span": "システム化する業務の分野に関する情報技術動向",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "システム構築を進めるに当たっての発注元企業の役割",
       "error_span": "システム構築を進めるに当たっての発注元企業の役割",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ベンダー企業の技術者が保有している技術資格",
       "error_span": "ベンダー企業の技術者が保有している技術資格",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "evidence": [
@@ -210,6 +218,24 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "構想と具体化の流れ",
+      "rows": [
+        [
+          "構想",
+          "業務の課題と、使えそうな技術を調べる"
+        ],
+        [
+          "具体化",
+          "費用・発注の条件・担当の役割を詰める"
+        ]
+      ],
+      "caption": "システム化構想では、実現の候補を広く知る"
     }
   ]
 }

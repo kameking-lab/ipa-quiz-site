@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ホスト名やドメイン名とアイピーアドレスを対応付ける仕組みです。",
+      "say": "正解はウ。ホスト名やドメイン名と、アイピーアドレスを対応付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ディーエヌエスはホスト名やドメイン名とアイピーアドレスを対応付け、名前を使った通信を可能にする仕組みです。",
+      "say": "ウは、名前とアイピーアドレスを結び付ける仕組み、でした。例えばサイトの名前を入力すると、ディーエヌエスで通信する相手のアイピーアドレスを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。アイピーアドレスなどを自動的に割り当てるのはディーエイチシーピーです。名前からアドレスを調べるディーエヌエスと区別します。",
+      "say": "アは、機器が使うアイピーアドレスを自動で割り当てる、でした。これはディーエイチシーピーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ブラウザとウェブサーバ間の通信を暗号化する仕組みはティーエルエスなどです。ディーエヌエスの名前解決とは別の役割です。",
+      "say": "イは、ブラウザーとサーバーの通信を暗号で保護する、でした。暗号化に使うのはティーエルエスなどです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。この問のディーエヌエスが対応付けるのは名前とアイピーアドレスです。ランの機器識別に使うマックアドレスと混同しないようにします。",
+      "say": "エは、名前をマックアドレスに結び付ける、でした。マックアドレスは同じネットワーク内の機器を識別するためなどに使い、ここで名前から調べるのはアイピーアドレスです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "名前からアイピーアドレスを調べる仕組みがディーエヌエスです。",
+      "say": "人が使いやすい名前から、コンピューターが通信に使う宛先を調べる仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,6 +258,33 @@
     {
       "claim": "DNSによるホスト名とアドレス情報の対応。",
       "source": "https://www.rfc-editor.org/rfc/rfc1034.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "通信に関わる仕組みと役割",
+      "rows": [
+        [
+          "DNS",
+          "名前に対応するIPアドレスを調べる"
+        ],
+        [
+          "DHCP",
+          "機器にIPアドレスなどの設定を割り当てる"
+        ],
+        [
+          "TLS",
+          "通信の内容を暗号化して保護"
+        ]
+      ],
+      "caption": "機器に住所を割り当てることと、名前から住所を引くことを区別"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1200個です。",
+      "say": "正解はイ。利益を1000万円にするには、あと1200個必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "売上げ6000万円を5000個で割ると、販売単価は1万2000円です。1個当たりの変動費7000円を引くと、追加で1個売るごとに利益は5000円増えます。目標までに必要な利益は、1000万円から400万円を引いた600万円です。600万円を5000円で割ると1200個となります。",
+      "say": "条件は、5000個で売上6000万円、今の利益は400万円、1個の変動費は7000円です。目標の利益は1000万円です。売上を個数で割ると、1個の売値は1万2000円です。そこから変動費を引くと、1個売るごとに利益が5000円増えます。目標にはあと600万円必要です。600万円を5000円で割るので、イの1200個です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な利益の増加額を、追加1個当たりの利益増加額で割って求めます。",
+      "say": "目標までに増やす利益を、1個売るごとに増える利益で割れば、追加で売る個数が分かります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,8 +174,10 @@
       "verdict": "incorrect",
       "judgement_span": "500",
       "error_span": "500",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -183,29 +185,67 @@
       "judgement_span": "1,200",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "6,200",
       "error_span": "6,200",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "7,500",
       "error_span": "7,500",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "evidence": [
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "追加で何個売ればよいか",
+      "rows": [
+        [
+          "1個の売値",
+          "60,000,000 ÷ 5,000 ＝ 12,000円"
+        ],
+        [
+          "1個で増える利益",
+          "12,000 − 7,000 ＝ 5,000円"
+        ],
+        [
+          "必要な利益の増加",
+          "1,000万 − 400万 ＝ 600万円"
+        ],
+        [
+          "追加個数",
+          "6,000,000 ÷ 5,000 ＝ 1,200個"
+        ]
+      ],
+      "caption": "目標までの差を求め、1個当たりの利益で割る",
+      "pinned_numbers": [
+        "販売5,000個・売上6,000万円",
+        "変動費7,000円/個",
+        "現在の利益400万円・目標1,000万円"
+      ],
+      "progressive": true
     }
   ]
 }

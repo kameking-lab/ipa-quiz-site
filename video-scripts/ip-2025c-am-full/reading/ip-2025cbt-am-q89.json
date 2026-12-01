@@ -193,7 +193,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エー、ビー、ディーです。",
+      "say": "正解はア。エー、ビー、ディーは、エーさんが必要な鍵を持っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エーは共通鍵を共有しているので、エーさんもその鍵で復号できます。ビーはエーさんの公開鍵で暗号化しているので、対応するエーさんの秘密鍵で復号できます。ディーはビーさんの秘密鍵に対応するビーさんの公開鍵で復号できるので、エーさんも読めます。一方、シーの復号にはビーさんの秘密鍵が必要です。したがってエー、ビー、ディーです。",
+      "say": "アは、エー、ビー、ディーでした。エーでは、二人が持つ共通鍵で元に戻せます。ビーでは、自分の公開鍵に対応する自分の秘密鍵を使えます。ディーは、設問の方式ではビーさんの秘密鍵と組になる公開鍵を使います。この場合は、ほかの人にも公開された鍵で読めるので、秘密を保つ目的には使えません。シーにはビーさんの秘密鍵が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "暗号化した鍵に対応する復号鍵を、エーさんが使えるかを確かめます。",
+      "say": "共通鍵の方式では同じ鍵、公開鍵の方式では組になったもう一方の鍵を使う、という設問です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,31 +230,39 @@
       "judgement_span": "a，b，d",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a，c，d",
       "error_span": "a，c，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "b，d",
       "error_span": "b，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "c，d",
       "error_span": "c，d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -297,6 +305,32 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.nic.ad.jp/ja/tech/glos-security.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "Aさんが使える鍵を確認",
+      "rows": [
+        [
+          "a：2人の共通鍵",
+          "Aさんも同じ鍵を持つ"
+        ],
+        [
+          "b：Aさんの公開鍵",
+          "Aさんの秘密鍵が対応"
+        ],
+        [
+          "c：Bさんの公開鍵",
+          "Bさんの秘密鍵が必要"
+        ],
+        [
+          "d：Bさんの秘密鍵",
+          "設問の方式ではBさんの公開鍵で処理"
+        ]
+      ],
+      "caption": "復号に必要な鍵をAさんが使えるかで判断"
     }
   ]
 }

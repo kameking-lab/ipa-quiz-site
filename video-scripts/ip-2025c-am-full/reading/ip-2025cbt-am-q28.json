@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。事前に学習したデータを基に新しいコンテンツを生成するものです。",
+      "say": "正解はエ。学習した情報を基に、指示に沿った新しい文章や画像などを作ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "生成エーアイは、事前に学習したデータを基に、指示に応じた文章や画像などの新しいコンテンツを作ります。学習済みのモデルを使うので、一切の学習を必要としないというアは誤りです。",
+      "say": "エは、事前に学んだデータを基に、自然言語の指示で新しい内容を作る、でした。自然言語は、普段話す日本語などです。例えば説明文を書いてと頼むと新しい文を組み立てます。アのように、全く学習をしない仕組みではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、学習した相関などを使って将来の値を予測する説明です。新しいコンテンツを生成することとは、出力の目的が異なります。",
+      "say": "イは、過去のデータを学び、今の数値から将来を予測する、でした。売上の予測などに使うモデルの説明です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはアールピーエーの説明です。決めたシナリオに従って事務作業を自動化するもので、指示に応じたコンテンツの生成とは異なります。",
+      "say": "ウは、決めた手順どおり動くロボットで事務を自動化する、でした。アールピーエーの説明です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生成エーアイは、学習済みのデータを基に新しいコンテンツを生成します。",
+      "say": "生成エーアイの特徴は、人の指示と学習した情報から新しい内容を組み立てることです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,8 +200,10 @@
       "verdict": "incorrect",
       "judgement_span": "一切の学習を必要とせずに，新しいコンテンツを生成する。",
       "error_span": "一切の学習を必要とせずに，新しいコンテンツを生成する。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "過去のデータから項目間の相関などを学習したモデルを用いて，現在のデータから将来の値を予測して出力する。",
       "error_span": "過去のデータから項目間の相関などを学習したモデルを用いて，現在のデータから将来の値を予測して出力する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "作成したシナリオに基づいて動作するソフトウェアロボットによって，業務を自動化する。",
       "error_span": "作成したシナリオに基づいて動作するソフトウェアロボットによって，業務を自動化する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "自然言語で指示された内容に従って，事前に学習したデータを基に，新しいコンテンツを生成する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -248,6 +256,32 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "AIとソフトウェアの目的を比べる",
+      "rows": [
+        [
+          "生成AI",
+          "指示を基に文章や画像などを新しく作る"
+        ],
+        [
+          "予測モデル",
+          "過去の傾向などから将来の値を見積もる"
+        ],
+        [
+          "RPA",
+          "決めた操作をソフトウェアが代行"
+        ]
+      ],
+      "caption": "新しい内容を作る用途と、値を予測する用途を区別"
     }
   ]
 }

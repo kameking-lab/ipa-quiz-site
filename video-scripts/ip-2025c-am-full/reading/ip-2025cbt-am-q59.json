@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。要求事項への適合性だけでなく、アイエスエムエス活動の有効性も判定する、という記述です。",
+      "say": "正解はア。規格や組織の要求を満たすかに加え、活動が組織に役立つかを判定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "内部監査では、規格の要求事項と、組織自身が定めた要求事項の両方を基準にします。形だけの適合性にとどまらず、アイエスエムエスが有効に実施、維持されているかも確認します。",
+      "say": "アは、監査の基準に合うかと、情報を守る活動が役立つかの両方を判定する、でした。例えば手順書があることと、その手順で記録を守れていることを別々に見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。内部監査の基準には組織自身の要求事項だけでなく、ジス、キュー、27001の要求事項も含めます。",
+      "say": "イは、組織が決めたことだけを基準にする、でした。ジス キュー27001の要求事項も確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。監査プログラムを計画するときは、前回の監査結果も考慮します。以前に見付かった問題は、次の監査で重視する点を考える材料になります。",
+      "say": "ウは、前回の監査結果を考慮しない、でした。前に分かった問題は、今回の監査の計画を決める材料です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。内部監査は計画した間隔で実施します。不定期かつ抜き打ちだけを原則とするものではありません。",
+      "say": "エは、不定期の抜き打ちを原則とする、でした。内部監査は計画した間隔で行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アイエスエムエス内部監査は、要求への適合性と運用の有効性を確かめます。",
+      "say": "内部監査では、決めたことを守るだけでなく、情報を守る仕組みが実際に働くかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -248,6 +248,29 @@
     {
       "claim": "ISMSの要求事項に対する適合性と運用の有効性。",
       "source": "https://www.jipdec.or.jp/archives/publications/JIP-ISMS111-4.0.pdf#page=69"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "内部監査で確認する2つのこと",
+      "rows": [
+        [
+          "適合性",
+          "規格と組織が定めた要求を満たす"
+        ],
+        [
+          "有効性",
+          "仕組みが運用され、情報の保護に役立つ"
+        ]
+      ],
+      "caption": "前回の結果などを考えて監査計画を立てる"
     }
   ]
 }

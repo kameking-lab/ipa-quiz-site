@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ダブリューピーエー2の説明です。",
+      "say": "正解はエ。無線通信の暗号化で、ウェップより信頼性が高いのはダブリューピーエー2です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ダブリューピーエー2は、ウェップよりも高い信頼性をもつ無線通信の暗号化技術です。ほかの肢は、用語と説明している機能の対応が異なります。",
+      "say": "エは、ダブリューピーエー2が古いウェップより信頼できる暗号化を使う、でした。無線の電波で送る内容を、第三者に簡単に読まれないよう保護します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エーピーアイは、ソフトウェアの機能を別のプログラムから利用するためのインタフェースです。アクセスポイントの識別に用いる用語とは異なります。",
+      "say": "アは、エーピーアイがアクセスポイントをまとめる識別子、でした。エーピーアイは、ほかのプログラムの機能を使うための接点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エスエスエイチは、暗号化して安全な遠隔接続などを行うためのプロトコルです。無線ネットワークを見つかりにくくするステルス機能とは異なります。",
+      "say": "イは、エスエスエイチが無線の接続先を隠す、でした。エスエスエイチは、安全に離れた機器を操作する通信などで使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "登録したマックアドレスをもつ機器だけに接続を認めるのは、マックアドレスフィルタリングです。ブイピーエヌは、暗号化などによって仮想的な専用の通信経路を作る技術です。",
+      "say": "ウは、ブイピーエヌが登録済み機器だけを通す、でした。機器のマックアドレスで通す相手を選ぶ仕組みとは別で、ブイピーエヌは仮想の専用回線を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "無線通信の暗号化と、接続機器の制限は別の機能です。",
+      "say": "無線のデータを読まれにくくする仕組みと、機器の名前や接続を制御する仕組みを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "APIは，複数のアクセスポイントをグループ化して管理するIDである。",
       "error_span": "APIは，複数のアクセスポイントをグループ化して管理するIDである。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "SSHは，アクセスポイントをステルス化することで無線LANネットワークを隠蔽する機能である。",
       "error_span": "SSHは，アクセスポイントをステルス化することで無線LANネットワークを隠蔽する機能である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "VPNは，アクセスポイントに登録したMACアドレスをもつ機器以外からの接続を拒否する機能である。",
       "error_span": "VPNは，アクセスポイントに登録したMACアドレスをもつ機器以外からの接続を拒否する機能である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ウ"
+      "covered_by": [
+        "reason-ウ"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "WPA2は，WEPよりも高い信頼性をもつ，無線通信の暗号化技術である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -282,6 +290,33 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.cyber.go.jp/pdf/policy/general/guide28.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "無線の安全に関わる仕組み",
+      "rows": [
+        [
+          "WPA2",
+          "無線通信を暗号化して内容を守る"
+        ],
+        [
+          "MACアドレスによる制限",
+          "登録した機器かどうかで判断"
+        ],
+        [
+          "VPN",
+          "ネットワーク上に仮想の専用回線を作る"
+        ]
+      ],
+      "caption": "WPA2とWEPは無線通信を暗号化する方式"
     }
   ]
 }

@@ -359,7 +359,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。営業部、システム部、人事部です。",
+      "say": "正解はイ。条件に合う部署は、営業部、システム部、人事部の全てです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -370,7 +370,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "条件は「失敗したことがある」、又は「2022年4月10日9時以前に成功したことがある」です。失敗の記録には部署ゼロゼロサンと部署ゼロゼロイチがあります。9時以前の成功には部署ゼロゼロサンと部署ゼロゼロニがあります。どちらか一方に該当すればよいので、部署ゼロゼロイチ、ゼロゼロニ、ゼロゼロサンの三つです。部署表に対応付けると、営業部、システム部、人事部になります。",
+      "say": "イは、営業部、システム部、人事部の組合せでした。条件は、2022年4月10日に失敗したか、同じ日の9時ちょうどまでに成功したことです。失敗の記録には、部署ゼロゼロイチとゼロゼロサンがあります。9時以前の成功には、ゼロゼロニとゼロゼロサンがあります。重複するゼロゼロサンを一つにまとめます。部署表で名前に直すと三つ全てなので、一つでも欠ける組合せは合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -381,7 +381,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "「又は」の条件では、どちらかに当てはまる行を合わせ、部署の重複を除きます。",
+      "say": "二つの条件のどちらかに合う記録を集め、部署番号を名前に直して、同じ部署を一つにまとめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -395,7 +395,7 @@
       "verdict": "incorrect",
       "judgement_span": "営業部，システム部",
       "error_span": "営業部，システム部",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -415,7 +415,7 @@
       "verdict": "incorrect",
       "judgement_span": "営業部，人事部",
       "error_span": "営業部，人事部",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -425,7 +425,7 @@
       "verdict": "incorrect",
       "judgement_span": "システム部，人事部",
       "error_span": "システム部，人事部",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -466,5 +466,36 @@
       "claim": "正解の数値・部署は原文の条件及び全表データから算出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "ログを条件で絞って部署を調べる",
+      "rows": [
+        [
+          "失敗した記録",
+          "001：営業部・003：人事部"
+        ],
+        [
+          "9時以前に成功",
+          "002：システム部・003：人事部"
+        ],
+        [
+          "どちらかに該当",
+          "001・002・003を重複なく数える"
+        ]
+      ],
+      "caption": "9時00分15秒の成功は、9時以前には含まれない",
+      "pinned_numbers": [
+        "2022年4月10日",
+        "成功の境目 09:00:00",
+        "部署番号 001・002・003"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q066.webp"
   ]
 }

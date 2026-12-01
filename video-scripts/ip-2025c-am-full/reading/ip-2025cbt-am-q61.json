@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。全て成功したら確定し、途中で失敗したら処理前の状態に戻す、という処理です。",
+      "say": "正解はウ。一連の処理が全部成功したら確定し、途中で失敗したら元に戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "トランザクションは、複数の操作を一まとまりとして扱います。全て成功したら変更を確定するコミットを行い、途中で失敗したらロールバックして処理前の状態に戻します。",
+      "say": "ウは、全て成功したら変更を確定し、失敗したら処理前に戻す、でした。例えば送金は、片方から引く操作と、相手の残高に足す操作の組です。どちらか一方だけが残らないよう、一まとまりで扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。複数のデータベースに内容を複製してそろえるのは、レプリケーションです。",
+      "say": "アは、別のデータベースに内容を複製し、同じ状態を保つ、でした。データの複製と同期です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。操作を順次記録するのはログを取得する処理です。一連の処理を一括して成功又は取消しにするトランザクションとは役割が異なります。",
+      "say": "イは、行った操作を順に記録する、でした。これはログを取る機能です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。索引を作って検索に利用するのはインデックスです。検索の効率を高めるための仕組みです。",
+      "say": "エは、表を探すために索引を作る、でした。検索を速くする仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "処理を一まとまりとして、全て実行するか、全て取り消すかをそろえます。",
+      "say": "トランザクションでは、関連する操作をまとめ、途中までの変更だけが残るのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,6 +243,37 @@
     {
       "claim": "トランザクションの全体確定と取消し。",
       "source": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "送金の2つの操作をまとめる",
+      "rows": [
+        [
+          "1. 引く",
+          "送り手の残高を減らす"
+        ],
+        [
+          "2. 足す",
+          "受け手の残高を増やす"
+        ],
+        [
+          "成功",
+          "両方終わったら確定"
+        ],
+        [
+          "失敗",
+          "一方でも失敗したら元の状態に戻す"
+        ]
+      ],
+      "caption": "片方の操作だけを残さない"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。アールエフアイです。",
+      "say": "正解はウ。事業者に活用事例や技術情報を求める文書は、アールエフアイです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "アールエフアイは情報提供依頼書です。活用事例や技術情報を集め、導入するかどうかを判断する段階で使います。",
+      "say": "ウは、アールエフアイでした。まだ採用するか決めていないので、どこで使われ、どんな技術を使うかといった判断の材料を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "イーディーアイは電子データ交換です。企業間で取引データなどを交換する仕組みで、技術情報の提供を依頼する文書ではありません。",
+      "say": "アは、イーディーアイでした。注文書などの取引データを、企業同士で電子的に交換する仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ケーピーアイは重要業績評価指標です。目標に向けた進捗などを測る指標で、提供者に送る依頼文書とは役割が異なります。",
+      "say": "イは、ケーピーアイでした。目標への進み具合を確かめるための指標です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "アールエフピーは提案依頼書です。具体的な要件を示して実現方法などの提案を求める文書で、採否を検討するために情報を集めるアールエフアイより具体化した段階で使います。",
+      "say": "エは、アールエフピーでした。やりたいことを示し、それをどう実現するかの具体的な提案を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "情報を集める依頼はアールエフアイ、具体的な提案を求める依頼はアールエフピーです。",
+      "say": "何ができるのかを知るための情報依頼と、どんな仕組みを作るかの提案依頼を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "EDI",
       "error_span": "EDI",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "KPI",
       "error_span": "KPI",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "RFI",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "RFP",
       "error_span": "RFP",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -276,6 +284,29 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "timeline",
+      "title": "ベンダーに依頼する文書の順序",
+      "rows": [
+        [
+          "RFI：情報提供依頼",
+          "できることや事例を調べる"
+        ],
+        [
+          "RFP：提案依頼",
+          "要望を示して実現方法の提案を求める"
+        ]
+      ],
+      "caption": "最初に集めたいのが情報ならRFI"
     }
   ]
 }

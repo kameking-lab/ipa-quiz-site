@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。セキュリティ事故の影響範囲を調査し、被害拡大を防止する対策を支援することです。",
+      "say": "正解はウ。セキュリティ事故が起きたとき、影響を調べて被害の拡大を防ぐ活動を支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "シーサートは、セキュリティ事故への対応を担う組織です。事故の影響範囲を調べ、被害を広げないための対策を支援するウが当たります。",
+      "say": "ウは、事故の影響する範囲を調べ、被害の拡大を防ぐ対策を支援する、でした。シーサートは事故への対応を支えるチームです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのパッチ適用は、脆弱性を修正する日常的な運用です。事故発生時の調査や調整を支援するシーサートの活動とは、設問で区別しています。",
+      "say": "アは、安全のためにソフトを定期的に更新する、でした。これは弱点を減らす通常の運用です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは自然災害などでも事業を続けるための事業継続計画です。対象はセキュリティ事故への対応に限らず、全社的な事業の継続です。",
+      "say": "イは、災害が起きても全社で事業を続けられるよう計画する、でした。事故対応を含め、より広い対象を扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは記録を客観的に確認する監査です。事故の調査や被害拡大の防止を支援する活動とは役割が異なります。",
+      "say": "エは、保守作業員の入退室の記録を後で確かめる、でした。決めたやり方が守られたかを確かめる監査です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "事故への対応を支援する組織がシーサートです。",
+      "say": "シーサートは、事故で何が起きたかを調べ、被害を広げないための対応を関係者と調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "OSやアプリケーションソフトウェアのセキュリティパッチを定期的に適用する。",
       "error_span": "OSやアプリケーションソフトウェアのセキュリティパッチを定期的に適用する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "地震や洪水などの自然災害を想定し，情報資産を守るために全社的な事業継続計画を策定する。",
       "error_span": "地震や洪水などの自然災害を想定し，情報資産を守るために全社的な事業継続計画を策定する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "セキュリティ事故の発生時に影響範囲を調査して，被害拡大を防止するための対策実施を支援する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "保守業者がサーバ室で作業した日に，作業員の入退出が適切に記録されていたことを監査する。",
       "error_span": "保守業者がサーバ室で作業した日に，作業員の入退出が適切に記録されていたことを監査する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -252,6 +260,33 @@
     {
       "claim": "解説で補う用語・対策・機能の確認資料。",
       "source": "https://www.ipa.go.jp/archive/jinzai/skill-standard/itss/qv6pgp000000buf0-att/000063985.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "セキュリティ事故に対応する流れ",
+      "rows": [
+        [
+          "事故を把握",
+          "何が起きたかを確認"
+        ],
+        [
+          "影響を調査",
+          "関係する機器や業務の範囲を調べる"
+        ],
+        [
+          "対処を支援",
+          "被害が広がらないための措置を調整"
+        ]
+      ],
+      "caption": "CSIRTはセキュリティ事故の調査や対応を支援"
     }
   ]
 }

@@ -213,7 +213,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エー。整列、ビー。対比です。",
+      "say": "正解はイ。配置をそろえる整列と、差をはっきりさせる対比です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "要素をルールに沿ってそろえて配置する原則は整列です。大小や強弱などの差を明確にする原則は対比です。したがって空欄エーは整列、空欄ビーは対比となります。",
+      "say": "イは、エーが整列、ビーが対比、でした。整列とは、見出しや文章の左端をそろえるように、配置の決まりを作ることです。対比とは、見出しを大きくして文章との違いを見せることなどです。ほかの組合せの操作と価値は、ここで説明した配置や見た目の原則の名称ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "配置をそろえる整列と、違いを明確にする対比を押さえます。",
+      "say": "そろえるところと、違いを見せるところを意識すると、読む人に情報が伝わりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,8 +249,10 @@
       "verdict": "incorrect",
       "judgement_span": "a：整列，b：価値",
       "error_span": "a：整列，b：価値",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
@@ -258,23 +260,29 @@
       "judgement_span": "a：整列，b：対比",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a：操作，b：価値",
       "error_span": "a：操作，b：価値",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "a：操作，b：対比",
       "error_span": "a：操作，b：対比",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -313,5 +321,34 @@
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=34"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "デザインの4つの原則",
+      "rows": [
+        [
+          "近接",
+          "関係がある項目を近くに置く"
+        ],
+        [
+          "整列",
+          "端や位置を決まりに沿ってそろえる"
+        ],
+        [
+          "反復",
+          "同じ役割の要素に同じ書き方を繰り返す"
+        ],
+        [
+          "対比",
+          "大きさや強さの差をはっきりさせる"
+        ]
+      ],
+      "caption": "そろえることが整列、違いを付けることが対比"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q072.webp"
   ]
 }

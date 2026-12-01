@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ソフトウェアのロボットによる定型的な事務作業の自動化です。",
+      "say": "正解はエ。人が繰り返す決まった事務作業を、ソフトウェアに任せます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "アールピーエーは、ソフトウェアのロボットが、ホワイトカラーの定型的な事務作業を代行し、自動化する仕組みです。工場で動くハードウェアのロボットとは、対象となる作業が異なります。",
+      "say": "エは、定型的な事務作業をソフトウェアで自動化する、でした。例えば毎日、表の決まった欄を別の画面へ転記する作業を任せます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはアウトソーシングです。業務を外部組織に委託する方法で、ソフトウェアが事務操作を代行するアールピーエーとは実施の仕組みが異なります。",
+      "say": "アは、一部の仕事を外部の会社に頼む、でした。仕事の委託に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、工場の組立てや搬送などを物理的なロボットで自動化する説明です。アールピーエーでいうロボットは、事務操作を行うソフトウェアです。",
+      "say": "イは、実際の機械で組立てや運搬をする、でした。事務の画面を操作するソフトウェアとは、動く場所が違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは利用者自身がシステムの管理や運用に関わる説明です。利用者の自立と、定型作業をソフトウェアに代行させることは目的が異なります。",
+      "say": "ウは、システムを使う人が自ら運用する、でした。人の操作をソフトウェアが引き受ける仕組みとは目的が違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アールピーエーは、定型的な事務作業をソフトウェアで自動化します。",
+      "say": "アールピーエーでは、毎回同じ手順で行うパソコン操作をソフトウェアが代わりに行います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "企業の一部の業務を外部の組織に委託することによって，自社のリソースを重要な領域に集中したり，コストの最適化や業務の高効率化などを実現したりする。",
       "error_span": "企業の一部の業務を外部の組織に委託することによって，自社のリソースを重要な領域に集中したり，コストの最適化や業務の高効率化などを実現したりする。",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "組立てや搬送などにハードウェアのロボットを用いることによって，工場の生産活動の自動化を実現する。",
       "error_span": "組立てや搬送などにハードウェアのロボットを用いることによって，工場の生産活動の自動化を実現する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "システムの利用者が，主体的にシステム管理や運用を行うことによって，利用者のITリテラシーの向上や，システムベンダーへの依存の軽減などを実現する。",
       "error_span": "システムの利用者が，主体的にシステム管理や運用を行うことによって，利用者のITリテラシーの向上や，システムベンダーへの依存の軽減などを実現する。",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "ホワイトカラーの定型的な事務作業を，ソフトウェアのロボットに代替させることによって，自動化や効率化を図る。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -261,6 +269,33 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "何が作業を行うか",
+      "rows": [
+        [
+          "RPA",
+          "ソフトウェアが定型のパソコン操作を代行"
+        ],
+        [
+          "産業用ロボット",
+          "機械が組立てや運搬を行う"
+        ],
+        [
+          "外部委託",
+          "別の組織が仕事を受け持つ"
+        ]
+      ],
+      "caption": "ソフトウェアに決まった事務の手順を任せる"
     }
   ]
 }

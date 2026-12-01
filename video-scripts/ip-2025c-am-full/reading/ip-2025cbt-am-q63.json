@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。時刻です。",
+      "say": "正解はウ。時刻は、差の大きさに意味がある間隔尺度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "時刻は、時刻同士の差に意味があります。一方、基準の0時は任意であり、例えば10時が5時の2倍の時刻だとはいえません。このような尺度が間隔尺度です。",
+      "say": "ウは、時刻でした。5時と10時の差は5時間です。ただし10時を5時の2倍とは言いません。基準の0時は、時間が存在しないという意味ではないためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。学年は順序尺度です。順番に意味がありますが、例えば4年生が2年生の2倍の能力だという意味にはなりません。",
+      "say": "アは、学年でした。設問では、低学年から高学年までの順序を表す尺度として扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。血液型は名義尺度です。分類のための名称であり、大小や順序を表しません。",
+      "say": "イは、血液型でした。名前で分類していて、大小の順序はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。睡眠時間は比例尺度です。0が睡眠していないことを示し、8時間は4時間の2倍と、比にも意味があります。",
+      "say": "エは、睡眠時間でした。0時間は眠らなかったことを表し、8時間は4時間の2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "差に意味があり、比にはそのまま意味をもたないのが間隔尺度です。",
+      "say": "時刻は何時間離れているかを比べられます。睡眠時間のように何倍かを比べる尺度とは性質が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,6 +236,37 @@
     {
       "claim": "データの尺度と間隔・比例・名義・順序の違い。",
       "source": "https://www.stat.go.jp/teacher/dl/pdf/c4learn/materials/fourth/dai1.pdf#page=13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "4つのデータの尺度",
+      "rows": [
+        [
+          "名義尺度：血液型",
+          "種類を区別"
+        ],
+        [
+          "順序尺度：学年",
+          "順序を区別"
+        ],
+        [
+          "間隔尺度：時刻",
+          "値の差に意味がある"
+        ],
+        [
+          "比例尺度：睡眠時間",
+          "差だけでなく、何倍かにも意味がある"
+        ]
+      ],
+      "caption": "時刻の0時は、時間が存在しないという意味ではない"
     }
   ]
 }

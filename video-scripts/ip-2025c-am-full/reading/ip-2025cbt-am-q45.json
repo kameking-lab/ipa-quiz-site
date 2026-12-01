@@ -179,7 +179,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。スケジュールは、80パーセント、コストは、125パーセントです。",
+      "say": "正解はア。進み具合の指標は80パーセント、費用の指標は125パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "20日経過した時点の完成見込みは、100本に20を掛けて40で割った50本です。スケジュールは、実績40本を見込み50本で割って100を掛け、80パーセントです。完成した40本分の計画コストは、2000万円に40を掛けて100で割った800万円です。コストの指標は、実績1000万円を計画800万円で割って100を掛け、125パーセントになります。",
+      "say": "条件は、全40日で100本、予算2000万円です。20日目に40本が完成し、実際に1000万円掛かりました。予定では半分の日数で50本なので、40を50で割ると80パーセントです。予算は1本20万円です。完成した40本の予算は800万円なので、実際の1000万円を800万円で割ります。費用は125パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "進捗は完成見込みとの比、コストは完成分の計画費用との比です。",
+      "say": "予定より少ない本数しか完成せず、完成した分に見込んだ費用より多く掛かっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "スケジュール：80%，コスト：100%",
       "error_span": "スケジュール：80%，コスト：100%",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "スケジュール：90%，コスト：125%",
       "error_span": "スケジュール：90%，コスト：125%",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "スケジュール：90%，コスト：100%",
       "error_span": "スケジュール：90%，コスト：100%",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -286,5 +286,39 @@
       "claim": "正解の数値・部署は原文の条件及び全表データから算出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "完成本数と費用を計画と比べる",
+      "rows": [
+        [
+          "20日目の予定本数",
+          "100 × 20/40 ＝ 50本"
+        ],
+        [
+          "進み具合",
+          "40 ÷ 50 × 100 ＝ 80%"
+        ],
+        [
+          "40本の計画費用",
+          "2,000万円 ÷ 100 × 40 ＝ 800万円"
+        ],
+        [
+          "費用",
+          "1,000万円 ÷ 800万円 × 100 ＝ 125%"
+        ]
+      ],
+      "caption": "費用の分母は、完成した40本分だけの予算",
+      "pinned_numbers": [
+        "全40日・100本・予算2,000万円",
+        "20日経過・実績40本・実費1,000万円"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q045.webp"
   ]
 }

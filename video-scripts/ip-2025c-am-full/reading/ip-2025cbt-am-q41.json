@@ -188,7 +188,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。シー、ディーです。",
+      "say": "正解はエ。クリティカルパス法とプレシデンスダイアグラム法の組合せです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "シーのクリティカルパス法と、ディーのプレシデンスダイアグラム法は、作業の順序や依存関係を扱い、日程作成に利用します。",
+      "say": "エは、シーとディーでした。クリティカルパス法では、作業がつながる道のうち、完了まで最も時間の掛かる道を見つけます。プレシデンスダイアグラム法では、どの作業の前に何を終える必要があるか図で表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エーのディーエフディーはデータの流れを表す図、ビーの回帰分析は変数間の関係を分析する方法です。どちらも、この問の日程作成の技法には当たりません。",
+      "say": "アは、ディーエフディーと回帰分析でした。前者はデータの流れを描き、後者はデータ同士の関係を調べます。どちらも作業の順序から日程を作る方法ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業間の順序や依存関係が日程作成の手掛かりです。",
+      "say": "作業の日程を決めるには、どの作業が先に終わる必要があり、どこで時間が掛かるかを整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "a，d",
       "error_span": "a，d",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "b，c",
       "error_span": "b，c",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -307,6 +307,27 @@
     {
       "claim": "プロジェクトのスケジュール作成とクリティカルパス。",
       "source": "https://www.ipa.go.jp/shiken/syllabus/omgdg50000005kn1-att/syllabus_ip_ver6_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "作業順序から日程を作る",
+      "rows": [
+        [
+          "PDM",
+          "先に終える作業と後の作業を線でつなぐ"
+        ],
+        [
+          "クリティカルパス法",
+          "最長の道筋を調べ、全体の所要時間を見積もる"
+        ]
+      ],
+      "caption": "作業の前後関係と、全体の最短の完了時期に着目"
     }
   ]
 }

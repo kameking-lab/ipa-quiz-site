@@ -164,7 +164,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーは、課題を改善、ビーは、開発工程で生じる種々の変更に迅速に対応、という組合せです。",
+      "say": "正解はア。決めた要件が途中で変わっても、すばやく対応できるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "要件を確定して工程を順に進めると、途中の変更に対応しにくいという課題があります。アジャイルは、この課題を改善し、開発中に生じる種々の変更へ迅速に対応するための考え方です。",
+      "say": "アは、ウォーターフォールの課題を改善し、途中の変更にすばやく対応する、でした。先に要件を決めて各工程を順に進むと、後から希望が変わったとき、前の作業も見直します。アジャイルは小さく作り、見せて意見をもらい、次の作業に生かします。イやエのように工程を順に進めることが目的ではなく、ウにある特徴の引継ぎとも違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アジャイルの特徴は、開発中の変化への対応です。",
+      "say": "アジャイルでは、短い間隔で成果を確認し、その都度次にやることを見直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：課題を改善，b：開発工程を順に実施",
       "error_span": "a：課題を改善，b：開発工程を順に実施",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：特徴を継承，b：開発工程で生じる種々の変更に迅速に対応",
       "error_span": "a：特徴を継承，b：開発工程で生じる種々の変更に迅速に対応",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：特徴を継承，b：開発工程を順に実施",
       "error_span": "a：特徴を継承，b：開発工程を順に実施",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -266,5 +266,26 @@
       "claim": "要求の変化を受け入れ、短い間隔でソフトウェアを提供する。",
       "source": "https://agilemanifesto.org/iso/ja/principles.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "途中で変更があったときの考え方",
+      "rows": [
+        [
+          "ウォーターフォール",
+          "要件を先に決めて各工程を順に進む"
+        ],
+        [
+          "アジャイル",
+          "小さく作って確認し、変更を次の作業に反映"
+        ]
+      ],
+      "caption": "変更を早めに把握して対応するため、短い周期で進める"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ip/2025-cbt-am/q039.webp"
   ]
 }

@@ -176,7 +176,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ビー、シーです。",
+      "say": "正解はウ。経営と執行を分け、独立性の高い社外取締役を選ぶ、ビーとシーです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "コーポレートガバナンスでは、経営を監督する仕組みに着目します。ビーの経営と執行の分離、シーの独立性の高い社外取締役は監督機能を強めます。エーの株式公開買付けによる買収だけでは、監督の仕組みを強めたことにはなりません。",
+      "say": "ウは、ビーとシーの組合せでした。ビーは、経営の方針を決める役割と、その方針に沿って仕事を進める役割を分けます。シーは、会社の外から独立した立場で経営を確認できる人を加えます。エーの会社の買収は、それだけで経営を監督する仕組みを強める施策ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "経営と執行の分離と、独立した立場からの監督がガバナンスを支えます。",
+      "say": "会社を運営する人とは別の立場から判断や行動を確認できる仕組みを強めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -218,16 +218,20 @@
       "verdict": "incorrect",
       "judgement_span": "a，b",
       "error_span": "a，b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a，b，c",
       "error_span": "a，b，c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -235,15 +239,19 @@
       "judgement_span": "b，c",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "c",
       "error_span": "c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -267,6 +275,28 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "経営を監督する仕組み",
+      "rows": [
+        [
+          "b：役割を分ける",
+          "経営と執行を分離"
+        ],
+        [
+          "c：外部の立場を加える",
+          "独立性の高い社外取締役を選ぶ"
+        ],
+        [
+          "a：買収",
+          "会社を取得する手段"
+        ]
+      ],
+      "caption": "コーポレートガバナンスでは、経営を確認する仕組みに着目"
     }
   ]
 }

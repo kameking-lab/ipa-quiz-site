@@ -189,7 +189,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エー、シーです。",
+      "say": "正解はウ。エーとシーでは、発注元が作業する人に直接指示しています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "請負では、受託したビー社が自社の従業員に指揮命令します。エーとシーは発注したエー社が直接指揮命令しているので、作業場所がエー社でもビー社でも偽装請負とみなされます。ビーはビー社の責任者が指揮命令しており、これには該当しません。",
+      "say": "ウは、エーとシーの組合せ、でした。請負では、ビー社が仕事を引き受け、ビー社の責任者が従業員に指示します。エーとシーでは、発注元のエー社が、ビー社の従業員に指示しています。仕事の場所は違いますが、指示する人は同じです。ビーでは、ビー社が自社の従業員に指示するので該当しません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "請負では、働く場所よりも誰が指揮命令するかが判断の軸です。",
+      "say": "請負契約では、働く場所にかかわらず、仕事を引き受けた会社が自社の従業員を指揮します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -231,16 +231,20 @@
       "verdict": "incorrect",
       "judgement_span": "a",
       "error_span": "a",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a，b",
       "error_span": "a，b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -248,15 +252,19 @@
       "judgement_span": "a，c",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "b，c",
       "error_span": "b，c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -295,6 +303,28 @@
     {
       "claim": "正解の判断と用語の説明。計算は問題の数値から導出。",
       "source": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/hourei_seido_tetsuzuki/roudousha_haken/001.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "契約と指揮命令する会社",
+      "rows": [
+        [
+          "a",
+          "A社内でA社が指示する：該当"
+        ],
+        [
+          "b",
+          "A社内でB社が指示する"
+        ],
+        [
+          "c",
+          "B社内でA社が指示する：該当"
+        ]
+      ],
+      "caption": "作業場所より、誰が作業を指示するかを確かめる"
     }
   ]
 }

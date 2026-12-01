@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。入力データを加工して見せるオフィスツールです。",
+      "say": "正解はウ。提出された成績を集計し、表計算などのオフィスツールでグラフにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "必要なのは、担当者10人が提出する数値を毎月集計してグラフにすることです。表計算などのオフィスツールなら、入力済みのデータを集約し、計算やグラフ表示ができます。学習による予測や大量データの高度な分析は、この要件には含まれていません。",
+      "say": "ウは、入力したデータを加工して見せるオフィスツール、でした。10人分の見込みと実績を表計算にまとめれば、月ごとや人ごとに集計し、同じ数字からグラフを作れます。アの学習による分析やエの大量データの分析を必要とする仕事ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アイオーティーは機器などをネットワークにつなぎ、データを集める用途などに使います。今回は担当者がデータを提出するので、機器から自動収集する仕組みは要件にありません。",
+      "say": "イは、アイオーティーでデータを自動収集する、でした。ここでは機器の測定値ではなく、人が毎月提出する情報を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定型データの集約とグラフ化には、表計算などのオフィスツールが適しています。",
+      "say": "見込みと実績を集計し、同じ目盛りでグラフにすると担当者ごとの違いが見えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -187,8 +187,10 @@
       "verdict": "incorrect",
       "judgement_span": "データを学習し，分析するAI",
       "error_span": "データを学習し，分析するAI",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -196,7 +198,9 @@
       "judgement_span": "データを自動収集し，データベースに蓄積するIoT",
       "error_span": "データを自動収集し，データベースに蓄積するIoT",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -204,15 +208,19 @@
       "judgement_span": "入力したデータを，加工して見せるオフィスツール",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ビッグデータを，様々な手法で分析するデータサイエンス",
       "error_span": "ビッグデータを，様々な手法で分析するデータサイエンス",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -240,6 +248,31 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "営業データを可視化する",
+      "rows": [
+        [
+          "入力",
+          "10人が提出する見込みと実績"
+        ],
+        [
+          "集計",
+          "月別・担当者別に表にまとめる"
+        ],
+        [
+          "グラフ",
+          "同じ目盛りで結果を見比べる"
+        ]
+      ],
+      "caption": "集めた数字を表計算で分かりやすく表示"
     }
   ]
 }

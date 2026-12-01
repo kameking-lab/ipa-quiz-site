@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。レプリケーションです。",
+      "say": "正解はウ。別のコンピューターに複製して、内容をそろえるレプリケーションです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "レプリケーションは、データベースを別のコンピュータに複製して、更新を反映しながら内容を同期させる機能です。複製するだけでなく、両者の内容を一致させる点が判断の軸です。",
+      "say": "ウは、レプリケーションでした。データの複製を別のコンピューターに持ち、変更を続けて反映します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アーカイブは、長期保存などのためにデータを保管することです。二つのデータベースを同期する機能とは目的が異なります。",
+      "say": "アは、アーカイブでした。使う頻度の低いデータを、長く残せるように保管します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "バックアップは、障害時などの復旧に備えてデータのコピーを保存することです。更新を継続的に同期するレプリケーションとは区別します。",
+      "say": "イは、バックアップでした。消えたり壊れたりしたデータを復元できるように、別に保存します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ロールバックは、処理による変更を取り消して、処理前の状態に戻すことです。別のコンピュータへ複製を反映する機能ではありません。",
+      "say": "エは、ロールバックでした。処理に失敗したときなどに、その変更を取り消して元の状態に戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "複製先と内容を同期する機能がレプリケーションです。",
+      "say": "レプリケーションでは、片方の変更を別のコンピューターにも反映し、複製の内容を合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,9 @@
       "judgement_span": "アーカイブ",
       "error_span": "アーカイブ",
       "reason_mode": "detailed",
-      "covered_by": "reason-ア"
+      "covered_by": [
+        "reason-ア"
+      ]
     },
     {
       "choice_label": "イ",
@@ -209,7 +211,9 @@
       "judgement_span": "バックアップ",
       "error_span": "バックアップ",
       "reason_mode": "detailed",
-      "covered_by": "reason-イ"
+      "covered_by": [
+        "reason-イ"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -217,7 +221,9 @@
       "judgement_span": "レプリケーション",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
@@ -225,7 +231,9 @@
       "judgement_span": "ロールバック",
       "error_span": "ロールバック",
       "reason_mode": "detailed",
-      "covered_by": "reason-エ"
+      "covered_by": [
+        "reason-エ"
+      ]
     }
   ],
   "symbols": [
@@ -243,6 +251,37 @@
     {
       "claim": "解説に用いた用語・仕組みの確認資料。",
       "source": "https://www.postgresql.org/docs/15/different-replication-solutions.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "複製・保存・復元の目的",
+      "rows": [
+        [
+          "レプリケーション",
+          "複製先と内容を同期する"
+        ],
+        [
+          "バックアップ",
+          "後で復元できるように保存する"
+        ],
+        [
+          "アーカイブ",
+          "記録を長く保管する"
+        ],
+        [
+          "ロールバック",
+          "途中の処理を取り消す"
+        ]
+      ],
+      "caption": "別のデータベースと変更を同期するのはレプリケーション"
     }
   ]
 }

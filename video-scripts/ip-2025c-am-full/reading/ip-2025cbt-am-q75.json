@@ -208,7 +208,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。シー、ディー、イーです。",
+      "say": "正解はウ。半導体を使うのは、ラム、エスエスディー、ユーエスビーメモリです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "シーのラム、ディーのエスエスディー、イーのユーエスビーメモリは、半導体メモリを使います。エーのシーディーロムとビーのディーブイディーラムは光ディスクです。ディーブイディーラムは名前にラムがあっても、半導体のラムとは異なります。",
+      "say": "ウは、シー、ディー、イーの組合せでした。シーのラムは半導体を使う記憶です。ディーのエスエスディーと、イーのユーエスビーメモリも、電源を切っても内容が残るタイプの半導体を使います。エーのシーディーロムとビーのディーブイディーラムは、どちらも光でディスクを読み取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "半導体メモリと光ディスクを、記録する仕組みで分けます。",
+      "say": "名前にラムが付いていても、記録に光を使うディスクと、半導体を使うメモリは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -244,16 +244,20 @@
       "verdict": "incorrect",
       "judgement_span": "a，b，c",
       "error_span": "a，b，c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a，b，e",
       "error_span": "a，b，e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -261,15 +265,19 @@
       "judgement_span": "c，d，e",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-main"
+      "covered_by": [
+        "reason-main"
+      ]
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "c，e",
       "error_span": "c，e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-main"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-main"
+      ]
     }
   ],
   "symbols": [
@@ -328,6 +336,24 @@
     {
       "claim": "原文の条件と選択肢に基づく正解判定・計算。",
       "source": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=36"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "データをどこに記録するか",
+      "rows": [
+        [
+          "半導体",
+          "RAM・SSD・USBメモリ"
+        ],
+        [
+          "光ディスク",
+          "CD-ROM・DVD-RAM"
+        ]
+      ],
+      "caption": "DVD-RAMの名前にある「RAM」だけで判断しない"
     }
   ]
 }

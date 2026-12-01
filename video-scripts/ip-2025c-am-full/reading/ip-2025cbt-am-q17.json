@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。操作ログを収集して業務プロセスを可視化、分析する手法です。",
+      "say": "正解はア。操作の記録から、実際の仕事の流れと問題点を見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "プロセスマイニングでは、実際のシステム操作などのログを使い、業務の流れを可視化し、分析やモニタリングによって改善点を探します。実行の記録から業務の実態を捉える点が特徴です。",
+      "say": "アは、操作ログを集め、仕事の流れを見えるようにして改善する、でした。ログは、いつどんな操作をしたかの記録です。例えば、どの手順で作業が長く止まったかを調べられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イはビーピーアールです。既存の業務を抜本的に再構築する考え方で、操作ログから実際の業務の流れを分析する手法とは異なります。",
+      "say": "イは、以前の方法にとらわれず、仕事の流れを根本から組み直す、でした。分析の方法よりも仕事の作り直しが中心です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはテキストマイニングです。文章から必要な情報を取り出して分析するもので、業務の実行ログを対象とするプロセスマイニングとは対象が異なります。",
+      "say": "ウは、大量の文章から必要な情報を取り出す、でした。文章を分析するテキストマイニングです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは暗号資産のマイニングです。計算によって暗号資産を取得する説明で、業務改善の分析手法ではありません。",
+      "say": "エは、多くの計算をして暗号資産を得る、でした。ここでのマイニングは採掘という意味です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プロセスマイニングは、実行ログから業務の実態を明らかにします。",
+      "say": "プロセスマイニングは、想定した手順と、記録から分かる現場の流れを照らし合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,7 +214,9 @@
       "judgement_span": "一連の業務で実際に遂行したシステムの操作ログなどを収集し，現行の業務プロセスの可視化，分析，モニタリングによって業務の課題を特定して改善を図る手法やツールである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "イ",
@@ -222,7 +224,9 @@
       "judgement_span": "業務プロセスをそれまでの習慣などにとらわれず，抜本的に再構築して業務効率の改善を図る手法である。",
       "error_span": "業務プロセスをそれまでの習慣などにとらわれず，抜本的に再構築して業務効率の改善を図る手法である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "ウ",
@@ -230,7 +234,9 @@
       "judgement_span": "コンタクトセンターへの問合せ内容やSNSの投稿内容の分析などの業務プロセスで用いられる，膨大な文章データから必要な情報を抽出して分析する手法である。",
       "error_span": "コンタクトセンターへの問合せ内容やSNSの投稿内容の分析などの業務プロセスで用いられる，膨大な文章データから必要な情報を抽出して分析する手法である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "エ",
@@ -238,7 +244,9 @@
       "judgement_span": "大量の計算処理で正しい値を算出する一連のプロセスを通じて，暗号資産を取得する手段である。",
       "error_span": "大量の計算処理で正しい値を算出する一連のプロセスを通じて，暗号資産を取得する手段である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -261,6 +269,33 @@
     {
       "claim": "関連する用語と出題範囲",
       "source": "https://www.ipa.go.jp/shiken/syllabus/nq6ept00000014eh-att/syllabus_ip_ver6_3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "操作の記録から業務を見直す",
+      "rows": [
+        [
+          "集める",
+          "業務システムの操作日時や処理名を記録"
+        ],
+        [
+          "並べる",
+          "同じ仕事の作業の順や時間を見える化"
+        ],
+        [
+          "見つける",
+          "止まりやすい手順や遠回りを調べる"
+        ]
+      ],
+      "caption": "実際の作業で残ったログが分析の出発点"
     }
   ]
 }
