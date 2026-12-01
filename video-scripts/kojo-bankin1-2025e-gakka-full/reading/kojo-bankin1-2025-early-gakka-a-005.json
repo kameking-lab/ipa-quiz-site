@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。長方形の対角線が円の直径より長いため、板取りできません。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "この長方形を切り取るには、対角の二つの頂点が円内に収まる必要があります。対角線は、1200の二乗と1000の二乗を足した値の平方根で、およそ1562ミリメートルです。",
+      "say": "条件は円の直径1500ミリメートル、長方形は1200かける1000ミリメートルです。向かい合う角の間の対角線は、直角三角形の斜めの辺です。1200と1000を二乗して足します。その平方根は、約1562ミリメートルです。円の中で最も長い直線は直径なので、角が収まりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円の直径1500ミリメートルより対角線が長いので、どの向きでも収まりません。",
+      "say": "円から長方形を取れるかは、長方形の辺でなく対角線を直径と比べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -112,16 +112,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "直径1500mmの円形の板から、1200mm×1000mmの長方形を板取りすることができる。",
-      "error_span": "直径1500mmの円形の板から、1200mm×1000mmの長方形を板取りすることができる。",
+      "judgement_span": "1200mm×1000mmの長方形を板取りすることができる",
+      "error_span": "1200mm×1000mmの長方形を板取りすることができる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "直径1500mmの円形の板から、1200mm×1000mmの長方形を板取りすることができる。",
-      "error_span": "直径1500mmの円形の板から、1200mm×1000mmの長方形を板取りすることができる。",
+      "judgement_span": "1200mm×1000mmの長方形を板取りすることができる",
+      "error_span": "1200mm×1000mmの長方形を板取りすることができる",
       "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
@@ -151,6 +151,38 @@
       "literal": "（×）",
       "meaning": "真偽の記号",
       "reading": "、ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "calc",
+      "title": "円の板に長方形が収まるか",
+      "rows": [
+        [
+          "対角線²",
+          "1,200² + 1,000²"
+        ],
+        [
+          "対角線",
+          "約1,562 mm"
+        ],
+        [
+          "比較",
+          "1,562 mm > 1,500 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "円の直径",
+          "1,500 mm"
+        ],
+        [
+          "長方形の辺",
+          "1,200 mm、1,000 mm"
+        ]
+      ]
     }
   ]
 }

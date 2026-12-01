@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。刃物を回転させることで、加工が可能である。",
+      "say": "正解は、記号ロ。一般の旋盤で、刃物が回るとした説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "普通旋盤の基本は工作物の回転です。",
+      "say": "ロは刃物を回転させるとしていました。普通旋盤では、材料をつかんで回します。刃物は材料の表面に当て、決めた向きに動かして削ります。回るのが材料か工具かで、フライス盤などとは仕組みが違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。穴の内面をバイトで削る中ぐりができます。",
+      "say": "イの中ぐりは、穴の内側を刃物で削り、穴を広げる作業です。旋盤でもできます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ローレット工具を用いた加工が可能です。",
+      "say": "ハのローレットは、回る材料に工具を押し当てて、滑り止めなどの規則的な模様を付ける加工です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。工作物の回転と送りを連動させてねじを切れます。",
+      "say": "ニのねじ切りは、材料の回転に合わせて刃物を送り、らせん状の溝を作ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刃物を回転させるという説明が誤りです。",
+      "say": "普通旋盤では材料を回し、刃物を送って形を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "中ぐり作業が可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "刃物を回転させることで、加工が可能である。",
       "error_span": "刃物を回転させることで、加工が可能である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ローレット切りが可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ねじ切り作業が可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "普通旋盤で使う加工",
+      "rows": [
+        [
+          "中ぐり",
+          "穴の内側を削る"
+        ],
+        [
+          "ローレット",
+          "表面に規則的な模様を作る"
+        ],
+        [
+          "ねじ切り",
+          "回転に合わせてらせん状の溝を削る"
+        ]
+      ]
     }
   ]
 }

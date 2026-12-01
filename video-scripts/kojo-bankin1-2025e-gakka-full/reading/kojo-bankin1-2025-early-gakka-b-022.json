@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。平面のはつりは、みぞたがねを用いて行うです。",
+      "say": "正解は、記号ハ。平面をはつるのにみぞたがねを使う、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "みぞたがねを平面のはつり用とする説明が誤りです。",
+      "say": "ハは、広い面を削り取るはつりに、溝用のたがねを選んでいます。たがねは、刃を打ち付けて金属を削る工具です。平面には幅のある平たがねを使い、細い溝にはみぞたがねを使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。四方から切り込み、偏った変形を抑えて切断します。",
+      "say": "イは、四角い鋼の棒を四方から切り込む方法です。一方向だけから無理に切り進めないためです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。最後は軽く打つことで切断片の飛散を抑えます。",
+      "say": "ロは、切れそうになったら軽く打つという説明です。切り取った破片が飛び散るのを抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。刃先角が小さ過ぎると強度が不足し、食込みや欠けが生じます。",
+      "say": "ニは、刃先が鋭すぎると欠けたり食い込んだりするという説明です。材料に合わせた厚みのある刃先が必要です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "たがねの刃先形状は、平面を削るか溝を作るかなど、用途に合わせます。",
+      "say": "平面をならす刃と、狭い溝を切る刃では、刃の形が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "金敷き上での角鋼(棒材)の切断は、四方から切り口を入れて行うようにする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "はつりの最終では、切断片が飛散しないように軽く打つ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "平面のはつりは、みぞたがねを用いて行う。",
       "error_span": "平面のはつりは、みぞたがねを用いて行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "たがねは、工作物の材質に適した刃先角度よりも小さい場合、刃先が欠けたり工作物に食い込んだりする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -213,6 +213,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "たがねを刃で使い分ける",
+      "rows": [
+        [
+          "平たがね",
+          "幅広い面をはつる"
+        ],
+        [
+          "みぞたがね",
+          "狭い溝を切る"
+        ]
+      ]
     }
   ]
 }

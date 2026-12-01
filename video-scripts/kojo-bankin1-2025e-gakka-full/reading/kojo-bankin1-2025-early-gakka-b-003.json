@@ -133,7 +133,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。297.68ミリメートルです。",
+      "say": "正解は、記号ロ。曲げる前の板取り寸法は、297.68ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "板厚の中央で考えます。内側の幅100から角の半径5を両側分引くと、横の直線は一本90ミリメートルです。高さ50について同じように引くと、縦は一本40ミリメートルです。横と縦が二本ずつで260ミリメートルです。四隅の曲線は、板厚中央の半径6ミリメートルの円一周分なので、2かける3.14かける6で37.68ミリメートルです。",
+      "say": "ロは297.68ミリメートルです。条件は内側の幅100、高さ50、内側の丸み5、板厚2ミリメートル、円周率3.14です。角を除いた直線は横90と縦40が2本ずつで、260です。板厚の中央の半径は、5に厚さの半分の1を足して6です。四隅の丸みで一周になるので、曲線は2かける3.14かける6で37.68です。直線と足して297.68です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -153,7 +153,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直線と四隅の円弧を合わせると、297.68ミリメートルになります。",
+      "say": "曲げを伸ばした長さは、直線と板厚中央の丸みを分けて足します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "291.68mm",
-      "error_span": "291.68mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -181,7 +181,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "337.68mm",
-      "error_span": "337.68mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "377.68mm",
-      "error_span": "377.68mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -227,6 +227,50 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "直線と4つの丸みを伸ばす",
+      "rows": [
+        [
+          "直線の合計",
+          "2 × (90 + 40) = 260 mm"
+        ],
+        [
+          "板厚中央の半径",
+          "5 + 2/2 = 6 mm"
+        ],
+        [
+          "曲線の合計",
+          "2 × 3.14 × 6 = 37.68 mm"
+        ],
+        [
+          "板取り寸法",
+          "260 + 37.68 = 297.68 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "内寸",
+          "幅100 mm、高さ50 mm"
+        ],
+        [
+          "内側の曲げ半径",
+          "5 mm"
+        ],
+        [
+          "板厚",
+          "2 mm"
+        ],
+        [
+          "円周率",
+          "3.14"
+        ]
+      ]
     }
   ]
 }

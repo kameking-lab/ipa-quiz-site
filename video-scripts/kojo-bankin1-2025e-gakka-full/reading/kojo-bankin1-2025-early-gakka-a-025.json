@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。絞り加工の方が平均板厚が薄い、という比較が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "打出しは材料を伸ばして薄くし、手絞りは材料を縮める加工です。",
+      "say": "問題は、同じ材料を同じ形にしたとき、絞り加工の方が薄くなるとしています。手作業の打出しでは板をたたいて伸ばすため、伸びた部分は薄くなります。手絞りでは、周りの材料を寄せて形を作ります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "絞りの方が薄くなるという比較が逆です。",
+      "say": "板厚の変化は、材料を伸ばす打出しか、寄せる手絞りかで考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "同一材料を同じ形状に成形する場合、製品の平均板厚は、打出し加工よりも絞り加工の方が薄くなる。",
-      "error_span": "同一材料を同じ形状に成形する場合、製品の平均板厚は、打出し加工よりも絞り加工の方が薄くなる。",
+      "judgement_span": "打出し加工よりも絞り加工の方が薄くなる",
+      "error_span": "打出し加工よりも絞り加工の方が薄くなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "同一材料を同じ形状に成形する場合、製品の平均板厚は、打出し加工よりも絞り加工の方が薄くなる。",
-      "error_span": "同一材料を同じ形状に成形する場合、製品の平均板厚は、打出し加工よりも絞り加工の方が薄くなる。",
-      "reason_mode": "brief",
+      "judgement_span": "打出し加工よりも絞り加工の方が薄くなる",
+      "error_span": "打出し加工よりも絞り加工の方が薄くなる",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "手加工で板を形づくる方法",
+      "rows": [
+        [
+          "打出し",
+          "板を伸ばして形を作る"
+        ],
+        [
+          "絞り",
+          "周囲の材料を寄せて形を作る"
+        ]
+      ]
     }
   ]
 }

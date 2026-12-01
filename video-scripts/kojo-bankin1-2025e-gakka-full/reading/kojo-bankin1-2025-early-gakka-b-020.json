@@ -121,7 +121,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。中立面の移動です。",
+      "say": "正解は、記号ロ。曲げの外側と内側の変形が違うと、中立面が移動します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "引張りと圧縮の変形状態の違いによって中立面が移動します。",
+      "say": "ロは中立面の移動です。板を曲げると、外側は引っ張られて伸び、内側は押されて縮みます。その間に、伸びも縮みもしない面があります。変形が内外で同じでないので、その中立面の位置が変わります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プレスブレーキでの曲げでは、中立面の移動という選択肢が答えです。",
+      "say": "曲げで板の長さが変わらない位置を知るには、伸びる外側と縮む内側を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "角度のばらつき",
-      "error_span": "角度のばらつき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -158,14 +158,14 @@
       "verdict": "correct",
       "judgement_span": "中立面の移動",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "割れ",
-      "error_span": "割れ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ねじれ",
-      "error_span": "ねじれ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -203,6 +203,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "板を曲げた部分の変形",
+      "rows": [
+        [
+          "外側",
+          "引っ張られて伸びる"
+        ],
+        [
+          "内側",
+          "押されて縮む"
+        ],
+        [
+          "中立面",
+          "伸び縮みしない境目"
+        ]
+      ]
     }
   ]
 }

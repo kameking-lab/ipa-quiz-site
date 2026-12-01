@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。平丸ならしは、板をくぼませる場合に用いるです。",
+      "say": "正解は、記号イ。平丸ならしを板をくぼませる工具とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "平丸ならしを板をくぼませる工具とした点が誤りです。",
+      "say": "イは、平丸ならしで板をへこませるとしています。ならしは、材料を支えながら表面を整える作業です。平丸ならしは、平らな面などをならすために使い、板をくぼませる用途とするのは適切ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。角ならしは角缶の縁折りなどに使います。",
+      "say": "ロの角ならしは、角のある缶などを支えて、縁を折るのに使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。丸い当て面を利用して絞りや曲面のならしを行います。",
+      "say": "ハのぼうずならしは丸い頭を持ち、半球の成形や曲面をならす作業に使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。平円板の縁折りなどに使います。",
+      "say": "ニのいちょうばならしは、平らな丸い板の縁を折るときの当て金です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工具の呼び名と、面をならす、縁を折るなどの用途を対応させます。",
+      "say": "工具は、材料をへこませるためか、形や表面を整えるためかを確認して選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "平丸ならしは、板をくぼませる場合に用いる。",
       "error_span": "平丸ならしは、板をくぼませる場合に用いる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ぼうずならしは、半球形状に絞り込んだり、曲面のならしに用いる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "いちょうばならしは、平円板の縁折りに用いる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ならし工具を使う部位",
+      "rows": [
+        [
+          "角ならし",
+          "角缶の縁"
+        ],
+        [
+          "ぼうずならし",
+          "半球や曲面"
+        ],
+        [
+          "いちょうばならし",
+          "平円板の縁"
+        ]
+      ]
     }
   ]
 }

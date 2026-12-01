@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。溶接電流、通電時間、加圧力です。",
+      "say": "正解は、記号イ。溶接電流、通電時間、加圧力の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電流、時間、加圧力の三大要素がそろっています。",
+      "say": "イは、流す電気の大きさ、その時間、板を挟む力を挙げています。スポット溶接は、板を電極で挟み、接触した部分を電気で加熱してつなぎます。電流と時間で熱の出方を調整し、力で板どうしを押さえます。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。溶接電流と加圧力を含みません。",
+      "say": "ハは溶接電圧、通電時間、電極の形です。電流と板を挟む力が入っていません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。電極形状も影響しますが、三大要素では加圧力が入ります。",
+      "say": "ニは電流、時間、電極の形です。形も影響しますが、この組合せで必要なのは電極を押す力です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -142,7 +142,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スポット溶接の条件では、溶接電流、通電時間、加圧力という選択肢が答えです。",
+      "say": "スポット溶接の三大要素は、電流と時間と、板を押さえる力です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,14 +153,14 @@
       "verdict": "correct",
       "judgement_span": "溶接電流、通電時間、加圧力",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "溶接電圧、電極形状、加圧力",
-      "error_span": "溶接電圧、電極形状、加圧力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -168,16 +168,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "溶接電圧、通電時間、電極形状",
-      "error_span": "溶接電圧、通電時間、電極形状",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "溶接電流、通電時間、電極形状",
-      "error_span": "溶接電流、通電時間、電極形状",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -206,6 +206,27 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "スポット溶接の3つの条件",
+      "rows": [
+        [
+          "溶接電流",
+          "どれだけ電気を流すか"
+        ],
+        [
+          "通電時間",
+          "何秒流すか"
+        ],
+        [
+          "加圧力",
+          "電極で板を挟む力"
+        ]
+      ]
     }
   ]
 }

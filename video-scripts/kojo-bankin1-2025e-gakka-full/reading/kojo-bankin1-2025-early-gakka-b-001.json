@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。パンチとダイのクリアランスはです。",
+      "say": "正解は、記号ニ。軟鋼板のすき間を板厚の15パーセントにすると、切断面がきれいになるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "板厚の15パーセントとする条件で加工面がきれいになる、という記述が誤りです。",
+      "say": "ニは、パンチとダイのすき間を板厚の15パーセントにするとしています。板は上下の刃の間で割れるように切れます。すき間が大きすぎると、板が引っ張られて切れ口に傾きや突起が出やすくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。せん断する断面積は板厚かけるせん断長さなので、これにせん断抵抗を掛けて求めます。",
+      "say": "イは、せん断抵抗、板厚、切る長さを掛けて力を出す式です。板厚と切る長さの積が、刃が切る断面積になります。",
       "transform_codes": [
         "formula"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。刃を傾けて徐々に切断することで、同時に作用するせん断力を減らせます。",
+      "say": "ロは、刃を斜めにして力を抑えるシャー角です。一度に全体を切らず、順に刃を当てます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ダイの逃げ角はブランクの抜けをよくするために設けます。",
+      "say": "ハは、下側の型に逃げ角を付ける説明です。切った板が型の中で引っかからずに抜けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切断面の仕上がりは、板厚に対する刃のすきまの割合で変わります。",
+      "say": "せん断面をきれいにするには、板の材質と厚さに合ったすき間を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "打ち抜かれたブランクが容易に抜けるように、ダイに逃げ角を付ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "パンチとダイのクリアランスは、軟鋼板の場合、板厚の15%にするとせん断加工面がきれいに仕上がる。",
       "error_span": "パンチとダイのクリアランスは、軟鋼板の場合、板厚の15%にするとせん断加工面がきれいに仕上がる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -228,6 +228,31 @@
       "literal": "×",
       "meaning": "乗算または表記上の真偽",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "せん断加工で調整するもの",
+      "rows": [
+        [
+          "切断力",
+          "材料のせん断抵抗と切る面積で決まる"
+        ],
+        [
+          "シャー角",
+          "刃が順に当たり、最大の力を抑える"
+        ],
+        [
+          "逃げ角",
+          "抜いた板が通りやすくなる"
+        ],
+        [
+          "刃のすき間",
+          "切断面の形に影響する"
+        ]
+      ]
     }
   ]
 }

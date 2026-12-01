@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。立体が交わる境界の相貫線を求めてから展開します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "立体同士の交わる境界が相貫線です。",
+      "say": "設問は、複数の立体がつながった形の展開図です。例えば二本の管をつなぐと、管の表面が交わる線ができます。その線を相貫線と呼びます。線の位置を平らな板に移すと、つなぐ部分の輪郭が描けます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その形を各面の展開図に移すことで、接合部の形状を求められます。",
+      "say": "つないだ立体を板に戻すには、立体どうしが交わる線を先に求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "複数の立体が結合している場合には、相貫線を求めて展開図を描く。",
+      "judgement_span": "相貫線を求めて展開図を描く",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "複数の立体が結合している場合には、相貫線を求めて展開図を描く。",
-      "error_span": "複数の立体が結合している場合には、相貫線を求めて展開図を描く。",
+      "judgement_span": "相貫線を求めて展開図を描く",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -139,6 +139,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "組み合わせた立体の展開",
+      "rows": [
+        [
+          "立体を合わせる",
+          "表面どうしが交わる"
+        ],
+        [
+          "境界",
+          "交わる相貫線を求める"
+        ],
+        [
+          "展開",
+          "平らな板の輪郭に写す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

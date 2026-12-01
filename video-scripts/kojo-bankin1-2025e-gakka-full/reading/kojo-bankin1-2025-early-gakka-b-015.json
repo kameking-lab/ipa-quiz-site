@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。4です。",
+      "say": "正解は、記号ハ。板厚4ミリメートルでは、2ミリメートルの場合の約4倍の力が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ほかの条件が同じなら、曲げに必要な力は板厚の二乗に比例します。板厚が2ミリメートルから4ミリメートルになると2倍なので、必要な力はその二乗、4倍です。",
+      "say": "ハは4倍です。条件は板厚が2ミリメートルと4ミリメートルで、板厚以外が同じです。ブイ曲げの力は厚さの二乗に比例します。4を2で割ると2です。その二乗は4になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。板厚の比2倍をそのまま用いた値で、2乗が必要です。",
+      "say": "イは2倍でした。板厚の比は2倍ですが、曲げる力を比べるにはその比を二乗します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "板厚の倍率をそのまま曲げ荷重の倍率にしないようにしましょう。",
+      "say": "板厚が2倍のとき、曲げに必要な力は2倍でなく、その二乗の4倍になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,15 +166,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -230,6 +230,34 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "V曲げで板厚が2倍になると",
+      "rows": [
+        [
+          "板厚の比",
+          "4 ÷ 2 = 2"
+        ],
+        [
+          "力の倍率",
+          "2² = 4倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "比較する板厚",
+          "2 mm、4 mm"
+        ],
+        [
+          "板厚以外",
+          "同じ条件"
+        ]
+      ]
     }
   ]
 }

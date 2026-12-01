@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。結晶粒が小さくなる。",
+      "say": "正解は、記号ハ。中間焼なましの効果を、結晶粒を小さくするとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この問では、結晶粒を小さくするという説明が誤りです。",
+      "say": "ハは、加熱して結晶の粒を小さくするという説明でした。板を曲げ続けると硬くなり、次の加工で割れやすくなります。途中で焼なまして軟らかくし、よく伸びる状態に戻すのが目的です。粒が小さくなるとは一律にいえません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。加工硬化が除かれ、延性が回復します。",
+      "say": "イの延性は、割れずに伸びる性質です。焼なますと加工で落ちた延性を回復できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。延性が回復するため、その後の加工で割れが生じにくくなります。",
+      "say": "ロは後の加工で割れが減るという説明です。伸びやすくなるため、曲げた部分にひびが出にくくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。軟化によりせん断に必要な応力が小さくなります。",
+      "say": "ニはせん断するときに必要な応力が小さくなるという説明です。材料が軟らかくなるためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中間焼なましでは、記号ハの内容が該当します。",
+      "say": "中間焼なましは、加工途中で材料の変形しやすさを回復させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "延性が増す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "割れの発生が少なくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "結晶粒が小さくなる。",
       "error_span": "結晶粒が小さくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "せん断応力が小さくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "加工の途中で焼なます狙い",
+      "rows": [
+        [
+          "加工を続ける",
+          "板が硬くなり割れやすい"
+        ],
+        [
+          "焼なまし",
+          "材料を軟らかくする"
+        ],
+        [
+          "次の加工",
+          "伸びやすさが戻り、割れにくい"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。60から70パーセントです。",
+      "say": "正解は、記号ハ。両側の目板には、母材の厚みの60から70パーセントの板を用います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "母材の板厚の60から70パーセントが該当します。",
+      "say": "ハは60から70パーセントです。突合せでは、二枚の板の端を向かい合わせます。目板は継ぎ目をまたいで取り付ける補強板です。両目板では表と裏に取り付け、各1枚の厚みを母材の厚みと比べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。各目板の厚さとして、この問の基準より薄い範囲です。",
+      "say": "イは20から30パーセントで、1枚当たりの標準より薄くなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。この問の基準より薄い範囲です。",
+      "say": "ロも40から50パーセントなので、この設問の範囲より薄いです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この問の標準の範囲より厚くなります。",
+      "say": "ニは80から90パーセントで、対象とする1枚の範囲より厚くなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -169,7 +169,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両目板を当てる場合は、片面当たりの厚さを母材の板厚に対する割合で読みます。",
+      "say": "設問の割合は、表と裏の合計でなく、それぞれの補強板1枚についての値です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,16 +179,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "20〜30%",
-      "error_span": "20〜30%",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "40〜50%",
-      "error_span": "40〜50%",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -196,15 +196,15 @@
       "verdict": "correct",
       "judgement_span": "60〜70%",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "80〜90%",
-      "error_span": "80〜90%",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -243,6 +243,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "両目板を使う突合せ継手",
+      "rows": [
+        [
+          "目板の位置",
+          "継ぎ目をまたぐ表と裏"
+        ],
+        [
+          "1枚の厚み",
+          "母材の60～70%"
+        ]
+      ]
     }
   ]
 }

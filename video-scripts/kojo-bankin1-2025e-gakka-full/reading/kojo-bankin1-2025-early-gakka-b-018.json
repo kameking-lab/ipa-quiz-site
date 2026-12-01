@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。高速の打抜き作業に適していない。",
+      "say": "正解は、記号ハ。機械プレスが高速の打抜きに向かないという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "機械プレスは高速の打抜きに適しています。",
+      "say": "ハは機械プレスを高速打抜きに適さないとしています。機械プレスは回転の力を上下の動きに変えて型を押します。一連の動作を続けて繰り返せるため、連続した打抜きに向きます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。繰返し加工を高速に行いやすく、一般に生産性が良好です。",
+      "say": "イは生産性がよいという説明です。型を繰り返し動かして、短い時間で数を加工できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。この問では、保守を比較的容易に行えるとする記述は適切です。",
+      "say": "ロは比較的保守をしやすいという、この設問での一般的な比較です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。油圧式のように加圧力を保持することはできません。",
+      "say": "ニは加圧力の保持ができないという説明です。設問の一般的な機械プレスは、押したまま力を保つ点で油圧式と違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高速で繰り返す加工と、圧力を保持する加工で、機械式と油圧式の特徴が異なります。",
+      "say": "繰返しが速いことと、一定の力で押したまま保てることは別の特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般に、生産性が良い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "高速の打抜き作業に適していない。",
       "error_span": "高速の打抜き作業に適していない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "加圧力の保持ができない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "プレスの動作の特徴",
+      "rows": [
+        [
+          "機械プレス",
+          "速い繰返し打抜き"
+        ],
+        [
+          "油圧プレス",
+          "加圧力を保持する加工に向く"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。電圧を測るときは、負荷の両端に並列につなぎます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "電圧は測定する両端に並列に接続して測ります。",
+      "say": "問題は、電圧を測るテスタを負荷と直列につなぐという内容でした。電圧は二つの点の電気的な高さの差です。この二点に端子をつないで測ります。電流計のように途中に挟む方法とは違います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列に接続するのは電流を測る場合です。",
+      "say": "電圧を測るときは、知りたい二点に端子を当てます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "テスタを使用して電圧を測定する場合、テスタは負荷に直列に接続して測定する。",
-      "error_span": "テスタを使用して電圧を測定する場合、テスタは負荷に直列に接続して測定する。",
+      "judgement_span": "負荷に直列に接続して測定する",
+      "error_span": "負荷に直列に接続して測定する",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "テスタを使用して電圧を測定する場合、テスタは負荷に直列に接続して測定する。",
-      "error_span": "テスタを使用して電圧を測定する場合、テスタは負荷に直列に接続して測定する。",
-      "reason_mode": "brief",
+      "judgement_span": "負荷に直列に接続して測定する",
+      "error_span": "負荷に直列に接続して測定する",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "計器を回路につなぐ位置",
+      "rows": [
+        [
+          "電圧計",
+          "測る二点へ並列"
+        ],
+        [
+          "電流計",
+          "流れる経路に直列"
+        ]
+      ]
     }
   ]
 }

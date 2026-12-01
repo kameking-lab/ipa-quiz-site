@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。空欄1は、平均値、空欄2は、ばらつき、範囲です。",
+      "say": "正解は、記号ハ。エックスバーは平均値、アールは範囲の変化を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エックスバー管理図は群の平均値から分布の中心を見ます。アール管理図は各群の最大値と最小値の差から、ばらつきを見ます。",
+      "say": "ハは、平均値とばらつきの範囲の組合せです。エックスバーの線には、同じまとまりで取った値の平均を記録します。アールには、最大値から最小値を引いた幅を記録します。中心の変化と、ばらつきの変化を別に追えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。アールは標準偏差ではなく範囲です。",
+      "say": "イは平均値と標準偏差の組合せです。標準偏差もばらつきの指標ですが、アールは最大と最小の差です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均値と範囲を組み合わせて、工程の中心とばらつきの両方を管理します。",
+      "say": "2つの管理図を組にして、測定値の中心と広がりを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "① 平均値　② 標準偏差",
-      "error_span": "① 平均値　② 標準偏差",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "① 目標値　② 不適合品数",
-      "error_span": "① 目標値　② 不適合品数",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "① 目標値　② 不適合品率",
-      "error_span": "① 目標値　② 不適合品率",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -244,6 +244,23 @@
       "literal": "R",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "管理図で追う2つの変化",
+      "rows": [
+        [
+          "X̄管理図",
+          "各群の平均値"
+        ],
+        [
+          "R管理図",
+          "各群の最大値と最小値の差"
+        ]
+      ]
     }
   ]
 }

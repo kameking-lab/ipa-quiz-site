@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。ローラレベラです。",
+      "say": "正解は、記号ハ。ローラレベラは、板を平らに直す機械です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "交互に曲げを加えて板材のひずみを矯正する機械であり、この問では曲げ加工機械に該当しません。",
+      "say": "ハはローラレベラです。複数のロールで板を表裏に少しずつ曲げ、元から付いていた反りやひずみを取ります。最終的な曲がった形を作ることではなく、板を平らに戻すことが目的です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。板を円筒状などに曲げる機械です。",
+      "say": "イのベンディングロールは、板を円筒などの形に曲げる機械です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ロールを通して所定の断面形状へ成形する機械です。",
+      "say": "ロのフォーミングロールは、板をロールに通しながら、決められた断面の形に変えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。板に筋やビードなどを成形するロールで、この問では適切な機械です。",
+      "say": "ニのビーディングロールは、板に細長い盛り上がりなどを作る機械です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲げを繰り返して板を平らにする矯正と、製品に曲がりを付ける成形を区別します。",
+      "say": "ロールを使う機械でも、板を曲げて形を作るものと、反りを取るものを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベンディングロール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "フォーミングロール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "ローラレベラ",
       "error_span": "ローラレベラ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ロールで板を加工する目的",
+      "rows": [
+        [
+          "レベラ",
+          "反りを取って平らに戻す"
+        ],
+        [
+          "ベンディング",
+          "円筒などに曲げる"
+        ],
+        [
+          "フォーミング",
+          "所定の断面を作る"
+        ],
+        [
+          "ビーディング",
+          "筋状の盛り上がりを作る"
+        ]
+      ]
     }
   ]
 }

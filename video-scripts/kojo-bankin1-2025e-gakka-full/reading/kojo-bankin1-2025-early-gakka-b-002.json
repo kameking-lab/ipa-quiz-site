@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。寸法精度の高い製品は得られない。",
+      "say": "正解は、記号イ。総抜き型では精度の高い製品を作れない、という記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "外形と穴を一度に加工するため、精度の高い製品を得られます。",
+      "say": "イは総抜き型の寸法精度が低いとしています。総抜き型は、同じ位置で外形と穴を一度に抜きます。板を送り直さないので、穴が外形に対してずれる原因を減らせます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。構造が複雑で、スクラップ排出の処理も難しくなります。",
+      "say": "ロは、型が複雑で端材を取り出す処理が難しいという説明です。1回の動作でいくつかの切り口を作るためです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。複数工程を送り方向に並べる順送型より小さくまとめられます。",
+      "say": "ハは、工程を一列に並べる順送型より小さくできるという説明です。総抜き型では工程を同じ場所にまとめられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。外形と穴を同時に抜くことが総抜き型の特徴です。",
+      "say": "ニは、外形と穴を一度に抜くという説明です。この同時加工が総抜き型の特徴です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "得られない、が誤りです。",
+      "say": "穴の位置と外形をそろえたいとき、同時に抜く構造が有利です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "寸法精度の高い製品は得られない。",
       "error_span": "寸法精度の高い製品は得られない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "金型の構造が複雑になるので、スクラップ処理が難しい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "順送型に比べ、金型を小さくすることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "外形抜き加工と穴抜き加工を一度に加工する金型である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -219,6 +219,23 @@
       "literal": "」",
       "meaning": "書式上の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "総抜き型と順送型の加工位置",
+      "rows": [
+        [
+          "総抜き型",
+          "同じ位置で外形と穴を抜く"
+        ],
+        [
+          "順送型",
+          "加工位置を順に移動する"
+        ]
+      ]
     }
   ]
 }

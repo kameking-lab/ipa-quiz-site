@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。絞り加工は中心部から、打出し加工は外周部から行うです。",
+      "say": "正解は、記号イ。絞りは中心から、打出しは外周から始めます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "絞りは中心部から、打出しは外周部から行う手順です。",
+      "say": "イは、二つの手作業の出発点を分けています。絞りでは、材料を寄せながら容器の形を作ります。打出しでは、たたいて板を伸ばしながら丸みを作ります。設問の手順は、絞りを中心から、打出しを外側から始めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。二つの加工の開始位置が逆です。",
+      "say": "ロは絞りを外周、打出しを中心としています。両方の出発点が逆です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。絞りの開始位置が不適切です。",
+      "say": "ハはどちらも外周からとする組合せです。絞りは中心から始めます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。打出しの開始位置が不適切です。",
+      "say": "ニはどちらも中心からとする組合せです。打出しは外周から始めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球状容器の手加工では、絞り加工は中心部から、打出し加工は外周部から行うという選択肢が答えです。",
+      "say": "絞りと打出しでは材料の動かし方が違い、始める位置も違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,31 +159,31 @@
       "verdict": "correct",
       "judgement_span": "絞り加工は中心部から、打出し加工は外周部から行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "絞り加工は外周部から、打出し加工は中心部から行う。",
-      "error_span": "絞り加工は外周部から、打出し加工は中心部から行う。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "絞り加工と打出し加工は、ともに外周部から行う。",
-      "error_span": "絞り加工と打出し加工は、ともに外周部から行う。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "絞り加工と打出し加工は、ともに中心部から行う。",
-      "error_span": "絞り加工と打出し加工は、ともに中心部から行う。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "球状の容器を成形し始める場所",
+      "rows": [
+        [
+          "絞り加工",
+          "中心部から始める"
+        ],
+        [
+          "打出し加工",
+          "外周部から始める"
+        ]
+      ]
     }
   ]
 }

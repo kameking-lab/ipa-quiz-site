@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。パンチの肩の丸み半径を小さくする。",
+      "say": "正解は、記号イ。パンチの肩を小さい丸みにするのは、側壁の破断防止になりません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "丸み半径を小さくするのは破断を招きやすく、防止策として誤りです。",
+      "say": "イは、板を押す工具の肩の丸みを小さくするという方法です。急な角を回ると、板が狭い範囲で大きく伸び、裂けやすくなります。破れを防ぐには、板が無理なく工具の形に沿えるようにします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ダイ肩を通る際の変形負担を減らす方向の対策です。",
+      "say": "ロは、受け型の肩の丸みを大きくする方法です。板が緩やかに曲がるため、変形の負担を減らせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。摩擦抵抗を減らし、材料の流れをよくする対策です。",
+      "say": "ハは、潤滑を良くする方法です。板と金型の摩擦を減らし、板が引き込まれやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この問では、クリアランスを大きくすることが破断防止側の対策です。",
+      "say": "ニは、パンチと型のすき間を大きくする方法です。この設問では板が狭く押さえられる度合いを抑えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料がダイ肩を通過するときは、曲げと摩擦による負担を抑えます。",
+      "say": "側壁の破断を防ぐには、板が曲がって流れるときの負担を減らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "パンチの肩の丸み半径を小さくする。",
       "error_span": "パンチの肩の丸み半径を小さくする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイの肩の丸み半径を大きくする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "潤滑条件を良くする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "円筒絞りで板が流れる条件",
+      "rows": [
+        [
+          "肩の丸み",
+          "急な曲がりで負担が増える"
+        ],
+        [
+          "潤滑",
+          "金型との摩擦を減らす"
+        ],
+        [
+          "すき間",
+          "板を強く押さえ過ぎないようにする"
+        ]
+      ]
     }
   ]
 }
