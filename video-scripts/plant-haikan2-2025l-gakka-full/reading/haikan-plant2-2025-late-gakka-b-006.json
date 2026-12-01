@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。れいてんいちれいいちさんメガパスカルです。",
+      "say": "正解はロ。760ミリメートル水銀柱は、約0.1013メガパスカルです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "760ミリメートル水銀柱は標準大気圧に相当し、約れいてんいちれいいちさんメガパスカルです。",
+      "say": "条件は、水銀柱の高さで表した760ミリメートル水銀柱です。これは標準大気圧で、パスカルでは10万1325です。メガは100万倍を意味します。メガパスカルにするには、パスカルの数を100万で割ります。約0.1013になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "760ミリメートル水銀柱は、標準大気圧に相当します。",
+      "say": "760ミリメートル水銀柱は約10万パスカルなので、メガパスカルでは約0.1です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0.01013MPa",
-      "error_span": "0.01013MPa",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -167,7 +167,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1.013MPa",
-      "error_span": "1.013MPa",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "10.13MPa",
-      "error_span": "10.13MPa",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -214,6 +214,32 @@
       "literal": "10.13",
       "meaning": "小数の値",
       "reading": "じゅうてんいちさん"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "水銀柱からメガパスカルへ",
+      "rows": [
+        [
+          "水銀柱 760 mm",
+          "標準大気圧"
+        ],
+        [
+          "パスカル",
+          "101,325 Pa"
+        ],
+        [
+          "百万で割る",
+          "0.101325 MPa ≈ 0.1013 MPa"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "水銀柱 760 mmHg",
+        "1 MPa ＝ 1,000,000 Pa"
+      ]
     }
   ]
 }

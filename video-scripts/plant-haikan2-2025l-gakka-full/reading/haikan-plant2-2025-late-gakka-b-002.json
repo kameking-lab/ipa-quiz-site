@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ガス切断です。",
+      "say": "正解はロ。通常の酸素ガス切断はステンレス鋼管に適しません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "通常の酸素ガス切断は鉄の酸化反応を利用するため、ステンレス鋼の切断には適しません。",
+      "say": "ロのガス切断は、鉄が酸素と強く反応する働きを使います。ステンレス鋼は、クロムを含み、酸化を妨げる膜が表面にできます。普通の酸素ガス切断では、鉄の場合と同じように反応を進めて切ることが難しくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、機械的に刃で切る方法で、ステンレス鋼管にも用いられます。",
+      "say": "イののこ切断は刃が材料を削るので、材料に合う刃を使えばステンレス鋼管を切れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、光のエネルギーを集中させて切断する方法です。",
+      "say": "ハのレーザ切断は光を狭い範囲に集めて材料を切ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、プラズマの熱を利用し、ステンレス鋼にも対応します。",
+      "say": "ニのプラズマ切断は、電気を帯びた高温の気体の熱で金属を溶かして切ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "通常の酸素ガス切断は、材料が酸化して切断が進むことを利用します。",
+      "say": "切断を続けるために金属の酸化が必要な方法かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "のこ切断",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "ガス切断",
-      "error_span": "ガス切断",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "レーザ切断",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -202,9 +202,30 @@
       "verdict": "incorrect",
       "judgement_span": "プラズマ切断",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ステンレス鋼管を切る方法",
+      "rows": [
+        [
+          "通常のガス切断",
+          "鉄の酸化反応を利用"
+        ],
+        [
+          "ステンレス鋼",
+          "酸化を妨げる表面の膜がある"
+        ],
+        [
+          "適する方法の例",
+          "のこ・レーザ・プラズマ"
+        ]
       ]
     }
   ]

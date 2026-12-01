@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。24時間です。",
+      "say": "正解はハ。試験時間は24時間以上と定められています。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "問われている告示の条件では、配管の耐圧試験を24時間以上行います。",
+      "say": "問題は、消防法の危険物に関係する告示で、配管の耐圧試験にかける時間です。耐圧試験では管に圧力をかけ、配管が圧力に耐えるかを確かめます。問題の告示が求める下限は24時間です。以上なので、ちょうど24時間を含みます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "設問の24時間は試験時間の下限です。",
+      "say": "この告示の条件を満たす時間は、24時間からです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -168,7 +168,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "48",
-      "error_span": "48",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -200,6 +200,23 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "告示が求める配管の耐圧試験時間",
+      "rows": [
+        [
+          "基準",
+          "24時間以上"
+        ],
+        [
+          "24時間",
+          "下限ちょうどで条件に入る"
+        ]
+      ]
     }
   ]
 }

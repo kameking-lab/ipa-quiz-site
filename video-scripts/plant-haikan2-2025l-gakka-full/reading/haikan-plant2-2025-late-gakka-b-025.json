@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。分離です。",
+      "say": "正解はロ。排水の中の油分を分離して取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "オイルセパレータは排水に混じった油分を分離して除去する装置です。",
+      "say": "問題のオイルセパレータは、油と水を分ける装置です。油が混じった水を、そのまま1つの液として扱うと油だけを除けません。ロの分離で油を水から取り分けると、その油を除去できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、油分の濃度を高めることではなく、水から分けることを問うています。",
+      "say": "イの濃縮は、混ざっている成分の割合を高める操作です。ここでは、水から油を取り分けて取り除きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、蒸発と凝縮を利用する蒸留の操作ではありません。",
+      "say": "ハの蒸留は、液を蒸発させ、蒸気を冷やして集める操作です。排水から油を取り分ける働きを問う問題なので分離です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、物質を精製することよりも、油水を分離する機能が該当します。",
+      "say": "ニの精製は、物質から不純物を減らして純度を高めることです。ここで問うのは、油と排水を分ける働きです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "排水に混じる油分が、この問の要点です。",
+      "say": "オイルセパレータがするのは、水と油を別々にする分離です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "濃縮",
-      "error_span": "濃縮",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -205,8 +205,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "蒸留",
-      "error_span": "蒸留",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -215,7 +215,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "精製",
-      "error_span": "精製",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s13"
@@ -227,6 +227,27 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "オイルセパレータの仕事",
+      "rows": [
+        [
+          "入力",
+          "油が混じった排水"
+        ],
+        [
+          "分離",
+          "排水から油を分ける"
+        ],
+        [
+          "結果",
+          "分けた油を除去"
+        ]
+      ]
     }
   ]
 }

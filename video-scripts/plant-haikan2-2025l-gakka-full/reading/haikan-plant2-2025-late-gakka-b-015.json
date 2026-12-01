@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。保温筒すべての継ぎ目部に、ジョイントシーラを塗布するという記述です。",
+      "say": "正解はハ。保温筒の継ぎ目をすべてシーラで処理するという記述は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "すべての継ぎ目部にシーラを塗布すると一律に定める点が不適切です。",
+      "say": "保温筒は配管を覆って熱の移動を抑えます。ハのジョイントシーラは、継ぎ目をふさぐ材料です。継ぎ目をどう仕上げるかは、材料や施工の仕様で決まります。すべての継ぎ目に必ず塗るという一律の条件ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、配管に密着させて固定する施工は適切です。",
+      "say": "イの保温筒は、管に密着させて、緊縛材で締めて固定します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、垂直部分では保温材のずれを防ぐ措置が必要です。",
+      "say": "ロの垂直配管では重さで保温材が下がるので、途中にずれ止めを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、本問では厚い保温筒を複層とする記述は適切です。",
+      "say": "ニの厚さが75ミリメートルを超える場合は、原則として複数の層にして取り付けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "配管保温の施工が、この問の要点です。",
+      "say": "保温材の固定方法と、継ぎ目にシーラを使う条件を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "配管に保温筒を密着させ、緊縛材で緊縛する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "垂直配管には、適所に保温材ずれ止めを取り付ける。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "保温筒すべての継ぎ目部に、ジョイントシーラを塗布する。",
-      "error_span": "保温筒すべての継ぎ目部に、ジョイントシーラを塗布する。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "保温筒は、原則として、厚さが75mmを超える場合は複層で取り付ける。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -214,6 +214,31 @@
       "literal": "mm",
       "meaning": "数値に付く単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "配管に保温筒を取り付ける",
+      "rows": [
+        [
+          "密着",
+          "管との間にすき間を作らない"
+        ],
+        [
+          "垂直部分",
+          "ずれ止めを付ける"
+        ],
+        [
+          "厚さ75 mm超",
+          "原則として複層"
+        ],
+        [
+          "シーラ",
+          "すべての継ぎ目へ一律に塗る条件ではない"
+        ]
+      ]
     }
   ]
 }

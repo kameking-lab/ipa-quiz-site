@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。労働安全衛生法関係法令で、空気中の酸素が18パーセント未満の状態を酸素欠乏といいます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "本問における酸素欠乏の基準は酸素濃度18パーセント未満です。「未満」という境界を含めて読み、作業場所の酸素濃度を測定して管理します。",
+      "say": "問題は、空気中に酸素がどれだけあるかの境目です。濃度とは、空気全体に占める酸素の割合です。18パーセント未満とは、18より小さいことです。18パーセントちょうどは、未満という範囲には入りません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "境界は18パーセント未満で、18パーセントちょうどは含みません。",
+      "say": "酸素欠乏の定義の言葉は、18パーセント未満です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、酸素欠乏とは、空気中の酸素の濃度が18％未満である状態をいう。",
+      "judgement_span": "酸素の濃度が18％未満",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、酸素欠乏とは、空気中の酸素の濃度が18％未満である状態をいう。",
+      "judgement_span": "酸素の濃度が18％未満",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -152,6 +152,23 @@
     {
       "claim": "酸素欠乏症等防止規則第2条の酸素欠乏の定義",
       "source": "https://laws.e-gov.go.jp/law/347M50002000042"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "酸素欠乏の濃度の境目",
+      "rows": [
+        [
+          "酸素濃度 < 18%",
+          "法令上の酸素欠乏"
+        ],
+        [
+          "18%ちょうど",
+          "18%未満には含まれない"
+        ]
+      ]
     }
   ]
 }

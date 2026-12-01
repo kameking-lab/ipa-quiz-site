@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。差圧流量計です。",
+      "say": "正解はニ。オリフィスを使うのは差圧流量計です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "オリフィスの前後に生じる圧力差から流量を求めます。",
+      "say": "オリフィスは管に入れた穴の開いた板です。液や気体が穴を通るときに絞られ、板の前後で圧力が変わります。ニの差圧とは、この圧力の違いです。流れる量に応じて圧力差が変わるので、そこから流量を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、超音波を利用する方法で、オリフィスによる圧力差を測る方式ではありません。",
+      "say": "イの超音波式は、人に聞こえない高い音を送り、流れで音の伝わり方が変わるのを測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、一定の容積を数える方式です。",
+      "say": "ロの容積式は、決まった体積を何回通ったかを数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、電磁誘導を利用する方式です。",
+      "say": "ハの電磁式は、電気を通す液が磁界を横切るときに生じる電圧を測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "オリフィス式の測定が、この問の要点です。",
+      "say": "オリフィスを使う方式では、穴の前後の圧力を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "超音波式流量計",
-      "error_span": "超音波式流量計",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "容積式流量計",
-      "error_span": "容積式流量計",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -191,8 +191,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "電磁流量計",
-      "error_span": "電磁流量計",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -205,6 +205,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "穴の前後の圧力で流量を測る",
+      "rows": [
+        [
+          "オリフィス",
+          "穴で流れを絞る部品"
+        ],
+        [
+          "前後の圧力",
+          "流れる量に応じて差が生じる"
+        ],
+        [
+          "計器",
+          "圧力差から流量を求める"
+        ]
       ]
     }
   ]

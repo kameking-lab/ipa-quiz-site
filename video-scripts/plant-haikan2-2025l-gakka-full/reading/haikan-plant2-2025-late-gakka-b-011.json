@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。脚と水平面との角度を80度以下とすることです。",
+      "say": "正解はハ。脚と水平面を80度以下とする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "脚と水平面との角度は75度以下とするため、80度以下という条件は適切ではありません。",
+      "say": "脚立は脚を開いて地面に置くので、脚の角度が安定に関わります。ハは、床のような水平な面と脚との角度を80度以下としています。労働安全衛生法関係法令の基準では75度以下です。80度以下だと、75度を超える角度を含めてしまいます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、脚立の安全な使用に必要な構造の条件です。",
+      "say": "イの丈夫な構造は、荷重を支えても崩れないための基本条件です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、材料に著しい損傷や腐食がないことは適切な条件です。",
+      "say": "ロの著しい損傷や腐食がないという条件は、脚や継ぎ目の強さを保つためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、足を安全に置ける踏み面が必要です。",
+      "say": "ニの踏み面には、安全に足を掛けられる面積が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "脚立では丈夫さ、材料の状態、踏み面の広さとともに、脚を開いた角度を確認します。",
+      "say": "脚の角度は、地面に対して75度以下と覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "丈夫な構造とすること。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料は、著しい損傷、腐食等がないものとすること。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -193,7 +193,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "脚と水平面との角度を80°以下とすること。",
-      "error_span": "脚と水平面との角度を80°以下とすること。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "踏み面は、作業を安全に行うため必要な面積を有すること。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -221,6 +221,27 @@
     {
       "claim": "労働安全衛生規則第528条にある脚立の要件",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "脚立の構造と角度",
+      "rows": [
+        [
+          "脚と水平面",
+          "75°以下"
+        ],
+        [
+          "構造・材料",
+          "丈夫で著しい傷みがない"
+        ],
+        [
+          "踏み面",
+          "安全に作業できる広さ"
+        ]
+      ]
     }
   ]
 }

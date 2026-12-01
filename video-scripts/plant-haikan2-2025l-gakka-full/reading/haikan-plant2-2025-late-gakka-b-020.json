@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。50ミリメートルです。",
+      "say": "正解はハ。厚さと比べる寸法は50ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "厚さティーと50ミリメートルを比べ、小さい方を、溶接ビードの最大幅の左右へ同じ寸法だけ加えます。",
+      "say": "条件は、溶接部分の盛り上がりの最大幅を出発点にすることです。厚さティーを50ミリメートルと比べて、小さい方をビーにします。たとえば厚さが50ミリメートル未満なら、その厚さがビーになります。ビーを溶接部分の左にも右にも足すので、加える幅は合計でビーの2倍です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "有効加熱幅は、ビードの最大幅に、両側のビーを足した範囲です。",
+      "say": "まず片側の幅として小さい方を選び、左右へ同じ幅を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -177,7 +177,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -197,7 +197,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "70",
-      "error_span": "70",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -242,6 +242,29 @@
       "literal": "B",
       "meaning": "英字による略称・規格・記号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "溶接部を局部加熱する幅",
+      "rows": [
+        [
+          "両側に足す幅 B",
+          "厚さ t と50 mmの小さい方"
+        ],
+        [
+          "全体の有効幅 A",
+          "溶接ビード最大幅 + 2B"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "厚さ t",
+        "比較する寸法 50 mm",
+        "左右2か所"
+      ]
     }
   ]
 }

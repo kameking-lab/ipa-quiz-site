@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。全周現場溶接です。",
+      "say": "正解はハ。円と旗の組合せは、全周現場溶接です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "円が全周、旗が現場を表し、二つを組み合わせた全周現場溶接です。",
+      "say": "問題の記号は、白い円と、右へ向く黒い旗を合わせています。円はつなぎ目の周りを一周、全部溶接する意味です。旗は工場で作っておくのではなく、取り付ける現場で溶接する意味です。合わせると、現場で一周を溶接します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、旗だけでなく円も付いているため、現場溶接だけでは説明が足りません。",
+      "say": "イの現場溶接は旗の意味です。円が付いているので、一周するという指定もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、円だけでなく旗も付いているため、全周溶接だけでは説明が足りません。",
+      "say": "ロの全周溶接は円の意味です。旗があるので、現場で行うという指定も足します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "円と旗の指定を合わせて、現場で全周を溶接します。",
+      "say": "円は溶接の範囲、旗は溶接する場所を指定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "現場溶接",
-      "error_span": "現場溶接",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -195,7 +195,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "全周溶接",
-      "error_span": "全周溶接",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s13"
@@ -215,7 +215,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "すみ肉溶接",
-      "error_span": "すみ肉溶接",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -235,6 +235,27 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "溶接記号の円と旗",
+      "rows": [
+        [
+          "円",
+          "全周を溶接"
+        ],
+        [
+          "旗",
+          "現場で溶接"
+        ],
+        [
+          "円と旗",
+          "全周現場溶接"
+        ]
+      ]
     }
   ]
 }

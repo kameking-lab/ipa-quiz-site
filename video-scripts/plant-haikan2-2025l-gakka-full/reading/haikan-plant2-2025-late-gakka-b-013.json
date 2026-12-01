@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ティー・オー・ピーです。",
+      "say": "正解はニ。基準面から配管の上面までの高さは、ティーオーピーで示します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "管の上面を表すティー・オー・ピーが公式正答です。",
+      "say": "配管は厚さがあるので、同じ管でも上面と下面の高さは違います。図面では、高さの数字の前にどこを測るかの記号を付けます。ニのティーオーピーは、配管の一番上を指します。そこで基準面から上面までの高さを読み取れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、一般の高さ表示に用いる記号で、本問の管上面を指定する記号ではありません。",
+      "say": "イのイーエルは一般に高さを表し、配管の上面という場所までは指定しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、配管の下面を示す記号で、上面とは異なります。",
+      "say": "ロのビーオーピーは、管の上ではなく下面を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、鋼材上面を表す記号で、管上面とは異なります。",
+      "say": "ハのティーオーエスは鋼材の上面を示します。配管の上面はティーオーピーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "何の面までの高さかを区別します。",
+      "say": "同じ高さの数字でも、ティーオーピーなら測る先は管の上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "EL",
-      "error_span": "EL",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -196,8 +196,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "BOP",
-      "error_span": "BOP",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -206,8 +206,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "TOS",
-      "error_span": "TOS",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -219,8 +219,7 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s10",
-        "s14"
+        "s10"
       ]
     }
   ],
@@ -254,6 +253,31 @@
       "literal": "TOP",
       "meaning": "英字による略称・規格・記号",
       "reading": "ティー・オー・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "配管の高さをどこで測るか",
+      "rows": [
+        [
+          "TOP",
+          "管の上面"
+        ],
+        [
+          "BOP",
+          "管の下面"
+        ],
+        [
+          "TOS",
+          "鋼材の上面"
+        ],
+        [
+          "EL",
+          "一般の高さ"
+        ]
+      ]
     }
   ]
 }
