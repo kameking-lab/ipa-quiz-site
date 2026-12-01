@@ -1,0 +1,235 @@
+{
+  "question_id": "tobi1-2025-early-gakka-b-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf"
+  },
+  "original": {
+    "prompt": "下図の張出し足場における部材イ～ニの名称として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "アンカーボルト"
+      },
+      {
+        "label_official": "ロ",
+        "text": "幅木"
+      },
+      {
+        "label_official": "ハ",
+        "text": "根太"
+      },
+      {
+        "label_official": "ニ",
+        "text": "壁つなぎ金具"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "記載の図の張出し足場における部材イからニの名称として、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。張出し足場の構成。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記載の図の張出し足場における部材イからニの名称として、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "コンクリート外壁から張り出した支持枠の上に敷板と足場が載る断面図です。イは壁に埋め込まれた金具、ロは作業床外側の立ち上がり、ハは敷板の下で足場の脚を受ける部分、ニは足場と壁を結ぶ上側の水平材を指します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、壁に埋め込まれたイはアンカーボルト。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、作業床外側で立ち上がるロは幅木。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、敷板の下で足場の脚を支えるハは根太。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、足場と壁を結ぶ水平材ニは壁つなぎ金具。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記載の図の張出し足場における部材イからニの名称として、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。敷板の下で足場の脚を支えるハは根太です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、床組の下にある鋼製の支持部分を指します。床板を直接支える根太とは、役割と位置が異なります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて、イはコンクリート側へ定着させるボルトを指し、アンカーボルトで適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロについて、ロは床の端に立ち上がった板を指し、幅木との組合せは適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニについて、ニは足場と外壁をつなぐ部材を指し、壁つなぎ金具との組合せは適切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "張出し足場の断面図では、敷板より下の支持部と床を組む部材の位置を分けて確認します。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "アンカーボルト",
+      "error_span": "アンカーボルト",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "幅木",
+      "error_span": "幅木",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "根太",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "壁つなぎ金具",
+      "error_span": "壁つなぎ金具",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/images/questions/tobi1/2025-early-b13.webp"
+    }
+  ]
+}
