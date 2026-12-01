@@ -1,0 +1,252 @@
+{
+  "question_id": "cfp-5-2026-round1-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP05_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP05_a.pdf"
+  },
+  "original": {
+    "prompt": "所得税の損益通算に関する以下の設問Ａ、Ｂについて、それぞれの答えを１～４の中から１つ選んでください。\n\n（設問Ｂ）大下さんの２０２６年分の各種所得の金額等が以下のとおりである場合、大下さんの２０２６年分の所得税の計算上、課税総所得金額として、正しいものはどれか。\n\n```text\n所得区分     金額                備考\n給与所得     ３９０万円\n事業所得    ▲４００万円\n不動産所得    ▲５０万円  土地を取得するために要した負債利子はない。\n譲渡所得     ▲３０万円  通勤用車両の売却によるものである。\n一時所得     ５１０万円  生命保険契約の満期によるものである。\n雑所得      ▲２０万円  臨時的な論文の投稿によるものである。\n```\n\n\n・ 所得控除額は１７０万円である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２５万円"
+      },
+      {
+        "label_official": "2",
+        "text": "４０万円"
+      },
+      {
+        "label_official": "3",
+        "text": "４５万円"
+      },
+      {
+        "label_official": "4",
+        "text": "５５万円"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。所得税の損益通算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "所得税の損益通算に関する以下の設問A、ビーについて、それぞれの答えを1から4の中から1つ選んでください。設問B、大下さんの2026年分の各種所得の金額等が以下のとおりである場合、大下さんの2026年分の所得税の計算上、課税総所得金額として、正しいものはどれか。所得区分、金額、備考給与所得、390万円事業所得、マイナス400万円不動産所得、マイナス50万円、土地を取得するために要した負債利子はない。譲渡所得、マイナス30万円、通勤用車両の売却によるものである。一時所得、510万円、生命保険契約の満期によるものである。雑所得、マイナス20万円、臨時的な論文の投稿によるものである。所得控除額は170万円である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。25万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。40万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。55万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。4番は、55万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「55万円」です。保険契約では、お金を払う契約者、保障の対象となる人、保険金を受け取る人を分けて考えます。給与390万円から事業と不動産の赤字450万円を通算し、残りの赤字60万円を一時所得510万円に充てる。雑所得の損失と通勤用車両の譲渡損は通算せず、510から60、割る2から170イコール55万円。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「25万円」です。この値は解説の計算結果、55万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「40万円」です。この値は解説の計算結果、55万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「45万円」です。この値は解説の計算結果、55万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "給与390万円から事業と不動産の赤字450万円を通算し、残りの赤字60万円を一時所得510万円に充てる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２５万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "４０万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "４５万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "５５万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "▲",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "所得税の損益通算の計算",
+      "pinned_numbers": [
+        "390万円",
+        "450万円",
+        "60万円",
+        "510万円",
+        "55万円"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "給与390万円から事業と不動産の赤字450万円を通算し、残りの赤字60万円を一時所得510万円に充てる"
+        ],
+        [
+          "手順2",
+          "雑所得の損失と通勤用車両の譲渡損は通算せず、(510-60)÷2-170=55万円"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q27.c09"
+    }
+  ]
+}

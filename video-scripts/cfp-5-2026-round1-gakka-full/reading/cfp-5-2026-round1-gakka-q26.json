@@ -1,0 +1,248 @@
+{
+  "question_id": "cfp-5-2026-round1-gakka-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP05_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP05_a.pdf"
+  },
+  "original": {
+    "prompt": "所得税の損益通算に関する以下の設問Ａ、Ｂについて、それぞれの答えを１～４の中から１つ選んでください。\n\n（設問Ａ）個人事業を営む榎並さんは、資産運用の一環として銀行借入れにより中古の賃貸用アパート１棟を購入した。榎並さんの２０２６年分の所得等の内容が以下のとおりであった場合、榎並さんの２０２６年分の所得税の計算上、総所得金額として、正しいものはどれか。なお、解答に当たっては、その年分の所得税の金額が最も少なくなる方法により計算するものとする。\n〇事業所得の金額：８００万円\n〇不動産所得に係る内容\n・ 賃貸収入：４００万円\n・ 必要経費：５６５万円（内訳）支払利息：８０万円（アパートの取得に要した借入金利子）その他経費：４８５万円（必要経費として適正額）\n〇不動産購入時の内容\n\n```text\n取得価額             購入資金\n土地    ２,５００万円    自己資金    １,０００万円\n建物    ２,５００万円   銀行借入金   ４,０００万円\n合計    ５,０００万円     合計     ５,０００万円\n```\n\n\n・ 土地と建物は、一の契約により、同一の者から取得した。\n・ 銀行借入金の金額は、土地と建物ごとに区分されていない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "６３５万円"
+      },
+      {
+        "label_official": "2",
+        "text": "６６５万円"
+      },
+      {
+        "label_official": "3",
+        "text": "６７５万円"
+      },
+      {
+        "label_official": "4",
+        "text": "６８５万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "方法について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問26。所得税の損益通算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "所得税の損益通算に関する以下の設問A、ビーについて、それぞれの答えを1から4の中から1つ選んでください。設問A、個人事業を営む榎並さんは、資産運用の一環として銀行借入れにより中古の賃貸用アパート1棟を購入した。榎並さんの2026年分の所得等の内容が以下のとおりであった場合、榎並さんの2026年分の所得税の計算上、総所得金額として、正しいものはどれか。なお、解答に当たっては、その年分の所得税の金額が最も少なくなる方法により計算するものとする。〇事業所得の金額、800万円。〇不動産所得に係る内容賃貸収入、400万円必要経費、565万円、内訳、支払利息、80万円、アパートの取得に要した借入金利子、その他経費、485万円、必要経費として適正額。〇不動産購入時の内容取得価額、購入資金土地、2500万円、自己資金、1000万円建物、2500万円、銀行借入金、4000万円合計、5000万円、合計、5000万円土地と建物は、一の契約により、同一の者から取得した。銀行借入金の金額は、土地と建物ごとに区分されていない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。635万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。665万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。675万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。685万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "方法について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。2番は、665万円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「665万円」です。土地と建物を一括購入し借入の内訳がないので、借入金4000万円のうち建物取得価額2500万円を超える1500万円を土地分とする。利子80万円のうち30万円は損益通算対象外で、800－、165から30、イコール665万円。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「635万円」です。この値は解説の計算結果、665万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「675万円」です。この値は解説の計算結果、665万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「685万円」です。この値は解説の計算結果、665万円、と異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "土地と建物を一括購入し借入の内訳がないので、借入金4000万円のうち建物取得価額2500万円を超える1500万円を土地分とする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "６３５万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "６６５万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "６７５万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "６８５万円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "所得税の損益通算の計算",
+      "pinned_numbers": [
+        "4,000万円",
+        "2,500万円",
+        "1,500万円",
+        "80万円",
+        "30万円",
+        "665万円"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "土地と建物を一括購入し借入の内訳がないので、借入金4,000万円のうち建物取得価額2,500万円を超える1,500万円を土地分とする"
+        ],
+        [
+          "手順2",
+          "利子80万円のうち30万円は損益通算対象外で、800-(165-30)=665万円"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q26.c09"
+    }
+  ]
+}
