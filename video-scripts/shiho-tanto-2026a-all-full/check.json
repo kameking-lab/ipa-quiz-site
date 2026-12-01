@@ -575,5 +575,35 @@
   ],
   "warnings": [
     "法務省の公開PDFは取得時にHTTP 403を返したため、origin/main に収録された公式正答表の転記と、科目別の原典照合データを使用しました。"
-  ]
+  ],
+  "revision": {
+    "task": "rev28",
+    "status": "PASS",
+    "checks": [
+      "question_and_choice_segments_unchanged",
+      "segment_ids_and_references_preserved",
+      "reveal_and_verdicts_match_official_labels",
+      "all_explanations_reference_choice_text_and_reason_segments",
+      "post_answer_speech_checked_for_screen_references",
+      "calculation_visuals_include_pinned_numbers",
+      "visual_rows_reference_existing_reason_segments"
+    ],
+    "revisedQuestionCount": 109,
+    "questionsWithVisuals": 109,
+    "questionsWithPinnedNumbers": 2,
+    "officialAnswerSources": [
+      "https://www.moj.go.jp/content/001468205.pdf",
+      "https://www.moj.go.jp/content/001468206.pdf",
+      "https://www.moj.go.jp/content/001468207.pdf"
+    ],
+    "verificationSources": [
+      "data/qualification-staging/shiho-tanto/official-answers.json",
+      "data/qualification-staging/shiho-tanto/sources/2026-constitution.json",
+      "data/qualification-staging/shiho-tanto/sources/2026-civil-law.json",
+      "data/qualification-staging/shiho-tanto/sources/2026-criminal-law.json"
+    ],
+    "sourceNotes": [
+      "The Ministry of Justice answer PDF endpoints returned HTTP 403. Answer labels were checked against the independently stored answer table transcribed from and visually verified against the official PDFs, and against the official-source extraction for each subject."
+    ]
+  }
 }

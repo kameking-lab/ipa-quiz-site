@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イウです。",
+      "say": "正解は3番。先にアルファの元本まで払えるというイと、債権者の異議で債務者の指定が無効になるというウが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イ、費用と利息と元本の順は全債務を通じて適用され、指定で変えられない、とウ、異議で失効するのは受領者の指定である、はいずれも誤っている記述です。",
+      "say": "3番はイとウです。イは、一方の借金を指定すれば、その費用、利息、元本を全部先に払えるとしています。別の合意がなければ、複数の借金を通じて、まず費用、次に利息、最後に元本に充てます。ウは、払う人が指定した場合に、受取人の異議で無効になるとしています。異議で指定が効かなくなるのは、受取人が指定し、払う人がすぐに異議を出した場合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ウは誤っている記述だが、ア、合意充当が指定に優先する、民法490条、は正しい記述です。誤っているものの組合せはイとウです。",
+      "say": "1番は合意と違う指定をしたアと、受取人の異議のウです。合意していた順が、支払う人の後からの指定に優先するというアは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ア、合意充当が指定に優先する、民法490条、とエ、弁済の利益が弁済期の先後に優先する、はいずれも正しい記述です。誤っているものの組合せはイとウです。",
+      "say": "2番は先に合意したアと、先に返す利益の方が大きいエです。期日が両方来ているなら、いつ到来したかより、返す利益がどちらで大きいかが優先します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イは誤っている記述だが、オ、各債務の額に応じて充当する、は正しい記述です。誤っているものの組合せはイとウです。",
+      "say": "4番は費用・利息・元本のイと、期限も返す利益も同じオです。オの場面は、債務の金額に応じた割合で分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エ、弁済の利益が弁済期の先後に優先する、とオ、各債務の額に応じて充当する、はいずれも正しい記述です。誤っているものの組合せはイとウです。",
+      "say": "5番は返す利益が違うエと、利益が等しいオです。利益に差があれば大きい方が先で、期限も利益も同じなら金額の割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "民法488条から490条の構造を正確に押さえていれば解ける。",
+      "say": "充当とは、一部だけ払ったときに、どの借金がいくら減るかを決めることです。当事者の合意が先で、なければ法律の順を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,14 +214,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "イ ウ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "エ オ",
       "error_span": "エ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -327,6 +327,32 @@
       "literal": "〜",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "支払いをどの債務に充てるか",
+      "rows": [
+        [
+          "充当の順に合意がある",
+          "当事者の合意を優先"
+        ],
+        [
+          "合意なし：費用・利息・元本",
+          "債務全体で費用 → 利息 → 元本"
+        ],
+        [
+          "合意なし：受取人が指定",
+          "払う人が直ちに異議を述べると指定は効かない"
+        ],
+        [
+          "双方の指定なし",
+          "返す利益を考慮。同条件なら金額に応じて分ける"
+        ]
+      ],
+      "caption": "払う人と受取人のどちらが指定したかを確認"
     }
   ]
 }

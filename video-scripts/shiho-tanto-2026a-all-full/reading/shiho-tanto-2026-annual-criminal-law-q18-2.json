@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。使い方で一体ならエー説では成立し得ますが、物理的な一体性がないためビー説では成立しません。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "機能的一体性があればエー説からは一体性が認められ、現住建造物等放火罪が成立し得る。これに対しビー説では、構造上の接続性も延焼可能性も欠く事例1には物理的一体性がなく、機能的一体性だけでは一体性を認められないから同罪は成立し得ない。",
+      "say": "1番は、事例1で使い方は一体だが、延焼の可能性はない場合です。エー説は、物理的に一体か、使い方が一体かのどちらかがあればよいと考えるため、成立し得ます。ビー説は、物理的な一体性が必ず必要です。構造上の接続も延焼の可能性もないという条件では、使い方が一体であっても成立しません。",
       "transform_codes": [
         "format",
         "label",
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現住建造物等放火罪、刑法108条、における建造物の一体性について、物理的一体性と機能的一体性のいずれかがあれば足りるとするエー説と、物理的一体性を不可欠とし機能的一体性は補充的に考慮するビー説を、3つの事例に当てはめる問題。",
+      "say": "物理的な一体性がない場合に、使用上の一体性だけで足りるかが、エー説とビー説の違いです。",
       "transform_codes": [
         "format",
         "label",
@@ -121,7 +121,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "正しい",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -129,7 +129,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤っている",
-      "error_span": "誤っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -174,6 +174,28 @@
       "literal": "（刑法108条）",
       "meaning": "補足の区切り",
       "reading": "、刑法108条、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "使用上の一体性だけがある事例1",
+      "rows": [
+        [
+          "事例1の前提",
+          "使用は一体。構造上の接続も延焼可能性もない"
+        ],
+        [
+          "A説",
+          "使用上の一体性だけでも成立し得る"
+        ],
+        [
+          "B説",
+          "物理的一体性を欠くため成立しない"
+        ]
+      ],
+      "caption": "B説で使用上の一体性は物理的な一体性を補うにとどまる"
     }
   ]
 }

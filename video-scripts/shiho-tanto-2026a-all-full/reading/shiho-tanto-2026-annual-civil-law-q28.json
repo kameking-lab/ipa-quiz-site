@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エオです。",
+      "say": "正解は5番。注文者の責任で仕事ができなくなったエと、仕事の完成前に注文者が破産したオです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エ、民法536条2項後段のとおり、とオ、仕事完成前は請負人も解除できる、民法642条1項、はいずれも正しい記述です。",
+      "say": "5番はエとオです。エでは、注文者の責任で仕事を完成できず、請負人が仕事をしなくてよくなって利益を得ています。例えば費用を支出せずに済んだ場合です。注文者の責任で仕事ができなくなったとしても、その免れたことで得た利益は注文者に返します。オでは、仕事の完成前に注文者の破産手続が始まりました。この場合には、仕事をする側の請負人も契約を解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ア、仕事完成が先履行である、民法633条ただし書と624条1項、とウ、不適当と知りつつ告げなかったときは責任を負う、民法636条ただし書、はいずれも誤っている記述です。正しいものの組合せはエとオです。",
+      "say": "1番は引渡しがいらないアと、不適当な材料のウです。引渡しがいらないなら、報酬は仕事を終えてからです。また、材料の問題を知って告げなければ責任を免れません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エは正しい記述だが、ア、仕事完成が先履行である、民法633条ただし書と624条1項、は誤っている記述です。正しいものの組合せはエとオです。",
+      "say": "2番は、完成と報酬を同時とするアと、得た利益を返すエです。引渡しが不要な仕事では、仕事を完成させてから報酬を請求します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イ、通知期間の起算点は不適合を知った時、民法637条1項、とウ、不適当と知りつつ告げなかったときは責任を負う、民法636条ただし書、はいずれも誤っている記述です。正しいものの組合せはエとオです。",
+      "say": "3番は完成時から1年とするイと、材料が悪いウです。通知の1年は不適合を知った時からです。不適当な材料だと知って告げなかった請負人は責任を負い得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。オは正しい記述だが、イ、通知期間の起算点は不適合を知った時、民法637条1項、は誤っている記述です。正しいものの組合せはエとオです。",
+      "say": "4番は不適合の通知期限のイと、完成前の破産のオです。通知期間は完成時ではなく、不適合を知った時から数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平成29年改正後の民法633条と636条と637条と642条と536条2項の条文知識が中心です。",
+      "say": "請負は、仕事を完成させて報酬を得る契約です。完成できなくなった理由と、完成後に出来上がりが契約に違っていた場合を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
       "error_span": "イ ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -230,14 +230,14 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "エ オ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -317,6 +317,32 @@
       "literal": "（通知期間の起算点は不適合を知った時、民法637条1項、）",
       "meaning": "補足の区切り",
       "reading": "、通知期間の起算点は不適合を知った時、民法637条1項、、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "仕事の請負で起きる4つの場面",
+      "rows": [
+        [
+          "引渡しを要しない仕事",
+          "原則として完成後に報酬請求"
+        ],
+        [
+          "品質などの不適合の通知",
+          "原則として不適合を知った時から1年以内"
+        ],
+        [
+          "注文者に責任があり仕事ができない",
+          "請負人が仕事を免れて得た利益は償還"
+        ],
+        [
+          "完成前に注文者の破産手続が開始",
+          "請負人も契約を解除できる"
+        ]
+      ],
+      "caption": "不適当な材料と知って告げなかった請負人は責任を免れない"
     }
   ]
 }

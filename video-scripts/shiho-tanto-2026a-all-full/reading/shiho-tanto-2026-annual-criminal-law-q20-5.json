@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている。",
+      "say": "正解は2番。保険金をだまし取る目的で得た承諾があっても、人にけがを負わせれば、この事例では傷害罪が成立します。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "判例、最決昭和55年11月13日、は、保険金を詐取する目的で被害者の承諾を得て自動車を衝突させ傷害を負わせた事案で、違法な目的に利用するために得られた承諾は傷害行為の違法性を阻却しないとして、傷害罪、刑法204条、の成立を認めた。",
+      "say": "2番は、丙の承諾を得てけがを負わせた甲に、傷害罪が成立しないという説明を誤りとする答えです。丙は、保険金をだまし取る計画に使うために同意しています。その目的で得た承諾は、傷害を法律上正当な行為にはしません。甲が故意に丙へけがを負わせたので、この事例では傷害罪が成立します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事後強盗目的による強盗予備、刑事未成年者を利用した場合の間接正犯と共同正犯の区別、盗品等有償処分あっせん罪、盗品の売却代金の横領、保険金詐欺目的の承諾と傷害罪という複数の論点を一つの事例で問う問題。",
+      "say": "けがを負わされることへの承諾があっても、直ちに行為が正当になるわけではありません。判例は、承諾が何のためにされたかも見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -126,7 +126,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "誤っている",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -161,6 +161,28 @@
       "literal": "（刑法204条）",
       "meaning": "補足の区切り",
       "reading": "、刑法204条、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "被害者の承諾と傷害罪",
+      "rows": [
+        [
+          "承諾があった",
+          "丙は事前に同意"
+        ],
+        [
+          "承諾の目的",
+          "保険金をだまし取る違法な目的"
+        ],
+        [
+          "結論",
+          "承諾で違法性はなくならず、傷害罪が成立"
+        ]
+      ],
+      "caption": "承諾の有無と、その承諾の目的を確認"
     }
   ]
 }

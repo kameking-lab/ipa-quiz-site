@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。根拠となっていない。",
+      "say": "正解は2番。ビーが根拠づけるのは投票全体の過半数で、有効票だけの過半数ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "根拠となっていない。エーは憲法96条1項の、過半数、を有効投票数の過半数とする見解である、日本国憲法の改正手続に関する法律126条1項と98条2項は、賛成票と反対票の合計を基準とする、。ビーは積極的に賛成した者が投票全体の過半数であることを求めるもので、無効票も含めた投票総数を基準とする見解の根拠であり、エーの根拠にはならない。",
+      "say": "2番は、積極的に賛成した人が投票の過半数を占めるべきだというビーは、有効投票だけを数えるエーの根拠にならない、という答えです。エーなら、有効な賛成票と反対票の合計を分母にします。ビーの説明では、積極的な賛成が投票した人全体の半分を超えるべきだと考えます。この考えは無効票も含む投票総数を分母にする立場を支えます。",
       "transform_codes": [
         "format",
         "label",
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記述イ、根拠となっていない。",
+      "say": "過半数は半分より多いことです。何を全体の数として数えるかで、必要な賛成票の数が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "根拠となっている",
-      "error_span": "根拠となっている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -128,7 +128,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "根拠となっていない",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -168,6 +168,28 @@
       "literal": "：",
       "meaning": "音声での表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "憲法改正の承認で過半数を数える範囲",
+      "rows": [
+        [
+          "a：有効票を基準",
+          "分母は有効な賛成票と反対票の合計"
+        ],
+        [
+          "b：投票全体を基準とする考え",
+          "積極的な賛成が全投票の半分を超えることを求める"
+        ],
+        [
+          "2つの関係",
+          "無効票を分母に入れるかが違う"
+        ]
+      ],
+      "caption": "賛成票の数より先に、分母の違いを確認"
     }
   ]
 }

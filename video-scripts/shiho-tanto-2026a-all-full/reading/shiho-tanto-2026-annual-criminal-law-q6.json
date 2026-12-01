@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イオです。",
+      "say": "正解は4番。威力に当たるイと、業務妨害の結果が出なくても成立し得るオです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イ、猫の死骸を用いた行為は威力に当たる、とオ、業務妨害罪は妨害結果の発生を要しない、が正しく、アとウとエは誤りです。",
+      "say": "4番はイとオです。イは、相手をおびえさせるだけの力を示す行為です。相手の前で直接力を使わなくても、相手の意思を抑え込むほどの威力に当たり得ます。オは、従業員についての虚偽の手紙で店の仕事を妨げようとした場合です。実際には解雇されなくても、業務を妨げるおそれがある行為なら、業務妨害に当たり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは、信用、から商品の品質に対する社会的信頼を除外する点で、ウは課金装置を作動不能にする機器の取付けを偽計に当たらないとする点で、いずれも判例に反する。",
+      "say": "1番は商品の品質の信用を除くアと、課金を不正に妨げた行為が偽計に当たらないというウです。商品の品質への信頼も信用に含まれ、不正に仕組みを妨げる行為も偽計になり得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは商品の品質に対する信頼も、信用、に含むとする判例に反し、エは真実の事実の伝播を虚偽の風説の流布とする点で誤りです。",
+      "say": "2番は商品の品質のアと、実際の破産を伝えたエです。真実の破産を伝えても、虚偽の事実を広めたことにはなりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イは正しいが、ウは課金装置を作動不能にする機器の取付けを偽計に当たるとした判例に反する。",
+      "say": "3番は威力のイと、不正な妨害を偽計としないウです。判例は、設問のように不正な手段で課金を妨げる行為を偽計としています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。オは正しいが、エは客観的真実を伝えたにすぎず虚偽の風説の流布に当たらない。",
+      "say": "5番は破産のエと、業務妨害の結果についてのオです。オは正しいですが、真実の破産を広めたエには虚偽の内容がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "信用毀損罪と業務妨害罪、刑法233条と234条、について、信用、威力、偽計、虚偽の風説の流布、妨害、の意義を判例に即して問う問題。",
+      "say": "信用は、支払いの確かさのほか、商品などへの経済的な信頼も含みます。業務妨害では、用いた手段と、業務への影響のおそれを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -225,7 +225,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "イ オ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -283,6 +283,32 @@
       "literal": "（刑法233条・234条）",
       "meaning": "補足の区切り",
       "reading": "、刑法233条・234条、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "信用毀損と業務妨害の判断",
+      "rows": [
+        [
+          "信用",
+          "支払いの能力や意思のほか、商品の品質への信頼も含む"
+        ],
+        [
+          "虚偽の風説",
+          "客観的に真実でない情報。真実の破産は該当しない"
+        ],
+        [
+          "威力",
+          "人の意思を抑え込むほどの力を示すこと"
+        ],
+        [
+          "妨害の結果",
+          "現に結果が出なくても、業務を妨げるおそれで足りる"
+        ]
+      ],
+      "caption": "威力と偽計は業務を妨げる手段の違い"
     }
   ]
 }

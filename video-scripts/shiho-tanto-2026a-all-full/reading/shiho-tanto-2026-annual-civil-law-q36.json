@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アイです。",
+      "say": "正解は1番。保証人が弁済すると抵当権が消えるアと、絵がなくなると代金も当然に消えるイが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア、弁済による代位により抵当権は保証人に移転する、とイ、反対債務は当然には消滅せず、履行拒絶権と解除による、はいずれも誤っている記述です。",
+      "say": "1番はアとイです。アでは、保証人が借金を全額払うと、元の債権者に代わって返済を求める権利を持ちます。これを弁済による代位といい、返済を確保する抵当権も使えるため、当然に消えません。イでは、引き渡すはずの絵画がなくなっています。ただし引渡しができなくなっただけで、代金の債務が自動でなくなるわけではありません。代金を払わないでよいかや、契約を解除するかは別に判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは誤っている記述だが、エ、混同により消滅する、民法520条、は正しい記述です。誤っているものの組合せはアとイです。",
+      "say": "2番は保証のアと、借主が建物を買ったエです。所有権と賃借権が同じ人に集まるので、第三者の権利の対象でない限り賃借権は消えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イは誤っている記述だが、ウ、民法654条のとおり、は正しい記述です。誤っているものの組合せはアとイです。",
+      "say": "3番は絵画のイと、委任した人が死亡したウです。急ぐ事情があれば、相続人が処理できるまで、引き受けていた人が必要な対応をします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ウ、民法654条のとおり、とオ、原賃貸人が転借人に返還請求した時に転貸借は終了する、はいずれも正しい記述です。誤っているものの組合せはアとイです。",
+      "say": "4番は委任した人の死亡のウと、車を又貸ししたオです。急ぐ間は必要な処分をし、元の賃貸借が満了した車は、遅くとも元の貸主が返還を求めたときに転貸借も終了します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エ、混同により消滅する、民法520条、とオ、原賃貸人が転借人に返還請求した時に転貸借は終了する、はいずれも正しい記述です。誤っているものの組合せはアとイです。",
+      "say": "5番は建物を借主が買ったエと、車を又貸ししたオです。権利が同じ人に集まる混同で賃借権が消え、返還請求があれば車の転貸借も終了します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "権利の消滅と契約の終了の原因を横断的に問う問題。",
+      "say": "人が代わりに払ったときに担保が誰に移るかと、契約の片方が実行できないときにもう片方の義務がどうなるかを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "ア イ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
       "error_span": "イ ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "エ オ",
       "error_span": "エ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -327,6 +327,32 @@
       "literal": "（原賃貸人が転借人に返還請求した時に転貸借は終了する）",
       "meaning": "補足の区切り",
       "reading": "、原賃貸人が転借人に返還請求した時に転貸借は終了する、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "契約や権利はどの時点で終わるか",
+      "rows": [
+        [
+          "保証人が全額を弁済",
+          "代位によって保証人が抵当権を行使できる"
+        ],
+        [
+          "絵画を引き渡せなくなった",
+          "代金の債務は当然には消えない"
+        ],
+        [
+          "委任した人が死亡し急を要する",
+          "相続人が処理できるまで必要な対応を行う"
+        ],
+        [
+          "借主が借りた建物を購入",
+          "原則として混同で賃借権が消滅"
+        ]
+      ],
+      "caption": "権利が消えることと、別の人に移ることを区別"
     }
   ]
 }

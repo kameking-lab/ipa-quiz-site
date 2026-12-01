@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。強い恐怖でとっさに逃れようとした行動は、最初の暴行から死亡への因果関係を断ち切りません。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "判例、最二小決平成15年7月16日と高速道路進入事件、は、長時間激しく執ような暴行を受けた被害者が極度の恐怖感から逃走中にとっさに高速道路へ進入した行動は、著しく不自然と不相当であったとはいえず、暴行に起因するものと評価できるとして、暴行と死亡との間の因果関係を肯定した。",
+      "say": "1番は、最初の暴行と、逃走中の死亡との因果関係があるという答えです。被害者は長時間の暴行で極度の恐怖を感じ、追跡から逃れるため、とっさに行動しました。判例は、逃げようとしたことが、そのときの事情では著しく不自然で不相当とはいえないと判断しました。逃走中に事故が起きても、最初の行為とのつながりは認められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "判例は、行為の危険性が結果へと現実化したかを、介在事情の異常性や結果への寄与度を踏まえて判断している。",
+      "say": "被害者が自分で逃げた場合も、その行動が暴行の強い恐怖から生じ、著しく不自然ではなければ、因果関係を認めることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "正しい",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -126,7 +126,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤っている",
-      "error_span": "誤っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -151,6 +151,28 @@
       "literal": "・",
       "meaning": "音声での表記",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "暴行を逃れようとした行動と因果関係",
+      "rows": [
+        [
+          "暴行を受けた人",
+          "強い恐怖からとっさに逃走"
+        ],
+        [
+          "逃走中の行動",
+          "状況から著しく不自然・不相当とはいえない"
+        ],
+        [
+          "結論",
+          "最初の暴行と死亡との因果関係を認める"
+        ]
+      ],
+      "caption": "行動に至った事情を踏まえて因果関係を判断"
     }
   ]
 }

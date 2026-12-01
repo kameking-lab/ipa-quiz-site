@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。根拠となっていない。",
+      "say": "正解は2番。原案提出も発議に含まれるというビーは、内閣に提出権を認めるエーを支えません。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "根拠となっていない。エーは、法律によって内閣に憲法改正原案の提出権を認めることができるとする肯定説です。原案の提出が憲法96条1項の、発議、の手続の一部を構成するとするビーによれば、発議権は国会に専属するから内閣に原案提出権を認めることはできないことになり、ビーはむしろ否定説の根拠となります。",
+      "say": "2番は、国会への原案提出が発議の一部だとするビーは、内閣にも原案提出を認めるエーの根拠にならない、という答えです。改正を発議する権限は国会にあります。原案を出すことも発議の一部に含まれるなら、その権限も国会だけにあることになります。ビーは内閣への提出権を認めない考えを支えます。",
       "transform_codes": [
         "format",
         "label",
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記述ウ、根拠となっていない。",
+      "say": "憲法96条では、改正を国民に提案する発議を国会が行います。原案の提出がその一部かどうかで、内閣の役割の結論が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "根拠となっている",
-      "error_span": "根拠となっている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -128,7 +128,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "根拠となっていない",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -158,6 +158,28 @@
       "literal": "：",
       "meaning": "音声での表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "改正原案を提出する権限",
+      "rows": [
+        [
+          "憲法96条1項",
+          "改正の発議権は国会にある"
+        ],
+        [
+          "bの見解",
+          "国会への原案提出も発議の一部"
+        ],
+        [
+          "bから導かれる結論",
+          "原案提出は国会に属し、内閣の提出権を否定"
+        ]
+      ],
+      "caption": "bは内閣の提出権を認めるaの根拠にならない"
     }
   ]
 }

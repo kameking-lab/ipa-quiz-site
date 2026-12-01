@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イエです。",
+      "say": "正解は3番。受取り後の果実を返さなくてよいというイと、やむを得ない理由で期限付きの動産賃貸を解除できるというエが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イ、解除権者も受領時以後の果実を返還する、民法545条3項、とエ、賃貸借にやむを得ない事由による解除の規定はない、はいずれも誤っている記述です。",
+      "say": "3番はイとエです。イは、相手が約束を破って契約を解除した場合、物を受け取った後に得た果実を返さなくてよいとしています。契約前の状態に戻すため、物と、その物から生じた果実も返します。エは、期限を定めた動産の賃貸で、やむを得ない理由があれば損害を払って解除できるとしています。そうした理由だけで、期限付きの賃貸借を一方的に解除できる一般的な規則はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ア、明確な履行拒絶は履行期前でも無催告解除できる、とウ、民法598条1項のとおり、はいずれも正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "1番は、全部の履行をしないと言ったアと、無償で貸す契約で十分な期間が過ぎたウです。どちらも設問の条件では解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エは誤っている記述だが、ア、明確な履行拒絶は履行期前でも無催告解除できる、は正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "2番は履行拒絶のアと動産賃貸のエです。約束を全部実行しない意思をはっきり示せば、期限前でも契約を解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イは誤っている記述だが、オ、民法641条のとおり、は正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "4番は果実のイと、仕事が完成前の請負のオです。仕事の完成前なら、注文者は相手の損害を賠償して解除できるというオは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ウ、民法598条1項のとおり、とオ、民法641条のとおり、はいずれも正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "5番は十分な期間を過ぎた使用貸借のウと、完成前の請負のオです。無償で借りた物を目的に沿って使うのに十分な期間を過ぎたウも、損害を賠償するオも解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "債務不履行解除の要件と効果に加え、使用貸借と賃貸借と請負に特有の解除の規定を横断的に問う問題。",
+      "say": "解除は、すでに結んだ契約を解消する仕組みです。解除の条件と、解消後にどこまで返すかは別に判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,14 +214,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "イ エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -302,6 +302,32 @@
       "literal": "（民法641条のとおり）",
       "meaning": "補足の区切り",
       "reading": "、民法641条のとおり、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "契約の解除ができる場面と返すもの",
+      "rows": [
+        [
+          "全部を履行しないと明示",
+          "履行期前でも解除し得る"
+        ],
+        [
+          "解除後に物を返す",
+          "受取り後に生じた果実も返す"
+        ],
+        [
+          "期間を定めた動産の賃貸",
+          "やむを得ない理由だけで解除できる一般規定はない"
+        ],
+        [
+          "仕事の完成前の請負",
+          "注文者は損害を賠償して解除できる"
+        ]
+      ],
+      "caption": "果実には物から取れる実や、その使用の対価などがある"
     }
   ]
 }

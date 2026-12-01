@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イエです。",
+      "say": "正解は3番。同居する配偶者というだけで監督義務を負うイと、契約がなければ使用者責任を負わないエが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イ、同居の配偶者というだけでは法定の監督義務者に当たらない、とエ、契約がなくても実質的な指揮監督関係があれば使用関係が認められる、はいずれも誤っている記述です。",
+      "say": "3番はイとエです。イは、自分の行為の責任を判断できない人と同居する配偶者は、法律上の監督義務者になるとしています。最高裁は、同居する配偶者というだけではその義務者に当たらないとしました。エは、働く人を実際に指揮していても契約がなければ、事業主が賠償責任を負わないとしています。実際の指揮監督関係があれば、契約がなくても使用者責任を負う場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。イは誤っている記述だが、ア、民法714条1項ただし書のとおり、は正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "1番は、監督義務を怠らなかったアと、同居の配偶者のイです。法定の監督義務があっても、義務を怠らなければ賠償を免れるというアは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ア、民法714条1項ただし書のとおり、とオ、被用者自身も民法709条の責任を負う、はいずれも正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "2番は監督を怠らなかったアと、仕事で損害を与えた本人のオです。監督義務者が免責されることも、使用者とともに行為者が賠償することもあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エは誤っている記述だが、ウ、監督義務を引き受けた特段の事情があれば準監督義務者として責任を負う、は正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "4番は監督を引き受けたウと、契約のないエです。法定の義務者でなくても、監督を引き受けた特別な事情があれば、ウのように責任を負い得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ウ、監督義務を引き受けた特段の事情があれば準監督義務者として責任を負う、とオ、被用者自身も民法709条の責任を負う、はいずれも正しい記述です。誤っているものの組合せはイとエです。",
+      "say": "5番は、実際に監督を引き受けたウと、損害を与えた被用者本人のオです。どちらも条件を満たせば、賠償責任を負い得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ジェイ、アール東海事件判決が示した法定監督義務者と準監督義務者の判断枠組みと、使用関係の認定基準がポイントです。",
+      "say": "他人が起こした損害を誰が負担するかは、家族であることや契約書だけでは決まりません。監督を引き受けたか、実際に指揮していたかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア イ",
       "error_span": "ア イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -215,14 +215,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア オ",
       "error_span": "ア オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "イ エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ エ",
       "error_span": "ウ エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -318,6 +318,32 @@
       "literal": "JR",
       "meaning": "英字または変数の読み",
       "reading": "ジェイ、アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "他人が起こした損害と賠償責任",
+      "rows": [
+        [
+          "同居する配偶者",
+          "それだけでは法定の監督義務者ではない"
+        ],
+        [
+          "事実上監督を引き受けた人",
+          "特別な事情により法定義務者に準じることがある"
+        ],
+        [
+          "事業主と働く人の間に契約がない",
+          "実際の指揮監督関係があれば使用者責任を負い得る"
+        ],
+        [
+          "損害を与えた働き手",
+          "事業主が責任を負っても本人の責任は消えない"
+        ]
+      ],
+      "caption": "肩書きや契約の有無だけで判断しない"
     }
   ]
 }

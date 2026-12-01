@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イエです。",
+      "say": "正解は3番。お願いされれば管理状況を報告するイと、共有の費用をまとめて払うエです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イ、民法701条と645条により報告義務を負う、とエ、他の共有者の負担分の支払は他人の事務の管理に当たる、はいずれも正しい記述です。",
+      "say": "3番はイとエです。イは、本人に求められれば、事務の進み具合をいつでも報告するという内容です。他人の用事を引き受けたので、本人が確認できることが必要です。エは、共同で持つ物の費用を1人がまとめて払う場合です。自分が払う分を超えて、ほかの共有者が負担する分も払えば、その人の事務を引き受けたことになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。イは正しい記述だが、ア、民法650条3項は事務管理に準用されない、民法701条、は誤っている記述です。正しいものの組合せはイとエです。",
+      "say": "1番は管理者が損害を受けたアと、報告のイです。事務管理では、本人に過失がないのに損害を当然に賠償させるという規定は使いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ア、民法650条3項は事務管理に準用されない、民法701条、とウ、現に利益を受けている限度で償還請求できる、民法702条3項、はいずれも誤っている記述です。正しいものの組合せはイとエです。",
+      "say": "2番は管理者の損害のアと、本人の意向に反して有益な費用を使うウです。本人の意向に反しても、本人が実際に利益を受けている範囲で返還を求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ウ、現に利益を受けている限度で償還請求できる、民法702条3項、とオ、善管注意義務を負い、軽減は緊急事務管理、民法698条、に限られる、はいずれも誤っている記述です。正しいものの組合せはイとエです。",
+      "say": "4番は本人の意向に反したウと、自分の財産と同じ注意でよいというオです。利益が残る限度では費用を求められ、通常は管理する立場にふさわしい注意を払います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エは正しい記述だが、オ、善管注意義務を負い、軽減は緊急事務管理、民法698条、に限られる、は誤っている記述です。正しいものの組合せはイとエです。",
+      "say": "5番は共有の費用を払うエと、管理に必要な注意のオです。管理者自身の財産と同じ注意で足りるとはされません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事務管理の効果、管理者の義務と本人に対する請求権、を、委任の規定の準用範囲、民法701条、と対比して問う問題。",
+      "say": "事務管理は、頼まれたわけではない人が、他人の利益のためにその人の用事を引き受けることです。勝手に行う場合も、報告や注意の義務があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア イ",
       "error_span": "ア イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,14 +214,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "イ エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "エ オ",
       "error_span": "エ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -317,6 +317,32 @@
       "literal": "（管理者の義務と本人に対する請求権）",
       "meaning": "補足の区切り",
       "reading": "、管理者の義務と本人に対する請求権、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "事務管理を行う人の義務と費用",
+      "rows": [
+        [
+          "本人に求められた",
+          "事務管理の状況を報告"
+        ],
+        [
+          "共有の費用を全て支払った",
+          "ほかの共有者の負担分について事務管理が成立し得る"
+        ],
+        [
+          "本人の意向に反して費用を使った",
+          "本人が現に利益を受ける範囲で償還を求められる"
+        ],
+        [
+          "通常の注意義務",
+          "管理する立場にふさわしい注意が必要"
+        ]
+      ],
+      "caption": "自分の負担分と他人の負担分を区別"
     }
   ]
 }

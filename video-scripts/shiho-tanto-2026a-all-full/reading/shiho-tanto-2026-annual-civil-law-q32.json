@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エオです。",
+      "say": "正解は5番。死亡で終わった内縁で財産分与を求めるエと、内縁の相手が特別寄与料を求められるというオが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エ、死亡による解消には財産分与の規定を類推適用できない、とオ、内縁配偶者は親族でないため特別寄与者になれない、はいずれも誤っている記述です。",
+      "say": "5番はエとオです。エは、内縁の相手が亡くなったとき、離婚に関する財産分与の規定で遺産の一部を求められるとしています。財産分与は離婚の際の財産関係を清算する制度です。判例は、死亡で終わる内縁にこの規定を当てはめません。オは、財産を守るため無償で働いた内縁の相手が、特別寄与料を求められるとしています。これは法律上の親族が対象なので、内縁の相手は該当しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ア、不当破棄は不法行為となるとするのが判例、とウ、婚姻費用分担の規定、民法760条、が準用される、はいずれも正しい記述です。誤っているものの組合せはエとオです。",
+      "say": "1番は正当な理由のない内縁の破棄のアと、生活費を分けるウです。内縁でも不当に破棄すれば賠償を求められ、共同生活の費用も分担します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。オは誤っている記述だが、ア、不当破棄は不法行為となるとするのが判例、は正しい記述です。誤っているものの組合せはエとオです。",
+      "say": "2番は内縁の破棄のアと、死亡後の特別寄与料のオです。正当な理由なく関係を壊した相手に損害賠償を求められるというアは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イ、不当干渉をした第三者も不法行為責任を負う、とウ、婚姻費用分担の規定、民法760条、が準用される、はいずれも正しい記述です。誤っているものの組合せはエとオです。",
+      "say": "3番は第三者による不当な干渉のイと、生活費のウです。許される限度を超えて内縁を壊した第三者には賠償を求められ、生活費も分担します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エは誤っている記述だが、イ、不当干渉をした第三者も不法行為責任を負う、は正しい記述です。誤っているものの組合せはエとオです。",
+      "say": "4番は第三者の干渉のイと、死亡後の財産分与のエです。許される限度を超えた干渉で内縁を壊した場合は、行った人に賠償を求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生前の不当破棄と不当干渉や婚姻費用の分担では婚姻に準じた保護が及ぶが、死亡による解消時の財産分与の類推適用や特別寄与料の請求は認められない。",
+      "say": "内縁は、婚姻の届出をしていない夫婦同然の関係です。共同生活には婚姻に近い保護があっても、死亡後の財産については違う扱いがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
       "error_span": "ア ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア オ",
       "error_span": "ア オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
       "error_span": "イ ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -230,14 +230,14 @@
       "verdict": "incorrect",
       "judgement_span": "イ エ",
       "error_span": "イ エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "エ オ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -322,6 +322,32 @@
       "literal": "（不当干渉をした第三者も不法行為責任を負う）",
       "meaning": "補足の区切り",
       "reading": "、不当干渉をした第三者も不法行為責任を負う、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "内縁で認められる保護と限界",
+      "rows": [
+        [
+          "共同生活の費用",
+          "婚姻費用の分担に準じて双方が負担"
+        ],
+        [
+          "理由なく破棄、範囲を超える干渉",
+          "不法行為による賠償を求め得る"
+        ],
+        [
+          "死亡で内縁が終了",
+          "離婚時の財産分与の規定は適用しない"
+        ],
+        [
+          "特別寄与料",
+          "法律上の親族が対象。内縁の相手は対象外"
+        ]
+      ],
+      "caption": "共同生活の保護と死亡後の財産関係では扱いが違う"
     }
   ]
 }

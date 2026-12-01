@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アエです。",
+      "say": "正解は2番。追認に書面が必要というアと、書面でお金などを貸す側が引渡しまで解除できるというエが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア、追認に書面は不要である、とエ、受取り前に解除できるのは借主である、民法587条の2第2項、はいずれも誤っている記述です。",
+      "say": "2番はアとエです。アの追認は、取り消せる行為を後から有効と認めることです。成年後見人が行う追認は、書面でしかできないという決まりはありません。エは、引き渡すまで貸す側が解除できるとしています。書面で結んだ消費貸借では、受け取るまで解除できるのは借主です。消費貸借では、お金などを受け取り、原則として同じ種類で同じ量を返します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは誤っている記述だが、イ、民法151条1項と4項のとおり、は正しい記述です。誤っているものの組合せはアとエです。",
+      "say": "1番は後見人による追認のアと、協議の合意のイです。話し合うという合意で時効の完成を止めるには、書面や電子記録が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イ、民法151条1項と4項のとおり、とオ、民法593条の2のとおり、はいずれも正しい記述です。誤っているものの組合せはアとエです。",
+      "say": "3番は書面での協議のイと、無料で物を貸したオです。無料で貸す契約が書面によらなければ、貸主は引渡し前に解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エは誤っている記述だが、ウ、民法465条の6第1項と3項のとおり、は正しい記述です。誤っているものの組合せはアとエです。",
+      "say": "4番は事業の借金の保証のウと、書面の消費貸借のエです。個人保証では原則として、保証する意思を契約前に公正証書で示す条件があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ウ、民法465条の6第1項と3項のとおり、とオ、民法593条の2のとおり、はいずれも正しい記述です。誤っているものの組合せはアとエです。",
+      "say": "5番は事業の借金の保証のウと、使用貸借のオです。個人保証には公正証書を要する場合があり、書面によらない使用貸借は貸主が引渡し前に解除できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "書面、電磁的記録を含む、が要件や効果に関わる場面を横断的に問う問題。",
+      "say": "契約や意思表示では、書面が効力の条件になる場合があります。書面が必要か、貸す側と借りる側のどちらが解除できるかを分けて確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,14 +206,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア イ",
       "error_span": "ア イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "ア エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ エ",
       "error_span": "ウ エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -307,6 +307,32 @@
       "literal": "（電磁的記録を含む）",
       "meaning": "補足の区切り",
       "reading": "、電磁的記録を含む、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "書面が必要な場面と解除できる人",
+      "rows": [
+        [
+          "成年後見人が追認",
+          "書面は効力の条件ではない"
+        ],
+        [
+          "権利について協議する合意",
+          "書面や電子記録で時効の完成猶予"
+        ],
+        [
+          "書面での消費貸借・引渡し前",
+          "借主が解除できる"
+        ],
+        [
+          "書面によらない使用貸借・引渡し前",
+          "貸主が解除できる"
+        ]
+      ],
+      "caption": "受け取った物をそのまま返す使用貸借と消費貸借を区別"
     }
   ]
 }

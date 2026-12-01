@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている。",
+      "say": "正解は2番。国会の判断の幅がより広いのは、保険料を払わない制度を設けるかどうかの方です。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "学生無年金障害者訴訟判決、最二小判平成19年9月28日、は、立法府は拠出制の年金の強制加入被保険者の範囲等について広範な裁量を有し、無拠出制の年金給付を設けるかどうかについては拠出制の場合に比べて更に広範な裁量を有するとした。裁量の広狭の比較が記述と逆です。学生を任意加入とした措置が著しく合理性を欠くとはいえないとした結論部分は判決どおりです。",
+      "say": "2番は、保険料を払う年金の強制加入者を決める方が、無拠出の年金を設ける判断より自由だ、という部分を誤りとする答えです。最高裁は、拠出制で加入を義務付ける範囲を決めることにも、国会の広い判断を認めました。その上で、無拠出の給付を設けるかどうかには、さらに広い裁量を認めました。学生の任意加入を著しく不合理としなかった結論は、判例のとおりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学生無年金障害者訴訟、老齢加算廃止訴訟、年金減額訴訟のいずれでも、最高裁は広い裁量を前提として違憲と違法の主張を退けている。",
+      "say": "保険料を払う拠出制と、保険料の支払いを要しない無拠出制を分けて、最高裁が国会に認めた判断の幅を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -127,7 +127,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "誤っている",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -152,6 +152,28 @@
       "literal": "・",
       "meaning": "音声での表記",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "年金制度を決める国会の裁量",
+      "rows": [
+        [
+          "拠出制の加入者の範囲",
+          "国会に広い裁量"
+        ],
+        [
+          "無拠出制の給付を設けるか",
+          "拠出制の場合よりさらに広い裁量"
+        ],
+        [
+          "学生の任意加入",
+          "当時の制度を著しく不合理とはいえない"
+        ]
+      ],
+      "caption": "裁量は法律の内容を決めるときに認められる判断の幅"
     }
   ]
 }

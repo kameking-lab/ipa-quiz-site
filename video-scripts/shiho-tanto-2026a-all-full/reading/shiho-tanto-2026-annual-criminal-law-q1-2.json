@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正しいです。",
+      "say": "正解は1番。治療の途中で安静にしなかった事情があっても、甲の行為と死亡との因果関係は認められます。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "判例、最二小決平成16年2月17日、は、被害者の受けた傷害がそれ自体死亡の結果をもたらし得る身体の損傷であった場合には、被害者が医師の指示に従わず安静に努めなかったために治療の効果が上がらなかったという事情が介在しても、暴行と死亡との間の因果関係は肯定されるとした。",
+      "say": "1番は、被害者が医師の指示に従わず治療の効果が上がらなかった場合にも、甲の行為と死亡に因果関係があるという答えです。甲の行為で生じた傷害は、それ自体で死亡につながり得るものでした。治療の途中で一度容体が安定しても、その傷害が悪化して死亡しています。治療中の事情を挟んでも、甲が負わせた傷害の危険が現れたといえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "判例は、行為の危険性が結果へと現実化したかを、介在事情の異常性や結果への寄与度を踏まえて判断している。",
+      "say": "治療の途中で別の事情が加わっても、最初の傷害にあった危険が悪化して死亡につながったかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "正しい",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -126,7 +126,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤っている",
-      "error_span": "誤っている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -146,6 +146,28 @@
       "literal": "（最二小決平成16年2月17日）",
       "meaning": "補足の区切り",
       "reading": "、最二小決平成16年2月17日、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "治療途中の事情と死亡とのつながり",
+      "rows": [
+        [
+          "当初の傷害",
+          "それ自体で死亡を招き得る"
+        ],
+        [
+          "治療中",
+          "一時安定したが、その後、当初の傷害が悪化"
+        ],
+        [
+          "結論",
+          "最初の行為と死亡との因果関係が認められる"
+        ]
+      ],
+      "caption": "治療中の事情で、当初の傷害が死因でなくなったわけではない"
     }
   ]
 }

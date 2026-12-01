@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウエです。",
+      "say": "正解は4番。債権者が受け取るまで債務が残るというウと、債権者の同意がないと供託物を取り戻せないというエが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ウ、債務は供託をした時に消滅する、民法494条1項後段、とエ、受諾と判決確定前は債権者の同意なく取り戻せる、民法496条1項、はいずれも誤っている記述です。",
+      "say": "4番はウとエです。ウは、相手が預けた物を受け取って初めて債務がなくなるとしています。適法な供託であれば、預けた時に債務が消えます。エは、預けた物を取り戻すには相手の同意がいるとしています。相手が供託を受け入れる前で、供託を有効とする判決も確定していないときは、原則として取り戻せます。その場合は、初めから供託しなかったものとされます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ア、受領不能は債権者の帰責事由を問わず供託原因となる、とイ、一審認容額の提供と供託はその範囲で有効とするのが判例、はいずれも正しい記述です。誤っているものの組合せはウとエです。",
+      "say": "1番は受取不能のアと、第1審で命じられた額を控訴中に供託したイです。受け取れない理由が債権者の責任でなくても供託でき、イでも第1審の額の範囲で有効です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ア、受領不能は債権者の帰責事由を問わず供託原因となる、とオ、受領拒絶が明らかなら口頭の提供なしに供託できる、はいずれも正しい記述です。誤っているものの組合せはウとエです。",
+      "say": "2番は受取不能のアと、口頭で支払いを申し出ても拒まれるオです。受領不能も供託の理由になり、拒絶が明らかなら口頭の提供をしなくても供託できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エは誤っている記述だが、イ、一審認容額の提供と供託はその範囲で有効とするのが判例、は正しい記述です。誤っているものの組合せはウとエです。",
+      "say": "3番は控訴中のイと、預けた物を取り戻すエです。1審で命じられた額についての提供と供託は、その範囲で有効というイは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ウは誤っている記述だが、オ、受領拒絶が明らかなら口頭の提供なしに供託できる、は正しい記述です。誤っているものの組合せはウとエです。",
+      "say": "5番は債務が消える時期のウと、口頭の提供が不要になるオです。あらかじめ受け取らず、口頭で申し出ても受け取らないことが明らかなときは、提供なしで供託できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記述ア、正しい。",
+      "say": "弁済供託は、支払うべき物やお金を債権者に渡せないとき、供託所に預けて支払いに代える方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア イ",
       "error_span": "ア イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア オ",
       "error_span": "ア オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -222,14 +222,14 @@
       "verdict": "incorrect",
       "judgement_span": "イ エ",
       "error_span": "イ エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "ウ エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
       "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -327,6 +327,32 @@
       "literal": "：",
       "meaning": "音声での表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "弁済供託で債務が消える時点",
+      "rows": [
+        [
+          "受け取れない・受け取らない",
+          "条件を満たせば供託できる"
+        ],
+        [
+          "適法な供託",
+          "供託所に預けた時に債務が消える"
+        ],
+        [
+          "債権者が受諾する前・有効の判決が確定する前",
+          "原則として供託物を取り戻せる"
+        ],
+        [
+          "取り戻した場合",
+          "供託しなかったとみなす"
+        ]
+      ],
+      "caption": "債権者が供託物を受け取るまで待つ必要はない"
     }
   ]
 }

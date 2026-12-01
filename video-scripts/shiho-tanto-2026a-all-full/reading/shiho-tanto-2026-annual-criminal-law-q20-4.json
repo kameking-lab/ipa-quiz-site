@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。誤っている。",
+      "say": "正解は2番。盗品の売却を頼まれた人が、預かった代金を自分のために使うと、横領罪が成立します。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "判例、最判昭和36年10月10日、は、盗品の売却をあっせんした者が委託の趣旨に反して売却代金を着服した事案で、委託関係が不法なものであっても横領罪、刑法252条1項、が成立するとした。丙が受領した50万円を甲に無断で費消した行為には横領罪が成立する。",
+      "say": "2番は、盗品の売却代金を預かった丙が無断で使っても横領罪にならない、という記述を誤りとする答えです。丙は甲に渡すための代金を預かり、甲に渡さず、自分で使いました。盗品を売ることを頼んだ関係自体が不法でも、預かった代金を委託の趣旨に反して使えば横領罪になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事後強盗目的による強盗予備、刑事未成年者を利用した場合の間接正犯と共同正犯の区別、盗品等有償処分あっせん罪、盗品の売却代金の横領、保険金詐欺目的の承諾と傷害罪という複数の論点を一つの事例で問う問題。",
+      "say": "横領は、預かった他人の物を自分の物のように処分することです。預かるきっかけとなった約束が不法でも、横領の成立が否定されるとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正しい",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -126,7 +126,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "誤っている",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -161,6 +161,28 @@
       "literal": "（刑法252条1項）",
       "meaning": "補足の区切り",
       "reading": "、刑法252条1項、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "盗品の売却代金の使込みと横領",
+      "rows": [
+        [
+          "丙が預かったお金",
+          "売却代金50万円を甲に渡すために受領"
+        ],
+        [
+          "丙の行為",
+          "委託に反して自分のために費消"
+        ],
+        [
+          "結論",
+          "委託自体が不法でも横領罪が成立"
+        ]
+      ],
+      "caption": "仲介そのものの罪と、その後の代金の使込みを区別"
     }
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アウです。",
+      "say": "正解は1番。1人への通知が連帯債務者全員に及ぶというアと、譲り受けた人が代位して通知できるというウが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア、通知は連帯債務者ごとに必要、とウ、譲受人による代位通知はできない、はいずれも誤っている記述です。",
+      "say": "1番はアとウです。アは、連帯債務者の1人に債権を譲ったと通知すれば、全員に新しい支払先を主張できるとしています。通知の効力はほかの債務者に自動では及びません。ウは、譲り受けた人が、譲った人の権利を代わりに行使して通知できるとしています。判例では、譲受人が債権者代位権に基づいて通知することはできません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは誤っている記述だが、エ、通知前に生じた強迫の取消原因を対抗できる、は正しい記述です。誤っているものの組合せはアとウです。",
+      "say": "2番は連帯債務のアと、脅されて契約したエです。譲渡通知より前からあった強迫を理由に契約を取り消したなら、譲受人の請求も拒めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウは誤っている記述だが、イ、先後不明は同時到達と同様に扱い、債務者は弁済を拒めない、は正しい記述です。誤っているものの組合せはアとウです。",
+      "say": "3番は二重譲渡の通知がどちらが先か分からないイと、代位して通知するウです。先後が分からないというだけでは、債務者は支払いを拒めません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イ、先後不明は同時到達と同様に扱い、債務者は弁済を拒めない、とオ、確定日付ある通知を得た第二譲受人が優先する、はいずれも正しい記述です。誤っているものの組合せはアとウです。",
+      "say": "4番は通知の先後が不明なイと、後から確定日付付きで通知したオです。オでは後の譲受人が優先するため、最初の譲受人への支払いを拒めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エ、通知前に生じた強迫の取消原因を対抗できる、とオ、確定日付ある通知を得た第二譲受人が優先する、はいずれも正しい記述です。誤っているものの組合せはアとウです。",
+      "say": "5番は強迫のエと確定日付のオです。債務者は通知前の強迫を主張でき、二重譲渡では確定日付による優先関係も主張できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "債権譲渡の対抗要件、民法467条、と債務者の抗弁、468条1項、に関する問題。",
+      "say": "債権を譲るとき、債務者に支払先の変更を知らせます。誰が誰に通知したかと、第三者にも主張できる形式で通知したかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "ア ウ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア エ",
       "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
       "error_span": "イ ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "エ オ",
       "error_span": "エ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -307,6 +307,32 @@
       "literal": "（468条1項）",
       "meaning": "補足の区切り",
       "reading": "、468条1項、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "債権譲渡の通知で確認すること",
+      "rows": [
+        [
+          "連帯債務者に対する通知",
+          "通知の効力は相手ごと。1人から全員には及ばない"
+        ],
+        [
+          "譲受人による代位通知",
+          "債権者代位権に基づく通知はできない"
+        ],
+        [
+          "二重譲渡で到達の先後が不明",
+          "その理由だけで支払いを拒めない"
+        ],
+        [
+          "先の通知に確定日付がない",
+          "後の確定日付付き通知の譲受人が優先し得る"
+        ]
+      ],
+      "caption": "通知した人・受け取った人・通知の形式を確認"
     }
   ]
 }

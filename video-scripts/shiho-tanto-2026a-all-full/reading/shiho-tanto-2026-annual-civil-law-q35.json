@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アエです。",
+      "say": "正解は1番。資格を失った相続人の子が遺留分を持つアと、相続分を0と指定された人の特別寄与料についてのエです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア、代襲相続人として遺留分権利者となる、とエ、指定相続分のない相続人は負担しない、民法1050条5項、はいずれも正しい記述です。",
+      "say": "1番はアとエです。アでは、本来相続するビーが欠格によって資格を失いました。その子シーが代わって相続するので、シーには遺留分があります。エは、遺言で相続分を0とされた相続人が、遺留分の侵害額を請求した場合です。特別寄与料は、財産を守るために無償で特別に力を貸した親族などに払うお金です。負担は指定された相続分で決まり、遺留分を請求しても0の相続分が増えるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは正しい記述だが、オ、遺留分の放棄は相続権を失わせない、は誤っている記述です。正しいものの組合せはアとエです。",
+      "say": "2番は代襲相続のアと、遺留分を放棄すると相続人になれないというオです。遺留分を手放しても相続人としての資格は失いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イ、原則として相続開始前10年間の贈与に限られる、民法1044条3項、とウ、侵害する贈与と遺贈を知った時から1年である、民法1048条、はいずれも誤っている記述です。正しいものの組合せはアとエです。",
+      "say": "3番は養子縁組の贈与のイと、侵害を知らなくても時効が始まるウです。相続人への特別受益となる贈与は原則として開始前10年以内を数え、1年の時効には侵害の認識も必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イ、原則として相続開始前10年間の贈与に限られる、民法1044条3項、とオ、遺留分の放棄は相続権を失わせない、はいずれも誤っている記述です。正しいものの組合せはアとエです。",
+      "say": "4番は贈与のイと、遺留分を放棄したオです。贈与の時期を問わないわけではなく、遺留分を放棄しても相続権がなくなるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エは正しい記述だが、ウ、侵害する贈与と遺贈を知った時から1年である、民法1048条、は誤っている記述です。正しいものの組合せはアとエです。",
+      "say": "5番は1年の時効のウと、特別寄与料のエです。1年は、相続の開始と、遺留分を侵す贈与や遺贈があったことの両方を知った時から数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平成30年相続法改正後の民法1042条以下と1050条の条文知識が中心です。",
+      "say": "遺留分は、一定の親族に保障される遺産の最低限の取り分です。遺留分を請求できることと、遺言で指定された相続分は別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "ア エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア オ",
       "error_span": "ア オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
       "error_span": "イ ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ オ",
       "error_span": "イ オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ エ",
       "error_span": "ウ エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -327,6 +327,32 @@
       "literal": "（侵害する贈与・遺贈を知った時から1年である、民法1048条、）",
       "meaning": "補足の区切り",
       "reading": "、侵害する贈与・遺贈を知った時から1年である、民法1048条、、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "相続分と遺留分を分けて考える",
+      "rows": [
+        [
+          "子が欠格で相続権を失う",
+          "その子が代襲相続し遺留分を持つ場合がある"
+        ],
+        [
+          "指定相続分が0",
+          "遺留分を請求しても特別寄与料を負担しない"
+        ],
+        [
+          "遺留分を侵害された場合の1年",
+          "相続開始と侵害する贈与・遺贈の両方を知った時から"
+        ],
+        [
+          "遺留分を放棄",
+          "相続人としての資格は失わない"
+        ]
+      ],
+      "caption": "代襲相続は、資格を失った親などに代わって子が相続すること"
     }
   ]
 }
