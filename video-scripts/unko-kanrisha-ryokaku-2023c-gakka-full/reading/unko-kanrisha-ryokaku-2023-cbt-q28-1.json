@@ -1,0 +1,182 @@
+{
+  "question_id": "unko-kanrisha-ryokaku-2023-cbt-q28-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.unkan.or.jp/contents/pdf/past/2023/ryokaku/mondai.pdf#page=28",
+    "answer_url": "https://www.unkan.or.jp/contents/pdf/past/2023/ryokaku/seitou.pdf"
+  },
+  "original": {
+    "prompt": "自動車の運転に関する次の記述のA、B、C に入るべき字句としていずれか正しいものを1つ選びなさい。1. 自動車が衝突するときの衝撃力は、車両総重量が2 倍になると空欄Aになる。2. 交通事故やニアミスなどにより急停止等の衝撃を受けると、その前後の映像とともに、加速度等の走行データを記録する装置(常時記録の機器もある。)を空欄Bという。3.  自動車がカーブを走行するとき、自動車の重量及び速度が同一の場合には、カーブの半径が2倍になると遠心力の大きさは空欄Cになる。今回は空欄エーに答えてください。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2 倍"
+      },
+      {
+        "label_official": "2",
+        "text": "4 倍"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空欄エーに入る正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。車の運動と記録装置。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動車の運転に関する次の記述のエー、ビー、シー に入るべき字句としていずれか正しいものを1つ選びなさい。1. 自動車が衝突するときの衝撃力は、車両総重量が2 倍になると空欄エーになる。2. 交通事故やニアミスなどにより急停止等の衝撃を受けると、その前後の映像とともに、加速度等の走行データを記録する装置、常時記録の機器もある。を空欄ビーという。3. 自動車がカーブを走行するとき、自動車の重量及び速度が同一の場合には、カーブの半径が2倍になると遠心力の大きさは空欄シーになる。今回は空欄エーに答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2 倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4 倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄エーに入る正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は1番です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c07",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2 倍、という内容です。他の条件が同じなら、車両総重量2倍に対して衝突時の衝撃力は2倍となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4 倍、という内容です。重量2倍だけで衝撃力が4倍にはならない。速度を2倍にする場合との違いに注意する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "selected",
+      "judgement_span": "2 倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c07"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "not_selected",
+      "judgement_span": "4 倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c08"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://www.unkan.or.jp/contents/pdf/past/2023/ryokaku/seitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.c07"
+      ],
+      "kind": "calc",
+      "title": "数値条件と判断",
+      "rows": [
+        [
+          "車両総重量",
+          "2倍"
+        ],
+        [
+          "衝撃力",
+          "2倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "車両総重量 2倍",
+        "その他の条件は一定"
+      ],
+      "progressive": true
+    }
+  ]
+}
