@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。20秒です。",
+      "say": "正解は、記号イ。重なりなしで10回分を集めるには、20秒必要です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1回のデータ長は解析ライン数割る周波数範囲イコール400割る200イコール2秒です。",
+      "say": "イは20秒です。条件は周波数範囲200ヘルツ、分析する区切り400本、平均10回で、データは重ねません。200を400で割ると、1区切りは0.5ヘルツです。これを見分ける1回の測定時間は、1を0.5で割った2秒です。10回を続けて測るので、合計20秒です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。周波数分解能は200割る400イコール0.5ヘルツで、1回に2秒必要です。10回の平均化には20秒かかるため10秒では不足します。",
+      "say": "アは10秒でした。1回2秒のデータを10回分集めるので、10秒では半分しか集まりません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "重なりなしで10回取得するので20秒です。",
+      "say": "周波数の1区切りの幅から1回の測定時間を出し、重ねない測定の回数を掛けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "10s",
-      "error_span": "10s",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -166,14 +166,14 @@
       "verdict": "correct",
       "judgement_span": "20s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "30s",
-      "error_span": "30s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -181,7 +181,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "40s",
-      "error_span": "40s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -236,6 +236,42 @@
       "literal": "=",
       "meaning": "等しい",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "FFT解析で必要な記録時間",
+      "rows": [
+        [
+          "周波数の区切り",
+          "200 ÷ 400 = 0.5 Hz"
+        ],
+        [
+          "1回の時間",
+          "1 ÷ 0.5 = 2 s"
+        ],
+        [
+          "10回の合計",
+          "2 × 10 = 20 s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "周波数範囲",
+          "200 Hz"
+        ],
+        [
+          "解析ライン",
+          "400本"
+        ],
+        [
+          "平均化",
+          "10回、重なりなし"
+        ]
+      ]
     }
   ]
 }

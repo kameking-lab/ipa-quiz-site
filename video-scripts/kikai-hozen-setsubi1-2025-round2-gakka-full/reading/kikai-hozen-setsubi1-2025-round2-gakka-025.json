@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。特別教育の記録を保存する期間は、3年間です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "労働安全衛生規則第38条は、特別教育の受講者、科目などの記録を3年間保存すると定めています。",
+      "say": "記述は、記録の保存期間を7年間としています。特別教育は、危険な作業などに就く人に必要な知識を教える制度です。労働安全衛生規則では、受講者や教えた科目などを記録し、3年間保存することを定めています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "7年間ではありません。",
+      "say": "問われているのは、教育そのものの長さではなく、実施記録の保存期間です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -112,17 +112,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生規則において、特別教育の記録の保存が義務付けられているのは7年間である。",
-      "error_span": "労働安全衛生規則において、特別教育の記録の保存が義務付けられているのは7年間である。",
+      "judgement_span": "7年間である",
+      "error_span": "7年間である",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生規則において、特別教育の記録の保存が義務付けられているのは7年間である。",
-      "error_span": "労働安全衛生規則において、特別教育の記録の保存が義務付けられているのは7年間である。",
-      "reason_mode": "brief",
+      "judgement_span": "7年間である",
+      "error_span": "7年間である",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -151,6 +151,29 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "特別教育の実施記録",
+      "rows": [
+        [
+          "記録する内容",
+          "受講者や科目など"
+        ],
+        [
+          "保存期間",
+          "3年間"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特別教育の受講者、科目等の記録を3年間保存する。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_38"
     }
   ]
 }

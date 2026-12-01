@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解は記号ア。潤滑油の不純物を取り除くです。",
+      "say": "正解は、記号ア。潤滑油に混じった不純物を取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アブレシブ摩耗は硬い粒子などが表面を削る摩耗です。",
+      "say": "アは、油をきれいにする対策でした。アブレシブ摩耗は、硬い粒などが、紙やすりのように歯車の面を削る現象です。油に混じった粒を取り除くと、歯の間に粒が入り込んで面を傷付けるのを防げます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。粘度や極圧性の改善は油膜切れ、焼付きへの対策に関係します。硬い異物による摩耗には不純物除去が直接的です。",
+      "say": "イは、油の粘りや強い圧力に耐える力を上げる対策です。主に油の膜が切れることへの対策で、硬い粒は残ります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。供給量の増加だけでは潤滑油中の硬い異物は残ります。アブレシブ摩耗の原因となる粒子を除去する対策を優先します。",
+      "say": "ウは、油を多く供給する方法です。供給量だけ増やしても、油に混じった粒は取り除けません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。冷却は油温や焼付きの対策です。硬い粒子による引っかき摩耗を防ぐには、まず潤滑油の清浄度を高めます。",
+      "say": "エは油やすべる面を冷やす方法です。温度の上昇を抑えても、歯の間の硬い粒が面を削る原因は残ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "潤滑油から不純物を除去し、摩耗粉や異物のかみ込みを防ぐ対策が最適です。",
+      "say": "硬い粒で削れる摩耗には、油の中の粒を除く対策が直接効きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,14 +161,14 @@
       "verdict": "correct",
       "judgement_span": "潤滑油の不純物を取り除く。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "潤滑油の粘度を高くし、極圧性を上げる。",
-      "error_span": "潤滑油の粘度を高くし、極圧性を上げる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "潤滑油の供給量を増やす。",
-      "error_span": "潤滑油の供給量を増やす。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -184,7 +184,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "潤滑油を冷却し、すべり面を冷却する。",
-      "error_span": "潤滑油を冷却し、すべり面を冷却する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -214,6 +214,28 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "粒が歯車を削る摩耗と対策",
+      "rows": [
+        [
+          "発生条件",
+          "油に硬い粒が混じる"
+        ],
+        [
+          "損傷",
+          "粒が歯の間に入り、面を削る"
+        ],
+        [
+          "対策",
+          "油から硬い粒を除く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

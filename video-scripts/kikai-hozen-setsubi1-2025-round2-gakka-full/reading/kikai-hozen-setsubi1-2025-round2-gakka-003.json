@@ -102,7 +102,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。電源から出る電流は、0.5アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "50オームを二本並列にすると25オームです。これに直列の5オームを足した30オームの枝と、20オームの枝を並列にすると、合成抵抗は12オームです。",
+      "say": "条件は6ボルトで、抵抗は50オームが2本、5オーム、20オームです。同じ50オームを並列にすると25オームになります。そこに直列の5オームを足すと、片方の枝は30オームです。もう一方の20オームと並列なので、積の600を和の50で割って12オームです。6ボルトを12オームで割ると、0.5アンペアです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -122,7 +122,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源の6ボルトを12オームで割ると、電流は0.5アンペアです。",
+      "say": "枝の中の並列と直列を先にまとめると、回路全体の電流を出せます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図に示す回路に流れる電流Iは、0.5Aである。",
+      "judgement_span": "0.5Aである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -141,8 +141,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図に示す回路に流れる電流Iは、0.5Aである。",
-      "error_span": "下図に示す回路に流れる電流Iは、0.5Aである。",
+      "judgement_span": "0.5Aである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -185,6 +185,46 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "抵抗をまとめて全体の電流を出す",
+      "rows": [
+        [
+          "50 Ωの並列",
+          "50 ÷ 2 = 25 Ω"
+        ],
+        [
+          "5 Ωを直列に足す",
+          "25 + 5 = 30 Ω"
+        ],
+        [
+          "20 Ωと並列",
+          "30 × 20 ÷ (30 + 20) = 12 Ω"
+        ],
+        [
+          "全電流",
+          "6 ÷ 12 = 0.5 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電源",
+          "6 V"
+        ],
+        [
+          "片方の枝",
+          "50 Ωが2本と5 Ω"
+        ],
+        [
+          "もう片方",
+          "20 Ω"
+        ]
+      ]
     }
   ]
 }

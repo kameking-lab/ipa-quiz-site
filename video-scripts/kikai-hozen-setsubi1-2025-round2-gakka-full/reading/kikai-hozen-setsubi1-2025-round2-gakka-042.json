@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。25キロヘルツです。",
+      "say": "正解は、記号ウ。振動の周波数は、約25キロヘルツです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "まず両振幅0.106ミリメートルを半分にすると、片振幅は0.053ミリメートル、つまり0.000053メートルです。速度の実効値5.88に二の平方根をかけて最大速度に戻し、二パイと片振幅をかけた値で割ると、約25キロヘルツです。",
+      "say": "ウは25キロヘルツです。条件は、振れの両端の間の変位が0.106ミリメートルで、速度の実効値が毎秒5.88メートルです。片側の振れは半分の0.053ミリメートルです。それをメートルに直すと0.000053です。最大速度は5.88をルート2倍します。最大速度を、2パイかける片振幅で割ると、約25000ヘルツです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両振幅は半分にし、実効値は最大値に換算してから、周波数を計算します。",
+      "say": "変位は片側の最大値、速度も最大値にそろえてから周波数を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -142,7 +142,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "13kHz",
-      "error_span": "13kHz",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "18kHz",
-      "error_span": "18kHz",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -166,7 +166,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "55kHz",
-      "error_span": "55kHz",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -206,6 +206,38 @@
       "literal": "エ",
       "meaning": "選択肢の公式ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "正弦波の変位と速度から周波数を求める",
+      "rows": [
+        [
+          "片振幅",
+          "0.106 mm ÷ 2 = 0.000053 m"
+        ],
+        [
+          "最大速度",
+          "5.88 × √2 ≈ 8.32 m/s"
+        ],
+        [
+          "周波数",
+          "8.32 ÷ (2π × 0.000053) ≈ 25 kHz"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "両振幅",
+          "0.106 mm"
+        ],
+        [
+          "速度の実効値",
+          "5.88 m/s"
+        ]
+      ]
     }
   ]
 }

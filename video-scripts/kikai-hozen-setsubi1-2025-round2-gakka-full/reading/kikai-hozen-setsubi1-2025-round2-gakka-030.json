@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。フォールスブリネリングです。",
+      "say": "正解は、記号ウ。球などの間隔で摩耗痕が並ぶのは、フォールスブリネリングです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "フォールスブリネリングは停止中の微小振動などで、転動体の間隔に対応した摩耗痕が軌道面に生じる現象です。",
+      "say": "ウはフォールスブリネリングでした。軌道面は、軸受の球などが転がる面です。軸が止まっていても小さな振動が続くと、球が当たる位置がすり減ります。球が等間隔に並ぶので、跡も等間隔になります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。フレーキングは転がり疲労によって軌道面などがうろこ状にはく離する損傷です。等間隔の摩耗という説明とは異なります。",
+      "say": "アのフレーキングでは、長く荷重を受けた面がうろこのようにはがれます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。クリープは軸受輪とはめあい面の間で相対的なずれが生じる現象です。転動体間隔の摩耗痕とは区別します。",
+      "say": "イのクリープは、軸受の輪とそれをはめた面との間で、少しずつずれが起こる現象です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。スミアリングはすべりに伴う油膜切れや局部的な凝着などによる表面損傷です。等間隔の摩耗痕の名称ではありません。",
+      "say": "エのスミアリングは、部品がすべり、油の膜が切れた所で金属が付着するなどして傷が付く現象です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フォールスブリネリングでは、摩耗痕の間隔に転動体の並びが現れます。",
+      "say": "止まっている軸受に残る等間隔の摩耗痕は、球の当たっていた位置を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "フレーキング",
-      "error_span": "フレーキング",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "クリープ",
-      "error_span": "クリープ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -179,14 +179,14 @@
       "verdict": "correct",
       "judgement_span": "フォールスブリネリング",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "スミアリング",
-      "error_span": "スミアリング",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -226,6 +226,31 @@
       "literal": "エ",
       "meaning": "選択肢の公式ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "軸受の損傷で確認する特徴",
+      "rows": [
+        [
+          "フォールスブリネリング",
+          "球などの間隔で摩耗痕が並ぶ"
+        ],
+        [
+          "フレーキング",
+          "うろこ状にはがれる"
+        ],
+        [
+          "クリープ",
+          "輪とはめあい面がずれる"
+        ],
+        [
+          "スミアリング",
+          "すべりや付着で面が傷つく"
+        ]
+      ]
     }
   ]
 }

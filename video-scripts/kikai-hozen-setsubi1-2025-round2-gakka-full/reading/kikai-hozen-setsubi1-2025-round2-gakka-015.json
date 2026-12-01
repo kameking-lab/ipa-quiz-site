@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。効果を確かめた次に、標準化と管理の定着を行います。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "効果が確認された対策は、標準化して日常の管理に組み込むことで維持します。",
+      "say": "記述は、対策の効果を確認した後の手順を聞いています。うまくいった方法も、元の作業に戻れば問題が再発します。作業手順に書き込み、日常でその方法が守られるようにします。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -99,7 +99,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "改善結果の一時的なものへの後戻りを防ぐ段階です。",
+      "say": "効果が続くよう、対策を作業の決まりと普段の管理に組み込みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,16 +108,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "問題解決型のQCストーリーでは、「効果の確認」の次に「標準化と管理の定着」を行う。",
+      "judgement_span": "「効果の確認」の次に「標準化と管理の定着」",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "問題解決型のQCストーリーでは、「効果の確認」の次に「標準化と管理の定着」を行う。",
-      "error_span": "問題解決型のQCストーリーでは、「効果の確認」の次に「標準化と管理の定着」を行う。",
+      "judgement_span": "「効果の確認」の次に「標準化と管理の定着」",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -157,6 +157,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "改善を確認した後の流れ",
+      "rows": [
+        [
+          "効果の確認",
+          "対策で改善したかを調べる"
+        ],
+        [
+          "標準化",
+          "効果の出た方法を手順にする"
+        ],
+        [
+          "管理の定着",
+          "日常作業でその方法を続ける"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

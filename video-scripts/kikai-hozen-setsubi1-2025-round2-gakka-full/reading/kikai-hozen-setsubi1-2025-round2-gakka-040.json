@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。空欄1は、減少、空欄2は、増加です。",
+      "say": "正解は、記号ウ。1つ目は減少、2つ目は増加です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "熱などによる絶縁体の体積減少ではタンジェントデルタが低下する場合があります。",
+      "say": "ウは、絶縁体の体積が減る場合と、湿気を吸うとタンジェントデルタが増える場合の組合せです。タンジェントデルタは、交流で絶縁材に電力が失われる程度を示す目安です。この設問では、体積が減ると値が下がり、水分を吸うと損失が増えて値が上がります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。熱による体積変化の向きが違います。体積が減少する場合のタンジェントデルタ低下と、吸湿によるタンジェントデルタ増加の組合せです。",
+      "say": "アは、体積が増えるとしています。吸湿で値が増える点は合いますが、設問の体積の変化は減少です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。体積変化の方向も吸湿時の変化も一致しません。1番、減少、2番、増加を選びます。",
+      "say": "イは、体積が増えて、吸湿時に値が下がるという組合せです。体積の変化も、湿気を吸ったときの変化も逆です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。体積減少は合っていますが、吸湿すると誘電損失が増えタンジェントデルタは増加します。2番、減少という方向が逆です。",
+      "say": "エは体積の減少は合っていますが、吸湿時の低下が合いません。湿気を吸うと誘電損失は増えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一方、吸湿は誘電損失を増やしタンジェントデルタを増加させます。",
+      "say": "体積が減る場合の変化と、吸湿により損失が増える場合を分けて読みます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "①増加 ②増加",
-      "error_span": "①増加 ②増加",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①増加 ②減少",
-      "error_span": "①増加 ②減少",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -195,14 +195,14 @@
       "verdict": "correct",
       "judgement_span": "①減少 ②増加",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "①減少 ②減少",
-      "error_span": "①減少 ②減少",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -252,6 +252,23 @@
       "literal": "δ",
       "meaning": "位相角の記号",
       "reading": "デルタ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "タンジェントデルタの変化",
+      "rows": [
+        [
+          "設問で体積が減る場合",
+          "値が下がる"
+        ],
+        [
+          "絶縁体が湿気を吸う場合",
+          "値が上がる"
+        ]
+      ]
     }
   ]
 }

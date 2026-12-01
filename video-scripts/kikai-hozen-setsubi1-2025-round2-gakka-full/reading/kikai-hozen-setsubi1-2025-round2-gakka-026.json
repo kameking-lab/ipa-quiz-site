@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解は記号エ。機械効率は、20から30パーセントである。",
+      "say": "正解は、記号エ。機械効率を20から30パーセントとした記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ボールねじは転がり接触により高い機械効率を得ます。",
+      "say": "エは効率が低いという説明でした。ボールねじでは、ねじの溝の中で球が転がります。すべり合うねじより摩擦が小さく、回した力を直線の動きへ効率よく伝えます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。ボールねじは転がり接触を利用し、静摩擦と動摩擦の差が小さいため、低速送りでもスティックスリップを生じにくい構造です。",
+      "say": "アは、動き始めと動いている間の摩擦の差が小さいとしています。止まったり急に動いたりするスティックスリップを抑えられます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。予圧でねじ溝とボールのすきまを減らし、バックラッシ低減と剛性向上を図れます。記述は適切です。",
+      "say": "イの予圧は、先に力を加えてすき間を詰めることです。向きを変えたときのがたつきを抑え、硬く支えられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。ボールの転がりで摩擦損失を小さくし、ねじの回転をナットの直線運動へ変換します。記述は適切です。",
+      "say": "ウは、ナットの摩擦が小さく、回転を直線運動に変えられるという記述です。ねじを回すとナットが軸に沿って動きます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "20から30パーセントという低い値の説明は適切ではありません。",
+      "say": "ボールねじの高い効率は、接触する球が転がることから生まれます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "機械効率は、20~30%である。",
       "error_span": "機械効率は、20~30%である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -225,6 +225,27 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ボールねじの特徴",
+      "rows": [
+        [
+          "球が転がる",
+          "摩擦損失が少ない"
+        ],
+        [
+          "低い速度で送る",
+          "急な動きが生じにくい"
+        ],
+        [
+          "予圧",
+          "がたつきが減り、剛性が高まる"
+        ]
+      ]
     }
   ]
 }

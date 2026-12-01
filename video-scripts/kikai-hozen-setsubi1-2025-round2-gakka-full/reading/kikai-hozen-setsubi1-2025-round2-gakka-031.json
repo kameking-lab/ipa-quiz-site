@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。歯面が過大な荷重を受けて、滑り方向に塑性流動し、変形する損傷です。",
+      "say": "正解は、記号イ。過大な荷重で歯の形が変わる損傷が、ローリングです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ローリングは過大荷重により歯面がすべり方向へ塑性流動し、形状が変わる損傷です。",
+      "say": "イは、歯の表面が大きな荷重を受け、すべる方向に形を変えるという説明でした。塑性流動は、金属の形が変わり、力を除いても元に戻らないことです。ローリングでは、歯の表面でこの変形が進みます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。凝着と引き剥がしを繰り返す説明は凝着摩耗に対応します。歯面の塑性流動を示すローリングとは異なります。",
+      "say": "アは、すべる面が付着してから引きはがされることを繰り返す説明です。これは凝着による摩耗です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。すべり方向の細かい線状の傷は引っかきによる損傷の特徴です。塑性流動を主体とするローリングの説明ではありません。",
+      "say": "ウは、すべる方向に細い引っかき傷ができる説明です。表面を引っかいて傷を作る現象です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。油膜が切れて金属面が局部的に凝着するのはスコーリングの説明です。ローリングによる塑性変形とは区別します。",
+      "say": "エは、油の膜が切れて金属が一部くっつく説明です。油膜切れに伴うスコーリングの特徴です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料が流れることが識別点です。",
+      "say": "歯の表面がすべる方向に押し流されるように変形したら、ローリングを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "摺動しあう2面が凝着、引き剥がしを繰り返しながら生じる摩耗",
-      "error_span": "摺動しあう2面が凝着、引き剥がしを繰り返しながら生じる摩耗",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -168,14 +168,14 @@
       "verdict": "correct",
       "judgement_span": "歯面が過大な荷重を受けて、滑り方向に塑性流動し、変形する損傷",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "滑り方向に細かい線条の傷が生じる損傷",
-      "error_span": "滑り方向に細かい線条の傷が生じる損傷",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -183,7 +183,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "歯面間の油膜が破れて金属接触を起こし部分的に凝着する損傷",
-      "error_span": "歯面間の油膜が破れて金属接触を起こし部分的に凝着する損傷",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -208,6 +208,27 @@
       "literal": "エ",
       "meaning": "選択肢の公式ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "歯車の損傷を表面で見分ける",
+      "rows": [
+        [
+          "ローリング",
+          "歯面の形が変わる"
+        ],
+        [
+          "引っかき傷",
+          "すべり方向に細い筋"
+        ],
+        [
+          "スコーリング",
+          "油膜が切れ金属が局部的に付着"
+        ]
+      ]
     }
   ]
 }

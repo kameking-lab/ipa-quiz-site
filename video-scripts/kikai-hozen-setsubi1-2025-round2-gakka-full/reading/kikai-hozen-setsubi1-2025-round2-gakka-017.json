@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。検査する数が日ごとに違う場合に、エヌピー管理図を使うという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "エヌピー管理図は検査数が一定の場合の不良品数管理に用います。",
+      "say": "問題は、毎日作る数が違うのに、不良品の個数をそのまま比べる記述でした。同じ割合で不良が出ても、作る数が多い日は不良の個数も多くなります。エヌピー管理図は検査数が一定のときに使います。数が違うなら、割合を見るピー管理図が向いています。",
       "transform_codes": [
         "label"
       ],
@@ -100,7 +100,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日によって検査数が違う場合は不良率を扱うピー管理図と区別します。",
+      "say": "不良の個数を比べるときは、調べた全体の数が同じかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -111,17 +111,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "np管理図を用いる例として、毎日生産量が違う工程における不良品数の管理が挙げられる。",
-      "error_span": "np管理図を用いる例として、毎日生産量が違う工程における不良品数の管理が挙げられる。",
+      "judgement_span": "毎日生産量が違う工程における不良品数の管理",
+      "error_span": "毎日生産量が違う工程における不良品数の管理",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "np管理図を用いる例として、毎日生産量が違う工程における不良品数の管理が挙げられる。",
-      "error_span": "np管理図を用いる例として、毎日生産量が違う工程における不良品数の管理が挙げられる。",
-      "reason_mode": "brief",
+      "judgement_span": "毎日生産量が違う工程における不良品数の管理",
+      "error_span": "毎日生産量が違う工程における不良品数の管理",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -155,6 +155,23 @@
       "literal": "p",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "不良品を管理図で比べる",
+      "rows": [
+        [
+          "np管理図",
+          "検査数が一定のときの不良品数"
+        ],
+        [
+          "p管理図",
+          "検査数が変わっても比較できる不良品の割合"
+        ]
+      ]
     }
   ]
 }

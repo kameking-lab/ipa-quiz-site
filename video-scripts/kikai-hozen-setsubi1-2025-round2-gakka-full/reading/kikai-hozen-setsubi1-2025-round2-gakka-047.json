@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。抵抗体の電気抵抗の変化率とひずみの比を表すものである。",
+      "say": "正解は、記号イ。抵抗の変化率をひずみで割った値が、ゲージ率です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電気抵抗の増減量を元の抵抗で割ると、抵抗の変化率になります。ゲージ率は、この変化率をひずみで割った値です。",
+      "say": "イは、電気抵抗の変化率とひずみの比を表しています。ひずみゲージは、伸び縮みを電気抵抗の変化として調べる部品です。変わった抵抗を元の抵抗で割り、それを元の長さに対する伸びの割合で割ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。温度変化に対するひずみの変化は温度特性に関わるものです。ゲージ率は抵抗変化率と機械的ひずみの関係です。",
+      "say": "アは温度によるひずみの変化の説明でした。ゲージ率は温度の変化でなく、変形と抵抗の変化の関係です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。縦、横の変形の関係はポアソン比などに関係します。電気抵抗変化率とひずみの比であるゲージ率とは異なります。",
+      "say": "エは縦と横に力をかけたときの変位の比を述べています。ゲージ率の式には、電気抵抗がどれだけ変わったかが入ります。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゲージ率が分かれば、測った抵抗変化からひずみを換算できます。",
+      "say": "ゲージ率は、同じひずみで抵抗がどれだけ変わるかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "温度変化に対するひずみ量の変化の程度を表すものである。",
-      "error_span": "温度変化に対するひずみ量の変化の程度を表すものである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "波形のひずみの程度を表すものである。",
-      "error_span": "波形のひずみの程度を表すものである。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -176,7 +176,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "縦方向と横方向に同じ大きさの力がかかった時の変位の比を表すものである。",
-      "error_span": "縦方向と横方向に同じ大きさの力がかかった時の変位の比を表すものである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -206,6 +206,23 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ひずみゲージのゲージ率",
+      "rows": [
+        [
+          "抵抗の変化率",
+          "抵抗変化量 ÷ 元の抵抗"
+        ],
+        [
+          "ゲージ率",
+          "抵抗の変化率 ÷ ひずみ"
+        ]
+      ]
     }
   ]
 }

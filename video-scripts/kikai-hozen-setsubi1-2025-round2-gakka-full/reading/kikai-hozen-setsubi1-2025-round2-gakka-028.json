@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。全歯たけエイチは、モジュールのエムの2.25倍以上です。",
+      "say": "正解は、記号ウ。歯先から歯底までの全歯たけは、モジュールの2.25倍以上です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "標準平歯車では、歯末のたけはモジュールの1倍、歯元のたけは1.25倍です。全歯たけは、この二つを合わせた2.25倍が基準です。",
+      "say": "ウはエイチがモジュールの2.25倍以上という式です。モジュールは、歯の大きさの基準です。基準円より外に出る歯の高さが1倍で、基準円より内側の深さが1.25倍です。両方を足して2.25倍になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。1.25倍は歯元のたけに対応します。全歯たけには、さらに歯末のたけを加えます。",
+      "say": "イは1.25倍以上です。1.25倍は基準円から歯の底までで、歯の先までの長さを含みません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全歯たけには歯元側まで含めて考えます。",
+      "say": "全歯たけを求めるときは、基準円の外と内の寸法を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "h≧1.5m",
-      "error_span": "h≧1.5m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "h≧1.25m",
-      "error_span": "h≧1.25m",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "h≧2.5m",
-      "error_span": "h≧2.5m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -215,6 +215,42 @@
       "literal": "エ",
       "meaning": "選択肢の公式ラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "標準平歯車の全歯たけ",
+      "rows": [
+        [
+          "基準円から歯先",
+          "m"
+        ],
+        [
+          "基準円から歯底",
+          "1.25m"
+        ],
+        [
+          "全歯たけの下限",
+          "m + 1.25m = 2.25m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "歯の大きさ",
+          "モジュールm"
+        ],
+        [
+          "歯末のたけ",
+          "1 × m"
+        ],
+        [
+          "歯元のたけ",
+          "1.25m"
+        ]
+      ]
     }
   ]
 }

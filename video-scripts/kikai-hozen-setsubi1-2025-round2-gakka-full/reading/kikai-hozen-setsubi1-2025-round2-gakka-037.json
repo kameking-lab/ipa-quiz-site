@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。幅は10ミリメートルである。",
+      "say": "正解は、記号イ。振動子の幅は10ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "10かける10は振動子の寸法を表し、その幅は10ミリメートルです。",
+      "say": "イは幅が10ミリメートルという読み方です。振動子は、電気の信号から超音波を作る部品です。探触子の表示では、10かける10がこの部品の寸法です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。末尾のエー45は屈折角45度の斜角探触子を表します。垂直探触子であるという説明は一致しません。",
+      "say": "アは垂直探触子だとしています。末尾のエー45は、中へ入った波が45度に進む斜角探触子の表示です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。先頭の2は周波数2メガヘルツを示します。10かける10は寸法なので、10メガヘルツという読み方は誤りです。",
+      "say": "ウは周波数を10メガヘルツとしています。周波数は先頭の2で、10は振動子の寸法です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。ゼットは振動子材料を表す記号です。材料が特定されていないという説明は、表示記号の意味と一致しません。",
+      "say": "エは材料が示されないという説明です。ゼットは振動子に使われている材料を表す記号です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周波数の2や屈折角45と区別します。",
+      "say": "探触子の表示は、寸法、周波数、角度の数字を区別して読みます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "垂直探触子である。",
-      "error_span": "垂直探触子である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -184,14 +184,14 @@
       "verdict": "correct",
       "judgement_span": "幅は10mmである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "周波数は10MHzである。",
-      "error_span": "周波数は10MHzである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "振動子の材料は特定されていない。",
-      "error_span": "振動子の材料は特定されていない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -269,6 +269,31 @@
       "literal": "A",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "超音波探触子の表示の読み方",
+      "rows": [
+        [
+          "先頭の2",
+          "周波数2 MHz"
+        ],
+        [
+          "Z",
+          "振動子の材質記号"
+        ],
+        [
+          "10 × 10",
+          "振動子の寸法、mm"
+        ],
+        [
+          "末尾のA45",
+          "屈折角45°"
+        ]
+      ]
     }
   ]
 }

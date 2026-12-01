@@ -130,7 +130,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。大文字のディーかける下付きアールのエフを。",
+      "say": "正解は、記号イ。球が自分の軸で回る周波数を表す、記号イの式です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "転動体の自転には、内輪の回転周波数に加えて、転動体径とピッチ円径の比、接触角が関わります。記号イでは、先頭の分数にピッチ円径と転動体径が入り、かっこ内では直径の比とコサインがそれぞれ二乗になります。",
+      "say": "イは、ピッチ円径かける内輪周波数を、転動体直径の2倍で割った式から始まります。それに、1から、直径の比の二乗と接触角のコサインの二乗を掛けた値を引いたものを掛けます。自転は、球などが自分の中心を軸に回る動きです。球の太さと並んでいる円の直径の両方が関わります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。転動体の個数をかけたこの式は、外輪での転動体の通過周波数に対応します。",
+      "say": "アは、球の個数に内輪の回転周波数を掛ける式です。外輪の同じ位置を球が通る回数に対応します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。内輪の回転周波数を二で割って始まるこの式は、保持器の公転周波数に対応します。",
+      "say": "ウは、内輪の回転周波数を2で割った値から始まる式です。球を並べている保持器が外の輪に沿って回る周波数を表します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "転動体そのものの自転を求める式なので、転動体の個数をかけた式と区別します。",
+      "say": "軸受の球の自転と、球全体が輪に沿って回る公転は、式で区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "(z・fᵣ/2)(1－(d/D)cosα)",
-      "error_span": "(z・fᵣ/2)(1－(d/D)cosα)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "(fᵣ/2)(1－(d/D)cosα)",
-      "error_span": "(fᵣ/2)(1－(d/D)cosα)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -198,7 +198,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "(z・fᵣ/2)(1＋(d/D)cosα)",
-      "error_span": "(z・fᵣ/2)(1＋(d/D)cosα)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -266,6 +266,27 @@
       "kind": "formula",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "転がり軸受の動きと式の区別",
+      "rows": [
+        [
+          "転動体の自転",
+          "転動体が自分の軸で回る"
+        ],
+        [
+          "保持器の公転",
+          "保持器が輪に沿って回る"
+        ],
+        [
+          "外輪での通過",
+          "転動体が外輪の同じ点を通る"
+        ]
+      ]
     }
   ]
 }

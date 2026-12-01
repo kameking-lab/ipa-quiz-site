@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。労働損失日数で年千人率を出す、という式が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "年千人率は年間の死傷者数を年平均労働者数で割り、1000を掛けた値です。",
+      "say": "問題の式は、災害で失われた日数と働いた時間を比べています。年千人率で見たいのは、働く人1000人当たりに、その年に何人が死傷したかです。年間の死傷者数を年平均の労働者数で割り、1000を掛けます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "労働損失日数と実労働時間を使う式とは異なります。",
+      "say": "年千人率では、失われた日数ではなく死傷した人の数を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -120,7 +120,7 @@
       "verdict": "correct",
       "judgement_span": "(延べ労働損失日数÷延べ実労働時間数)×1,000",
       "error_span": "(延べ労働損失日数÷延べ実労働時間数)×1,000",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -149,6 +149,23 @@
       "literal": ",",
       "meaning": "千の位の区切り",
       "reading": "桁区切りを省いて数値を読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "労働災害の指標で数えるもの",
+      "rows": [
+        [
+          "年千人率",
+          "年間の死傷者数を労働者1,000人当たりに換算"
+        ],
+        [
+          "強度率",
+          "延べ労働損失日数を実労働1,000時間当たりに換算"
+        ]
+      ]
     }
   ]
 }

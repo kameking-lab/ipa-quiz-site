@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。接触角が大きいほど、アキシアル荷重の負荷能力が小さくなる。",
+      "say": "正解は、記号イ。接触角が大きいと軸方向の荷重に弱くなる、という点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "接触角が大きいほどアキシアル方向の荷重を支える能力は大きくなります。",
+      "say": "イは、接触角が大きいほど軸方向の荷重を支えられないとしています。アンギュラ玉軸受では、球が斜めに力を受けます。その傾きが大きいほど、軸の長さ方向の力を支えやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。接触角が小さい形式は高速回転向きです。アキシアル荷重の能力とのバランスで接触角を選びます。",
+      "say": "アは接触角が小さい方が高速回転に向くという説明です。回転の速さと軸方向の荷重で角度を選びます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。アンギュラ玉軸受はラジアル荷重と一方向のアキシアル荷重を負担できます。ラジアル荷重を負荷できるという記述は適切です。",
+      "say": "ウのラジアル荷重は軸に直角な方向の力です。斜めに接触する球でも、その方向の力を受けられます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。接触角15度をシーで示すアンギュラ玉軸受の接触角記号は適切です。角度と付加記号を対応させます。",
+      "say": "エは、15度の接触角をシーで表すという記述です。角度の違いを軸受の付加記号で示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小さくなる、とする増減が逆です。",
+      "say": "接触角が大きい形式は、軸に沿う方向の力を受けるのに有利です。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "接触角が大きいほど、アキシアル荷重の負荷能力が小さくなる。",
       "error_span": "接触角が大きいほど、アキシアル荷重の負荷能力が小さくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -233,6 +233,23 @@
       "literal": "」",
       "meaning": "書式上の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "アンギュラ玉軸受の接触角",
+      "rows": [
+        [
+          "角度が小さい",
+          "高速回転向き"
+        ],
+        [
+          "角度が大きい",
+          "軸方向の荷重を支えやすい"
+        ]
+      ]
     }
   ]
 }

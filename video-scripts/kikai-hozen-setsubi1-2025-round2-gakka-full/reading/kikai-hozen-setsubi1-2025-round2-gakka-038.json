@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。試験体の保磁力が小さいほど、有効である。",
+      "say": "正解は、記号イ。保磁力が小さいほど残留法が有効、という記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "残留法は磁化後の残留磁気を使うため、保磁力が大きい材料に向きます。",
+      "say": "イは、保磁力の小さい材料に残留法が向くとしています。保磁力は、いったん磁石のようになった性質が消えにくいかを表します。残留法は電流を止めた後の磁気を使うので、保磁力の大きい材料に向きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "記号ア。残留法では磁化のため短時間通電し、通電を止めた後の残留磁気を利用して磁粉を適用します。記述は適切です。",
+      "say": "アは、通常1秒以下の短い通電という記述です。その後も材料に残る磁気を利用します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "記号ウ。通電と磁粉適用を分けられ、作業性がよいことから量産品の検査にも適用します。記述は適切です。",
+      "say": "ウは量産品の検査に向くという記述です。磁気を付けてから検査する作業を分けて進められます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。磁化中に磁粉を適用する連続法より残留磁気は弱く、傷からの漏えい磁束も小さくなります。記述は適切です。",
+      "say": "エは連続法より傷から外に出る磁気が弱いという説明です。残留法は電流を切った後に調べる方式です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小さいほど有効、は逆です。",
+      "say": "残留法では、通電後にも試験体に磁気が残ることが大切です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "試験体の保磁力が小さいほど、有効である。",
       "error_span": "試験体の保磁力が小さいほど、有効である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -220,6 +220,23 @@
       "literal": "」",
       "meaning": "書式上の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "磁粉を適用する時点",
+      "rows": [
+        [
+          "残留法",
+          "電流を止めた後の磁気を使う"
+        ],
+        [
+          "連続法",
+          "磁化を続けながら検査する"
+        ]
+      ]
     }
   ]
 }

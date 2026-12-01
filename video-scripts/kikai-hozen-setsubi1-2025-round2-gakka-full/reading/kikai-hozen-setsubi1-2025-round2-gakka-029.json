@@ -128,7 +128,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解は記号ウ。ソケットです。",
+      "say": "正解は、記号ウ。両側の内ねじで管を直線につなぐソケットです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "図は両端の内ねじで管を一直線に接続する筒形のソケットです。",
+      "say": "ウはソケットです。筒の内側にねじがあり、管の外側のねじと組み合います。途中に曲がりや枝がなく、端と端を同じ向きにつなぎます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "記号エ。ユニオンは管を回転させず分離、結合するための継手です。図はユニオンナットなどを持たない単純なソケットです。",
+      "say": "エのユニオンは、管を回さずに取り外せるようにする継手です。外側に締め付けるナットがあり、設問の単純な筒とは形が違います。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲げや分岐を持たない形状が識別点です。",
+      "say": "管を真っすぐつなぐ短い筒で、内ねじを持つのがソケットです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "エルボ",
-      "error_span": "エルボ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -174,7 +174,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "チーズ",
-      "error_span": "チーズ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -183,14 +183,14 @@
       "verdict": "correct",
       "judgement_span": "ソケット",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ユニオン",
-      "error_span": "ユニオン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -228,6 +228,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "ねじ込み継手を見分ける",
+      "rows": [
+        [
+          "ソケット",
+          "内ねじを持つ単純な筒"
+        ],
+        [
+          "ユニオン",
+          "ナットを緩めれば管を回さずに外せる"
+        ]
+      ]
     }
   ]
 }
