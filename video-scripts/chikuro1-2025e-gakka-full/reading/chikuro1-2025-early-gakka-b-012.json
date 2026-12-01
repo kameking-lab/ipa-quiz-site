@@ -1,0 +1,254 @@
+{
+  "question_id": "chikuro1-2025-early-gakka-b-012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B64-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B64-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "フォークリフトに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "空車走行時のフォークの高さは、地面から50cm以上とする。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "タイヤの空気圧は、一般に、シングルタイヤで2.0MPaである。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "普通自動車免許を持っていれば、運転してもよい。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "荷を積載した状態で坂を下るときは、後進する。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "フォークリフトに関する記述として、適切なものはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。フォークリフト作業。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フォークリフトに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空車走行時のフォークの高さは、地面から50センチメートル以上とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。タイヤの空気圧は、一般に、シングルタイヤで2.0メガパスカルである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。普通自動車免許を持っていれば、運転してもよい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。荷を積載した状態で坂を下るときは、後進する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フォークリフトに関する記述として、適切なものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。荷を積載した状態で坂を下るときは、後進する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "荷を坂の上側に保ち、荷崩れなどを防ぐため、積載状態での下り坂は後進する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。フォークを高く上げたまま走行すると危険である。走行時は低い位置を保つ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロについて。空気圧はタイヤや車両の仕様に従う。一般に2.0メガパスカルとする値は適切でない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハについて。普通自動車免許だけで、フォークリフト作業に必要な資格・教育を満たすことにはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "積載したフォークリフトでは、斜面で荷を坂の上側に保ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[イ]",
+        "text": "空車走行時のフォークの高さは、地面から50cm以上とする。"
+      },
+      "error_span": {
+        "source_ref": "choices[イ]",
+        "text": "空車走行時のフォークの高さは、地面から50cm以上とする。"
+      },
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ロ]",
+        "text": "タイヤの空気圧は、一般に、シングルタイヤで2.0MPaである。"
+      },
+      "error_span": {
+        "source_ref": "choices[ロ]",
+        "text": "タイヤの空気圧は、一般に、シングルタイヤで2.0MPaである。"
+      },
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ハ]",
+        "text": "普通自動車免許を持っていれば、運転してもよい。"
+      },
+      "error_span": {
+        "source_ref": "choices[ハ]",
+        "text": "普通自動車免許を持っていれば、運転してもよい。"
+      },
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[ニ]",
+        "text": "荷を積載した状態で坂を下るときは、後進する。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "センチメートル",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "メガパスカル",
+      "reading": "メガパスカル"
+    }
+  ]
+}
