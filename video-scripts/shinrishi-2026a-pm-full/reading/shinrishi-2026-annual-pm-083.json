@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ダブルバーレルは、一つの項目で二つの内容を尋ねるため、回答がどちらへの評価か分からなくなる質問です。",
+      "say": "3番のダブルバーレルは、1つの質問で2つのことを聞いてしまう形です。例えば授業は分かりやすくて楽しかったかと尋ねると、分かりやすいけれど楽しくなかった人が答えにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。二つの課題を同時に行わせ、注意資源等を調べる手続。一つの質問に二内容を含める欠点とは異なります。",
+      "say": "1番。二重課題は、2つの課題を同時に行わせ、注意などを調べる方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。情報を言語とイメージなど二つの体系で符号化する考え方。質問項目の二重性とは無関係です。",
+      "say": "2番。二重符号化は、言葉とイメージなど、2つの形で情報を表す考え方です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。矛盾するメッセージを受け、関係からも逃れにくい状況。一つの質問に二内容が混在することとは異なります。",
+      "say": "4番。ダブルバインドは、矛盾する指示を受け、どちらに従っても困るような関係を指します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。参加者と評価者等の双方に割付け情報を知らせない研究手続。質問文の構成上の問題ではありません。",
+      "say": "5番。ダブルブラインドでは、参加者や評価者など2つの立場に、どの条件を割り当てたかを知らせません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "一項目で二つの異なる内容を尋ねること。",
+      "say": "分かりやすさと楽しさのように、別々に答えられる項目を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "二重課題",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "二重符号化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダブルバインド",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -217,10 +217,32 @@
       "verdict": "incorrect",
       "judgement_span": "ダブルブラインド",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ダブルバーレルの質問",
+      "rows": [
+        [
+          "例",
+          "授業は分かりやすくて楽しかったか"
+        ],
+        [
+          "困る場合",
+          "分かりやすいが、楽しくなかった"
+        ],
+        [
+          "直し方",
+          "分かりやすさと楽しさを別々に尋ねる"
+        ]
+      ],
+      "caption": "1項目で扱う内容は1つ",
+      "after_segment": "reason"
     }
   ]
 }

@@ -191,7 +191,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "日中の睡眠発作に加え、入眠時幻覚、睡眠麻痺、笑いを契機とした情動脱力発作はナルコレプシーに特徴的です。",
+      "say": "4番のナルコレプシーが、この事例の組合せに当てはまります。夜に眠っていても日中に急に眠り、眠り始めに夢のような像が見えます。目覚めに体が動かないことや、笑った際に意識はあるのに力が抜けたことも手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -199,7 +199,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脱力発作を起こす病型もあるが、日中の眠気・入眠時幻覚・睡眠麻痺・笑いで誘発される脱力の組合せはナルコレプシーに合う。",
+      "say": "1番。てんかんでも力が抜ける発作があり得ます。設問では日中の眠気と、眠り始めや目覚めの症状がそろっています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -207,7 +207,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。深いノンレム睡眠中に歩行等が生じる睡眠随伴症。エーの日中の睡眠発作や情動誘発性の脱力とは異なります。",
+      "say": "2番。睡眠時遊行症は、眠っている間に歩くなどの行動が起きる状態です。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過眠が数日以上のエピソードとして反復する病態。エーは慢性的な日中の眠気と情動脱力発作を示しています。",
+      "say": "3番。反復性過眠症は、強い眠気がまとまった期間ごとに繰り返す病態です。エーは日中の眠気が長く続いています。",
       "transform_codes": [
         "label"
       ],
@@ -227,7 +227,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。レム睡眠中に夢に沿った行動をする病態。エーの覚醒中の情動脱力と日中の睡眠発作とは異なります。",
+      "say": "5番。レム睡眠行動障害は、眠っている間に夢に沿って体を動かすなどの病態です。",
       "transform_codes": [
         "label"
       ],
@@ -237,7 +237,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "日中の強い眠気に加え、笑いで意識を保ったまま脱力するカタプレキシーが特徴的。",
+      "say": "日中の強い眠気と、感情がきっかけで起きる脱力を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "睡眠時遊行症",
       "error_span": "睡眠時遊行症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -288,7 +288,7 @@
       "verdict": "incorrect",
       "judgement_span": "レム睡眠行動障害",
       "error_span": "レム睡眠行動障害",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -299,6 +299,32 @@
       "literal": "A",
       "meaning": "英字の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ナルコレプシーを考える手掛かり",
+      "rows": [
+        [
+          "日中",
+          "強い眠気、突然眠る"
+        ],
+        [
+          "寝入りばな",
+          "夢のような映像"
+        ],
+        [
+          "目覚め直後",
+          "一時的に体が動かない"
+        ],
+        [
+          "感情が動いたとき",
+          "笑って脱力するが意識はある"
+        ]
+      ],
+      "caption": "複数の症状の組合せを見る",
+      "after_segment": "reason"
     }
   ]
 }

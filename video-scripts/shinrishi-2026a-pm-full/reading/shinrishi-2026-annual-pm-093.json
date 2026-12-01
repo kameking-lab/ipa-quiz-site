@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "スクイグルは、なぐり描きを互いに描き足して意味のある絵にするなど、相互的な描画を用いる。",
+      "say": "3番のスクイグルでは、一人が自由に描いた線を見て、もう一人がその線に描き足し、何かの絵にします。役割を交代しながら、お互いに描画を繰り返す方法です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。家・木・人を描いてもらう方法。検査者と被検査者が交互に線を描き足す手続ではありません。",
+      "say": "1番。エイチティーピーは、家、木、人を描いてもらう方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。家族が何かしている場面を描く動的家族画。相互に描画を繰り返すスクイグルとは異なります。",
+      "say": "2番。ケーエフディーは、家族が何かをしている場面を描く動的家族画です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一本の木を描いてもらい表現を検討する方法。検査者との交互の描画を基本手続としない。",
+      "say": "4番。バウムテストでは、木を描いてもらい、表現を検討します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。人物画の発達的特徴を評価する検査。検査者と被検査者の交互の描画を目的としない。",
+      "say": "5番。グッドイナフ人物画検査は、描かれた人物の特徴から発達を評価します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "一方のなぐり描きを他方が意味のある形にするなど交互に描く。",
+      "say": "何を描くかだけでなく、描き手が交代するかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "HTP",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "KFD",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "バウムテスト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "グッドイナフ人物画検査",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -238,6 +238,28 @@
       "literal": "Winnicott",
       "meaning": "英字の読み",
       "reading": "ダブリューアイエヌエヌアイシーオーティーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "スクイグルの進み方",
+      "rows": [
+        [
+          "描き手1",
+          "自由な線を描く"
+        ],
+        [
+          "描き手2",
+          "線を使って絵にする"
+        ],
+        [
+          "交代",
+          "相手が線を描き、交代した相手が描き足す"
+        ]
+      ],
+      "caption": "相互のやり取りが特徴",
+      "after_segment": "reason"
     }
   ]
 }

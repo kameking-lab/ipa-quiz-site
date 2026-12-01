@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "起訴後は、公判で証拠を調べ、被告事件について審理する。その後に判決や刑の執行が続く。",
+      "say": "2番の公判では、起訴された事実について、裁判所が証拠を調べ、審理します。その結果を踏まえて、裁判所が判決を出します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。犯罪の嫌疑を明らかにし証拠を集める手続で、通常は起訴に先行する。起訴後の裁判所による審理は公判です。",
+      "say": "1番。捜査は、事件について証拠を集める手続きで、通常は起訴の前に行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。公判での審理を踏まえて裁判所が結論を示すもの。起訴の直後に審理を省いて行う通常の次段階ではありません。",
+      "say": "3番。判決は、公判で証拠などを調べた後に裁判所が結論を示すものです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。確定した刑等を実現する段階。起訴後に直ちに刑を執行するのではなく、裁判による判断が先行する。",
+      "say": "4番。刑の執行は、判決で科された刑が確定した後、その内容を実現する段階です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "起訴された事件について裁判所が審理し、証拠等を調べる段階。",
+      "say": "起訴の次は、裁判で事実を審理する公判です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "捜査",
       "error_span": "捜査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "判決",
       "error_span": "判決",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -185,10 +185,36 @@
       "verdict": "incorrect",
       "judgement_span": "刑の執行",
       "error_span": "刑の執行",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "刑事手続の基本の順序",
+      "rows": [
+        [
+          "捜査",
+          "事実や証拠を調べる"
+        ],
+        [
+          "起訴・公判",
+          "起訴後、裁判所が事件を審理"
+        ],
+        [
+          "判決",
+          "裁判所が結論を示す"
+        ],
+        [
+          "刑の執行",
+          "確定した刑の内容を実行"
+        ]
+      ],
+      "caption": "起訴直後の次の手続は公判",
+      "after_segment": "reason"
     }
   ]
 }

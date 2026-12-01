@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "コルチゾールは副腎皮質から分泌される糖質コルチコイドで、ストレス応答や抗炎症作用に関わる。",
+      "say": "3番のコルチゾールは、腎臓の上にある副腎の外側、皮質から出るホルモンです。ストレス時の体の反応に関わり、体の炎症を抑える作用が強いのが、設問の手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。膵臓のベータ細胞から分泌され血糖を下げるホルモン。副腎皮質の糖質コルチコイドではありません。",
+      "say": "1番。インスリンは、すい臓から出て血糖値を下げます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。主に副腎髄質から分泌され心拍等を高める。副腎皮質から出る抗炎症性ホルモンとは異なります。",
+      "say": "2番。アドレナリンは主に副腎髄質から出て、心拍を高めるなどの作用をします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。副腎皮質から分泌されるが、主にナトリウム保持等を調整する鉱質コルチコイド。強い抗炎症作用を特徴としない。",
+      "say": "4番。アルドステロンも副腎皮質から出ます。体内にナトリウムを保つことなどに関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。交感神経終末や副腎髄質に由来し血管収縮等に働く。副腎皮質の抗炎症性ホルモンではありません。",
+      "say": "5番。ノルアドレナリンは交感神経の末端や副腎髄質などから出て、血管を収縮させるなどの働きをします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "副腎皮質から分泌される糖質コルチコイド。",
+      "say": "同じ副腎でも、外側の皮質と内側の髄質では出るホルモンが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "インスリン",
       "error_span": "インスリン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "アドレナリン",
       "error_span": "アドレナリン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノルアドレナリン",
       "error_span": "ノルアドレナリン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -230,6 +230,28 @@
       "literal": "β細胞",
       "meaning": "ギリシャ文字を含む細胞名",
       "reading": "ベータ細胞"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ホルモンを分泌する主な場所",
+      "rows": [
+        [
+          "副腎皮質",
+          "コルチゾール、アルドステロン"
+        ],
+        [
+          "副腎髄質",
+          "アドレナリンなど"
+        ],
+        [
+          "膵臓",
+          "インスリン"
+        ]
+      ],
+      "caption": "副腎皮質で強い抗炎症作用はコルチゾール",
+      "after_segment": "reason"
     }
   ]
 }

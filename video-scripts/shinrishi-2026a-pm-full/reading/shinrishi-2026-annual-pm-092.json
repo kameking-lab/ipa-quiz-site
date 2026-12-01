@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "実在する外的刺激がないのに知覚を体験するのは幻覚です。",
+      "say": "1番の幻覚は、その知覚を起こす外からの刺激がないのに、音を聞いたり物を見たりしたように体験することです。本人には、本当に聞こえたり見えたりしたように感じられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。存在する刺激を別のものとして知覚すること。外的刺激がない幻覚とは、刺激の有無が異なります。",
+      "say": "2番。錯覚は、実際にある音や物を違うものとして感じることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。感覚機能が保たれていても対象を認識できない状態。刺激がないのに対象を感じる現象ではありません。",
+      "say": "3番。失認は、見えたり聞こえたりしているものが何かを、うまく認識できない状態です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。根拠が乏しく訂正しにくい確信など、思考内容の障害。外的刺激のない知覚体験そのものとは異なります。",
+      "say": "4番。妄想は、根拠が乏しくても強く信じ、訂正が難しいといった、考えの内容に関する症状です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。妄想を中心とする病態等に用いられる名称。刺激がないのに知覚するという現象の定義ではありません。",
+      "say": "5番。パラノイアは、主に妄想が中心となる病態などを表す名称です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "実際の刺激を取り違える錯覚とは異なります。",
+      "say": "幻覚と錯覚は、もとになる刺激が外にあるかどうかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "錯覚",
       "error_span": "錯覚",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "失認",
       "error_span": "失認",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "妄想",
       "error_span": "妄想",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -217,10 +217,36 @@
       "verdict": "incorrect",
       "judgement_span": "パラノイア",
       "error_span": "パラノイア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "知覚と認識の違い",
+      "rows": [
+        [
+          "幻覚",
+          "外からの刺激なしに知覚を体験"
+        ],
+        [
+          "錯覚",
+          "ある刺激を別のものとして知覚"
+        ],
+        [
+          "失認",
+          "感覚は保たれていても対象を認識できない"
+        ],
+        [
+          "妄想",
+          "考えの内容に関する症状"
+        ]
+      ],
+      "caption": "外からの刺激と本人の体験を分けて見る",
+      "after_segment": "reason"
     }
   ]
 }

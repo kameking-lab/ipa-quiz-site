@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "スイスチーズ・モデルは、複数の防御層の欠陥が重なることで事故に至る過程を説明する。",
+      "say": "4番のスイスチーズ・モデルでは、事故を防ぐ手段が何層もあると考えます。それぞれにチーズの穴のような弱点があり、弱点が重なって危険が防御を全部通ったとき、事故が起きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。事故には至らなかったが危険を感じた事象を指します。複数の防御層の欠陥が重なる事故モデルそのものではありません。",
+      "say": "1番。ヒヤリ・ハットは、事故にはならなかったものの、危険を感じた出来事です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。人の行動や判断の誤りを指します。組織の潜在的問題や防護の重なりを含む事故発生のモデルとは区別する。",
+      "say": "2番。ヒューマンエラーは、人の判断や行動に生じた誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重大事故の背景に多数の軽微な事故等があるという経験則。複数の防御の穴が連なる機序の説明とは異なります。",
+      "say": "3番。ハインリッヒの法則は、重大な事故の背景に多数の軽傷事故や事故寸前の出来事があるという考え方です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。全ての患者に適用する標準予防策で、感染対策の基本。組織事故の連鎖を説明するモデルではありません。",
+      "say": "5番。スタンダードプリコーションは、感染の有無を問わず患者に適用する基本的な感染対策です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "防御層をチーズ、弱点を穴にたとえ、穴が連なると事故に至ると考える。",
+      "say": "一人の誤りだけでなく、複数の防御を通り抜けた経路を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒヤリ・ハット",
       "error_span": "ヒヤリ・ハット",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒューマンエラー",
       "error_span": "ヒューマンエラー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハインリッヒの法則",
       "error_span": "ハインリッヒの法則",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -217,10 +217,32 @@
       "verdict": "incorrect",
       "judgement_span": "スタンダードプリコーション",
       "error_span": "スタンダードプリコーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "スイスチーズ・モデル",
+      "rows": [
+        [
+          "防御",
+          "確認や手順などが複数ある"
+        ],
+        [
+          "弱点",
+          "それぞれの防御に穴がある"
+        ],
+        [
+          "事故",
+          "穴が重なり危険が通り抜ける"
+        ]
+      ],
+      "caption": "複数の要素が連鎖する",
+      "after_segment": "reason"
     }
   ]
 }

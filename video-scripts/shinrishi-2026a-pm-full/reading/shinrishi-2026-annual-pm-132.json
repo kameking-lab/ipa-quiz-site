@@ -121,7 +121,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ティー分布です。",
+      "say": "正解は2つです。2番。ティー分布です。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "もう一つは4番。正規分布です。",
+      "say": "続いて4番。正規分布です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ティー分布と正規分布は中心に対して左右対称です。",
+      "say": "2番のティー分布と4番の正規分布です。正規分布は平均を中心に、ティー分布はゼロを中心に、左右の形が同じになります。ティー分布は自由度が小さいと、正規分布より両側の端まで値が現れやすいですが、左右は対称です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。非負の値を取り、通常は右に裾の長い分布となります。自由度で形は変わるが、正規分布のような左右対称ではありません。",
+      "say": "1番。エフ分布は負の値を取らず、形は右へ長く広がります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。0を中心に左右対称の分布。自由度が小さいと正規分布より裾が厚く、自由度が大きいと正規分布に近づく。",
+      "say": "2番。ティー分布はゼロを中心に、同じ距離だけ離れた左右で高さが等しくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。0以上の範囲で右に裾を引く分布。一定率で起きる事象の待ち時間等を表し、左右対称ではありません。",
+      "say": "3番。指数分布はゼロ以上の範囲にあり、値が大きい方に尾を引きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。平均を中心に左右対称の釣鐘型の分布。平均・中央値・最頻値は一致する。",
+      "say": "4番。正規分布は平均を中心に、左右が鏡に映したように同じ形です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。非負の値を取り右に歪む分布。自由度が大きいと対称に近づくが、有限の自由度では左右対称ではありません。",
+      "say": "5番。カイ二乗分布はゼロ以上で右に偏ります。自由度が大きいと対称に近付きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -192,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "エフ分布、指数分布、カイ二乗分布は一般に非対称です。",
+      "say": "端の広がり方が違っても、中心に対して左右が同じかを見ます。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "F 分布",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "t 分布",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "指数分布",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -235,7 +235,7 @@
       "verdict": "correct",
       "judgement_span": "正規分布",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -261,6 +261,24 @@
       "literal": "t",
       "meaning": "英字の読み",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "確率分布の左右の形",
+      "rows": [
+        [
+          "左右対称",
+          "t分布、正規分布"
+        ],
+        [
+          "右に長く広がる",
+          "F分布、指数分布、カイ2乗分布"
+        ]
+      ],
+      "caption": "t分布と正規分布は、裾の厚さが違っても対称",
+      "after_segment": "reason"
     }
   ]
 }

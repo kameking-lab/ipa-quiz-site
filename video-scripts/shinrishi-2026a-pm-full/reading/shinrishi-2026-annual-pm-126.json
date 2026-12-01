@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "血管性認知症では脳血管障害に関連して機能が低下し、階段状の経過や神経学的徴候、遂行機能の障害がみられやすい。",
+      "say": "1番の血管性認知症は、脳の血管に起きた障害と関係して認知機能が低下します。機能が急に下がってしばらく同じ状態が続くと、階段のような経過になります。早くから行動の手順を組み立てる力などが低下することも手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。人格・行動の変化や言語障害が早期に目立ちやすい。血管障害に伴う階段状経過を代表的特徴とはしない。",
+      "say": "2番。前頭側頭型は、人柄や行動の変化、ことばの問題などが早くから目立つ場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。認知機能の変動、幻視、パーキンソニズム等が特徴。発作的な血管障害に伴う段階的低下とは異なります。",
+      "say": "3番。レヴィ小体型は、認知機能の変動、実際にはないものが見える幻視、動きの症状などが特徴です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一般に記憶障害を中心に緩徐に進行する。早期からの局所神経症状と階段状低下は血管性を示唆する。",
+      "say": "4番。アルツハイマー型は、一般に記憶の低下が目立ち、ゆっくり進むことが多いです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "脳血管障害に関連し、新たな障害のたびに階段状に悪化することがあります。",
+      "say": "階段状の低下と、脳の血管の障害に伴う神経症状を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "前頭側頭型認知症",
       "error_span": "前頭側頭型認知症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "レヴィ小体型認知症",
       "error_span": "レヴィ小体型認知症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -185,10 +185,36 @@
       "verdict": "incorrect",
       "judgement_span": "アルツハイマー型認知症",
       "error_span": "アルツハイマー型認知症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "認知症の経過や症状の手掛かり",
+      "rows": [
+        [
+          "血管性",
+          "階段状の低下、早期の神経症状など"
+        ],
+        [
+          "前頭側頭型",
+          "行動やことばの変化"
+        ],
+        [
+          "レヴィ小体型",
+          "認知の変動や幻視など"
+        ],
+        [
+          "アルツハイマー型",
+          "記憶を中心とした緩やかな進行"
+        ]
+      ],
+      "caption": "経過と症状を合わせて見る",
+      "after_segment": "reason"
     }
   ]
 }

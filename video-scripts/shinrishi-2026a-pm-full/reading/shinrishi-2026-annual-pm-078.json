@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "メディエーションは、中立的な第三者が対話を支え、当事者間の相互理解や合意形成を助ける方法です。",
+      "say": "3番のメディエーションでは、治療について意見が違う患者や家族と医療者の間に、中立の第三者が入ります。それぞれが何を大切にしているかを話せるようにし、当事者が互いを理解して合意できるよう支えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。役割を分担して協力することを広く指す。対立する当事者間に中立者が入り対話を仲介する方法の名称ではありません。",
+      "say": "1番。コオペレーションは、同じ目的のために役割を分けて協力することです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。複数の人や職種が協働すること。価値観の対立を中立の第三者が仲介する具体的な手続とは区別する。",
+      "say": "2番。コラボレーションは、異なる人や職種が、一緒に仕事や活動を進めることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。専門家が相談を受け、課題理解や対応について助言すること。中立者による当事者間の合意形成とは役割が異なります。",
+      "say": "4番。コンサルテーションでは、専門家が相談を受け、課題の見方や対応を助言します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。集団の話合いを進めやすくする働き。対立当事者への第三者による仲介を明示する本問ではメディエーションが適する。",
+      "say": "5番。ファシリテーションは、会議などで参加者から意見を引き出し、話合いを進めやすくすることです。設問は対立する当事者の仲介を問うています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "中立的な第三者が当事者の対話を支え、理解と合意形成を促す。",
+      "say": "決めるのは当事者で、第三者は話をつなぐ役割です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "コオペレーション",
       "error_span": "コオペレーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "コラボレーション",
       "error_span": "コラボレーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンサルテーション",
       "error_span": "コンサルテーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -221,6 +221,28 @@
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "話合いを支援する方法",
+      "rows": [
+        [
+          "メディエーション",
+          "中立者が当事者間を仲介"
+        ],
+        [
+          "ファシリテーション",
+          "集団の話合いを進めやすくする"
+        ],
+        [
+          "コンサルテーション",
+          "専門家が相談に応じ助言"
+        ]
+      ],
+      "caption": "仲介・進行・助言を区別",
+      "after_segment": "reason"
     }
   ]
 }

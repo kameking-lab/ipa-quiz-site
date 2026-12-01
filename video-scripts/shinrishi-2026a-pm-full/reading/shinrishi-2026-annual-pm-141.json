@@ -191,7 +191,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "行動活性化療法は、抑うつに伴う活動の減少や回避に働きかけ、意味や達成感のある活動を徐々に増やす。",
+      "say": "3番の行動活性化療法は、気分が落ち込み、楽しみや達成感につながる活動が減ったとき、その行動の変化に働きかける方法です。エーは休日も横になって過ごし、趣味や外出が減っています。無理なくできる活動から、本人と一緒に考えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -199,7 +199,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。主にピーティーエスディーに関連する認知や意味付けに働きかける治療。エーには外傷関連症状より抑うつと活動低下があります。",
+      "say": "1番。認知処理療法は、主に外傷体験についての考え方や意味付けを扱う治療です。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不安階層に沿い弛緩と恐怖刺激を組み合わせる方法。エーの中心である活動減少と報酬機会の減少への第一候補ではありません。",
+      "say": "2番。系統的脱感作法は、不安の小さい刺激から順に、弛緩などを使って向き合う方法です。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。恐れて避ける刺激へ計画的に接近する方法。エーでは特定の恐怖刺激より抑うつによる活動低下が中心となります。",
+      "say": "4番。エクスポージャーは、恐れて避けている刺激などに、計画的に向き合う方法です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。対人技能を練習する方法。エーの対人回避は示されるが、技能の欠如より抑うつと意欲低下への介入が優先されます。",
+      "say": "5番。ソーシャル・スキルズ・トレーニングは、やり取りの仕方など、対人技能を練習する方法です。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "生活で達成感や楽しさを得る活動を段階的に増やす。",
+      "say": "気分の落ち込みと活動の減少が互いに影響するところを扱います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "認知処理療法",
       "error_span": "認知処理療法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "系統的脱感作法",
       "error_span": "系統的脱感作法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -280,7 +280,7 @@
       "verdict": "incorrect",
       "judgement_span": "エクスポージャー",
       "error_span": "エクスポージャー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -290,7 +290,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソーシャル・スキルズ・トレーニング",
       "error_span": "ソーシャル・スキルズ・トレーニング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -311,6 +311,28 @@
       "literal": "PTSD",
       "meaning": "英字の読み",
       "reading": "ピーティーエスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "活動が減ったときの行動活性化",
+      "rows": [
+        [
+          "状況",
+          "気分が重く趣味や外出が減る"
+        ],
+        [
+          "着目",
+          "楽しみや達成感につながる機会が減る"
+        ],
+        [
+          "支援",
+          "実行できる活動を本人と一緒に考える"
+        ]
+      ],
+      "caption": "この事例の焦点は抑うつに伴う活動低下",
+      "after_segment": "reason"
     }
   ]
 }

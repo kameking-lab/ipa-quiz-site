@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "サイコロジカル・ファーストエイドは、危機直後の安全や実際的なニーズを重視する、支持的で非侵襲的な支援です。",
+      "say": "4番のサイコロジカル・ファーストエイドは、災害などの直後に行う心理社会的な応急支援です。まず安全や必要な物を確認し、話したいことがあれば聴きます。体験を詳しく話すように求めず、利用できる支援につなぎます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピーティーエスディーに対し外傷記憶や回避状況へ計画的に向き合う治療。危機直後の全員向けの非侵襲的支援ではありません。",
+      "say": "1番。持続エクスポージャー法は、ピーティーエスディーの治療で、避けていた状況や記憶に計画的に向き合う方法です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外傷体験を早期に詳細に語らせる形式などを指します。一律の実施は推奨されず、直後の支持的支援とは区別する。",
+      "say": "2番。心理的デブリーフィングには、早い時期に体験を語る方式があります。一律に行う危機直後の支援としては推奨されません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外傷の影響を理解して再トラウマ化を防ぐ支援全体の原則。直後の具体的な応急支援法の名称ではありません。",
+      "say": "3番。トラウマ・インフォームド・ケアは、過去の外傷体験が支援に影響し得ることを、援助全体で踏まえる考え方です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。感情理解や対人技能、意思決定などを学ぶ教育的取組。災害や危機直後の心理的応急支援ではありません。",
+      "say": "5番。ソーシャル・エモーショナル・ラーニングは、感情への理解、対人技能、意思決定などを学ぶ教育です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "安全と基本的ニーズを確認し、傾聴し必要な支援につなぐ。",
+      "say": "危機の直後は、詳しい体験を聞き出すことより、安全と差し迫った必要に応じます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "持続エクスポージャー法",
       "error_span": "持続エクスポージャー法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "トラウマ・インフォームド・ケア",
       "error_span": "トラウマ・インフォームド・ケア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソーシャル・エモーショナル・ラーニング",
       "error_span": "ソーシャル・エモーショナル・ラーニング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -230,6 +230,28 @@
       "literal": "PTSD",
       "meaning": "英字の読み",
       "reading": "ピーティーエスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "心理的な応急支援",
+      "rows": [
+        [
+          "安全",
+          "危険や差し迫った必要を確認"
+        ],
+        [
+          "傾聴",
+          "無理に体験を尋ねず、話したいことを聴く"
+        ],
+        [
+          "連携",
+          "必要な情報や支援につなぐ"
+        ]
+      ],
+      "caption": "危機直後に圧力をかけない",
+      "after_segment": "reason"
     }
   ]
 }

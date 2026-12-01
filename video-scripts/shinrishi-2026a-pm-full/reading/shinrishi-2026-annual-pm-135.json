@@ -119,7 +119,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。就学時の健康診断の実施です。",
+      "say": "正解は2つです。1番。就学時の健康診断です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "もう一つは3番。危険等発生時対処要領の作成です。",
+      "say": "続いて3番。危険等発生時対処要領の作成です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "学校保健安全法は就学時健康診断や、危険等発生時対処要領の作成などを定める。",
+      "say": "1番は就学時の健康診断、3番は危険等発生時対処要領を作ることです。学校保健安全法は、入学に当たって健康を確かめる仕組みと、学校で危険が起きたときの対応をあらかじめ決める仕組みを定めています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。就学予定者の健康診断を市町村教育委員会が実施する規定があります。学校での健康管理の基礎となります。",
+      "say": "1番。就学時の健康診断は、市町村の教育委員会が実施します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。早期発見や通告は児童虐待防止法、児童福祉法等の規定です。学校保健安全法の規定との混同に注意する。",
+      "say": "2番。虐待を早期に見つけ、通告することは、児童虐待防止法などで扱います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。学校は危険発生時に職員が取る措置の内容・手順を定める。いわゆる危機管理マニュアルの作成に当たります。",
+      "say": "3番。危険等発生時対処要領は、学校で危険が起きたとき、職員が取る措置や手順を定めたものです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。いじめの早期発見の措置は、いじめ防止対策推進法に規定されます。学校保健安全法とは根拠法が異なります。",
+      "say": "4番。いじめの早期発見のための措置は、いじめ防止対策推進法で扱います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。学校安全には地域等との連携も重要だが、消防との防災教育という特定の実施を直接義務付ける規定とは異なります。",
+      "say": "5番。消防と連携した防災教育に関する記述です。この法律が特定の消防連携を直接定めたという説明ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "就学予定者の健康診断を市町村教育委員会が実施する規定があります。",
+      "say": "学校で似た目的の取組をしていても、法律の根拠はそれぞれ確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "就学時の健康診断の実施",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "児童虐待の早期発見と通告",
       "error_span": "児童虐待の早期発見と通告",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -218,7 +218,7 @@
       "verdict": "correct",
       "judgement_span": "危険等発生時対処要領の作成",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "いじめの早期発見のための措置",
       "error_span": "いじめの早期発見のための措置",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -242,6 +242,28 @@
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "学校での健康・安全と法律",
+      "rows": [
+        [
+          "学校保健安全法",
+          "就学時の健診、危険等発生時対処要領"
+        ],
+        [
+          "児童虐待防止法など",
+          "虐待の早期発見や通告"
+        ],
+        [
+          "いじめ防止対策推進法",
+          "いじめの早期発見の措置"
+        ]
+      ],
+      "caption": "取組と根拠法を照合",
+      "after_segment": "reason"
     }
   ]
 }

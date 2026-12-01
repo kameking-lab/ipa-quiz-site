@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "高熱、筋肉痛、関節痛を伴い、小児で脳症を合併し得るという組合せはインフルエンザに適合する。",
+      "say": "4番のインフルエンザは、高い熱とともに、筋肉や関節など全身の痛みが出ることがあります。設問では、こうした全身の症状と、小児では脳症を合併することがあるという点が手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空気感染し、発熱、咳、結膜症状、発疹等が特徴。脳炎もあり得るが、本問の筋肉痛・関節痛はインフルエンザに合う。",
+      "say": "1番。麻しんでは、発熱、咳、結膜の症状、発疹などが見られます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。口腔内や手足の水疱性発疹が特徴です。高熱と全身の筋肉痛を主とする本問の典型像とは異なります。",
+      "say": "2番。手足口病では、手足や口の中に水ぶくれのような発疹が出ることが特徴です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アデノウイルスによる発熱、咽頭炎、結膜炎が特徴。設問には結膜症状より強い全身症状が示されます。",
+      "say": "3番。咽頭結膜熱では、発熱とともに、のどの炎症や結膜炎が目立ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。耳下腺の腫れや痛みが特徴で、髄膜炎等も生じ得る。本問の全身痛を中心とする感染症の像とは異なります。",
+      "say": "5番。流行性耳下腺炎では、耳の下あたりが腫れ、痛みが出ることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "急な高熱、筋肉痛・関節痛、倦怠感が特徴。",
+      "say": "似た感染症は、熱に加えて目立つ症状から見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "麻しん",
       "error_span": "麻しん",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "手足口病",
       "error_span": "手足口病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "咽頭結膜熱",
       "error_span": "咽頭結膜熱",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -217,10 +217,36 @@
       "verdict": "incorrect",
       "judgement_span": "流行性耳下腺炎",
       "error_span": "流行性耳下腺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "熱に加えて見られる症状",
+      "rows": [
+        [
+          "インフルエンザ",
+          "筋肉痛、関節痛など全身の症状"
+        ],
+        [
+          "手足口病",
+          "手足や口に水疱"
+        ],
+        [
+          "咽頭結膜熱",
+          "のどと目の炎症"
+        ],
+        [
+          "流行性耳下腺炎",
+          "耳の下の腫れや痛み"
+        ]
+      ],
+      "caption": "設問では全身の痛みが手掛かり",
+      "after_segment": "reason"
     }
   ]
 }

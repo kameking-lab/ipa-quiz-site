@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "個別の教育支援計画は、長期的な視点で教育的ニーズと支援を整理し、家庭や関係機関との連携に活用する。",
+      "say": "3番の個別の教育支援計画は、障害のある子どもの教育上の必要と、受けられる支援をまとめる文書です。就学の前後などを通じて支援を続けられるよう、家庭、学校、医療や福祉などの関係機関で共有します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。学籍や学習・指導の記録を学校が作成する公簿。関係機関をつなぐ長期的な支援計画そのものではありません。",
+      "say": "1番。指導要録は、学籍や学習の状況などについて学校が作る公的な記録です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。学校内の具体的な指導目標・内容・方法を定める。医療・福祉等との連携を含む長期の教育支援計画とは異なります。",
+      "say": "2番。個別の指導計画は、学校でどのような目標を立て、何をどう指導するかを具体化します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。障害児通所支援等のサービス利用を調整する計画。教育的ニーズを軸に就学前後をつなぐ文書とは区別する。",
+      "say": "4番。障害児支援利用計画は、障害児通所支援などの福祉サービスの利用を調整する計画です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不登校等の児童生徒の状況や支援を共有するシート。障害のある子どもの教育支援計画という制度上の文書とは異なります。",
+      "say": "5番。児童生徒理解・支援シートは、不登校などの児童生徒について、関係者が状況や支援を共有するものです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "本人の教育的ニーズを基に、家庭・教育・医療・福祉等が連携して継続的に支援するための計画です。",
+      "say": "就学をまたいで関係機関と共有するのが教育支援計画です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "指導要録",
       "error_span": "指導要録",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "個別の指導計画",
       "error_span": "個別の指導計画",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "障害児支援利用計画",
       "error_span": "障害児支援利用計画",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -217,10 +217,32 @@
       "verdict": "incorrect",
       "judgement_span": "児童生徒理解・支援シート",
       "error_span": "児童生徒理解・支援シート",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "子どもの支援で使う文書",
+      "rows": [
+        [
+          "個別の教育支援計画",
+          "長期の教育ニーズと関係機関の連携"
+        ],
+        [
+          "個別の指導計画",
+          "学校内での具体的な指導目標や方法"
+        ],
+        [
+          "障害児支援利用計画",
+          "福祉サービスの利用を調整"
+        ]
+      ],
+      "caption": "共有する相手と支援の範囲を確認",
+      "after_segment": "reason"
     }
   ]
 }

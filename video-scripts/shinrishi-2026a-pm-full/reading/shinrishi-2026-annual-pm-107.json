@@ -128,7 +128,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "第4種少年院は、刑の執行を受ける者を収容する区分です。保護処分による他の種別と区別する。",
+      "say": "4番の第4種少年院は、刑事裁判で科された刑を執行するために収容する区分です。少年院には、家庭裁判所の保護処分などで入る区分もあるため、どの手続きで収容するかを見分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。主に心身に著しい障害のない保護処分少年を収容する区分。刑の執行のための収容を指す区分ではありません。",
+      "say": "1番。第1種は、主に心身に著しい障害がない少年を保護処分で収容する区分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。犯罪的傾向が進んだ保護処分少年を対象とする区分。刑事裁判の刑を執行する第4種とは異なります。",
+      "say": "2番。第2種は、犯罪的傾向が進んだ少年を保護処分で収容する区分です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。心身に著しい障害のある保護処分少年を対象とする区分。設問の刑の執行という収容根拠とは異なります。",
+      "say": "3番。第3種は、心身に著しい障害がある少年を保護処分で収容する区分です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。特定少年の保護観察における遵守事項違反等による収容を扱う区分。刑事裁判で科された刑の執行とは異なります。",
+      "say": "5番。第5種は、特定少年が保護観察で守るべき事項に違反するなどして収容される場合の区分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "刑の執行を受ける少年を収容する区分。",
+      "say": "刑の執行による収容が、第4種を特定する手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "第１種少年院",
       "error_span": "第１種少年院",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "第２種少年院",
       "error_span": "第２種少年院",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-2"
       ]
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "第３種少年院",
       "error_span": "第３種少年院",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -219,10 +219,32 @@
       "verdict": "incorrect",
       "judgement_span": "第５種少年院",
       "error_span": "第５種少年院",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "少年院の収容理由の区別",
+      "rows": [
+        [
+          "第1〜3種",
+          "主に保護処分による収容、対象者の条件で区分"
+        ],
+        [
+          "第4種",
+          "刑の執行による収容"
+        ],
+        [
+          "第5種",
+          "特定少年の保護観察の遵守事項違反など"
+        ]
+      ],
+      "caption": "収容の根拠を確認",
+      "after_segment": "reason"
     }
   ]
 }

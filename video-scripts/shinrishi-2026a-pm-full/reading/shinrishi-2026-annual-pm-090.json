@@ -134,7 +134,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "アールティーアイは、根拠のある指導に対する反応を評価し、その結果に応じて支援の強さや内容を調整するモデルです。",
+      "say": "2番のアールティーアイは、根拠のある指導を行ってから、子どもの反応や学びの進み方を調べる方法です。その結果に応じて、指導の回数や内容を変え、必要な子どもには支援を手厚くします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。情報処理を多数の単位の並列分散的な活動で表すモデル。子どもの指導への反応に基づく教育支援モデルではありません。",
+      "say": "1番。ピーディーピーモデルは、多数の単位が並行して働くことで情報が処理されると考えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エヌイーダブリューシーオーエムビーのモデルで、人物エー・ビーと対象エックスへの態度や相互の関係を扱う。指導への反応に応じて支援を調整するアールティーアイとは異なります。",
+      "say": "3番。エービーエックスモデルは、2人の関係と、2人がある対象に持つ態度の関係を扱います。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正直さ・謙虚さなど六因子でパーソナリティを捉えるモデル。教育的支援の段階的調整とは異なります。",
+      "say": "4番。ヘキサコモデルは、正直さや謙虚さなど、6つの観点で性格を捉えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。行動抑制系と行動賦活系から動機づけ等を説明する。指導反応を測定する教育支援の枠組みではありません。",
+      "say": "5番。ビーアイエスとビーエーエスのモデルは、行動を抑える仕組みと行動へ向かわせる仕組みを扱います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "根拠のある指導への反応を継続測定し、必要に応じて支援の強度を段階的に高める。",
+      "say": "最初から支援の強さを固定せず、指導への反応を見て調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "PDP モデル",
       "error_span": "PDP モデル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "A-B-X モデル",
       "error_span": "A-B-X モデル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "HEXACO モデル",
       "error_span": "HEXACO モデル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "BIS-BAS モデル",
       "error_span": "BIS-BAS モデル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
@@ -276,6 +276,28 @@
     {
       "claim": "予防と介入の支援モデルの判定根拠",
       "source": "https://doi.org/10.1037/h0063098"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "指導への反応を使うRTIモデル",
+      "rows": [
+        [
+          "指導",
+          "科学的な根拠がある方法を使う"
+        ],
+        [
+          "評価",
+          "子どもの反応や進み方を見る"
+        ],
+        [
+          "調整",
+          "頻度や内容を変える"
+        ]
+      ],
+      "caption": "評価を支援の調整につなげる",
+      "after_segment": "reason"
     }
   ]
 }

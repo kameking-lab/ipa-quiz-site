@@ -131,7 +131,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "実行期は、問題を変えるための具体的な行動を開始した段階です。開始に備える準備期と区別する。",
+      "say": "2番の実行期は、問題の解決に向けて具体的に行動を変え始めた段階です。例えば生活を変えようと考えるだけでなく、計画した活動を実際に始めている状態です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。行動変容を一定期間続け、再発を防ぎ定着させる段階。取り組みを始めた直後は実行期に当たります。",
+      "say": "1番。維持期は、始めた行動を続け、前の状態に戻らないようにする段階です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。近い将来の変化を意図し具体的な準備をする段階。実際の行動変容を開始した段階とは区別する。",
+      "say": "3番。準備期は、近く行動を変えるつもりで、そのための具体的な用意をする段階です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。問題を認識し変化を考えるが、まだ実行に移していない段階。設問は既に行動を変え始めている。",
+      "say": "4番。関心期は、問題に気付き、変えようかと考える段階です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。変化の必要性を認識していない、または変化を意図しない段階。設問の具体的な取組開始とは異なります。",
+      "say": "5番。前関心期は、本人が変化を考えていない段階です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "問題克服のために行動や環境を実際に変え始めた段階。",
+      "say": "準備をしているか、実際に行動を始めたかが境目です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "維持期",
       "error_span": "維持期",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-1"
       ]
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "準備期",
       "error_span": "準備期",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-3"
       ]
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "関心期（熟考期）",
       "error_span": "関心期（熟考期）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -222,10 +222,36 @@
       "verdict": "incorrect",
       "judgement_span": "前関心期（前熟考期）",
       "error_span": "前関心期（前熟考期）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-5"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "行動が変わる過程",
+      "rows": [
+        [
+          "前関心期・関心期",
+          "変化を考えていない段階から考える段階へ"
+        ],
+        [
+          "準備期",
+          "具体的に準備"
+        ],
+        [
+          "実行期",
+          "行動を始める"
+        ],
+        [
+          "維持期",
+          "行動を続ける"
+        ]
+      ],
+      "caption": "設問の手掛かりは取組を始めたこと",
+      "after_segment": "reason"
     }
   ]
 }
