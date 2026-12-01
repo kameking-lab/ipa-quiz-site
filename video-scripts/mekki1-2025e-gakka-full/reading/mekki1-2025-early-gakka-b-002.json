@@ -1,0 +1,268 @@
+{
+  "question_id": "mekki1-2025-early-gakka-b-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる語句の組合せとして、適切なものはどれか。",
+    "conditions": [
+      "ある金属イオンの溶液に、その金属よりもイオン化傾向の（①）金属を入れると、イオン化傾向の（②）金属イオンが金属となって析出する。析出する反応は（③）反応という。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "①大きい／②小さい／③置換"
+      },
+      {
+        "label_official": "ロ",
+        "text": "①小さい／②大きい／③キレート"
+      },
+      {
+        "label_official": "ハ",
+        "text": "①小さい／②大きい／③還元"
+      },
+      {
+        "label_official": "ニ",
+        "text": "①大きい／②小さい／③中和"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "金属イオンの析出。空欄に入る組合せで、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。金属イオンの析出。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句の組合せとして、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ある金属イオンの溶液に、その金属よりもイオン化傾向の空欄1金属を入れると、イオン化傾向の空欄2金属イオンが金属となって析出する。析出する反応は空欄3反応という。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、空欄一は大きい、空欄二は小さい、空欄三は置換。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、空欄一は小さい、空欄二は大きい、空欄三はキレート。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、空欄一は小さい、空欄二は大きい、空欄三は還元。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、空欄一は大きい、空欄二は小さい、空欄三は中和。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金属イオンの析出。空欄に入る組合せで、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。空欄一は大きい、空欄二は小さい、空欄三は置換です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イオン化傾向の大きい金属が溶け、小さい金属が析出する置換反応の説明に一致する。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "記号ロ。イオン化傾向の対応が逆で、析出をキレート反応とする点も異なる。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "記号ハ。金属イオンが電子を受け取る反応は還元だが、ここでは1番、と2番、の大小が逆。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "記号ニ。1番、と2番、は適切だが、金属の置換析出は酸と塩基の中和ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "金属イオンの析出では、空欄一は大きい、空欄二は小さい、空欄三は置換という選択肢が答えです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "①大きい／②小さい／③置換",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "①小さい／②大きい／③キレート",
+      "error_span": "①小さい／②大きい／③キレート",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "①小さい／②大きい／③還元",
+      "error_span": "①小さい／②大きい／③還元",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "①大きい／②小さい／③中和",
+      "error_span": "①大きい／②小さい／③中和",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "（①）",
+      "meaning": "空欄の番号",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "（②）",
+      "meaning": "空欄の番号",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "（③）",
+      "meaning": "空欄の番号",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    },
+    {
+      "literal": "①",
+      "meaning": "項目の番号",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "項目の番号",
+      "reading": "2番、"
+    }
+  ]
+}
