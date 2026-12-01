@@ -1,0 +1,279 @@
+{
+  "question_id": "chori-kanagawa-2024-round2-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_mondai.pdf#page=12",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r6_2_kaitou.pdf#page=1",
+    "law_reference_date": "2024-11-03"
+  },
+  "original": {
+    "prompt": "次のうち、\n「大量調理施設衛生管理マニュアル」別添の「器具等の洗浄・殺菌マニュアル」で示されている器具等とその殺菌方法の組合せで、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "調理機械の部品 ――― 80°Cで5分間以上の加熱"
+      },
+      {
+        "label_official": "2",
+        "text": "調理台 ――― 50%アルコール噴霧"
+      },
+      {
+        "label_official": "3",
+        "text": "まな板 ――― 80°Cで5分間以上の加熱"
+      },
+      {
+        "label_official": "4",
+        "text": "ふきん ――― 100°Cで5分間以上の煮沸"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "で示されている器具等とその殺菌方法に照らし、調理器具の殺菌について、誤っている組合せを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。調理器具の殺菌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、大量調理施設衛生管理マニュアル、別添の、器具等の洗浄、殺菌マニュアル、で示されている器具等とその殺菌方法の組合せで、誤っているものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。調理機械の部品、組み合わせは、80度で5分間以上の加熱。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。調理台、組み合わせは、50パーセントアルコール噴霧。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。まな板、組み合わせは、80度で5分間以上の加熱。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ふきん、組み合わせは、100度で5分間以上の煮沸。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "で示されている器具等とその殺菌方法に照らし、調理器具の殺菌について、誤っている組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。調理台、組み合わせは、50パーセントアルコール噴霧。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、調理台、組み合わせは、50パーセントアルコール噴霧、という内容でした。調理台の消毒には70パーセントアルコールの噴霧などが示されており、50パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、調理機械の部品、組み合わせは、80度で5分間以上の加熱、という内容でした。分解して洗浄した機械部品は、80度で5分間以上の加熱などで殺菌します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、まな板、組み合わせは、80度で5分間以上の加熱、という内容でした。洗浄したまな板は80度で5分間以上の加熱などで殺菌します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ふきん、組み合わせは、100度で5分間以上の煮沸、という内容でした。ふきんの煮沸による殺菌では、100度で5分間以上が示されている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "調理台の消毒には70パーセントアルコールの噴霧などが示されており、50パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "調理機械の部品 ――― 80°Cで5分間以上の加熱",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "調理台 ――― 50%アルコール噴霧",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "まな板 ――― 80°Cで5分間以上の加熱",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ふきん ――― 100°Cで5分間以上の煮沸",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問33。調理器具の殺菌。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "調理器具の殺菌",
+      "rows": [
+        [
+          "2番",
+          "調理台の消毒には70％アルコールの噴霧などが示されており、50％ではない"
+        ],
+        [
+          "1番",
+          "分解して洗浄した機械部品は、80 ℃で5分間以上の加熱などで殺菌する"
+        ],
+        [
+          "3番",
+          "洗浄したまな板は80 ℃で5分間以上の加熱などで殺菌する"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "調理器具の殺菌"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    }
+  ]
+}
