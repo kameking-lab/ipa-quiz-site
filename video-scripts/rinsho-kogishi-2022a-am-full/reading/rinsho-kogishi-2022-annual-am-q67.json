@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q67",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=30",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "気管挿管中の患者の胸郭の動きに左右差が見られた。疑われる原因はどれか。\nａ．片肺挿管\nｂ．気胸\nｃ．呼吸回路の接続外れ\nｄ．気管チューブの食道挿管\nｅ．主気管支の痰づまり",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "疑われる原因はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q67.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気管挿管中の患者の胸郭の動きに左右差が見られた。疑われる原因はどれか。aは、片肺挿管。bは、気胸。cは、呼吸回路の接続外れ。dは、気管チューブの食道挿管。eは、主気管支の痰づまり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、片肺挿管。b、気胸。c、呼吸回路の接続外れ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、片肺挿管。b、気胸。e、主気管支の痰づまり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、片肺挿管。d、気管チューブの食道挿管。e、主気管支の痰づまり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、気胸。c、呼吸回路の接続外れ。d、気管チューブの食道挿管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、呼吸回路の接続外れ。d、気管チューブの食道挿管。e、主気管支の痰づまり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疑われる原因はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。a、片肺挿管。b、気胸。e、主気管支の痰づまりです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q67.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、片肺挿管。b、気胸。e、主気管支の痰づまりという内容でした。aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する。ｂ。片側の胸腔に空気が入ると肺の拡張が妨げられる。ｅ。痰で片側の主気管支がふさがると、その側の肺の換気が減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q67.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、片肺挿管。b、気胸。c、呼吸回路の接続外れという内容でした。aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する。ｂ。片側の胸腔に空気が入ると肺の拡張が妨げられる。ｃ。回路が外れれば両肺への送気そのものが途絶える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q67.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、片肺挿管。d、気管チューブの食道挿管。e、主気管支の痰づまりという内容でした。aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する。ｄ。食道に挿管すると、左右どちらの肺にも適切な送気ができない。ｅ。痰で片側の主気管支がふさがると、その側の肺の換気が減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q67.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、b、気胸。c、呼吸回路の接続外れ。d、気管チューブの食道挿管という内容でした。bは、片側の胸腔に空気が入ると肺の拡張が妨げられる。ｃ。回路が外れれば両肺への送気そのものが途絶える。ｄ。食道に挿管すると、左右どちらの肺にも適切な送気ができない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q67.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、c、呼吸回路の接続外れ。d、気管チューブの食道挿管。e、主気管支の痰づまりという内容でした。cは、回路が外れれば両肺への送気そのものが途絶える。ｄ。食道に挿管すると、左右どちらの肺にも適切な送気ができない。ｅ。痰で片側の主気管支がふさがると、その側の肺の換気が減る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q67.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "痰で片側の主気管支がふさがると、その側の肺の換気が減る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q67.10",
+        "q67.11",
+        "q67.12",
+        "q67.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "2番",
+          "aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する"
+        ],
+        [
+          "1番",
+          "aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する"
+        ],
+        [
+          "3番",
+          "aは、チューブ先端が片側の主気管支に入ると、反対側の換気が低下する"
+        ],
+        [
+          "4番",
+          "bは、片側の胸腔に空気が入ると肺の拡張が妨げられる"
+        ]
+      ],
+      "active": {
+        "q67.10": 0,
+        "q67.11": 1,
+        "q67.12": 2,
+        "q67.13": 3
+      }
+    }
+  ]
+}

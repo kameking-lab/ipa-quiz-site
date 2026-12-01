@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=17",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "単一故障状態でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "強化絶縁の短絡"
+      },
+      {
+        "label_official": "2",
+        "text": "絶縁のいずれか一つの短絡"
+      },
+      {
+        "label_official": "3",
+        "text": "電源導線のいずれか1 本の断線"
+      },
+      {
+        "label_official": "4",
+        "text": "沿面距離または空間距離のいずれか一つの短絡"
+      },
+      {
+        "label_official": "5",
+        "text": "保護接地線またはME 機器内部の保護接地接続の開路"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "単一故障状態でないのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単一故障状態でないのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。強化絶縁の短絡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。絶縁のいずれか一つの短絡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電源導線のいずれか1 本の断線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。沿面距離または空間距離のいずれか一つの短絡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。保護接地線またはME 機器内部の保護接地接続の開路。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q40.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単一故障状態でないのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番。強化絶縁の短絡です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、強化絶縁の短絡という内容でした。強化絶縁の全短絡は二重絶縁相当の保護をまとめて失う想定。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、絶縁のいずれか一つの短絡という内容でした。独立した絶縁のうち一つだけが短絡する想定は単一故障に当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、電源導線のいずれか1 本の断線という内容でした。電源導線のうち1本のみの断線は単一故障に当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、沿面距離または空間距離のいずれか一つの短絡という内容でした。沿面距離または空間距離のうち一か所の短絡は単一故障に当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、保護接地線またはME 機器内部の保護接地接続の開路という内容でした。保護接地の経路の一か所が開くことは単一故障に当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q40.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "強化絶縁の全短絡は二重絶縁相当の保護をまとめて失う想定。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "強化絶縁の短絡",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "絶縁のいずれか一つの短絡",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電源導線のいずれか1 本の断線",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "沿面距離または空間距離のいずれか一つの短絡",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "保護接地線またはME 機器内部の保護接地接続の開路",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q40.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q40.10",
+        "q40.11",
+        "q40.12",
+        "q40.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "1番",
+          "強化絶縁の全短絡は二重絶縁相当の保護をまとめて失う想定"
+        ],
+        [
+          "2番",
+          "独立した絶縁のうち1つだけが短絡する想定は単一故障に当たる"
+        ],
+        [
+          "3番",
+          "電源導線のうち1本のみの断線は単一故障に当たる"
+        ],
+        [
+          "4番",
+          "沿面距離または空間距離のうち一か所の短絡は単一故障に当たる"
+        ]
+      ],
+      "active": {
+        "q40.10": 0,
+        "q40.11": 1,
+        "q40.12": 2,
+        "q40.13": 3
+      }
+    }
+  ]
+}

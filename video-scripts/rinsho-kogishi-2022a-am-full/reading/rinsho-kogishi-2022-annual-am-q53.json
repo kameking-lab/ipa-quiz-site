@@ -1,0 +1,337 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q53",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=23",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図の回路全体の増幅度は26 dBである。抵抗値R［kΩ］はどれか。\nただし、Aは理想演算増幅器とし、log₁₀ 2 ＝ 0.3 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "16"
+      },
+      {
+        "label_official": "3",
+        "text": "20"
+      },
+      {
+        "label_official": "4",
+        "text": "30"
+      },
+      {
+        "label_official": "5",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抵抗値R、kΩ、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q53.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の回路全体の増幅度は26デシベルである。抵抗値R［kΩ］はどれか。ただし、Aは理想演算増幅器とし、logの添字10 2 イコール 0.3 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "反転増幅器2段。1段目の入力抵抗と帰還抵抗は1 kΩと10 kΩ、2段目は10 kΩとR。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q53.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q53.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q53.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q53.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q53.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗値R、kΩ、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。20です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q53.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。26デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q53.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、20という内容でした。20 kΩのとき利得は20倍で、20 logの添字10、20、 イコール 26デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q53.14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、5という内容でした。5 kΩなら電圧利得は5倍、約14デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q53.15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、16という内容でした。16 kΩなら電圧利得は16倍、約24デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q53.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、30という内容でした。30 kΩなら電圧利得は約29.5デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q53.17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、100という内容でした。100 kΩなら電圧利得は40デシベル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q53.18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "20 kΩのとき利得は20倍で、20 logの添字10、20、 イコール 26デシベル。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q53.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q53.15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q53.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q53.16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q53.17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g₁₀",
+      "meaning": "添字",
+      "reading": "gの添字10"
+    },
+    {
+      "literal": "2 ＝ 0",
+      "meaning": "計算式",
+      "reading": "2 イコール 0"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2022-am/q53.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "反転増幅器2段。1段目の入力抵抗と帰還抵抗は1 kΩと10 kΩ、2段目は10 kΩとR。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q53.12",
+        "q53.13",
+        "q53.18"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "2段の反転増幅器の利得の大きさは 10/1 × R/10 なので、数値としてR(kΩ)と等しい"
+        ],
+        [
+          "計算 2",
+          "電圧利得26 dBは 20 log10(G) = 26 より G = 101·3 ≒ 20"
+        ]
+      ],
+      "pinned_numbers": [
+        "26 dB"
+      ],
+      "progressive": true
+    }
+  ]
+}

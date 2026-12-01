@@ -1,0 +1,325 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q63",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=28",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図のシステムの伝達関数（Y/X）はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "G₁/(1 ＋ G₁G₂ ＋ G₂G₃)"
+      },
+      {
+        "label_official": "2",
+        "text": "G₁/(1 ＋ G₁G₂ ＋ G₁G₃)"
+      },
+      {
+        "label_official": "3",
+        "text": "G₁G₂/(1 ＋ G₁G₂ ＋ G₂G₃)"
+      },
+      {
+        "label_official": "4",
+        "text": "G₁G₂/(1 ＋ G₁G₂ ＋ G₁G₃)"
+      },
+      {
+        "label_official": "5",
+        "text": "G₁G₃/(1 ＋ G₁G₂ ＋ G₁G₃)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "図のシステムの伝達関数、X分のY、はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q63.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のシステムの伝達関数、X分のY、はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "Xから二つの加算点とGの添字1を通ってYを出力する。YはGの添字2を通ってGの添字1手前の加算点へ、Gの添字3を通ってX側の加算点へ負帰還される。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Gの添字1スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字2Gの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q63.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Gの添字1スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q63.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Gの添字1Gの添字2スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字2Gの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q63.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Gの添字1Gの添字2スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q63.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。Gの添字1Gの添字3スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q63.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図のシステムの伝達関数、X分のY、はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q63.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。Gの添字1スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q63.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Gの添字1スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3という内容でした。入力から出力までの前向き利得 Gの添字1 と、二つの負帰還の項を正しく含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q63.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、Gの添字1スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字2Gの添字3という内容でした。外側の帰還も前向き経路 Gの添字1 を通るため、分母の最後は Gの添字1Gの添字3。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q63.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Gの添字1Gの添字2スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字2Gの添字3という内容でした。Gの添字2は帰還経路にあり、分子の前向き利得に掛けない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q63.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、Gの添字1Gの添字2スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3という内容でした。分母は合うが、分子は Gの添字1 のみ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q63.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、Gの添字1Gの添字3スラッシュ、1 たす Gの添字1Gの添字2 たす Gの添字1Gの添字3という内容でした。Gの添字3は外側の帰還経路にあり、前向き利得の分子には含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q63.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入力から出力までの前向き利得 Gの添字1 と、二つの負帰還の項を正しく含む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "G₁/(1 ＋ G₁G₂ ＋ G₂G₃)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q63.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "G₁/(1 ＋ G₁G₂ ＋ G₁G₃)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q63.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "G₁G₂/(1 ＋ G₁G₂ ＋ G₂G₃)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q63.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "G₁G₂/(1 ＋ G₁G₂ ＋ G₁G₃)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q63.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "G₁G₃/(1 ＋ G₁G₂ ＋ G₁G₃)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q63.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2022-am/q63.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "Xから二つの加算点とG₁を通ってYを出力する。YはG₂を通ってG₁手前の加算点へ、G₃を通ってX側の加算点へ負帰還される。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q63.12",
+        "q63.13",
+        "q63.14",
+        "q63.15"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "2番",
+          "入力から出力までの前向き利得 Gの添字1 と、2つの負帰還の項を正しく含む"
+        ],
+        [
+          "1番",
+          "外側の帰還も前向き経路 Gの添字1 を通るため、分母の最後は Gの添字1Gの添字3"
+        ],
+        [
+          "3番",
+          "Gの添字2は帰還経路にあり、分子の前向き利得に掛けない"
+        ],
+        [
+          "4番",
+          "分母は合うが、分子は Gの添字1 のみ"
+        ]
+      ],
+      "active": {
+        "q63.12": 0,
+        "q63.13": 1,
+        "q63.14": 2,
+        "q63.15": 3
+      }
+    }
+  ]
+}

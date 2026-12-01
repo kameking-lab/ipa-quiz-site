@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=5",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "月経周期の調節に関わるホルモンを分泌する器官はどれか。\nａ．卵　巣\nｂ．下垂体前葉\nｃ．下垂体後葉\nｄ．子　宮\nｅ．視床下部",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "月経周期の調節に関わるホルモンを分泌する器官はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "月経周期の調節に関わるホルモンを分泌する器官はどれか。aは、卵 巣。bは、下垂体前葉。cは、下垂体後葉。dは、子 宮。eは、視床下部。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、卵 巣。b、下垂体前葉。c、下垂体後葉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、卵 巣。b、下垂体前葉。e、視床下部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、卵 巣。d、子 宮。e、視床下部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、下垂体前葉。c、下垂体後葉。d、子 宮。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、下垂体後葉。d、子 宮。e、視床下部。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "月経周期の調節に関わるホルモンを分泌する器官はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。a、卵 巣。b、下垂体前葉。e、視床下部です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、卵 巣。b、下垂体前葉。e、視床下部という内容でした。視床下部・下垂体前葉・卵巣で調節する組合せが合う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、卵 巣。b、下垂体前葉。c、下垂体後葉という内容でした。下垂体後葉はこの月経周期の調節軸に含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、卵 巣。d、子 宮。e、視床下部という内容でした。子宮はこの調節軸においてホルモンの作用を受ける側になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、b、下垂体前葉。c、下垂体後葉。d、子 宮という内容でした。下垂体後葉と子宮は、本問で問う調節軸の分泌器官ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、c、下垂体後葉。d、子 宮。e、視床下部という内容でした。視床下部は関与するが、下垂体後葉と子宮は該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "視床下部・下垂体前葉・卵巣で調節する組合せが合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.11",
+        "q10.12",
+        "q10.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "2番",
+          "視床下部・下垂体前葉・卵巣で調節する組合せが合う"
+        ],
+        [
+          "1番",
+          "下垂体後葉はこの月経周期の調節軸に含まれない"
+        ],
+        [
+          "3番",
+          "子宮はこの調節軸においてホルモンの作用を受ける側になる"
+        ],
+        [
+          "4番",
+          "下垂体後葉と子宮は、本問で問う調節軸の分泌器官ではありません"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.11": 1,
+        "q10.12": 2,
+        "q10.13": 3
+      }
+    }
+  ]
+}

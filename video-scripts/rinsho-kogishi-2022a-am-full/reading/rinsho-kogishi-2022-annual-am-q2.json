@@ -1,0 +1,325 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=2",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図は、厚生労働省令和元年人口動態月報年計による「主な死因別にみた死亡率（人口10 万対）の年次推移」である。矢印のグラフはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "悪性新生物"
+      },
+      {
+        "label_official": "2",
+        "text": "脳血管疾患"
+      },
+      {
+        "label_official": "3",
+        "text": "心疾患"
+      },
+      {
+        "label_official": "4",
+        "text": "老　衰"
+      },
+      {
+        "label_official": "5",
+        "text": "肺　炎"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "矢印のグラフはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、厚生労働省令和元年人口動態月報年計による、主な死因別にみた死亡率、人口10 万対、の年次推移、である。矢印のグラフはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "厚生労働省の令和元年人口動態月報年計に基づく主な死因別死亡率のグラフ。設問の対象となる破線を矢印で示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。悪性新生物。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。脳血管疾患。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心疾患。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。老 衰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。肺 炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "矢印のグラフはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。心疾患です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、心疾患という内容でした。矢印の破線は心疾患の推移に対応する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、悪性新生物という内容でした。最上部まで上がり続ける実線が悪性新生物です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、脳血管疾患という内容でした。昭和期の高い値から長期的に下がる線が脳血管疾患です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、老 衰という内容でした。老衰は令和元年に向けて低い水準から上昇する別の線です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、肺 炎という内容でした。肺炎は厚生労働省の原図で心疾患より低い位置にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "矢印の破線は心疾患の推移に対応する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "悪性新生物",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "脳血管疾患",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "心疾患",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "老　衰",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "肺　炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2022-am/q02.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "gist_note": "厚生労働省の令和元年人口動態月報年計に基づく主な死因別死亡率のグラフ。設問の対象となる破線を矢印で示す。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.12",
+        "q2.13",
+        "q2.14",
+        "q2.15"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "3番",
+          "矢印の破線は心疾患の推移に対応する"
+        ],
+        [
+          "1番",
+          "最上部まで上がり続ける実線が悪性新生物です"
+        ],
+        [
+          "2番",
+          "昭和期の高い値から長期的に下がる線が脳血管疾患です"
+        ],
+        [
+          "4番",
+          "老衰は令和元年に向けて低い水準から上昇する別の線です"
+        ]
+      ],
+      "active": {
+        "q2.12": 0,
+        "q2.13": 1,
+        "q2.14": 2,
+        "q2.15": 3
+      }
+    }
+  ]
+}

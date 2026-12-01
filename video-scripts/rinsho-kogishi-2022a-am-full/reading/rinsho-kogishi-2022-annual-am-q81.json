@@ -1,0 +1,301 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q81",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=34",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "内直径10 mmの円管の中を動粘度4 × 10⁻⁶ m²/sの流体が速度1 m/sで流れているときのレイノルズ数はどれか。\nただし、動粘度は、粘度/密度である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "40"
+      },
+      {
+        "label_official": "2",
+        "text": "250"
+      },
+      {
+        "label_official": "3",
+        "text": "400"
+      },
+      {
+        "label_official": "4",
+        "text": "2500"
+      },
+      {
+        "label_official": "5",
+        "text": "4000"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "臨床工学の基礎について、当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q81.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問81。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "内直径10ミリメートルの円管の中を動粘度4 かける 10⁻⁶ mの二乗スラッシュsの流体が速度1メートル毎sで流れているときのレイノルズ数はどれか。ただし、動粘度は、粘度スラッシュ密度である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。40。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q81.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。250。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q81.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。400。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q81.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2500。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q81.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4000。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q81.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臨床工学の基礎について、当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。2500です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q81.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。10ミリメートル、1メートル。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2500という内容でした。式 Re イコール UDスラッシュν に代入した無次元の値。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q81.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、40という内容でした。内径と動粘度をSI単位で代入すると40にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q81.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、250という内容でした。250では内径のメートル換算か動粘度の桁が一つずれている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q81.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、400という内容でした。400は設問の直径・速度・動粘度から得られない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q81.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、4000という内容でした。4000は設問条件の計算値ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q81.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "式 Re イコール UDスラッシュν に代入した無次元の値。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "40",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q81.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "250",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q81.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "400",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q81.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2500",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q81.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4000",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q81.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4 × 10",
+      "meaning": "計算式",
+      "reading": "4 かける 10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q81.10",
+        "q81.11",
+        "q81.16"
+      ],
+      "kind": "calc",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "レイノルズ数は代表速度×代表長さ÷動粘度"
+        ],
+        [
+          "計算 2",
+          "円管の内径10 mmを0.010 mに直し、1 × 0.010 ÷ (4 × 10−6) = 2,500"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 mm",
+        "1 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=5",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "創傷治癒を遅らせる因子はどれか。\nａ．糖尿病\nｂ．低タンパク血症\nｃ．妊　娠\nｄ．高血圧\nｅ．副腎皮質ステロイド薬の投与",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "創傷治癒を遅らせる因子はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。創傷治癒を遅らせる因子。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "創傷治癒を遅らせる因子はどれか。aは、糖尿病。bは、低タンパク血症。cは、妊 娠。dは、高血圧。eは、副腎皮質ステロイド薬の投与。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、糖尿病。b、低タンパク血症。c、妊 娠。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、糖尿病。b、低タンパク血症。e、副腎皮質ステロイド薬の投与。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、糖尿病。d、高血圧。e、副腎皮質ステロイド薬の投与。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、低タンパク血症。c、妊 娠。d、高血圧。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、妊 娠。d、高血圧。e、副腎皮質ステロイド薬の投与。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "創傷治癒を遅らせる因子はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。a、糖尿病。b、低タンパク血症。e、副腎皮質ステロイド薬の投与。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、糖尿病。b、低タンパク血症。e、副腎皮質ステロイド薬の投与という内容でした。糖尿病、低タンパク血症、ステロイド投与はいずれも治癒遅延要因になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、糖尿病。b、低タンパク血症。c、妊 娠という内容でした。糖尿病と低タンパク血症は該当するが、妊娠自体はこの組合せの要因ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、糖尿病。d、高血圧。e、副腎皮質ステロイド薬の投与という内容でした。高血圧そのものより、低タンパク血症による修復への影響が該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、b、低タンパク血症。c、妊 娠。d、高血圧という内容でした。低タンパク血症は該当するが、妊娠と高血圧を加えた組合せは合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、c、妊 娠。d、高血圧。e、副腎皮質ステロイド薬の投与という内容でした。ステロイド投与は該当するが、妊娠と高血圧を加えた組合せは合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q11.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "糖尿病、低タンパク血症、ステロイド投与はいずれも治癒遅延要因になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.11",
+        "q11.12",
+        "q11.13"
+      ],
+      "kind": "compare",
+      "title": "創傷治癒を遅らせる因子",
+      "rows": [
+        [
+          "2番",
+          "糖尿病、低タンパク血症、ステロイド投与はいずれも治癒遅延要因になる"
+        ],
+        [
+          "1番",
+          "糖尿病と低タンパク血症は該当するが、妊娠自体はこの組合せの要因ではありません"
+        ],
+        [
+          "3番",
+          "高血圧そのものより、低タンパク血症による修復への影響が該当する"
+        ],
+        [
+          "4番",
+          "低タンパク血症は該当するが、妊娠と高血圧を加えた組合せは合わない"
+        ]
+      ],
+      "active": {
+        "q11.10": 0,
+        "q11.11": 1,
+        "q11.12": 2,
+        "q11.13": 3
+      }
+    }
+  ]
+}

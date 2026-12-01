@@ -1,0 +1,325 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=20",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "図のような1回巻きのコイルの中心に向けて磁石を急速に動かした後、磁石を停止させた。\nこのとき、コイルに流れる電流について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "磁石の動きに関わらず、電流は流れない。"
+      },
+      {
+        "label_official": "2",
+        "text": "磁石が動いている間、電流はA →B →C の方向に流れる。"
+      },
+      {
+        "label_official": "3",
+        "text": "磁石が動いている間、電流はC →B →A の方向に流れる。"
+      },
+      {
+        "label_official": "4",
+        "text": "磁石が停止すると、電流はA →B →C の方向に流れる。"
+      },
+      {
+        "label_official": "5",
+        "text": "磁石が停止すると、電流はC →B →A の方向に流れる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "このとき、コイルに流れる電流について正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q47.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。臨床工学の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような1回巻きのコイルの中心に向けて磁石を急速に動かした後、磁石を停止させた。このとき、コイルに流れる電流について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "1回巻きコイルの上にB、下側にAとC。棒磁石はN極をコイルに向けて右から近づく。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。磁石の動きに関わらず、電流は流れない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。磁石が動いている間、電流はA から次にB から次にC の方向に流れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。磁石が動いている間、電流はC から次にB から次にA の方向に流れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。磁石が停止すると、電流はA から次にB から次にC の方向に流れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。磁石が停止すると、電流はC から次にB から次にA の方向に流れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q47.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、コイルに流れる電流について正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q47.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。磁石が動いている間、電流はC から次にB から次にA の方向に流れる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、磁石が動いている間、電流はC から次にB から次にA の方向に流れるという内容でした。磁石側から見て接近するN極を反発する向きが、図の C から次に B から次に A。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q47.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、磁石の動きに関わらず、電流は流れないという内容でした。磁石が近づく間は磁束が変化するので、誘導電流が流れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q47.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、磁石が動いている間、電流はA から次にB から次にC の方向に流れるという内容でした。A から次に B から次に C では、接近するN極による磁束変化を妨げる向きと逆になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q47.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、磁石が停止すると、電流はA から次にB から次にC の方向に流れるという内容でした。磁石が停止した後は磁束変化がなく、誘導起電力は継続しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q47.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、磁石が停止すると、電流はC から次にB から次にA の方向に流れるという内容でした。C から次に B から次に A は接近中の向き。停止後は持続しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q47.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "磁石側から見て接近するN極を反発する向きが、図の C から次に B から次に A。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "磁石の動きに関わらず、電流は流れない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q47.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "磁石が動いている間、電流はA →B →C の方向に流れる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "磁石が動いている間、電流はC →B →A の方向に流れる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q47.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "磁石が停止すると、電流はA →B →C の方向に流れる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q47.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "磁石が停止すると、電流はC →B →A の方向に流れる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q47.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/rinsho-kogishi/2022-am/q47.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "1回巻きコイルの上にB、下側にAとC。棒磁石はN極をコイルに向けて右から近づく。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q47.12",
+        "q47.13",
+        "q47.14",
+        "q47.15"
+      ],
+      "kind": "compare",
+      "title": "臨床工学の基礎",
+      "rows": [
+        [
+          "3番",
+          "磁石側から見て接近するN極を反発する向きが、図の C から次に B から次に A"
+        ],
+        [
+          "1番",
+          "磁石が近づく間は磁束が変化するので、誘導電流が流れる"
+        ],
+        [
+          "2番",
+          "A から次に B から次に C では、接近するN極による磁束変化を妨げる向きと逆になる"
+        ],
+        [
+          "4番",
+          "磁石が停止した後は磁束変化がなく、誘導起電力は継続しない"
+        ]
+      ],
+      "active": {
+        "q47.12": 0,
+        "q47.13": 1,
+        "q47.14": 2,
+        "q47.15": 3
+      }
+    }
+  ]
+}

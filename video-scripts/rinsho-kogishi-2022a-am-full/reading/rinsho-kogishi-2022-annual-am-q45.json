@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2022-annual-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/36am.pdf#page=19",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/36ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "臨床工学技士の業務として認められていないのはどれか。\nａ．人工呼吸業務における気管挿管\nｂ．人工呼吸装置使用時の吸引による喀痰の除去\nｃ．動脈留置カテーテルからの採血\nｄ．血管への直接穿刺による輸血\nｅ．ECMO 用カニューレの挿入",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "臨床工学技士の業務として認められていないのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。臨床工学技士の業務。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "臨床工学技士の業務として認められていないのはどれか。aは、人工呼吸業務における気管挿管。bは、人工呼吸装置使用時の吸引による喀痰の除去。cは、動脈留置カテーテルからの採血。dは、血管への直接穿刺による輸血。eは、ECMO 用カニューレの挿入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、人工呼吸業務における気管挿管。b、人工呼吸装置使用時の吸引による喀痰の除去。c、動脈留置カテーテルからの採血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、人工呼吸業務における気管挿管。b、人工呼吸装置使用時の吸引による喀痰の除去。e、ECMO 用カニューレの挿入。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、人工呼吸業務における気管挿管。d、血管への直接穿刺による輸血。e、ECMO 用カニューレの挿入。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、人工呼吸装置使用時の吸引による喀痰の除去。c、動脈留置カテーテルからの採血。d、血管への直接穿刺による輸血。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、動脈留置カテーテルからの採血。d、血管への直接穿刺による輸血。e、ECMO 用カニューレの挿入。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臨床工学技士の業務として認められていないのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。a、人工呼吸業務における気管挿管。d、血管への直接穿刺による輸血。e、ECMO 用カニューレの挿入。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、a、人工呼吸業務における気管挿管。d、血管への直接穿刺による輸血。e、ECMO 用カニューレの挿入という内容でした。aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない。ｄ。血液浄化に関する穿刺の範囲と、輸血のために血管を直接穿刺する行為は別。ｅ。ECMO回路の操作・管理と、カニューレを体内に挿入する行為は別。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、人工呼吸業務における気管挿管。b、人工呼吸装置使用時の吸引による喀痰の除去。c、動脈留置カテーテルからの採血という内容でした。aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない。ｂ。人工呼吸装置を使用する患者の喀痰吸引は、医師の指示など所定の条件の下で行える。ｃ。人工呼吸器の操作に必要な動脈留置カテーテルからの採血は、指示など所定の条件の下で行える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、人工呼吸業務における気管挿管。b、人工呼吸装置使用時の吸引による喀痰の除去。e、ECMO 用カニューレの挿入という内容でした。aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない。ｂ。人工呼吸装置を使用する患者の喀痰吸引は、医師の指示など所定の条件の下で行える。ｅ。ECMO回路の操作・管理と、カニューレを体内に挿入する行為は別。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、b、人工呼吸装置使用時の吸引による喀痰の除去。c、動脈留置カテーテルからの採血。d、血管への直接穿刺による輸血という内容でした。bは、人工呼吸装置を使用する患者の喀痰吸引は、医師の指示など所定の条件の下で行える。ｃ。人工呼吸器の操作に必要な動脈留置カテーテルからの採血は、指示など所定の条件の下で行える。ｄ。血液浄化に関する穿刺の範囲と、輸血のために血管を直接穿刺する行為は別。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、c、動脈留置カテーテルからの採血。d、血管への直接穿刺による輸血。e、ECMO 用カニューレの挿入という内容でした。cは、人工呼吸器の操作に必要な動脈留置カテーテルからの採血は、指示など所定の条件の下で行える。ｄ。血液浄化に関する穿刺の範囲と、輸血のために血管を直接穿刺する行為は別。ｅ。ECMO回路の操作・管理と、カニューレを体内に挿入する行為は別。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q45.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ECMO回路の操作・管理と、カニューレを体内に挿入する行為は別。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.10",
+        "q45.11",
+        "q45.12",
+        "q45.13"
+      ],
+      "kind": "compare",
+      "title": "臨床工学技士の業務",
+      "rows": [
+        [
+          "3番",
+          "aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない"
+        ],
+        [
+          "1番",
+          "aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない"
+        ],
+        [
+          "2番",
+          "aは、気管挿管は、人工呼吸器を接続・操作する業務に含まれない"
+        ],
+        [
+          "4番",
+          "bは、人工呼吸装置を使用する患者の喀痰吸引は、医師の指示など所定の条件の下で行える"
+        ]
+      ],
+      "active": {
+        "q45.10": 0,
+        "q45.11": 1,
+        "q45.12": 2,
+        "q45.13": 3
+      }
+    }
+  ]
+}
