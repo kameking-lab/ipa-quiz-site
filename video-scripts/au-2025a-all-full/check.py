@@ -151,6 +151,18 @@ def main():
                     for key, value in doc.items() if key not in {'explanations', 'visuals', 'original_pages', 'imageUrls'}}
 
         prior = json.loads(show(REVISION_BASELINE, path.relative_to(REPO).as_posix()))
+
+        title_fixes = {
+            'au-2025a-am1-q28': ('生産システムの三つの層', '生産システムの3つの層'),
+            'au-2025a-am2-q8': ('三つのラインの役割', '3つのラインの役割'),
+        }
+        if qid in title_fixes:
+            before_title, after_title = title_fixes[qid]
+            for segment in prior["segments"]:
+                if segment["role"] == "title":
+                    segment["say"] = segment["say"].replace(before_title, after_title)
+            if isinstance(prior.get("title"), str):
+                prior["title"] = prior["title"].replace(before_title, after_title)
         if qid in released:
             prior['source_revision'] = d['source_revision']
             prior['original']['answer_official_label'] = q['answer']
