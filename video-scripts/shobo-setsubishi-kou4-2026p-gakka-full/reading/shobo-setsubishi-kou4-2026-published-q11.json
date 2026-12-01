@@ -1,0 +1,193 @@
+{
+  "question_id": "shobo-setsubishi-kou4-2026-published-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=5",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_kou.pdf#page=25",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "文中の【　】に当てはまる数値として、消防法令上、正しいものは次のうちどれか。\n「消防法施行令別表第一に掲げる防火対象物の道路の用に供される部分で、床面積が屋上以外の部分にあっては【　】m²以上のものには、自動火災報知設備を設置しなければならない。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100"
+      },
+      {
+        "label_official": "2",
+        "text": "200"
+      },
+      {
+        "label_official": "3",
+        "text": "300"
+      },
+      {
+        "label_official": "4",
+        "text": "400"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消防法令に基づく消防設備の基準について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問11。消防設備の基準。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、消防法令上、正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防法施行令別表第一に掲げる防火対象物の道路の用に供される部分で、床面積が屋上以外の部分にあっては空欄平方メートル以上のものには、自動火災報知設備を設置しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。200。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。300。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。400。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法令に基づく消防設備の基準について、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。400です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "屋上以外の道路の用に供する部分は、本問では床面積400平方メートル以上が基準です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "消防設備の基準では、400が判断の要点です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": "100",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "300",
+      "error_span": "300",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "400",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "【 】",
+      "meaning": "識別記号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "m²",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    }
+  ]
+}
