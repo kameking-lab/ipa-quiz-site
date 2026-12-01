@@ -1,0 +1,304 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kadai-taiou-q091",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018474.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000018474.pdf#page=12"
+  },
+  "original": {
+    "prompt": "等式が成り立つようにA、Bに入る演算記号の組合せはどれか。",
+    "conditions": [
+      "7 ［A］ 4 ＝ 4 ［B］ 6 ＋ 4"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：÷、B：－"
+      },
+      {
+        "label_official": "2",
+        "text": "A：－、B：＋"
+      },
+      {
+        "label_official": "3",
+        "text": "A：×、B：×"
+      },
+      {
+        "label_official": "4",
+        "text": "A：－、B：×"
+      },
+      {
+        "label_official": "5",
+        "text": "A：×、B：÷"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "等式が成り立つ空欄エー、ビーの演算記号の組合せはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。等式の演算記号。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "等式が成り立つようにエー、ビーに入る演算記号の組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "7空欄エー4イコール4空欄ビー6足す4。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは割り算、ビーは引き算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは引き算、ビーは足し算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは掛け算、ビーは掛け算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは引き算、ビーは掛け算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは掛け算、ビーは割り算。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "等式が成り立つ空欄エー、ビーの演算記号の組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーは掛け算、ビーは掛け算です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "7かける4は28です。4かける6は24です。左辺は7かける4で28、右辺は4かける6足す4で28となり、等式が成り立ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "掛け算と割り算を先に、足し算と引き算はその後に計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：÷、B：－",
+      "error_span": "A：÷、B：－",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A：－、B：＋",
+      "error_span": "A：－、B：＋",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A：×、B：×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A：－、B：×",
+      "error_span": "A：－、B：×",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A：×、B：÷",
+      "error_span": "A：×、B：÷",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "-",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割り算",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "文脈に応じた除算や区切り",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛け算",
+      "reading": "かける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "演算記号",
+      "reading": "足す"
+    },
+    {
+      "literal": "－",
+      "meaning": "演算記号",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "＝",
+      "meaning": "演算記号",
+      "reading": "イコール"
+    }
+  ]
+}
