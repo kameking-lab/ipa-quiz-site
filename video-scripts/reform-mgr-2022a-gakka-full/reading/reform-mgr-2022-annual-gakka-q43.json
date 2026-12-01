@@ -1,0 +1,254 @@
+{
+  "question_id": "reform-mgr-2022-annual-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/assets/mrm_exam2022.pdf",
+    "answer_url": "https://www.chord.or.jp/assets/mrm_ans2022.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "給水圧力が高い場合は、一般的に水道メーター回りに減圧弁などを設置し、給水圧力を 200 ~ 400 kPa に設定する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ポンプ直送方式は、水道本管から分岐した水道引込み管から増圧給水装置(ポンプ)を経て、直接各住戸に給水する方式である。"
+      },
+      {
+        "label_official": "3",
+        "text": "給水塔方式は、住宅団地などで、2棟以上の住棟がある場合、各棟毎に高置水槽などを設置しないで、独立した給水塔を設置して各棟の住戸へ給水する方式である。"
+      },
+      {
+        "label_official": "4",
+        "text": "大便器洗浄弁の最低必要圧力は、70 kPa である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "給水設備に関する次の記述のうち、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。給水設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。給水圧力が高い場合は、一般的に水道メーター回りに減圧弁などを設置し、給水圧力を 200から400キロパスカル に設定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ポンプ直送方式は、水道本管から分岐した水道引込み管から増圧給水装置、ポンプ、を経て、直接各住戸に給水する方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。給水塔方式は、住宅団地などで、2棟以上の住棟がある場合、各棟毎に高置水槽などを設置しないで、独立した給水塔を設置して各棟の住戸へ給水する方式である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大便器洗浄弁の最低必要圧力は、70キロパスカル である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水設備に関する次の記述のうち、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。ポンプ直送方式は、水道本管から分岐した水道引込み管から増圧給水装置、ポンプ、を経て、直接各住戸に給水する方式である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ポンプ直送方式は、水道本管から分岐した水道引込み管から増圧給水装置、ポンプ、を経て、直接各住戸に給水する方式であるという内容でした。ポンプ直送方式は受水槽に一度貯めた水をポンプで各戸に送る。水道本管から直接増圧するという説明は直結増圧方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、給水圧力が高い場合は、一般的に水道メーター回りに減圧弁などを設置し、給水圧力を 200から400キロパスカル に設定するという内容でした。供給圧力が器具に適合しないときは減圧弁等を用い、必要な流量と水圧が得られる範囲に調整する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、給水塔方式は、住宅団地などで、2棟以上の住棟がある場合、各棟毎に高置水槽などを設置しないで、独立した給水塔を設置して各棟の住戸へ給水する方式であるという内容でした。給水塔方式では団地全体の給水を独立した高所の水槽に集約し、個別住棟に高置水槽を設けず給水できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大便器洗浄弁の最低必要圧力は、70キロパスカル であるという内容でした。大便器の洗浄弁のように瞬間的に流量が必要な器具では最低必要圧力があり、70キロパスカルが設計上の目安となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水道本管から直接増圧するという説明は直結増圧方式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "給水圧力が高い場合は、一般的に水道メーター回りに減圧弁などを設置し、給水圧力を 200 ~ 400 kPa に設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ポンプ直送方式は、水道本管から分岐した水道引込み管から増圧給水装置(ポンプ)を経て、直接各住戸に給水する方式である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "給水塔方式は、住宅団地などで、2棟以上の住棟がある場合、各棟毎に高置水槽などを設置しないで、独立した給水塔を設置して各棟の住戸へ給水する方式である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "大便器洗浄弁の最低必要圧力は、70 kPa である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q43.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.09",
+        "q43.10",
+        "q43.11",
+        "q43.12"
+      ],
+      "kind": "compare",
+      "title": "給水設備",
+      "rows": [
+        [
+          "2番",
+          "ポンプ直送方式は受水槽に一度貯めた水をポンプで各戸に送る"
+        ],
+        [
+          "1番",
+          "供給圧力が器具に適合しないときは減圧弁等を用い、必要な流量と水圧が得られる範囲に調整する"
+        ],
+        [
+          "3番",
+          "給水塔方式では団地全体の給水を独立した高所の水槽に集約し、個別住棟に高置水槽を設けず給水できる"
+        ],
+        [
+          "4番",
+          "大便器の洗浄弁のように瞬間的に流量が必要な器具では最低必要圧力があり、70キロパスカルが設計上の目安となる"
+        ]
+      ],
+      "active": {
+        "q43.09": 0,
+        "q43.10": 1,
+        "q43.11": 2,
+        "q43.12": 3
+      }
+    }
+  ]
+}

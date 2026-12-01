@@ -1,0 +1,254 @@
+{
+  "question_id": "reform-mgr-2022-annual-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/assets/mrm_exam2022.pdf",
+    "answer_url": "https://www.chord.or.jp/assets/mrm_ans2022.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "リフォームの見積りに関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工事価格は、純工事費および一般管理費で構成される。"
+      },
+      {
+        "label_official": "2",
+        "text": "仕上げ数量は、壁芯から寸法追い出しをする場合と、壁の内法寸法から寸法追い出しをする場合がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "所要数量は、市場の規格寸法による無駄や、施工上で生じる損耗を含んだ数量である。"
+      },
+      {
+        "label_official": "4",
+        "text": "仮囲いは、「共通仮設工事」として計上する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "リフォームの見積りに関する次の記述のうち、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。リフォームの見積り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リフォームの見積りに関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。工事価格は、純工事費および一般管理費で構成される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。仕上げ数量は、壁芯から寸法追い出しをする場合と、壁の内法寸法から寸法追い出しをする場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。所要数量は、市場の規格寸法による無駄や、施工上で生じる損耗を含んだ数量である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仮囲いは、共通仮設工事、として計上する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リフォームの見積りに関する次の記述のうち、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番。工事価格は、純工事費および一般管理費で構成されるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工事価格は、純工事費および一般管理費で構成されるという内容でした。純工事費に現場管理費を加えて工事原価を求め、一般管理費等を加えるのが工事価格の構成です。原文は現場管理費を落としている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、仕上げ数量は、壁芯から寸法追い出しをする場合と、壁の内法寸法から寸法追い出しをする場合があるという内容でした。仕上げの数量を算出する際、工事の部位に応じて壁芯または内法を測定の基準とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、所要数量は、市場の規格寸法による無駄や、施工上で生じる損耗を含んだ数量であるという内容でした。所要数量は、材料の切断や施工時の損耗などを見込んだ、調達に必要な数量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、仮囲いは、共通仮設工事、として計上するという内容でした。工事範囲を囲い安全を確保する仮囲いは、複数の作業に関わる共通仮設工事に含める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原文は現場管理費を落としている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "工事価格は、純工事費および一般管理費で構成される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "仕上げ数量は、壁芯から寸法追い出しをする場合と、壁の内法寸法から寸法追い出しをする場合がある",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "所要数量は、市場の規格寸法による無駄や、施工上で生じる損耗を含んだ数量である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "仮囲いは、「共通仮設工事」として計上する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q27.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.09",
+        "q27.10",
+        "q27.11",
+        "q27.12"
+      ],
+      "kind": "compare",
+      "title": "リフォームの見積り",
+      "rows": [
+        [
+          "1番",
+          "純工事費に現場管理費を加えて工事原価を求め、一般管理費等を加えるのが工事価格の構成です"
+        ],
+        [
+          "2番",
+          "仕上げの数量を算出する際、工事の部位に応じて壁芯または内法を測定の基準とする"
+        ],
+        [
+          "3番",
+          "所要数量は、材料の切断や施工時の損耗などを見込んだ、調達に必要な数量です"
+        ],
+        [
+          "4番",
+          "工事範囲を囲い安全を確保する仮囲いは、複数の作業に関わる共通仮設工事に含める"
+        ]
+      ],
+      "active": {
+        "q27.09": 0,
+        "q27.10": 1,
+        "q27.11": 2,
+        "q27.12": 3
+      }
+    }
+  ]
+}

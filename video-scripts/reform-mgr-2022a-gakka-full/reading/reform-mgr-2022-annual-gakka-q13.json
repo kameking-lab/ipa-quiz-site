@@ -1,0 +1,254 @@
+{
+  "question_id": "reform-mgr-2022-annual-gakka-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.chord.or.jp/assets/mrm_exam2022.pdf",
+    "answer_url": "https://www.chord.or.jp/assets/mrm_ans2022.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "共同住宅に関する次の記述のうち、消防法上、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "延べ面積が 700 m2の共同住宅には、消防機関へ通報する火災報知設備を設置しなくてはならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "地階や無窓階のない8階建ての共同住宅には誘導灯を設置しなくてはならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さ 31 m を超える共同住宅では、低層階であっても、内部で用いるカーテンは防炎対象物品としなくてはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "延べ面積が 600 m2の共同住宅には、屋内消火栓設備を設置しなくてはならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "共同住宅に関する次の記述のうち、消防法上、正しいものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。共同住宅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "共同住宅に関する次の記述のうち、消防法上、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。延べ面積が 700メートル2の共同住宅には、消防機関へ通報する火災報知設備を設置しなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地階や無窓階のない8階建ての共同住宅には誘導灯を設置しなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高さ 31メートル を超える共同住宅では、低層階であっても、内部で用いるカーテンは防炎対象物品としなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。延べ面積が 600メートル2の共同住宅には、屋内消火栓設備を設置しなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "共同住宅に関する次の記述のうち、消防法上、正しいものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。高さ 31メートル を超える共同住宅では、低層階であっても、内部で用いるカーテンは防炎対象物品としなくてはならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高さ 31メートル を超える共同住宅では、低層階であっても、内部で用いるカーテンは防炎対象物品としなくてはならないという内容でした。高さ31メートルを超える建築物は高層建築物に該当し、低層階で使用するカーテンも防炎の対象になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、延べ面積が 700メートル2の共同住宅には、消防機関へ通報する火災報知設備を設置しなくてはならないという内容でした。この用途の消防機関への火災通報装置は、原則として延べ面積1000平方メートル以上の区分で問題となる。700平方メートルだけでは設置義務を断定できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、地階や無窓階のない8階建ての共同住宅には誘導灯を設置しなくてはならないという内容でした。共同住宅で誘導灯の要否を判断する際は、階数に加えて地階や無窓階等の条件を確認する。示された条件のみでは義務を断定できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、延べ面積が 600メートル2の共同住宅には、屋内消火栓設備を設置しなくてはならないという内容でした。延べ面積600平方メートルであることのみをもって屋内消火栓設備の設置義務が生じるわけではなく、用途、構造や階ごとの条件も確認する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高さ31メートルを超える建築物は高層建築物に該当し、低層階で使用するカーテンも防炎の対象になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積が 700 m2の共同住宅には、消防機関へ通報する火災報知設備を設置しなくてはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地階や無窓階のない8階建ての共同住宅には誘導灯を設置しなくてはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "高さ 31 m を超える共同住宅では、低層階であっても、内部で用いるカーテンは防炎対象物品としなくてはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積が 600 m2の共同住宅には、屋内消火栓設備を設置しなくてはならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.09",
+        "q13.10",
+        "q13.11",
+        "q13.12"
+      ],
+      "kind": "compare",
+      "title": "共同住宅",
+      "rows": [
+        [
+          "3番",
+          "高さ31メートルを超える建築物は高層建築物に該当し、低層階で使用するカーテンも防炎の対象になる"
+        ],
+        [
+          "1番",
+          "この用途の消防機関への火災通報装置は、原則として延べ面積1000平方メートル以上の区分で問題となる"
+        ],
+        [
+          "2番",
+          "共同住宅で誘導灯の要否を判断する際は、階数に加えて地階や無窓階等の条件を確認する"
+        ],
+        [
+          "4番",
+          "延べ面積600平方メートルであることのみをもって屋内消火栓設備の設置義務が生じるわけではなく、用途、構造や階ごとの条件も確認する"
+        ]
+      ],
+      "active": {
+        "q13.09": 0,
+        "q13.10": 1,
+        "q13.11": 2,
+        "q13.12": 3
+      }
+    }
+  ]
+}
