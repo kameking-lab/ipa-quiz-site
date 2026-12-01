@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アイ軸とキュー軸のロールオフフィルタ出力信号に、位相がパイ割る4ラジアン異なる搬送波を乗算することで、互いに直交する2つの振幅変調波となる、という選択肢です。",
+      "say": "正解は3番。直交する2つの搬送波の位相差は、パイ割る2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直交するアイ割るキュー搬送波の位相差はパイ割る2ラジアンであり、パイ割る4ラジアンでは直交しない。",
+      "say": "アイとキューの搬送波の位相差がパイ割る4だという記述です。直交とは、向きが90度ずれているという意味です。時間で見ると、波の4分の1周期だけずらします。角度に直すとパイ割る2なので、45度に当たるパイ割る4は合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、16値を表す4ビーアイティー割るシンボルをアイ割るキューへ2ビーアイティーずつ割り当てれば各4レベル。",
+      "say": "4ビットを2ビットずつに分けます。2ビットには4通りあり、縦横それぞれに4つの高さを作れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ロールオフフィルタのパルス整形により不要な帯域外成分を抑える。",
+      "say": "ロールオフフィルターで帯域外の放射を減らします。パルスの角を滑らかにして、使う周波数の範囲を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、16キューエーエムの格子配置は振幅3種類、位相12種類をとる。",
+      "say": "合成した波には、3種類の振幅と12種類の位相があります。中心から各点へ矢印を引くと、その長さと向きが得られます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、1シンボルで4ビーアイティー送るためシンボルレートはビットレートの1割る4。",
+      "say": "シンボルレートはビットレートの4分の1です。一つの信号の状態に4ビットを同時に載せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -226,7 +226,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "直交するアイ割るキュー搬送波の位相差はパイ割る2ラジアンであり、パイ割る4ラジアンでは直交しない。",
+      "say": "2つの信号を別々に取り出せるよう、搬送波に4分の1周期のずれを作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "I 軸とQ 軸のロールオフフィルタ出力信号に、位相がπ/4〔rad〕異なる搬送波を乗算することで、互いに直交する2 つの振幅変調波となる。",
-      "error_span": "I 軸とQ 軸のロールオフフィルタ出力信号に、位相がπ/4〔rad〕異なる搬送波を乗算することで、互いに直交する2 つの振幅変調波となる。",
+      "error_span": "π/4",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -383,6 +383,23 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "直交変調の位相差",
+      "rows": [
+        [
+          "直交",
+          "90°、π/2 rad"
+        ],
+        [
+          "選択肢3",
+          "45°、π/4 rad"
+        ]
+      ]
     }
   ]
 }

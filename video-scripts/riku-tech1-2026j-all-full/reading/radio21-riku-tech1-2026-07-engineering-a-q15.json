@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。30エムビーピーエスです。",
+      "say": "正解は3番。情報の正味の速度は毎秒30メガビットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "64キューエーエムの6ビーアイティーかける50本かける符号化率1割る2イコール150情報ビーアイティー、総シンボル長4マイクロ秒かける1点25イコール5マイクロ秒。150割る5マイクロ秒イコール30エムビーピーエス。",
+      "say": "毎秒30メガビットです。細い搬送波が50本あり、64キューエーエムは1本につき6ビットを送ります。合計300ビットです。その半分は、誤り訂正を加える前の情報に当たるので150ビットです。1回にかかる時間は、有効な4マイクロ秒に、その4分の1の1マイクロ秒を加えた5です。150を5マイクロ秒で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、50かける6ビーアイティーを有効4マイクロ秒とガード比1割る4による総5マイクロ秒で割り、符号化率1割る2を掛けると30エムビーピーエス。",
+      "say": "10メガビット毎秒です。50本が毎回運ぶ正味の情報は150ビットで、5マイクロ秒ごとに送れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、1シンボル当たり50かける6かける1割る2イコール150情報ビーアイティー、所要5マイクロ秒なので30エムビーピーエスです。",
+      "say": "20メガビット毎秒です。エラー訂正を差し引いても、50本の6ビット分の半分がまとめて届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ガードインターバルと符号化率の両方を適用した最大値は30エムビーピーエスです。",
+      "say": "40メガビット毎秒です。有効期間4マイクロ秒だけでなく、間に加わる1マイクロ秒も分母に入れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、60エムビーピーエスは誤り訂正符号化率1割る2を反映しない計算に相当する。",
+      "say": "60メガビット毎秒です。符号化した全300ビットならこの値ですが、元の情報はその半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "150割る5マイクロ秒イコール30エムビーピーエス。",
+      "say": "分子では誤り訂正の分を除き、分母ではガード期間も含めます。この2つが正味の情報速度を下げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "10 Mbps",
       "error_span": "10 Mbps",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -320,6 +320,46 @@
       "literal": "×",
       "meaning": "演算・比較または範囲",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "OFDM の正味ビットレート",
+      "rows": [
+        [
+          "1回分の情報",
+          "50 × 6 × 1/2 = 150 bit"
+        ],
+        [
+          "ガードを含む時間",
+          "4 × (1 + 1/4) = 5 μs"
+        ],
+        [
+          "情報の速度",
+          "150 ÷ 5 = 30 Mbit/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "サブキャリア",
+          "50本"
+        ],
+        [
+          "64QAM",
+          "6 bit/シンボル"
+        ],
+        [
+          "有効期間・ガード比",
+          "4 μs、1/4"
+        ],
+        [
+          "符号化率",
+          "1/2"
+        ]
+      ]
     }
   ]
 }

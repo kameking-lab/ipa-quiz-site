@@ -162,7 +162,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エスは、否定したエーと否定したビーの論理積、またはエーとビーの論理積の否定。シーは、否定したエーと否定したビーの論理和を否定した値です。",
+      "say": "正解は2番。2番では、エーとビーが両方0のときにエスが1になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "異なる動作。図の2ではエス側にエヌエーエヌディー出力が入るため、エーイコールビーイコール0の場合のエスが真理値表0と一致しない。",
+      "say": "2番は、エーとビーの論理積の否定をエスの側に使う回路です。両方の入力が0なら、アンドの結果は0です。否定すると1になり、その1がエスに届きます。表では、両方0のときのエスは0です。この一組だけでも回路が違うと分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい動作。上側はエーの反転とビー、下側はエーとビーの反転を組み、エスはエーとビーの排他的論理和、シーはエーとビーの論理積となります。",
+      "say": "片方だけを否定した論理積を2つ作り、合わせます。どちらか片方だけが1のときにエスが1です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい動作。図の反転出力と積回路を追うとエスはエーとビーの排他的論理和、シーはエーとビーの論理積。",
+      "say": "少なくとも片方が1で、両方同時には1でないときにエスが1です。表で求める出力と一致します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい動作。排他的論理和がエス、論理積がシーで真理値表に一致する。",
+      "say": "エスが排他的論理和、シーが論理積です。エスは片方だけが1、シーは両方1で出力が1です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい動作。シーは反転入力をエヌオーアールに入れたド、モルガン形でエーとビーの論理積となり、エスは排他的論理和。",
+      "say": "エスが排他的論理和で、シーは否定した2入力をノアに入れます。両方が1のときだけシーが1になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -228,7 +228,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "論理回路の動作は、エーとビーがともにゼロのときも含め、入力の組合せごとに二つの出力を確かめます。",
+      "say": "違う回路を見つけるには、簡単な入力を実際に入れます。2番は、両方0の場合に表と一致しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "番号1の模式図",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -340,6 +340,31 @@
       "literal": "∧",
       "meaning": "論理積",
       "reading": "論理積"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "入力が両方0の場合",
+      "rows": [
+        [
+          "A と B の論理積",
+          "0"
+        ],
+        [
+          "2番でこれを反転",
+          "1"
+        ],
+        [
+          "2番の S",
+          "1"
+        ],
+        [
+          "表が求める S",
+          "0"
+        ]
+      ]
     }
   ]
 }

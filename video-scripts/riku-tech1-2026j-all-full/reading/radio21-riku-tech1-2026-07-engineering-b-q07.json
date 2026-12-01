@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。開口1からの入力は、開口3と4へ出力され、このときの開口3と4の出力は逆相である、という選択肢です。",
+      "say": "正解は3番。開口1から開口3、4へ分けると、同相になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図の開口1から開口3割る4への分配は同相であり、逆相ではありません。",
+      "say": "開口1から3と4に出る波が逆相だという記述です。開口1は、2つへ分かれる波に同じ向きの電界を与える側です。3と4の波の山は、同じ時刻に来る同相になります。反対向きに振れる逆相を作るのは、開口2へ入れたときです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イー面ティーとエイチ面ティーの組み合わせで四端子となります。",
+      "say": "イー分岐とエイチ分岐の組み合わせです。2種類の分かれ方を一つにしたものがマジックティーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、整合したイー分岐、エイチ分岐端子は相互にアイソレーションがある。",
+      "say": "開口1から開口2には出ません。整合していると、同相側と逆相側は互いに分離されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、開口2から開口1へは出力されない。",
+      "say": "開口2から開口1には出ません。2つの分岐の独立性は逆方向でも同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、図の開口2から開口3割る4への分配は逆相になる。",
+      "say": "開口2から3と4に出る波は逆相です。片側が正に振れるとき、もう一方は負に振れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "図の開口1から開口3割る4への分配は同相であり、逆相ではありません。",
+      "say": "開口1からは同相、開口2からは逆相の2波に分かれます。開口1と2には、お互いの入力は出ません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "開口1 からの入力は、開口3 と4 へ出力され、このときの開口3 と4 の出力は逆相である。",
-      "error_span": "開口1 からの入力は、開口3 と4 へ出力され、このときの開口3 と4 の出力は逆相である。",
+      "error_span": "逆相である",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -320,6 +320,23 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "マジック T に各開口から入れた波",
+      "rows": [
+        [
+          "開口1から入力",
+          "3 と4は同相、2には出ない"
+        ],
+        [
+          "開口2から入力",
+          "3 と4は逆相、1には出ない"
+        ]
+      ]
     }
   ]
 }

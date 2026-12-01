@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アールエービーイコール、かっこ開く、23割る8、かっこ閉じる、アールです。",
+      "say": "正解は5番。端子間の合成抵抗は、23アール割る8です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "左右対称節点を等電位エックス、中央節点をワイとし上端1、下端0として節点方程式を解くとエックスイコール4割る7、ワイイコール5割る7、上端電流8割る、7アール、より内部網は7アール割る8。両端の直列アールを2個足して23アール割る8。",
+      "say": "8分の23アールです。全て同じ抵抗なので、内側の上下に1ボルトを仮に掛けます。左右の中点は対称なので同じ電圧エックスです。横の中心の電圧をワイとします。各点に流れ込む電流と出る電流をつり合わせると、エックスは7分の4、ワイは7分の5です。上端からの電流の合計は、8割る7アールです。内側は8分の7アールとなり、両端にアールを1本ずつ足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、外側の端子エー、ビーには各1個ずつアールが直列で、その合計は2アールです。内部網の抵抗を加えた合成抵抗は2アールを超えるため、3アール割る8ではありません。",
+      "say": "8分の3アールです。両端の直列分だけで2アールなので、それより小さくはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、端子直列2アールを含んでいない。",
+      "say": "8分の5アールです。端のアールを2本とも数えると、8分の5では足りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、7アール割る8は内部網だけの合成値で、端子の両抵抗2アールを足す必要がある。",
+      "say": "8分の7アールです。ここまでで内側の値は合います。入口と出口のアールをまだ足していません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、内部網7アール割る8に外側2アールを加えると15アール割る8ではありません。",
+      "say": "8分の15アールです。内側にアールを1本足した値です。端の抵抗は両方に1本ずつです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "両端の直列アールを2個足して23アール割る8。",
+      "say": "対称な2点は同じ電圧です。内側の回路をまとめた後、端の2本の抵抗を忘れずに足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "Rab=(3/8)R",
       "error_span": "Rab=(3/8)R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -369,6 +369,42 @@
       "literal": ",",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "対称な抵抗網をまとめる",
+      "rows": [
+        [
+          "左右の中点 x と中央 y",
+          "3x = 1 + y、3y = 1 + 2x"
+        ],
+        [
+          "電位を求める",
+          "x = 4/7、y = 5/7"
+        ],
+        [
+          "上端からの電流",
+          "2(1 − x)/R + (1 − y)/R = 8/(7R) A"
+        ],
+        [
+          "端の抵抗を足す",
+          "7R/8 + 2R = 23R/8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全ての抵抗",
+          "R Ω"
+        ],
+        [
+          "内部網に仮に掛ける電圧",
+          "1 V"
+        ]
+      ]
     }
   ]
 }
