@@ -1,0 +1,373 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "図のように、半径1 mの半球面の頂上に質量1 kgの小物体が置かれている。この小物体が初速0で半球面を滑り落ちる。この時、ある中心角 θ で半球面から離れて落下した。中心角 θ の大きさはいくらか。正しいものを下記の中から一つ選べ。ただし、重力加速度の大きさは10 m/s²とし、半球面は滑らかで摩擦は無視できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "π/4"
+      },
+      {
+        "label_official": "2",
+        "text": "sin⁻¹(1/6)"
+      },
+      {
+        "label_official": "3",
+        "text": "tan⁻¹(3/4)"
+      },
+      {
+        "label_official": "4",
+        "text": "cos⁻¹(2/3)"
+      },
+      {
+        "label_official": "5",
+        "text": "π/3"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "半球から離れる点の中心角として正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。半球面から離れる条件。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q8.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q8.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、半径1メートルの半球面の頂上に質量1キログラムの小物体が置かれている。この小物体が初速0で半球面を滑り落ちる。この時、ある中心角シータで半球面から離れて落下した。中心角シータの大きさはいくらか。正しいものを下記の中から一つ選べ。ただし、重力加速度の大きさは10メートル毎秒の2乗とし、半球面は滑らかで摩擦は無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q8.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "平らな底辺の中央が半球の中心です。中心から真上の球の頂上までの長さは1メートルで、頂上に1キログラムの物体があります。中心から右上の球面へ引いた半径と、真上の半径の間が角シータです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4分のパイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6分の1の逆サイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q8.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4分の3の逆タンジェント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q8.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3分の2の逆コサイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q8.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3分のパイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q8.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "半球から離れる点の中心角として正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q8.c11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3分の2の逆コサイン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「3分の2の逆コサイン」という内容でした。半球が物体を押す力が0になったとき、物体が離れます。中心に向かう力は重力のうちその方向の成分で、重力にシータのコサインを掛けた値です。高さの減少から求まる速さの2乗は、重力加速度と半径に、1引くコサインシータを掛けた値の2倍です。向心力の式に入れると、コサインシータは2掛ける、1引くコサインシータに等しいので、3分の2になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q8.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「4分のパイ」という内容でした。コサイン、パイ、4、イコール1、ルート2であり必要な3分の2と異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q8.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「6分の1の逆サイン」という内容でした。エスアイエヌシータイコール6分の1から得る角はシーオーエスシータイコール3分の2を満たさない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q8.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「4分の3の逆タンジェント」という内容でした。この角ではシーオーエスシータイコール5分の4であり離脱条件を満たさない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q8.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「3分のパイ」という内容でした。コサイン、パイ、3、イコール2分の1であり離脱はこの角になる前に起こる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q8.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "中心向きの力と、重力で位置が下がった分のエネルギーから離れる角度を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "π/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q8.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "sin⁻¹(1/6)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q8.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "tan⁻¹(3/4)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q8.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "cos⁻¹(2/3)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q8.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "π/3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q8.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒の2乗"
+    },
+    {
+      "literal": "θ",
+      "meaning": "数式の記号",
+      "reading": "シータ"
+    },
+    {
+      "literal": "2/3",
+      "meaning": "数値の分数",
+      "reading": "3分の2"
+    },
+    {
+      "literal": "cos",
+      "meaning": "関数",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "π",
+      "meaning": "数式の記号",
+      "reading": "パイ"
+    },
+    {
+      "literal": "√",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "1/6",
+      "meaning": "数値の分数",
+      "reading": "6分の1"
+    },
+    {
+      "literal": "sin",
+      "meaning": "英字・略号",
+      "reading": "エスアイエヌ"
+    },
+    {
+      "literal": "4/5",
+      "meaning": "数値の分数",
+      "reading": "5分の4"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "平らな底辺の中央が半球の中心です。中心から真上の球の頂上までの長さは1メートルで、頂上に1キログラムの物体があります。中心から右上の球面へ引いた半径と、真上の半径の間が角シータです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanbutsu-q8.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q8.c12",
+      "kind": "calc",
+      "title": "半球面から離れる条件",
+      "rows": [
+        [
+          "離れる瞬間",
+          "垂直抗力0"
+        ],
+        [
+          "エネルギー",
+          "v²＝2gr(1−cosθ)"
+        ],
+        [
+          "向心力",
+          "g cosθ＝v²/r"
+        ],
+        [
+          "答え",
+          "cosθ＝2/3"
+        ]
+      ],
+      "pinned_numbers": [
+        "半径1 m",
+        "初速0",
+        "cosθ＝2/3"
+      ],
+      "progressive": true
+    }
+  ]
+}

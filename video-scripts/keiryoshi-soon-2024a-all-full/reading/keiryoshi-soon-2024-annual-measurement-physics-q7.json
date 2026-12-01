@@ -1,0 +1,343 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "図のように、高さ10 mの台に向けて、10 m離れた地面から、質量100 gの小球を初速度 v₀ で発射した。小球は台上に水平に着地してそのまま台上を進んだ。台に到達した瞬間の小球の速さ v はいくらか。正しいものを下記の中から一つ選べ。ただし、重力加速度の大きさは9.8 m/s²とし、小球の飛行中、重力以外の力は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.4 m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "4.9 m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "7.0 m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "9.8 m/s"
+      },
+      {
+        "label_official": "5",
+        "text": "14 m/s"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "台に着いた瞬間の小球の速さとして正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。放物運動の水平方向の速さ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q7.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q7.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、高さ10メートルの台に向けて、10メートル離れた地面から、質量100グラムの小球を初速度ブイの添え字0で発射した。小球は台上に水平に着地してそのまま台上を進んだ。台に到達した瞬間の小球の速さブイはいくらか。正しいものを下記の中から一つ選べ。ただし、重力加速度の大きさは9.8メートル毎秒の2乗とし、小球の飛行中、重力以外の力は無視する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q7.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "地面の左端から球が斜め右上に飛びます。右へ10メートル、高さ10メートルの台の左端に達したとき、矢印は水平右向きです。台上の速さがブイです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.4メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4.9メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q7.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7.0メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q7.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9.8メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q7.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q7.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "台に着いた瞬間の小球の速さとして正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q7.c11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。7.0メートル毎秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「7.0メートル毎秒」という内容でした。台に着いたときの上下方向の速さは0です。逆向きに考えると、台から静かに落下して10メートル下に達する時間です。10は重力加速度9.8と時間の2乗を掛けて2で割った値なので、時間は10分の7の逆数、つまり7分の10秒です。水平方向の速さは一定なので、距離10メートルをその時間で割って毎秒7.0メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q7.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1.4メートル毎秒」という内容でした。1.4は到達時間の約1.43秒に近い数値であり速さではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q7.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「4.9メートル毎秒」という内容でした。ジー、2の数値をそのまま速さにはできず、水平距離と到達時間から求める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q7.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「9.8メートル毎秒」という内容でした。9.8は重力加速度の数値であり求める水平速度ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q7.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「14メートル毎秒」という内容でした。14メートル毎秒は初速度の鉛直成分であり最高点の速さではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q7.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水平に着地した場所が最高点です。そこに達する時間が分かれば、水平距離から速さを求められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.4 m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q7.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4.9 m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q7.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "7.0 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q7.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9.8 m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q7.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "14 m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q7.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒の2乗"
+    },
+    {
+      "literal": "₀",
+      "meaning": "添え字",
+      "reading": "の添え字0"
+    },
+    {
+      "literal": "v",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "s",
+      "meaning": "数値の単位",
+      "reading": "秒"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "地面の左端から球が斜め右上に飛びます。右へ10メートル、高さ10メートルの台の左端に達したとき、矢印は水平右向きです。台上の速さがブイです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanbutsu-q7.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q7.c12",
+      "kind": "calc",
+      "title": "放物運動の水平方向の速さ",
+      "rows": [
+        [
+          "着地時",
+          "鉛直速度0"
+        ],
+        [
+          "高さ",
+          "9.8t²/2＝10 m"
+        ],
+        [
+          "時間",
+          "t＝10/7 s"
+        ],
+        [
+          "水平速度",
+          "10÷(10/7)＝7.0 m/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "高さ10 m",
+        "水平距離10 m",
+        "重力加速度9.8 m/s²"
+      ],
+      "progressive": true
+    }
+  ]
+}

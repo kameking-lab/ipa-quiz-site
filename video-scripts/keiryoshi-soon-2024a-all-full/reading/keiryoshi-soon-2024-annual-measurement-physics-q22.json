@@ -1,0 +1,354 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "図のような回路において、入力電圧 V_in = 3 Vを加えたところ、出力電圧 V_out は25 mVであった。図中の抵抗器Xの抵抗値はいくらか。正しいものを下記の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "4 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "8 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "12 Ω"
+      },
+      {
+        "label_official": "5",
+        "text": "16 Ω"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "抵抗のはしご回路について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。抵抗のはしご回路。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q22.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q22.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような回路において、入力電圧ブイの添え字アイエヌイコール3ボルトを加えたところ、出力電圧ブイの添え字オーユーティーは25ミリボルトであった。図中の抵抗器エックスの抵抗値はいくらか。正しいものを下記の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q22.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上の導線は左から抵抗エックス、6オーム、2オーム、1オームの順です。それぞれの抵抗を通った直後から下の共通線へ、8オーム、6オーム、2オーム、1オームが順につながります。左端に入力電圧、右端で上下の出力電圧を測ります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q22.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q22.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q22.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q22.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q22.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。16オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q22.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗のはしご回路について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q22.c11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。16オーム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q22.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「16オーム」という内容でした。右端の1オーム2個の直列は2オームで、縦の2オームと並列にすると1オームです。1段左はその1と直列の2を足して3、縦の6との並列で2オームです。さらに左はその2と6を足して8、縦の8との並列で4オームです。各段の分圧の比を掛けると、出力はエックス直後の24分の1です。25ミリボルトを24倍し、エックス直後は0.6ボルトです。入力の3ボルトの5分の1なので、4オームを含む全体は20オームです。エックスは16オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q22.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1オーム」という内容でした。エックスイコール1なら出力は3掛ける4、1足す4、24イコール100ミリボルトとなり大きすぎる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q22.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「4オーム」という内容でした。エックスイコール4なら出力62.5ミリボルトとなり指定の25ミリボルトに一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q22.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「8オーム」という内容でした。エックスイコール8なら出力約41.7ミリボルトとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q22.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「12オーム」という内容でした。エックスイコール12なら出力31.25ミリボルトとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q22.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回路は出力に近い端から合成し、各段でどれだけ電圧が下がるか追います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q22.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q22.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q22.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "12 Ω",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q22.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "16 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q22.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "mV",
+      "meaning": "数値の単位",
+      "reading": "ミリボルト"
+    },
+    {
+      "literal": "_in",
+      "meaning": "添え字",
+      "reading": "の添え字アイエヌ"
+    },
+    {
+      "literal": "_out",
+      "meaning": "添え字",
+      "reading": "の添え字オーユーティー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上の導線は左から抵抗エックス、6オーム、2オーム、1オームの順です。それぞれの抵抗を通った直後から下の共通線へ、8オーム、6オーム、2オーム、1オームが順につながります。左端に入力電圧、右端で上下の出力電圧を測ります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanbutsu-q22.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q22.c12",
+      "kind": "calc",
+      "title": "抵抗のはしご回路",
+      "rows": [
+        [
+          "右からの合成",
+          "1 Ω、2 Ω、4 Ω"
+        ],
+        [
+          "出力までの分圧",
+          "(2/8)×(1/3)×(1/2)＝1/24"
+        ],
+        [
+          "最初の分岐",
+          "25 mV×24＝0.6 V"
+        ],
+        [
+          "抵抗X",
+          "4×(3/0.6−1)＝16 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "入力3 V",
+        "出力25 mV",
+        "最初の分岐0.6 V",
+        "16 Ω"
+      ],
+      "progressive": true
+    }
+  ]
+}

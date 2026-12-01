@@ -1,0 +1,334 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ウランが核分裂により0.10 mgの質量を喪失した。このとき発生したエネルギーのすべてが熱エネルギーに変換されたとすると、質量90 tの水の温度をどれだけ上昇させることができるか、正しいものを次の中から一つ選べ。ただし、光の速さは3.0×10⁸ m/s、水1 gを1 ℃上昇させるのに必要なエネルギーは4.0 Jとし、熱エネルギーはすべて水の温度上昇に使われたものする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 ℃"
+      },
+      {
+        "label_official": "2",
+        "text": "13 ℃"
+      },
+      {
+        "label_official": "3",
+        "text": "25 ℃"
+      },
+      {
+        "label_official": "4",
+        "text": "50 ℃"
+      },
+      {
+        "label_official": "5",
+        "text": "100 ℃"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "質量の変化と熱エネルギーについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q25.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。質量の変化と熱エネルギー。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q25.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウランが核分裂により0.10ミリグラムの質量を喪失した。このとき発生したエネルギーのすべてが熱エネルギーに変換されたとすると、質量90ティーの水の温度をどれだけ上昇させることができるか、正しいものを次の中から一つ選べ。ただし、光の速さは3.0掛ける10の8乗エム、エス、水1グラムを1摂氏度上昇させるのに必要なエネルギーは4.0ジュールとし、熱エネルギーはすべて水の温度上昇に使われたものする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q25.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q25.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。13摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q25.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。25摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q25.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q25.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。100摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q25.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "質量の変化と熱エネルギーについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q25.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。25摂氏度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q25.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「25摂氏度」という内容でした。0.10ミリグラムをキログラムに直すと10のマイナス7乗です。光速3.0掛ける10の8乗を2乗してこの質量を掛けると、9.0掛ける10の9乗ジュールです。90トンの水は9000万グラムです。1グラムを1度温めるのに4ジュール必要なので、全量では3億6000万ジュールです。エネルギーをこの値で割ると25度になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q25.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10摂氏度」という内容でした。水を10摂氏度温める熱量3.6掛ける10の9乗ジェーより与えられる熱量の方が大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q25.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「13摂氏度」という内容でした。13摂氏度では約4.68掛ける10の9乗ジェーであり発生熱量に足りない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q25.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「50摂氏度」という内容でした。50摂氏度には1.8掛ける10の10乗ジェーが必要で発生熱の2倍となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q25.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「100摂氏度」という内容でした。100摂氏度には3.6掛ける10の10乗ジェーが必要で発生熱の4倍となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q25.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "質量の減少をエネルギーに換算し、水の熱容量で割って温度上昇を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q25.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "13 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q25.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "25 ℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q25.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q25.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "100 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q25.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "数値の単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・略号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "⁸",
+      "meaning": "上付き指数",
+      "reading": "の8乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "⁹",
+      "meaning": "上付き指数",
+      "reading": "の9乗"
+    },
+    {
+      "literal": "¹⁰",
+      "meaning": "上付き指数",
+      "reading": "の10乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q25.c10",
+      "kind": "calc",
+      "title": "質量の変化と熱エネルギー",
+      "rows": [
+        [
+          "減った質量",
+          "1.0×10⁻⁷ kg"
+        ],
+        [
+          "換算エネルギー",
+          "mc²＝9.0×10⁹ J"
+        ],
+        [
+          "水の熱容量",
+          "9.0×10⁷×4＝3.6×10⁸ J/℃"
+        ],
+        [
+          "温度上昇",
+          "9.0×10⁹÷(3.6×10⁸)＝25 ℃"
+        ]
+      ],
+      "pinned_numbers": [
+        "質量差0.10 mg",
+        "水90 t",
+        "温度上昇25 ℃"
+      ],
+      "progressive": true
+    }
+  ]
+}

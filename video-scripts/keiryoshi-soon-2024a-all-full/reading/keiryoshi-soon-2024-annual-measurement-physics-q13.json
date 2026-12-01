@@ -1,0 +1,288 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ある正弦波が、位置 x、時刻 t の関数として sin(at−bx) と表すことができるとする。この正弦波について、波長 λ、周波数 f、および速さ v の組み合わせとして正しいものを次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "λ = 2π/b, f = a/(2π), v = a/b"
+      },
+      {
+        "label_official": "2",
+        "text": "λ = 2π/a, f = b/(2π), v = a/b"
+      },
+      {
+        "label_official": "3",
+        "text": "λ = a/(2π), f = 2π/b, v = b/a"
+      },
+      {
+        "label_official": "4",
+        "text": "λ = a/(2π), f = 2π/b, v = a/b"
+      },
+      {
+        "label_official": "5",
+        "text": "λ = 2π/a, f = b/(2π), v = b/a"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "正弦波の波長と周波数について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。正弦波の波長と周波数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある正弦波が、位置エックスと時刻ティーの関数で、エー掛けるティーからビー掛けるエックスを引いた角度のサインと表せるとします。波長ラムダ、周波数エフ、速さブイの正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。波長は2パイをビーで割った値、周波数はエーを2パイで割った値、速さはエーをビーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。波長は2パイをエーで割った値、周波数はビーを2パイで割った値、速さはエーをビーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。波長はエーを2パイで割った値、周波数は2パイをビーで割った値、速さはビーをエーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。波長はエーを2パイで割った値、周波数は2パイをビーで割った値、速さはエーをビーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q13.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。波長は2パイをエーで割った値、周波数はビーを2パイで割った値、速さはビーをエーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q13.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正弦波の波長と周波数について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q13.c09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。波長は2パイをビーで割った値、周波数はエーを2パイで割った値、速さはエーをビーで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「波長は2パイをビーで割った値、周波数はエーを2パイで割った値、速さはエーをビーで割った値」という内容でした。時間を止めてエックスだけを動かすと、位相が2パイ変わる距離は、2パイをビーで割った値です。場所を固定すると、位相が2パイ変わる時間は2パイをエーで割った値です。周波数は周期の逆数なので、エーを2パイで割ります。速さは波長と周波数を掛け、エーをビーで割った値になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q13.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「波長は2パイをエーで割った値、周波数はビーを2パイで割った値、速さはエーをビーで割った値」という内容でした。時間の係数エーと位置の係数ビーを波長、周波数で逆に使っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q13.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「波長はエーを2パイで割った値、周波数は2パイをビーで割った値、速さはビーをエーで割った値」という内容でした。波長と周波数の定義が逆数を含めて合わず、速さも逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q13.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「波長はエーを2パイで割った値、周波数は2パイをビーで割った値、速さはエーをビーで割った値」という内容でした。速さは合うが、波長と周波数がエー、ビーの意味に対応しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q13.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「波長は2パイをエーで割った値、周波数はビーを2パイで割った値、速さはビーをエーで割った値」という内容でした。エー、ビーを逆に扱っており、三つとも正しい関係ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q13.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サインの角度が2パイ変わる位置の間隔が波長で、時間の間隔が周期です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "λ = 2π/b, f = a/(2π), v = a/b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q13.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "λ = 2π/a, f = b/(2π), v = a/b",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q13.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "λ = a/(2π), f = 2π/b, v = b/a",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q13.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "λ = a/(2π), f = 2π/b, v = a/b",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q13.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "λ = 2π/a, f = b/(2π), v = b/a",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q13.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q13.c10",
+      "kind": "calc",
+      "title": "正弦波の波長と周波数",
+      "rows": [
+        [
+          "波長",
+          "bλ＝2π"
+        ],
+        [
+          "周期",
+          "aT＝2π"
+        ],
+        [
+          "周波数",
+          "f＝a/(2π)"
+        ],
+        [
+          "速さ",
+          "v＝fλ＝a/b"
+        ]
+      ],
+      "pinned_numbers": [
+        "位相1周＝2π",
+        "係数 a、b"
+      ],
+      "progressive": true
+    }
+  ]
+}

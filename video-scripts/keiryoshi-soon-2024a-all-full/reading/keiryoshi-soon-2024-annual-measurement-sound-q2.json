@@ -1,0 +1,365 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-sound-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/4_R06kanon.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "時刻tにおける方形音波p₁(t)と正弦音波p₂(t)の瞬時音圧は次のとおりである。",
+    "conditions": [
+      "p₁(t) = A（nT ＜ t ≦ nT+T/2）、−A（nT+T/2 ＜ t ≦ (n+1)T）",
+      "p₂(t) = A sin((2π/T)t)",
+      "ただし、Aは振幅、Tは周期、nは整数である。",
+      "これらの波形に関する次の記述の中から、誤っているものを一つ選べ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "方形音波p₁(t)の波形率は1である。"
+      },
+      {
+        "label_official": "2",
+        "text": "正弦音波p₂(t)の波形率は2√2/πである。"
+      },
+      {
+        "label_official": "3",
+        "text": "方形音波p₁(t)の波高率は1である。"
+      },
+      {
+        "label_official": "4",
+        "text": "正弦音波p₂(t)の波高率は√2である。"
+      },
+      {
+        "label_official": "5",
+        "text": "正弦音波p₂(t)の実効値はA/√2である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "方形音波と正弦音波について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-sound.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。音波の波形率と波高率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "時刻ティーにおける方形音波ピーの添え字1、ティー、と正弦音波ピーの添え字2、ティー、の瞬時音圧は次のとおりである。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "方形音波のピー1は、時刻ティーがエヌティーより大きく、エヌティーに半周期を足した時刻以下ならエーです。その時刻より大きく、エヌ足す1にティーを掛けた時刻以下ならマイナスエーです。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "正弦音波のピー2は、2パイを周期ティーで割って時刻ティーを掛けた角度のサインに、振幅エーを掛けた値です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ただし、エーは振幅、大文字のティーは周期、エヌは整数です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "これらの波形に関する次の記述の中から、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。方形音波ピー1の波形率は1です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q2.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。正弦音波ピー2の波形率は2掛けるルート2をパイで割った値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q2.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。方形音波ピー1の波高率は1です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q2.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。正弦音波ピー2の波高率はルート2です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q2.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。正弦音波ピー2の実効値はエー割るルート2です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q2.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "方形音波と正弦音波について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-sound.q2.c13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。正弦音波ピー2の波形率は2掛けるルート2をパイで割った値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「正弦音波ピー2の波形率は2掛けるルート2をパイで割った値です」という内容でした。実効値は値の2乗を平均して平方根を取った値です。整流平均値は絶対値を取って平均します。正弦波の実効値はエーをルート2で割った値、整流平均値は2エーをパイで割った値です。したがって波形率は、パイを2ルート2で割った値です。2番は逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q2.c15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「方形音波ピー1の波形率は1です」という内容でした。方形波の実効値と整流平均値はいずれもエーなので波形率1である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q2.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「方形音波ピー1の波高率は1です」という内容でした。方形波の最大値エーを実効値エーで割ると1となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q2.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「正弦音波ピー2の波高率はルート2です」という内容でした。正弦波の最大値エーを実効値エー、ルート2で割るとルート2となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q2.c18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「正弦音波ピー2の実効値はエー割るルート2です」という内容でした。エスアイエヌの2乗の1周期平均は2分の1なので二乗平均平方根はエー、ルート2である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q2.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "波形率は実効値を整流平均値で割り、波高率は最大値を実効値で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "方形音波p₁(t)の波形率は1である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q2.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "正弦音波p₂(t)の波形率は2√2/πである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-sound.q2.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "方形音波p₁(t)の波高率は1である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q2.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "正弦音波p₂(t)の波高率は√2である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q2.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "正弦音波p₂(t)の実効値はA/√2である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q2.c18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添え字",
+      "reading": "の添え字2"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "p",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "√",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "sin",
+      "meaning": "英字・略号",
+      "reading": "エスアイエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-sound.q2.c14",
+      "kind": "calc",
+      "title": "音波の波形率と波高率",
+      "rows": [
+        [
+          "正弦波の実効値",
+          "A/√2"
+        ],
+        [
+          "正弦波の整流平均値",
+          "2A/π"
+        ],
+        [
+          "波形率",
+          "(A/√2)÷(2A/π)＝π/(2√2)"
+        ]
+      ],
+      "pinned_numbers": [
+        "振幅 A",
+        "実効値 A/√2",
+        "整流平均値 2A/π"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "質量20 gの弾丸が速さ500 m/sでコンクリートに打ち込まれ、ほぼ表面で停止した。発生した熱エネルギーはいくらか。正しいものを次の中から一つ選べ。ただし、弾丸の運動エネルギーはすべて熱エネルギーに変換されたものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "500 J"
+      },
+      {
+        "label_official": "2",
+        "text": "600 J"
+      },
+      {
+        "label_official": "3",
+        "text": "1000 J"
+      },
+      {
+        "label_official": "4",
+        "text": "2500 J"
+      },
+      {
+        "label_official": "5",
+        "text": "5000 J"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "運動エネルギーと熱について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。運動エネルギーと熱。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量20グラムの弾丸が速さ500メートル毎秒でコンクリートに打ち込まれ、ほぼ表面で停止した。発生した熱エネルギーはいくらか。正しいものを次の中から一つ選べ。ただし、弾丸の運動エネルギーはすべて熱エネルギーに変換されたものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。500ジュール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。600ジュール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1000ジュール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2500ジュール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q18.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5000ジュール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q18.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "運動エネルギーと熱について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q18.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2500ジュール。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2500ジュール」という内容でした。20グラムは0.020キログラムです。運動エネルギーは質量と速さの2乗の積の半分です。500の2乗を0.020に掛けて半分にすると2500ジュールになります。停止して運動エネルギーが熱になったとすると、この量が発生した熱です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「500ジュール」という内容でした。500は速さの数値であり運動エネルギーではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「600ジュール」という内容でした。質量と速さから得る2500ジュールに一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q18.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1000ジュール」という内容でした。計算には速さ500を二乗する必要があり1000ジュールにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q18.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「5000ジュール」という内容でした。エムブイの2乗では5000ジュールとなるが、運動エネルギーには2分の1が必要である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q18.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "質量はキログラムにそろえてから、運動エネルギーを求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "500 J",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q18.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "600 J",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q18.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1000 J",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q18.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2500 J",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q18.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5000 J",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q18.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "J",
+      "meaning": "数値の単位",
+      "reading": "ジュール"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mv",
+      "meaning": "英字・略号",
+      "reading": "エムブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q18.c10",
+      "kind": "calc",
+      "title": "運動エネルギーと熱",
+      "rows": [
+        [
+          "質量",
+          "20 g＝0.020 kg"
+        ],
+        [
+          "運動エネルギー",
+          "0.020×500²÷2＝2500 J"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 g",
+        "500 m/s",
+        "2500 J"
+      ],
+      "progressive": true
+    }
+  ]
+}

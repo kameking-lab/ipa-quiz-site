@@ -1,0 +1,387 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-management-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "下記の（ア）は量の名称、（イ）は対応するSI組立単位の固有の名称及び記号、（ウ）はそれをSI基本単位により表現したものである。（ア）及び（イ）に対応する（ウ）について、誤っているものを次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "力／ニュートン（N）／m·kg·s⁻²"
+      },
+      {
+        "label_official": "2",
+        "text": "圧力／パスカル（Pa）／m⁻¹·kg·s⁻²"
+      },
+      {
+        "label_official": "3",
+        "text": "仕事／ジュール（J）／m²·kg·s"
+      },
+      {
+        "label_official": "4",
+        "text": "電荷／クーロン（C）／s·A"
+      },
+      {
+        "label_official": "5",
+        "text": "電圧／ボルト（V）／m²·kg·s⁻³·A⁻¹"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "組立単位と基本単位について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。組立単位と基本単位。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q4.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の空欄アは量の名称、空欄イは対応するエスアイ組立単位の固有の名称及び記号、空欄ウはそれをエスアイ基本単位により表現したものである。空欄ア及び空欄イに対応する空欄ウについて、誤っているものを次の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q4.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の列は、量の名前、組立単位の名称と記号、基本単位を掛け合わせた式です。組合せを行ごとに読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。力。ニュートン、記号エヌ。メートル掛けるキログラム掛ける秒のマイナス2乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。圧力。パスカル、記号ピーエー。メートルのマイナス1乗掛けるキログラム掛ける秒のマイナス2乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q4.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。仕事。ジュール、記号ジェー。メートルの2乗掛けるキログラム掛ける秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q4.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電荷。クーロン、記号シー。秒掛けるアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q4.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。電圧。ボルト、記号ブイ。メートルの2乗掛けるキログラム掛ける秒のマイナス3乗掛けるアンペアのマイナス1乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q4.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組立単位と基本単位について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q4.c11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。仕事。ジュール、記号ジェー。メートルの2乗掛けるキログラム掛ける秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「仕事。ジュール、記号ジェー。メートルの2乗掛けるキログラム掛ける秒」という内容でした。仕事は力と、その力で動かした距離の積です。力のニュートンは秒のマイナス2乗を含みます。メートルをもう1つ掛けても、秒の指数はマイナス2のままです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q4.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「力。ニュートン、記号エヌ。メートル掛けるキログラム掛ける秒のマイナス2乗」という内容でした。エフイコールエムエーからエヌイコールケージー、エム、エスのマイナス2乗となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q4.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「圧力。パスカル、記号ピーエー。メートルのマイナス1乗掛けるキログラム掛ける秒のマイナス2乗」という内容でした。ピーエーイコールエヌ、エムの2乗イコールケージー、エムのマイナス1乗、エスのマイナス2乗となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q4.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「電荷。クーロン、記号シー。秒掛けるアンペア」という内容でした。電荷は電流の時間積分でシーイコールエー、エスとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q4.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「電圧。ボルト、記号ブイ。メートルの2乗掛けるキログラム掛ける秒のマイナス3乗掛けるアンペアのマイナス1乗」という内容でした。ブイイコールダブリュー、エーイコールケージー、エムの2乗、エスのマイナス3乗、エーのマイナス1乗となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q4.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "力の単位に長さの単位を掛けると、仕事の単位であるジュールになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "力／ニュートン（N）／m·kg·s⁻²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q4.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "圧力／パスカル（Pa）／m⁻¹·kg·s⁻²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q4.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "仕事／ジュール（J）／m²·kg·s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q4.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電荷／クーロン（C）／s·A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q4.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "電圧／ボルト（V）／m²·kg·s⁻³·A⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q4.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SI",
+      "meaning": "英字・略号",
+      "reading": "エスアイ"
+    },
+    {
+      "literal": "⁻²",
+      "meaning": "上付き指数",
+      "reading": "のマイナス2乗"
+    },
+    {
+      "literal": "·",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字・略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "ma",
+      "meaning": "英字・略号",
+      "reading": "エムエー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "kg",
+      "meaning": "英字・略号",
+      "reading": "ケージー"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "⁻¹",
+      "meaning": "上付き指数",
+      "reading": "のマイナス1乗"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "英字・略号",
+      "reading": "ピーエー"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "⁻³",
+      "meaning": "上付き指数",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・略号",
+      "reading": "ダブリュー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の列は、量の名前、組立単位の名称と記号、基本単位を掛け合わせた式です。組合せを行ごとに読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanri-q4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-management.q4.c12",
+        "measurement-management.q4.c17"
+      ],
+      "kind": "table",
+      "title": "組立単位と基本単位",
+      "rows": [
+        [
+          "力",
+          "1 N＝1 kg·m/s²"
+        ],
+        [
+          "仕事",
+          "1 J＝1 N·m＝1 kg·m²/s²"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-management-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "測定における統計的解析に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "測定値の母集団とは、定まった条件の下で、仮想的に無限回の測定を反復したときに得られると想定される無限個の測定値の集合である。"
+      },
+      {
+        "label_official": "2",
+        "text": "測定値の標本とは、定まった条件の下で、実際に有限回の測定を行った結果得られる測定値の一組である。"
+      },
+      {
+        "label_official": "3",
+        "text": "測定値の母集団についての平均を母平均、標本についての平均を標本平均という。"
+      },
+      {
+        "label_official": "4",
+        "text": "標本平均は、母平均の最良推定値であり、母平均に一致する。"
+      },
+      {
+        "label_official": "5",
+        "text": "確率密度関数のモードとは、確率密度関数が局所的に最大値をとる値である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "標本平均と母平均について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。標本平均と母平均。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定における統計的解析に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q7.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。測定値の母集団とは、定まった条件の下で、仮想的に無限回の測定を反復したときに得られると想定される無限個の測定値の集合である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q7.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。測定値の標本とは、定まった条件の下で、実際に有限回の測定を行った結果得られる測定値の一組である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。測定値の母集団についての平均を母平均、標本についての平均を標本平均という。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。標本平均は、母平均の最良推定値であり、母平均に一致する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q7.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。確率密度関数のモードとは、確率密度関数が局所的に最大値をとる値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q7.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標本平均と母平均について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q7.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。標本平均は、母平均の最良推定値であり、母平均に一致する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q7.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「標本平均は、母平均の最良推定値であり、母平均に一致する」という内容でした。有限回の測定から得た標本平均には標本変動があるため、母平均に必ず一致するわけではない。4の一致すると断定する部分が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q7.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「測定値の母集団とは、定まった条件の下で、仮想的に無限回の測定を反復したときに得られると想定される無限個の測定値の集合である」という内容でした。繰返し測定の統計モデルにおける母集団の説明として正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「測定値の標本とは、定まった条件の下で、実際に有限回の測定を行った結果得られる測定値の一組である」という内容でした。実際に得た有限の測定値群が標本である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q7.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「測定値の母集団についての平均を母平均、標本についての平均を標本平均という」という内容でした。母集団と標本それぞれの平均の呼称は正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q7.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「確率密度関数のモードとは、確率密度関数が局所的に最大値をとる値である」という内容でした。密度の局所最大をとる位置がモードであり、複数存在する場合もある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q7.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "測る対象を一部だけ選ぶと、選んだものによって平均は変動します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測定値の母集団とは、定まった条件の下で、仮想的に無限回の測定を反復したときに得られると想定される無限個の測定値の集合である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q7.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "測定値の標本とは、定まった条件の下で、実際に有限回の測定を行った結果得られる測定値の一組である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q7.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "測定値の母集団についての平均を母平均、標本についての平均を標本平均という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q7.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "標本平均は、母平均の最良推定値であり、母平均に一致する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q7.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "確率密度関数のモードとは、確率密度関数が局所的に最大値をとる値である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q7.c14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-management.q7.c10",
+        "measurement-management.q7.c15"
+      ],
+      "kind": "table",
+      "title": "標本平均と母平均",
+      "rows": [
+        [
+          "母平均",
+          "全体の平均"
+        ],
+        [
+          "標本平均",
+          "一部の測定値の平均"
+        ]
+      ]
+    }
+  ]
+}

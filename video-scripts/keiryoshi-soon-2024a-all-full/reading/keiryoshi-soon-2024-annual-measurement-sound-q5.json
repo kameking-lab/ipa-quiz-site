@@ -1,0 +1,294 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-sound-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/4_R06kanon.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "拡散音場とみなせる室内において、ある装置の騒音レベルを測定したところ、暗騒音を含んだ騒音レベルがL₁（dB）であった。暗騒音の騒音レベルをL₂（dB）としたとき、装置のみの騒音レベルを表す式として次の中から、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10log₁₀(10^(L₁/10) − 10^(L₂/10))"
+      },
+      {
+        "label_official": "2",
+        "text": "10log₁₀(10^(L₂/10) − 10^(L₁/10))"
+      },
+      {
+        "label_official": "3",
+        "text": "20log₁₀(10^(L₁/10) − 10^(L₂/10))"
+      },
+      {
+        "label_official": "4",
+        "text": "20log₁₀(10^(L₂/10) − 10^(L₁/10))"
+      },
+      {
+        "label_official": "5",
+        "text": "20log₁₀(10^(L₁/10) + 10^(L₂/10))"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "暗騒音の補正について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-sound.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。暗騒音の補正。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-sound.q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "拡散音場とみなせる室内において、ある装置の騒音レベルを測定したところ、暗騒音を含んだ騒音レベルがエルの添え字1、ディービー、であった。暗騒音の騒音レベルをエルの添え字2、ディービー、としたとき、装置のみの騒音レベルを表す式として次の中から、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-sound.q5.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10の、エル1を10で割った値のべきから10の、エル2を10で割った値のべきを引き、その常用対数を10倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q5.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10の、エル2を10で割った値のべきから10の、エル1を10で割った値のべきを引き、その常用対数を10倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q5.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10の、エル1を10で割った値のべきから10の、エル2を10で割った値のべきを引き、その常用対数を20倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q5.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10の、エル2を10で割った値のべきから10の、エル1を10で割った値のべきを引き、その常用対数を20倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q5.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10の、エル1を10で割った値のべきに10の、エル2を10で割った値のべきを足し、その常用対数を20倍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q5.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "暗騒音の補正について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-sound.q5.c09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。10の、エル1を10で割った値のべきから10の、エル2を10で割った値のべきを引き、その常用対数を10倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q5.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10の、エル1を10で割った値のべきから10の、エル2を10で割った値のべきを引き、その常用対数を10倍」という内容でした。合わせた騒音レベルをエル1、暗騒音をエル2とします。互いに無関係な音を足すときは、音圧の2乗に直して足します。全体は10の、エル1を10で割った値のべきです。暗騒音も同じ方法で戻します。全体から暗騒音の比を引き、その常用対数を10倍して、装置の騒音レベルを求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q5.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「10の、エル2を10で割った値のべきから10の、エル1を10で割った値のべきを引き、その常用対数を10倍」という内容でした。差の順序が逆で、通常エルの添え字1はエルより大きいの添え字2では対数の中が負になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q5.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「10の、エル1を10で割った値のべきから10の、エル2を10で割った値のべきを引き、その常用対数を20倍」という内容でした。音圧二乗の比を対数に戻す係数は10であり20ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q5.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「10の、エル2を10で割った値のべきから10の、エル1を10で割った値のべきを引き、その常用対数を20倍」という内容でした。差の順序と対数の係数がともに誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q5.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「10の、エル1を10で割った値のべきに10の、エル2を10で割った値のべきを足し、その常用対数を20倍」という内容でした。暗騒音の除去なのに加算し、さらに係数も誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q5.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "測定した音と暗騒音のレベルを一度、エネルギーの比に戻してから引き算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10log₁₀(10^(L₁/10) − 10^(L₂/10))",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-sound.q5.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10log₁₀(10^(L₂/10) − 10^(L₁/10))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q5.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20log₁₀(10^(L₁/10) − 10^(L₂/10))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q5.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20log₁₀(10^(L₂/10) − 10^(L₁/10))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q5.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "20log₁₀(10^(L₁/10) + 10^(L₂/10))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q5.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添え字",
+      "reading": "の添え字2"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "dB",
+      "meaning": "英字・略号",
+      "reading": "ディービー"
+    },
+    {
+      "literal": ">",
+      "meaning": "大小関係",
+      "reading": "より大きい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-sound.q5.c10",
+      "kind": "calc",
+      "title": "暗騒音の補正",
+      "rows": [
+        [
+          "全体の比",
+          "10^(L₁/10)"
+        ],
+        [
+          "暗騒音の比",
+          "10^(L₂/10)"
+        ],
+        [
+          "装置のレベル",
+          "10 log₁₀(10^(L₁/10)−10^(L₂/10))"
+        ]
+      ],
+      "pinned_numbers": [
+        "全体 L₁ dB",
+        "暗騒音 L₂ dB"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-management-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "製品特性の目標値がmの製品を連続製造する工程において、製品をn個製造するごとに1個の製品の特性yを測定する。yの目標値からのずれの大きさ |y−m| があらかじめ定めた調整限界D以下ならそのまま製造を継続し、Dを超えていれば製品特性がmに一致するよう工程に調整を加える。このとき、出荷する製品の特性yが目標値mと厳密には一致しないことで生じる社会的損失L₁と、製品特性の測定作業および工程の調整作業に必要な管理コストL₂の和L₁+L₂を最小にするようなnとDの組合せを選ぶことにより工程管理を最適化する考え方がある。このような工程管理に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [
+      "ただし、L₁とL₂は製造する製品1個あたりに換算した金額で表すものとする。また、工程の時間的変動はランダムウォーク（酔歩）のように生じるとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "L₁は、品質工学における損失関数の考え方にもとづいてL₁=kσ²のように表すことができる。ここでσ²は出荷する製品の(y−m)²の平均値で、kは比例定数である。"
+      },
+      {
+        "label_official": "2",
+        "text": "測定間隔nを長くすると、|y−m|がDを超えたことに気がつかずに、mからのずれの大きい製品の製造を続ける期間が長くなるため、L₁は大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "調整限界Dを大きくすると、|y−m|が相対的に大きい製品も製造されるため、L₁は大きくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "時間的に安定した工程と不安定な工程の二つの工程があるとき、nとDを同じに設定しても、安定した工程では工程の調整が必要となる頻度が低いため、L₂は小さくなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "時間的に安定した工程と不安定な工程の二つの工程があっても、それぞれの工程ごとにnとDの最適な値を設定しておけば、和L₁+L₂の大きさは二つの工程で同じになる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "工程調整と損失について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。工程調整と損失。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q23.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品特性の目標値がエムの製品を連続製造する工程において、製品をエヌ個製造するごとに1個の製品の特性ワイを測定する。ワイの目標値からのずれの大きさ ワイからエムを引いた値の絶対値 があらかじめ定めた調整限界ディー以下ならそのまま製造を継続し、ディーを超えていれば製品特性がエムに一致するよう工程に調整を加える。このとき、出荷する製品の特性ワイが目標値エムと厳密には一致しないことで生じる社会的損失エルの添え字1と、製品特性の測定作業および工程の調整作業に必要な管理コストエルの添え字2の和エルの添え字1足すエルの添え字2を最小にするようなエヌとディーの組合せを選ぶことにより工程管理を最適化する考え方がある。このような工程管理に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q23.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、エルの添え字1とエルの添え字2は製造する製品1個あたりに換算した金額で表すものとする。また、工程の時間的変動はランダムウォーク、酔歩、のように生じるとする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q23.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エルの添え字1は、品質工学における損失関数の考え方にもとづいてエルの添え字1イコールケーシグマの2乗のように表すことができる。ここでシグマの2乗は出荷する製品の、ワイ引くエム、の2乗の平均値で、ケーは比例定数である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q23.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。測定間隔エヌを長くすると、ワイからエムを引いた値の絶対値がディーを超えたことに気がつかずに、エムからのずれの大きい製品の製造を続ける期間が長くなるため、エルの添え字1は大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q23.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。調整限界ディーを大きくすると、ワイからエムを引いた値の絶対値が相対的に大きい製品も製造されるため、エルの添え字1は大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q23.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。時間的に安定した工程と不安定な工程の二つの工程があるとき、エヌとディーを同じに設定しても、安定した工程では工程の調整が必要となる頻度が低いため、エルの添え字2は小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q23.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。時間的に安定した工程と不安定な工程の二つの工程があっても、それぞれの工程ごとにエヌとディーの最適な値を設定しておけば、和エルの添え字1足すエルの添え字2の大きさは二つの工程で同じになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q23.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程調整と損失について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q23.c10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。時間的に安定した工程と不安定な工程の二つの工程があっても、それぞれの工程ごとにエヌとディーの最適な値を設定しておけば、和エルの添え字1足すエルの添え字2の大きさは二つの工程で同じになる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q23.c11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「時間的に安定した工程と不安定な工程の二つの工程があっても、それぞれの工程ごとにエヌとディーの最適な値を設定しておけば、和エルの添え字1足すエルの添え字2の大きさは二つの工程で同じになる」という内容でした。最適化しても工程自体の変動の大きさによって最小損失は異なる。安定性の異なる二工程の最小値が等しくなるとする5が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q23.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エルの添え字1は、品質工学における損失関数の考え方にもとづいてエルの添え字1イコールケーシグマの2乗のように表すことができる。ここでシグマの2乗は出荷する製品の、ワイ引くエム、の2乗の平均値で、ケーは比例定数である」という内容でした。二乗損失の平均はケーイー、ワイ引くエム、の2乗、イコールケーシグマの2乗となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q23.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「測定間隔エヌを長くすると、ワイからエムを引いた値の絶対値がディーを超えたことに気がつかずに、エムからのずれの大きい製品の製造を続ける期間が長くなるため、エルの添え字1は大きくなる」という内容でした。測定が疎になると変動の発見と調整が遅れ、ずれによる損失が増える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q23.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「調整限界ディーを大きくすると、ワイからエムを引いた値の絶対値が相対的に大きい製品も製造されるため、エルの添え字1は大きくなる」という内容でした。大きなずれを許容するため二乗損失が増える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q23.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「時間的に安定した工程と不安定な工程の二つの工程があるとき、エヌとディーを同じに設定しても、安定した工程では工程の調整が必要となる頻度が低いため、エルの添え字2は小さくなる」という内容でした。同じ監視頻度でも安定工程は調整限界を超える頻度が低く、調整費用が小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q23.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じように調整しても、工程ごとのばらつきによって最小の損失は変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "L₁は、品質工学における損失関数の考え方にもとづいてL₁=kσ²のように表すことができる。ここでσ²は出荷する製品の(y−m)²の平均値で、kは比例定数である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q23.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "測定間隔nを長くすると、|y−m|がDを超えたことに気がつかずに、mからのずれの大きい製品の製造を続ける期間が長くなるため、L₁は大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q23.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "調整限界Dを大きくすると、|y−m|が相対的に大きい製品も製造されるため、L₁は大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q23.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "時間的に安定した工程と不安定な工程の二つの工程があるとき、nとDを同じに設定しても、安定した工程では工程の調整が必要となる頻度が低いため、L₂は小さくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q23.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "時間的に安定した工程と不安定な工程の二つの工程があっても、それぞれの工程ごとにnとDの最適な値を設定しておけば、和L₁+L₂の大きさは二つの工程で同じになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q23.c11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添え字",
+      "reading": "の添え字2"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "σ",
+      "meaning": "数式の記号",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "k",
+      "meaning": "英字・略号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    }
+  ]
+}

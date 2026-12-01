@@ -1,0 +1,319 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-sound-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/4_R06kanon.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "正弦振動の加速度が A cosωt + A sinωt と表されるとき、この振動に関する次の記述の中から、正しいものを一つ選べ。なお、Aとωは正の定数であり、tが時刻を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "加速度の振幅は、Aとなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "速度の振幅は、ωAとなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "変位の振幅は、ω²Aとなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "時刻がπ/(4ω)のとき、速度の大きさは最大となる。"
+      },
+      {
+        "label_official": "5",
+        "text": "速度の実効値は、(1/ω)Aとなる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "正弦振動の速度の実効値について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-sound.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。正弦振動の速度の実効値。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-sound.q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正弦振動の加速度は、オメガ掛ける時刻ティーのコサインにエーを掛けた値に、同じ角度のサインにエーを掛けた値を足したものです。この振動に関する正しい記述を1つ選んでください。ただしエーとオメガは正の定数で、ティーは時刻です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-sound.q16.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。加速度の振幅はエーです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q16.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。速度の振幅はオメガとエーを掛けた値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q16.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。変位の振幅はオメガの2乗にエーを掛けた値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q16.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。時刻がパイを4オメガで割った値のとき、速度の大きさは最大です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q16.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。速度の実効値はエーをオメガで割った値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q16.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正弦振動の速度の実効値について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-sound.q16.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。速度の実効値はエーをオメガで割った値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q16.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「速度の実効値はエーをオメガで割った値です」という内容でした。コサインとサインの波は、同じ振幅で互いに4分の1周期ずれています。足した加速度の振幅はルート2エーです。加速度を時間で積分して速度に戻すとき、振幅を角周波数オメガで割ります。速度の実効値は振幅をルート2で割るので、エーをオメガで割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q16.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「加速度の振幅はエーです」という内容でした。シーオーエスとエスアイエヌは直交するので合成振幅はルート2アンペアである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q16.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「速度の振幅はオメガとエーを掛けた値です」という内容でした。積分でオメガで割るため速度振幅はルート2アンペア、オメガとなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q16.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「変位の振幅はオメガの2乗にエーを掛けた値です」という内容でした。2回の積分により変位振幅はルート2アンペア、オメガの2乗となり、オメガの2乗を掛けるのではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q16.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「時刻がパイを4オメガで割った値のとき、速度の大きさは最大です」という内容でした。オメガティーイコールパイ、4ではエスアイエヌオメガティーイコールシーオーエスオメガティーなので速度は0となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q16.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加速度を時間で積分して速度の振幅を求め、振幅をルート2で割って実効値を出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "加速度の振幅は、Aとなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q16.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "速度の振幅は、ωAとなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q16.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "変位の振幅は、ω²Aとなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q16.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "時刻がπ/(4ω)のとき、速度の大きさは最大となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q16.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "速度の実効値は、(1/ω)Aとなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-sound.q16.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "√",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "cos",
+      "meaning": "英字・略号",
+      "reading": "シーオーエス"
+    },
+    {
+      "literal": "sin",
+      "meaning": "英字・略号",
+      "reading": "エスアイエヌ"
+    },
+    {
+      "literal": "ω",
+      "meaning": "数式の記号",
+      "reading": "オメガ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "π",
+      "meaning": "数式の記号",
+      "reading": "パイ"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-sound.q16.c10",
+      "kind": "calc",
+      "title": "正弦振動の速度の実効値",
+      "rows": [
+        [
+          "加速度の振幅",
+          "√2A"
+        ],
+        [
+          "速度の振幅",
+          "√2A/ω"
+        ],
+        [
+          "速度の実効値",
+          "A/ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "各成分の振幅 A",
+        "角周波数 ω"
+      ],
+      "progressive": true
+    }
+  ]
+}

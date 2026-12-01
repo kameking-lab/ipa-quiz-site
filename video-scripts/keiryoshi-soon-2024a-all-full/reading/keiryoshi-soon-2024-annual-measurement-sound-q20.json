@@ -1,0 +1,332 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-sound-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/4_R06kanon.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "鉛直振動を発生している機械からR₀（m）離れた地点での振動レベルは80 dB、10R₀（m）離れた地点での振動レベルは45 dBであった。機械は敷地境界線から2R₀（m）離れた地点に設置してある。このとき敷地境界線での振動レベルは何dBか。次の中から最も近い数値を一つ選べ。ただし、地盤は均質で、波動の種類は表面波とする。このときの振動レベルの距離減衰は、次の式で評価できることが知られている。",
+    "conditions": [
+      "L = L₀ − 20・log₁₀((r/r₀)ⁿ) − A・(r−r₀)",
+      "ここで、L₀は振動源からr₀（m）離れた地点での振動レベル（dB）、Lは振動源からr（m）離れた地点での振動レベル（dB）、nは伝わる波動の種類によって決まる幾何減衰に関する定数、Aは地盤の内部減衰によって決まる定数である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "65"
+      },
+      {
+        "label_official": "2",
+        "text": "68"
+      },
+      {
+        "label_official": "3",
+        "text": "71"
+      },
+      {
+        "label_official": "4",
+        "text": "74"
+      },
+      {
+        "label_official": "5",
+        "text": "77"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "敷地境界線での振動レベルに最も近いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-sound.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。表面波の振動レベルの減衰。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-sound.q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉛直振動を発生している機械からアールの添え字0、エム、離れた地点での振動レベルは80デシベル、10アールの添え字0、エム、離れた地点での振動レベルは45デシベルであった。機械は敷地境界線から2アールの添え字0、エム、離れた地点に設置してある。このとき敷地境界線での振動レベルは何ディービーか。次の中から最も近い数値を一つ選べ。ただし、地盤は均質で、波動の種類は表面波とする。このときの振動レベルの距離減衰は、次の式で評価できることが知られている。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-sound.q20.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "距離アールでの振動レベル、エルは、基準点でのレベル、エルゼロから2つの減衰分を引いた値です。最初の減衰分は、アールを基準距離アールゼロで割ってエヌ乗し、その常用対数を20倍した値です。もう1つの減衰分は、アールからアールゼロを引いた距離に係数エーを掛けた値です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q20.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エルゼロは、振動源からアールゼロメートル離れた地点での振動レベルで、単位はデシベルです。エルは振動源からアールメートル離れた地点での振動レベルで、単位はデシベルです。エヌは伝わる波動の種類によって決まる幾何減衰の定数、エーは地盤の内部減衰で決まる定数です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-sound.q20.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。65。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。68。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q20.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。71。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q20.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。74。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q20.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。77。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q20.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "敷地境界線での振動レベルに最も近いものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-sound.q20.c11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。74。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q20.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「74」という内容でした。表面波の振れ幅は距離の平方根に反比例します。距離が10倍のとき、この効果だけで10デシベル減ります。実際の80から45への減少のうち、残り25デシベルが地盤の減衰です。距離の増分9アールゼロに対応するので、アールゼロ当たりでは25を9で割った値です。求める場所では距離が2倍なので、80から常用対数による約3.0と地盤による約2.8を引き、約74.2デシベルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-sound.q20.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「65」という内容でした。表面波の幾何減衰と線形距離の内部減衰を分けて算出すると約74デシベルであり、65デシベルにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-sound.q20.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「68」という内容でした。体積波の幾何減衰係数等を使うと誤る。指定は表面波エヌイコール2分の1である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-sound.q20.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「71」という内容でした。35デシベルの全減衰を対数距離だけで内挿する方法は内部減衰を区別していない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-sound.q20.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「77」という内容でした。約77デシベルは幾何減衰だけを考えた値で、内部減衰分が不足する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-sound.q20.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "距離が離れる影響と、地盤の中で振動が弱くなる影響を分けて求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "65",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q20.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "68",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q20.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "71",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q20.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "74",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-sound.q20.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "77",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-sound.q20.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "数値の単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "₀",
+      "meaning": "添え字",
+      "reading": "の添え字0"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-sound.q20.c12",
+      "kind": "calc",
+      "title": "表面波の振動レベルの減衰",
+      "rows": [
+        [
+          "10倍での幾何減衰",
+          "10 dB"
+        ],
+        [
+          "10倍での地盤減衰",
+          "80−45−10＝25 dB"
+        ],
+        [
+          "R₀当たり",
+          "25/9 dB"
+        ],
+        [
+          "2R₀でのレベル",
+          "80−10 log₁₀2−25/9≒74.2 dB"
+        ]
+      ],
+      "pinned_numbers": [
+        "R₀で80 dB",
+        "10R₀で45 dB",
+        "比較点2R₀"
+      ],
+      "progressive": true
+    }
+  ]
+}

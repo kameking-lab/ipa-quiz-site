@@ -1,0 +1,343 @@
+{
+  "question_id": "keiryoshi-soon-2024-annual-measurement-physics-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/2_R06kanbutsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "静電容量が C₁ および C₂（C₁ ≠ C₂）のキャパシタを図（左）のように並列に接続し、電圧 V の電池から電流制限用抵抗を介して十分時間をかけて充電した。このとき充電されたエネルギーを W とする。その後、充電された電荷を保ったまま、それらのキャパシタを図（右）のように直列に接続し直し、抵抗値 R の抵抗をつないで放電した。十分時間が経つあいだに抵抗で消費されたエネルギーを W′ とする。W′/W について下記の記述の中から正しいものを一つ選べ。ただし、図中の＋はキャパシタの極性を示し、キャパシタは静電容量成分のみを持つ理想的なものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "静電容量 C₁ および C₂、抵抗値 R、充電電圧 V のどの条件にもよらず常に、W′/W = 1"
+      },
+      {
+        "label_official": "2",
+        "text": "静電容量 C₁ および C₂、抵抗値 R、充電電圧 V のどの条件にもよらず常に、W′/W は一定で、W′/W ＜ 1"
+      },
+      {
+        "label_official": "3",
+        "text": "静電容量 C₁ および C₂ に依存して W′/W が変化し、W′/W ＜ 1"
+      },
+      {
+        "label_official": "4",
+        "text": "抵抗値 R に依存して W′/W が変化し、W′/W ＜ 1"
+      },
+      {
+        "label_official": "5",
+        "text": "充電電圧 V に依存して W′/W が変化し、W′/W ＜ 1"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コンデンサの充電と放電について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-physics.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。コンデンサの充電と放電。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-physics.q20.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q20.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "静電容量が異なるシー1とシー2のコンデンサを、左の図のとおり並列につなぎました。電圧ブイの電池から、電流を制限する抵抗を通じて、十分な時間をかけて充電しました。蓄えられたエネルギーをダブリューとします。その後、蓄えた電荷を保ったまま、右の図のとおり直列につなぎ直し、抵抗値アールの抵抗を接続して放電しました。十分に時間がたつまでに抵抗が消費したエネルギーをダブリュープライムとします。この値を最初のエネルギーのダブリューで割った値について、正しいものを1つ選んでください。図のプラスは極性です。コンデンサは静電容量の成分だけを持つ理想的なものとします。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-physics.q20.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左図では容量シー1とシー2を並列につなぎ、電圧ブイの電池で充電します。右図では両者を電圧が足される向きに直列にし、抵抗アールと1つの輪につなぎます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-physics.q20.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。容量シー1、シー2、抵抗アール、充電電圧ブイのどの条件にもよらず、消費したエネルギーの比は常に1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。容量シー1、シー2、抵抗アール、充電電圧ブイのどの条件にもよらず、消費したエネルギーの比は一定で1未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q20.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。容量シー1とシー2に応じて消費したエネルギーの比が変わり、その比は1未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q20.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。抵抗値アールに応じて消費したエネルギーの比が変わり、その比は1未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q20.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。充電電圧ブイに応じて消費したエネルギーの比が変わり、その比は1未満。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q20.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンデンサの充電と放電について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-physics.q20.c11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。容量シー1とシー2に応じて消費したエネルギーの比が変わり、その比は1未満。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q20.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「容量シー1とシー2に応じて消費したエネルギーの比が変わり、その比は1未満」という内容でした。初めに2個が持つエネルギーは、容量の和と電圧ブイの2乗を掛けた値の半分です。直列の合成容量はシー1とシー2の積を和で割った値です。両端の初めの電圧は2ブイなので、抵抗で失われるエネルギーは合成容量と2ブイの2乗を掛けた値の半分です。これを初めの値で割ると、容量の積の4倍を、容量の和の2乗で割った値です。容量が違うとこの値は1より小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-physics.q20.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「容量シー1、シー2、抵抗アール、充電電圧ブイのどの条件にもよらず、消費したエネルギーの比は常に1」という内容でした。中間点の保存電荷が0でないため蓄積エネルギーの全量は放電されない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-physics.q20.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「容量シー1、シー2、抵抗アール、充電電圧ブイのどの条件にもよらず、消費したエネルギーの比は一定で1未満」という内容でした。比は4クーロンの添え字1シーの添え字2、シーの添え字1足すシーの添え字2、の2乗なので静電容量の比で変わる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-physics.q20.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「抵抗値アールに応じて消費したエネルギーの比が変わり、その比は1未満」という内容でした。抵抗値は放電の時間を変えるが十分時間後の消費エネルギー比は変えない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-physics.q20.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「充電電圧ブイに応じて消費したエネルギーの比が変わり、その比は1未満」という内容でした。ダブリューとダブリュープライムはともにブイの2乗に比例するので比にはブイが残らない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-physics.q20.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直列にしても接続点の電荷は保存されるので、最初の充電エネルギーが全部抵抗の熱になるとは限りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "静電容量 C₁ および C₂、抵抗値 R、充電電圧 V のどの条件にもよらず常に、W′/W = 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q20.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "静電容量 C₁ および C₂、抵抗値 R、充電電圧 V のどの条件にもよらず常に、W′/W は一定で、W′/W ＜ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q20.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "静電容量 C₁ および C₂ に依存して W′/W が変化し、W′/W ＜ 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-physics.q20.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "抵抗値 R に依存して W′/W が変化し、W′/W ＜ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q20.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "充電電圧 V に依存して W′/W が変化し、W′/W ＜ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-physics.q20.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添え字",
+      "reading": "の添え字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添え字",
+      "reading": "の添え字2"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・略号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左図では容量シー1とシー2を並列につなぎ、電圧ブイの電池で充電します。右図では両者を電圧が足される向きに直列にし、抵抗アールと1つの輪につなぎます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanbutsu-q20.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-physics.q20.c12",
+      "kind": "calc",
+      "title": "コンデンサの充電と放電",
+      "rows": [
+        [
+          "並列充電時",
+          "W＝(C₁＋C₂)V²/2"
+        ],
+        [
+          "直列の容量",
+          "Cₛ＝C₁C₂/(C₁＋C₂)"
+        ],
+        [
+          "消費分",
+          "W′＝Cₛ(2V)²/2"
+        ],
+        [
+          "比",
+          "W′/W＝4C₁C₂/(C₁＋C₂)²＜1"
+        ]
+      ],
+      "pinned_numbers": [
+        "C₁≠C₂",
+        "初めの電圧 V",
+        "直列接続後の初期電圧2V"
+      ],
+      "progressive": true
+    }
+  ]
+}
