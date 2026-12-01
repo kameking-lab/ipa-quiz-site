@@ -1,0 +1,286 @@
+{
+  "question_id": "nw-2024h-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 24,
+    "prompt": "安全性と信頼性について、次の方針でプログラム設計を行う場合、その方針を表す用語はどれか。",
+    "conditions": [
+      "〔方針]",
+      "不特定多数の人が使用するプログラムには、自分だけが使用するプログラムに比べて、より多く、データチェックの機能を組み込む。プログラムが処理できるデータの前提条件を文書に書いておくだけでなく、プログラムについては前提条件を満たしていないデータが入力されたときは、エラーメッセージを表示して再入力を促すものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "フールプルーフ"
+      },
+      {
+        "label_official": "イ",
+        "text": "フェールセーフ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "フェールソフト"
+      },
+      {
+        "label_official": "エ",
+        "text": "フォールトトレランス"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "誤入力に強い設計について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。誤入力に強い設計。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "安全性と信頼性について、次の方針でプログラム設計を行う場合、その方針を表す用語はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "〔方針。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "不特定多数の人が使用するプログラムには、自分だけが使用するプログラムに比べて、より多く、データチェックの機能を組み込む。プログラムが処理できるデータの前提条件を文書に書いておくだけでなく、プログラムについては前提条件を満たしていないデータが入力されたときは、エラーメッセージを表示して再入力を促すものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q24.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。フールプルーフ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。フェールセーフ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。フェールソフト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。フォールトトレランス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q24.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤入力に強い設計について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。フールプルーフ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、フールプルーフ、という内容でした。正しいです。誤入力を検出して再入力を促し、異常終了へ進まないようにするフールプルーフの設計です。利用者は誤ることがあるという前提で、システム側に防止策を持たせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q24.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、フェールセーフ、という内容でした。誤りです。フェールセーフは故障したとき安全側の状態にする考え方です。本問は故障時の動作でなく、利用者の誤った入力を検出して正しい入力へ導く仕組みです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q24.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、フェールソフト、という内容でした。誤りです。フェールソフトは障害時に一部の機能や性能を落としても必要な処理を続けます。誤入力をチェックして再入力を求める、操作ミスへの保護とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q24.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、フォールトトレランス、という内容でした。誤りです。フォールトトレランスは冗長化などで故障時にも機能を継続する考え方です。本問は機器の故障に耐える構成でなく、利用者の誤入力を防ぐための設計です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q24.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フールプルーフは、誤入力を防ぐためのデータチェックや、エラーメッセージによる再入力を促す機能の組み込みを重視します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "フールプルーフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "フェールセーフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "フェールソフト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "フォールトトレランス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q24.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.11",
+        "q24.12",
+        "q24.13",
+        "q24.14"
+      ],
+      "kind": "compare",
+      "title": "誤入力に強い設計",
+      "rows": [
+        [
+          "フールプルーフ",
+          "正しいです"
+        ],
+        [
+          "フェールセーフ",
+          "誤りです"
+        ],
+        [
+          "フェールソフト",
+          "誤りです"
+        ],
+        [
+          "フォールトトレランス",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "q24.11": 0,
+        "q24.12": 1,
+        "q24.13": 2,
+        "q24.14": 3
+      }
+    }
+  ]
+}

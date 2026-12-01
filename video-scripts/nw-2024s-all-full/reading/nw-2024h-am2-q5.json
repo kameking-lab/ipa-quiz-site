@@ -1,0 +1,252 @@
+{
+  "question_id": "nw-2024h-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 5,
+    "prompt": "5個のノードA~Eから構成される図のネットワークにおいて、Aをルートノードとするスパニングツリーを構築した。このとき、スパニングツリー上で隣接するノードはどれか。ここで、図中の数値は対応する区間のコストを表すものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AとE"
+      },
+      {
+        "label_official": "イ",
+        "text": "BとC"
+      },
+      {
+        "label_official": "ウ",
+        "text": "CとD"
+      },
+      {
+        "label_official": "エ",
+        "text": "DとE"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "スパニングツリーを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。スパニングツリー。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5個のノードAからイーから構成される図のネットワークにおいて、Aをルートノードとするスパニングツリーを構築した。このとき、スパニングツリー上で隣接するノードはどれか。ここで、図中の数値は対応する区間のコストを表すものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "5個のノードを結ぶ線のコストです。エーとビーは1、エーとイーは4、エーとディーは7。ビーとイーは2、ビーとシーは4。イーとディーは3、イーとシーは1、シーとディーは3です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。AとE。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。BとC。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。CとD。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。DとE。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スパニングツリーを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。DとE。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、DとE、という内容でした。条件はエーを根として、各区間のコストを足すことです。ビーからエーへは直接1です。イーはビー経由で2足す1、合計3です。シーはイー経由で1足す3、合計4です。ディーはイー経由で3足す3、合計6です。エーへ直接行く7より小さく、シー経由の7よりも小さいので、ディーとイーを結びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "枝1本の安さではなく、各ノードから根までの合計値を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "AとE",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "BとC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "CとD",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "DとE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-audit-20260924/st-2024h-am2-q5.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.11",
+      "kind": "calc",
+      "title": "スパニングツリー",
+      "rows": [
+        [
+          "BからA",
+          "1"
+        ],
+        [
+          "EからA",
+          "2 ＋ 1 ＝ 3"
+        ],
+        [
+          "CからA",
+          "1 ＋ 2 ＋ 1 ＝ 4"
+        ],
+        [
+          "DからA",
+          "3 ＋ 2 ＋ 1 ＝ 6"
+        ]
+      ],
+      "pinned_numbers": [
+        "根はA",
+        "区間のコストは1〜7"
+      ],
+      "progressive": true
+    }
+  ]
+}

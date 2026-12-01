@@ -1,0 +1,2121 @@
+{
+  "question_id": "nw-2024h-pm2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 2,
+    "prompt": "電子メールを用いた製品サポートに関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "Y 社は，企業向けに IT 製品を販売する会社であり，電子メール（以下，メールという）を使用して，販売した製品のサポートを行っている。Y 社では，取扱製品の増加に伴って，サポート体制の強化が必要になってきた。そこで，サポート業務の一部を，サポートサービス専門会社の Z 社に委託することを決定し，Y 社の情報システム部の X 主任が，委託時のメールの運用方法を検討することになった。",
+      "Y 社のネットワーク構成を図1に，外部 DNS サーバ Y が管理するゾーン情報を図2に，社内 DNS サーバ Y が管理するゾーン情報を図3に示す。",
+      "Y 社では，サポート契約を締結した顧客企業の担当者（以下，顧客という）からの製品サポート依頼を，社内メールサーバ Y に設定された問合せ窓口のメールアドレスである，support@y-sha.com で受け付けている。このメールアドレスはグループアドレスであり，support@y-sha.com 宛てのメールは，Y 社のサポート担当者のメールアドレスに配信される。サポート担当者は，送信元メールアドレスが support@y-sha.com にセットされた製品サポートのメール（以下，サポートメールという）を，社内メールサーバ Y を使用して顧客に返信している。",
+      "〔Y 社のネットワーク構成とセキュリティ対策の背景〕",
+      "Y 社のネットワーク構成とメールのなりすまし防止などの情報セキュリティ対策の背景について次に示す。",
+      "サポート担当者が送信したサポートメールが①社内メールサーバ Y からメール中継サーバに転送されるとき，②DNS ラウンドロビンによってメール中継サーバ Y1 又は Y2 に振り分けられる。",
+      "転送先のメール中継サーバが障害などで応答しないとき，社内メールサーバ Y は，他方のメール中継サーバ宛てに転送する機能をもつ。",
+      "顧客が送信したサポートメールがメール中継サーバに転送されるときは，外部 DNS サーバ Y に登録された MX レコードの ［a］ 値によって，平常時は，ホスト名が ［b］ のメール中継サーバが選択される。",
+      "FW には，インターネットから DMZ のサーバ宛ての通信に対して，静的 NAT が設定されている。",
+      "FW に設定されている静的 NAT を表1に示す。",
+      "送信元メールアドレスの詐称の有無に対しては，DNS の ［c］ と呼ばれる名前解決によって，送信元メールサーバの IP アドレスからメールサーバの FQDN を取得し，その FQDN と送信元メールアドレスのドメイン名が一致した場合，詐称されていないと判定する検査方法が考えられる。しかし，③攻撃者は，自身が管理する DNS サーバの PTR レコードに不正な情報を登録することができるので，ドメイン名が一致しても詐称されているおそれがあることから，検査方法としては不十分である。このような背景から，受信側のメールサーバが送信元メールアドレスの詐称の有無を正しく判定できるようにする手法として，送信ドメイン認証が生まれた。",
+      "送信ドメイン認証の技術には，送信元 IP アドレスを基に，正規のサーバから送られたかどうかを検証する SPF（Sender Policy Framework）や，送られたメールのヘッダーに挿入された電子署名の真正性を検証する DKIM（DomainKeys Identified Mail）などがある。Y 社では SPF 及び DKIM の両方を導入している。",
+      "〔Y 社が導入している SPF の概要〕",
+      "SPF では，送信者のなりすましの有無を受信者が検証できるようにするために，送信者のドメインのゾーン情報を管理する権威 DNS サーバに，SPF で利用する情報（以下，SPF レコードという）を登録する。Y 社では，外部 DNS サーバ Y に SPF レコードを TXT レコードとして登録している。",
+      "Y 社が登録している SPF レコードを図4に示す。",
+      "Y 社が導入している SPF による送信ドメイン認証の流れを次に示す。",
+      "(ⅰ) サポート担当者は，送信元メールアドレスが support@y-sha.com にセットされたサポートメールを，顧客宛てに送信する。",
+      "(ⅱ) サポートメールは，社内メールサーバ Y からメール中継サーバ Y1 又は Y2 を経由して，顧客のメールサーバに転送される。",
+      "(ⅲ) 顧客のメールサーバは，メール中継サーバ Y1 又は Y2 から，メール転送プロトコルである ［d］ の ［e］ コマンドで指定されたメールアドレスのドメイン名の ［f］ を入手する。顧客のメールサーバは，DNS を利用して，［f］ ドメインのゾーン情報を管理する外部 DNS サーバ Y に登録されている SPF レコードを取得する。",
+      "(ⅳ) 顧客のメールサーバは，④取得した SPF レコードに登録された情報を基に，送信元のメールサーバの正当性を検査する。",
+      "(ⅴ) 正当なメールサーバから送信されたメールなので，なりすましメールではないと判断してメールを受信する。なお，正当でないメールサーバから送信されたメールは，なりすましメールと判断して，受信したメールの隔離又は廃棄などを行う。",
+      "〔Y 社が導入している DKIM の概要〕",
+      "DKIM は，送信側のメールサーバでメールに電子署名を付与し，受信側のメールサーバで電子署名の真正性を検証することで，送信者のドメイン認証を行う。電子署名のデータは，メールの ［g］ 及び本文を基に生成される。",
+      "DKIM では，送信者のドメインのゾーン情報を管理する権威 DNS サーバを利用して，電子署名の真正性の検証に使用する鍵を公開する。鍵長は，2,048 ビットより大きな鍵を利用することも可能である。しかし，DNS をトランスポートプロトコルである ［h］ で利用する場合は，DNS メッセージの最大長が ［i］ バイトという制限があるので，［i］ バイトに収まる鍵長として，一般に 2,048 ビットの鍵が利用される。",
+      "DKIM の電子署名には，第三者認証局（以下，CA という）が発行した電子証明書を利用せずに，各サイトの管理者が生成する鍵が利用できる。",
+      "Y 社では，Y 社のネットワーク運用管理者が生成した鍵などの DKIM で利用する情報（以下，DKIM レコードという）を，外部 DNS サーバ Y に TXT レコードとして登録している。",
+      "Y 社が登録している DKIM レコードを図5に，DKIM レコード中のタグの説明を表2に示す。",
+      "DKIM における送信側は，電子署名データなどを登録した DKIM-Signature ヘッダーを作成して送信するメールに付加する処理（以下，DKIM 処理という）を行う。DKIM では，一つのドメイン中に複数のセレクターを設定することができ，セレクターごとに異なる鍵が使用できる。セレクターは，DNS サーバに登録された DKIM レコードを識別するためのキーとして利用される。",
+      "DKIM-Signature ヘッダー中のタグの説明を表3に示す。ここで，DKIM-Signature ヘッダーの構成図は省略する。",
+      "Y 社は，顧客宛てのサポートメールに対する DKIM 処理を，メール中継サーバ Y1 及び Y2 で行っている。Y 社では，ドメイン名が y-sha.com でセレクター名が sel.ysha のセレクターを設定している。Y 社が送信するメールの DKIM-Signature ヘッダー中の s タグには，図5中に示したセレクター名の sel.ysha が登録されている。",
+      "Y 社が導入している DKIM による送信ドメイン認証の流れを次に示す。",
+      "(ⅰ) サポート担当者は，送信元メールアドレスが support@y-sha.com にセットされたサポートメールを，顧客宛てに送信する。",
+      "(ⅱ) サポートメールは，社内メールサーバ Y からメール中継サーバ Y1 又は Y2 を経由して，顧客のメールサーバに転送される。",
+      "(ⅲ) メール中継サーバ Y1 又は Y2 は，サポートメールに付加する DKIM-Signature ヘッダー中に電子署名データなどを登録して，顧客のメールサーバに転送する。",
+      "(ⅳ) 顧客のメールサーバは，DKIM-Signature ヘッダー中の d タグに登録されたドメイン名である y-sha.com と s タグに登録されたセレクター名を基に，DNS を利用して，当該ドメインのゾーン情報を管理する外部 DNS サーバ Y に登録されている DKIM レコードを取得する。",
+      "(ⅴ) 顧客のメールサーバは，⑤取得した DKIM レコードに登録された情報を基に，電子署名の真正性を検査する。",
+      "(ⅵ) 正当なメールサーバから送信されたメールなので，なりすましメールではないと判断してメールを受信する。なお，正当でないメールサーバから送信されたメールは，なりすましメールと判断して，受信したメールの隔離又は廃棄などを行う。",
+      "〔Z 社に委託するメールの運用方法の検討〕",
+      "まず，X 主任は，自社のメールシステムのセキュリティ運用規程に，次の規定があることを確認した。",
+      "(あ) 社内メールサーバ Y には，Y 社に勤務する従業員以外のメールボックスは設定しないこと",
+      "(い) 社内の PC によるメール送受信は，社内メールサーバ Y を介して行うこと",
+      "(う) メール中継サーバ Y1 及び Y2 にはメールボックスは設定せず，社内メールサーバ Y から社外宛て，及び社外から社内メールサーバ Y 宛てのメールだけを中継すること",
+      "(え) Y 社のドメインを利用するメールには，なりすまし防止などの情報セキュリティ対策を講じること",
+      "次に，メールの運用方法の検討に当たって，X 主任は，Z 社のネットワーク構成とサポート体制を調査した。",
+      "Z 社のネットワーク構成を図6に，外部 DNS サーバ Z が管理するゾーン情報を図7に示す。",
+      "Z 社は，複数の企業から受託したメールを用いたサポート業務を，チームを編成して対応している。",
+      "X 主任は，Z 社のネットワーク構成，サポート体制及び Y 社のメールシステムのセキュリティ運用規程を基に，Z 社に委託するメールによるサポート方法を，次のようにまとめた。",
+      "Z 社のサポートチーム Y のサポート担当者は，現在使用している問合せ窓口のメールアドレス support@y-sha.com でサポート業務を行う。",
+      "support@y-sha.com 宛てのメール中から，Z 社に委託した製品のサポート依頼メール及びサポート途中のメールが抽出されて，Z 社のサポートチーム Y のグループアドレス宛てに転送されるようにする。",
+      "サポートチーム Y のサポート担当者は，送信元メールアドレスが support@y-sha.com にセットされたサポートメールを，社内メールサーバ Z を使用して Y 社の顧客宛てに送信する。",
+      "次に，セキュリティ運用規程の(え)に対応するために，Z 社に委託するサポートメールへの SPF と DKIM の導入方法を検討した。",
+      "SPF には，⑥DNS サーバに SPF で利用する情報を登録することで対応できると考えた。",
+      "DKIM には，図6中のメール中継サーバ Z で，送信元メールアドレスが support@y-sha.com のメールに対して DKIM 処理を行うことで対応できると考えた。このとき，顧客のメールサーバが，外部 DNS サーバ Y を使用して DKIM の検査を行うことができるように，DKIM-Signature ヘッダー中の d タグで指定するドメイン名には ［j］ を登録し，⑦s タグで指定するセレクター名は sel.zsha として，Y 社と異なる鍵を電子署名に利用できるようにする。また，外部 DNS サーバ Y に，sel.zsha セレクター用の DKIM レコードを追加登録する。",
+      "委託時のメールの運用方法がまとまったので，検討結果を上司の W 課長に説明したところ，⑧“Z 社のサポートチーム Y 以外の部署の従業員が，送信元メールアドレスに support@y-sha.com をセットしてサポート担当者になりすました場合，顧客のメールサーバでは，なりすましを検知できない”，との指摘を受けた。そこで，X 主任は，追加で実施する対策について調査した結果，S/MIME（Secure/MIME）の導入が有効であることが分かった。",
+      "〔S/MIME の調査と実施策〕",
+      "S/MIME では，受信者の MUA（Mail User Agent）によるメールに付与された電子署名の真正性の検証で，なりすましやメール内容の改ざんが検知できる。",
+      "MUA による電子署名の付与及び電子署名の検証の手順を表4に示す。",
+      "X 主任は，S/MIME 導入に当たって Y 社と Z 社が実施すべき事項について検討し，次の四つの実施事項をまとめた。",
+      "Y 社のホームページ上で，サポートメールへの S/MIME の導入をアナウンスし，なりすまし防止対策を強化することを顧客に周知する。",
+      "取得した電子証明書は，Z 社にも秘密鍵と併せて提供する。",
+      "Y 社のサポート担当者及び Z 社のサポートチーム Y のサポート担当者は，自身の PC に電子証明書と秘密鍵をインストールする。",
+      "Y 社及び Z 社のサポート担当者は，送信するメールに電子署名を付与する。",
+      "X 主任は，サポートメールに SPF と DKIM だけでなく新たに S/MIME も導入したメールの運用方法と，サポート委託を開始するまでに Y 社及び Z 社で実施すべき事項を W 課長に報告した。報告内容が承認されたので，X 主任は，委託時のメールの運用を開始するまでの手順書の作成，及び Z 社の窓口担当者との調整に取り掛かった。",
+      "設問1(1)。本文中の下線①について，転送先のメール中継サーバの FQDN を答えよ。",
+      "設問1(2)。本文中の下線②について，社内メールサーバ Y からメール中継サーバ Y1 又は Y2 へのメール転送時に，振分けの偏りを小さくするために実施している方策を，25 字以内で答えよ。",
+      "設問1(3)。本文中の ［a］ 〜 ［c］ に入れる適切な字句を答えよ。",
+      "設問1(4)。表1中の ［ ア ］，［ イ ］ に入れる適切な IP アドレスを答えよ。",
+      "設問1(5)。本文中の下線③について，攻撃者が PTR レコードに対して行う不正な操作の内容を，次に示す図8を参照して 45 字以内で答えよ。",
+      "設問2(1)。図4中の ［ ウ ］，［ エ ］ に入れる適切な IP アドレスを答えよ。",
+      "設問2(2)。本文中の ［d］ 〜 ［f］ に入れる適切な字句を答えよ。",
+      "設問2(3)。本文中の下線④について，正当性の確認方法を，50 字以内で答えよ。",
+      "設問3(1)。本文中の ［g］ 〜 ［i］ に入れる適切な字句又は数値を答えよ。",
+      "設問3(2)。図5の DKIM レコードで指定されている暗号化方式のアルゴリズム名，及び表2中の ［ オ ］ に入れる適切な鍵名を答えよ。",
+      "設問3(3)。本文中の下線⑤について，電子署名の真正性の検査によって送信者がなりすまされていないことが分かる理由を，50 字以内で答えよ。",
+      "設問4(1)。本文中の下線⑥について，登録する DNS サーバ名及び DNS サーバに登録する情報を，それぞれ，図1又は図6中の字句を用いて答えよ。",
+      "設問4(2)。本文中の ［j］ に入れる適切な字句を答えよ。",
+      "設問4(3)。本文中の下線⑦について，異なる鍵を利用することによる，Y 社におけるセキュリティ面の利点を，50 字以内で答えよ。",
+      "設問4(4)。本文中の下線⑧について，顧客のメールサーバでは，なりすましを検知できない理由を，40 字以内で答えよ。",
+      "設問5。エスマイムの調査と実施策について答えよ。",
+      "設問5(1)。表4中の下線⑨の電子署名データの作成方法を、25字以内で答えよ。",
+      "設問5(2)。表4中の下線⑩のハッシュ値aを取り出す方法を、20字以内で答えよ。",
+      "設問5(3)。表4中の下線⑪について、どのような状態になれば改ざんされていないと判断できるかを、25字以内で答えよ。",
+      "不備により設問5（1）～（3）は成立しない。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の下線①について，転送先のメール中継サーバの FQDN を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線②について，社内メールサーバ Y からメール中継サーバ Y1 又は Y2 へのメール転送時に，振分けの偏りを小さくするために実施している方策を，25 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "本文中の ［a］ 〜 ［c］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問1(4)",
+        "prompt": "表1中の ［ ア ］，［ イ ］ に入れる適切な IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問1(5)",
+        "prompt": "本文中の下線③について，攻撃者が PTR レコードに対して行う不正な操作の内容を，次に示す図8を参照して 45 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "図4中の ［ ウ ］，［ エ ］ に入れる適切な IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の ［d］ 〜 ［f］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の下線④について，正当性の確認方法を，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の ［g］ 〜 ［i］ に入れる適切な字句又は数値を答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "図5の DKIM レコードで指定されている暗号化方式のアルゴリズム名，及び表2中の ［ オ ］ に入れる適切な鍵名を答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "本文中の下線⑤について，電子署名の真正性の検査によって送信者がなりすまされていないことが分かる理由を，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の下線⑥について，登録する DNS サーバ名及び DNS サーバに登録する情報を，それぞれ，図1又は図6中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の ［j］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問4(3)",
+        "prompt": "本文中の下線⑦について，異なる鍵を利用することによる，Y 社におけるセキュリティ面の利点を，50 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(4)",
+        "prompt": "本文中の下線⑧について，顧客のメールサーバでは，なりすましを検知できない理由を，40 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(1)",
+        "prompt": "表4中の下線⑨の電子署名データの作成方法を、25字以内で答えよ。",
+        "status": "invalid_official"
+      },
+      {
+        "label": "設問5(2)",
+        "prompt": "表4中の下線⑩のハッシュ値aを取り出す方法を、20字以内で答えよ。",
+        "status": "invalid_official"
+      },
+      {
+        "label": "設問5(3)",
+        "prompt": "表4中の下線⑪について、どのような状態になれば改ざんされていないと判断できるかを、25字以内で答えよ。",
+        "status": "invalid_official"
+      }
+    ],
+    "answer_example": "| 設問 | 解答例・解答の要点 | 備考 |\n| --- | --- | --- |\n| 設問1(1) | mail.y-sha.lan | |\n| 設問1(2) | TTLを60秒と短い値にしている。 | |\n| 設問1(3) a / b / c | Preference / y-mail2 / 逆引き | |\n| 設問1(4) ア / イ | 200.a.b.1 / 192.168.0.1 | |\n| 設問1(5) | メールサーバのFQDNに，詐称したメールアドレスのドメイン名を登録する。 | |\n| 設問2(1) ウ / エ | 200.a.b.1 / 200.a.b.2 | 順不同 |\n| 設問2(2) d / e / f | SMTP / MAIL FROM / y-sha.com | |\n| 設問2(3) | 送信元のメールサーバのIPアドレスが，SPFレコードの中に登録されていること | |\n| 設問3(1) g / h / i | ヘッダー / UDP / 512 | |\n| 設問3(2) アルゴリズム名 / オ | RSA / 公開鍵 | |\n| 設問3(3) | 受信したメールが正規のメールサーバから送信されたものかどうかが分かるから | |\n| 設問4(1) DNSサーバ名 | 外部DNSサーバY，y-ns1 | |\n| 設問4(1) 登録する情報 | メール中継サーバZのIPアドレス，z-mail1のIPアドレス | |\n| 設問4(2) j | y-sha.com | |\n| 設問4(3) | メール中継サーバZから鍵が漏えいしても，Y社で実施中のDKIMの処理は影響を受けない。 | |\n| 設問4(4) | なりすましメールも，メール中継サーバZから社外に転送されるから | |\n| 設問5(1)～(3) | 不備により設問が成立しない。 | |",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "",
+          "answer": "mail.y-sha.lan"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "",
+          "answer": "TTLを60秒と短い値にしている。"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "a",
+          "answer": "Preference"
+        },
+        {
+          "field": "b",
+          "answer": "y-mail2"
+        },
+        {
+          "field": "c",
+          "answer": "逆引き"
+        }
+      ],
+      "設問1(4)": [
+        {
+          "field": "ア",
+          "answer": "200.a.b.1"
+        },
+        {
+          "field": "イ",
+          "answer": "192.168.0.1"
+        }
+      ],
+      "設問1(5)": [
+        {
+          "field": "",
+          "answer": "メールサーバのFQDNに，詐称したメールアドレスのドメイン名を登録する。"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "ウ",
+          "answer": "200.a.b.1"
+        },
+        {
+          "field": "エ",
+          "answer": "200.a.b.2"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "d",
+          "answer": "SMTP"
+        },
+        {
+          "field": "e",
+          "answer": "MAIL FROM"
+        },
+        {
+          "field": "f",
+          "answer": "y-sha.com"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "",
+          "answer": "送信元のメールサーバのIPアドレスが，SPFレコードの中に登録されていること"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "g",
+          "answer": "ヘッダー"
+        },
+        {
+          "field": "h",
+          "answer": "UDP"
+        },
+        {
+          "field": "i",
+          "answer": "512"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "アルゴリズム名",
+          "answer": "RSA"
+        },
+        {
+          "field": "オ",
+          "answer": "公開鍵"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "",
+          "answer": "受信したメールが正規のメールサーバから送信されたものかどうかが分かるから"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "DNSサーバ名",
+          "answer": "外部DNSサーバY、y-ns1"
+        },
+        {
+          "field": "登録する情報",
+          "answer": "メール中継サーバZのIPアドレス、z-mail1のIPアドレス"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "j",
+          "answer": "y-sha.com"
+        }
+      ],
+      "設問4(3)": [
+        {
+          "field": "",
+          "answer": "メール中継サーバZから鍵が漏えいしても，Y社で実施中のDKIMの処理は影響を受けない。"
+        }
+      ],
+      "設問4(4)": [
+        {
+          "field": "",
+          "answer": "なりすましメールも，メール中継サーバZから社外に転送されるから"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。サポートメールの送信認証。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールを用いた製品サポートに関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ワイ社は、企業向けに IT 製品を販売する会社であり、電子メール、以下、メールという、を使用して、販売した製品のサポートを行っている。ワイ社では、取扱製品の増加に伴って、サポート体制の強化が必要になってきた。そこで、サポート業務の一部を、サポートサービス専門会社の ゼット社に委託することを決定し、ワイ社の情報システム部の エックス主任が、委託時のメールの運用方法を検討することになった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ワイ社のネットワーク構成を図1に、外部 ディーエヌエス サーバ Y が管理するゾーン情報を図2に、社内 ディーエヌエス サーバ Y が管理するゾーン情報を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ワイ社のネットワーク構成、抜粋、インターネットに ワイ社の エフダブリュー が接続している。エフダブリュー には ディーエムゼット、破線の枠、の エル2スイッチ と内部 ラン、破線の枠、の エル3スイッチ が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ディーエムゼット の エル2スイッチ には、メール中継サーバ Y1、yハイフンmail1、メール中継サーバ Y2、yハイフンmail2、外部 ディーエヌエス サーバ Y、yハイフンns1、が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 外部 ディーエヌエス サーバ Y が管理するゾーン情報、抜粋、次の5行のゾーン情報である。1行目 $ティーティーエル 172800。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "2行目 yハイフンshaドットcom. IN エムエックス 20 yハイフンmail1ドットyハイフンshaドットcom.。3行目 yハイフンshaドットcom. IN エムエックス 1 yハイフンmail2ドットyハイフンshaドットcom.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "4行目 yハイフンmail1ドットyハイフンshaドットcom. IN A 200ドットエードットビードット1。5行目 yハイフンmail2ドットyハイフンshaドットcom. IN A 200ドットエードットビードット2。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注記 200ドットエードットビードット1 及び 200ドットエードットビードット2 はグローバル アイピー アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図3 社内 ディーエヌエス サーバ Y が管理するゾーン情報、抜粋、次の6行のゾーン情報である。1行目 $ティーティーエル 172800。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "2行目 yハイフンmail3ドットyハイフンshaドットlan. IN A 192ドット168ドット1ドット1。3行目 mailドットyハイフンshaドットlan. 60 IN A 192ドット168ドット0ドット1。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.14",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "4行目 mailドットyハイフンshaドットlan. 60 IN A 192ドット168ドット0ドット2。5行目 yハイフンmail1ドットyハイフンshaドットlan. IN A 192ドット168ドット0ドット1。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.15",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "6行目 yハイフンmail2ドットyハイフンshaドットlan. IN A 192ドット168ドット0ドット2。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.16",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ワイ社では、サポート契約を締結した顧客企業の担当者、以下、顧客という、からの製品サポート依頼を、社内メールサーバ Y に設定された問合せ窓口のメールアドレスである、support@yハイフンshaドットcom で受け付けている。このメールアドレスはグループアドレスであり、support@yハイフンshaドットcom 宛てのメールは、ワイ社のサポート担当者のメールアドレスに配信される。サポート担当者は、送信元メールアドレスが support@yハイフンshaドットcom にセットされた製品サポートのメール、以下、サポートメールという、を、社内メールサーバ Y を使用して顧客に返信している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.17",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ワイ社のネットワーク構成とセキュリティ対策の背景。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.18",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ワイ社のネットワーク構成とメールのなりすまし防止などの情報セキュリティ対策の背景について次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "サポート担当者が送信したサポートメールが丸1、社内メールサーバ ワイ からメール中継サーバに転送されるとき、丸2、ディーエヌエス ラウンドロビンによってメール中継サーバ Y1 又は Y2 に振り分けられる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "転送先のメール中継サーバが障害などで応答しないとき、社内メールサーバ Y は、他方のメール中継サーバ宛てに転送する機能をもつ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "顧客が送信したサポートメールがメール中継サーバに転送されるときは、外部 ディーエヌエス サーバ Y に登録された エムエックス レコードの 空欄エー 値によって、平常時は、ホスト名が 空欄ビー のメール中継サーバが選択される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.22",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エフダブリュー には、インターネットから ディーエムゼット のサーバ宛ての通信に対して、静的 ナット が設定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.23",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "エフダブリュー に設定されている静的 ナット を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.24",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "表1 エフダブリュー に設定されている静的 ナット、抜粋、列は 宛先のホスト、宛先 アイピー アドレス、変換後の アイピー アドレス。1行目 yハイフンmail1ドットyハイフンshaドットcom、空欄ア、空欄イ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.25",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "2行目 yハイフンmail2ドットyハイフンshaドットcom、省略、省略。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.26",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "送信元メールアドレスの詐称の有無に対しては、ディーエヌエス の 空欄シー と呼ばれる名前解決によって、送信元メールサーバの アイピー アドレスからメールサーバの エフキューディーエヌ を取得し、その エフキューディーエヌ と送信元メールアドレスのドメイン名が一致した場合、詐称されていないと判定する検査方法が考えられる。しかし、丸3、攻撃者は、自身が管理する ディーエヌエス サーバの ピーティーアール レコードに不正な情報を登録することができるので、ドメイン名が一致しても詐称されているおそれがあることから、検査方法としては不十分である。このような背景から、受信側のメールサーバが送信元メールアドレスの詐称の有無を正しく判定できるようにする手法として、送信ドメイン認証が生まれた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.27",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "送信ドメイン認証の技術には、送信元 アイピー アドレスを基に、正規のサーバから送られたかどうかを検証する エスピーエフ、Sender Policy Framework、や、送られたメールのヘッダーに挿入された電子署名の真正性を検証する ディーキム、DomainKeys Identified Mail、などがある。ワイ社では エスピーエフ 及び ディーキム の両方を導入している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.28",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ワイ社が導入している エスピーエフ の概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.29",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "エスピーエフ では、送信者のなりすましの有無を受信者が検証できるようにするために、送信者のドメインのゾーン情報を管理する権威 ディーエヌエス サーバに、エスピーエフ で利用する情報、以下、エスピーエフ レコードという、を登録する。ワイ社では、外部 ディーエヌエス サーバ Y に エスピーエフ レコードを TXT レコードとして登録している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.30",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ワイ社が登録している エスピーエフ レコードを図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.31",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図4 ワイ社が登録している エスピーエフ レコード。次の1行のレコードである。yハイフンshaドットcom. IN TXT \"vイコールspf1たすip4、空欄ウ +ip4、空欄エ -all\"。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.32",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ワイ社が導入している エスピーエフ による送信ドメイン認証の流れを次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.33",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "i、サポート担当者は、送信元メールアドレスが support@yハイフンshaドットcom にセットされたサポートメールを、顧客宛てに送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.34",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "ii、サポートメールは、社内メールサーバ ワイ からメール中継サーバ Y1 又は Y2 を経由して、顧客のメールサーバに転送される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.35",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "iii、顧客のメールサーバは、メール中継サーバ Y1 又は Y2 から、メール転送プロトコルである 空欄ディー の 空欄イー コマンドで指定されたメールアドレスのドメイン名の 空欄エフ を入手する。顧客のメールサーバは、ディーエヌエス を利用して、空欄エフ ドメインのゾーン情報を管理する外部 ディーエヌエス サーバ Y に登録されている エスピーエフ レコードを取得する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.36",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "iv、顧客のメールサーバは、丸4、取得した エスピーエフ レコードに登録された情報を基に、送信元のメールサーバの正当性を検査する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.37",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "v、正当なメールサーバから送信されたメールなので、なりすましメールではないと判断してメールを受信する。なお、正当でないメールサーバから送信されたメールは、なりすましメールと判断して、受信したメールの隔離又は廃棄などを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.38",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "ワイ社が導入している ディーキム の概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.39",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "ディーキム は、送信側のメールサーバでメールに電子署名を付与し、受信側のメールサーバで電子署名の真正性を検証することで、送信者のドメイン認証を行う。電子署名のデータは、メールの 空欄ジー 及び本文を基に生成される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.40",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "ディーキム では、送信者のドメインのゾーン情報を管理する権威 ディーエヌエス サーバを利用して、電子署名の真正性の検証に使用する鍵を公開する。鍵長は、2、048 ビットより大きな鍵を利用することも可能である。しかし、ディーエヌエス をトランスポートプロトコルである 空欄エイチ で利用する場合は、ディーエヌエス メッセージの最大長が 空欄アイ バイトという制限があるので、空欄アイ バイトに収まる鍵長として、一般に 2、048 ビットの鍵が利用される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.41",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "ディーキム の電子署名には、第三者認証局、以下、CA という、が発行した電子証明書を利用せずに、各サイトの管理者が生成する鍵が利用できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.42",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "ワイ社では、ワイ社のネットワーク運用管理者が生成した鍵などの ディーキム で利用する情報、以下、ディーキム レコードという、を、外部 ディーエヌエス サーバ Y に TXT レコードとして登録している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.43",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ワイ社が登録している ディーキム レコードを図5に、ディーキム レコード中のタグの説明を表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.44",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "図5 ワイ社が登録している ディーキム レコード。次の1行のレコードである。selドットysha.アンダースコアdomainkeyドットyハイフンshaドットcom. IN TXT \"vイコールディーキム1、ケーイコールrsa、ティーイコールs、ピーイコール、省略、\"。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.45",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "注記 selドットysha は、yハイフンshaドットcom で運用するセレクター名を示し、yハイフンshaドットcom. は、電子署名を行うドメイン名を示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.46",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "表2 ディーキム レコード中のタグの説明、抜粋、列は タグ、説明。v、バージョン番号を示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.47",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "指定する場合はディーキム1とする。k、電子署名の作成の際に利用する鍵の形式を指定する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.48",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "t、ディーキム の運用状態が本番運用モードの場合はsを指定する。p、Base64 でエンコードした 空欄オ のデータを指定する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.49",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ディーキム における送信側は、電子署名データなどを登録した ディーキム-Signature ヘッダーを作成して送信するメールに付加する処理、以下、ディーキム 処理という、を行う。ディーキム では、一つのドメイン中に複数のセレクターを設定することができ、セレクターごとに異なる鍵が使用できる。セレクターは、ディーエヌエス サーバに登録された ディーキム レコードを識別するためのキーとして利用される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.50",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "ディーキム-Signature ヘッダー中のタグの説明を表3に示す。ここで、ディーキム-Signature ヘッダーの構成図は省略する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.51",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "表3 ディーキム-Signature ヘッダー中のタグの説明、抜粋、列は タグ、説明。b、Base64 でエンコードした電子署名データ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.52",
+      "role": "figure_overview",
+      "source_ref": "figure8",
+      "say": "d、電子署名を行ったドメイン名。s、複数の ディーキム レコードの中から鍵を取得する際に、検索キーとして利用するセレクター名。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.53",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "ワイ社は、顧客宛てのサポートメールに対する ディーキム 処理を、メール中継サーバ Y1 及び Y2 で行っている。ワイ社では、ドメイン名が yハイフンshaドットcom でセレクター名が selドットysha のセレクターを設定している。ワイ社が送信するメールの ディーキム-Signature ヘッダー中の エス タグには、図5中に示したセレクター名の selドットysha が登録されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.54",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "ワイ社が導入している ディーキム による送信ドメイン認証の流れを次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.55",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "i、サポート担当者は、送信元メールアドレスが support@yハイフンshaドットcom にセットされたサポートメールを、顧客宛てに送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.56",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "ii、サポートメールは、社内メールサーバ ワイ からメール中継サーバ Y1 又は Y2 を経由して、顧客のメールサーバに転送される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.57",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "iii、メール中継サーバ Y1 又は Y2 は、サポートメールに付加する ディーキム-Signature ヘッダー中に電子署名データなどを登録して、顧客のメールサーバに転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.58",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "iv、顧客のメールサーバは、ディーキム-Signature ヘッダー中の ディー タグに登録されたドメイン名である yハイフンshaドットcom と エス タグに登録されたセレクター名を基に、ディーエヌエス を利用して、当該ドメインのゾーン情報を管理する外部 ディーエヌエス サーバ Y に登録されている ディーキム レコードを取得する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.59",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "v、顧客のメールサーバは、丸5、取得した ディーキム レコードに登録された情報を基に、電子署名の真正性を検査する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.60",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "vi、正当なメールサーバから送信されたメールなので、なりすましメールではないと判断してメールを受信する。なお、正当でないメールサーバから送信されたメールは、なりすましメールと判断して、受信したメールの隔離又は廃棄などを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.61",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "ゼット社に委託するメールの運用方法の検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.62",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "まず、エックス主任は、自社のメールシステムのセキュリティ運用規程に、次の規定があることを確認した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.63",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "あ、社内メールサーバ Y には、ワイ社に勤務する従業員以外のメールボックスは設定しないこと。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.64",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "い、社内の PC によるメール送受信は、社内メールサーバ Y を介して行うこと。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.65",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "う、メール中継サーバ Y1 及び Y2 にはメールボックスは設定せず、社内メールサーバ ワイ から社外宛て、及び社外から社内メールサーバ Y 宛てのメールだけを中継すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.66",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "え、ワイ社のドメインを利用するメールには、なりすまし防止などの情報セキュリティ対策を講じること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.67",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "次に、メールの運用方法の検討に当たって、エックス主任は、ゼット社のネットワーク構成とサポート体制を調査した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.68",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "ゼット社のネットワーク構成を図6に、外部 ディーエヌエス サーバ Z が管理するゾーン情報を図7に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.69",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "図6 ゼット社のネットワーク構成、抜粋、ゼット社の エフダブリュー はインターネットに接続し、インターネットには図1に示した ワイ社のネットワークも接続している。ゼット社の エフダブリュー には エル2スイッチ と エル3スイッチ が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.70",
+      "role": "figure_overview",
+      "source_ref": "figure9",
+      "say": "エル2スイッチ には外部 ディーエヌエス サーバ Z、zハイフンns1、とメール中継サーバ Z、zハイフンmail1、が接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.71",
+      "role": "figure_overview",
+      "source_ref": "figure10",
+      "say": "図7 外部 ディーエヌエス サーバ Z が管理するゾーン情報、抜粋、次の2行のゾーン情報である。1行目 zハイフンshaドットcoドットjp. IN エムエックス 10 zハイフンmail1ドットzハイフンshaドットcoドットjp.。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.72",
+      "role": "figure_overview",
+      "source_ref": "figure10",
+      "say": "2行目 zハイフンmail1ドットzハイフンshaドットcoドットjp. IN A 222ドットシードットディードット1。注記 222ドットシードットディードット1 はグローバル アイピー アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.73",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "ゼット社は、複数の企業から受託したメールを用いたサポート業務を、チームを編成して対応している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.74",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "エックス主任は、ゼット社のネットワーク構成、サポート体制及び ワイ社のメールシステムのセキュリティ運用規程を基に、ゼット社に委託するメールによるサポート方法を、次のようにまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.75",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "ゼット社のサポートチーム ワイ のサポート担当者は、現在使用している問合せ窓口のメールアドレス support@yハイフンshaドットcom でサポート業務を行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.76",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "support@yハイフンshaドットcom 宛てのメール中から、ゼット社に委託した製品のサポート依頼メール及びサポート途中のメールが抽出されて、ゼット社のサポートチーム ワイ のグループアドレス宛てに転送されるようにする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.77",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "サポートチーム ワイ のサポート担当者は、送信元メールアドレスが support@yハイフンshaドットcom にセットされたサポートメールを、社内メールサーバ Z を使用して ワイ社の顧客宛てに送信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.78",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "次に、セキュリティ運用規程の、え、に対応するために、ゼット社に委託するサポートメールへの エスピーエフ と ディーキム の導入方法を検討した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.79",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "エスピーエフ には、丸6、ディーエヌエス サーバに エスピーエフ で利用する情報を登録することで対応できると考えた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.80",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "ディーキム には、図6中のメール中継サーバ Z で、送信元メールアドレスが support@yハイフンshaドットcom のメールに対して ディーキム 処理を行うことで対応できると考えた。このとき、顧客のメールサーバが、外部 ディーエヌエス サーバ Y を使用して ディーキム の検査を行うことができるように、ディーキム-Signature ヘッダー中の ディー タグで指定するドメイン名には 空欄ジェー を登録し、丸7、エス タグで指定するセレクター名は selドットzsha として、ワイ社と異なる鍵を電子署名に利用できるようにする。また、外部 ディーエヌエス サーバ Y に、selドットzsha セレクター用の ディーキム レコードを追加登録する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.81",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "委託時のメールの運用方法がまとまったので、検討結果を上司の ダブリュー課長に説明したところ、丸8、ゼット社のサポートチーム Y 以外の部署の従業員が、送信元メールアドレスに support@yハイフンshaドットcom をセットしてサポート担当者になりすました場合、顧客のメールサーバでは、なりすましを検知できない、との指摘を受けた。そこで、エックス主任は、追加で実施する対策について調査した結果、エスマイム、Secure割るMIME、の導入が有効であることが分かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.82",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "エスマイム の調査と実施策。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.83",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "エスマイム では、受信者の エムユーエー、Mail User Agent、によるメールに付与された電子署名の真正性の検証で、なりすましやメール内容の改ざんが検知できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.84",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "エムユーエー による電子署名の付与及び電子署名の検証の手順を表4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.85",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "表4 エムユーエー による電子署名の付与及び電子署名の検証の手順。列は 処理 エムユーエー、手順、処理内容。送信者の エムユーエー の手順1、ハッシュ関数 エイチ によってメール内容のハッシュ値 エー を生成する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.86",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "手順2、丸9、ハッシュ値 エー を基に、電子署名データを作成する。丸9、から末尾までに下線、手順3、送信者の電子証明書と電子署名付きのメールを送信する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.87",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "受信者の エムユーエー の手順4、丸10、受信したメール中の電子署名データからハッシュ値 エー を取り出す。丸10、から末尾までに下線、手順5、ハッシュ関数 エイチ によってメール内容のハッシュ値 ビー を生成する。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.88",
+      "role": "figure_overview",
+      "source_ref": "figure11",
+      "say": "手順6、丸11、ハッシュ値を比較する。丸11、から末尾までに下線。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.89",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "エックス主任は、エスマイム 導入に当たって ワイ社と ゼット社が実施すべき事項について検討し、次の四つの実施事項をまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.90",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "ワイ社のホームページ上で、サポートメールへの エスマイム の導入をアナウンスし、なりすまし防止対策を強化することを顧客に周知する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.91",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "取得した電子証明書は、ゼット社にも秘密鍵と併せて提供する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.92",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "ワイ社のサポート担当者及び ゼット社のサポートチーム ワイ のサポート担当者は、自身の PC に電子証明書と秘密鍵をインストールする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.93",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "ワイ社及び ゼット社のサポート担当者は、送信するメールに電子署名を付与する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.94",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "エックス主任は、サポートメールに エスピーエフ と ディーキム だけでなく新たに エスマイム も導入したメールの運用方法と、サポート委託を開始するまでに ワイ社及び ゼット社で実施すべき事項を ダブリュー課長に報告した。報告内容が承認されたので、エックス主任は、委託時のメールの運用を開始するまでの手順書の作成、及び ゼット社の窓口担当者との調整に取り掛かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.95",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "設問1の1。本文中の下線丸1、について、転送先のメール中継サーバの エフキューディーエヌ を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.96",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "設問1の2。本文中の下線丸2、について、社内メールサーバ ワイ からメール中継サーバ Y1 又は Y2 へのメール転送時に、振分けの偏りを小さくするために実施している方策を、25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.97",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "設問1の3。本文中の 空欄エー から 空欄シー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.98",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "設問1の4。表1中の 空欄ア、空欄イ に入れる適切な アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.99",
+      "role": "figure_overview",
+      "source_ref": "figure12",
+      "say": "図8 ピーティーアール レコードの形式、抜粋、次の1行の形式である。ホストの アイピー アドレス IN ピーティーアール ホストの エフキューディーエヌ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.100",
+      "role": "figure_overview",
+      "source_ref": "figure12",
+      "say": "問題冊子では設問1、5番、の中に示されている図。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.101",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "設問1の5。本文中の下線丸3、について、攻撃者が ピーティーアール レコードに対して行う不正な操作の内容を、次に示す図8を参照して 45 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.102",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "設問2の1。図4中の 空欄ウ、空欄エ に入れる適切な アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.103",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "設問2の2。本文中の 空欄ディー から 空欄エフ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.104",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "設問2の3。本文中の下線丸4、について、正当性の確認方法を、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.105",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "設問3の1。本文中の 空欄ジー から 空欄アイ に入れる適切な字句又は数値を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.106",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "設問3の2。図5の ディーキム レコードで指定されている暗号化方式のアルゴリズム名、及び表2中の 空欄オ に入れる適切な鍵名を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.107",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "設問3の3。本文中の下線丸5、について、電子署名の真正性の検査によって送信者がなりすまされていないことが分かる理由を、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.108",
+      "role": "condition",
+      "source_ref": "conditions[74]",
+      "say": "設問4の1。本文中の下線丸6、について、登録する ディーエヌエス サーバ名及び ディーエヌエス サーバに登録する情報を、それぞれ、図1又は図6中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.109",
+      "role": "condition",
+      "source_ref": "conditions[75]",
+      "say": "設問4の2。本文中の 空欄ジェー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.110",
+      "role": "condition",
+      "source_ref": "conditions[76]",
+      "say": "設問4の3。本文中の下線丸7、について、異なる鍵を利用することによる、ワイ社におけるセキュリティ面の利点を、50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.111",
+      "role": "condition",
+      "source_ref": "conditions[77]",
+      "say": "設問4の4。本文中の下線丸8、について、顧客のメールサーバでは、なりすましを検知できない理由を、40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.112",
+      "role": "condition",
+      "source_ref": "conditions[78]",
+      "say": "設問5。エスマイムの調査と実施策について答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.113",
+      "role": "condition",
+      "source_ref": "conditions[79]",
+      "say": "設問5の1。表4中の下線丸9、の電子署名データの作成方法を、25字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.114",
+      "role": "condition",
+      "source_ref": "conditions[80]",
+      "say": "設問5の2。表4中の下線丸10、のハッシュ値aを取り出す方法を、20字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.115",
+      "role": "condition",
+      "source_ref": "conditions[81]",
+      "say": "設問5の3。表4中の下線丸11、について、どのような状態になれば改ざんされていないと判断できるかを、25字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.116",
+      "role": "condition",
+      "source_ref": "conditions[82]",
+      "say": "公式冊子の注記です。不備により設問5の1から3は成立しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.117",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.118",
+      "role": "reveal",
+      "source_ref": "conditions[63]",
+      "say": "設問1の1の解答例。mailドットyハイフンshaドットlan。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.119",
+      "role": "reveal",
+      "source_ref": "conditions[64]",
+      "say": "設問1の2の解答例。ティーティーエルを60秒と短い値にしている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.120",
+      "role": "reveal",
+      "source_ref": "conditions[65]",
+      "say": "設問1の3の解答例。空欄エーは、Preference。空欄ビーは、yハイフンmail2。空欄シーは、逆引き。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.121",
+      "role": "reveal",
+      "source_ref": "conditions[66]",
+      "say": "設問1の4の解答例。空欄アは、200ドットエードットビードット1。空欄イは、192ドット168ドット0ドット1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.122",
+      "role": "reveal",
+      "source_ref": "conditions[67]",
+      "say": "設問1の5の解答例。メールサーバのエフキューディーエヌに、詐称したメールアドレスのドメイン名を登録する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.123",
+      "role": "reason",
+      "source_ref": "conditions[63]",
+      "say": "設問1のポイントは、名前と配送先です。名前を引くディーエヌエスは、社外から見える情報と社内の情報を分けています。エムエックスにある値で、送る先の優先順位を決めます。ティーティーエルを短くすると、古い宛先を一時保存する時間も短くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.124",
+      "role": "reveal",
+      "source_ref": "conditions[68]",
+      "say": "設問2の1の解答例。空欄ウは、200ドットエードットビードット1。空欄エは、200ドットエードットビードット2。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.125",
+      "role": "reveal",
+      "source_ref": "conditions[69]",
+      "say": "設問2の2の解答例。空欄ディーは、SMTP。空欄イーは、MAIL FROM。空欄エフは、yハイフンshaドットcom。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.126",
+      "role": "reveal",
+      "source_ref": "conditions[70]",
+      "say": "設問2の3の解答例。送信元のメールサーバのアイピーアドレスが、エスピーエフレコードの中に登録されていること。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.127",
+      "role": "reason",
+      "source_ref": "conditions[68]",
+      "say": "設問2のポイントは、許可された送信元です。エスピーエフは、そのドメインを名乗って送信できるサーバの住所を公開します。受信側は、メールを実際に届けに来たサーバの住所が、許可リストに入るか確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.128",
+      "role": "reveal",
+      "source_ref": "conditions[71]",
+      "say": "設問3の1の解答例。空欄ジーは、ヘッダー。空欄エイチは、ユーディーピー。空欄アイは、512。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.129",
+      "role": "reveal",
+      "source_ref": "conditions[72]",
+      "say": "設問3の2の解答例。アルゴリズム名は、RSA。空欄オは、公開鍵。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.130",
+      "role": "reveal",
+      "source_ref": "conditions[73]",
+      "say": "設問3の3の解答例。受信したメールが正規のメールサーバから送信されたものかどうかが分かるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.131",
+      "role": "reason",
+      "source_ref": "conditions[71]",
+      "say": "設問3のポイントは、電子署名で調べるです。ディーキムは電子署名を使います。送る側は秘密鍵で署名し、受ける側は公開鍵で調べます。公開鍵は名前解決の仕組みで取得します。メールを送ったサーバが正規かどうかを確かめる材料になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.132",
+      "role": "reveal",
+      "source_ref": "conditions[74]",
+      "say": "設問4の1の解答例。ディーエヌエスサーバ名は、外部ディーエヌエスサーバY、yハイフンns1。登録する情報は、メール中継サーバZのアイピーアドレス、zハイフンmail1のアイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.133",
+      "role": "reveal",
+      "source_ref": "conditions[75]",
+      "say": "設問4の2の解答例。空欄ジェーは、yハイフンshaドットcom。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.134",
+      "role": "reveal",
+      "source_ref": "conditions[76]",
+      "say": "設問4の3の解答例。メール中継サーバZから鍵が漏えいしても、ワイ社で実施中のディーキムの処理は影響を受けない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.135",
+      "role": "reveal",
+      "source_ref": "conditions[77]",
+      "say": "設問4の4の解答例。なりすましメールも、メール中継サーバZから社外に転送されるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.136",
+      "role": "reason",
+      "source_ref": "conditions[74]",
+      "say": "設問4のポイントは、委託先と鍵の分離です。外部委託で増えるサーバの情報も、送信元の許可に加えます。署名の鍵を委託先と分けると、委託先の鍵が漏れても自社の鍵を使った処理に影響しません。ただし転送元で受け入れたなりすましメールまで正規の経路で出ると、送信経路の認証だけでは見抜けません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.137",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "送信してよいサーバの確認と、メールに付いた署名の検証を組み合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p14.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p15.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p16.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p17.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p18.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p19.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p20.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p21.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p22.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q2-p23.jpg"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 Y 社のネットワーク構成（抜粋）",
+      "source_note": "インターネットに Y 社の FW が接続している。FW には DMZ（破線の枠）の L2SW と内部 LAN（破線の枠）の L3SW が接続している。DMZ の L2SW には，メール中継サーバ Y1（y-mail1），メール中継サーバ Y2（y-mail2），外部 DNS サーバ Y（y-ns1）が接続している。内部 LAN では，L3SW に L2SW が2台接続している。一方の L2SW はサーバセグメント（破線の枠）の社内メールサーバ Y（y-mail3）と社内 DNS サーバ Y（y-ns2）に接続している。もう一方の L2SW はサポートチーム（破線の枠）の複数の PC に接続している。凡例：FW：ファイアウォール，L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ。注記 y-ns1，y-ns2，y-mail1，y-mail2，及び y-mail3 はホスト名である。"
+    },
+    {
+      "id": "figure2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図2 外部 DNS サーバ Y が管理するゾーン情報（抜粋）",
+      "source_note": "次の5行のゾーン情報である。1行目 $TTL 172800。2行目 y-sha.com. IN MX 20 y-mail1.y-sha.com.。3行目 y-sha.com. IN MX 1 y-mail2.y-sha.com.。4行目 y-mail1.y-sha.com. IN A 200.a.b.1。5行目 y-mail2.y-sha.com. IN A 200.a.b.2。注記 200.a.b.1 及び 200.a.b.2 はグローバル IP アドレスである。"
+    },
+    {
+      "id": "figure3",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図3 社内 DNS サーバ Y が管理するゾーン情報（抜粋）",
+      "source_note": "次の6行のゾーン情報である。1行目 $TTL 172800。2行目 y-mail3.y-sha.lan. IN A 192.168.1.1。3行目 mail.y-sha.lan. 60 IN A 192.168.0.1。4行目 mail.y-sha.lan. 60 IN A 192.168.0.2。5行目 y-mail1.y-sha.lan. IN A 192.168.0.1。6行目 y-mail2.y-sha.lan. IN A 192.168.0.2。"
+    },
+    {
+      "id": "figure4",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 FW に設定されている静的 NAT（抜粋）",
+      "source_note": "列は 宛先のホスト，宛先 IP アドレス，変換後の IP アドレス。1行目 y-mail1.y-sha.com，［ ア ］，［ イ ］。2行目 y-mail2.y-sha.com，省略，省略。"
+    },
+    {
+      "id": "figure5",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図4 Y 社が登録している SPF レコード",
+      "source_note": "次の1行のレコードである。y-sha.com. IN TXT \"v=spf1 +ip4:［ ウ ］ +ip4:［ エ ］ -all\""
+    },
+    {
+      "id": "figure6",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図5 Y 社が登録している DKIM レコード",
+      "source_note": "次の1行のレコードである。sel.ysha._domainkey.y-sha.com. IN TXT \"v=DKIM1; k=rsa; t=s; p=（省略）\"。注記 sel.ysha は，y-sha.com で運用するセレクター名を示し，y-sha.com. は，電子署名を行うドメイン名を示す。"
+    },
+    {
+      "id": "figure7",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 DKIM レコード中のタグの説明（抜粋）",
+      "source_note": "列は タグ，説明。v：バージョン番号を示す。指定する場合は“DKIM1”とする。k：電子署名の作成の際に利用する鍵の形式を指定する。t：DKIM の運用状態が本番運用モードの場合は“s”を指定する。p：Base64 でエンコードした ［ オ ］ のデータを指定する。"
+    },
+    {
+      "id": "figure8",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表3 DKIM-Signature ヘッダー中のタグの説明（抜粋）",
+      "source_note": "列は タグ，説明。b：Base64 でエンコードした電子署名データ。d：電子署名を行ったドメイン名。s：複数の DKIM レコードの中から鍵を取得する際に，検索キーとして利用するセレクター名。"
+    },
+    {
+      "id": "figure9",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図6 Z 社のネットワーク構成（抜粋）",
+      "source_note": "Z 社の FW はインターネットに接続し，インターネットには図1に示した Y 社のネットワークも接続している。Z 社の FW には L2SW と L3SW が接続している。L2SW には外部 DNS サーバ Z（z-ns1）とメール中継サーバ Z（z-mail1）が接続している。L3SW には社内メールサーバ Z（z-mail2），社内 DNS サーバ Z（z-ns2），及び複数のチームの L2SW が接続している。チームは破線の枠で，サポートチーム A の L2SW に複数の PC が，サポートチーム Y の L2SW に複数の PC が接続しており，その間にも他のチームがあることが省略記号で示されている。注記1 z-ns1，z-ns2，z-mail1 及び z-mail2 はホスト名である。注記2 サポートチーム A は，A 社向けのサポート業務を行い，サポートチーム Y は，Y 社向けのサポート業務を行うチームである。"
+    },
+    {
+      "id": "figure10",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図7 外部 DNS サーバ Z が管理するゾーン情報（抜粋）",
+      "source_note": "次の2行のゾーン情報である。1行目 z-sha.co.jp. IN MX 10 z-mail1.z-sha.co.jp.。2行目 z-mail1.z-sha.co.jp. IN A 222.c.d.1。注記 222.c.d.1 はグローバル IP アドレスである。"
+    },
+    {
+      "id": "figure11",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表4 MUA による電子署名の付与及び電子署名の検証の手順",
+      "source_note": "列は 処理 MUA，手順，処理内容。送信者の MUA の手順1：ハッシュ関数 h によってメール内容のハッシュ値 a を生成する。手順2：⑨ハッシュ値 a を基に，電子署名データを作成する。（⑨から末尾までに下線）手順3：送信者の電子証明書と電子署名付きのメールを送信する。受信者の MUA の手順4：⑩受信したメール中の電子署名データからハッシュ値 a を取り出す。（⑩から末尾までに下線）手順5：ハッシュ関数 h によってメール内容のハッシュ値 b を生成する。手順6：⑪ハッシュ値を比較する。（⑪から末尾までに下線）"
+    },
+    {
+      "id": "figure12",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図8 PTR レコードの形式（抜粋）",
+      "source_note": "次の1行の形式である。ホストの IP アドレス IN PTR ホストの FQDN。（問題冊子では設問1(5)の中に示されている図）"
+    }
+  ],
+  "held_subquestions": [
+    {
+      "labels": [
+        "設問5(1)",
+        "設問5(2)",
+        "設問5(3)"
+      ],
+      "reason": "公式冊子と解答例で設問不成立",
+      "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.123",
+      "kind": "table",
+      "title": "名前と配送先",
+      "rows": [
+        [
+          "設問1",
+          "名前と配送先"
+        ],
+        [
+          "設問1(1)",
+          "mail.y-sha.lan"
+        ],
+        [
+          "設問1(2)",
+          "TTLを60秒と短い値にしている。"
+        ],
+        [
+          "設問1(3)",
+          "Preference、y-mail2、逆引き"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.127",
+      "kind": "table",
+      "title": "許可された送信元",
+      "rows": [
+        [
+          "設問2",
+          "許可された送信元"
+        ],
+        [
+          "設問2(1)",
+          "200.a.b.1、200.a.b.2"
+        ],
+        [
+          "設問2(2)",
+          "SMTP、MAIL FROM、y-sha.com"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.131",
+      "kind": "table",
+      "title": "電子署名で調べる",
+      "rows": [
+        [
+          "設問3",
+          "電子署名で調べる"
+        ],
+        [
+          "設問3(1)",
+          "ヘッダー、UDP、512"
+        ],
+        [
+          "設問3(2)",
+          "RSA、公開鍵"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.136",
+      "kind": "table",
+      "title": "委託先と鍵の分離",
+      "rows": [
+        [
+          "設問4",
+          "委託先と鍵の分離"
+        ],
+        [
+          "設問4(2)",
+          "y-sha.com"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf"
+    }
+  ]
+}

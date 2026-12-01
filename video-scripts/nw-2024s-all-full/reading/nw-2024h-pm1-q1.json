@@ -1,0 +1,1024 @@
+{
+  "question_id": "nw-2024h-pm1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "コンテンツ配信ネットワークに関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "D 社は，ゲームソフトウェア開発会社で三つのゲーム（ゲームα，ゲームβ，ゲームγ）をダウンロード販売している。D 社のゲームはいずれも利用者の操作するゲーム端末上で動作し，ゲームの進捗データやスコアはゲーム端末内に暗号化して保存される。D 社のゲームは世界中に利用者がおり，ゲーム本体及びゲームのシナリオデータ（以下，両方をゲームファイルという）はインターネット経由で配信されている。",
+      "〔現状の配信方式〕",
+      "D 社は，ゲームファイルの配信のためのデータセンターを所有している。",
+      "D 社データセンターの構成を図1に示す。",
+      "ゲーム端末は，インターネット経由でゲームごとにそれぞれ異なる URL に HTTPS でアクセスする。LB は，プライベート IP アドレスが設定された HTTP の配信サーバにアクセスを振り分ける。また，①LB は配信サーバに HTTP アクセスによって死活確認を行い，動作が停止している配信サーバに対してはゲーム端末からのアクセスを振り分けない。",
+      "ゲームファイルの配信に利用する IP アドレスとポート番号を，表1に示す。",
+      "D 社が導入している LB のサーバ振分けアルゴリズムには，ラウンドロビン方式及び最少接続数方式がある。ラウンドロビン方式は，ゲーム端末からの接続を接続ごとに配信サーバに順次振り分ける方式である。最少接続数方式は，ゲーム端末からの接続をその時点での接続数が最も少ない配信サーバに振り分ける方式である。",
+      "D 社のゲームファイル配信では，振り分ける先の配信サーバの性能は同じだが，接続ごとに配信するゲームファイルのサイズに大きなばらつきがあり，配信に掛かる時間が変動する。各配信サーバへの同時接続数をなるべく均等にするために，LB の振分けアルゴリズムとして ［ ア ］ 方式を採用している。",
+      "ゲームβの配信性能向上が必要になる場合には，表1中の所属セグメント ［ イ ］ にサーバを増設する。",
+      "〔配信方式の見直し〕",
+      "D 社は，ゲームファイルの大容量化と利用者のグローバル化に伴い，ゲームファイルの配信をコンテンツ配信ネットワーク（以下，CDN という）事業者の E 社のサービスで行うことにした。",
+      "E 社 CDN は，多数のキャッシュサーバを設置する配信拠点（以下，POP という）を複数もち，その中から，ゲーム端末のインターネット上の所在地に対して最適な POP を配信元としてコンテンツを配信する。",
+      "ある POP が端末からアクセスを受けると，POP 内で LB がキャッシュサーバにアクセスを振り分ける。E 社 CDN のキャッシュサーバにコンテンツが存在しない場合は，D 社データセンターの配信サーバから E 社 CDN のキャッシュサーバにコンテンツが同期される。",
+      "配信方式の見直しプロジェクトは X さんが担当することになった。X さんは，E 社が提供している BGP anycast 方式の POP 選択方法を調査した。X さんが E 社からヒアリングした内容は次のとおりである。",
+      "E 社 BGP anycast 方式では，同じアドレスブロックを同じ AS 番号を用いてシンガポール POP 及び東京 POP の両方から BGP で経路広告する。シンガポール POP と東京 POP の間は直接接続されていない。ゲーム端末が接続する ISP では，E 社 AS の経路情報を複数の隣接した AS から受信する。どの経路情報を採用するかは BGP の経路選択アルゴリズムで決定される。ゲーム端末からの HTTPS リクエストのパケットは，決定された経路で隣接の AS に転送される。",
+      "BGP anycast 方式による E 社の経路広告イメージを図2に示す。",
+      "図2で IX は，レイヤー2 ネットワーク相互接続点であり，接続された隣接の AS 同士が BGP で直接接続することができる。",
+      "BGP での経路選択では，LP（LOCAL_PREF）属性については値が ［ ウ ］ 経路を優先し，MED（MULTI_EXIT_DISC）属性については値が ［ エ ］ 経路を優先する。E 社では，LP 属性と MED 属性が経路選択に影響を及ぼさないように設定している。これによって②E 社のある POP からゲーム端末へのトラフィックの経路は，その POP の BGP ルータが受け取る AS Path 長によって選択される。",
+      "X さんは，BGP のセキュリティ対策として何を行っているか，E 社の担当者に確認した。E 社 BGP ルータは，③隣接 AS の BGP ルータと MD5 認証のための共通のパスワードを設定していると説明を受けた。また，④アドレスブロックや AS 番号を偽った不正な経路情報を受け取らないための経路フィルタリングを行っていると説明があった。",
+      "〔配信拠点の保護〕",
+      "D 社では DDoS 攻撃を受けることが何度かあった。そこで X さんは，コンテンツ配信サーバへの DDoS 攻撃対策について，どのような対策を行っているか E 社の担当者に確認したところ，E 社では RFC 5635 の中で定義された Destination Address RTBH（Remote Triggered Black Hole）Filtering（以下，RTBH 方式という）の DDoS 遮断システムを導入しているとの回答があった。E 社 POP の概要を図3に示す。",
+      "E 社の DDoS 遮断システムは，RFC 3954 で定義される NetFlow で得た情報を基に DDoS 攻撃の宛先 IP アドレスを割り出し，該当 IP アドレスへの攻撃パケットを廃棄することで，ほかの IP アドレスへの通信に影響を与えないようにする。DDoS 検知サーバは，E 社 POP 内の各 BGP ルータと iBGP ピアリングを行っている。",
+      "E 社の BGP ルータは，インターネット側インタフェースから流入するパケットの送信元と宛先の IP アドレス，ポート番号などを含む NetFlow パケットを生成する。生成された NetFlow パケットは DDoS 検知サーバに送信される。DDoS 検知サーバは，送られてきた NetFlow パケットを基に独自アルゴリズムで DDoS 攻撃の有無を判断し，攻撃を検知した場合は DDoS 攻撃の宛先 IP アドレスを取得する。",
+      "DDoS 検知サーバは，検知した DDoS 攻撃の宛先 IP アドレスへのホスト経路を生成し RTBH 方式の対象であることを示す BGP コミュニティ属性を付与して各 BGP ルータに経路広告する。RTBH 方式の対象であることを示す BGP コミュニティ属性が付いたホスト経路を受け取った各 BGP ルータは，そのホスト経路のネクストホップを廃棄用インタフェース宛てに設定することで，DDoS 攻撃の宛先 IP アドレス宛ての通信を廃棄する。",
+      "DDoS 遮断システムの今後の開発予定を E 社技術担当者に確認したところ，RFC 8955 で定義される BGP Flowspec を用いる対策（以下，BGP Flowspec 方式）を E 社が提供する予定であることが分かった。",
+      "BGP Flowspec 方式では，DDoS 検知サーバからの iBGP ピアリングで，DDoS 攻撃の宛先 IP アドレスだけではなく，DDoS 攻撃の送信元 IP アドレス，宛先ポート番号などを組み合わせて BGP ルータに広告して該当の通信をフィルタリングすることができる。",
+      "X さんは，⑤BGP Flowspec 方式の方が有用であると考え，E 社技術担当者に早期提供をするよう依頼した。",
+      "X さんは，E 社 CDN と DDoS 遮断システムを導入する計画を立て，計画は D 社内で承認された。",
+      "設問1。現状の配信方式について答えよ。",
+      "設問1(1)。本文中の下線①について，HTTP ではなく ICMP Echo で死活確認を行った場合どのような問題があるか。50 字以内で答えよ。",
+      "設問1(2)。本文中の ［ ア ］ に入れる適切な字句を，本文中から選んで答えよ。また，本文中の ［ イ ］ に入れる適切なセグメントを，表1中から選んで答えよ。",
+      "設問1(3)。HTTPS に必要なサーバ証明書はどの装置にインストールされているか。必ず入っていなければならない装置を一つだけ選び，図1中の字句で答えよ。",
+      "設問2。配信方式の見直しについて答えよ。",
+      "設問2(1)。本文中の ［ ウ ］，［ エ ］ に入れる適切な字句を，“大きい”，“小さい”のいずれかから選んで答えよ。",
+      "設問2(2)。本文中の下線②について，図2で AS-E 東京 POP に-AS-G からの HTTPS リクエストのパケットが届く場合，E 社トラフィックはどちらの経路から配信されるか。途中通過する場所を，図2中の字句で答えよ。ここで，AS Path 長以外は経路選択に影響せず，途中に無効な経路や経路フィルタリングはないものとする。",
+      "設問2(3)。本文中の下線③の設定をすることで何を防いでいるか。“BGP”という字句を用いて 10 字以内で答えよ。",
+      "設問2(4)。本文中の下線④について，フィルタリングせずに不正な経路を受け取った場合に，コンテンツ配信に与える悪影響を“不正な経路”という字句を用いて 40 字以内で答えよ。",
+      "設問3。配信拠点の保護について答えよ。",
+      "設問3(1)。図3において，インターネットから BGP ルータ1を経由して LB11 に HTTPS Flood 攻撃があったとき，FW1 でフィルタリングする方式と比較した RTBH 方式の長所は何か。30 字以内で答えよ。",
+      "設問3(2)。本文中の下線⑤について，RTBH 方式と比較した BGP Flowspec 方式の長所は何か。30 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の下線①について，HTTP ではなく ICMP Echo で死活確認を行った場合どのような問題があるか。50 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の ［ ア ］ に入れる適切な字句を，本文中から選んで答えよ。また，本文中の ［ イ ］ に入れる適切なセグメントを，表1中から選んで答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "HTTPS に必要なサーバ証明書はどの装置にインストールされているか。必ず入っていなければならない装置を一つだけ選び，図1中の字句で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の ［ ウ ］，［ エ ］ に入れる適切な字句を，“大きい”，“小さい”のいずれかから選んで答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，図2で AS-E 東京 POP に-AS-G からの HTTPS リクエストのパケットが届く場合，E 社トラフィックはどちらの経路から配信されるか。途中通過する場所を，図2中の字句で答えよ。ここで，AS Path 長以外は経路選択に影響せず，途中に無効な経路や経路フィルタリングはないものとする。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の下線③の設定をすることで何を防いでいるか。“BGP”という字句を用いて 10 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(4)",
+        "prompt": "本文中の下線④について，フィルタリングせずに不正な経路を受け取った場合に，コンテンツ配信に与える悪影響を“不正な経路”という字句を用いて 40 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "図3において，インターネットから BGP ルータ1を経由して LB11 に HTTPS Flood 攻撃があったとき，FW1 でフィルタリングする方式と比較した RTBH 方式の長所は何か。30 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑤について，RTBH 方式と比較した BGP Flowspec 方式の長所は何か。30 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n 設問１(1) ICMP Echo に応答するがHTTP サーバのプロセスが停止している状態を検知でき\n      ない。\n         (2) ア 最少接続数\n       イ  172.22.1.0/24\n         (3) LB\n 設問２(1) ウ 大きい\n       エ 小さい\n         (2) IX\n         (3) 不正なBGP 接続\n         (4) 不正な経路に含まれるアドレスブロックへのコンテンツ配信ができなくなる。\n 設問３(1) 攻撃パケットを攻撃元に近いところで遮断できる。\n         (2) より細かい条件で選別して破棄することができる。",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "",
+          "answer": "ICMP Echoに応答するがHTTPサーバのプロセスが停止している状態を検知できない。"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "ア",
+          "answer": "最少接続数"
+        },
+        {
+          "field": "イ",
+          "answer": "172.22.1.0/24"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "",
+          "answer": "LB"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "ウ",
+          "answer": "大きい"
+        },
+        {
+          "field": "エ",
+          "answer": "小さい"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "IX"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "",
+          "answer": "不正なBGP接続"
+        }
+      ],
+      "設問2(4)": [
+        {
+          "field": "",
+          "answer": "不正な経路に含まれるアドレスブロックへのコンテンツ配信ができなくなる。"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "攻撃パケットを攻撃元に近いところで遮断できる。"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "より細かい条件で選別して破棄することができる。"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。コンテンツ配信ネットワーク。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンテンツ配信ネットワークに関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ディー社は、ゲームソフトウェア開発会社で三つのゲーム、ゲームアルファ、ゲームベータ、ゲームガンマ、をダウンロード販売している。ディー社のゲームはいずれも利用者の操作するゲーム端末上で動作し、ゲームの進捗データやスコアはゲーム端末内に暗号化して保存される。ディー社のゲームは世界中に利用者がおり、ゲーム本体及びゲームのシナリオデータ、以下、両方をゲームファイルという、はインターネット経由で配信されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現状の配信方式。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ディー社は、ゲームファイルの配信のためのデータセンターを所有している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー社データセンターの構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ディー社データセンターの構成、抜粋、データセンターの外側はインターネット、アイエスピー、ルータの順です。内側のエルビーからは、ゲームのアルファ、ベータ、ガンマを配信する3つの区画へ別々につながります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ゲーム端末は、インターネット経由でゲームごとにそれぞれ異なる ユーアールエル に エイチティーティーピーエス でアクセスする。エルビー は、プライベート アイピー アドレスが設定された エイチティーティーピー の配信サーバにアクセスを振り分ける。また、丸1、エルビー は配信サーバに エイチティーティーピー アクセスによって死活確認を行い、動作が停止している配信サーバに対してはゲーム端末からのアクセスを振り分けない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ゲームファイルの配信に利用する アイピー アドレスとポート番号を、表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "表1 ゲームファイルの配信に利用する アイピー アドレスとポート番号。列は、内容、ユーアールエル、エルビー、アイピー アドレス、ポート、配信サーバ、所属セグメント、ポート、ゲームアルファ、ユーアールエル エイチティーティーピーエス、コロン、スラッシュ2つ、alphaドットexampleドットnet、スラッシュ、エルビー の アイピー アドレス 203ドットエックスドット11ドット21、ポート 443、配信サーバの所属セグメント 172ドット21ドット1ドット0、先頭24ビットがネットワーク部分、ポート 80。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "ゲームベータ、ユーアールエル エイチティーティーピーエス、コロン、スラッシュ2つ、betaドットexampleドットnet、スラッシュ、エルビー 203ドットエックスドット11ドット21、443、配信サーバ 172ドット22ドット1ドット0、先頭24ビットがネットワーク部分、80。ゲームガンマ、ユーアールエル エイチティーティーピーエス、コロン、スラッシュ2つ、gammaドットexampleドットnet、スラッシュ、エルビー 203ドットエックスドット11ドット21、443、配信サーバ 172ドット23ドット1ドット0、先頭24ビットがネットワーク部分、80。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注記 203ドットエックスドット11ドット21 はグローバル アイピー アドレス。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "ディー社が導入している エルビー のサーバ振分けアルゴリズムには、ラウンドロビン方式及び最少接続数方式がある。ラウンドロビン方式は、ゲーム端末からの接続を接続ごとに配信サーバに順次振り分ける方式である。最少接続数方式は、ゲーム端末からの接続をその時点での接続数が最も少ない配信サーバに振り分ける方式である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ディー社のゲームファイル配信では、振り分ける先の配信サーバの性能は同じだが、接続ごとに配信するゲームファイルのサイズに大きなばらつきがあり、配信に掛かる時間が変動する。各配信サーバへの同時接続数をなるべく均等にするために、エルビー の振分けアルゴリズムとして 空欄ア 方式を採用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ゲームベータの配信性能向上が必要になる場合には、表1中の所属セグメント 空欄イ にサーバを増設する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "配信方式の見直し。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "ディー社は、ゲームファイルの大容量化と利用者のグローバル化に伴い、ゲームファイルの配信をコンテンツ配信ネットワーク、以下、シーディーエヌ という、事業者の イー社のサービスで行うことにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "イー社 シーディーエヌ は、多数のキャッシュサーバを設置する配信拠点、以下、ピーオーピー という、を複数もち、その中から、ゲーム端末のインターネット上の所在地に対して最適な ピーオーピー を配信元としてコンテンツを配信する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.20",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ある ピーオーピー が端末からアクセスを受けると、ピーオーピー 内で エルビー がキャッシュサーバにアクセスを振り分ける。イー社 シーディーエヌ のキャッシュサーバにコンテンツが存在しない場合は、ディー社データセンターの配信サーバから イー社 シーディーエヌ のキャッシュサーバにコンテンツが同期される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.21",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "配信方式の見直しプロジェクトは エックスさんが担当することになった。エックスさんは、イー社が提供している ビージーピー エニーキャスト 方式の ピーオーピー 選択方法を調査した。エックスさんが イー社からヒアリングした内容は次のとおりである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "イー社 ビージーピー エニーキャスト 方式では、同じアドレスブロックを同じ エーエス 番号を用いてシンガポール ピーオーピー 及び東京 ピーオーピー の両方から ビージーピー で経路広告する。シンガポール ピーオーピー と東京 ピーオーピー の間は直接接続されていない。ゲーム端末が接続する アイエスピー では、イー社 エーエス の経路情報を複数の隣接した エーエス から受信する。どの経路情報を採用するかは ビージーピー の経路選択アルゴリズムで決定される。ゲーム端末からの エイチティーティーピーエス リクエストのパケットは、決定された経路で隣接の エーエス に転送される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ビージーピー エニーキャスト 方式による イー社の経路広告イメージを図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.24",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図2 ビージーピー エニーキャスト 方式による イー社の経路広告イメージ。シンガポールと東京の配信拠点が、トランジットのエーエス・エフへつながります。端末がつながるエーエス・ジーへは、東京からアイエックスを通る接続もあります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "図2で アイエックス は、レイヤー2 ネットワーク相互接続点であり、接続された隣接の エーエス 同士が ビージーピー で直接接続することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "ビージーピー での経路選択では、LP、LOCALアンダースコアPREF、属性については値が 空欄ウ 経路を優先し、MED、MULTIアンダースコアEXITアンダースコアDISC、属性については値が 空欄エ 経路を優先する。イー社では、LP 属性と MED 属性が経路選択に影響を及ぼさないように設定している。これによって丸2、イー社のある ピーオーピー からゲーム端末へのトラフィックの経路は、その ピーオーピー の ビージーピー ルータが受け取る エーエス Path 長によって選択される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.27",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "エックスさんは、ビージーピー のセキュリティ対策として何を行っているか、イー社の担当者に確認した。イー社 ビージーピー ルータは、丸3、隣接 エーエス の ビージーピー ルータと MD5 認証のための共通のパスワードを設定していると説明を受けた。また、丸4、アドレスブロックや エーエス 番号を偽った不正な経路情報を受け取らないための経路フィルタリングを行っていると説明があった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.28",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "配信拠点の保護。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "ディー社では ディードス 攻撃を受けることが何度かあった。そこで エックスさんは、コンテンツ配信サーバへの ディードス 攻撃対策について、どのような対策を行っているか イー社の担当者に確認したところ、イー社では アールエフシー 5635 の中で定義された Destination Address アールティービーエイチ、Remote Triggered Black Hole、Filtering、以下、アールティービーエイチ 方式という、の ディードス 遮断システムを導入しているとの回答があった。イー社 ピーオーピー の概要を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.30",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図3 イー社 ピーオーピー の概要、抜粋、配信拠点の境界には4台のビージーピールータがあります。内部のルータとファイアウォールを経由して負荷分散装置へつながります。境界から観測データを検知サーバへ送ります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "イー社の ディードス 遮断システムは、アールエフシー 3954 で定義される ネットフロー で得た情報を基に ディードス 攻撃の宛先 アイピー アドレスを割り出し、該当 アイピー アドレスへの攻撃パケットを廃棄することで、ほかの アイピー アドレスへの通信に影響を与えないようにする。ディードス 検知サーバは、イー社 ピーオーピー 内の各 ビージーピー ルータと アイビージーピー ピアリングを行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.32",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "イー社の ビージーピー ルータは、インターネット側インタフェースから流入するパケットの送信元と宛先の アイピー アドレス、ポート番号などを含む ネットフロー パケットを生成する。生成された ネットフロー パケットは ディードス 検知サーバに送信される。ディードス 検知サーバは、送られてきた ネットフロー パケットを基に独自アルゴリズムで ディードス 攻撃の有無を判断し、攻撃を検知した場合は ディードス 攻撃の宛先 アイピー アドレスを取得する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.33",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "ディードス 検知サーバは、検知した ディードス 攻撃の宛先 アイピー アドレスへのホスト経路を生成し アールティービーエイチ 方式の対象であることを示す ビージーピー コミュニティ属性を付与して各 ビージーピー ルータに経路広告する。アールティービーエイチ 方式の対象であることを示す ビージーピー コミュニティ属性が付いたホスト経路を受け取った各 ビージーピー ルータは、そのホスト経路のネクストホップを廃棄用インタフェース宛てに設定することで、ディードス 攻撃の宛先 アイピー アドレス宛ての通信を廃棄する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.34",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "ディードス 遮断システムの今後の開発予定を イー社技術担当者に確認したところ、アールエフシー 8955 で定義される ビージーピー フロースペック を用いる対策、以下、ビージーピー フロースペック 方式、を イー社が提供する予定であることが分かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "ビージーピー フロースペック 方式では、ディードス 検知サーバからの アイビージーピー ピアリングで、ディードス 攻撃の宛先 アイピー アドレスだけではなく、ディードス 攻撃の送信元 アイピー アドレス、宛先ポート番号などを組み合わせて ビージーピー ルータに広告して該当の通信をフィルタリングすることができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.36",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "エックスさんは、丸5、ビージーピー フロースペック 方式の方が有用であると考え、イー社技術担当者に早期提供をするよう依頼した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.37",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "エックスさんは、イー社 シーディーエヌ と ディードス 遮断システムを導入する計画を立て、計画は ディー社内で承認された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.38",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "設問1。現状の配信方式について答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.39",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "設問1の1。本文中の下線丸1、について、エイチティーティーピー ではなく アイシーエムピー Echo で死活確認を行った場合どのような問題があるか。50 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "設問1の2。本文中の 空欄ア に入れる適切な字句を、本文中から選んで答えよ。また、本文中の 空欄イ に入れる適切なセグメントを、表1中から選んで答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "設問1の3。エイチティーティーピーエス に必要なサーバ証明書はどの装置にインストールされているか。必ず入っていなければならない装置を一つだけ選び、図1中の字句で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "設問2。配信方式の見直しについて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "設問2の1。本文中の 空欄ウ、空欄エ に入れる適切な字句を、大きい、小さいのいずれかから選んで答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "設問2の2。本文中の下線丸2、について、図2で エーエス-E 東京 ピーオーピー に-エーエス-ジー からの エイチティーティーピーエス リクエストのパケットが届く場合、イー社トラフィックはどちらの経路から配信されるか。途中通過する場所を、図2中の字句で答えよ。ここで、エーエス Path 長以外は経路選択に影響せず、途中に無効な経路や経路フィルタリングはないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.45",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "設問2の3。本文中の下線丸3、の設定をすることで何を防いでいるか。ビージーピーという字句を用いて 10 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.46",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "設問2の4。本文中の下線丸4、について、フィルタリングせずに不正な経路を受け取った場合に、コンテンツ配信に与える悪影響を不正な経路という字句を用いて 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "設問3。配信拠点の保護について答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "設問3の1。図3において、インターネットから ビージーピー ルータ1を経由して エルビー11 に エイチティーティーピーエス Flood 攻撃があったとき、エフダブリュー1 でフィルタリングする方式と比較した アールティービーエイチ 方式の長所は何か。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "設問3の2。本文中の下線丸5、について、アールティービーエイチ 方式と比較した ビージーピー フロースペック 方式の長所は何か。30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.50",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "reveal",
+      "source_ref": "conditions[29]",
+      "say": "設問1の1の解答例。アイシーエムピー Echoに応答するがエイチティーティーピーサーバのプロセスが停止している状態を検知できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "reveal",
+      "source_ref": "conditions[30]",
+      "say": "設問1の2の解答例。空欄アは、最少接続数。空欄イは、172ドット22ドット1ドット0、先頭24ビットがネットワーク部分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.53",
+      "role": "reveal",
+      "source_ref": "conditions[31]",
+      "say": "設問1の3の解答例。エルビー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.54",
+      "role": "reason",
+      "source_ref": "conditions[29]",
+      "say": "設問1のポイントは、死活確認と振分けです。死活確認は、機器やサービスが動いているかを調べることです。ピングに返事があっても、ゲームを渡すウェブ処理が止まっている場合があります。ファイルごとに転送時間が違うので、順番に配るより、今の接続数が少ない所へ回します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "reveal",
+      "source_ref": "conditions[33]",
+      "say": "設問2の1の解答例。空欄ウは、大きい。空欄エは、小さい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.56",
+      "role": "reveal",
+      "source_ref": "conditions[34]",
+      "say": "設問2の2の解答例。アイエックス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "reveal",
+      "source_ref": "conditions[35]",
+      "say": "設問2の3の解答例。不正なビージーピー接続。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.58",
+      "role": "reveal",
+      "source_ref": "conditions[36]",
+      "say": "設問2の4の解答例。不正な経路に含まれるアドレスブロックへのコンテンツ配信ができなくなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "reason",
+      "source_ref": "conditions[33]",
+      "say": "設問2のポイントは、広域配信の経路です。エニーキャストでは複数の拠点から同じ宛先を広告します。端末へ返す経路は、拠点から端末までに通る自律システムの数を比べます。この問題では他の条件をそろえているので、アイエックスを経由する直接の関係が有利です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.60",
+      "role": "reveal",
+      "source_ref": "conditions[38]",
+      "say": "設問3の1の解答例。攻撃パケットを攻撃元に近いところで遮断できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "reveal",
+      "source_ref": "conditions[39]",
+      "say": "設問3の2の解答例。より細かい条件で選別して破棄することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "reason",
+      "source_ref": "conditions[38]",
+      "say": "設問3のポイントは、配信を守る位置です。入口で攻撃通信を止めると、内部まで大量のパケットが流れるのを防げます。宛先の住所だけを条件にする方式では、その宛先への正常な通信も影響を受けます。通信の種類なども条件に加えると、必要な通信を残しやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配信が届くかをアプリで確かめ、広域経路と攻撃の遮断場所も考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p03.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p04.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p05.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p06.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p07.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q1-p08.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 D 社データセンターの構成（抜粋）",
+      "source_note": "D 社データセンターの枠の中に，破線で囲んだセグメントが縦に3つある。上のセグメントには α 配信サーバ（複数台）と L2SW，中のセグメントには β 配信サーバ（複数台）と L2SW，下のセグメントには γ 配信サーバ（複数台）と L2SW がある。3台の L2SW はそれぞれ LB に接続し，LB はルータに接続する。ルータはデータセンターの外の ISP に接続し，ISP はインターネットにつながる。凡例：L2SW：レイヤー2スイッチ，LB：ロードバランサー，ISP：インターネットサービスプロバイダ，破線の枠：セグメント。注記 α 配信サーバは，ゲームαのゲームファイルを配信するサーバである（β，γ も同様）。"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 ゲームファイルの配信に利用する IP アドレスとポート番号",
+      "source_note": "列は，内容，URL，LB（IP アドレス，ポート），配信サーバ（所属セグメント，ポート）。ゲームα：URL https://alpha.example.net/，LB の IP アドレス 203.x.11.21，ポート 443，配信サーバの所属セグメント 172.21.1.0/24，ポート 80。ゲームβ：URL https://beta.example.net/，LB 203.x.11.21，443，配信サーバ 172.22.1.0/24，80。ゲームγ：URL https://gamma.example.net/，LB 203.x.11.21，443，配信サーバ 172.23.1.0/24，80。注記 203.x.11.21 はグローバル IP アドレス"
+    },
+    {
+      "id": "figure3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 BGP anycast 方式による E 社の経路広告イメージ",
+      "source_note": "左に破線で囲んだ E 社 CDN があり，その中に AS-E（シンガポール POP）と AS-E（東京 POP）の2つの楕円がある。シンガポール POP の AS-E は，トランジット ISP の AS-F に接続している。東京 POP の AS-E は，AS-F に接続するとともに，IX を経由して ISP の AS-G に接続している。AS-F は AS-G に接続している。AS-G にはゲーム端末が接続している。BGP ピア（点線の両矢印）は，シンガポール POP の AS-E と AS-F の間，東京 POP の AS-E と AS-F の間，AS-F と AS-G の間，東京 POP の AS-E と AS-G の間（IX を経由）に張られている。凡例：IX：Internet Exchange，点線の両矢印：BGP ピア。注記 AS-E は E 社の AS，AS-G はゲーム端末が接続する ISP の AS を示す。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 E 社 POP の概要（抜粋）",
+      "source_note": "E 社 POP の枠の中に，LB11，LB12，LB13 が FW1 に接続し，LB21，LB22，LB23 が FW2 に接続している。FW1 と FW2 はルータに接続し，ルータは BGP ルータ1〜4 のそれぞれに接続している。BGP ルータ1〜4 はそれぞれ L2SW にも接続し，L2SW には DDoS 検知サーバが接続している。BGP ルータ1〜4 はそれぞれ別の ISP に接続し，各 ISP はインターネットにつながる。破線の矢印（NetFlow パケットの送信方向）は，BGP ルータ1〜4 のそれぞれから L2SW を経由して DDoS 検知サーバに向かっている。凡例：破線の矢印：NetFlow パケットの送信方向，FW：ファイアウォール。注記 装置間の接続と ISP の接続は，全て 10G ビットイーサネットである。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.54",
+      "kind": "table",
+      "title": "死活確認と振分け",
+      "rows": [
+        [
+          "設問1",
+          "死活確認と振分け"
+        ],
+        [
+          "設問1(2)",
+          "最少接続数、172.22.1.0/24"
+        ],
+        [
+          "設問1(3)",
+          "LB"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.59",
+      "kind": "table",
+      "title": "広域配信の経路",
+      "rows": [
+        [
+          "設問2",
+          "広域配信の経路"
+        ],
+        [
+          "設問2(1)",
+          "大きい、小さい"
+        ],
+        [
+          "設問2(2)",
+          "IX"
+        ],
+        [
+          "設問2(3)",
+          "不正なBGP接続"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.62",
+      "kind": "table",
+      "title": "配信を守る位置",
+      "rows": [
+        [
+          "設問3",
+          "配信を守る位置"
+        ],
+        [
+          "設問3(1)",
+          "攻撃パケットを攻撃元に近いところで遮断できる。"
+        ],
+        [
+          "設問3(2)",
+          "より細かい条件で選別して破棄することができる。"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+    }
+  ]
+}

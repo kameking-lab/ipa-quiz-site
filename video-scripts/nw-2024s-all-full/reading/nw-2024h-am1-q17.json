@@ -1,0 +1,252 @@
+{
+  "question_id": "nw-2024h-am1-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 17,
+    "prompt": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "増加の傾きが次第に大きくなる曲線"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定の傾きで増加する直線"
+      },
+      {
+        "label_official": "ウ",
+        "text": "初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線"
+      },
+      {
+        "label_official": "エ",
+        "text": "初めは急に増加し、次第に増加が鈍る曲線"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ソフトウェア信頼度曲線について該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。ソフトウェア信頼度曲線。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェア信頼度成長モデルの一つであって、テスト工程においてバグが収束したと判定する根拠の一つとして使用するゴンペルツ曲線はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は消化したテスト項目数、縦軸は累積の誤り検出数です。曲線は4つあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。増加の傾きが次第に大きくなる曲線。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。一定の傾きで増加する直線。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。初めは急に増加し、次第に増加が鈍る曲線。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェア信頼度曲線について該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線、という内容でした。ゴンペルツ曲線は、初めは緩やかに増え、その後増加が速まり、最後は増加が鈍って一定値に近づくS字形の曲線です。テストの進行に伴う累積バグ検出数をこの形でモデル化し、後半の収束傾向を確認するため、ウが正解です。アは増加が加速し続け、イは一定の割合で直線的に増え、エは最初から増加率が減り続ける形です。ただし検出数が頭打ちになっただけでバグが全て除去されたとは限りません。テストの網羅性や未実施項目も併せて品質を判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、増加の傾きが次第に大きくなる曲線、という内容でした。増え方が最後まで強まり、収束する形になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、一定の傾きで増加する直線、という内容でした。テストが進んでも増える速さが変わりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q17.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、初めは急に増加し、次第に増加が鈍る曲線、という内容でした。初めが一番急です。ゴンペルツ曲線は初めが緩やかで、中盤で急になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q17.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ゴンペルツ曲線は、初めは緩やかに増え、その後増加が速まり、最後は増加が鈍って一定値に近づくS字形の曲線です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "増加の傾きが次第に大きくなる曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "一定の傾きで増加する直線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "初めは緩やかに、中間では急に増加し、最後は増加が鈍るS字曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "初めは急に増加し、次第に増加が鈍る曲線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-audit-20260913/sa-2024h-am1-q17.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

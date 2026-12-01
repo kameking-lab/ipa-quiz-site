@@ -1,0 +1,1316 @@
+{
+  "question_id": "nw-2024h-pm1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 2,
+    "prompt": "SD-WAN による拠点接続に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "G 社は，本社とデータセンター及び二つの支店をもつ企業である。G 社では，業務拡大による支店の追加が計画されている。支店の追加によるネットワーク構成の変更について，SD-WAN を活用することで，設定作業を行いやすくするとともに WAN の冗長化も行うという改善方針が示された。そこで，情報システム部の J さんが設計担当としてアサインされ，対応することになった。G 社の現行ネットワーク構成を図1に示す。",
+      "〔現行ネットワーク概要〕",
+      "G 社の現行ネットワーク概要を次に示す。",
+      "G 社には，データセンター，本社，支店 V 及び支店 W の四つの拠点がある。これらの拠点は，L 社が提供する MPLS VPN（以下，L 社 VPN という）を介して相互に接続している。",
+      "各拠点の PC とサーバは，データセンターのプロキシサーバを経由してインターネットへアクセスする。",
+      "データセンターの FW は，パケットフィルタリングによるアクセス制御を行っている。",
+      "PE1〜4 は，L 社 VPN の顧客のネットワークを収容するために設置した，プロバイダエッジルータ（以下，PE ルータという）である。",
+      "ルータ 1〜4 は，拠点間を接続する機器であり，L 社の PE ルータと対向する ［ ア ］ エッジルータである。",
+      "L 社の PE ルータは，G 社との間の BGP ピアに as-override を設定している。この設定によって，G 社の複数の拠点で同一の AS 番号を用いる構成が可能になっている。一般に，PE ルータにおける as-override 設定の有無によって，経路情報交換の処理をする際にやり取りされる経路情報が異なったものとなる。例えば，本社のルータ2に届く支店 V の経路情報は，①as-override 設定の有無で表1となる。②G 社現行ネットワークで利用している各拠点の IP アドレスと AS 番号を表2に示す。",
+      "〔現行の経路制御概要〕",
+      "G 社の現行の経路制御の概要を次に示す。",
+      "拠点内は，OSPF によって経路制御を行っている。",
+      "拠点間は，BGP4 によって経路制御を行っている。",
+      "OSPF エリアは全てエリア 0 である。",
+      "ルータ 1〜4 で二つのルーティングプロトコル間におけるルーティングを可能にするために，経路情報の ［ イ ］ をしている。このとき，一方のルーティングプロトコルで学習された経路がもう一方のルーティングプロトコルを介して③再び同じルーティングプロトコルに渡されることのないように経路フィルターが設定されている。",
+      "全拠点からインターネットへの http/https 通信ができるように，［ ウ ］ のサブネットを宛先とする経路を OSPF で配布している。この経路情報は，途中 BGP4 を経由して，④3 拠点（本社，支店 V，支店 W）のルータ及び L3SW に届く。",
+      "BGP4 において，AS 内部の経路交換は iBGP が用いられるのに対し，各拠点のルータと PE ルータとの経路交換では ［ エ ］ が用いられる。",
+      "L 社 VPN と接続するために，AS 番号 65500 が割り当てられている。この AS 番号はインターネットに接続されることのない AS のために予約されている番号の範囲に含まれる。このような AS 番号を ［ オ ］ AS 番号という。",
+      "L 社 VPN の AS 番号は 64500 である。",
+      "〔SD-WAN 導入検討〕",
+      "J さんは，SD-WAN を取り扱っているネットワーク機器ベンダーK 社の技術者に相談しながら検討することにした。また，K 社がインターネット経由でクラウドサービスとして提供している SD-WAN コントローラーの活用を検討することにした。",
+      "K 社の SD-WAN 装置と SD-WAN コントローラーの主な機能を次に示す。",
+      "SD-WAN コントローラーは，SD-WAN 装置に対して独自プロトコルを利用して，オーバーレイ構築に必要な情報の収集と配布を行うことで，複数の SD-WAN 装置を集中管理する。",
+      "アンダーレイネットワークとして，MPLS VPN とインターネット回線が利用可能である。",
+      "オーバーレイネットワークは，SD-WAN 装置間の IPsec トンネルで構築される。IPsec トンネルの確立では SD-WAN 装置の IP アドレスが用いられる。IPsec トンネルの端点を TE（Tunnel Endpoint）と呼ぶ。",
+      "オーバーレイネットワークは，アプリケーショントラフィックを識別したルーティングを行う。このように，アプリケーショントラフィックを識別したルーティングを ［ カ ］ ルーティングという。",
+      "SD-WAN コントローラーが SD-WAN 装置に配布する主な情報は，SD-WAN 装置ごとのオーバーレイの経路情報と，⑤IPsec トンネルを構築するために必要な情報の2種類がある。",
+      "SD-WAN コントローラーと SD-WAN 装置間の通信は TLS で保護される。",
+      "SD-WAN 装置は，VRF（Virtual Routing and Forwarding）による独立したルーティングインスタンス（以下，RI という）を複数もつ。そのうちの一つの RI はコントロールプレーンで用いられ，他の RI はデータプレーンで用いられる。",
+      "SD-WAN 装置は，RFC 5880 で規定された BFD（Bidirectional Forwarding Detection）機能を有する。",
+      "J さんは，K 社の SD-WAN を G 社ネットワークへ導入する方法を検討し，実施する項目として次のとおりポイントをまとめた。",
+      "各拠点のルータを K 社の提供する SD-WAN 装置に置き換える。各拠点の SD-WAN 装置を2台構成とする冗長化は次フェーズで検討する。",
+      "SD-WAN 装置の設定については，K 社がクラウドサービスとして利用者に提供する SD-WAN コントローラーで集中管理する。",
+      "拠点ごとに新規にインターネット接続回線を契約し，SD-WAN 装置に接続する。",
+      "拠点の SD-WAN 装置間に，インターネット経由と L 社 VPN 経由で IPsec トンネルを設定する。",
+      "⑥拠点の SD-WAN 装置のトンネルインタフェースで，BFD を有効化する。",
+      "全体的な経路制御は SD-WAN コントローラーと SD-WAN 装置で行う。",
+      "PC からインターネットへのアクセスは現行のままデータセンターのプロキシサーバ経由とし，各拠点から直接インターネットアクセスできるようにすることは次フェーズで検討する。",
+      "J さんが検討した，G 社の SD-WAN 装置導入後のネットワーク構成を図2に示す。",
+      "〔SD-WAN トンネル検討〕",
+      "J さんは，図2のネットワーク構成における SD-WAN 装置間の IPsec トンネルの構成について検討した。J さんが考えた SD-WAN 装置間の IPsec トンネルの構成を図3に示す。",
+      "J さんは，この IPsec トンネルの構成を前提として，今後設計する SD-WAN の動作を次のようにまとめた。",
+      "SD-WAN コントローラーは，各拠点の SD-WAN 装置から経路情報を受信し，それらにポリシーを適用して，全拠点の SD-WAN 装置に経路情報をアドバタイズする。",
+      "このときアドバタイズされる経路情報は，SD-WAN 装置にローカルに接続されたネットワーク情報とそれぞれの SD-WAN 装置がもつ TE 情報である。",
+      "拠点間の通信は，⑦L 社 VPN を優先的に利用し，L 社 VPN が使えないときはインターネットを経由する。",
+      "J さんは，これらの検討結果を基に報告を行い，SD-WAN 導入の方針が承認された。",
+      "設問1。本文中の ［ ア ］ 〜 ［ カ ］ に入れる適切な字句を答えよ。",
+      "設問2(1)。本文中の下線①について，as-override 設定の前後における経路情報の違いについて，表1中の ［a］，［b］ を埋めて表を完成させよ。",
+      "設問2(2)。本文中の下線②について，G 社現行ネットワークで用いられている AS 番号は何か。表2中の ［c］ 〜 ［f］ を埋めて表を完成させよ。",
+      "設問3(1)。本文中の下線③について，経路フィルターによって防止することが可能な障害を 20 字以内で答えよ。",
+      "設問3(2)。本文中の下線④について，3 拠点の L3SW にこの経路情報が届いたときの OSPF の LSA のタイプを答えよ。また，支店 V の L3SW3 にこの LSA が到達したとき，その LSA を生成した機器は何か。図1中の機器名で答えよ。",
+      "設問4(1)。本文中の下線⑤について，SD-WAN コントローラーから送られる情報を二つ挙げ，それぞれ 25 字以内で答えよ。",
+      "設問4(2)。本文中の下線⑥について，トンネルインタフェースに BFD を設定する目的を，“IPsec トンネル”という用語を用いて 35 字以内で答えよ。",
+      "設問5(1)。本文中の下線⑦について，通常時に本社の PC から支店 V の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。",
+      "設問5(2)。(1)において支店 V の L 社 VPN 接続回線に障害があった場合，本社の PC から支店 V の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1",
+        "prompt": "本文中の ［ ア ］ 〜 ［ カ ］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の下線①について，as-override 設定の前後における経路情報の違いについて，表1中の ［a］，［b］ を埋めて表を完成させよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線②について，G 社現行ネットワークで用いられている AS 番号は何か。表2中の ［c］ 〜 ［f］ を埋めて表を完成させよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線③について，経路フィルターによって防止することが可能な障害を 20 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線④について，3 拠点の L3SW にこの経路情報が届いたときの OSPF の LSA のタイプを答えよ。また，支店 V の L3SW3 にこの LSA が到達したとき，その LSA を生成した機器は何か。図1中の機器名で答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の下線⑤について，SD-WAN コントローラーから送られる情報を二つ挙げ，それぞれ 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の下線⑥について，トンネルインタフェースに BFD を設定する目的を，“IPsec トンネル”という用語を用いて 35 字以内で答えよ。"
+      },
+      {
+        "label": "設問5(1)",
+        "prompt": "本文中の下線⑦について，通常時に本社の PC から支店 V の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。"
+      },
+      {
+        "label": "設問5(2)",
+        "prompt": "(1)において支店 V の L 社 VPN 接続回線に障害があった場合，本社の PC から支店 V の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n  設問１  ア カスタマー\n       イ 再配布\n       ウ  DMZ\n       エ  eBGP\n       オ プライベート\n       カ ポリシーベース\n 設問２(1)  a  10.3.0.0/16\n              b  64500  64500\n         (2)  c  65500\n              d  65500\n              e  65500\n              f  65500\n 設問３(1) ルーティングループによる障害\n         (2) タイプ  Type5 又は 外部LSA\n       機器 ルータ3\n 設問４(1) ① ・IPsec トンネル確立のためのIP アドレス\n       ② ・IPsec トンネル確立のための鍵情報\n         (2) IPsec トンネルに障害があった場合の検出を高速にする。\n 設問５(1) TE023，TE032\n         (2) TE123，TE132",
+    "official_answer_examples": {
+      "設問1": [
+        {
+          "field": "ア",
+          "answer": "カスタマー"
+        },
+        {
+          "field": "イ",
+          "answer": "再配布"
+        },
+        {
+          "field": "ウ",
+          "answer": "DMZ"
+        },
+        {
+          "field": "エ",
+          "answer": "eBGP"
+        },
+        {
+          "field": "オ",
+          "answer": "プライベート"
+        },
+        {
+          "field": "カ",
+          "answer": "ポリシーベース"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "a",
+          "answer": "10.3.0.0/16"
+        },
+        {
+          "field": "b",
+          "answer": "64500 64500"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "c",
+          "answer": "65500"
+        },
+        {
+          "field": "d",
+          "answer": "65500"
+        },
+        {
+          "field": "e",
+          "answer": "65500"
+        },
+        {
+          "field": "f",
+          "answer": "65500"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "ルーティングループによる障害"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "タイプ",
+          "answer": "Type5又は外部LSA"
+        },
+        {
+          "field": "機器",
+          "answer": "ルータ3"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "①",
+          "answer": "IPsecトンネル確立のためのIPアドレス"
+        },
+        {
+          "field": "②",
+          "answer": "IPsecトンネル確立のための鍵情報"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "",
+          "answer": "IPsecトンネルに障害があった場合の検出を高速にする。"
+        }
+      ],
+      "設問5(1)": [
+        {
+          "field": "",
+          "answer": "TE023，TE032"
+        }
+      ],
+      "設問5(2)": [
+        {
+          "field": "",
+          "answer": "TE123，TE132"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。SD-WANによる拠点接続。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスディーワン による拠点接続に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ジー社は、本社とデータセンター及び二つの支店をもつ企業である。ジー社では、業務拡大による支店の追加が計画されている。支店の追加によるネットワーク構成の変更について、エスディーワン を活用することで、設定作業を行いやすくするとともに ワン の冗長化も行うという改善方針が示された。そこで、情報システム部の ジェーさんが設計担当としてアサインされ、対応することになった。ジー社の現行ネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ジー社の現行ネットワーク構成、抜粋、データセンターには エフダブリュー があり、エフダブリュー はインターネット、ディーエムゼット の エル2スイッチ、エル3スイッチ1 に接続している。ディーエムゼット、破線のサブネット、には エル2スイッチ とプロキシサーバがある。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エル3スイッチ1 はルータ1 と、サーバのサブネット、破線、の エル2スイッチ に接続し、その エル2スイッチ に複数のサーバが接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "現行ネットワーク概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ジー社の現行ネットワーク概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ジー社には、データセンター、本社、支店 V 及び支店 ダブリュー の四つの拠点がある。これらの拠点は、エル社が提供する MPLS ブイピーエヌ、以下、エル社 ブイピーエヌ という、を介して相互に接続している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "各拠点の PC とサーバは、データセンターのプロキシサーバを経由してインターネットへアクセスする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "データセンターの エフダブリュー は、パケットフィルタリングによるアクセス制御を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "PE1から4 は、エル社 ブイピーエヌ の顧客のネットワークを収容するために設置した、プロバイダエッジルータ、以下、PE ルータという、である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ルータ 1から4 は、拠点間を接続する機器であり、エル社の PE ルータと対向する 空欄ア エッジルータである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エル社の PE ルータは、ジー社との間の ビージーピー ピアに asハイフンoverride を設定している。この設定によって、ジー社の複数の拠点で同一の エーエス 番号を用いる構成が可能になっている。一般に、PE ルータにおける asハイフンoverride 設定の有無によって、経路情報交換の処理をする際にやり取りされる経路情報が異なったものとなる。例えば、本社のルータ2に届く支店 ブイ の経路情報は、丸1、asハイフンoverride 設定の有無で表1となる。丸2、ジー社現行ネットワークで利用している各拠点の アイピー アドレスと エーエス 番号を表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.15",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "表1 本社のルータ2に届く支店 ブイ の経路情報。列は Prefix と エーエス PATH。asハイフンoverride 設定無し、Prefix は 空欄エー、エーエス PATH は 64500 65500。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.16",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "asハイフンoverride 設定有り、Prefix は 空欄エー、エーエス PATH は 空欄ビー。注記 64500 は、エル社 ブイピーエヌ の エーエス 番号である。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.17",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "表2 各拠点の アイピー アドレスと エーエス 番号一覧。列はネットワーク、アイピー アドレス、エーエス 番号。データセンター、10ドット1ドット0ドット0、先頭16ビットがネットワーク部分、ディーエムゼット、エックスドットワイドットゼットドット0、先頭28ビットがネットワーク部分 で、この2行の エーエス 番号は1つのセルにまとめて 空欄シー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.18",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "本社、10ドット2ドット0ドット0、先頭16ビットがネットワーク部分、エーエス 番号 空欄ディー。支店 V、10ドット3ドット0ドット0、先頭16ビットがネットワーク部分、エーエス 番号 空欄イー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "支店 W、10ドット4ドット0ドット0、先頭16ビットがネットワーク部分、エーエス 番号 空欄エフ。注記 エックスドットワイドットゼットドット0 は、グローバルアドレスを示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "現行の経路制御概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "ジー社の現行の経路制御の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.22",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "拠点内は、オーエスピーエフ によって経路制御を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.23",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "拠点間は、ビージーピー4 によって経路制御を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.24",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "オーエスピーエフ エリアは全てエリア 0 である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.25",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "ルータ 1から4 で二つのルーティングプロトコル間におけるルーティングを可能にするために、経路情報の 空欄イ をしている。このとき、一方のルーティングプロトコルで学習された経路がもう一方のルーティングプロトコルを介して丸3、再び同じルーティングプロトコルに渡されることのないように経路フィルターが設定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.26",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "全拠点からインターネットへの http割るhttps 通信ができるように、空欄ウ のサブネットを宛先とする経路を オーエスピーエフ で配布している。この経路情報は、途中 ビージーピー4 を経由して、丸4、3 拠点、本社、支店 V、支店 W、のルータ及び エル3スイッチ に届く。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.27",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "ビージーピー4 において、エーエス 内部の経路交換は アイビージーピー が用いられるのに対し、各拠点のルータと PE ルータとの経路交換では 空欄エ が用いられる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.28",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "エル社 ブイピーエヌ と接続するために、エーエス 番号 65500 が割り当てられている。この エーエス 番号はインターネットに接続されることのない エーエス のために予約されている番号の範囲に含まれる。このような エーエス 番号を 空欄オ エーエス 番号という。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.29",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "エル社 ブイピーエヌ の エーエス 番号は 64500 である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.30",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "エスディーワン 導入検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.31",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "ジェーさんは、エスディーワン を取り扱っているネットワーク機器ベンダーK 社の技術者に相談しながら検討することにした。また、ケー社がインターネット経由でクラウドサービスとして提供している エスディーワン コントローラーの活用を検討することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.32",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "ケー社の エスディーワン 装置と エスディーワン コントローラーの主な機能を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.33",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "エスディーワン コントローラーは、エスディーワン 装置に対して独自プロトコルを利用して、オーバーレイ構築に必要な情報の収集と配布を行うことで、複数の エスディーワン 装置を集中管理する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.34",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "アンダーレイネットワークとして、MPLS ブイピーエヌ とインターネット回線が利用可能である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.35",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "オーバーレイネットワークは、エスディーワン 装置間の アイピーセック トンネルで構築される。アイピーセック トンネルの確立では エスディーワン 装置の アイピー アドレスが用いられる。アイピーセック トンネルの端点を TE、Tunnel Endpoint、と呼ぶ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.36",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "オーバーレイネットワークは、アプリケーショントラフィックを識別したルーティングを行う。このように、アプリケーショントラフィックを識別したルーティングを 空欄カ ルーティングという。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.37",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "エスディーワン コントローラーが エスディーワン 装置に配布する主な情報は、エスディーワン 装置ごとのオーバーレイの経路情報と、丸5、アイピーセック トンネルを構築するために必要な情報の2種類がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.38",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "エスディーワン コントローラーと エスディーワン 装置間の通信は ティーエルエス で保護される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.39",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "エスディーワン 装置は、ブイアールエフ、Virtual Routing and Forwarding、による独立したルーティングインスタンス、以下、RI という、を複数もつ。そのうちの一つの RI はコントロールプレーンで用いられ、他の RI はデータプレーンで用いられる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.40",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "エスディーワン 装置は、アールエフシー 5880 で規定された ビーエフディー、Bidirectional Forwarding Detection、機能を有する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.41",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "ジェーさんは、ケー社の エスディーワン を ジー社ネットワークへ導入する方法を検討し、実施する項目として次のとおりポイントをまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.42",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "各拠点のルータを ケー社の提供する エスディーワン 装置に置き換える。各拠点の エスディーワン 装置を2台構成とする冗長化は次フェーズで検討する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.43",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "エスディーワン 装置の設定については、ケー社がクラウドサービスとして利用者に提供する エスディーワン コントローラーで集中管理する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.44",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "拠点ごとに新規にインターネット接続回線を契約し、エスディーワン 装置に接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.45",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "拠点の エスディーワン 装置間に、インターネット経由と エル社 ブイピーエヌ 経由で アイピーセック トンネルを設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.46",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "丸6、拠点の エスディーワン 装置のトンネルインタフェースで、ビーエフディー を有効化する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.47",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "全体的な経路制御は エスディーワン コントローラーと エスディーワン 装置で行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.48",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "PC からインターネットへのアクセスは現行のままデータセンターのプロキシサーバ経由とし、各拠点から直接インターネットアクセスできるようにすることは次フェーズで検討する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.49",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "ジェーさんが検討した、ジー社の エスディーワン 装置導入後のネットワーク構成を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.50",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図2 ジー社の エスディーワン 装置導入後のネットワーク構成、抜粋、ケー社 エスディーワン コントローラーがインターネットに接続している。インターネットからは、データセンターの エフダブリュー、本社の エスディーワン 装置2、支店 ブイ の エスディーワン 装置3、支店 ダブリュー の エスディーワン 装置4 にそれぞれ線が引かれている。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.51",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "エスディーワン トンネル検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.52",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "ジェーさんは、図2のネットワーク構成における エスディーワン 装置間の アイピーセック トンネルの構成について検討した。ジェーさんが考えた エスディーワン 装置間の アイピーセック トンネルの構成を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.53",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "図3 ジェーさんが考えた エスディーワン 装置間の アイピーセック トンネルの構成。エスディーワン 装置1から4 の4台が四隅にある、左上が エスディーワン 装置1、右上が エスディーワン 装置2、右下が エスディーワン 装置3、左下が エスディーワン 装置4。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.54",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "ジェーさんは、この アイピーセック トンネルの構成を前提として、今後設計する エスディーワン の動作を次のようにまとめた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.55",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "エスディーワン コントローラーは、各拠点の エスディーワン 装置から経路情報を受信し、それらにポリシーを適用して、全拠点の エスディーワン 装置に経路情報をアドバタイズする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.56",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "このときアドバタイズされる経路情報は、エスディーワン 装置にローカルに接続されたネットワーク情報とそれぞれの エスディーワン 装置がもつ TE 情報である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.57",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "拠点間の通信は、丸7、エル社 ブイピーエヌ を優先的に利用し、エル社 ブイピーエヌ が使えないときはインターネットを経由する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.58",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "ジェーさんは、これらの検討結果を基に報告を行い、エスディーワン 導入の方針が承認された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.59",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "設問1。本文中の 空欄ア から 空欄カ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.60",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "設問2の1。本文中の下線丸1、について、asハイフンoverride 設定の前後における経路情報の違いについて、表1中の 空欄エー、空欄ビー を埋めて表を完成させよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.61",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "設問2の2。本文中の下線丸2、について、ジー社現行ネットワークで用いられている エーエス 番号は何か。表2中の 空欄シー から 空欄エフ を埋めて表を完成させよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.62",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "設問3の1。本文中の下線丸3、について、経路フィルターによって防止することが可能な障害を 20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.63",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "設問3の2。本文中の下線丸4、について、3 拠点の エル3スイッチ にこの経路情報が届いたときの オーエスピーエフ の LSA のタイプを答えよ。また、支店 ブイ の エル3スイッチ3 にこの LSA が到達したとき、その LSA を生成した機器は何か。図1中の機器名で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.64",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "設問4の1。本文中の下線丸5、について、エスディーワン コントローラーから送られる情報を二つ挙げ、それぞれ 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.65",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "設問4の2。本文中の下線丸6、について、トンネルインタフェースに ビーエフディー を設定する目的を、アイピーセック トンネルという用語を用いて 35 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.66",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "設問5の1。本文中の下線丸7、について、通常時に本社の PC から支店 ブイ の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.67",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "設問5の2。1番、において支店 ブイ の エル社 ブイピーエヌ 接続回線に障害があった場合、本社の PC から支店 ブイ の PC への通信が通過する TE はどれか。図3中の字句で全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.68",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.69",
+      "role": "reveal",
+      "source_ref": "conditions[46]",
+      "say": "設問1の解答例。空欄アは、カスタマー。空欄イは、再配布。空欄ウは、ディーエムゼット。空欄エは、イービージーピー。空欄オは、プライベート。空欄カは、ポリシーベース。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.70",
+      "role": "reason",
+      "source_ref": "conditions[46]",
+      "say": "設問1のポイントは、経路を伝える仕組みです。自律システムは、同じ方針で管理するネットワークのまとまりです。再配布は、ある方式で得た経路を別の方式で知らせることです。ポリシーベースは、宛先だけでなく条件に応じて経路を選ぶことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.71",
+      "role": "reveal",
+      "source_ref": "conditions[47]",
+      "say": "設問2の1の解答例。空欄エーは、10ドット3ドット0ドット0、先頭16ビットがネットワーク部分。空欄ビーは、64500 64500。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.72",
+      "role": "reveal",
+      "source_ref": "conditions[48]",
+      "say": "設問2の2の解答例。空欄シーは、65500。空欄ディーは、65500。空欄イーは、65500。空欄エフは、65500。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.73",
+      "role": "reason",
+      "source_ref": "conditions[47]",
+      "say": "設問2のポイントは、アドレス範囲とAS番号です。プレフィックスは宛先の範囲です。エーエスパスは通ってきたネットワークの番号の列です。設定で同じ番号が置き換わると、受け取る側が自分の番号を見て経路を捨てる問題を避けられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.74",
+      "role": "reveal",
+      "source_ref": "conditions[49]",
+      "say": "設問3の1の解答例。ルーティングループによる障害。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.75",
+      "role": "reveal",
+      "source_ref": "conditions[50]",
+      "say": "設問3の2の解答例。タイプは、Type5又は外部LSA。機器は、ルータ3。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.76",
+      "role": "reason",
+      "source_ref": "conditions[49]",
+      "say": "設問3のポイントは、経路を戻す危険です。拠点の中と拠点の間を別の方式で制御します。同じ宛先を互いに教え直すと、通信が輪を回るおそれがあります。外側から来た情報だと分かる種類の通知を、最初に取り込んだルータから出します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.77",
+      "role": "reveal",
+      "source_ref": "conditions[51]",
+      "say": "設問4の1の解答例。丸1は、アイピーセックトンネル確立のためのアイピーアドレス。丸2は、アイピーセックトンネル確立のための鍵情報。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.78",
+      "role": "reveal",
+      "source_ref": "conditions[52]",
+      "say": "設問4の2の解答例。アイピーセックトンネルに障害があった場合の検出を高速にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.79",
+      "role": "reason",
+      "source_ref": "conditions[51]",
+      "say": "設問4のポイントは、トンネルの準備です。暗号化した仮想の道を両端で作るには、お互いのアイピーアドレスと鍵の情報が必要です。短い間隔の確認で道の障害を早く把握できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.80",
+      "role": "reveal",
+      "source_ref": "conditions[53]",
+      "say": "設問5の1の解答例。TE023、TE032。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.81",
+      "role": "reveal",
+      "source_ref": "conditions[54]",
+      "say": "設問5の2の解答例。TE123、TE132。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.82",
+      "role": "reason",
+      "source_ref": "conditions[53]",
+      "say": "設問5のポイントは、経路を切り替える位置です。同じ2拠点をつなぐ道でも、専用回線とインターネットでは両端の識別子が異なります。通常と故障時で、どの道を選ぶかを変え、送る側と受ける側の両方の端点を答えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.83",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "拠点間の通信では、経路の情報を伝える仕組みと、実際のトンネルの両端を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p09.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p10.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p11.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p12.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p13.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p14.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q2-p15.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 G 社の現行ネットワーク構成（抜粋）",
+      "source_note": "データセンターには FW があり，FW はインターネット，DMZ の L2SW，L3SW1 に接続している。DMZ（破線のサブネット）には L2SW とプロキシサーバがある。L3SW1 はルータ1 と，サーバのサブネット（破線）の L2SW に接続し，その L2SW に複数のサーバが接続している。ルータ1 は L 社 MPLS VPN の PE1 に接続している。L 社 MPLS VPN には PE1，PE2，PE3，PE4 がある。本社ではルータ2 が PE2 に接続し，ルータ2 の下に L3SW2 がある。L3SW2 から2本の線が破線のサブネット（重なった複数のサブネット）に入り，L2SW を経て複数の PC が接続している。支店 V はルータ3 が PE3 に，支店 W はルータ4 が PE4 に接続し，それぞれ L3SW3，L3SW4 の下に本社と同じ形で L2SW と PC がある。凡例：FW：ファイアウォール，L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ，PE：プロバイダエッジルータ，MPLS VPN：MPLS VPN サービス網。注記 破線の枠はサブネットを示す。"
+    },
+    {
+      "id": "figure2",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 本社のルータ2に届く支店 V の経路情報",
+      "source_note": "列は Prefix と AS PATH。as-override 設定無し：Prefix は ［ a ］，AS PATH は 64500 65500。as-override 設定有り：Prefix は ［ a ］，AS PATH は ［ b ］。注記 64500 は，L 社 VPN の AS 番号である。"
+    },
+    {
+      "id": "figure3",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 各拠点の IP アドレスと AS 番号一覧",
+      "source_note": "列はネットワーク，IP アドレス，AS 番号。データセンター：10.1.0.0/16，DMZ：x.y.z.0/28 で，この2行の AS 番号は1つのセルにまとめて ［ c ］。本社：10.2.0.0/16，AS 番号 ［ d ］。支店 V：10.3.0.0/16，AS 番号 ［ e ］。支店 W：10.4.0.0/16，AS 番号 ［ f ］。注記 x.y.z.0 は，グローバルアドレスを示す。"
+    },
+    {
+      "id": "figure4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図2 G 社の SD-WAN 装置導入後のネットワーク構成（抜粋）",
+      "source_note": "K 社 SD-WAN コントローラーがインターネットに接続している。インターネットからは，データセンターの FW，本社の SD-WAN 装置2，支店 V の SD-WAN 装置3，支店 W の SD-WAN 装置4 にそれぞれ線が引かれている。L 社 MPLS VPN には PE1〜PE4 があり，PE1 はデータセンターの SD-WAN 装置1，PE2 は SD-WAN 装置2，PE3 は SD-WAN 装置3，PE4 は SD-WAN 装置4 に接続している。データセンターでは，FW が DMZ（破線）の L2SW（プロキシサーバが接続）と SD-WAN 装置1 に接続し，SD-WAN 装置1 の下に L3SW1，L2SW，複数のサーバがつながる。本社は SD-WAN 装置2 の下に L3SW2 と複数の PC，支店 V は SD-WAN 装置3 の下に L3SW3 と複数の PC，支店 W は SD-WAN 装置4 の下に L3SW4 と複数の PC がつながる。"
+    },
+    {
+      "id": "figure5",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 J さんが考えた SD-WAN 装置間の IPsec トンネルの構成",
+      "source_note": "SD-WAN 装置1〜4 の4台が四隅にある（左上が SD-WAN 装置1，右上が SD-WAN 装置2，右下が SD-WAN 装置3，左下が SD-WAN 装置4）。各装置は GE0，GE1，GE2 の3つのインタフェースをもち，GE2 に LAN が接続している（SD-WAN 装置1 はデータセンター LAN，SD-WAN 装置2 は本社 LAN，SD-WAN 装置3 は支店 V LAN，SD-WAN 装置4 は支店 W LAN）。GE0 側に L 社 VPN 用の TE が3つ，GE1 側にインターネット用の TE が3つある。SD-WAN 装置1 は GE0 に TE012，TE013，TE014，GE1 に TE112，TE113，TE114。SD-WAN 装置2 は GE0 に TE021，TE024，TE023，GE1 に TE121，TE124，TE123。SD-WAN 装置3 は GE0 に TE032，TE031，TE034，GE1 に TE132，TE131，TE134。SD-WAN 装置4 は GE0 に TE041，TE042，TE043，GE1 に TE141，TE142，TE143。実線（IPsec トンネル（L 社 VPN））は，TE012－TE021，TE013－TE031，TE014－TE041，TE024－TE042，TE023－TE032，TE043－TE034 を結ぶ。破線（IPsec トンネル（インターネット））は，TE112－TE121，TE113－TE131，TE114－TE141，TE124－TE142，TE123－TE132，TE143－TE134 を結ぶ。凡例：実線：IPsec トンネル（L 社 VPN），破線：IPsec トンネル（インターネット），GE：Gigabit Ethernet インタフェース，TE：Tunnel Endpoint"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.73",
+      "kind": "table",
+      "title": "アドレス範囲とAS番号",
+      "rows": [
+        [
+          "設問2",
+          "アドレス範囲とAS番号"
+        ],
+        [
+          "設問2(1)",
+          "10.3.0.0/16、64500 64500"
+        ],
+        [
+          "設問2(2)",
+          "65500、65500、65500、65500"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.76",
+      "kind": "table",
+      "title": "経路を戻す危険",
+      "rows": [
+        [
+          "設問3",
+          "経路を戻す危険"
+        ],
+        [
+          "設問3(1)",
+          "ルーティングループによる障害"
+        ],
+        [
+          "設問3(2)",
+          "Type5又は外部LSA、ルータ3"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.79",
+      "kind": "table",
+      "title": "トンネルの準備",
+      "rows": [
+        [
+          "設問4",
+          "トンネルの準備"
+        ],
+        [
+          "設問4(2)",
+          "IPsecトンネルに障害があった場合の検出を高速にする。"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q2.82",
+      "kind": "table",
+      "title": "経路を切り替える位置",
+      "rows": [
+        [
+          "設問5",
+          "経路を切り替える位置"
+        ],
+        [
+          "設問5(1)",
+          "TE023，TE032"
+        ],
+        [
+          "設問5(2)",
+          "TE123，TE132"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "nw-2024h-am1-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 18,
+    "prompt": "EVMで管理しているプロジェクトがある。図は、プロジェクトの開始から完了予定までの期間の半分が経過した時点での状況である。コスト効率,スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "計画に比べてコストは多くなり、プロジェクトの完了は早くなる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "計画に比べてコストは少なくなり、プロジェクトの完了は早くなる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "プロジェクトの進捗と費用について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。プロジェクトの進捗と費用。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "EVMで管理しているプロジェクトがある。図は、プロジェクトの開始から完了予定までの期間の半分が経過した時点での状況である。コスト効率、スケジュール効率がこのままで推移すると仮定した場合の見通しのうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は開始日から完了予定日までの日数、縦軸は累積値です。期間の半分の時点で、上からピーブイ、エーシー、イーブイの順に並びます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。計画に比べてコストは多くなり、プロジェクトの完了は早くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。計画に比べてコストは少なくなり、プロジェクトの完了は早くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロジェクトの進捗と費用について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、計画に比べてコストは多くなり、プロジェクトの完了は遅くなる、という内容でした。ピーブイは予定した仕事の価値、イーブイは実際に完了した仕事の価値、エーシーは支払った費用です。イーブイがピーブイより小さいので、予定に対して進み方が遅れています。イーブイはエーシーよりも小さいので、成果のわりに費用が多くかかっています。両方の効率が続くなら、完成は遅くなり、費用も予算を超えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q18.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "予定と比べる軸と、実際に使った費用と比べる軸は別々です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "計画に比べてコストは多くなり、プロジェクトの完了は遅くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "計画に比べてコストは多くなり、プロジェクトの完了は早くなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "計画に比べてコストは少なくなり、プロジェクトの完了は遅くなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "計画に比べてコストは少なくなり、プロジェクトの完了は早くなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-audit-20260924/st-2024h-am1-q18.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q18.11",
+      "kind": "compare",
+      "title": "プロジェクトの進捗と費用",
+      "rows": [
+        [
+          "進捗",
+          "EV ＜ PV → 遅れ"
+        ],
+        [
+          "費用",
+          "EV ＜ AC → 超過見込み"
+        ]
+      ]
+    }
+  ]
+}

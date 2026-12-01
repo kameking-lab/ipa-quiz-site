@@ -1,0 +1,243 @@
+{
+  "question_id": "nw-2024h-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 10,
+    "prompt": "CSMA/CD方式のLANに接続されたノードの送信動作として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "タイムスロットを割り当てられたノードだけが送信を行う。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "LANの送信制御について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。LANの送信制御。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "CSMA割るCD方式のランに接続されたノードの送信動作として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ、これを受け取ったノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。タイムスロットを割り当てられたノードだけが送信を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "LANの送信制御について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う、という内容でした。この方式は、共有線で同時に話すと声が重なるのに似ています。送る前に線が空いているかを確認します。送っている間も衝突を検知します。衝突したら送信を止め、ランダムな時間を待って再試行します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う、という内容でした。送信する権利を渡す方式です。回線の空きを見て自分で送信を始める動作とは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ、これを受け取ったノードだけが送信を行う、という内容でした。環状に信号を回して順番を決めるのはトークンリングの方式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、タイムスロットを割り当てられたノードだけが送信を行う、という内容でした。割り当てた時間帯を使う方式です。衝突したときに待ち時間を変える仕組みとは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "もし送信中に他のノードとデータが衝突した場合は、衝突検出、一定のランダムな時間待機した後に再度送信を試みることで、通信の信頼性を確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "各ノードに論理的な順位付けを行い、送信権を順次受け渡し、これを受け取ったノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "各ノードは伝送媒体が使用中かどうかを調べ、使用中でなければ送信を行う。衝突を検出したらランダムな時間の経過後に再度送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "各ノードを環状に接続して、送信権を制御するための特殊なフレームを巡回させ,これを受け取ったノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "タイムスロットを割り当てられたノードだけが送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q10.09",
+      "kind": "compare",
+      "title": "LANの送信制御",
+      "rows": [
+        [
+          "送信前",
+          "使われていない回線か確認"
+        ],
+        [
+          "送信中",
+          "衝突の有無を監視"
+        ],
+        [
+          "衝突後",
+          "ランダムな時間を待って再送"
+        ]
+      ]
+    }
+  ]
+}

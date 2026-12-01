@@ -1,0 +1,222 @@
+{
+  "question_id": "nw-2024h-am1-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 16,
+    "prompt": "オブジェクト指向におけるクラス間の関係のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クラス間の関連は、二つのクラス間でだけ定義できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サブクラスではスーパークラスの操作を再定義することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サブクラスのインスタンスが、スーパークラスで定義されている操作を実行するときは、スーパークラスのインスタンスに操作を依頼する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "二つのクラスに集約の関係があるときには、集約オブジェクトは部分となるオブジェクトと、属性及び操作を共有する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "クラスの継承について適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。クラスの継承。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オブジェクト指向におけるクラス間の関係のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。クラス間の関連は、二つのクラス間でだけ定義できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。サブクラスではスーパークラスの操作を再定義することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。サブクラスのインスタンスが、スーパークラスで定義されている操作を実行するときは、スーパークラスのインスタンスに操作を依頼する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。二つのクラスに集約の関係があるときには、集約オブジェクトは部分となるオブジェクトと、属性及び操作を共有する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クラスの継承について適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。サブクラスではスーパークラスの操作を再定義することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、サブクラスではスーパークラスの操作を再定義することができる、という内容でした。サブクラスは、スーパークラスの属性と操作を継承したうえで、同じシグニチャの操作を独自の処理内容で再定義、オーバーライド、できます。これにより、同じメッセージでもクラスごとに異なる振る舞いをする多相性が実現できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、クラス間の関連は、二つのクラス間でだけ定義できる、という内容でした。関連は二つのクラスを結ぶ2項関連が一般的ですが、ユーエムエルでは三つ以上のクラスを結ぶn項関連、ひし形で表記、も定義できます。同じクラスのインスタンス同士を結ぶ再帰的関連もあるため、二つのクラス間でだけ、は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、サブクラスのインスタンスが、スーパークラスで定義されている操作を実行するときは、スーパークラスのインスタンスに操作を依頼する、という内容でした。継承では、スーパークラスで定義された操作は、サブクラスのインスタンス自身の操作として実行されます。スーパークラスのインスタンスを別に用意して処理を依頼するのは委譲、デリゲーション、の考え方で、継承の仕組みではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、二つのクラスに集約の関係があるときには、集約オブジェクトは部分となるオブジェクトと、属性及び操作を共有する、という内容でした。集約は全体と部分の関係、partハイフンof、を表すだけで、全体と部分のオブジェクトはそれぞれ別のクラスとして独自の属性と操作をもちます。上位の属性や操作を引き継いで共有するのは、汎化・特化、継承、の関係です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "また、サブクラスは継承した操作、メソッド、を、自身の要件に合わせて、オーバーライド、再定義、することで、異なる振る舞いを実装することが可能です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "クラス間の関連は、二つのクラス間でだけ定義できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "サブクラスではスーパークラスの操作を再定義することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "サブクラスのインスタンスが、スーパークラスで定義されている操作を実行するときは、スーパークラスのインスタンスに操作を依頼する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "二つのクラスに集約の関係があるときには、集約オブジェクトは部分となるオブジェクトと、属性及び操作を共有する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "question_id": "nw-2024h-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_am2_ans.pdf"
+  },
+  "original": {
+    "question_number": 12,
+    "prompt": "IPv4 ネットワークにおいて,サブネットマスクが 255.255.255.0である四つのネットワーク 192.168.32.0, 192.168.33.0, 192.168.34.0, 192.168.35.0を、CIDRを使って最小のスーパーネットにしたときの、ネットワークアドレスとサブネットマスクの組合せとして、適切なものはどれか。",
+    "conditions": [
+      "ネットワークアドレス サブネットマスク",
+      "ア 192.168.32.0 255.255.248.0",
+      "イ 192.168.32.0 255.255.252.0",
+      "ウ 192.168.35.0 255.255.248.0",
+      "エ 192.168.35.0 255.255.252.0"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ネットワークアドレス 192.168.32.0, サブネットマスク 255.255.248.0"
+      },
+      {
+        "label_official": "イ",
+        "text": "ネットワークアドレス 192.168.32.0, サブネットマスク 255.255.252.0"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ネットワークアドレス 192.168.35.0, サブネットマスク 255.255.248.0"
+      },
+      {
+        "label_official": "エ",
+        "text": "ネットワークアドレス 192.168.35.0, サブネットマスク 255.255.252.0"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "全てを含み、集約した範囲が最も狭いアドレスとマスクを1組選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。IPv4の経路集約。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ4 ネットワークにおいて、サブネットマスクが 255ドット255ドット255ドット0である四つのネットワーク 192ドット168ドット32ドット0、192ドット168ドット33ドット0、192ドット168ドット34ドット0、192ドット168ドット35ドット0を、CIDRを使って最小のスーパーネットにしたときの、ネットワークアドレスとサブネットマスクの組合せとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ネットワークアドレス サブネットマスク。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ア 192ドット168ドット32ドット0 255ドット255ドット248ドット0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "イ 192ドット168ドット32ドット0 255ドット255ドット252ドット0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ウ 192ドット168ドット35ドット0 255ドット255ドット248ドット0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エ 192ドット168ドット35ドット0 255ドット255ドット252ドット0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ネットワークアドレス 192ドット168ドット32ドット0、サブネットマスク 255ドット255ドット248ドット0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ネットワークアドレス 192ドット168ドット32ドット0、サブネットマスク 255ドット255ドット252ドット0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ネットワークアドレス 192ドット168ドット35ドット0、サブネットマスク 255ドット255ドット248ドット0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ネットワークアドレス 192ドット168ドット35ドット0、サブネットマスク 255ドット255ドット252ドット0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全てを含み、集約した範囲が最も狭いアドレスとマスクを1組選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.13",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ネットワークアドレス 192ドット168ドット32ドット0、サブネットマスク 255ドット255ドット252ドット0。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ネットワークアドレス 192ドット168ドット32ドット0、サブネットマスク 255ドット255ドット252ドット0、という内容でした。条件は192ドット168ドットで始まり、第3の数が32から35の4つです。各範囲に8ビットのホスト部があります。32から35を2進数で比べると、第3の数の下2ビットだけが変わります。共通部分は22ビットで、サブネットマスクは255ドット255ドット252ドット0です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共通部分は22ビットで、サブネットマスクは255ドット255ドット252ドット0です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ネットワークアドレス 192.168.32.0, サブネットマスク 255.255.248.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "ネットワークアドレス 192.168.32.0, サブネットマスク 255.255.252.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ネットワークアドレス 192.168.35.0, サブネットマスク 255.255.248.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ネットワークアドレス 192.168.35.0, サブネットマスク 255.255.252.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.14",
+      "kind": "calc",
+      "title": "IPv4の経路集約",
+      "rows": [
+        [
+          "第3オクテット",
+          "32〜35の先頭6ビットが共通"
+        ],
+        [
+          "集約後の長さ",
+          "16 ＋ 6 ＝ 22ビット"
+        ],
+        [
+          "集約後のマスク",
+          "255.255.252.0"
+        ]
+      ],
+      "pinned_numbers": [
+        "192.168.32.0〜35.0",
+        "各サブネットマスク255.255.255.0"
+      ],
+      "progressive": true
+    }
+  ]
+}

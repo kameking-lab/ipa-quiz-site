@@ -1,0 +1,2187 @@
+{
+  "question_id": "nw-2024h-pm2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "データセンターのネットワークの検討に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "K 社は国内にデータセンターを所有する大手 EC 事業者である。データセンターのネットワークには，VXLAN（Virtual eXtensible Local Area Network）を利用している。K 社の情報システム部は，ネットワークの拡張性を向上させるために EVPN（Ethernet VPN）の適用を計画しており，EVPN を用いた VXLAN の技術検証を行うことを検討している。",
+      "〔VXLAN の概要〕",
+      "RFC 7348 で規定された VXLAN では，VXLAN ヘッダー内の ［a］ ビットの VNI（VXLAN Network Identifier）を用いて，約 1,677 万個のレイヤー2 のオーバーレイネットワークをレイヤー ［b］ のネットワーク上に構成できる。VXLAN トンネルの端点である VTEP（VXLAN Tunnel End Point）は，VXLAN のカプセル化及びカプセル化の解除を行う。VTEP 及び VXLAN トンネルの構成例を図1に示す。",
+      "図1中の L3SW の VTEP は，サーバから受信したイーサネットフレームに，VXLAN ヘッダー，［c］ ヘッダー及び IPv4 ヘッダーを付加した IP パケット（以下，VXLAN パケットという）を，宛先の VTEP（以下，リモート VTEP という）に転送する。転送される VXLAN パケットの送信元及び宛先には，各 VTEP に割り当てられた IP アドレスを利用する。VXLAN パケットの構造を図2に示す。",
+      "VTEP は，イーサネットフレームの宛先に応じて VXLAN パケットの宛先を決定するための情報として，リモート VTEP から受信した VXLAN パケットから次の情報を組み合わせて学習する。",
+      "①リモート VTEP に接続されたサーバの MAC アドレス",
+      "②VXLAN トンネルの VNI",
+      "③リモート VTEP の IP アドレス",
+      "K 社の現行のネットワークでは，VTEP は，自身に接続されたサーバからリモート VTEP に接続されたサーバ宛てのイーサネットフレームを，次の方式を選択して転送する。",
+      "イーサネットフレームが，VTEP によって学習されているサーバ宛てのユニキャストの場合には，図2中の IPv4 ヘッダーの宛先 IP アドレスに，リモート VTEP の IP アドレスをセットして転送する。",
+      "④イーサネットフレームが，BUM（Broadcast，Unknown Unicast，Multicast）フレームの場合には，図2中の IPv4 ヘッダーの宛先 IP アドレスに，IP マルチキャストのグループアドレスをセットして転送する。",
+      "〔現行の検証ネットワーク〕",
+      "K 社は，現行のネットワークの維持管理のために，検証ネットワーク（以下，検証 NW という）を構築している。現行の検証 NW を図3に示す。",
+      "図3の概要を次に示す。",
+      "物理サーバに接続する L3SW のポートには，タグ VLAN を設定している。",
+      "物理サーバの二つの NIC はアクティブ／スタンバイ構成であり，L3SW11，L3SW21 及び L3SW31 に接続する NIC をアクティブにしている。",
+      "L3SW の経路制御には OSPF を用いている。",
+      "L3SW は，OSPF で交換する LSA（Link State Advertisement）の情報から ［d］ というデータベースを作成する。次に，［d］ を基に，それぞれの L3SW を根とする ［e］ ツリーを作成して，ルーティングテーブルに経路情報を登録する。",
+      "⑤LSA に含まれるルータ IDには，それぞれの L3SW のループバックインタフェースに割り当てた IP アドレスを使用している。",
+      "⑥OSPF の ECMP（Equal-Cost Multipath）によって，トラフィックを負荷分散している。",
+      "PIM-SM（Protocol Independent Multicast - Sparse Mode）による IP マルチキャストルーティングを用いており，L3SW01 及び L3SW02 に IP マルチキャストのランデブーポイントを設定している。",
+      "現行の検証 NW の VLAN，VXLAN 及び VTEP を図4に示す。",
+      "図4の概要を次に示す。",
+      "図3の物理ネットワーク上に，VXLAN トンネルを論理的に構成している。",
+      "L3SW11，L3SW12，L3SW21，L3SW22，L3SW31 及び L3SW32 に VTEP を設定している。",
+      "⑦VTEP の IP アドレスには，それぞれの L3SW のループバックインタフェースに割り当てた IP アドレスを使用している。",
+      "VTEP の BUM フレームの転送には，IP マルチキャストを用いる設定にしている。",
+      "VTEP では，図4中の“VXLAN のカプセル化に用いる対応表”に示す次の三つの情報を対応させてカプセル化を行っている。",
+      "− 受信したイーサネットフレームの“VLAN ID”",
+      "− VXLAN トンネルの“VNI”",
+      "− BUM フレームを転送するときに使う IP マルチキャストの“グループアドレス”",
+      "レイヤー2 のネットワークにおける VM11 及び VM23 と各 VM の通信可否を表1に示す。",
+      "〔現行の検証 NW における VTEP の動作〕",
+      "図4中の VM11 と VM31 の ARP 通信における VTEP の動作を，次に示す。",
+      "(1) L3SW11 の VTEP では，⑧VM11 から受信した VM31 の MAC アドレスを問い合わせる ARP 要求フレームに対して VXLAN のカプセル化を行い，IP マルチキャストのグループアドレスを宛先にして，グループに参加する全てのリモート VTEP に転送する。",
+      "(2) L3SW12，L3SW21，L3SW22，L3SW31 及び L3SW32 の VTEP では，受信した VXLAN パケットのカプセル化を解除して，対応する VLAN に ARP 要求フレームをブロードキャストする。",
+      "(3) L3SW31 の VTEP では，⑨VM31 から受信した ARP 応答フレームに対して，VXLAN のカプセル化を行い，L3SW11 の VTEP 宛てに転送する。",
+      "(4) L3SW11 の VTEP では，受信した VXLAN パケットのカプセル化を解除して，VM11 宛てに ARP 応答フレームを転送する。",
+      "(1)〜(4)の動作完了後に確認できる，L3SW11 及び L3SW31 が学習した VXLAN についての情報を，表2に示す。",
+      "〔EVPN の概要〕",
+      "K 社の情報システム部では，S 課長から指示を受けた Q 主任が，EVPN を用いた VXLAN の技術検証を検討することになった。Q 主任が調査した EVPN の概要を示す。",
+      "RFC 7432 及び RFC 8365 で規定された EVPN は，RFC 4760 で規定された MP-BGP（Multiprotocol Extensions for BGP-4）を用いて，オーバーレイネットワークを制御するための情報を交換する。VXLAN のネットワークに EVPN を適用した場合，コントロールプレーンに EVPN を用いてオーバーレイネットワークを制御して，データプレーンに VXLAN を用いてイーサネットフレームを転送する。",
+      "図1の構成例に対して EVPN を適用した場合の EVPN の主な機能について，Q 主任が K 社の現行のネットワークと比較して確認した内容を次に示す。",
+      "機能1：リモート VTEP に関する情報の学習について",
+      "現行のネットワークでは，VTEP は受信した VXLAN パケットからリモート VTEP の情報を学習する。EVPN を適用した場合，VTEP は MP-BGP を用いて，リモート VTEP の IP アドレス及び VNI などの情報をあらかじめ学習する。",
+      "機能2：リモート VTEP に接続されたサーバに関する情報の学習について",
+      "現行のネットワークでは，VTEP は受信した VXLAN パケットから，リモート VTEP に接続されたサーバの MAC アドレス，VNI 及びリモート VTEP の IP アドレスの情報を学習する。EVPN を適用した場合，VTEP は MP-BGP を用いて，リモート VTEP に接続されたサーバの MAC アドレス，VNI 及びリモート VTEP の IP アドレスなどの情報をあらかじめ学習する。",
+      "機能3：サーバとの接続について",
+      "現行のネットワークでは，複数の VTEP とサーバの接続にリンクアグリゲーションを利用できない。EVPN を適用した場合，VTEP は MP-BGP を用いて，自身に接続されたサーバを識別する ESI（Ethernet Segment Identifier）という識別子を交換できるようになる。同じ ESI を設定した論理インタフェースをもつ複数の VTEP は，サーバとの接続にリンクアグリゲーションを利用できる。",
+      "〔新検証 NW の設計〕",
+      "Q 主任は，現行の検証 NW を基に，EVPN を用いた VXLAN を検証するためのネットワーク（以下，新検証 NW という）を設計することにした。新検証 NW を図5に示す。",
+      "現行の検証 NW から新検証 NW に流用される設計を次に示す。",
+      "新検証 NW の L3SW 及び VM には，図3及び図4中の IP アドレス及び VLAN ID と同じ値を割り当てる。",
+      "物理サーバに接続する L3SW のポートには，タグ VLAN を設定する。",
+      "L3SW の経路制御に OSPF を用いて，現行の検証 NW と同じ設定にする。",
+      "新検証 NW の VLAN，VXLAN 及び VTEP を図4と同じ論理構成にする。",
+      "L3SW11，L3SW12，L3SW21，L3SW22，L3SW31 及び L3SW32 に VTEP を設定する。",
+      "VTEP には，それぞれの L3SW のループバックインタフェースに割り当てる IP アドレスを使用する。",
+      "新検証 NW に追加される EVPN についての設計を次に示す。",
+      "L3SW の EVPN を有効にする。",
+      "L3SW に MP-BGP を設定して，AS を 65001 にする。",
+      "⑩L3SW01 及び L3SW02 を MP-BGP のルートリフレクタにして，L3SW01 と L3SW02 との間で iBGP ピアリングを行う。",
+      "L3SW11，L3SW12，L3SW21，L3SW22，L3SW31 及び L3SW32 をルートリフレクタのクライアントにして，L3SW01 及び L3SW02 と iBGP ピアリングを行う。",
+      "iBGP のピアリングに使用する IP アドレスには，それぞれの L3SW のループバックインタフェースに割り当てる IP アドレスを使用する。",
+      "新検証 NW における，現行の検証 NW から変更される設計を次に示す。",
+      "現行の検証 NW で用いていた IP マルチキャストルーティングについては，利用しない。",
+      "VTEP の BUM フレームの転送には，IP ユニキャストを用いる設定にする。",
+      "物理サーバの二つの NIC をアクティブ／アクティブ構成にして，リンクアグリゲーションを用いて L3SW に接続する。",
+      "Q 主任は，EVPN の機能1〜3，図3〜5 を参照して，新検証 NW の設計及び EVPN の機能を，上司の S 課長に説明した。2人の会話を次に示す。",
+      "Q 主任：EVPN の技術検証を行うための新検証 NW を設計しました。図5のとおり，L3SW に MP-BGP を設定して，EVPN を用いた VXLAN を構成するための物理ネットワークを構築します。VLAN，VXLAN 及び VTEP については，図4と同じ論理構成を組みます。",
+      "S 課長：新検証 NW で EVPN をどのように利用するのか教えてください。",
+      "Q 主任：EVPN の“機能1”では，L3SW の VTEP は MP-BGP を利用して，リモート VTEP の情報をあらかじめ学習します。BUM フレームを受信した VTEP は，学習したリモート VTEP の情報を参照して，VLAN ID に対応する VNI をもつ各リモート VTEP を宛先に転送できるようになります。VTEP の BUM フレームの転送には，IP ユニキャストを用いる設定にします。",
+      "S 課長：IP マルチキャストルーティングを利用できないネットワークであっても拡張できるようになるのですね。ほかの機能についても説明してください。",
+      "Q 主任：EVPN の“機能2”では，VTEP は MP-BGP を利用して，リモート VTEP に接続された VM の MAC アドレス，VNI 及びリモート VTEP の IP アドレスをあらかじめ学習します。VTEP は，リモート VTEP に接続された VM 宛てのイーサネットフレームを，学習した情報を参照して転送します。“機能2”によって，BUM フレームのうちの ［f］ によるフラッディングの発生を低減できます。",
+      "S 課長：ネットワーク負荷の軽減を期待できそうですね。ところで，図5中の物理サーバと L3SW の接続方法は，図3中の接続方法と異なるのですか。",
+      "Q 主任：物理サーバと L3SW との間は，⑪EVPN の“機能3”によって，リンクアグリゲーションを用いて接続します。同一の物理サーバに接続する2台の L3SW に作成するリンクアグリゲーションの論理インタフェースには，同一の物理サーバに接続されていることを識別させるために，同じ ［g］ を設定します。",
+      "S 課長：新検証 NW を使ってどのようなテストを実施するのか教えてください。",
+      "Q 主任：VM 同士の通信可否を確認します。",
+      "S 課長：現行の検証 NW から設定を変更する BUM フレームの転送についても，動作を確認してください。",
+      "Q 主任：分かりました。⑫ARP 要求フレームをカプセル化した全ての VXLAN パケットをキャプチャして，宛先 IP アドレスを確認します。",
+      "Q 主任が検討した新検証 NW の設計及びテスト内容は，情報システム部で承認された。Q 主任は EVPN の技術検証の実施のため，新検証 NW の構築に着手した。",
+      "設問1(1)。本文，図1及び図2中の ［a］ 〜 ［c］ に入れる適切な字句又は数値を答えよ。",
+      "設問1(2)。本文中の下線①〜③について，それぞれの情報が図2中のどのヘッダー又はイーサネットフレームに含まれるか。図2中の字句を用いて答えよ。",
+      "設問1(3)。本文中の下線④について，宛先 IP アドレスを IP マルチキャストのグループアドレスにして転送する目的を，45 字以内で答えよ。",
+      "設問2(1)。本文中の ［d］，［e］ に入れる適切な字句を答えよ。",
+      "設問2(2)。本文中の下線⑤について，K 社においてルータ ID は，OSPF のネットワーク内で何を識別するものか。20 字以内で答えよ。",
+      "設問2(3)。本文中の下線⑥について，ECMP を用いるために必要となる設計を，“経路”と“コスト”という字句を用いて 45 字以内で答えよ。",
+      "設問2(4)。本文中の下線⑦について，VTEP の IP アドレスに物理インタフェースの IP アドレスではなく，ループバックインタフェースの IP アドレスを使用するのはなぜか。45 字以内で答えよ。",
+      "設問2(5)。表1中の ［ ア ］ 〜 ［ カ ］ に入れる適切な通信可否を，表1の凡例に倣い“○”又は“×”で答えよ。",
+      "設問3(1)。本文中の下線⑧について，VXLAN パケットの宛先 IP アドレスを答えよ。",
+      "設問3(2)。本文中の下線⑨の動作について，L3SW31 が L3SW11 の VTEP 宛てに転送するために，L3SW11 から ARP 要求フレームを含む VXLAN パケットを受信したときに学習する情報を，45 字以内で答えよ。",
+      "設問3(3)。表2中の ［ キ ］ 〜 ［ コ ］ に入れる適切な字句を，図3及び図4中の字句を用いて答えよ。",
+      "設問4(1)。本文中の下線⑩について，ルートリフレクタを用いる利点を“iBGP”という字句を用いて 25 字以内で答えよ。また，図5中の L3SW01 及び L3SW02 をルートリフレクタとして冗長化するときに，ループを防止するために設定する ID の名称を答えよ。",
+      "設問4(2)。本文中の ［f］，［g］ に入れる適切な字句を，本文中の字句を用いて答えよ。",
+      "設問4(3)。本文中の下線⑪について，現行の検証 NW と比較したときの利点を 25 字以内で答えよ。",
+      "設問4(4)。本文中の下線⑫について，VTEP は宛先 IP アドレスにセットするリモート VTEP の IP アドレスをどのように学習するか。20 字以内で答えよ。",
+      "設問4(5)。本文中の下線⑫について，ある VLAN ID をセットされた ARP 要求フレームは，VTEP によってどのようなリモート VTEP に転送されるか。“VNI”という字句を用いて 40 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文，図1及び図2中の ［a］ 〜 ［c］ に入れる適切な字句又は数値を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線①〜③について，それぞれの情報が図2中のどのヘッダー又はイーサネットフレームに含まれるか。図2中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "本文中の下線④について，宛先 IP アドレスを IP マルチキャストのグループアドレスにして転送する目的を，45 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "本文中の ［d］，［e］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "本文中の下線⑤について，K 社においてルータ ID は，OSPF のネットワーク内で何を識別するものか。20 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "本文中の下線⑥について，ECMP を用いるために必要となる設計を，“経路”と“コスト”という字句を用いて 45 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(4)",
+        "prompt": "本文中の下線⑦について，VTEP の IP アドレスに物理インタフェースの IP アドレスではなく，ループバックインタフェースの IP アドレスを使用するのはなぜか。45 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(5)",
+        "prompt": "表1中の ［ ア ］ 〜 ［ カ ］ に入れる適切な通信可否を，表1の凡例に倣い“○”又は“×”で答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の下線⑧について，VXLAN パケットの宛先 IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑨の動作について，L3SW31 が L3SW11 の VTEP 宛てに転送するために，L3SW11 から ARP 要求フレームを含む VXLAN パケットを受信したときに学習する情報を，45 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(3)",
+        "prompt": "表2中の ［ キ ］ 〜 ［ コ ］ に入れる適切な字句を，図3及び図4中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問4(1)",
+        "prompt": "本文中の下線⑩について，ルートリフレクタを用いる利点を“iBGP”という字句を用いて 25 字以内で答えよ。また，図5中の L3SW01 及び L3SW02 をルートリフレクタとして冗長化するときに，ループを防止するために設定する ID の名称を答えよ。"
+      },
+      {
+        "label": "設問4(2)",
+        "prompt": "本文中の ［f］，［g］ に入れる適切な字句を，本文中の字句を用いて答えよ。"
+      },
+      {
+        "label": "設問4(3)",
+        "prompt": "本文中の下線⑪について，現行の検証 NW と比較したときの利点を 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(4)",
+        "prompt": "本文中の下線⑫について，VTEP は宛先 IP アドレスにセットするリモート VTEP の IP アドレスをどのように学習するか。20 字以内で答えよ。"
+      },
+      {
+        "label": "設問4(5)",
+        "prompt": "本文中の下線⑫について，ある VLAN ID をセットされた ARP 要求フレームは，VTEP によってどのようなリモート VTEP に転送されるか。“VNI”という字句を用いて 40 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "| 設問 | 解答例・解答の要点 |\n| --- | --- |\n| 設問1(1) a / b / c | 24 / 3 / UDP |\n| 設問1(2) ① / ② / ③ | イーサネットフレーム / VXLANヘッダー / IPv4ヘッダー |\n| 設問1(3) | 同じレイヤー2のネットワークをもつ全てのリモートVTEPに転送するため |\n| 設問2(1) d / e | LSDB / 最短経路 |\n| 設問2(2) | OSPFが動作する各L3SW |\n| 設問2(3) | 複数ある経路のそれぞれの経路について，コストの合計値を同じ値にする。 |\n| 設問2(4) | 一つの物理インタフェースに障害があってもVTEPとして動作できるから |\n| 設問2(5) ア / イ / ウ / エ / オ / カ | × / × / × / × / ○ / × |\n| 設問3(1) | 239.0.0.1 |\n| 設問3(2) | VM11のMACアドレス，VNI及びL3SW11のVTEPのIPアドレス |\n| 設問3(3) キ / ク / ケ / コ | 10010 / 10.0.0.31 / 10010 / 10.0.0.11 |\n| 設問4(1) 利点 | iBGPピアの数を減らすことができる。 |\n| 設問4(1) 名称 | クラスターID |\n| 設問4(2) f / g | Unknown Unicast / ESI |\n| 設問4(3) | 二つの回線の帯域を有効に利用できる。 |\n| 設問4(4) | MP-BGPを用いて学習する。 |\n| 設問4(5) | VLAN IDに対応するVNIをもつ全てのリモートVTEP |",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "a",
+          "answer": "24"
+        },
+        {
+          "field": "b",
+          "answer": "3"
+        },
+        {
+          "field": "c",
+          "answer": "UDP"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "①",
+          "answer": "イーサネットフレーム"
+        },
+        {
+          "field": "②",
+          "answer": "VXLANヘッダー"
+        },
+        {
+          "field": "③",
+          "answer": "IPv4ヘッダー"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "",
+          "answer": "同じレイヤー2のネットワークをもつ全てのリモートVTEPに転送するため"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "d",
+          "answer": "LSDB"
+        },
+        {
+          "field": "e",
+          "answer": "最短経路"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "OSPFが動作する各L3SW"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "",
+          "answer": "複数ある経路のそれぞれの経路について，コストの合計値を同じ値にする。"
+        }
+      ],
+      "設問2(4)": [
+        {
+          "field": "",
+          "answer": "一つの物理インタフェースに障害があってもVTEPとして動作できるから"
+        }
+      ],
+      "設問2(5)": [
+        {
+          "field": "ア",
+          "answer": "×"
+        },
+        {
+          "field": "イ",
+          "answer": "×"
+        },
+        {
+          "field": "ウ",
+          "answer": "×"
+        },
+        {
+          "field": "エ",
+          "answer": "×"
+        },
+        {
+          "field": "オ",
+          "answer": "○"
+        },
+        {
+          "field": "カ",
+          "answer": "×"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "",
+          "answer": "239.0.0.1"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "VM11のMACアドレス，VNI及びL3SW11のVTEPのIPアドレス"
+        }
+      ],
+      "設問3(3)": [
+        {
+          "field": "キ",
+          "answer": "10010"
+        },
+        {
+          "field": "ク",
+          "answer": "10.0.0.31"
+        },
+        {
+          "field": "ケ",
+          "answer": "10010"
+        },
+        {
+          "field": "コ",
+          "answer": "10.0.0.11"
+        }
+      ],
+      "設問4(1)": [
+        {
+          "field": "利点",
+          "answer": "iBGPピアの数を減らすことができる。"
+        },
+        {
+          "field": "名称",
+          "answer": "クラスターID"
+        }
+      ],
+      "設問4(2)": [
+        {
+          "field": "f",
+          "answer": "Unknown Unicast"
+        },
+        {
+          "field": "g",
+          "answer": "ESI"
+        }
+      ],
+      "設問4(3)": [
+        {
+          "field": "",
+          "answer": "二つの回線の帯域を有効に利用できる。"
+        }
+      ],
+      "設問4(4)": [
+        {
+          "field": "",
+          "answer": "MP-BGPを用いて学習する。"
+        }
+      ],
+      "設問4(5)": [
+        {
+          "field": "",
+          "answer": "VLAN IDに対応するVNIをもつ全てのリモートVTEP"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。データセンターの仮想網。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データセンターのネットワークの検討に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ケー社は国内にデータセンターを所有する大手 EC 事業者である。データセンターのネットワークには、ブイエックスラン、Virtual eXtensible Local Area Network、を利用している。ケー社の情報システム部は、ネットワークの拡張性を向上させるために イーブイピーエヌ、Ethernet ブイピーエヌ、の適用を計画しており、イーブイピーエヌ を用いた ブイエックスラン の技術検証を行うことを検討している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ブイエックスラン の概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "アールエフシー 7348 で規定された ブイエックスラン では、ブイエックスラン ヘッダー内の 空欄エー ビットの ブイエヌアイ、ブイエックスラン Network Identifier、を用いて、約 1、677 万個のレイヤー2 のオーバーレイネットワークをレイヤー 空欄ビー のネットワーク上に構成できる。ブイエックスラン トンネルの端点である ブイティーイーピー、ブイエックスラン Tunnel End Point、は、ブイエックスラン のカプセル化及びカプセル化の解除を行う。ブイティーイーピー 及び ブイエックスラン トンネルの構成例を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 ブイティーイーピー 及び ブイエックスラン トンネルの構成例。中央に楕円でレイヤー 空欄ビー のネットワークがある。左に エル3スイッチ が1台あり、その中に ブイティーイーピー がある。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エル3スイッチ にはサーバが2台接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "図1中の エル3スイッチ の ブイティーイーピー は、サーバから受信したイーサネットフレームに、ブイエックスラン ヘッダー、空欄シー ヘッダー及び アイピーブイ4 ヘッダーを付加した アイピー パケット、以下、ブイエックスラン パケットという、を、宛先の ブイティーイーピー、以下、リモート ブイティーイーピー という、に転送する。転送される ブイエックスラン パケットの送信元及び宛先には、各 ブイティーイーピー に割り当てられた アイピー アドレスを利用する。ブイエックスラン パケットの構造を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.10",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 ブイエックスラン パケットの構造。左から順にアイピーブイ4 ヘッダー、空欄シー ヘッダー、ブイエックスラン ヘッダー、イーサネットフレームの4つの欄が並ぶ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ブイティーイーピー は、イーサネットフレームの宛先に応じて ブイエックスラン パケットの宛先を決定するための情報として、リモート ブイティーイーピー から受信した ブイエックスラン パケットから次の情報を組み合わせて学習する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "丸1、リモート ブイティーイーピー に接続されたサーバの マック アドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.13",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "丸2、ブイエックスラン トンネルの ブイエヌアイ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.14",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "丸3、リモート ブイティーイーピー の アイピー アドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.15",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "ケー社の現行のネットワークでは、ブイティーイーピー は、自身に接続されたサーバからリモート ブイティーイーピー に接続されたサーバ宛てのイーサネットフレームを、次の方式を選択して転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.16",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "イーサネットフレームが、ブイティーイーピー によって学習されているサーバ宛てのユニキャストの場合には、図2中の アイピーブイ4 ヘッダーの宛先 アイピー アドレスに、リモート ブイティーイーピー の アイピー アドレスをセットして転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.17",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "丸4、イーサネットフレームが、BUM、Broadcast、Unknown Unicast、Multicast、フレームの場合には、図2中の アイピーブイ4 ヘッダーの宛先 アイピー アドレスに、アイピー マルチキャストのグループアドレスをセットして転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.18",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "現行の検証ネットワーク。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.19",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "ケー社は、現行のネットワークの維持管理のために、検証ネットワーク、以下、検証 NW という、を構築している。現行の検証 NW を図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.20",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図3 現行の検証 NW、抜粋、破線の枠オーエスピーエフ エリア0の中に、上段の エル3スイッチ01、エル3スイッチ02 と、下段の エル3スイッチ11、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31、エル3スイッチ32 がある。エル3スイッチ01 と エル3スイッチ02 はそれぞれ下段の6台の エル3スイッチ 全てと接続している、エル3スイッチ01 と エル3スイッチ02 の間、下段の エル3スイッチ 同士の間には回線がない。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.21",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "物理サーバが3台あり、それぞれ2枚の NIC をもつ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.22",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "図3の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.23",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "物理サーバに接続する エル3スイッチ のポートには、タグ ブイラン を設定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.24",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "物理サーバの二つの NIC はアクティブ割るスタンバイ構成であり、エル3スイッチ11、エル3スイッチ21 及び エル3スイッチ31 に接続する NIC をアクティブにしている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.25",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "エル3スイッチ の経路制御には オーエスピーエフ を用いている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.26",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "エル3スイッチ は、オーエスピーエフ で交換する LSA、Link State Advertisement、の情報から 空欄ディー というデータベースを作成する。次に、空欄ディー を基に、それぞれの エル3スイッチ を根とする 空欄イー ツリーを作成して、ルーティングテーブルに経路情報を登録する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.27",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "丸5、LSA に含まれるルータ IDには、それぞれの エル3スイッチ のループバックインタフェースに割り当てた アイピー アドレスを使用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.28",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "丸6、オーエスピーエフ の イーシーエムピー、EqualハイフンCost Multipath、によって、トラフィックを負荷分散している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.29",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "PIMハイフンSM、Protocol Independent Multicast - Sparse Mode、による アイピー マルチキャストルーティングを用いており、エル3スイッチ01 及び エル3スイッチ02 に アイピー マルチキャストのランデブーポイントを設定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.30",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "現行の検証 NW の ブイラン、ブイエックスラン 及び ブイティーイーピー を図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.31",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図4 現行の検証 NW の ブイラン、ブイエックスラン 及び ブイティーイーピー、抜粋、エル3スイッチ11、エル3スイッチ21、エル3スイッチ31 の中にそれぞれ ブイティーイーピー がある。エル3スイッチ11 の ブイティーイーピー には ブイラン 110、ブイエム11、ブイラン 120、ブイエム12、ブイラン 130、ブイエム13、がつながる。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.32",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "エル3スイッチ21 の ブイティーイーピー には ブイラン 210、ブイエム21、ブイラン 220、ブイエム22、ブイラン 230、ブイエム23、がつながる。エル3スイッチ31 の ブイティーイーピー には ブイラン 310、ブイエム31、ブイラン 320、ブイエム32、ブイラン 330、ブイエム33、がつながる。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.33",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ブイエックスラン、破線、は4本ある。ブイエヌアイ 1、0、0、1、0 は エル3スイッチ11、エル3スイッチ21、エル3スイッチ31 の ブイティーイーピー を結ぶ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.34",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ブイエヌアイ 10020 は エル3スイッチ11 と エル3スイッチ21 の ブイティーイーピー を結ぶ。ブイエヌアイ 10030 は エル3スイッチ11 と エル3スイッチ31 の ブイティーイーピー を結ぶ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.35",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ブイエヌアイ 10040 は エル3スイッチ21 と エル3スイッチ31 の ブイティーイーピー を結ぶ。凡例、実線は ブイラン、破線は ブイエックスラン。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.36",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "注記 エル3スイッチ12、エル3スイッチ22 及び エル3スイッチ32 の ブイティーイーピー に係る構成は省略している。下に2つの表がある。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.37",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ブイエム の アイピー アドレスと ブイランアイディー、列は ブイエム 名、アイピー アドレス割るプレフィックス長、ブイランアイディー、ブイエム11 192ドット168ドット1ドット1、先頭24ビットがネットワーク部分 110、ブイエム12 192ドット168ドット1ドット1、先頭24ビットがネットワーク部分 120、ブイエム13 192ドット168ドット1ドット1、先頭24ビットがネットワーク部分 130、ブイエム21 192ドット168ドット1ドット2、先頭24ビットがネットワーク部分 210、ブイエム22 192ドット168ドット1ドット2、先頭24ビットがネットワーク部分 220、ブイエム23 192ドット168ドット1ドット2、先頭24ビットがネットワーク部分 230、ブイエム31 192ドット168ドット1ドット3、先頭24ビットがネットワーク部分 310、ブイエム32 192ドット168ドット1ドット3、先頭24ビットがネットワーク部分 320、ブイエム33 192ドット168ドット1ドット3、先頭24ビットがネットワーク部分 330。ブイエックスラン のカプセル化に用いる対応表、列は機器名、ブイランアイディー、ブイエヌアイ、グループアドレス、エル3スイッチ11 は 110 1、0、0、1、0 239ドット0ドット0ドット1、120 10020 239ドット0ドット0ドット2、130 10030 239ドット0ドット0ドット3。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.38",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "エル3スイッチ21 は 210 1、0、0、1、0 239ドット0ドット0ドット1、220 10020 239ドット0ドット0ドット2、230 10040 239ドット0ドット0ドット4。エル3スイッチ31 は 310 1、0、0、1、0 239ドット0ドット0ドット1、320 10040 239ドット0ドット0ドット4、330 10030 239ドット0ドット0ドット3。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.39",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "図4の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.40",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "図3の物理ネットワーク上に、ブイエックスラン トンネルを論理的に構成している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.41",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "エル3スイッチ11、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31 及び エル3スイッチ32 に ブイティーイーピー を設定している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.42",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "丸7、ブイティーイーピー の アイピー アドレスには、それぞれの エル3スイッチ のループバックインタフェースに割り当てた アイピー アドレスを使用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.43",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "ブイティーイーピー の BUM フレームの転送には、アイピー マルチキャストを用いる設定にしている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.44",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ブイティーイーピー では、図4中のブイエックスラン のカプセル化に用いる対応表に示す次の三つの情報を対応させてカプセル化を行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.45",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "マイナス 受信したイーサネットフレームのブイランアイディー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.46",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "マイナス ブイエックスラン トンネルのブイエヌアイ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.47",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "マイナス BUM フレームを転送するときに使う アイピー マルチキャストのグループアドレス。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.48",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "レイヤー2 のネットワークにおける ブイエム11 及び ブイエム23 と各 ブイエム の通信可否を表1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.49",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "表1 レイヤー2 のネットワークにおける ブイエム11 及び ブイエム23 と各 ブイエム の通信可否、抜粋、行は通信元、列は通信先、ブイエム11、ブイエム12、ブイエム13、ブイエム31、ブイエム32、ブイエム33、通信元 ブイエム11、ブイエム11 は マイナス、ブイエム12 は かける、ブイエム13 は かける、ブイエム31 は まる、ブイエム32 は かける、ブイエム33 は かける。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.50",
+      "role": "figure_overview",
+      "source_ref": "figure5",
+      "say": "通信元 ブイエム23、ブイエム11 は 空欄ア、ブイエム12 は 空欄イ、ブイエム13 は 空欄ウ、ブイエム31 は 空欄エ、ブイエム32 は 空欄オ、ブイエム33 は 空欄カ。凡例、まる、通信可、かける、通信不可、マイナス、通信元と通信先が同じ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.51",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "現行の検証 NW における ブイティーイーピー の動作。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.52",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "図4中の ブイエム11 と ブイエム31 の アープ 通信における ブイティーイーピー の動作を、次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.53",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "1番、エル3スイッチ11 の ブイティーイーピー では、丸8、ブイエム11 から受信した ブイエム31 の マック アドレスを問い合わせる アープ 要求フレームに対して ブイエックスラン のカプセル化を行い、アイピー マルチキャストのグループアドレスを宛先にして、グループに参加する全てのリモート ブイティーイーピー に転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.54",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "2番、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31 及び エル3スイッチ32 の ブイティーイーピー では、受信した ブイエックスラン パケットのカプセル化を解除して、対応する ブイラン に アープ 要求フレームをブロードキャストする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.55",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "3番、エル3スイッチ31 の ブイティーイーピー では、丸9、ブイエム31 から受信した アープ 応答フレームに対して、ブイエックスラン のカプセル化を行い、エル3スイッチ11 の ブイティーイーピー 宛てに転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.56",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "4番、エル3スイッチ11 の ブイティーイーピー では、受信した ブイエックスラン パケットのカプセル化を解除して、ブイエム11 宛てに アープ 応答フレームを転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.57",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "1番、から、4番、の動作完了後に確認できる、エル3スイッチ11 及び エル3スイッチ31 が学習した ブイエックスラン についての情報を、表2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.58",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "表2 エル3スイッチ11 及び エル3スイッチ31 が学習した ブイエックスラン についての情報。列は機器名、ブイエム の マック アドレス、ブイエヌアイ、リモート ブイティーイーピー の アイピー アドレス。エル3スイッチ11、AC-アルファベータ-F1ハイフン00ハイフン00ハイフン31、ブイエヌアイ は 空欄キ、リモート ブイティーイーピー の アイピー アドレスは 空欄ク。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.59",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "エル3スイッチ31、AC-アルファベータ-F1ハイフン00ハイフン00ハイフン11、ブイエヌアイ は 空欄ケ、リモート ブイティーイーピー の アイピー アドレスは 空欄コ。注記1 AC-アルファベータ-F1ハイフン00ハイフン00ハイフン11 は、ブイエム11 の マック アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.60",
+      "role": "figure_overview",
+      "source_ref": "figure6",
+      "say": "注記2 AC-アルファベータ-F1ハイフン00ハイフン00ハイフン31 は、ブイエム31 の マック アドレスである。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.61",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "イーブイピーエヌ の概要。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.62",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "ケー社の情報システム部では、エス課長から指示を受けた キュー主任が、イーブイピーエヌ を用いた ブイエックスラン の技術検証を検討することになった。キュー主任が調査した イーブイピーエヌ の概要を示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.63",
+      "role": "condition",
+      "source_ref": "conditions[41]",
+      "say": "アールエフシー 7432 及び アールエフシー 8365 で規定された イーブイピーエヌ は、アールエフシー 4760 で規定された エムピービージーピー、Multiprotocol Extensions for ビージーピー-4、を用いて、オーバーレイネットワークを制御するための情報を交換する。ブイエックスラン のネットワークに イーブイピーエヌ を適用した場合、コントロールプレーンに イーブイピーエヌ を用いてオーバーレイネットワークを制御して、データプレーンに ブイエックスラン を用いてイーサネットフレームを転送する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.64",
+      "role": "condition",
+      "source_ref": "conditions[42]",
+      "say": "図1の構成例に対して イーブイピーエヌ を適用した場合の イーブイピーエヌ の主な機能について、キュー主任が ケー社の現行のネットワークと比較して確認した内容を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.65",
+      "role": "condition",
+      "source_ref": "conditions[43]",
+      "say": "機能1、リモート ブイティーイーピー に関する情報の学習について。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.66",
+      "role": "condition",
+      "source_ref": "conditions[44]",
+      "say": "現行のネットワークでは、ブイティーイーピー は受信した ブイエックスラン パケットからリモート ブイティーイーピー の情報を学習する。イーブイピーエヌ を適用した場合、ブイティーイーピー は エムピービージーピー を用いて、リモート ブイティーイーピー の アイピー アドレス及び ブイエヌアイ などの情報をあらかじめ学習する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.67",
+      "role": "condition",
+      "source_ref": "conditions[45]",
+      "say": "機能2、リモート ブイティーイーピー に接続されたサーバに関する情報の学習について。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.68",
+      "role": "condition",
+      "source_ref": "conditions[46]",
+      "say": "現行のネットワークでは、ブイティーイーピー は受信した ブイエックスラン パケットから、リモート ブイティーイーピー に接続されたサーバの マック アドレス、ブイエヌアイ 及びリモート ブイティーイーピー の アイピー アドレスの情報を学習する。イーブイピーエヌ を適用した場合、ブイティーイーピー は エムピービージーピー を用いて、リモート ブイティーイーピー に接続されたサーバの マック アドレス、ブイエヌアイ 及びリモート ブイティーイーピー の アイピー アドレスなどの情報をあらかじめ学習する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.69",
+      "role": "condition",
+      "source_ref": "conditions[47]",
+      "say": "機能3、サーバとの接続について。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.70",
+      "role": "condition",
+      "source_ref": "conditions[48]",
+      "say": "現行のネットワークでは、複数の ブイティーイーピー とサーバの接続にリンクアグリゲーションを利用できない。イーブイピーエヌ を適用した場合、ブイティーイーピー は エムピービージーピー を用いて、自身に接続されたサーバを識別する ESI、Ethernet Segment Identifier、という識別子を交換できるようになる。同じ ESI を設定した論理インタフェースをもつ複数の ブイティーイーピー は、サーバとの接続にリンクアグリゲーションを利用できる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.71",
+      "role": "condition",
+      "source_ref": "conditions[49]",
+      "say": "新検証 NW の設計。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.72",
+      "role": "condition",
+      "source_ref": "conditions[50]",
+      "say": "キュー主任は、現行の検証 NW を基に、イーブイピーエヌ を用いた ブイエックスラン を検証するためのネットワーク、以下、新検証 NW という、を設計することにした。新検証 NW を図5に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.73",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "図5 新検証 NW、抜粋、物理的な構成は図3と同じ。破線の枠エムピービージーピー エーエス65001 オーエスピーエフ エリア0の中に、上段の エル3スイッチ01、エル3スイッチ02 と、下段の エル3スイッチ11、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31、エル3スイッチ32 がある。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.74",
+      "role": "figure_overview",
+      "source_ref": "figure7",
+      "say": "エル3スイッチ01 と エル3スイッチ02 はそれぞれ下段の6台の エル3スイッチ 全てと接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.75",
+      "role": "condition",
+      "source_ref": "conditions[51]",
+      "say": "現行の検証 NW から新検証 NW に流用される設計を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.76",
+      "role": "condition",
+      "source_ref": "conditions[52]",
+      "say": "新検証 NW の エル3スイッチ 及び ブイエム には、図3及び図4中の アイピー アドレス及び ブイランアイディー と同じ値を割り当てる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.77",
+      "role": "condition",
+      "source_ref": "conditions[53]",
+      "say": "物理サーバに接続する エル3スイッチ のポートには、タグ ブイラン を設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.78",
+      "role": "condition",
+      "source_ref": "conditions[54]",
+      "say": "エル3スイッチ の経路制御に オーエスピーエフ を用いて、現行の検証 NW と同じ設定にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.79",
+      "role": "condition",
+      "source_ref": "conditions[55]",
+      "say": "新検証 NW の ブイラン、ブイエックスラン 及び ブイティーイーピー を図4と同じ論理構成にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.80",
+      "role": "condition",
+      "source_ref": "conditions[56]",
+      "say": "エル3スイッチ11、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31 及び エル3スイッチ32 に ブイティーイーピー を設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.81",
+      "role": "condition",
+      "source_ref": "conditions[57]",
+      "say": "ブイティーイーピー には、それぞれの エル3スイッチ のループバックインタフェースに割り当てる アイピー アドレスを使用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.82",
+      "role": "condition",
+      "source_ref": "conditions[58]",
+      "say": "新検証 NW に追加される イーブイピーエヌ についての設計を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.83",
+      "role": "condition",
+      "source_ref": "conditions[59]",
+      "say": "エル3スイッチ の イーブイピーエヌ を有効にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.84",
+      "role": "condition",
+      "source_ref": "conditions[60]",
+      "say": "エル3スイッチ に エムピービージーピー を設定して、エーエス を 65001 にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.85",
+      "role": "condition",
+      "source_ref": "conditions[61]",
+      "say": "丸10、エル3スイッチ01 及び エル3スイッチ02 を エムピービージーピー のルートリフレクタにして、エル3スイッチ01 と エル3スイッチ02 との間で アイビージーピー ピアリングを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.86",
+      "role": "condition",
+      "source_ref": "conditions[62]",
+      "say": "エル3スイッチ11、エル3スイッチ12、エル3スイッチ21、エル3スイッチ22、エル3スイッチ31 及び エル3スイッチ32 をルートリフレクタのクライアントにして、エル3スイッチ01 及び エル3スイッチ02 と アイビージーピー ピアリングを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.87",
+      "role": "condition",
+      "source_ref": "conditions[63]",
+      "say": "アイビージーピー のピアリングに使用する アイピー アドレスには、それぞれの エル3スイッチ のループバックインタフェースに割り当てる アイピー アドレスを使用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.88",
+      "role": "condition",
+      "source_ref": "conditions[64]",
+      "say": "新検証 NW における、現行の検証 NW から変更される設計を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.89",
+      "role": "condition",
+      "source_ref": "conditions[65]",
+      "say": "現行の検証 NW で用いていた アイピー マルチキャストルーティングについては、利用しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.90",
+      "role": "condition",
+      "source_ref": "conditions[66]",
+      "say": "ブイティーイーピー の BUM フレームの転送には、アイピー ユニキャストを用いる設定にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.91",
+      "role": "condition",
+      "source_ref": "conditions[67]",
+      "say": "物理サーバの二つの NIC をアクティブ割るアクティブ構成にして、リンクアグリゲーションを用いて エル3スイッチ に接続する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.92",
+      "role": "condition",
+      "source_ref": "conditions[68]",
+      "say": "キュー主任は、イーブイピーエヌ の機能1から3、図3から5 を参照して、新検証 NW の設計及び イーブイピーエヌ の機能を、上司の エス課長に説明した。2人の会話を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.93",
+      "role": "condition",
+      "source_ref": "conditions[69]",
+      "say": "キュー主任、イーブイピーエヌ の技術検証を行うための新検証 NW を設計しました。図5のとおり、エル3スイッチ に エムピービージーピー を設定して、イーブイピーエヌ を用いた ブイエックスラン を構成するための物理ネットワークを構築します。ブイラン、ブイエックスラン 及び ブイティーイーピー については、図4と同じ論理構成を組みます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.94",
+      "role": "condition",
+      "source_ref": "conditions[70]",
+      "say": "エス課長、新検証 NW で イーブイピーエヌ をどのように利用するのか教えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.95",
+      "role": "condition",
+      "source_ref": "conditions[71]",
+      "say": "キュー主任、イーブイピーエヌ の機能1では、エル3スイッチ の ブイティーイーピー は エムピービージーピー を利用して、リモート ブイティーイーピー の情報をあらかじめ学習します。BUM フレームを受信した ブイティーイーピー は、学習したリモート ブイティーイーピー の情報を参照して、ブイランアイディー に対応する ブイエヌアイ をもつ各リモート ブイティーイーピー を宛先に転送できるようになります。ブイティーイーピー の BUM フレームの転送には、アイピー ユニキャストを用いる設定にします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.96",
+      "role": "condition",
+      "source_ref": "conditions[72]",
+      "say": "エス課長、アイピー マルチキャストルーティングを利用できないネットワークであっても拡張できるようになるのですね。ほかの機能についても説明してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.97",
+      "role": "condition",
+      "source_ref": "conditions[73]",
+      "say": "キュー主任、イーブイピーエヌ の機能2では、ブイティーイーピー は エムピービージーピー を利用して、リモート ブイティーイーピー に接続された ブイエム の マック アドレス、ブイエヌアイ 及びリモート ブイティーイーピー の アイピー アドレスをあらかじめ学習します。ブイティーイーピー は、リモート ブイティーイーピー に接続された ブイエム 宛てのイーサネットフレームを、学習した情報を参照して転送します。機能2によって、BUM フレームのうちの 空欄エフ によるフラッディングの発生を低減できます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.98",
+      "role": "condition",
+      "source_ref": "conditions[74]",
+      "say": "エス課長、ネットワーク負荷の軽減を期待できそうですね。ところで、図5中の物理サーバと エル3スイッチ の接続方法は、図3中の接続方法と異なるのですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.99",
+      "role": "condition",
+      "source_ref": "conditions[75]",
+      "say": "キュー主任、物理サーバと エル3スイッチ との間は、丸11、イーブイピーエヌ の機能3によって、リンクアグリゲーションを用いて接続します。同一の物理サーバに接続する2台の エル3スイッチ に作成するリンクアグリゲーションの論理インタフェースには、同一の物理サーバに接続されていることを識別させるために、同じ 空欄ジー を設定します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.100",
+      "role": "condition",
+      "source_ref": "conditions[76]",
+      "say": "エス課長、新検証 NW を使ってどのようなテストを実施するのか教えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.101",
+      "role": "condition",
+      "source_ref": "conditions[77]",
+      "say": "キュー主任、ブイエム 同士の通信可否を確認します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.102",
+      "role": "condition",
+      "source_ref": "conditions[78]",
+      "say": "エス課長、現行の検証 NW から設定を変更する BUM フレームの転送についても、動作を確認してください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.103",
+      "role": "condition",
+      "source_ref": "conditions[79]",
+      "say": "キュー主任、分かりました。丸12、アープ 要求フレームをカプセル化した全ての ブイエックスラン パケットをキャプチャして、宛先 アイピー アドレスを確認します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.104",
+      "role": "condition",
+      "source_ref": "conditions[80]",
+      "say": "キュー主任が検討した新検証 NW の設計及びテスト内容は、情報システム部で承認された。キュー主任は イーブイピーエヌ の技術検証の実施のため、新検証 NW の構築に着手した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.105",
+      "role": "condition",
+      "source_ref": "conditions[81]",
+      "say": "設問1の1。本文、図1及び図2中の 空欄エー から 空欄シー に入れる適切な字句又は数値を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.106",
+      "role": "condition",
+      "source_ref": "conditions[82]",
+      "say": "設問1の2。本文中の下線丸1、から丸3、について、それぞれの情報が図2中のどのヘッダー又はイーサネットフレームに含まれるか。図2中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.107",
+      "role": "condition",
+      "source_ref": "conditions[83]",
+      "say": "設問1の3。本文中の下線丸4、について、宛先 アイピー アドレスを アイピー マルチキャストのグループアドレスにして転送する目的を、45 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.108",
+      "role": "condition",
+      "source_ref": "conditions[84]",
+      "say": "設問2の1。本文中の 空欄ディー、空欄イー に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.109",
+      "role": "condition",
+      "source_ref": "conditions[85]",
+      "say": "設問2の2。本文中の下線丸5、について、ケー社においてルータ ID は、オーエスピーエフ のネットワーク内で何を識別するものか。20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.110",
+      "role": "condition",
+      "source_ref": "conditions[86]",
+      "say": "設問2の3。本文中の下線丸6、について、イーシーエムピー を用いるために必要となる設計を、経路とコストという字句を用いて 45 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.111",
+      "role": "condition",
+      "source_ref": "conditions[87]",
+      "say": "設問2の4。本文中の下線丸7、について、ブイティーイーピー の アイピー アドレスに物理インタフェースの アイピー アドレスではなく、ループバックインタフェースの アイピー アドレスを使用するのはなぜか。45 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.112",
+      "role": "condition",
+      "source_ref": "conditions[88]",
+      "say": "設問2の5。表1中の 空欄ア から 空欄カ に入れる適切な通信可否を、表1の凡例に倣いまる又はかけるで答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.113",
+      "role": "condition",
+      "source_ref": "conditions[89]",
+      "say": "設問3の1。本文中の下線丸8、について、ブイエックスラン パケットの宛先 アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.114",
+      "role": "condition",
+      "source_ref": "conditions[90]",
+      "say": "設問3の2。本文中の下線丸9、の動作について、エル3スイッチ31 が エル3スイッチ11 の ブイティーイーピー 宛てに転送するために、エル3スイッチ11 から アープ 要求フレームを含む ブイエックスラン パケットを受信したときに学習する情報を、45 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.115",
+      "role": "condition",
+      "source_ref": "conditions[91]",
+      "say": "設問3の3。表2中の 空欄キ から 空欄コ に入れる適切な字句を、図3及び図4中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.116",
+      "role": "condition",
+      "source_ref": "conditions[92]",
+      "say": "設問4の1。本文中の下線丸10、について、ルートリフレクタを用いる利点をアイビージーピーという字句を用いて 25 字以内で答えよ。また、図5中の エル3スイッチ01 及び エル3スイッチ02 をルートリフレクタとして冗長化するときに、ループを防止するために設定する ID の名称を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.117",
+      "role": "condition",
+      "source_ref": "conditions[93]",
+      "say": "設問4の2。本文中の 空欄エフ、空欄ジー に入れる適切な字句を、本文中の字句を用いて答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.118",
+      "role": "condition",
+      "source_ref": "conditions[94]",
+      "say": "設問4の3。本文中の下線丸11、について、現行の検証 NW と比較したときの利点を 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.119",
+      "role": "condition",
+      "source_ref": "conditions[95]",
+      "say": "設問4の4。本文中の下線丸12、について、ブイティーイーピー は宛先 アイピー アドレスにセットするリモート ブイティーイーピー の アイピー アドレスをどのように学習するか。20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.120",
+      "role": "condition",
+      "source_ref": "conditions[96]",
+      "say": "設問4の5。本文中の下線丸12、について、ある ブイランアイディー をセットされた アープ 要求フレームは、ブイティーイーピー によってどのようなリモート ブイティーイーピー に転送されるか。ブイエヌアイという字句を用いて 40 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.121",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.122",
+      "role": "reveal",
+      "source_ref": "conditions[81]",
+      "say": "設問1の1の解答例。空欄エーは、24。空欄ビーは、3。空欄シーは、ユーディーピー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.123",
+      "role": "reason",
+      "source_ref": "conditions[81]",
+      "say": "条件は、識別番号で約1,677万個の仮想網を表すことです。1ビット増やすごとに、番号の数は2倍です。2の24乗は1,677万7,216なので、空欄エーは24ビットと分かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.124",
+      "role": "reveal",
+      "source_ref": "conditions[82]",
+      "say": "設問1の2の解答例。丸1は、イーサネットフレーム。丸2は、ブイエックスランヘッダー。丸3は、アイピーブイ4ヘッダー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.125",
+      "role": "reveal",
+      "source_ref": "conditions[83]",
+      "say": "設問1の3の解答例。同じレイヤー2のネットワークをもつ全てのリモートブイティーイーピーに転送するため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.126",
+      "role": "reason",
+      "source_ref": "conditions[81]",
+      "say": "設問1のポイントは、通信データを包む層です。ブイエックスランは、元のイーサネットのデータを、別のアイピーネットワークで運べるように包みます。内側の送り主、仮想網の番号、外側の送り主には、それぞれ別の欄があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.127",
+      "role": "reveal",
+      "source_ref": "conditions[84]",
+      "say": "設問2の1の解答例。空欄ディーは、LSDB。空欄イーは、最短経路。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.128",
+      "role": "reveal",
+      "source_ref": "conditions[85]",
+      "say": "設問2の2の解答例。オーエスピーエフが動作する各エル3スイッチ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.129",
+      "role": "reveal",
+      "source_ref": "conditions[86]",
+      "say": "設問2の3の解答例。複数ある経路のそれぞれの経路について、コストの合計値を同じ値にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.130",
+      "role": "reveal",
+      "source_ref": "conditions[87]",
+      "say": "設問2の4の解答例。一つの物理インタフェースに障害があってもブイティーイーピーとして動作できるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.131",
+      "role": "reveal",
+      "source_ref": "conditions[88]",
+      "say": "設問2の5の解答例。空欄アは、かける。空欄イは、かける。空欄ウは、かける。空欄エは、かける。空欄オは、まる。空欄カは、かける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.132",
+      "role": "reason",
+      "source_ref": "conditions[84]",
+      "say": "設問2のポイントは、下側の経路と上側の区画です。実際の配線で通信できることと、仮想上の同じ区画にいることは別です。最短経路を計算するため、各機器が接続状況の台帳を持ちます。複数の経路を同時に使うには、端から端までのコストをそろえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.133",
+      "role": "reveal",
+      "source_ref": "conditions[89]",
+      "say": "設問3の1の解答例。239ドット0ドット0ドット1。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.134",
+      "role": "reveal",
+      "source_ref": "conditions[90]",
+      "say": "設問3の2の解答例。ブイエム11のマックアドレス、ブイエヌアイ及びエル3スイッチ11のブイティーイーピーのアイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.135",
+      "role": "reveal",
+      "source_ref": "conditions[91]",
+      "say": "設問3の3の解答例。空欄キは、1、0、0、1、0。空欄クは、10ドット0ドット0ドット31。空欄ケは、1、0、0、1、0。空欄コは、10ドット0ドット0ドット11。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.136",
+      "role": "reason",
+      "source_ref": "conditions[89]",
+      "say": "設問3のポイントは、受信して覚える情報です。アープは、相手のアイピーアドレスに対応する機器番号を聞く仕組みです。受け取った仮想網の端点は、内側の送信元マックと仮想網の番号、外側の送信元アイピーを組にして覚えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.137",
+      "role": "reveal",
+      "source_ref": "conditions[92]",
+      "say": "設問4の1の解答例。利点は、アイビージーピーピアの数を減らすことができる。。名称は、クラスターID。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.138",
+      "role": "reveal",
+      "source_ref": "conditions[93]",
+      "say": "設問4の2の解答例。空欄エフは、Unknown Unicast。空欄ジーは、ESI。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.139",
+      "role": "reveal",
+      "source_ref": "conditions[94]",
+      "say": "設問4の3の解答例。二つの回線の帯域を有効に利用できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.140",
+      "role": "reveal",
+      "source_ref": "conditions[95]",
+      "say": "設問4の4の解答例。エムピービージーピーを用いて学習する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.141",
+      "role": "reveal",
+      "source_ref": "conditions[96]",
+      "say": "設問4の5の解答例。ブイランアイディーに対応するブイエヌアイをもつ全てのリモートブイティーイーピー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.142",
+      "role": "reason",
+      "source_ref": "conditions[92]",
+      "say": "設問4のポイントは、経路情報の配布です。ルートリフレクタは、接続相手みんなに経路情報を転送する役です。全機器が互いにつながる必要を減らし、目印で同じ経路が巡回するのを防ぎます。必要な仮想網の端点だけに、要求を転送します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.143",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "仮想網の識別番号、内側の端末番号、外側の中継先を分けると、どこで学習しどこへ送るかが分かります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p03.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p04.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p05.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p06.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p07.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p08.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p09.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p10.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p11.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p12.jpg",
+    "https://www.kakomon-ai.jp/questions/nw/2024-spring-pm2/q1-p13.jpg"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 VTEP 及び VXLAN トンネルの構成例",
+      "source_note": "中央に楕円で“レイヤー ［ b ］ のネットワーク”がある。左に L3SW が1台あり，その中に VTEP がある。L3SW にはサーバが2台接続している。右には L3SW が2台（上と下）あり，それぞれの中に VTEP があり，それぞれにサーバが2台接続している。L3SW と楕円のネットワークの間は実線の回線でつながる。VXLAN トンネル（破線）は，左の VTEP と右上の VTEP の間，左の VTEP と右下の VTEP の間，右上の VTEP と右下の VTEP の間の3本が，楕円のネットワークを通って張られている。凡例：L3SW：レイヤー3スイッチ，破線：VXLAN トンネル。"
+    },
+    {
+      "id": "figure2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図2 VXLAN パケットの構造",
+      "source_note": "左から順に“IPv4 ヘッダー”，“［ c ］ ヘッダー”，“VXLAN ヘッダー”，“イーサネットフレーム”の4つの欄が並ぶ。"
+    },
+    {
+      "id": "figure3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 現行の検証 NW（抜粋）",
+      "source_note": "破線の枠“OSPF エリア0”の中に，上段の L3SW01，L3SW02 と，下段の L3SW11，L3SW12，L3SW21，L3SW22，L3SW31，L3SW32 がある。L3SW01 と L3SW02 はそれぞれ下段の6台の L3SW 全てと接続している（L3SW01 と L3SW02 の間，下段の L3SW 同士の間には回線がない）。物理サーバが3台あり，それぞれ2枚の NIC をもつ。1台目の物理サーバの NIC は L3SW11 と L3SW12 に1本ずつ接続し，中の仮想スイッチに VM11，VM12，VM13 が接続している。2台目の物理サーバの NIC は L3SW21 と L3SW22 に接続し，仮想スイッチに VM21，VM22，VM23 が接続している。3台目の物理サーバの NIC は L3SW31 と L3SW32 に接続し，仮想スイッチに VM31，VM32，VM33 が接続している。凡例：VM：仮想サーバ，NIC：ネットワークインタフェースカード。下に“L3SW のループバックインタフェースの IP アドレス”の表があり，列は機器名，IP アドレス/プレフィックス長。L3SW01 10.0.0.1/32，L3SW02 10.0.0.2/32，L3SW11 10.0.0.11/32，L3SW12 10.0.0.12/32，L3SW21 10.0.0.21/32，L3SW22 10.0.0.22/32，L3SW31 10.0.0.31/32，L3SW32 10.0.0.32/32。"
+    },
+    {
+      "id": "figure4",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図4 現行の検証 NW の VLAN，VXLAN 及び VTEP（抜粋）",
+      "source_note": "L3SW11，L3SW21，L3SW31 の中にそれぞれ VTEP がある。L3SW11 の VTEP には VLAN 110（VM11），VLAN 120（VM12），VLAN 130（VM13）がつながる。L3SW21 の VTEP には VLAN 210（VM21），VLAN 220（VM22），VLAN 230（VM23）がつながる。L3SW31 の VTEP には VLAN 310（VM31），VLAN 320（VM32），VLAN 330（VM33）がつながる。VXLAN（破線）は4本ある。VNI 10010 は L3SW11，L3SW21，L3SW31 の VTEP を結ぶ。VNI 10020 は L3SW11 と L3SW21 の VTEP を結ぶ。VNI 10030 は L3SW11 と L3SW31 の VTEP を結ぶ。VNI 10040 は L3SW21 と L3SW31 の VTEP を結ぶ。凡例：実線は VLAN，破線は VXLAN。注記 L3SW12，L3SW22 及び L3SW32 の VTEP に係る構成は省略している。下に2つの表がある。“VM の IP アドレスと VLAN ID”（列は VM 名，IP アドレス/プレフィックス長，VLAN ID）：VM11 192.168.1.1/24 110，VM12 192.168.1.1/24 120，VM13 192.168.1.1/24 130，VM21 192.168.1.2/24 210，VM22 192.168.1.2/24 220，VM23 192.168.1.2/24 230，VM31 192.168.1.3/24 310，VM32 192.168.1.3/24 320，VM33 192.168.1.3/24 330。“VXLAN のカプセル化に用いる対応表”（列は機器名，VLAN ID，VNI，グループアドレス）：L3SW11 は 110 10010 239.0.0.1，120 10020 239.0.0.2，130 10030 239.0.0.3。L3SW21 は 210 10010 239.0.0.1，220 10020 239.0.0.2，230 10040 239.0.0.4。L3SW31 は 310 10010 239.0.0.1，320 10040 239.0.0.4，330 10030 239.0.0.3。"
+    },
+    {
+      "id": "figure5",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表1 レイヤー2 のネットワークにおける VM11 及び VM23 と各 VM の通信可否（抜粋）",
+      "source_note": "行は通信元，列は通信先（VM11，VM12，VM13，…，VM31，VM32，VM33）。通信元 VM11：VM11 は −，VM12 は ×，VM13 は ×，VM31 は ○，VM32 は ×，VM33 は ×。通信元 VM23：VM11 は ［ ア ］，VM12 は ［ イ ］，VM13 は ［ ウ ］，VM31 は ［ エ ］，VM32 は ［ オ ］，VM33 は ［ カ ］。凡例：○：通信可，×：通信不可，−：通信元と通信先が同じ。"
+    },
+    {
+      "id": "figure6",
+      "kind": "table",
+      "audio_mode": "full",
+      "caption": "表2 L3SW11 及び L3SW31 が学習した VXLAN についての情報",
+      "source_note": "列は機器名，VM の MAC アドレス，VNI，リモート VTEP の IP アドレス。L3SW11：AC-αβ-F1-00-00-31，VNI は ［ キ ］，リモート VTEP の IP アドレスは ［ ク ］。L3SW31：AC-αβ-F1-00-00-11，VNI は ［ ケ ］，リモート VTEP の IP アドレスは ［ コ ］。注記1 AC-αβ-F1-00-00-11 は，VM11 の MAC アドレスである。注記2 AC-αβ-F1-00-00-31 は，VM31 の MAC アドレスである。"
+    },
+    {
+      "id": "figure7",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図5 新検証 NW（抜粋）",
+      "source_note": "物理的な構成は図3と同じ。破線の枠“MP-BGP AS65001 OSPF エリア0”の中に，上段の L3SW01，L3SW02 と，下段の L3SW11，L3SW12，L3SW21，L3SW22，L3SW31，L3SW32 がある。L3SW01 と L3SW02 はそれぞれ下段の6台の L3SW 全てと接続している。点線の両矢印の iBGP ピアが，L3SW01 と L3SW02 の間，L3SW01 と L3SW11 の間，L3SW02 と L3SW11 の間に描かれている。物理サーバが3台あり，それぞれ2枚の NIC をもつ。1台目の物理サーバの2枚の NIC は L3SW11 と L3SW12 に接続し，この2本の回線はリンクアグリゲーションを用いて接続する回線として楕円で束ねられている。物理サーバの中の仮想スイッチに VM11，VM12，VM13 が接続している。同様に2台目の物理サーバは L3SW21 と L3SW22 にリンクアグリゲーションで接続し，VM21，VM22，VM23 をもつ。3台目の物理サーバは L3SW31 と L3SW32 にリンクアグリゲーションで接続し，VM31，VM32，VM33 をもつ。凡例：点線の両矢印：iBGP ピア，楕円で束ねた線：リンクアグリゲーションを用いて接続する回線。注記 iBGP ピアのうち，L3SW01 と L3SW02 との間，L3SW01 と L3SW11 との間及び L3SW02 と L3SW11 との間を例として図示している。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.123",
+      "kind": "calc",
+      "title": "通信データを包む層",
+      "rows": [
+        [
+          "表せる個数",
+          "2²⁴ ＝ 16,777,216"
+        ],
+        [
+          "VNIの大きさ",
+          "24ビット"
+        ]
+      ],
+      "pinned_numbers": [
+        "仮想ネットワーク約1,677万個"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q1.132",
+      "kind": "table",
+      "title": "下側の経路と上側の区画",
+      "rows": [
+        [
+          "設問2",
+          "下側の経路と上側の区画"
+        ],
+        [
+          "設問2(1)",
+          "LSDB、最短経路"
+        ],
+        [
+          "設問2(2)",
+          "OSPFが動作する各L3SW"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.136",
+      "kind": "table",
+      "title": "受信して覚える情報",
+      "rows": [
+        [
+          "設問3",
+          "受信して覚える情報"
+        ],
+        [
+          "設問3(1)",
+          "239.0.0.1"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q1.142",
+      "kind": "table",
+      "title": "経路情報の配布",
+      "rows": [
+        [
+          "設問4",
+          "経路情報の配布"
+        ],
+        [
+          "設問4(1)",
+          "iBGPピアの数を減らすことができる。、クラスターID"
+        ],
+        [
+          "設問4(2)",
+          "Unknown Unicast、ESI"
+        ],
+        [
+          "設問4(3)",
+          "二つの回線の帯域を有効に利用できる。"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm2_ans.pdf"
+    }
+  ]
+}

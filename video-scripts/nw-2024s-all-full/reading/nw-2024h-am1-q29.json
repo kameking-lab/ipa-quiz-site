@@ -1,0 +1,233 @@
+{
+  "question_id": "nw-2024h-am1-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 29,
+    "prompt": "損益計算資料から求められる損益分岐点売上高は,何百万円か。",
+    "conditions": [
+      "〔損益計算資料：百万円〕売上高500、材料費（変動費）200、外注費（変動費）100、製造固定費100、総利益100、販売固定費80、利益20。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "225"
+      },
+      {
+        "label_official": "イ",
+        "text": "300"
+      },
+      {
+        "label_official": "ウ",
+        "text": "450"
+      },
+      {
+        "label_official": "エ",
+        "text": "480"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "損益分岐点売上高を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。損益分岐点売上高。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "損益計算資料から求められる損益分岐点売上高は、何百万円か。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "損益計算資料、百万円。売上高500、材料費、変動費、200、外注費、変動費、100、製造固定費100、総利益100、販売固定費80、利益20。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。225。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。300。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。450。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。480。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益分岐点売上高を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。450。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、450、という内容でした。条件は売上が500百万円です。材料費200と外注費100が変動費、製造100と販売80が固定費です。変動費を合わせた300を売上500で割ると0.6です。売上1円から変動費を引いて残るのは0.4円です。固定費180を0.4で割ると450百万円です。ここで売上と費用が釣り合います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q29.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ここで売上と費用が釣り合います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "225",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "300",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "450",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "480",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q29.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.10",
+      "kind": "calc",
+      "title": "損益分岐点売上高",
+      "rows": [
+        [
+          "変動費率",
+          "(200 ＋ 100) ÷ 500 ＝ 0.6"
+        ],
+        [
+          "限界利益率",
+          "1 − 0.6 ＝ 0.4"
+        ],
+        [
+          "損益分岐点",
+          "(100 ＋ 80) ÷ 0.4 ＝ 450百万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "売上500百万円",
+        "変動費200・100百万円",
+        "固定費100・80百万円"
+      ],
+      "progressive": true
+    }
+  ]
+}

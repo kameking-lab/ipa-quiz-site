@@ -1,0 +1,291 @@
+{
+  "question_id": "nw-2024h-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 1,
+    "prompt": "ATM(現金自動預払機)が1台ずつ設置してある二つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間は M/M/1の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。",
+    "conditions": [
+      "[条件]",
+      "(1) 統合後の平均サービス時間: Ts",
+      "(2) 統合前のATMの利用率: 両支店ともρ",
+      "(3) 統合後の利用者数: 統合前の両支店の利用者数の合計"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ρ/(1-ρ) × Ts"
+      },
+      {
+        "label_official": "イ",
+        "text": "ρ/(1-2ρ) × Ts"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2ρ/(1-ρ) × Ts"
+      },
+      {
+        "label_official": "エ",
+        "text": "2ρ/(1-2ρ) × Ts"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "統合後の平均待ち時間を求める式を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ATMの待ち行列。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーティーエム、現金自動預払機、が1台ずつ設置してある二つの支店を統合し、統合後の支店にはエーティーエムを1台設置する。統合後のエーティーエムの平均待ち時間を求める式はどれか。ここで、待ち時間は エム、エム、1の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、エーティーエムを1台に統合しても十分に処理できるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1番、統合後の平均サービス時間、ティーエス。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2番、統合前のエーティーエムの利用率、両支店ともロー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3番、統合後の利用者数、統合前の両支店の利用者数の合計。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。分子はロー、分母は1ひくロー、この分数にティーエスを掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。分子はロー、分母は1ひく2ロー、この分数にティーエスを掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。分子は2ロー、分母は1ひくロー、この分数にティーエスを掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。分子は2ロー、分母は1ひく2ロー、この分数にティーエスを掛ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "統合後の平均待ち時間を求める式を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。分子は2ロー、分母は1ひく2ロー、この分数にティーエスを掛ける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、分子は2ロー、分母は1ひく2ロー、この分数にティーエスを掛ける、という内容でした。条件は各支店の利用率がローで、統合後は2店分の利用者を1台で扱います。平均サービス時間はティーエスです。この問題では、同じ処理能力の1台に集めるので利用率は2ローです。利用率ユーでの待ち時間は、ユーを、1からユーを引いた値で割り、ティーエスを掛けます。分子と分母の両方に2ローを代入します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分子と分母の両方に2ローを代入します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ρ/(1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "ρ/(1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "2ρ/(1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "2ρ/(1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.13",
+      "kind": "calc",
+      "title": "ATMの待ち行列",
+      "rows": [
+        [
+          "統合後の利用率",
+          "ρ ＋ ρ ＝ 2ρ"
+        ],
+        [
+          "待ちの式",
+          "u ÷ (1 − u) × Ts"
+        ],
+        [
+          "代入",
+          "(2ρ ÷ (1 − 2ρ)) × Ts"
+        ]
+      ],
+      "pinned_numbers": [
+        "統合前のATMは各1台",
+        "統合後は1台",
+        "各支店の利用率ρ",
+        "統合後サービス時間Ts"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ρ",
+      "meaning": "利用率の変数",
+      "reading": "ロー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数またはアドレスのプレフィックス長",
+      "reading": "割る、アドレスでは先頭からのビット数"
+    }
+  ]
+}

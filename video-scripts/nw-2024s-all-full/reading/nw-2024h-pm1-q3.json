@@ -1,0 +1,1295 @@
+{
+  "question_id": "nw-2024h-pm1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+  },
+  "original": {
+    "question_number": 3,
+    "prompt": "ローカルブレイクアウトによる負荷軽減に関する次の記述を読んで，設問に答えよ。",
+    "conditions": [
+      "A 社は，従業員 300 人の建築デザイン会社である。東京本社のほか，大阪，名古屋，仙台，福岡の 4 か所の支社を構えている。本社には 100 名，各支社には 50 名の従業員が勤務している。",
+      "A 社は，インターネット上の C 社の SaaS（以下，C 社 SaaS という）を積極的に利用する方針にしている。A 社情報システム部ネットワーク担当の B さんは，C 社 SaaS 宛ての通信が HTTPS であることから，ネットワークの負荷軽減を目的に，各支社の PC から C 社 SaaS 宛ての通信を，本社のプロキシサーバを利用せず直接インターネット経由で接続して利用できるようにする，ローカルブレイクアウトについて検討することにした。",
+      "〔現在の A 社のネットワーク構成〕",
+      "現在の A 社のネットワーク構成を図1に示す。",
+      "現在の A 社のネットワーク構成の概要を次に示す。",
+      "本社及び各支社は IPsec VPN 機能をもつ UTM でインターネットに接続している。",
+      "プロキシサーバは，従業員が利用する PC の HTTP 通信，HTTPS 通信をそれぞれ中継する。プロキシサーバではセキュリティ対策として各種ログを取得している。",
+      "DMZ や内部ネットワークではプライベート IP アドレスを利用している。",
+      "PC には，DHCP を利用して IP アドレスの割当てを行っている。",
+      "PC が利用するサーバは，全て本社の DMZ に設置されている。",
+      "A 社からインターネット向けの通信については，本社の UTM で NAPT による IP アドレスとポート番号の変換をしている。",
+      "〔現在の A 社の VPN 構成〕",
+      "A 社は，UTM の IPsec VPN 機能を利用して，本社をハブ，各支社をスポークとする ［ ア ］ 型の VPN を構成している。本社と各支社との間の VPN は，IP in IP トンネリング（以下，IP-IP という）でカプセル化し，さらに IPsec を利用して暗号化することで IP-IP over IPsec インタフェースを構成し，2 拠点間をトンネル接続している。①本社の UTM と支社の UTM のペアでは IPsec で暗号化するために同じ鍵を共有している。②この鍵はペアごとに異なる値が設定されている。",
+      "③IPsec の通信モードには，トランスポートモードとトンネルモードがあるが，A 社の VPN ではトランスポートモードを利用している。",
+      "A 社の VPN を構成する IP パケット構造を図2に示す。",
+      "VPN を構成するために，本社と各支社の UTM には固定のグローバル IP アドレスを割り当てている。④IP-IP over IPsec インタフェースでは，IP Unnumbered 設定が行われている。また，⑤IP-IP over IPsec インタフェースでは，中継する TCP パケットの IP フラグメントを防止するための設定が行われている。",
+      "〔プロキシサーバを利用した制御〕",
+      "B さんが UTM について調べたところ，追加ライセンスを購入することでプロキシサーバ（以下，UTM プロキシサーバという）として利用できることが分かった。",
+      "B さんは，ネットワークの負荷軽減のために，各支社の PC から C 社 SaaS 宛ての通信は，各支社の UTM プロキシサーバをプロキシサーバとして指定することで直接インターネットに向けることを考えた。また，各支社の PC からその他インターネット宛ての通信は，通信相手を特定できないことから，各種ログを取得するために，これまでどおり本社のプロキシサーバをプロキシサーバとして指定することを考えた。各支社の PC から，C 社 SaaS 宛てとその他インターネット宛ての通信の流れを図3に示す。",
+      "B さんは，各支社の PC が利用するプロキシサーバを制御するためにプロキシ自動設定（以下，PAC という）ファイルと Web プロキシ自動検出（以下，WPAD という）の導入を検討することにした。",
+      "〔PAC ファイル導入検討〕",
+      "B さんは PAC ファイルの作成方法について調査した。PAC ファイルは JavaScript で記述する。PAC ファイルに記述する FindProxyForURL 関数の第 1 引数である url にはアクセス先の URL が，第 2 引数である host にはアクセス先の URL から取得したホスト名が渡される。これらの引数に渡された値を様々な関数を用いて条件分けし，利用するプロキシサーバを決定する。FindProxyForURL 関数の戻り値が“DIRECT”ならば，プロキシサーバを利用せず直接通信を行う。戻り値が“PROXY host:port”ならば，指定されたプロキシサーバ（host）のポート番号（port）を利用する。",
+      "テスト用に大阪支社の UTM を想定した PAC ファイルを作成した。B さんが作成した大阪支社の UTM の PAC ファイルを図4に示す。",
+      "B さんは，テスト用の PC とテスト用の UTM プロキシサーバを用意し，作成した PAC ファイルを利用することで，テスト用の PC から C 社 SaaS 宛ての通信が，期待どおりに本社のプロキシサーバを利用せずに，テスト用の UTM プロキシサーバを利用することを確認した。⑥B さんは各支社の PAC ファイルを作成した。",
+      "〔WPAD 導入検討〕",
+      "WPAD は，［ イ ］ や ［ ウ ］ の機能を利用して，PAC ファイルの場所を配布するプロトコルである。PC や Web ブラウザの Web プロキシ自動検出が有効になっていると，［ イ ］ サーバや ［ ウ ］ サーバと通信を行い，アプリケーションレイヤープロトコルの一つである ［ エ ］ を利用して ［ エ ］ サーバから PAC ファイルのダウンロードを試みる。",
+      "WPAD の利用には，PC や Web ブラウザの Web プロキシ自動検出を有効にするだけでよく，簡便である一方，悪意のある ［ イ ］ サーバや ［ ウ ］ サーバがあると⑦PC や Web ブラウザが脅威にさらされる可能性も指摘されている。B さんは，WPAD は利用しないことにし，PC や Web ブラウザの Web プロキシ自動検出を無効にすることにした。PC や Web ブラウザには PAC ファイルの ［ オ ］ を直接設定する。",
+      "B さんが検討した対応案が承認され，情報システム部はプロジェクトを開始した。",
+      "設問1(1)。本文中の ［ ア ］ に入れる適切な字句を答えよ。",
+      "設問1(2)。本文中の下線①について，本社の UTM と支社の UTM のペアで共有する鍵を何と呼ぶか答えよ。",
+      "設問1(3)。本文中の下線②について，鍵は全て同じではなく，ペアごとに異なる値を設定することで得られる効果を，鍵の管理に着目して 25 字以内で答えよ。",
+      "設問1(4)。本文中の下線③について，A 社の VPN で利用しているトランスポートモードとした場合は元の IP パケット（元の IP ヘッダーと元の IP ペイロード）と ESP トレーラの範囲を暗号化するのに対し，A 社の VPN をトンネルモードとした場合はどの範囲を暗号化するか。図2中の字句で全て答えよ。",
+      "設問1(5)。本文中の下線④について，IP Unnumbered 設定とはどのような設定か。“IP アドレスの割当て”の字句を用いて 30 字以内で答えよ。",
+      "設問1(6)。本文中の下線⑤について，中継する TCP パケットの IP フラグメントを防止するための設定を行わず，UTM で IP フラグメント処理が発生する場合，UTM にどのような影響があるか。10 字以内で答えよ。",
+      "設問2(1)。図4について，DMZ にある Web サーバにアクセスする際，プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は“利用しない”と答えよ。",
+      "設問2(2)。図4について，インターネット上にある https://www.example.com/foo/index.html にアクセスする際，プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は“利用しない”と答えよ。",
+      "設問2(3)。図4について，isInNet(ip, “172.16.0.0”, “255.240.0.0”)のアドレス空間は，どこからどこまでか。最初の IP アドレスと最後の IP アドレスを答えよ。",
+      "設問2(4)。図4について，変数 ip がプライベート IP アドレスの場合，戻り値を“DIRECT”にすることで得られる効果を，“負荷軽減”の字句を用いて 20 字以内で答えよ。",
+      "設問2(5)。本文中の下線⑥について，PAC ファイルは支社ごとに用意する必要がある理由を 25 字以内で答えよ。",
+      "設問3(1)。本文中の ［ イ ］ 〜 ［ オ ］ に入れる適切な字句を答えよ。",
+      "設問3(2)。本文中の下線⑦について，どのような脅威があるか。25 字以内で答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": null,
+    "question_format": "descriptive",
+    "subquestions": [
+      {
+        "label": "設問1(1)",
+        "prompt": "本文中の ［ ア ］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問1(2)",
+        "prompt": "本文中の下線①について，本社の UTM と支社の UTM のペアで共有する鍵を何と呼ぶか答えよ。"
+      },
+      {
+        "label": "設問1(3)",
+        "prompt": "本文中の下線②について，鍵は全て同じではなく，ペアごとに異なる値を設定することで得られる効果を，鍵の管理に着目して 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(4)",
+        "prompt": "本文中の下線③について，A 社の VPN で利用しているトランスポートモードとした場合は元の IP パケット（元の IP ヘッダーと元の IP ペイロード）と ESP トレーラの範囲を暗号化するのに対し，A 社の VPN をトンネルモードとした場合はどの範囲を暗号化するか。図2中の字句で全て答えよ。"
+      },
+      {
+        "label": "設問1(5)",
+        "prompt": "本文中の下線④について，IP Unnumbered 設定とはどのような設定か。“IP アドレスの割当て”の字句を用いて 30 字以内で答えよ。"
+      },
+      {
+        "label": "設問1(6)",
+        "prompt": "本文中の下線⑤について，中継する TCP パケットの IP フラグメントを防止するための設定を行わず，UTM で IP フラグメント処理が発生する場合，UTM にどのような影響があるか。10 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(1)",
+        "prompt": "図4について，DMZ にある Web サーバにアクセスする際，プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は“利用しない”と答えよ。"
+      },
+      {
+        "label": "設問2(2)",
+        "prompt": "図4について，インターネット上にある https://www.example.com/foo/index.html にアクセスする際，プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は“利用しない”と答えよ。"
+      },
+      {
+        "label": "設問2(3)",
+        "prompt": "図4について，isInNet(ip, “172.16.0.0”, “255.240.0.0”)のアドレス空間は，どこからどこまでか。最初の IP アドレスと最後の IP アドレスを答えよ。"
+      },
+      {
+        "label": "設問2(4)",
+        "prompt": "図4について，変数 ip がプライベート IP アドレスの場合，戻り値を“DIRECT”にすることで得られる効果を，“負荷軽減”の字句を用いて 20 字以内で答えよ。"
+      },
+      {
+        "label": "設問2(5)",
+        "prompt": "本文中の下線⑥について，PAC ファイルは支社ごとに用意する必要がある理由を 25 字以内で答えよ。"
+      },
+      {
+        "label": "設問3(1)",
+        "prompt": "本文中の ［ イ ］ 〜 ［ オ ］ に入れる適切な字句を答えよ。"
+      },
+      {
+        "label": "設問3(2)",
+        "prompt": "本文中の下線⑦について，どのような脅威があるか。25 字以内で答えよ。"
+      }
+    ],
+    "answer_example": "設問                解答例・解答の要点                 備考\n 設問１(1) ア ハブアンドスポーク\n         (2) 事前共有鍵\n         (3) 鍵が漏えいした際の影響範囲を小さくできる。\n         (4) IP ヘッダー，元のIP パケット，ESP トレーラ\n         (5) インタフェースにIP アドレスの割当てを行わない設定\n         (6) 転送負荷の増大\n 設問２(1) 利用しない\n         (2) proxy.a-sha.jp\n         (3) 最初  172.16.0.0\n       最後  172.31.255.255\n         (4) 本社のプロキシサーバの負荷軽減\n         (5) UTM プロキシサーバのFQDN が異なるから\n 設問３(1) イ  DHCP\n                                           順不同\n       ウ  DNS\n       エ  HTTP\n       オ  URL\n         (2) 不正なプロキシサーバに中継される。",
+    "official_answer_examples": {
+      "設問1(1)": [
+        {
+          "field": "ア",
+          "answer": "ハブアンドスポーク"
+        }
+      ],
+      "設問1(2)": [
+        {
+          "field": "",
+          "answer": "事前共有鍵"
+        }
+      ],
+      "設問1(3)": [
+        {
+          "field": "",
+          "answer": "鍵が漏えいした際の影響範囲を小さくできる。"
+        }
+      ],
+      "設問1(4)": [
+        {
+          "field": "",
+          "answer": "IPヘッダー，元のIPパケット，ESPトレーラ"
+        }
+      ],
+      "設問1(5)": [
+        {
+          "field": "",
+          "answer": "インタフェースにIPアドレスの割当てを行わない設定"
+        }
+      ],
+      "設問1(6)": [
+        {
+          "field": "",
+          "answer": "転送負荷の増大"
+        }
+      ],
+      "設問2(1)": [
+        {
+          "field": "",
+          "answer": "利用しない"
+        }
+      ],
+      "設問2(2)": [
+        {
+          "field": "",
+          "answer": "proxy.a-sha.jp"
+        }
+      ],
+      "設問2(3)": [
+        {
+          "field": "最初",
+          "answer": "172.16.0.0"
+        },
+        {
+          "field": "最後",
+          "answer": "172.31.255.255"
+        }
+      ],
+      "設問2(4)": [
+        {
+          "field": "",
+          "answer": "本社のプロキシサーバの負荷軽減"
+        }
+      ],
+      "設問2(5)": [
+        {
+          "field": "",
+          "answer": "UTMプロキシサーバのFQDNが異なるから"
+        }
+      ],
+      "設問3(1)": [
+        {
+          "field": "イ",
+          "answer": "DHCP"
+        },
+        {
+          "field": "ウ",
+          "answer": "DNS"
+        },
+        {
+          "field": "エ",
+          "answer": "HTTP"
+        },
+        {
+          "field": "オ",
+          "answer": "URL"
+        }
+      ],
+      "設問3(2)": [
+        {
+          "field": "",
+          "answer": "不正なプロキシサーバに中継される。"
+        }
+      ]
+    }
+  },
+  "ask": {
+    "text": "本文と図表の条件に沿って、各設問に答えてください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。ローカルブレイクアウト。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ローカルブレイクアウトによる負荷軽減に関する次の記述を読んで、設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー社は、従業員 300 人の建築デザイン会社である。東京本社のほか、大阪、名古屋、仙台、福岡の 4 か所の支社を構えている。本社には 100 名、各支社には 50 名の従業員が勤務している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エー社は、インターネット上の シー社の サース、以下、シー社 サース という、を積極的に利用する方針にしている。エー社情報システム部ネットワーク担当の ビーさんは、シー社 サース 宛ての通信が エイチティーティーピーエス であることから、ネットワークの負荷軽減を目的に、各支社の PC から シー社 サース 宛ての通信を、本社のプロキシサーバを利用せず直接インターネット経由で接続して利用できるようにする、ローカルブレイクアウトについて検討することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "現在の エー社のネットワーク構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "現在の エー社のネットワーク構成を図1に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1 現在の エー社のネットワーク構成、抜粋、上にインターネットがあり、その中に シー社 サース がある。東京本社では、UTM がインターネットに接続し、ディーエムゼット の エル2スイッチ と エル3スイッチ に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ディーエムゼット、破線、には エル2スイッチ があり、コンテンツ ディーエヌエス サーバ、キャッシュ ディーエヌエス サーバ、ウェブ サーバ、プロキシサーバが エル2スイッチ に接続している。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "現在の エー社のネットワーク構成の概要を次に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.11",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "本社及び各支社は アイピーセック ブイピーエヌ 機能をもつ UTM でインターネットに接続している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.12",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "プロキシサーバは、従業員が利用する PC の エイチティーティーピー 通信、エイチティーティーピーエス 通信をそれぞれ中継する。プロキシサーバではセキュリティ対策として各種ログを取得している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.13",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "ディーエムゼット や内部ネットワークではプライベート アイピー アドレスを利用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.14",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "PC には、ディーエイチシーピー を利用して アイピー アドレスの割当てを行っている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.15",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "PC が利用するサーバは、全て本社の ディーエムゼット に設置されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.16",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "エー社からインターネット向けの通信については、本社の UTM で エヌエーピーティー による アイピー アドレスとポート番号の変換をしている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.17",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "現在の エー社の ブイピーエヌ 構成。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.18",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "エー社は、UTM の アイピーセック ブイピーエヌ 機能を利用して、本社をハブ、各支社をスポークとする 空欄ア 型の ブイピーエヌ を構成している。本社と各支社との間の ブイピーエヌ は、アイピー in アイピー トンネリング、以下、アイピー イン アイピー という、でカプセル化し、さらに アイピーセック を利用して暗号化することで アイピー イン アイピー over アイピーセック インタフェースを構成し、2 拠点間をトンネル接続している。丸1、本社の UTM と支社の UTM のペアでは アイピーセック で暗号化するために同じ鍵を共有している。丸2、この鍵はペアごとに異なる値が設定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.19",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "丸3、アイピーセック の通信モードには、トランスポートモードとトンネルモードがあるが、エー社の ブイピーエヌ ではトランスポートモードを利用している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.20",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "エー社の ブイピーエヌ を構成する アイピー パケット構造を図2に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.21",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "図2 エー社の ブイピーエヌ を構成する アイピー パケット構造。1番、元の アイピー パケットを アイピー イン アイピー でカプセル化した アイピー パケット、左からアイピー ヘッダー、元の アイピー パケット、その中が元の アイピー ヘッダーと元の アイピー ペイロード、が並ぶ。2番、1番、の アイピー パケットを更に アイピーセック で暗号化した アイピー パケット、左からアイピー ヘッダー、イーエスピー ヘッダー、元の アイピー パケット、その中が元の アイピー ヘッダーと元の アイピー ペイロード、イーエスピー トレーラ、イーエスピー 認証データが並ぶ。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.22",
+      "role": "figure_overview",
+      "source_ref": "figure2",
+      "say": "注記 元の アイピー パケットは、ディーエムゼット や内部ネットワークから送信された アイピー パケットを示す。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.23",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ブイピーエヌ を構成するために、本社と各支社の UTM には固定のグローバル アイピー アドレスを割り当てている。丸4、アイピー イン アイピー over アイピーセック インタフェースでは、アイピー Unnumbered 設定が行われている。また、丸5、アイピー イン アイピー over アイピーセック インタフェースでは、中継する ティーシーピー パケットの アイピー フラグメントを防止するための設定が行われている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.24",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "プロキシサーバを利用した制御。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.25",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "ビーさんが UTM について調べたところ、追加ライセンスを購入することでプロキシサーバ、以下、UTM プロキシサーバという、として利用できることが分かった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.26",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "ビーさんは、ネットワークの負荷軽減のために、各支社の PC から シー社 サース 宛ての通信は、各支社の UTM プロキシサーバをプロキシサーバとして指定することで直接インターネットに向けることを考えた。また、各支社の PC からその他インターネット宛ての通信は、通信相手を特定できないことから、各種ログを取得するために、これまでどおり本社のプロキシサーバをプロキシサーバとして指定することを考えた。各支社の PC から、シー社 サース 宛てとその他インターネット宛ての通信の流れを図3に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.27",
+      "role": "figure_overview",
+      "source_ref": "figure3",
+      "say": "図3 各支社の PC から、シー社 サース 宛てとその他インターネット宛ての通信の流れ。図1の構成で、大阪支社の UTM の横に UTM プロキシサーバ、破線の枠、が加わっている。シー社 サース 宛ての通信、太い破線の矢印、は、大阪支社の PC から エル2スイッチ を通って UTM に入り、UTM プロキシサーバで折り返して、UTM からインターネットに出て シー社 サース に向かう。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.28",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "ビーさんは、各支社の PC が利用するプロキシサーバを制御するためにプロキシ自動設定、以下、ピーエーシー という、ファイルと ウェブ プロキシ自動検出、以下、WPAD という、の導入を検討することにした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.29",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "ピーエーシー ファイル導入検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.30",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "ビーさんは ピーエーシー ファイルの作成方法について調査した。ピーエーシー ファイルは JavaScript で記述する。ピーエーシー ファイルに記述する FindProxyForURL 関数の第 1 引数である url にはアクセス先の ユーアールエル が、第 2 引数である host にはアクセス先の ユーアールエル から取得したホスト名が渡される。これらの引数に渡された値を様々な関数を用いて条件分けし、利用するプロキシサーバを決定する。FindProxyForURL 関数の戻り値がDIRECTならば、プロキシサーバを利用せず直接通信を行う。戻り値がPROXY host、portならば、指定されたプロキシサーバ、host、のポート番号、port、を利用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.31",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "テスト用に大阪支社の UTM を想定した ピーエーシー ファイルを作成した。ビーさんが作成した大阪支社の UTM の ピーエーシー ファイルを図4に示す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.32",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "図4 ビーさんが作成した大阪支社の UTM の ピーエーシー ファイル。ピーエーシーファイルには、引数ユーアールエルとホストを受け取る、ファインドプロキシフォーユーアールエル関数が書かれています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.33",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "処理エー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.34",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ディーエヌエスリゾルブでホストをアイピーアドレスに変換し、変数アイピーへ入れます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.35",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "処理ビー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.36",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ホストがローカルホストの場合、アイピーが10ドット0ドット0ドット0でマスク255ドット0ドット0ドット0の範囲、127ドット0ドット0ドット0で同じマスクの範囲、172ドット16ドット0ドット0でマスク255ドット240ドット0ドット0の範囲、192ドット168ドット0ドット0でマスク255ドット255ドット0ドット0の範囲、又はホストがドット、エーハイフンシャ、ドットジェーピーのドメイン名に属する場合のいずれかです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.37",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "この場合はダイレクトを返します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.38",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "処理シー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.39",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ホストがイメージドットシーディーエヌドットエグザンプルのドメイン名に属するか、アスタリスク、ドット、シーハイフンサース、ドットエグザンプルというパターンに合うかを調べます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.40",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "合う場合はプロキシ、プロキシドットオオサカドットエーハイフンシャドットジェーピー、ポート8080を返します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.41",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "処理ディー。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.42",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "どちらにも該当しない場合はプロキシ、プロキシドットエーハイフンシャドットジェーピー、ポート8080を返します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.43",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "イメージドットシーディーエヌドットエグザンプルとシーハイフンサースドットエグザンプルはシー社のサース利用ドメイン名です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.44",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "エーハイフンシャドットジェーピーはエー社の社内利用ドメイン名です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.45",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "プロキシドットエーハイフンシャドットジェーピーは本社、プロキシドットオオサカドットエーハイフンシャドットジェーピーは大阪支社のプロキシの完全な名前です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.46",
+      "role": "figure_overview",
+      "source_ref": "figure4",
+      "say": "ホストは、引数として渡されたホスト名です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.47",
+      "role": "condition",
+      "source_ref": "conditions[23]",
+      "say": "ビーさんは、テスト用の PC とテスト用の UTM プロキシサーバを用意し、作成した ピーエーシー ファイルを利用することで、テスト用の PC から シー社 サース 宛ての通信が、期待どおりに本社のプロキシサーバを利用せずに、テスト用の UTM プロキシサーバを利用することを確認した。丸6、ビーさんは各支社の ピーエーシー ファイルを作成した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.48",
+      "role": "condition",
+      "source_ref": "conditions[24]",
+      "say": "WPAD 導入検討。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.49",
+      "role": "condition",
+      "source_ref": "conditions[25]",
+      "say": "WPAD は、空欄イ や 空欄ウ の機能を利用して、ピーエーシー ファイルの場所を配布するプロトコルである。PC や ウェブ ブラウザの ウェブ プロキシ自動検出が有効になっていると、空欄イ サーバや 空欄ウ サーバと通信を行い、アプリケーションレイヤープロトコルの一つである 空欄エ を利用して 空欄エ サーバから ピーエーシー ファイルのダウンロードを試みる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.50",
+      "role": "condition",
+      "source_ref": "conditions[26]",
+      "say": "WPAD の利用には、PC や ウェブ ブラウザの ウェブ プロキシ自動検出を有効にするだけでよく、簡便である一方、悪意のある 空欄イ サーバや 空欄ウ サーバがあると丸7、PC や ウェブ ブラウザが脅威にさらされる可能性も指摘されている。ビーさんは、WPAD は利用しないことにし、PC や ウェブ ブラウザの ウェブ プロキシ自動検出を無効にすることにした。PC や ウェブ ブラウザには ピーエーシー ファイルの 空欄オ を直接設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.51",
+      "role": "condition",
+      "source_ref": "conditions[27]",
+      "say": "ビーさんが検討した対応案が承認され、情報システム部はプロジェクトを開始した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.52",
+      "role": "condition",
+      "source_ref": "conditions[28]",
+      "say": "設問1の1。本文中の 空欄ア に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.53",
+      "role": "condition",
+      "source_ref": "conditions[29]",
+      "say": "設問1の2。本文中の下線丸1、について、本社の UTM と支社の UTM のペアで共有する鍵を何と呼ぶか答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.54",
+      "role": "condition",
+      "source_ref": "conditions[30]",
+      "say": "設問1の3。本文中の下線丸2、について、鍵は全て同じではなく、ペアごとに異なる値を設定することで得られる効果を、鍵の管理に着目して 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.55",
+      "role": "condition",
+      "source_ref": "conditions[31]",
+      "say": "設問1の4。本文中の下線丸3、について、エー社の ブイピーエヌ で利用しているトランスポートモードとした場合は元の アイピー パケット、元の アイピー ヘッダーと元の アイピー ペイロード、と イーエスピー トレーラの範囲を暗号化するのに対し、エー社の ブイピーエヌ をトンネルモードとした場合はどの範囲を暗号化するか。図2中の字句で全て答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.56",
+      "role": "condition",
+      "source_ref": "conditions[32]",
+      "say": "設問1の5。本文中の下線丸4、について、アイピー Unnumbered 設定とはどのような設定か。アイピー アドレスの割当ての字句を用いて 30 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.57",
+      "role": "condition",
+      "source_ref": "conditions[33]",
+      "say": "設問1の6。本文中の下線丸5、について、中継する ティーシーピー パケットの アイピー フラグメントを防止するための設定を行わず、UTM で アイピー フラグメント処理が発生する場合、UTM にどのような影響があるか。10 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.58",
+      "role": "condition",
+      "source_ref": "conditions[34]",
+      "say": "設問2の1。図4について、ディーエムゼット にある ウェブ サーバにアクセスする際、プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は利用しないと答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.59",
+      "role": "condition",
+      "source_ref": "conditions[35]",
+      "say": "設問2の2。図4について、インターネット上にある エイチティーティーピーエス、コロン、スラッシュ2つ、wwwドットexampleドットcom、スラッシュ、foo、スラッシュ、indexドットhtml にアクセスする際、プロキシサーバを利用する場合はプロキシサーバ名を答えよ。プロキシサーバを利用しない場合は利用しないと答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.60",
+      "role": "condition",
+      "source_ref": "conditions[36]",
+      "say": "設問2の3。図4について、isInNet、ip、172ドット16ドット0ドット0、255ドット240ドット0ドット0、のアドレス空間は、どこからどこまでか。最初の アイピー アドレスと最後の アイピー アドレスを答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.61",
+      "role": "condition",
+      "source_ref": "conditions[37]",
+      "say": "設問2の4。図4について、変数 ip がプライベート アイピー アドレスの場合、戻り値をDIRECTにすることで得られる効果を、負荷軽減の字句を用いて 20 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.62",
+      "role": "condition",
+      "source_ref": "conditions[38]",
+      "say": "設問2の5。本文中の下線丸6、について、ピーエーシー ファイルは支社ごとに用意する必要がある理由を 25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.63",
+      "role": "condition",
+      "source_ref": "conditions[39]",
+      "say": "設問3の1。本文中の 空欄イ から 空欄オ に入れる適切な字句を答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.64",
+      "role": "condition",
+      "source_ref": "conditions[40]",
+      "say": "設問3の2。本文中の下線丸7、について、どのような脅威があるか。25 字以内で答えよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.65",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本文と図表の条件に沿って、各設問に答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.66",
+      "role": "reveal",
+      "source_ref": "conditions[28]",
+      "say": "設問1の1の解答例。空欄アは、ハブアンドスポーク。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.67",
+      "role": "reveal",
+      "source_ref": "conditions[29]",
+      "say": "設問1の2の解答例。事前共有鍵。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.68",
+      "role": "reveal",
+      "source_ref": "conditions[30]",
+      "say": "設問1の3の解答例。鍵が漏えいした際の影響範囲を小さくできる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.69",
+      "role": "reveal",
+      "source_ref": "conditions[31]",
+      "say": "設問1の4の解答例。アイピーヘッダー、元のアイピーパケット、イーエスピートレーラ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.70",
+      "role": "reveal",
+      "source_ref": "conditions[32]",
+      "say": "設問1の5の解答例。インタフェースにアイピーアドレスの割当てを行わない設定。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.71",
+      "role": "reveal",
+      "source_ref": "conditions[33]",
+      "say": "設問1の6の解答例。転送負荷の増大。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.72",
+      "role": "reason",
+      "source_ref": "conditions[28]",
+      "say": "設問1のポイントは、暗号で守る区間です。ハブアンドスポークは、中心の拠点に各支社を結ぶ構成です。支社ごとに共有鍵を変えると、1つ漏れても被害を別の支社へ広げにくくなります。暗号化する範囲は、元のアイピーの包みと外側の包みを分けて見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.73",
+      "role": "reveal",
+      "source_ref": "conditions[34]",
+      "say": "設問2の1の解答例。利用しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.74",
+      "role": "reveal",
+      "source_ref": "conditions[35]",
+      "say": "設問2の2の解答例。proxyドットaハイフンshaドットjp。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.75",
+      "role": "reveal",
+      "source_ref": "conditions[36]",
+      "say": "設問2の3の解答例。最初は、172ドット16ドット0ドット0。最後は、172ドット31ドット255ドット255。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.76",
+      "role": "reason",
+      "source_ref": "conditions[36]",
+      "say": "条件は、起点が172ドット16ドット0ドット0、マスクが255ドット240ドット0ドット0です。240を2進数にすると、上の4桁が1です。第2の数の下4桁が0から15まで変わるので、16から31までです。第3と第4の数は0から255まで変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.77",
+      "role": "reveal",
+      "source_ref": "conditions[37]",
+      "say": "設問2の4の解答例。本社のプロキシサーバの負荷軽減。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.78",
+      "role": "reveal",
+      "source_ref": "conditions[38]",
+      "say": "設問2の5の解答例。UTMプロキシサーバのエフキューディーエヌが異なるから。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.79",
+      "role": "reason",
+      "source_ref": "conditions[34]",
+      "say": "設問2のポイントは、プロキシ振り分けです。ピーエーシーは、どの接続に代理サーバを使うかを決める設定です。条件を上から当てはめます。社内や指定のクラウド宛ては、問題で定めた通りに近い出口へ回します。ほかの通信は、本社の代理サーバへ回る場合があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.80",
+      "role": "reveal",
+      "source_ref": "conditions[39]",
+      "say": "設問3の1の解答例。空欄イは、ディーエイチシーピー。空欄ウは、ディーエヌエス。空欄エは、エイチティーティーピー。空欄オは、ユーアールエル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.81",
+      "role": "reveal",
+      "source_ref": "conditions[40]",
+      "say": "設問3の2の解答例。不正なプロキシサーバに中継される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.82",
+      "role": "reason",
+      "source_ref": "conditions[39]",
+      "say": "設問3のポイントは、接続先の自動検出です。自動検出はディーエイチシーピーとディーエヌエスなどから設定ファイルの場所を知る機能です。受け取った設定が改変されていると、正規と思った通信を別の代理サーバへ送るおそれがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.83",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "支社の近くからクラウドへ出す通信と、本社で管理する通信を分けると、負荷と管理を両立できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p16.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p17.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p18.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p19.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p20.webp",
+    "https://www.kakomon-ai.jp/questions/ipa-plan5-qb4/nw-2024-spring-pm1/q3-p21.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図1 現在の A 社のネットワーク構成（抜粋）",
+      "source_note": "上にインターネットがあり，その中に C 社 SaaS がある。東京本社では，UTM がインターネットに接続し，DMZ の L2SW と L3SW に接続している。DMZ（破線）には L2SW があり，コンテンツ DNS サーバ，キャッシュ DNS サーバ，Web サーバ，プロキシサーバが L2SW に接続している。L3SW には2台の L2SW が接続し，それぞれに複数の PC が接続している（破線の内部ネットワーク）。大阪支社（後ろに重なった枠で他の支社も示されている）では，UTM がインターネットに接続し，UTM の下に内部ネットワーク（破線）の L2SW と複数の PC がある。東京本社の UTM と大阪支社の UTM の間には，インターネットを通る IPsec トンネル（太線）が張られている。凡例：L2SW：レイヤー2スイッチ，L3SW：レイヤー3スイッチ，UTM：統合脅威管理装置，太線：IPsec トンネル"
+    },
+    {
+      "id": "figure2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図2 A 社の VPN を構成する IP パケット構造",
+      "source_note": "(1) 元の IP パケットを IP-IP でカプセル化した IP パケット：左から“IP ヘッダー”，“元の IP パケット”（その中が“元の IP ヘッダー”と“元の IP ペイロード”）が並ぶ。(2) (1)の IP パケットを更に IPsec で暗号化した IP パケット：左から“IP ヘッダー”，“ESP ヘッダー”，“元の IP パケット”（その中が“元の IP ヘッダー”と“元の IP ペイロード”），“ESP トレーラ”，“ESP 認証データ”が並ぶ。注記 元の IP パケットは，DMZ や内部ネットワークから送信された IP パケットを示す。"
+    },
+    {
+      "id": "figure3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "caption": "図3 各支社の PC から，C 社 SaaS 宛てとその他インターネット宛ての通信の流れ",
+      "source_note": "図1の構成で，大阪支社の UTM の横に UTM プロキシサーバ（破線の枠）が加わっている。C 社 SaaS 宛ての通信（太い破線の矢印）は，大阪支社の PC から L2SW を通って UTM に入り，UTM プロキシサーバで折り返して，UTM からインターネットに出て C 社 SaaS に向かう。その他インターネット宛ての通信（細かい点線の矢印）は，大阪支社の別の PC から L2SW，UTM を通り，IPsec トンネルでインターネットを経由して東京本社の UTM に入り，DMZ の L2SW を経てプロキシサーバで折り返し，再び L2SW，UTM を通ってインターネットに出る。東京本社の UTM と大阪支社の UTM の間には図1と同じ IPsec トンネル（太線）がある。凡例：太い実線と破線の矢印：C 社 SaaS 宛ての通信，点線の矢印：その他インターネット宛ての通信"
+    },
+    {
+      "id": "figure4",
+      "kind": "formula",
+      "audio_mode": "full",
+      "caption": "図4 B さんが作成した大阪支社の UTM の PAC ファイル",
+      "source_note": "左に PAC ファイルのコード，右に処理名と処理の説明文の表がある。コードは function FindProxyForURL(url, host) { の中に，破線で囲んだ4つの処理 (a)〜(d) が並ぶ。(a)：// (a) var ip = dnsResolve(host);。(b)：// (b) if (localHostOrDomainIs(host, \"localhost\") || isInNet(ip, \"10.0.0.0\", \"255.0.0.0\") || isInNet(ip, \"127.0.0.0\", \"255.0.0.0\") || isInNet(ip, \"172.16.0.0\", \"255.240.0.0\") || isInNet(ip, \"192.168.0.0\", \"255.255.0.0\") || dnsDomainIs(host, \".a-sha.jp\") ) { return \"DIRECT\"; }。(c)：// (c) if ( dnsDomainIs(host, \"image.cdn.example\") || shExpMatch(host, \"*.c-saas.example\") ) { return \"PROXY proxy.osaka.a-sha.jp:8080\"; }。(d)：// (d) return \"PROXY proxy.a-sha.jp:8080\";。最後に } で閉じる。表：(a)：host を IP アドレスに変換し，変数 ip に代入する。(b)：host が localhost，又は(a)で宣言した ip がプライベート IP アドレスやループバックアドレス，又は host が A 社の社内利用ドメイン名に属する場合，FindProxyForURL 関数の戻り値として“DIRECT”を返す。(c)：host が C 社 SaaS 利用ドメイン名に属する場合，又は host が C 社 SaaS 利用ドメイン名のシェルグロブ表現に一致する場合，FindProxyForURL 関数の戻り値として“PROXY proxy.osaka.a-sha.jp:8080”を返す。(d)：(b)，(c)どちらにも該当しない場合，FindProxyForURL 関数の戻り値として“PROXY proxy.a-sha.jp:8080”を返す。凡例：image.cdn.example：C 社 SaaS 利用ドメイン名，a-sha.jp：A 社の社内利用ドメイン名，proxy.a-sha.jp：本社のプロキシサーバの FQDN，proxy.osaka.a-sha.jp：大阪支社の UTM プロキシサーバの FQDN，c-saas.example：C 社 SaaS 利用ドメイン名。注記 説明文中の host は，引数 host に渡された値（ホスト名）を示す。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.72",
+      "kind": "table",
+      "title": "暗号で守る区間",
+      "rows": [
+        [
+          "設問1",
+          "暗号で守る区間"
+        ],
+        [
+          "設問1(1)",
+          "ハブアンドスポーク"
+        ],
+        [
+          "設問1(2)",
+          "事前共有鍵"
+        ],
+        [
+          "設問1(3)",
+          "鍵が漏えいした際の影響範囲を小さくできる。"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q3.76",
+      "kind": "calc",
+      "title": "プロキシ振り分け",
+      "rows": [
+        [
+          "第2オクテット",
+          "上位4ビットが固定、下位4ビットが変化"
+        ],
+        [
+          "範囲",
+          "172.16.0.0〜172.31.255.255"
+        ]
+      ],
+      "pinned_numbers": [
+        "起点 172.16.0.0",
+        "マスク 255.240.0.0"
+      ],
+      "progressive": true
+    },
+    {
+      "after_segment": "q3.82",
+      "kind": "table",
+      "title": "接続先の自動検出",
+      "rows": [
+        [
+          "設問3",
+          "接続先の自動検出"
+        ],
+        [
+          "設問3(1)",
+          "DHCP、DNS、HTTP、URL"
+        ],
+        [
+          "設問3(2)",
+          "不正なプロキシサーバに中継される。"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "各小問の解答例・解答の要点と採点上の扱い",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_nw_pm1_ans.pdf"
+    }
+  ]
+}

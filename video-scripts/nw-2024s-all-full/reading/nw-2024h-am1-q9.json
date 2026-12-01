@@ -1,0 +1,239 @@
+{
+  "question_id": "nw-2024h-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "question_number": 9,
+    "prompt": "ストアドプロシージャの利点はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合、両者間の通信量を減少させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の実行計画の数を減少させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "データが格納されているディスク装置への I/O 回数を減少させる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ストアドプロシージャについて該当するものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ストアドプロシージャ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ストアドプロシージャの利点はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合、両者間の通信量を減少させる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の実行計画の数を減少させる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。データが格納されているディスク装置への I割るO 回数を減少させる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストアドプロシージャについて該当するものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合、両者間の通信量を減少させる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合、両者間の通信量を減少させる、という内容でした。ストアドプロシージャは、データベース側に保存して呼び出す処理のまとまりです。アプリは処理をまとめて1回指示できます。個別の命令を何度も送らずに済むので、通信回数を減らせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の実行計画の数を減少させる、という内容でした。データベースがどんな順で処理するかは命令の内容で決まります。一括呼出しだけで実行計画が減るとは限りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる、という内容でした。途中のデータを置く場所の数は、内部で実行する処理の内容によります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、データが格納されているディスク装置への I割るO 回数を減少させる、という内容でした。保存装置を何回読むかは、検索する範囲や索引で変わります。呼出し回数とは別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これにより、アプリケーションとDBMS間のネットワーク通信量を大幅に削減し、処理効率を向上させることができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "アプリケーションプログラムからネットワークを介して DBMS にアクセスする場合、両者間の通信量を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の実行計画の数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "アプリケーションプログラムからの一連の要求を一括して処理することによって、DBMS 内の必要バッファ数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "データが格納されているディスク装置への I/O 回数を減少させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9.09",
+      "kind": "compare",
+      "title": "ストアドプロシージャ",
+      "rows": [
+        [
+          "アプリ",
+          "処理名と引数を一度送る"
+        ],
+        [
+          "データベース",
+          "保存済みの手順をまとめて実行"
+        ]
+      ]
+    }
+  ]
+}
