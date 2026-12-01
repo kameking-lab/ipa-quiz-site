@@ -1,0 +1,287 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-keiei-joho-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/F1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026F.pdf"
+  },
+  "original": {
+    "prompt": "入力・検索・集計などの処理の効率化とデータの統一的な管理のために、使用するコード体系や表記ルールを定めておく必要がある。ニモニックコードに関する記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ事業部の社員番号を1001 ～1999、Ｂ事業部の社員番号を2001 ～2999 というように、グループごとに定められた範囲内で、連続した番号を付与するコードのことである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "上1 桁目を本支店コード（Ａ：東京本社、Ｂ：大阪支店）、上2 桁目を部署コード（1 ：営業部、2 ：経理部）というように、コードの1 桁ごとに意味を持たせたコードのことである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "注文番号を0001、0002 というように、レコードの発生順に基づいて順番に番号を付与するコードのことである。"
+      },
+      {
+        "label_official": "エ",
+        "text": "図書の日本十進分類法（NDC）のように、上位桁から下位桁にそれぞれ0 ～9の数字を付与し、階層的にデータを分類するコードのことである。"
+      },
+      {
+        "label_official": "オ",
+        "text": "日本をJP、米国をUS というように、対象を容易に連想できる略称などを用いて、英数字や記号で表したコードのことである。"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "業務データのコード体系について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。業務データのコード体系。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力、検索、集計などの処理の効率化とデータの統一的な管理のために、使用するコード体系や表記ルールを定めておく必要がある。ニモニックコードに関する記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、事業部の社員番号を1001 から1999、ビー事業部の社員番号を2001 から2999 というように、グループごとに定められた範囲内で、連続した番号を付与するコードのことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。上1 桁目を本支店コード、エーは、東京本社、ビーは、大阪支店、上2 桁目を部署コード、1 は、営業部、2 は、経理部、というように、コードの1 桁ごとに意味を持たせたコードのことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。注文番号を0001、0002 というように、レコードの発生順に基づいて順番に番号を付与するコードのことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。図書の日本十進分類法、エヌディー シー、のように、上位桁から下位桁にそれぞれ0 から9の数字を付与し、階層的にデータを分類するコードのことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。日本をジェー ピー、米国をユー エスというように、対象を容易に連想できる略称などを用いて、英数字や記号で表したコードのことである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業務データのコード体系について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオ。日本をジェー ピー、米国をユー エスというように、対象を容易に連想できる略称などを用いて、英数字や記号で表したコードのことであるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "ニモニックコードでは、対象の名前を思い出しやすい文字や記号を使います。日本をジェーピー、米国をユーエスとするような略号が該当します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "意味を持つ番号帯は区分コードでありニモニックではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "各桁に意味を割り当てる桁別コード。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "階層を数字で表現する階層コード。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[オ]",
+      "say": "文字を見て、対応する対象を連想できることが特徴です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ事業部の社員番号を1001 ～1999、Ｂ事業部の社員番号を2001 ～2999 というように、グループごとに定められた範囲内で、連続した番号を付与するコードのことである。",
+      "error_span": "Ａ事業部の社員番号を1001 ～1999、Ｂ事業部の社員番号を2001 ～2999 というように、グループごとに定められた範囲内で、連続した番号を付与するコードのことである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "上1 桁目を本支店コード（Ａ：東京本社、Ｂ：大阪支店）、上2 桁目を部署コード（1 ：営業部、2 ：経理部）というように、コードの1 桁ごとに意味を持たせたコードのことである。",
+      "error_span": "上1 桁目を本支店コード（Ａ：東京本社、Ｂ：大阪支店）、上2 桁目を部署コード（1 ：営業部、2 ：経理部）というように、コードの1 桁ごとに意味を持たせたコードのことである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "注文番号を0001、0002 というように、レコードの発生順に基づいて順番に番号を付与するコードのことである。",
+      "error_span": "注文番号を0001、0002 というように、レコードの発生順に基づいて順番に番号を付与するコードのことである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "図書の日本十進分類法（NDC）のように、上位桁から下位桁にそれぞれ0 ～9の数字を付与し、階層的にデータを分類するコードのことである。",
+      "error_span": "図書の日本十進分類法（NDC）のように、上位桁から下位桁にそれぞれ0 ～9の数字を付与し、階層的にデータを分類するコードのことである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "日本をJP、米国をUS というように、対象を容易に連想できる略称などを用いて、英数字や記号で表したコードのことである。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "から"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "NDC",
+      "meaning": "英字または略称",
+      "reading": "エヌ ディー シー"
+    },
+    {
+      "literal": "JP",
+      "meaning": "英字または略称",
+      "reading": "ジェー ピー"
+    },
+    {
+      "literal": "US",
+      "meaning": "英字または略称",
+      "reading": "ユー エス"
+    }
+  ]
+}
