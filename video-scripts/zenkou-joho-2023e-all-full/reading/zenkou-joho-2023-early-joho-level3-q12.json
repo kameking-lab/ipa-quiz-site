@@ -1,0 +1,117 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-level3-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=49",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=61"
+  },
+  "original": {
+    "prompt": "次の2進数の計算を行い，2進数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "(1) 1 0100\n(2) 101\n(3) 10 0111"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。進数の算術。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の2進数の計算を行い、2進数で答えなさい。 1番は、2進数で、ぜろいちぜろいち、たす、いちいちいちいち。2番は、いちぜろいちぜろ、ひく、いちぜろいち。3番は、いちいちぜろいち、かける、いちいち。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、1は、いちぜろいちぜろぜろ。2は、いちぜろいち。3は、いちぜろぜろいちいちいちです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は2進数の足し算、引き算、掛け算です。1問目は5と15の和で20です。2問目は10から5を引き5です。3問目は13かける3で39です。10進数で確認した結果を、2進数の桁に戻します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=61"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c05"
+      ],
+      "kind": "calc",
+      "title": "2進数の算術",
+      "pinned_numbers": [
+        "2進数101＋1111",
+        "1010−101",
+        "1101×11"
+      ],
+      "rows": [
+        [
+          "加算",
+          "20 → 1 0100"
+        ],
+        [
+          "減算",
+          "5 → 101"
+        ],
+        [
+          "乗算",
+          "39 → 10 0111"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

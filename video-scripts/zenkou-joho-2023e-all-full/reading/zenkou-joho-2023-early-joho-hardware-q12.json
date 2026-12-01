@@ -1,0 +1,117 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "横1024ドット，縦768ドットの画面で，各ドットはRGBそれぞれ8ビットを持つ。1画面を記憶するビデオメモリは約何Mバイト必要か。小数第2位を切り上げて求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "2.3 Mバイト"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ビデオメモリ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "横1024ドット、縦768ドットの画面で、各ドットはアールギガバイトそれぞれ8ビットを持つ。1画面を記憶するビデオメモリは約何エムバイト必要か。小数第2位を切り上げて求めなさい。ただし、1メガバイトは1024キロバイト、1キロバイトは1024バイトとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、2.3メガバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は横1024、縦768ドットです。赤、緑、青それぞれ8ビットなので、合計24ビット、3バイトです。画素数に3バイトを掛けます。1024の2乗で割って、2.25メガバイトです。小数第2位を切り上げて2.3です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c05"
+      ],
+      "kind": "calc",
+      "title": "ビデオメモリ",
+      "pinned_numbers": [
+        "1,024×768ドット",
+        "色ごと8ビット",
+        "1 MB＝1,024² B"
+      ],
+      "rows": [
+        [
+          "1画素",
+          "8×3＝24ビット＝3 B"
+        ],
+        [
+          "全体",
+          "1,024×768×3÷1,024²＝2.25 MB"
+        ],
+        [
+          "切り上げ",
+          "2.3 MB"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

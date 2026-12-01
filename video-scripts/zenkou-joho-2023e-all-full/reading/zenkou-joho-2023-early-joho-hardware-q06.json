@@ -1,0 +1,141 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "Xレジスタ，Yレジスタが表の状態のとき，出力端子の状態①，②はどうなるか。0または1で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 1\n② 0"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。EX-ORとOR。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスレジスタ、ワイレジスタが表の状態のとき、出力端子の状態、丸番号1、丸番号2、はどうなるか。0または1で答えなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "エックスとワイは4ビットのレジスタです。それぞれの対応するビットを4個の排他的論理和回路に入れます。4つの出力を論理和回路に入れ、1つの出力を得ます。表の空欄1はエックスが1、0、1、1、ワイが0、1、1、0のときです。空欄2は両方とも1、0、0、1のときです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、丸番号1、 1。丸番号2、 0です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "イー・エックス、オー・アールは対応する2ビットが異なると1になる。1011と0110では異なる組があり、そのオー・アールは1。1001同士では全イー・エックス、オー・アール出力が0なのでオー・アールも0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.c07"
+      ],
+      "kind": "table",
+      "title": "EX-ORとOR",
+      "rows": [
+        [
+          "判断の根拠",
+          "EX-ORは対応する2ビットが異なると1になる"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "エックスとワイは4ビットのレジスタです。それぞれの対応するビットを4個の排他的論理和回路に入れます。4つの出力を論理和回路に入れ、1つの出力を得ます。表の空欄1はエックスが1、0、1、1、ワイが0、1、1、0のときです。空欄2は両方とも1、0、0、1のときです。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/70-joho-hardware-p22-q02-1.webp"
+  ]
+}

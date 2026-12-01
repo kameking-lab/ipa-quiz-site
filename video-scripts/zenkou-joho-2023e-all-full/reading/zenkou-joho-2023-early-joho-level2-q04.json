@@ -1,0 +1,141 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-level2-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=38",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "回路の動作を示すタイムチャートを完成させなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "クロック立上り後に順次伝搬した値（初期値000、左からQ₃Q₂Q₁）。\n\n| 回 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Q₃Q₂Q₁ | 111 | 110 | 101 | 100 | 011 | 010 | 001 | 000 |"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。Tフリップフロップ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回路の動作を示すタイムチャートを完成させなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "ティー型フリップフロップを3段つなぎ、最初の段にクロックを入れます。キュー1の出力が次段のクロック、キュー2が最後の段のクロックです。すべて初めは0で、元のクロックの立ち上がり1回目から8回目までを考えます。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、クロック立上り後に順次伝搬した値、初期値000、左からキュー3キュー2キュー1。。 回 、 1 、 2 、 3 、 4 、 5 、 6 、 7 、 8 。。、 キュー3キュー2キュー1 、 111 、 110 、 101 、 100 、 011 、 010 、 001 、 000 、です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "シー・ケーの立上りでキュー1が反転する。キュー1が0から1に変わるたび次段キュー2が反転し、キュー2が0から1に変わるたびキュー3も反転する。例えば最初のシー・ケーの立上りでは000から3段すべてが反転して111へ移り、次はキュー1だけが0になって110。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=60"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c07"
+      ],
+      "kind": "table",
+      "title": "Tフリップフロップ",
+      "rows": [
+        [
+          "判断の根拠",
+          "CKの立上りでQ₁が反転する"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ティー型フリップフロップを3段つなぎ、最初の段にクロックを入れます。キュー1の出力が次段のクロック、キュー2が最後の段のクロックです。すべて初めは0で、元のクロックの立ち上がり1回目から8回目までを考えます。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/70-joho-level2-p38-q03.webp"
+  ]
+}

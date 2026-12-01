@@ -1,0 +1,150 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "図のプログラムの実行時間[n秒]を求めなさい。CPUのクロックを4[GHz]とする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "18.5 n秒"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。CPIとCPU実行時間。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のプログラムの実行時間、エヌ秒、を求めなさい。シー・ピー・ユーのクロックを4、ジー・エイチ・ゼット、とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表のシーピーアイは、命令1回にかかるクロック数です。エーは3、ビーは8、シーは10、ディーは2。実行される回数は順に6、4、2、2です。クロックは4ギガヘルツです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、18.5ナノ秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件はエー、ビー、シー、ディーのクロック数が3、8、10、2。命令回数は6、4、2、2です。各組の積を足すと74クロックです。4ギガヘルツでは1ナノ秒に4クロックです。74を4で割って18.5ナノ秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c07"
+      ],
+      "kind": "calc",
+      "title": "CPIとCPU実行時間",
+      "pinned_numbers": [
+        "CPI 3・8・10・2",
+        "回数6・4・2・2",
+        "4 GHz"
+      ],
+      "rows": [
+        [
+          "合計クロック",
+          "3×6＋8×4＋10×2＋2×2＝74"
+        ],
+        [
+          "CPU実行時間",
+          "74÷4＝18.5 ns"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "表のシーピーアイは、命令1回にかかるクロック数です。エーは3、ビーは8、シーは10、ディーは2。実行される回数は順に6、4、2、2です。クロックは4ギガヘルツです。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/70-joho-hardware-p24-q03-12.webp"
+  ]
+}

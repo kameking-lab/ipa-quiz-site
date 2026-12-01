@@ -1,0 +1,879 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "原文のアセンブリ言語とPUSH・POPの説明を読み，①～⑩の空欄に入る語または値を答えなさい。\n\n①に当てはまる答えを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0"
+      },
+      {
+        "label_official": "イ",
+        "text": "10"
+      },
+      {
+        "label_official": "ウ",
+        "text": "20"
+      },
+      {
+        "label_official": "エ",
+        "text": "30"
+      },
+      {
+        "label_official": "オ",
+        "text": "−10"
+      },
+      {
+        "label_official": "カ",
+        "text": "−20"
+      },
+      {
+        "label_official": "キ",
+        "text": "−30"
+      },
+      {
+        "label_official": "ク",
+        "text": "11"
+      },
+      {
+        "label_official": "ケ",
+        "text": "18"
+      },
+      {
+        "label_official": "コ",
+        "text": "23"
+      },
+      {
+        "label_official": "サ",
+        "text": "61"
+      },
+      {
+        "label_official": "シ",
+        "text": "83"
+      },
+      {
+        "label_official": "ス",
+        "text": "151"
+      },
+      {
+        "label_official": "セ",
+        "text": "サイン"
+      },
+      {
+        "label_official": "ソ",
+        "text": "プログラム"
+      },
+      {
+        "label_official": "タ",
+        "text": "汎用"
+      },
+      {
+        "label_official": "チ",
+        "text": "スタック"
+      },
+      {
+        "label_official": "ツ",
+        "text": "フラグ"
+      }
+    ],
+    "answer_official_label": "タ"
+  },
+  "ask": {
+    "text": "指定された記述または空欄に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。アセンブリ言語とスタック。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原文のアセンブリ言語とピー・ユー・エス・エイチ・ピー・オー・ピーの説明を読み、丸番号1、丸番号10、の空欄に入る語または値を答えなさい。丸番号1、に当てはまる答えを選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "仮想コンピュータは1語16ビットです。サブルーチンで空欄1のレジスタが変化する場合、その値を空欄2に待避してから復帰できます。プッシュを5回、ポップを3回、プッシュを2回実行します。図の上から18、151、23、11、83、61です。1番目のプッシュが空欄3、9番目は空欄4です。プログラムは、1行目で開始。2行目でジーアール1に10、3行目でジーアール2に20を格納。4行目でジーアール1、5行目でジーアール2を待避。6行目で2の値を1に足します。7行目で2、8行目で1に値を復帰します。9行目で1から2を引き、10行目でメモリ領域エーに格納。11行目で1に2を足し、12行目でビーに格納します。13行目で実行を終了。14行目と15行目がエーとビー各1語の確保、16行目でプログラムが終わります。4、5、7、8行目の直後の値が順に空欄5、6、7、8です。計算後の領域エーとビーの値が空欄9と10です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。マイナス10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q19.c10",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。マイナス20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q19.c11",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。マイナス30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q19.c12",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q19.c13",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。18。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q19.c14",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。23。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q19.c15",
+      "role": "choice",
+      "source_ref": "choices[サ]",
+      "say": "サ。61。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "サ"
+    },
+    {
+      "id": "q19.c16",
+      "role": "choice",
+      "source_ref": "choices[シ]",
+      "say": "シ。83。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "シ"
+    },
+    {
+      "id": "q19.c17",
+      "role": "choice",
+      "source_ref": "choices[ス]",
+      "say": "ス。151。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ス"
+    },
+    {
+      "id": "q19.c18",
+      "role": "choice",
+      "source_ref": "choices[セ]",
+      "say": "セ。サイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "セ"
+    },
+    {
+      "id": "q19.c19",
+      "role": "choice",
+      "source_ref": "choices[ソ]",
+      "say": "ソ。プログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ソ"
+    },
+    {
+      "id": "q19.c20",
+      "role": "choice",
+      "source_ref": "choices[タ]",
+      "say": "タ。汎用。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "タ"
+    },
+    {
+      "id": "q19.c21",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。スタック。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "q19.c22",
+      "role": "choice",
+      "source_ref": "choices[ツ]",
+      "say": "ツ。フラグ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ツ"
+    },
+    {
+      "id": "q19.c23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された記述または空欄に合うものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c24",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はタです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c25",
+      "role": "reason",
+      "source_ref": "choices[タ]",
+      "say": "タは、汎用、という内容です。丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "タ"
+    },
+    {
+      "id": "q19.c26",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0、という内容です。0は演算結果が相殺される場合の値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c27",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、10、という内容です。10は第2行でジー・アール1に読み込む初期値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c28",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、20、という内容です。20は第3行でジー・アール2に読み込む初期値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c29",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、30、という内容です。30は第6行の加算を終えた時点のジー・アール1。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.c30",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、マイナス10、という内容です。マイナス10は10から20を引いた値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q19.c31",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、マイナス20、という内容です。マイナス20は20を0から引いた値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q19.c32",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは、マイナス30、という内容です。マイナス30は第6行で得た30の符号を反転した値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q19.c33",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "クは、11、という内容です。11は完成したスタックで83のすぐ上にある値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q19.c34",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "ケは、18、という内容です。18はすべての命令後のスタックの先頭。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q19.c35",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コは、23、という内容です。23は11の上、151の下にある。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q19.c36",
+      "role": "reason",
+      "source_ref": "choices[サ]",
+      "say": "サは、61、という内容です。61はスタックの底に残った値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "サ"
+    },
+    {
+      "id": "q19.c37",
+      "role": "reason",
+      "source_ref": "choices[シ]",
+      "say": "シは、83、という内容です。83はスタックの底から2番目に残った値。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "シ"
+    },
+    {
+      "id": "q19.c38",
+      "role": "reason",
+      "source_ref": "choices[ス]",
+      "say": "スは、151、という内容です。151は最終結果で先頭の18の一つ下。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ス"
+    },
+    {
+      "id": "q19.c39",
+      "role": "reason",
+      "source_ref": "choices[セ]",
+      "say": "セは、サイン、という内容です。サインは値の正負に関わる状態で、オペランドを汎用に保持する種類名ではない。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "セ"
+    },
+    {
+      "id": "q19.c40",
+      "role": "reason",
+      "source_ref": "choices[ソ]",
+      "say": "ソは、プログラム、という内容です。プログラムレジスタは次に実行する命令の番地を指します。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ソ"
+    },
+    {
+      "id": "q19.c41",
+      "role": "reason",
+      "source_ref": "choices[チ]",
+      "say": "チは、スタック、という内容です。スタックは最後に入れたデータを最初に取り出す退避領域。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "チ"
+    },
+    {
+      "id": "q19.c42",
+      "role": "reason",
+      "source_ref": "choices[ツ]",
+      "say": "ツは、フラグ、という内容です。フラグは演算結果のゼロや桁上がりなどの状態を保持する。 、丸番号1、はサブルーチンが演算や一時保存で使用し、呼出元へ戻る際に値を復元する汎用レジスタ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ツ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "タ",
+      "verdict": "selected",
+      "judgement_span": "汎用",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.c25"
+      ]
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c26"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c27"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c28"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c29"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "not_selected",
+      "judgement_span": "−10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c30"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "not_selected",
+      "judgement_span": "−20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c31"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "not_selected",
+      "judgement_span": "−30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c32"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "not_selected",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c33"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "not_selected",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c34"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "not_selected",
+      "judgement_span": "23",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c35"
+      ]
+    },
+    {
+      "choice_label": "サ",
+      "verdict": "not_selected",
+      "judgement_span": "61",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c36"
+      ]
+    },
+    {
+      "choice_label": "シ",
+      "verdict": "not_selected",
+      "judgement_span": "83",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c37"
+      ]
+    },
+    {
+      "choice_label": "ス",
+      "verdict": "not_selected",
+      "judgement_span": "151",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c38"
+      ]
+    },
+    {
+      "choice_label": "セ",
+      "verdict": "not_selected",
+      "judgement_span": "サイン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c39"
+      ]
+    },
+    {
+      "choice_label": "ソ",
+      "verdict": "not_selected",
+      "judgement_span": "プログラム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c40"
+      ]
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "not_selected",
+      "judgement_span": "スタック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c41"
+      ]
+    },
+    {
+      "choice_label": "ツ",
+      "verdict": "not_selected",
+      "judgement_span": "フラグ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c42"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲の両端を結ぶ",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c25",
+        "q19.c26",
+        "q19.c27",
+        "q19.c28"
+      ],
+      "kind": "compare",
+      "title": "アセンブリ言語とスタックの判断",
+      "rows": [
+        [
+          "タ　汎用",
+          "①はサブルーチンが演算や一時保存で使用し"
+        ],
+        [
+          "ア　0",
+          "0は演算結果が相殺される場合の値"
+        ],
+        [
+          "イ　10",
+          "10は第2行でGR1に読み込む初期値"
+        ],
+        [
+          "ウ　20",
+          "20は第3行でGR2に読み込む初期値"
+        ]
+      ],
+      "active": {
+        "q19.c25": 0,
+        "q19.c26": 1,
+        "q19.c27": 2,
+        "q19.c28": 3
+      },
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "仮想コンピュータは1語16ビットです。サブルーチンで空欄1のレジスタが変化する場合、その値を空欄2に待避してから復帰できます。プッシュを5回、ポップを3回、プッシュを2回実行します。図の上から18、151、23、11、83、61です。1番目のプッシュが空欄3、9番目は空欄4です。プログラムは、1行目で開始。2行目でジーアール1に10、3行目でジーアール2に20を格納。4行目でジーアール1、5行目でジーアール2を待避。6行目で2の値を1に足します。7行目で2、8行目で1に値を復帰します。9行目で1から2を引き、10行目でメモリ領域エーに格納。11行目で1に2を足し、12行目でビーに格納します。13行目で実行を終了。14行目と15行目がエーとビー各1語の確保、16行目でプログラムが終わります。4、5、7、8行目の直後の値が順に空欄5、6、7、8です。計算後の領域エーとビーの値が空欄9と10です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/70-joho-hardware-p25-q04.webp"
+  ]
+}

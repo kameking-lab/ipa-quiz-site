@@ -1,0 +1,116 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "7ビットの文字コードの先頭に1ビットの偶数パリティビットを付加するとき，文字コード4A，75，12にパリティビットを付加したものを，それぞれ16進数で答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "4A → CA\n75 → F5\n12 → 12"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。偶数パリティ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "7ビットの文字コードの先頭に1ビットの偶数パリティビットを付加するとき、文字コード4エー、75、12にパリティビットを付加したものを、それぞれ16進数で答えなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、順にシーエー、エフ5、12です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は16進数の4エー、75、12の先頭に1ビットを加え、1の合計を偶数にそろえることです。4エーは1が3個、75は5個なので先頭を1にします。16進数の80を足した形です。12は1が2個なので先頭は0です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.c05"
+      ],
+      "kind": "calc",
+      "title": "偶数パリティ",
+      "pinned_numbers": [
+        "7ビット＋1ビット",
+        "16進数4A・75・12"
+      ],
+      "rows": [
+        [
+          "4A",
+          "1が3個 → CA"
+        ],
+        [
+          "75",
+          "1が5個 → F5"
+        ],
+        [
+          "12",
+          "1が2個 → 12"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

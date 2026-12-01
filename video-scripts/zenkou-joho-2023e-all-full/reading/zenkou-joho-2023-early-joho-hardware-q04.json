@@ -1,0 +1,116 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "次の数値に対する2の補数を2進数16けたで答えなさい。（70）₁₀",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1111 1111 1011 1010"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。の補数。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の数値に対する2の補数を2進数16けたで答えなさい。番号70、10。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、いちいちいちいち、いちいちいちいち、いちぜろいちいち、いちぜろいちぜろです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は10進数の70を16桁で表すことです。70は64と4と2の和です。2進数にして0と1をすべて反転します。その右端に1を加えると、マイナス70を表す2の補数になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c05"
+      ],
+      "kind": "calc",
+      "title": "2の補数",
+      "pinned_numbers": [
+        "70",
+        "16桁"
+      ],
+      "rows": [
+        [
+          "70",
+          "0000 0000 0100 0110"
+        ],
+        [
+          "反転",
+          "1111 1111 1011 1001"
+        ],
+        [
+          "1を足す",
+          "1111 1111 1011 1010"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

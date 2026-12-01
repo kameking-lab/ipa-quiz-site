@@ -1,0 +1,116 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "16進数の1F.Aを8倍したものを16進数で表しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "FD"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。進数。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数の1エフ.エーを8倍したものを16進数で表しなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、16進数でエフ、ディーです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は16進数の1エフ点エーを8倍することです。10進数に戻すと、16と15と16分の10を足して31.625。8倍すると253です。16で割ると商15、余り13です。桁の記号でエフ、ディーになります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c05"
+      ],
+      "kind": "calc",
+      "title": "16進数",
+      "pinned_numbers": [
+        "16進数 1F.A",
+        "8倍"
+      ],
+      "rows": [
+        [
+          "10進数",
+          "16＋15＋10/16＝31.625"
+        ],
+        [
+          "8倍",
+          "31.625×8＝253"
+        ],
+        [
+          "16進数",
+          "253＝15×16＋13 → FD"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

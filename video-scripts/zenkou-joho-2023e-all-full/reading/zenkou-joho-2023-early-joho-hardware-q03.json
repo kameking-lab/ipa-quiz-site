@@ -1,0 +1,112 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "yが正の整数，zが正の小数（0＜z＜1），x＝−(y＋z)であるとする。x−int(x)をzを用いた式で表しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1−z"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。床関数。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数イントに実数エックスを入れると、エックスを超えない最大の整数を返します。例えば12.3なら12、マイナス45.6ならマイナス46です。ワイは正の整数、ゼットは0より大きく1未満の小数とします。エックスはワイとゼットの和にマイナスを付けた数です。エックスからイント・エックスを引いた値を、ゼットを用いた式で表しなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、1からゼットを引いた値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件はワイが正の整数で、ゼットは0より大きく1未満です。エックスはワイとゼットの和に負号を付けた数です。エックス以下で最も大きい整数は、マイナスワイから1を引いた数です。エックスからそれを引くと、ワイが打ち消し合い、1からゼットを引いた値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c05"
+      ],
+      "kind": "calc",
+      "title": "床関数",
+      "pinned_numbers": [
+        "0＜z＜1",
+        "x＝−(y＋z)"
+      ],
+      "rows": [
+        [
+          "x以下の最大の整数",
+          "−y−1"
+        ],
+        [
+          "差",
+          "(−y−z) − (−y−1) ＝ 1−z"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

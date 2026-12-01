@@ -1,0 +1,119 @@
+{
+  "question_id": "zenkou-joho-2023-early-joho-hardware-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+  },
+  "original": {
+    "prompt": "2進数の1をランプ点灯，0をランプ消灯としたとき，10進数の1～10000を表すために必要なランプの個数を答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "14個"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。情報量。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "10進数の1から10000をランプの点灯、消灯で表します。1は1番、2は2番、10000は10000番のランプで表すと、10000個必要です。2進数の1を点灯、0を消灯とするとき、1から10000のすべてを表すには何個必要ですか。ただし、底エックスでワイの対数は、底ゼットでワイの対数を、底ゼットでエックスの対数で割ったものとします。底10で2の対数は0.301とします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、14個です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は1から10000までを表すことです。13個のランプの組合せは2の13乗です。0の分を引くと最大8191です。14個なら最大16383で、10000を表せます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "範囲の両端を結ぶ",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/70joho_kekka.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.c05"
+      ],
+      "kind": "calc",
+      "title": "情報量",
+      "pinned_numbers": [
+        "10進数1〜10,000",
+        "点灯1・消灯0"
+      ],
+      "rows": [
+        [
+          "13個",
+          "最大8,191"
+        ],
+        [
+          "14個",
+          "最大16,383"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
