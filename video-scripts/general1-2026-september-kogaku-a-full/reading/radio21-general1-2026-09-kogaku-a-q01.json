@@ -1,0 +1,266 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "図に示す位相同期ループ(PLL)を用いた周波数シンセサイザの原理的な構成例において、出力の周波数 fo の値として、正しいものを下の番号から選べ。",
+    "conditions": [
+      "ただし、水晶発振器の出力周波数 fx の値を10〔MHz〕、固定分周器1の分周比についてN1の値を5、固定分周器2の分周比についてN2の値を8、可変分周器の分周比についてNpの値を50とし、PLLは位相ロックしているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.5〔MHz〕"
+      },
+      {
+        "label_official": "2",
+        "text": "8.0〔MHz〕"
+      },
+      {
+        "label_official": "3",
+        "text": "12.5〔MHz〕"
+      },
+      {
+        "label_official": "4",
+        "text": "400.0〔MHz〕"
+      },
+      {
+        "label_official": "5",
+        "text": "800.0〔MHz〕"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "出力周波数エフオーの値として正しいものを、一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A1。周波数シンセサイザ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "位相同期ループ、ピーエルエルを用いた周波数シンセサイザの原理的な構成例において、出力の周波数エフオーの値として、正しいものを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、水晶発振器の出力周波数エフエックスの値を10メガヘルツ、固定分周器1の分周比エヌ1を5、固定分周器2の分周比エヌ2を8、可変分周器の分周比エヌピーを50とし、ピーエルエルは位相ロックしているものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "位相比較器の一方には、水晶発振器の出力が固定分周器1を通って入ります。比較器の出力は低域フィルタを経て電圧制御発振器につながり、その発振器の出力が固定分周器2と可変分周器を通って比較器のもう一方に戻ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.5メガヘルツ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8.0メガヘルツ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12.5メガヘルツ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。400.0メガヘルツ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。800.0メガヘルツ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出力周波数エフオーの値として正しいものを、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。800.0メガヘルツです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "位相ロック時は、位相比較器に入る二つの周波数が等しくなります。基準側は10メガヘルツを5で割って2メガヘルツ。帰還側は出力を8と50の積、400で割ります。そこで、2メガヘルツに400をかけると、800メガヘルツです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "比較器の両入力が同じ周波数になるように、出力と分周比を結び付けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.5〔MHz〕",
+      "error_span": "0.5〔MHz〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8.0〔MHz〕",
+      "error_span": "8.0〔MHz〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "12.5〔MHz〕",
+      "error_span": "12.5〔MHz〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "400.0〔MHz〕",
+      "error_span": "400.0〔MHz〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "800.0〔MHz〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "図に示す位相同期ループ(PLL)を用いた周波数シンセサイザの原理的な構成例において、出力の周波数 fo の値として、正しいものを下の番号から選べ。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "位相同期ループ、ピーエルエルを用いた周波数シンセサイザの原理的な構成例において、出力の周波数エフオーの値として、正しいものを番号から選べ。"
+    },
+    {
+      "literal": "ただし、水晶発振器の出力周波数 fx の値を10〔MHz〕、固定分周器1の分周比についてN1の値を5、固定分周器2の分周比についてN2の値を8、可変分周器の分周比についてNpの値を50とし、PLLは位相ロックしているものとする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、水晶発振器の出力周波数エフエックスの値を10メガヘルツ、固定分周器1の分周比エヌ1を5、固定分周器2の分周比エヌ2を8、可変分周器の分周比エヌピーを50とし、ピーエルエルは位相ロックしているものとする。"
+    },
+    {
+      "literal": "〔MHz〕",
+      "meaning": "単位",
+      "reading": "メガヘルツ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q01"
+    }
+  ]
+}
