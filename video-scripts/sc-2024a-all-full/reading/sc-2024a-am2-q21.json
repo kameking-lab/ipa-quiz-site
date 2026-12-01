@@ -1,0 +1,232 @@
+{
+  "question_id": "sc-2024a-am2-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係モデルにおける外部キーに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "外部キーの値は、その関係の中で一意でなければならない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "外部キーは、それが参照する候補キーと比較可能でなくてもよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "参照先の関係に、参照元の外部キーの値と一致する候補キーが存在しなくてもよい。"
+      },
+      {
+        "label_official": "エ",
+        "text": "一つの関係に外部キーが複数存在してもよい。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "関係モデルにおける外部キーに関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。関係モデルにおける外部キー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係モデルにおける外部キーに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。外部キーの値は、その関係の中で一意でなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。外部キーは、それが参照する候補キーと比較可能でなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。参照先の関係に、参照元の外部キーの値と一致する候補キーが存在しなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。一つの関係に外部キーが複数存在してもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係モデルにおける外部キーに関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、一つの関係に外部キーが複数存在してもよいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、一つの関係に外部キーが複数存在してもよいという内容でした。一つの関係が、異なる関係やそれぞれの候補キーを参照する外部キーを複数持つことは許されます。例えば、多対多の関連を表す連関エンティティ、受講、学生番号、科目番号、は、学生と科目の二つの関係を参照する外部キーを持ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、外部キーの値は、その関係の中で一意でなければならないという内容でした。関係内で値が一意でなければならないのは候補キー、主キー、です。外部キーは、例えば受注明細の顧客番号のように、多対1の関連では同じ値が何度も現れます。外部キーに求められるのは、参照先の候補キーの値と一致すること、参照整合性、であり、一意性は要求されません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、外部キーは、それが参照する候補キーと比較可能でなくてもよいという内容でした。外部キーは参照先の候補キーと値を照合して参照整合性を保つため、同じ定義域を持ち、比較可能でなければなりません。型や意味の異なる属性同士では、値が一致するかどうかを判定できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、参照先の関係に、参照元の外部キーの値と一致する候補キーが存在しなくてもよいという内容でした。参照整合性制約により、外部キーの値、NULLを除く、は、参照先の関係にある候補キーのどれかの値と必ず一致しなければなりません。一致する値がない外部キーは、存在しない行を指す孤立データになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "関係モデルにおいて、外部キーは他の関係の候補キーを参照するものであり、一つの関係内に複数の外部キーが存在することは、テーブル間の複雑な関連性を表現する上で一般的です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "外部キーの値は、その関係の中で一意でなければならない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "外部キーは、それが参照する候補キーと比較可能でなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "参照先の関係に、参照元の外部キーの値と一致する候補キーが存在しなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "一つの関係に外部キーが複数存在してもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.10",
+        "q21.09",
+        "q21.13"
+      ],
+      "kind": "compare",
+      "title": "関係モデルにおける外部キー",
+      "rows": [
+        [
+          "ア",
+          "関係内で値が一意でなければならないのは候補キー（主キー）です"
+        ],
+        [
+          "エ",
+          "1つの関係が、異なる関係やそれぞれの候補キーを参照する外部キーを複数持つことは許されます"
+        ]
+      ],
+      "active": {
+        "q21.10": 0,
+        "q21.09": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "question_id": "sc-2024a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "DTLS の特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IP パケットの暗号化を可能としている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "PPP で接続する際のチャレンジレスポンス認証機能をイーサネット上の通信に提供している。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "TCPのペイロードデータの暗号強度をTLSよりも強化している。"
+      },
+      {
+        "label_official": "エ",
+        "text": "UDPのペイロードデータの暗号化を可能としている。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "DTLS の特徴はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。DTLS の特徴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "DTLS の特徴はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。IP パケットの暗号化を可能としている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。PPP で接続する際のチャレンジレスポンス認証機能をイーサネット上の通信に提供している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。TCPのペイロードデータの暗号強度をTLSよりも強化している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。UDPのペイロードデータの暗号化を可能としている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "DTLS の特徴はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、UDPのペイロードデータの暗号化を可能としているです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、UDPのペイロードデータの暗号化を可能としているという内容でした。認証。相手が本当に本人かを確かめることです。DTLS、RFC 6347、RFC 9147、は、TLSをデータグラム通信向けに設計し直したプロトコルです。UDPのペイロードデータを暗号化し、改ざんの検知や通信相手の認証も提供します。VoIPやWebRTC、VPNなどUDPを使う通信で利用されています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、IP パケットの暗号化を可能としているという内容でした。IPパケットを暗号化してネットワーク層で保護するのは、IPsec、ESPなど、の特徴です。DTLSはトランスポート層のUDP上で動作し、アプリケーションのデータグラムを保護するプロトコルなので、IPパケット自体を暗号化するものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、PPP で接続する際のチャレンジレスポンス認証機能をイーサネット上の通信に提供しているという内容でした。PPPで使うCHAPなどのチャレンジレスポンス認証をイーサネット上で使えるようにするのは、PPPフレームをイーサネットで運ぶPPPoEです。また、PPP用に定義された認証フレームワークEAPをLAN上で運ぶ仕組みには、IEEE 802.1 X、EAPOL、があります。DTLSはイーサネットに認証機能を提供するものではなく、UDPのデータグラムに暗号化・完全性保護・相手認証を提供するプロトコルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、TCPのペイロードデータの暗号強度をTLSよりも強化しているという内容でした。DTLSはTLSをUDPなどのデータグラム通信向けに適合させたもので、TCPのペイロードは対象外です。TLSより暗号強度を高めたものでもなく、暗号スイートはTLSとほぼ共通です。パケットの損失や順序の入れ替えに対応するため、シーケンス番号や再送の仕組みが追加されています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q15.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "DTLS、Datagram Transport Layer Security、は、UDPベースのアプリケーションにTLSと同様のセキュリティ機能、暗号化、認証、完全性保護、を提供するプロトコルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IP パケットの暗号化を可能としている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "PPP で接続する際のチャレンジレスポンス認証機能をイーサネット上の通信に提供している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "TCPのペイロードデータの暗号強度をTLSよりも強化している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "UDPのペイロードデータの暗号化を可能としている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.09",
+        "q15.13"
+      ],
+      "kind": "table",
+      "title": "DTLS の特徴",
+      "rows": [
+        [
+          "要点 エ",
+          "DTLS（RFC 6347、RFC 9147）は、TLSをデータグラム通信向けに設計し直したプロトコルです"
+        ]
+      ]
+    }
+  ]
+}

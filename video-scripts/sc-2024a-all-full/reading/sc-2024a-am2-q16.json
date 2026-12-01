@@ -1,0 +1,208 @@
+{
+  "question_id": "sc-2024a-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "利用者Aが所有するリソース Bが, Web サービス C上にある。OAuth 2.0において, 利用者Aの認可の下, Web サービスDからリソースBへの限定されたアクセスを可能 にするときのプロトコルの動作はどれか。ここでWebサービスCは、認可サーバを兼 ねているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Web サービスCが、アクセストークンを発行する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サービスCが、利用者Aのデジタル証明書を Web サービスDに送信する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Web サービスDが、アクセストークンを発行する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "Web サービスDが、利用者Aのデジタル証明書を Web サービスCに送信する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "利用者Aが所有するリソース Bについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。利用者Aが所有するリソース B。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "利用者Aが所有するリソース Bが、Web サービス C上にある。OAuth 2.0において、利用者Aの認可の下、Web サービスDからリソースBへの限定されたアクセスを可能 にするときのプロトコルの動作はどれか。ここでWebサービスCは、認可サーバを兼 ねているものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。Web サービスCが、アクセストークンを発行する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。Web サービスCが、利用者Aのデジタル証明書を Web サービスDに送信する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。Web サービスDが、アクセストークンを発行する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。Web サービスDが、利用者Aのデジタル証明書を Web サービスCに送信する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "利用者Aが所有するリソース Bについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、Web サービスCが、アクセストークンを発行するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、Web サービスCが、アクセストークンを発行するという内容でした。OAuth 2.0、RFC 6749、では、リソースオーナーである利用者Aが同意すると、認可サーバがクライアントにアクセストークンを発行します。この問題では認可サーバを兼ねるWebサービスCが、クライアントであるWebサービスDにトークンを発行します。Dはそのトークンを提示してリソースBにアクセスし、許可されたスコープの範囲に限って操作できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、Web サービスCが、利用者Aのデジタル証明書を Web サービスDに送信するという内容でした。OAuth 2.0で権限を委譲するときにクライアントへ渡すのは、スコープと有効期限で権限を絞ったアクセストークンです。利用者Aのデジタル証明書ではありません。証明書は本人の公開鍵を証明するもので、特定リソースへの限定アクセスという権限は表現できません。また、WebサービスCがそれを第三者のDへ送る手順もOAuthにはありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、Web サービスDが、アクセストークンを発行するという内容でした。WebサービスDは、リソースBへのアクセスを求めるクライアントの立場です。アクセストークンを発行するのは認可サーバで、この問題では兼任しているWebサービスCです。クライアントが自分でトークンを発行できるなら、利用者Aの認可も認可サーバの検証も経ずにアクセス権を作り出せてしまいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、Web サービスDが、利用者Aのデジタル証明書を Web サービスCに送信するという内容でした。OAuth 2.0では、クライアントのWebサービスDが利用者Aのデジタル証明書を持つことも、それをWebサービスCへ送ることもありません。Dは認可コードなどと自分のクライアント認証情報を認可サーバCへ送ってアクセストークンを受け取り、そのトークンでリソースにアクセスします。利用者Aの資格情報をクライアントに渡さずに済むことが、OAuthの目的の一つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "OAuth 2.0において、リソースオーナー、利用者A、がクライアント、WebサービスD、に対して、リソースサーバ、WebサービスC、上のリソース、B、へのアクセスを認可します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "Web サービスCが、アクセストークンを発行する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サービスCが、利用者Aのデジタル証明書を Web サービスDに送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サービスDが、アクセストークンを発行する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サービスDが、利用者Aのデジタル証明書を Web サービスCに送信する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    }
+  ]
+}

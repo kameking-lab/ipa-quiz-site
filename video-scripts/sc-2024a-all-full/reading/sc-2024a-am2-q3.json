@@ -1,0 +1,250 @@
+{
+  "question_id": "sc-2024a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "様々なサイバー攻撃手法を分類したナレッジベースはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CVSS"
+      },
+      {
+        "label_official": "イ",
+        "text": "MITRE ATT&CK"
+      },
+      {
+        "label_official": "ウ",
+        "text": "STIX/TAXII"
+      },
+      {
+        "label_official": "エ",
+        "text": "サイバーキルチェーン"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "様々なサイバー攻撃手法を分類したナレッジベースはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。様々なサイバー攻撃手法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "様々なサイバー攻撃手法を分類したナレッジベースはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。CVSS。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。MITRE ATT アンド CK。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。STIX スラッシュ TAXII。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。サイバーキルチェーン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "様々なサイバー攻撃手法を分類したナレッジベースはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ、MITRE ATT アンド CKです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、MITRE ATT アンド CKという内容でした。MITRE ATT アンド CKは、米国MITREが公開しているナレッジベースです。実際の攻撃で観測された攻撃者の戦術、Tactics、と技術、Techniques、を体系的に分類し、具体的な手順、Procedures、の実例も収録しています。脅威の分析、検知策の評価、レッドチーム演習などに利用されています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、CVSSという内容でした。脆弱性。攻撃や事故につながり得る弱点です。CVSS、共通脆弱性評価システム、は、攻撃元区分や影響度などの評価基準に基づいて、脆弱性の深刻度を0.0 から 10.0の数値で評価する手法です。攻撃手法を分類したナレッジベースではありません。それに当たるのは、攻撃者の戦術と技術を体系化したMITRE ATT アンド CKです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、STIX スラッシュ TAXIIという内容でした。STIXは、サイバー脅威情報を構造化して記述するための言語、形式、で、TAXIIはその情報をやり取りするための通信プロトコルです。脅威情報を共有する仕組みであり、攻撃手法を分類したナレッジベースではありません。それに当たるのはMITRE ATT アンド CKです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、サイバーキルチェーンという内容でした。サイバーキルチェーンは、ロッキード・マーチン社が提唱したモデルで、標的型攻撃の進行を偵察・武器化・配送・攻撃・インストール・C アンド C・目的の実行の7段階で表します。攻撃の過程を段階に分けたモデルです。個々の攻撃手法を網羅的に分類したナレッジベースは、MITRE ATT アンド CKです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "MITRE ATT アンド CKは、サイバー攻撃者が用いる既知の戦術、Tactics、と技術、Techniques、を体系的に分類したナレッジベースです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CVSS",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "MITRE ATT&CK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "STIX/TAXII",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "サイバーキルチェーン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "&",
+      "meaning": "式の演算・関係",
+      "reading": "アンド"
+    },
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式の演算・関係",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.09",
+        "q3.13"
+      ],
+      "kind": "table",
+      "title": "様々なサイバー攻撃手法",
+      "rows": [
+        [
+          "要点 イ",
+          "MITRE ATT&CKは、米国MITREが公開しているナレッジベースです"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "question_id": "sc-2024a-am2-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "クリックジャッキング攻撃に有効な対策はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "cookieに, HttpOnly 属性を設定する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "cookieに、 Secure 属性を設定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "HTTP レスポンスヘッダーに、 Strict-Transport-Security を設定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "HTTP レスポンスヘッダーに, X-Frame-Options を設定する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "クリックジャッキング攻撃に有効な対策はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。クリックジャッキング攻撃に有効な対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クリックジャッキング攻撃に有効な対策はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。cookieに、HttpOnly 属性を設定する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。cookieに、Secure 属性を設定する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。HTTP レスポンスヘッダーに、Strict ハイフン Transport ハイフン Security を設定する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。HTTP レスポンスヘッダーに、X ハイフン Frame ハイフン Options を設定する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クリックジャッキング攻撃に有効な対策はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、HTTP レスポンスヘッダーに、X ハイフン Frame ハイフン Options を設定するです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、HTTP レスポンスヘッダーに、X ハイフン Frame ハイフン Options を設定するという内容でした。X ハイフン Frame ハイフン OptionsにDENYやSAMEORIGINを指定すると、ブラウザは他サイトのiframeなどのフレーム内でそのページを表示しなくなります。攻撃者のページが正規ページを透明なフレームで重ねて表示できなくなるため、クリックジャッキングの対策として有効です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、cookieに、HttpOnly 属性を設定するという内容でした。HttpOnly属性は、JavaScriptのdocumentドットcookieなどからcookieを読み取れないようにする設定で、XSSによるセッションcookieの窃取を防ぎます。正規ページを透明なフレームで重ねてクリックさせるクリックジャッキングは防げません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、cookieに、Secure 属性を設定するという内容でした。Secure属性は、HTTPS通信のときだけcookieを送信させる設定で、平文HTTPでの盗聴によるcookieの漏えいを防ぎます。ページがフレーム内に埋め込まれること自体は制御しないため、クリックジャッキングの対策にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、HTTP レスポンスヘッダーに、Strict ハイフン Transport ハイフン Security を設定するという内容でした。Strict ハイフン Transport ハイフン Security、HSTS、は、以後そのドメインへはHTTPSでのみ接続するようブラウザに指示するヘッダーで、HTTPへのダウングレードや中間者攻撃を防ぎます。フレームへの埋め込みは制限しないため、クリックジャッキングは防げません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q14.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クリックジャッキング攻撃は、悪意のあるサイトが正規のサイトを透過的なフレームなどで重ねて表示し、ユーザーを騙してクリックさせる攻撃です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "cookieに, HttpOnly 属性を設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "cookieに、 Secure 属性を設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "HTTP レスポンスヘッダーに、 Strict-Transport-Security を設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "HTTP レスポンスヘッダーに, X-Frame-Options を設定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": ".",
+      "meaning": "英字名や番号内のピリオド",
+      "reading": "ドット"
+    }
+  ]
+}
