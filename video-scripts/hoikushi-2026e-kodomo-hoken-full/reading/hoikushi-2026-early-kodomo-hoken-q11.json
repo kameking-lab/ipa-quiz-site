@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解の1つ目は1番。発熱や咳、下痢、嘔吐がある場合には医療機関へ速やかに受診するという記述です。",
+      "say": "正解の1つ目は1番。症状があれば速やかに医療機関を受診します。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解の2つ目は4番。保育中及び保育前後には手洗いを徹底するという記述です。",
+      "say": "正解の2つ目は4番。保育中に加え、保育の前後も手を洗います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解の3つ目は5番。職員の予防接種歴及び罹患歴を把握し、感受性がある者かどうかを確認するという記述です。",
+      "say": "正解の3つ目は5番。予防接種歴と、病気にかかった履歴を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "職員自身が発熱や咳、下痢、嘔吐などの症状がある場合には、速やかに医療機関を受診することがガイドラインに示されている。感染症の早期発見、早期対応のために、職員の健康管理として適切な対応である。",
+      "say": "1番は、発熱や咳、下痢や嘔吐のときに受診するという記述です。早く受診することで、症状の原因を確かめ、園での感染拡大を防ぐ対応につなげます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "保育中はもちろん、保育前後においても手洗いを徹底することは、感染症予防の基本的な衛生管理として重要であり、ガイドラインにも示されている内容である。",
+      "say": "4番は、保育の最中と前後に手洗いを徹底する記述です。手を介して病原体が口などに運ばれる経路を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "職員の予防接種歴及び罹患歴を把握し、各感染症に対する感受性、免疫を持っていない状態、があるかどうかを確認しておくことは、職員自身の感染防止と施設内の感染拡大防止のために重要であり、ガイドラインに記載されている。",
+      "say": "5番は、予防接種や過去の感染を確認し、感染しやすい職員を把握する記述です。感受性があるとは、ここでは免疫が十分になく、その病気にかかる可能性があることです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -189,7 +189,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、咳等の呼吸器症状が見られる場合には、飛沫による感染拡大を防ぐためにマスクを着用すべきである。マスクの着用は控える、というのはガイドラインの趣旨と逆であり、咳エチケットの観点からも不適切な記述である。",
+      "say": "2番は、咳があるときにマスクを控えるとしています。指針では、せきやくしゃみで飛ぶしぶきを減らすために、マスクを着けます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -200,7 +200,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ガイドラインでは、下痢や嘔吐の症状がある又は化膿創がある職員については、食物を直接取り扱う業務に従事しないこととされている。選択肢の、なるべく避ける、はガイドラインの記載に比べ著しく弱い表現であり、状況次第で取り扱いを容認するかのような誤解を招くため不適切である。",
+      "say": "3番は、下痢や嘔吐、化膿した傷がある職員は食物をなるべく扱わないとしています。ガイドラインでは、食物を直接扱う業務に従事させない扱いです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職員には、症状がある場合の受診、保育前後の手洗い、予防接種歴と罹患歴の把握が求められます。",
+      "say": "職員の衛生管理では、日頃の手洗いと、症状があるときの対応を両方行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "発熱や咳、下痢、嘔吐がある場合には医療機関へ速やかに受診する。",
+      "judgement_span": "速やかに受診する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -230,23 +230,23 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "咳等の呼吸器症状が見られる場合でもマスクの着用は控える。",
-      "error_span": "咳等の呼吸器症状が見られる場合でもマスクの着用は控える。",
+      "judgement_span": "マスクの着用は控える",
+      "error_span": "マスクの着用は控える",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "下痢や嘔吐の症状がある、又は化膿創がある職員については、食物を直接取り扱うことをなるべく避ける。",
-      "error_span": "下痢や嘔吐の症状がある、又は化膿創がある職員については、食物を直接取り扱うことをなるべく避ける。",
+      "judgement_span": "なるべく避ける",
+      "error_span": "なるべく避ける",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "保育中及び保育前後には手洗いを徹底する。",
+      "judgement_span": "手洗いを徹底する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -254,7 +254,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "職員の予防接種歴及び罹患歴を把握し、感受性がある者かどうかを確認する。",
+      "judgement_span": "予防接種歴及び罹患歴",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -264,6 +264,33 @@
     {
       "claim": "職員自身が発熱や咳、下痢、嘔吐などの症状がある場合には、速やかに医療機関を受診することがガイドラインに示されている。感染症の早期発見・早期対応のために、職員の健康管理として適切な対応である。",
       "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/e4b817c9-5282-4ccc-b0d5-ce15d7b5018c/c60bb9fc/20230720_policies_hoiku_25.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "職員の衛生管理",
+      "rows": [
+        [
+          "発熱や嘔吐など",
+          "速やかに受診"
+        ],
+        [
+          "手洗い",
+          "保育中と保育前後に徹底"
+        ],
+        [
+          "感染しやすさ",
+          "予防接種歴と罹患歴を把握"
+        ]
+      ],
+      "progressive": true,
+      "caption": "症状と日頃の管理を組み合わせる"
     }
   ]
 }

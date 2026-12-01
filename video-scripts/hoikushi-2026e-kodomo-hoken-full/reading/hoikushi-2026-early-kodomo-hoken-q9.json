@@ -219,7 +219,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーの発作時に口にハンカチ等を入れる対応と、ディーの母親に常時待機を求める対応の組み合わせです。",
+      "say": "正解は3番。口にハンカチを入れるビーと、母親に園での常時待機を求めるディーが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビー、発作時に口にハンカチ等を入れる、は不適切です。けいれん発作時に口の中に物を入れることは、窒息や歯の損傷などかえって危険を招く誤った対応であり、現在は行うべきではないとされています。ディー、母親に保育所内で常時待機を求める、も不適切です。投薬によりけいれんがほとんど収まっている状態で常時待機を求めることは過剰な対応であり、保護者に不要な負担を強いるものです。",
+      "say": "ビーは、発作が起きたら口にハンカチを入れるという案です。口に物があると、息の通り道をふさいだり、歯や口を傷つけたりします。ディーは、母親にいつも園で待機してもらうという案です。園で対応できるよう、入所前に家庭や主治医と必要な備えを確認します。エーの、主治医に園での注意点を聞く対応は、その備えに役立ちます。シーの、発作の様子や続く時間を聞く対応は、普段と異なる発作を判断する手がかりです。イーの、すぐ連絡がつく連絡先を聞く対応は、発作後に家庭と連携するために必要です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -241,7 +241,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発作中は口に物を入れず、平時に家庭と対応を共有します。",
+      "say": "発作時の対応を事前に共有し、発作中は周囲の安全を確保して口に物を入れません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,8 +252,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ　Ｂ",
-      "error_span": "Ａ　Ｂ",
+      "judgement_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -261,7 +261,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ　Ｃ",
-      "error_span": "Ａ　Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -269,7 +269,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "Ｂ　Ｄ",
-      "error_span": "Ｂ　Ｄ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -277,15 +277,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ　Ｅ",
-      "error_span": "Ｃ　Ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ｄ　Ｅ",
-      "error_span": "Ｄ　Ｅ",
+      "judgement_span": "Ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -340,6 +340,29 @@
       "literal": "E",
       "meaning": "英字の表記",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "てんかんのある子の受け入れ",
+      "rows": [
+        [
+          "主治医の確認",
+          "園で注意すること"
+        ],
+        [
+          "家庭への確認",
+          "発作の様子、長さ、連絡先"
+        ],
+        [
+          "発作時",
+          "安全を確保し口に物を入れない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "家庭と主治医の情報を園で共有"
     }
   ]
 }

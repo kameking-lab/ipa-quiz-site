@@ -156,7 +156,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーはまる、ビーはばつ、シーはばつです。",
+      "say": "正解は3番。監視範囲の水面と底を確認するエーだけが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -167,7 +167,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー、まる、監視員が水面だけでなくプールの底も確認し、監視エリア全域をくまなく監視することは、溺水事故を防ぐための基本的かつ重要な対応です。ビー、ばつ、子どもの熱中症、日焼け防止のためプールサイドに日よけや屋根を設けることは重要であり、不要とする記述は不適切です。",
+      "say": "エーは、水面だけでなく底まで見て、監視する場所を端まで確認するという記述です。溺れた子は声を出したり手を振ったりできないことがあります。いないと思い込まず、全体を見ます。ビーは、日光浴は健康によいので日よけは要らないとしています。屋外では日陰を確保し、暑さや強い日差しへの対策をします。シーは、小さい簡易プールなら塩素消毒が要らないとしています。小さなプールでも、水を介して感染が広がるので、衛生管理が必要です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シー、ばつ、簡易ミニプールであっても塩素消毒は感染症予防のために必要であり、不要とする記述は不適切です。",
+      "say": "プール活動では、溺水の監視、暑さへの対策、水の衛生管理をそれぞれ行います。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "○　○　×",
-      "error_span": "○　○　×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "○　×　○",
-      "error_span": "○　×　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "×　○　○",
-      "error_span": "×　○　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "×　×　○",
-      "error_span": "×　×　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -270,6 +270,29 @@
       "literal": "C",
       "meaning": "英字の表記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "屋外プールの3つの安全対策",
+      "rows": [
+        [
+          "溺水",
+          "水面と底を含め全域を監視"
+        ],
+        [
+          "暑さと日差し",
+          "プールサイドに日陰を確保"
+        ],
+        [
+          "水の衛生",
+          "簡易プールも適切に管理"
+        ]
+      ],
+      "progressive": true,
+      "caption": "小さなプールにも安全管理が必要"
     }
   ]
 }

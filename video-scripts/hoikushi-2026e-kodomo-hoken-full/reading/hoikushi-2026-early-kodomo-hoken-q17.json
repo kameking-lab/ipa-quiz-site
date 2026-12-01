@@ -276,7 +276,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは食中毒、ビーは10、シーは半数、ディーは麻しんと風しんの組み合わせです。",
+      "say": "正解は4番。食中毒、10人、半数、麻しんと風しんの組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -286,7 +286,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、は、イ食中毒、感染症又は食中毒が疑われる場合に報告が求められる。ビー、は、ウ10、患者又は疑われる者が10名以上発生した場合。シー、は、カ半数、全利用者の半数以上発生した場合。ディー、は、ク麻しん、風しん、麻しん、風しんは感染力が極めて強く重篤化のおそれがあるため、1名でも発生した場合に報告が必要とされている。",
+      "say": "エーは、感染症と同じく、同時に広がるおそれがある食中毒です。ビーは、同じ病気の患者や疑い例が10人以上の場合です。シーは、全利用者の半数以上の場合です。10人に満たなくても、小規模な園では半数に達することがあります。ディーは、1人でも報告する例として挙げられる麻しんと風しんです。重い患者が複数出た場合や、普段より発生が多く施設長が必要と認める場合も報告の対象になります。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -298,7 +298,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "報告は人数と割合に加え、疾病の種類や通常の発生動向も踏まえます。",
+      "say": "報告の条件は、患者の人数と全体に占める割合、病気の種類を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -309,24 +309,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア　ウ　オ　ク",
-      "error_span": "ア　ウ　オ　ク",
+      "judgement_span": "ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア　エ　カ　キ",
-      "error_span": "ア　エ　カ　キ",
+      "judgement_span": "ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ　ウ　オ　キ",
-      "error_span": "イ　ウ　オ　キ",
+      "judgement_span": "オ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -341,8 +341,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ　エ　カ　ク",
-      "error_span": "イ　エ　カ　ク",
+      "judgement_span": "エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -438,6 +438,29 @@
     {
       "claim": "（Ａ）は「イ 食中毒」：感染症又は食中毒が疑われる場合に報告が求められる。（Ｂ）は「ウ 10」：患者又は疑われる者が10名以上発生した場合。（Ｃ）は「カ 半数」：全利用者の半数以上発生した場合。（Ｄ）は「ク 麻しん、風しん」：麻しん・風しんは感染力が極めて強く重篤化のおそれがあるため、1名でも発生した場合に報告が必要とされている。",
       "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/e4b817c9-5282-4ccc-b0d5-ce15d7b5018c/c60bb9fc/20230720_policies_hoiku_25.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "感染症や食中毒を報告する目安",
+      "rows": [
+        [
+          "報告する対象",
+          "感染症または食中毒"
+        ],
+        [
+          "同一の患者・疑い例",
+          "10人以上または全利用者の半数以上"
+        ],
+        [
+          "麻しん・風しん",
+          "1人でも報告"
+        ]
+      ],
+      "progressive": true,
+      "caption": "人数または割合で基準に達する場合がある"
     }
   ]
 }

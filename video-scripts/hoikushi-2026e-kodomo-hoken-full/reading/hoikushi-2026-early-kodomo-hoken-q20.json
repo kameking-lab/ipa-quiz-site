@@ -167,7 +167,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはばつ、ビーはまる、シーはまる、ディーはまるです。",
+      "say": "正解は4番。年間の計画を作るビー、健康への関心を育てるシー、生活習慣を支えるディーが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーはばつ、保健計画の作成根拠は、児童福祉法、ではなく、保育所保育指針、である。ビーはまる、個々の子どもの生活リズムや食習慣を把握し全体的な計画に基づいて保健計画を作成することは適切である。シーはまる、子どもが健康に関心をもち適切な行動がとれるよう支援することは保育所保育指針に示されている。",
+      "say": "ビーは、子どもの生活や食事の習慣を知り、園の全体的な計画から年間の保健計画を作るという記述です。子どもの実際の生活を知ると、季節ごとの健康の課題を考えやすくなります。シーは、子どもが健康に関心を持ち、自分でできる行動を取れるようにするという記述です。遊んだ後に手を洗うなど、生活の中で学べます。ディーは、発達に合わせて体や命について伝え、清潔や食事の習慣を支えるという記述です。年齢に合う説明を生活に取り入れます。エーは、保健計画を作ることが児童福祉法に明記されているとしています。その作成を具体的に示しているのは保育所保育指針です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーはまる、発達過程に応じて身体の働きや生命の大切さを伝え、清潔の習慣や健康な食生活が身につくよう援助することも保育所保育指針の内容として適切である。",
+      "say": "保健計画は、子どもの生活の実態を踏まえ、健康に関心を持てる日々の援助につなげます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -204,7 +204,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "○　○　○　○",
-      "error_span": "○　○　○　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -212,7 +212,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "○　×　○　×",
-      "error_span": "○　×　○　×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "○　×　×　○",
-      "error_span": "○　×　×　○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "×　○　×　×",
-      "error_span": "×　○　×　×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -297,6 +297,29 @@
     {
       "claim": "Ａは×：保健計画の作成根拠は「児童福祉法」ではなく「保育所保育指針」である。Ｂは○：個々の子どもの生活リズムや食習慣を把握し全体的な計画に基づいて保健計画を作成することは適切である。Ｃは○：子どもが健康に関心をもち適切な行動がとれるよう支援することは保育所保育指針に示されている。Ｄは○：発達過程に応じて身体の働きや生命の大切さを伝え、清潔の習慣や健康な食生活が身につくよう援助することも保育所保育指針の内容として適切である。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00010450&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "保育所の保健計画を作る",
+      "rows": [
+        [
+          "子どもを知る",
+          "生活リズムや食習慣を把握"
+        ],
+        [
+          "年間の計画を作る",
+          "園全体の計画をもとに、季節や発達を考慮"
+        ],
+        [
+          "日々に生かす",
+          "清潔、食生活、体への関心を支える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "作成の根拠は保育所保育指針"
     }
   ]
 }

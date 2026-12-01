@@ -176,7 +176,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー。イーです。",
+      "say": "正解は2番。5種混合ワクチンを述べたエーと、結核を防ぐビー、シー、ジーを述べたイーです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは正しく、5種混合ワクチンが令和6年4月から定期接種として開始された記述は正確です。",
+      "say": "エーは、5種混合ワクチンが2024年4月に定期接種になったという記述です。これまでの4種混合の対象に、ヒブ感染症を加えたワクチンです。イーは、ビー、シー、ジーを1歳未満に定期接種するという記述です。防ぐ対象は結核です。ビーは、保護者に接種を受けさせる義務があるとしています。法律が定めるのは、対象の定期接種を受けるよう努めることです。シーは、次の接種が遅れたら最初からやり直すとしています。接種の経過を確認し、残りの進め方を医師などと相談します。ディーは、麻しんと風しんの混合ワクチンを不活化としています。これは病原体の働きを弱めた生ワクチンです。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーも正しく、ビー、シー、ジーは結核予防のためのワクチンであり、定期接種の対象期間は生後1歳未満とされています。",
+      "say": "定期接種の問題では、防ぐ病気、対象年齢、ワクチンの種類を区別します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -209,8 +209,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ　Ｄ",
-      "error_span": "Ａ　Ｄ",
+      "judgement_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -225,24 +225,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ｂ　Ｃ",
-      "error_span": "Ｂ　Ｃ",
+      "judgement_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ｂ　Ｅ",
-      "error_span": "Ｂ　Ｅ",
+      "judgement_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ｃ　Ｄ",
-      "error_span": "Ｃ　Ｄ",
+      "judgement_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -317,6 +317,29 @@
     {
       "claim": "Ａは正しく、5種混合ワクチンが令和6年4月から定期接種として開始された記述は正確です。Ｅも正しく、BCGは結核予防のためのワクチンであり、定期接種の対象期間は生後1歳未満とされています。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=79015000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "定期接種で問われたワクチン",
+      "rows": [
+        [
+          "5種混合",
+          "4種混合にヒブ感染症を追加"
+        ],
+        [
+          "BCG",
+          "結核を予防、対象は1歳未満"
+        ],
+        [
+          "麻しん・風しん",
+          "弱めた病原体を用いる生ワクチン"
+        ]
+      ],
+      "progressive": true,
+      "caption": "予防する病気と種類を確認"
     }
   ]
 }
