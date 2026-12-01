@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イ、ウです。",
+      "say": "正解は4番。底が2の10の対数は、イとウの両方で表せます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「イ、ウ」でした。積の対数の法則により底が2の、10の対数イコール底が2の、2の対数プラス底が2の、5の対数イコール1プラス底が2の、5の対数になる。底を10に変換しても底が2の、10の対数イコール底が10の10の対数を、底が10の2の対数で割った値イコール1スラッシュ底が10の、2の対数です。",
+      "say": "4番は「イ、ウ」でした。4番はイとウです。条件は、底を2とした10の対数と等しい式を探すことです。対数は、底を何乗すればその値になるかを示します。10は2かける5なので、底が2の2の対数と、底が2の5の対数の和になります。前者は1なのでイです。次に、2の何乗が10になるかをエックスとします。両辺の底を10とする対数を取ると、底が10の2の対数のエックス倍が1です。エックスは1をその対数で割った値なのでウです。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アでは底が2の、2の対数イコール1なので積は底が2の、5の対数です。求める底が2の、10の対数より1だけ小さい。",
+      "say": "1番は、底が2の2の対数と、底が2の5の対数を掛けるアです。前者が1なので後者だけが残り、求める値より1小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「ア、イ」でした。2番について。イは積の対数の法則から妥当です。アは対数同士を掛けており、エル、オー、ジー添字2かっこ2かける5、かっこ閉じにはならない。",
+      "say": "2番は「ア、イ」でした。2番はアとイです。イの足し算は正しいですが、アのような対数同士の掛け算は、2と5の積の対数になりません。",
       "transform_codes": [
         "formula",
         "label",
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イは妥当であるが、底の変換を使うとウも底が2の、10の対数と等しい。",
+      "say": "3番はイだけです。積を和にするイに加え、底を10に変えて割り算で表すウも等しくなります。",
       "transform_codes": [
         "formula",
         "label",
@@ -184,7 +184,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ウは底の変換から妥当です。イも2と5の積の対数を和に直した値なので含める必要があります。",
+      "say": "5番はウだけです。ウは底の変換で求められます。イの1と底が2の5の対数を足す式も、同じ値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積の対数の法則により底が2の、10の対数イコール底が2の、2の対数プラス底が2の、5の対数イコール1プラス底が2の、5の対数になる。",
+      "say": "掛け算の対数は、それぞれの対数の足し算にできます。底を変えるときは、同じ新しい底で対数を計算し、その比を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐",
       "error_span": "㋐",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋐、㋑",
       "error_span": "㋐、㋑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -233,7 +233,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "㋑、㋒",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋒",
       "error_span": "㋒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -336,6 +336,38 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "底が2の10の対数を2通りで表す",
+      "rows": [
+        [
+          "10を積にする",
+          "10 = 2 × 5"
+        ],
+        [
+          "積を対数の和に",
+          "log₂10 = log₂2 + log₂5 = 1 + log₂5"
+        ],
+        [
+          "底を10に変える",
+          "log₂10 = log₁₀10 / log₁₀2"
+        ],
+        [
+          "分子を計算",
+          "log₁₀10 = 1 → 1 / log₁₀2"
+        ]
+      ],
+      "caption": "対数を足すと元の数の積に対応",
+      "pinned_numbers": [
+        "求める対数　log₂10",
+        "もとの底　2",
+        "変換後の底　10"
+      ],
+      "progressive": true
     }
   ]
 }

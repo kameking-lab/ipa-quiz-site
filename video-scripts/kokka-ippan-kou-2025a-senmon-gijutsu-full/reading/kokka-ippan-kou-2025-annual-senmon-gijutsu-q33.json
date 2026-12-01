@@ -145,7 +145,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2、1です。",
+      "say": "正解は2番。回路2はアンド、回路1はオアです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「2、1」でした。1はノアの後にもう一度反転するのでオアになる。2はエーとビーを個別に反転してからノアを取るので、ドとモルガンの法則によりアンドになる。",
+      "say": "2番は、アンドが回路2、オアが回路1です。回路1は、どちらかが1なら1となるオアを、ノアで一度反転し、次のノアでもう一度反転します。結果はオアです。回路2は、エーとビーをそれぞれノアで反転してから、最後のノアに入れます。最後のノアは、入ってくる2つがともに0のときだけ1です。もとのエーとビーが両方1のときだけ出力が1なので、アンドです。",
       "transform_codes": [
         "format",
         "label",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「1、3」でした。1番について。1の後段は同じ信号を二つの端子に入れるのでノットとして働く。ノアの出力を反転した1はオアであり、アンドではありません。",
+      "say": "1番は「1、3」でした。1番は回路1がアンド、回路3がオアです。回路1ではノアの反転をもう1回反転するので、オアです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2、3」でした。3番について。2のアンドは妥当です。3はエーイコールビーイコール0で出力が1になるので、オアではありません。",
+      "say": "3番は「2、3」でした。3番は回路2がアンド、回路3がオアです。回路3に両方0を入れると出力は1ですが、オアなら0です。",
       "transform_codes": [
         "format",
         "formula",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「3、1」でした。4番について。1はオアになる。3は同じ値の二入力に対して1を出すため、エーイコールビーイコール0で0となるアンドとは違う。",
+      "say": "4番は「3、1」でした。4番は回路3がアンド、回路1がオアです。回路1はオアで合っていますが、回路3は両方0でも1を出すのでアンドではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「3、2」でした。5番について。3は二入力が異なる場合に0となり、等しい場合に1となります。2は個々の反転信号のノアなので、オアではなくアンドになる。",
+      "say": "5番は「3、2」でした。5番は回路3がアンド、回路2がオアです。回路2は両方1のときだけ1を出すので、オアではなくアンドです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1はノアの後にもう一度反転するのでオアになる。",
+      "say": "ノアはオアの結果を反転する回路です。ノアの両端子に同じ信号を入れると、その信号を反転する働きになります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -235,14 +235,14 @@
       "verdict": "incorrect",
       "judgement_span": "①、③",
       "error_span": "①、③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "②、①",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "②、③",
       "error_span": "②、③",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "③、①",
       "error_span": "③、①",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "③、②",
       "error_span": "③、②",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -338,6 +338,28 @@
       "literal": "=",
       "meaning": "演算・関係の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "NORだけで構成した回路の働き",
+      "rows": [
+        [
+          "回路1",
+          "NORで反転した論理和をもう1回反転 → OR"
+        ],
+        [
+          "回路2",
+          "AとBを個別に反転してNOR → AND"
+        ],
+        [
+          "回路3",
+          "もとの入力が両方0でも出力1。ANDでもORでもない"
+        ]
+      ],
+      "caption": "同じ信号をNORの両端子に入れると反転する"
     }
   ],
   "imageUrls": [

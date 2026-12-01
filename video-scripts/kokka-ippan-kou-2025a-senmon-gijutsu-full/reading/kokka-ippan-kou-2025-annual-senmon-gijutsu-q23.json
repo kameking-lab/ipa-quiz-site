@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1点4マイクロファラドです。",
+      "say": "正解は2番。下の枝は0.4マイクロファラドで、上の枝を足すと1.4マイクロファラドです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "下の0点5マイクロファラドと2マイクロファラドは直列なので、合成容量は逆数の和の逆数で0点4マイクロファラドになる。上の1マイクロファラドと並列なので足して1点4マイクロファラドです。",
+      "say": "2番は1.4マイクロファラドです。条件は上の枝が1マイクロファラド、下の枝が0.5と2マイクロファラドの直列です。下では2つの逆数を足します。1を0.5で割ると2、1を2で割ると0.5なので、合計2.5です。合成容量は1を2.5で割って0.4マイクロファラドです。この枝と上の枝は並列なので、1を足すと1.4です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「0点7マイクロファラド」でした。1番について。上の1マイクロファラドの枝と下の枝は並列です。合成容量が上の枝の1マイクロファラドより小さくなることはありません。",
+      "say": "1番は0.7マイクロファラドです。上の1マイクロファラドに下の枝の容量が加わるため、全体は1を下回りません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2点1マイクロファラド」でした。3番について。直列の下の枝の容量は、枝の最小である0点5マイクロファラドより小さくなる。上の1マイクロファラドを加えても2点1マイクロファラドには届かない。",
+      "say": "3番は2.1マイクロファラドです。下の直列部分は小さい方の0.5よりさらに小さくなるので、上の1を足しても1.5未満です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「2点8マイクロファラド」でした。4番について。下の二つは互いに直列で、上の1マイクロファラドの枝とのみ並列になる。下の枝を合成する段階で容量を単純に合計してはいけない。",
+      "say": "4番は2.8マイクロファラドです。下の枝の0.5と2は直列なので、下の枝を求めるときにそのまま足しません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「3点5マイクロファラド」でした。5番について。3点5マイクロファラドは三つを全て並列として加えた容量です。下の枝の0点5マイクロファラドと2マイクロファラドは直列です。",
+      "say": "5番の3.5マイクロファラドは、3つの容量をすべて足した値です。下の2つは並列ではなく直列です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下の0点5マイクロファラドと2マイクロファラドは直列なので、合成容量は逆数の和の逆数で0点4マイクロファラドになる。",
+      "say": "コンデンサの容量は電気をためる能力です。直列では逆数を足して戻し、並列では容量をそのまま足します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -229,14 +229,14 @@
       "verdict": "incorrect",
       "judgement_span": "0.7 μF",
       "error_span": "0.7 μF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "1.4 μF",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.1 μF",
       "error_span": "2.1 μF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.8 μF",
       "error_span": "2.8 μF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.5 μF",
       "error_span": "3.5 μF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -279,29 +279,34 @@
       "reading": "マイクロファラド"
     }
   ],
-  "imageUrls": [
-    "https://www.kakomon-ai.jp/questions/kokka-ippan-kou/2025/senmon-gijutsu/q23.webp"
-  ],
   "visuals": [
     {
       "after_segment": "reason-1",
       "kind": "calc",
-      "title": "直列と並列で容量を計算",
+      "title": "コンデンサの直列部分から合成する",
       "rows": [
         [
-          "直列",
-          "1 ÷ (1/0.5 ＋ 1/2) ＝ 0.4 µF"
+          "下の枝の逆数",
+          "1/0.5 + 1/2 = 2.5"
         ],
         [
-          "並列",
-          "0.4 ＋ 1 ＝ 1.4 µF"
+          "下の枝の容量",
+          "1/2.5 = 0.4 µF"
+        ],
+        [
+          "上の枝と並列",
+          "1 + 0.4 = 1.4 µF"
         ]
       ],
-      "progressive": true,
+      "caption": "直列と並列で足す量が異なる",
       "pinned_numbers": [
-        "下の直列：0.5 µF・2 µF",
-        "上の枝：1 µF"
-      ]
+        "上の枝　1 µF",
+        "下の枝（直列）　0.5 µF・2 µF"
+      ],
+      "progressive": true
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kokka-ippan-kou/2025/senmon-gijutsu/q23.webp"
   ]
 }

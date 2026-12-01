@@ -128,7 +128,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2点0立方メートルです。",
+      "say": "正解は3番。温度の上昇と圧力の上昇を合わせると、体積は2.0立方メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2点0立方メートル」でした。一定量の理想気体ではティー分のピー、ブイが一定です。最終体積は1点5かける、2点5分の2点0、かける、300分の500、イコール2点0立方メートルとなります。",
+      "say": "3番は2.0立方メートルです。条件は元の体積が1.5立方メートル、温度が300から500ケルビン、圧力が2.0から2.5メガパスカルです。同じ量の理想気体では、圧力かける体積をケルビンで表した温度で割った値が一定です。体積の補正を順に考えます。温度の効果で、1.5に500割る300を掛けると2.5です。圧力が上がる効果は逆なので、さらに2.0割る2.5を掛けます。2.5かける0.8で、2.0立方メートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「1点0立方メートル」でした。1番について。温度の増加率は圧力の増加率より大きい。体積は元の1点5立方メートルより増えるので1点0立方メートルにはならない。",
+      "say": "1番は1.0立方メートルです。温度が上がる割合の方が大きいので、体積は初めの1.5より増えます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「1点5立方メートル」でした。2番について。体積一定なら圧力は絶対温度に比例し、300ケルビンから500ケルビンなら約3点33メガパスカルになる。実際の2点5メガパスカルでは体積が変わっている。",
+      "say": "2番は変化なしの1.5立方メートルです。変わらないなら圧力は温度と同じ倍率で増えます。実際の圧力の倍率はそれより小さいです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「2点5立方メートル」でした。4番について。2点5立方メートルは温度変化だけを考慮し、圧力を一定としたときの体積です。実際は圧力が上がったので、そこから2点2分の0点5倍する。",
+      "say": "4番の2.5立方メートルは、温度だけが上がり、圧力が同じなら得られる値です。実際は圧力も上がるので、さらに初めの圧力を後の圧力で割った0.8を掛けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「3点0立方メートル」でした。5番について。体積は温度の比に比例し、圧力の比に反比例する。圧力が増えたことも体積を増やす要因として扱うと過大になる。",
+      "say": "5番の3.0立方メートルは、温度だけの変化で得る2.5より大きいです。圧力も上がるため、2.5より小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定量の理想気体ではティー分のピー、ブイが一定です。",
+      "say": "気体の量が一定なら、体積は絶対温度に比例し、圧力に反比例します。両方が変わるときは、それぞれの倍率を掛け合わせます。",
       "transform_codes": [
         "formula",
         "label",
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0 m³",
       "error_span": "1.0 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -221,14 +221,14 @@
       "verdict": "incorrect",
       "judgement_span": "1.5 m³",
       "error_span": "1.5 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "2.0 m³",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.5 m³",
       "error_span": "2.5 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.0 m³",
       "error_span": "3.0 m³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -320,23 +320,32 @@
     {
       "after_segment": "reason-1",
       "kind": "calc",
-      "title": "圧力と温度の変化を体積に反映",
+      "title": "温度と圧力がともに変わる気体の体積",
       "rows": [
         [
-          "気体の量が一定",
-          "PV/Tは一定"
+          "一定の関係",
+          "PV/T = 一定"
         ],
         [
-          "加熱後の体積",
-          "1.5 × (2.0/2.5) × (500/300) ＝ 2.0 m³"
+          "温度の効果",
+          "1.5 × (500/300) = 2.5 m³"
+        ],
+        [
+          "圧力の効果",
+          "2.0/2.5 = 0.8"
+        ],
+        [
+          "最終体積",
+          "2.5 × 0.8 = 2.0 m³"
         ]
       ],
-      "progressive": true,
+      "caption": "圧力の倍率は逆にして掛ける",
       "pinned_numbers": [
-        "初めの体積1.5 m³",
-        "圧力2.0→2.5 MPa",
-        "温度300→500 K"
-      ]
+        "元の体積　1.5 m³",
+        "温度　300 K → 500 K",
+        "圧力　2.0 MPa → 2.5 MPa"
+      ],
+      "progressive": true
     }
   ]
 }

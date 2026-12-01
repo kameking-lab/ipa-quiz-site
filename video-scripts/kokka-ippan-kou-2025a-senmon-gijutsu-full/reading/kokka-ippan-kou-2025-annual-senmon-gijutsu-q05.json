@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1です。",
+      "say": "正解は4番。関数の値と傾きが等しいとき、エーは1です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エフプライムかっこエー、かっこ閉じイコール2エーなので、条件はエーの2乗プラス1イコール2エーとなります。移項してかっこエーマイナス1、かっこ閉じの2乗イコール0よりエーイコール1です。",
+      "say": "4番はエーが1です。条件は、エフがエックスの2乗足す1で、エーでの関数の値と導関数の値が等しいことです。エックスの2乗を微分すると2エックスで、定数の1の微分は0です。したがって、エーの2乗足す1が2エーに等しくなります。右辺の2エーを左に移すと、エー引く1の2乗が0です。2乗して0になる数は0なので、エーは1です。",
       "transform_codes": [
         "format",
         "formula",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「マイナス2」でした。1番について。エーイコールマイナス2ではエフかっこエー、かっこ閉じイコール5、エフプライムかっこエー、かっこ閉じイコールマイナス4となり、二つは一致しない。",
+      "say": "1番はエーがマイナス2です。関数の値は5、傾きはマイナス4になり、一致しません。",
       "transform_codes": [
         "format",
         "formula",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「マイナス1」でした。2番について。エーイコールマイナス1ではエフかっこエー、かっこ閉じイコール2に対し、エフプライムかっこエー、かっこ閉じイコールマイナス2です。",
+      "say": "2番のマイナス1では、関数の値は2です。傾きはマイナス2なので、符号が異なります。",
       "transform_codes": [
         "format",
         "formula",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーイコール0では関数値が1、導関数の値が0になる。等しい値にはならない。",
+      "say": "3番の0では、関数の値は1です。傾きの値は0で、等しくなりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーイコール2ではエフかっこエー、かっこ閉じイコール5、エフプライムかっこエー、かっこ閉じイコール4であり、一致しない。",
+      "say": "5番の2では、関数の値は5、傾きは4です。1だけ差があります。",
       "transform_codes": [
         "format",
         "formula",
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エフプライムかっこエー、かっこ閉じイコール2エーなので、条件はエーの2乗プラス1イコール2エーとなります。",
+      "say": "導関数は位置ごとの傾きを表す関数です。もとの関数の値と傾きを等しいと置いて、どの位置かを解きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -234,14 +234,14 @@
       "verdict": "incorrect",
       "judgement_span": "0",
       "error_span": "0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "1",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -324,6 +324,37 @@
       "literal": "−",
       "meaning": "演算・関係の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "関数の値と導関数の値を等しくする",
+      "rows": [
+        [
+          "微分",
+          "f′(x) = 2x"
+        ],
+        [
+          "x = aでの等式",
+          "a² + 1 = 2a"
+        ],
+        [
+          "左辺にまとめる",
+          "a² − 2a + 1 = (a − 1)² = 0"
+        ],
+        [
+          "値を求める",
+          "a = 1"
+        ]
+      ],
+      "caption": "微分した式はその位置での傾きを表す",
+      "pinned_numbers": [
+        "条件の関数　f(x) = x² + 1",
+        "条件の等式　f(a) = f′(a)"
+      ],
+      "progressive": true
     }
   ]
 }

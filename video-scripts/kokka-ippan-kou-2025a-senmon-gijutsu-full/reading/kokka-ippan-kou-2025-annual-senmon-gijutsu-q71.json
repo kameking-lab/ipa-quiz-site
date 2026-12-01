@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。11点75メートルです。",
+      "say": "正解は4番。土の量を変えず両方を平らにすると、地盤高は11.75メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「11点75メートル」でした。四隅の平均高は区画1が12点00メートル、区画2が11点50メートルです。両区画の面積は等しいので、全体をならす高さはその平均11点75メートルです。",
+      "say": "4番は「11点75メートル」でした。4番は11.75メートルです。条件は、2つの区画がそれぞれ8平方メートルで、土の総量を変えないことです。区画1は四隅が12、12.5、12、11.5メートルです。足して4で割ると平均は12です。区画2は12、11.5、11.5、11メートルで、平均は11.5です。8を掛けた土の体積は96と92立方メートルです。合わせた188立方メートルを全面積16平方メートルで割ると、11.75メートルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「11点00メートル」でした。1番について。11点00メートルは測点の最小値です。全体をその高さにすると、元の土の総量を保てない。",
+      "say": "1番は「11点00メートル」でした。1番の11.00メートルは、最も低い角の高さです。全体をそこまで低くすると、元の土を全部残せません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「11点25メートル」でした。2番について。11点25メートルは全体の平均より低い。区画1と2の四隅の値は、同じ面積なので同じ重みで平均する。",
+      "say": "2番は「11点25メートル」でした。2番の11.25メートルは、低い方の区画2の平均の11.50よりも低いです。両区画を合わせた平均は、2つの平均の間にきます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「11点50メートル」でした。3番について。区画2の四隅の平均は11点50メートルです。より高い区画1の土量も計算に加える必要があります。",
+      "say": "3番は「11点50メートル」でした。3番の11.50メートルは区画2の四隅の平均だけです。それより高い区画1の土も合わせます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -209,7 +209,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「12点00メートル」でした。5番について。12点00メートルは区画1だけの平均高です。より低い区画2と合わせて平均すると12点00メートルを下回る。",
+      "say": "5番は「12点00メートル」でした。5番の12.00メートルは区画1の平均です。同じ面積で平均11.50の区画2とならすと、それより低くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四隅の平均高は区画1が12点00メートル、区画2が11点50メートルです。",
+      "say": "点高法では、区画ごとに四隅の平均の高さに面積を掛けます。ならした後は、元の土の体積を全体の面積で割った高さになります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "11.00 m",
       "error_span": "11.00 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "11.25 m",
       "error_span": "11.25 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -252,14 +252,14 @@
       "verdict": "incorrect",
       "judgement_span": "11.50 m",
       "error_span": "11.50 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "11.75 m",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "12.00 m",
       "error_span": "12.00 m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -369,6 +369,38 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "土を移して両区画を同じ高さにする",
+      "rows": [
+        [
+          "区画1の平均と土量",
+          "(12.0 + 12.5 + 12.0 + 11.5) / 4 = 12.0 m → 96 m³"
+        ],
+        [
+          "区画2の平均と土量",
+          "(12.0 + 11.5 + 11.5 + 11.0) / 4 = 11.5 m → 92 m³"
+        ],
+        [
+          "全体の土量と面積",
+          "96 + 92 = 188 m³、8 + 8 = 16 m²"
+        ],
+        [
+          "ならした後の高さ",
+          "188 / 16 = 11.75 m"
+        ]
+      ],
+      "caption": "隣り合う区画の共通の角も各区画の計算に入れる",
+      "pinned_numbers": [
+        "各区画の面積　8 m²",
+        "区画1の四隅　12.0・12.5・12.0・11.5 m",
+        "区画2の四隅　12.0・11.5・11.5・11.0 m"
+      ],
+      "progressive": true
     }
   ],
   "imageUrls": [

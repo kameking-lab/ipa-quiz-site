@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。20です。",
+      "say": "正解は4番。左右で打ち消す項を除くと、32から12を引いて20です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「20」でした。対称区間で4エックスの3乗とマイナス2エックスの積分は0です。残りはかっこ2エックスの3乗マイナス3エックス、かっこ閉じをマイナス2から2まで評価して20となります。",
+      "say": "4番は積分の値20です。条件は、マイナス2から2まで、4エックスの3乗、足す6エックスの2乗、引く2エックス、引く3を積分することです。3乗の項と1乗の項は、エックスの符号を変えると値が反対になるため、左右で相殺されます。6エックスの2乗を積分した式は2エックスの3乗です。0から2までで16、左右合わせて32です。定数のマイナス3は幅4全体でマイナス12です。32から12を引いて20になります。",
       "transform_codes": [
         "formula",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。奇関数の二項は相殺されるが、6エックスの2乗の積分は32、定数項の積分はマイナス12です。合計は8にならない。",
+      "say": "1番の8は、残る2項の合計と合いません。2乗の項は32で、定数項がマイナス12なので、差は20です。",
       "transform_codes": [
         "formula",
         "label",
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「12」でした。2番について。12は定数項の積分の絶対値です。正の6エックスの2乗の積分を含める必要があります。",
+      "say": "2番の12は、定数項が引く面積の大きさです。2乗の項が作る正の32も合わせます。",
       "transform_codes": [
         "formula",
         "label",
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「16」でした。3番について。16は0から2までの6エックスの2乗の積分です。負の側の同じ積分を加え、定数項の寄与も引く。",
+      "say": "3番の16は、2乗の項を右半分だけ積分した値です。左半分も加え、さらに定数項による12を引きます。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「24」でした。5番について。定数項マイナス3を区間全体で積分するとマイナス12になる。6エックスの2乗の積分32にこれを加え、24ではなく20を得る。",
+      "say": "5番の24では、定数項を引いた結果と合いません。マイナス3が幅4にわたって続くので、引く量は12です。",
       "transform_codes": [
         "formula",
         "label",
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対称区間で4エックスの3乗とマイナス2エックスの積分は0です。",
+      "say": "原点をはさんで値が反対になる項は、左右で打ち消し合います。値が同じ項は、片側を求めて2倍できます。",
       "transform_codes": [
         "formula",
         "label",
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "8",
       "error_span": "8",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "12",
       "error_span": "12",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -226,14 +226,14 @@
       "verdict": "incorrect",
       "judgement_span": "16",
       "error_span": "16",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "20",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "24",
       "error_span": "24",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -281,6 +281,40 @@
       "literal": "[2xの3乗−3x]",
       "meaning": "式の括弧",
       "reading": "かっこ2xの3乗−3x、かっこ閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "左右対称な範囲の積分",
+      "rows": [
+        [
+          "3次・1次の項",
+          "左右で逆の値になるため積分の和は0"
+        ],
+        [
+          "2次の項",
+          "2 × [2x³]₀² = 2 × 16 = 32"
+        ],
+        [
+          "定数項",
+          "−3 × (2 − (−2)) = −12"
+        ],
+        [
+          "積分の結果",
+          "32 − 12 = 20"
+        ]
+      ],
+      "caption": "定数が続く区間の長さは4",
+      "pinned_numbers": [
+        "積分区間　−2から2",
+        "3次の係数　4",
+        "2次の係数　6",
+        "1次の係数　−2",
+        "定数項　−3"
+      ],
+      "progressive": true
     }
   ]
 }

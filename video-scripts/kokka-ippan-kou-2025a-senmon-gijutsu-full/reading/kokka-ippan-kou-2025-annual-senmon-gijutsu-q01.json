@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ケー小なり4分のマイナス1、1小なりケーです。",
+      "say": "正解は2番。ケーがマイナス4分の1より小さいか、1より大きい範囲です。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「ケー小なり4分のマイナス1、1小なりケー」でした。判別式は、4ケー、の2乗マイナス4かっこ3ケープラス1、かっこ閉じイコール4かっこ4ケープラス1、かっこ閉じかけるかっこケーマイナス1、かっこ閉じです。これが正なのはケー小なり4分のマイナス1またはケー大なり1のときです。",
+      "say": "2番は、ケーがマイナス4分の1より小さいか、1より大きい範囲です。条件は、エックスの2乗の係数が1、エックスの係数が4ケー、定数項が3ケー足す1です。解の公式の平方根の中を、判別式といいます。異なる実数解が2つなら、ここが正です。4ケーの2乗から、4倍した定数項を引きます。まとめると、4かける、4ケー足す1と、ケー引く1の積です。両方負となるのは、ケーがマイナス4分の1より小さいときです。両方正となるのは、ケーが1より大きいときです。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「ケー小なり1」でした。1番について。ケー小なり1だけでは、例えばケーイコール0が含まれる。このときエックスの2乗プラス1イコール0には実数解がない。",
+      "say": "1番は、ケーが1より小さい範囲です。たとえばケーが0なら、エックスの2乗がマイナス1になる必要があり、実数解がありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3分のマイナス1小なりケー小なり4分の1」でした。3番について。この区間にはケーイコール0も含まれるが、この場合に判別式はマイナス4になる。正の判別式が必要なので条件に合わない。",
+      "say": "3番は、マイナス3分の1から4分の1までの間です。ここにも、実数解が生じないケーが0の場合が入ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「4分のマイナス1小なりケー小なり1」でした。4番について。4分のマイナス1小なりケー小なり1の区間では判別式の二つの因子が異符号になる。その区間では実数解をもたない。",
+      "say": "4番は、マイナス4分の1と1の間です。ここでは4ケー足す1が正、ケー引く1が負なので、判別式は負です。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「4分のマイナス1小なりケー」でした。5番について。ケー大なり4分のマイナス1でも、例えばケーイコール1では判別式が0になる。二つの異なる解をもつには判別式が正でなければならない。",
+      "say": "5番は、ケーがマイナス4分の1より大きい範囲です。ここに含まれるケーが1の場合、判別式が0で解は1つです。",
       "transform_codes": [
         "format",
         "formula",
@@ -212,7 +212,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "判別式は、4ケー、の2乗マイナス4かっこ3ケープラス1、かっこ閉じイコール4かっこ4ケープラス1、かっこ閉じかけるかっこケーマイナス1、かっこ閉じです。",
+      "say": "異なる2つの実数解には判別式が正であることが必要です。因数分解したら、2つの因子の符号がそろう範囲を探します。",
       "transform_codes": [
         "format",
         "formula",
@@ -228,14 +228,14 @@
       "verdict": "incorrect",
       "judgement_span": "k＜1",
       "error_span": "k＜1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "k＜−1/4、1＜k",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "−1/3＜k＜1/4",
       "error_span": "−1/3＜k＜1/4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "−1/4＜k＜1",
       "error_span": "−1/4＜k＜1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "−1/4＜k",
       "error_span": "−1/4＜k",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -354,6 +354,38 @@
       "literal": ">",
       "meaning": "演算・関係の記号",
       "reading": "大なり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "判別式が正になる範囲",
+      "rows": [
+        [
+          "解の個数",
+          "異なる2つの実数解 ⇔ 判別式 D > 0"
+        ],
+        [
+          "判別式",
+          "D = (4k)² − 4(3k + 1) = 4(4k + 1)(k − 1)"
+        ],
+        [
+          "両方の因子が負",
+          "k < −1/4"
+        ],
+        [
+          "両方の因子が正",
+          "k > 1"
+        ]
+      ],
+      "caption": "D = 0の境界では解が重なる",
+      "pinned_numbers": [
+        "2乗の係数　1",
+        "1次の係数　4k",
+        "定数項　3k + 1"
+      ],
+      "progressive": true
     }
   ]
 }

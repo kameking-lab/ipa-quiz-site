@@ -150,7 +150,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。250キロニュートンメートルです。",
+      "say": "正解は5番。固定端に生じる反力のモーメントの大きさは250キロニュートンメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "等分布荷重の合力は5かける10イコール50キロニュートンで、その作用線はエーから5メートルの位置にある。支点の反力モーメントの大きさは50かける5イコール250キロニュートンメートルです。",
+      "say": "5番は250キロニュートンメートルです。条件は長さ10メートルの梁に、毎メートル5キロニュートンの力が下向きにかかることです。10メートル分を合わせて50キロニュートンです。荷重が均等なので、その力は固定端から5メートルの真ん中に置けます。50かける5で250です。固定端は反対に回す効果を同じ大きさだけ出し、梁を支えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「5キロニュートンメートル」でした。1番について。5キロニュートン毎メートルは単位長さ当たりの荷重の強さです。モーメントを求めるには、全荷重とその作用位置の両方が必要となります。",
+      "say": "1番は5キロニュートンメートルです。5は梁1メートルあたりの荷重で、梁全体の力にも回す効果にもなっていません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「10キロニュートンメートル」でした。2番について。10メートルは梁の全長であり、等分布荷重の合力の作用線は固定端から5メートルの位置にある。そこでの荷重50キロニュートンのモーメントを求めます。",
+      "say": "2番は10キロニュートンメートルです。10は梁の全長で、合力がかかる位置は固定端からその半分の5メートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「50キロニュートンメートル」でした。3番について。50キロニュートンは梁にかかる鉛直荷重の合計です。固定端に生じる反力モーメントはその合力に5メートルの腕を掛けた値です。",
+      "say": "3番の50は、全長にかかる力をキロニュートンで表した値です。モーメントにするには5メートルを掛けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「100キロニュートンメートル」でした。4番について。梁にかかる荷重の合計は50キロニュートンです。分布が一様なので中心の5メートルに集中させて扱い、100キロニュートンメートルより大きな値を得る。",
+      "say": "4番は100キロニュートンメートルです。50キロニュートンの合力に、固定端から中心までの5メートルを掛けると250です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "等分布荷重の合力は5かける10イコール50キロニュートンで、その作用線はエーから5メートルの位置にある。",
+      "say": "均等にかかる荷重は、全体を足して、梁の真ん中にかかる1つの力として扱えます。回す効果は、その力と固定端からの距離の積です。",
       "transform_codes": [
         "format",
         "formula",
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "5 kN·m",
       "error_span": "5 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "10 kN·m",
       "error_span": "10 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "50 kN·m",
       "error_span": "50 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -260,14 +260,14 @@
       "verdict": "incorrect",
       "judgement_span": "100 kN·m",
       "error_span": "100 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "250 kN·m",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -331,33 +331,34 @@
       "reading": "キロニュートン毎メートル"
     }
   ],
-  "imageUrls": [
-    "https://www.kakomon-ai.jp/questions/kokka-ippan-kou/2025/senmon-gijutsu/q61.webp"
-  ],
   "visuals": [
     {
       "after_segment": "reason-1",
       "kind": "calc",
-      "title": "等分布荷重を1つの力に置き換える",
+      "title": "等分布荷重を1つの力にまとめる",
       "rows": [
         [
-          "荷重の合力",
-          "5 × 10 ＝ 50 kN"
+          "全体にかかる力",
+          "5 × 10 = 50 kN"
         ],
         [
-          "合力の作用位置",
-          "支点Aから5 m"
+          "合力がかかる位置",
+          "固定端から10 / 2 = 5 m"
         ],
         [
-          "支点の曲げモーメント反力",
-          "50 × 5 ＝ 250 kN·m"
+          "反力モーメントの大きさ",
+          "50 × 5 = 250 kN·m"
         ]
       ],
-      "progressive": true,
+      "caption": "固定端は荷重による回転を打ち消す",
       "pinned_numbers": [
-        "梁の全長10 m",
-        "等分布荷重5 kN/m"
-      ]
+        "梁の全長　10 m",
+        "等分布荷重　下向きに5 kN/m"
+      ],
+      "progressive": true
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kokka-ippan-kou/2025/senmon-gijutsu/q61.webp"
   ]
 }

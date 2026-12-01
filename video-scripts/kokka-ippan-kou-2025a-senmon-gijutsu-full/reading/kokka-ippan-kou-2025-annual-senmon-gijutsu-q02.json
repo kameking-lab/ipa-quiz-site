@@ -152,7 +152,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。6です。",
+      "say": "正解は5番。移動後の中心を通るので、交点の距離は直径の6です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "移動後の円はかっこエックスマイナス1、かっこ閉じの2乗プラスワイの2乗イコール9です。エックスイコール1での交点は、1、プラスマイナス3、なので、距離は6になる。",
+      "say": "5番は距離6です。条件は、エックスの2乗とワイの2乗の和が9の円を、右に1移すことです。もとの中心は原点で、半径の2乗が9なので半径は3です。移動後の中心は、エックスが1、ワイが0です。エックスが1の直線は中心を通ります。上の交点はワイが3、下の交点はマイナス3です。3からマイナス3を引くと6です。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。3は円の半径です。直線は移動後の円の中心を通るため、求めるのは半径の2倍です。",
+      "say": "1番の3は円の半径です。中心の上下に半径が1本ずつあるため、交点間には半径2本分があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「2かけるルート2」でした。2番について。移動後の円にエックスイコール1を代入するとワイの2乗イコール9です。交点のワイ座標の差は2かけるルート2にはならない。",
+      "say": "2番は「2かけるルート2」でした。2番のルート2の2倍は、半径がルート2の円なら直径になります。今回の半径は9の平方根の3です。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「2かけるルート5」でした。3番について。移動後も半径は3です。中心を通る直線で切るため、交点間の距離は直径になる。",
+      "say": "3番は「2かけるルート5」でした。3番のルート5の2倍は、半径がルート5なら直径になります。円の式では半径の2乗は5でなく9です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「4かけるルート2」でした。4番について。4かけるルート2は元の円にエックスイコール1を代入したときの交点間の距離です。求めるには、平行移動後の中心が、1、0、に来ることを反映する。",
+      "say": "4番は「4かけるルート2」でした。4番のルート2の4倍は、平行移動前の円をエックスが1の直線で切ったときの距離です。移動後は直線が中心を通ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "移動後の円はかっこエックスマイナス1、かっこ閉じの2乗プラスワイの2乗イコール9です。",
+      "say": "平行移動で円の中心は動きますが、半径は変わりません。中心を通る直線との交点を結ぶと円の直径になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "2√2",
       "error_span": "2√2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "2√5",
       "error_span": "2√5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -261,14 +261,14 @@
       "verdict": "incorrect",
       "judgement_span": "4√2",
       "error_span": "4√2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "6",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -340,6 +340,38 @@
       "literal": "(1, 0)",
       "meaning": "補足の区切り",
       "reading": "、1, 0、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "平行移動後の円の交点",
+      "rows": [
+        [
+          "元の円の半径",
+          "√9 = 3"
+        ],
+        [
+          "右に1だけ移動",
+          "中心 (0, 0) → (1, 0)"
+        ],
+        [
+          "直線 x = 1 上の交点",
+          "(1, 3) と (1, −3)"
+        ],
+        [
+          "交点間の距離",
+          "3 − (−3) = 6"
+        ]
+      ],
+      "caption": "直線が新しい円の中心を通る",
+      "pinned_numbers": [
+        "元の円　x² + y² = 9",
+        "右へ1移動",
+        "直線　x = 1"
+      ],
+      "progressive": true
     }
   ],
   "imageUrls": [

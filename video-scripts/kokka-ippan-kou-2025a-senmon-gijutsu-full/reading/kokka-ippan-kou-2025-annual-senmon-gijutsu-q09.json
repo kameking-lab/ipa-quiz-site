@@ -145,7 +145,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2通りです。",
+      "say": "正解は2番。エーの席を固定すると、シーとディーを置く順番が2通りです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「2通り」でした。回転による重複を除くためエーを固定すると、ビーはその向かいに決まる。シーとディーの席に2通りあり、どちらも条件を満たす。",
+      "say": "2番は2通りです。条件は4席に男性のエーとビー、女性のシーとディーを座らせ、同性を隣にしないことです。回しただけの並びは同じとするので、エーの席を先に固定します。ビーをエーの隣に置けないので、ビーは正面の1か所だけです。残り2席に座るシーとディーは入れ替えられます。右回りにエー、シー、ビー、ディーか、エー、ディー、ビー、シーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「1通り」でした。1番について。エーを一つの席に固定するとビーは正面に来る。シーとディーを交換した並びは回転で一致しないので、1通りではありません。",
+      "say": "1番は1通りです。エーを固定した後でも、シーとディーを入れ替えた2つは別の並びとして残ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「3通り」でした。3番について。エーを固定すると、同性が隣り合わないためのビーの位置は正面だけです。ビーに三つの位置があると数えると条件に反する。",
+      "say": "3番は3通りです。エーを固定した後、ビーに残る3席のうち隣の2席は使えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「4通り」でした。4番について。エーとビーの席を選ぶ向きの違いは、回転して同じなら区別しない。エーを固定すれば、残るのはシーとディーの交換だけです。",
+      "say": "4番は4通りです。エーを基準に数えれば、テーブル全体を回しただけの違いは重複して数えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「5通り」でした。5番について。男女が交互になる以外の並びは条件から外れる。エーを固定した後はビーが正面に決まり、残る二席にはシーとディーが入る。",
+      "say": "5番は5通りです。男性2人の席を先に決めると、女性2人を並べる順は2つしかありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回転による重複を除くためエーを固定すると、ビーはその向かいに決まる。",
+      "say": "円形の並びで回転を同じとするときは、基準となる1人を固定します。残る人の位置だけを数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,14 +224,14 @@
       "verdict": "incorrect",
       "judgement_span": "1通り",
       "error_span": "1通り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "2通り",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "3通り",
       "error_span": "3通り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "4通り",
       "error_span": "4通り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "5通り",
       "error_span": "5通り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -287,6 +287,38 @@
       "literal": "D",
       "meaning": "英字または変数の読み",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同性が隣にならない円形の並び",
+      "rows": [
+        [
+          "Aを固定",
+          "回転で同じになる並びを除く"
+        ],
+        [
+          "Bの位置",
+          "Aの正面の1通り"
+        ],
+        [
+          "CとDの位置",
+          "A,C,B,D または A,D,B,C"
+        ],
+        [
+          "組合せの数",
+          "1 × 2 = 2通り"
+        ]
+      ],
+      "caption": "回転して同じ並びは数え直さない",
+      "pinned_numbers": [
+        "座席　4席",
+        "男性　A・Bの2人",
+        "女性　C・Dの2人"
+      ],
+      "progressive": true
     }
   ],
   "imageUrls": [

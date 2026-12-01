@@ -517,13 +517,40 @@
     }
   ],
   "warnings": [],
+  "revision": {
+    "task": "rev28",
+    "status": "PASS",
+    "checks": [
+      "question_and_choice_segments_unchanged",
+      "segment_ids_and_references_preserved",
+      "reveal_and_verdicts_match_official_labels",
+      "all_explanations_reference_choice_text_and_reason_segments",
+      "post_answer_speech_checked_for_screen_references",
+      "calculation_visuals_include_pinned_numbers",
+      "visual_rows_reference_existing_reason_segments"
+    ],
+    "revisedQuestionCount": 100,
+    "questionsWithVisuals": 100,
+    "questionsWithPinnedNumbers": 58,
+    "officialAnswerSource": "https://www.jinji.go.jp/content/000016210.pdf#page=62",
+    "sourceNotes": [
+      "Q12 preserves pre-answer speech under section C and explicitly distinguishes the official uppercase V and lowercase v in the revised explanation.",
+      "Q39 preserves the existing pre-answer narration under section C. The revised explanation follows the official diagram: decision A tests X ≥ 0 rather than X = 0.",
+      "Q46 uses official option 4 and distinguishes the keyed pairing from real-world abrasive selection for low-carbon steel."
+    ],
+    "supplementalSources": [
+      "https://www.jinji.go.jp/content/000016210.pdf#page=25",
+      "https://www.jinji.go.jp/content/000016210.pdf#page=30",
+      "https://www.teiken-corporation.com/grindingstone/display.html"
+    ]
+  },
   "audit_d": {
     "task": "aud07",
     "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
     "scope": "台本の機械照合と、修正対象の原文・解説の照合。音声・動画の出力前。",
     "status": "PASS",
     "checked": 100,
-    "corrected": 100,
+    "corrected": 90,
     "held": 0,
     "checks": [
       "manifest_coverage",
@@ -538,9 +565,10 @@
       "question_data": 100
     },
     "change_counts": {
-      "choice_topic_recap": 96,
+      "choice_topic_recap": 64,
       "figure_asset_reference": 52,
-      "individual_calculation_slide": 22
+      "official_transcription_correction": 2,
+      "ask_clarity": 25
     },
     "warning_counts": {},
     "questions": [
@@ -550,10 +578,7 @@
           "2"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q02",
@@ -575,7 +600,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -597,10 +621,7 @@
           "4"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q06",
@@ -608,10 +629,7 @@
           "1"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "individual_calculation_slide"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q07",
@@ -619,10 +637,7 @@
           "4"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q08",
@@ -632,7 +647,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -644,7 +658,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -678,9 +691,10 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference"
-        ]
+          "figure_asset_reference",
+          "official_transcription_correction"
+        ],
+        "finding": "公式PDF7ページで通過前は大文字V、通過後は小文字vと確認し、問題文と全選択肢の読み分けを修正した。"
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q13",
@@ -691,7 +705,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -714,7 +729,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap"
+          "ask_clarity"
         ]
       },
       {
@@ -738,7 +753,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -747,11 +763,7 @@
           "4"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap",
-          "individual_calculation_slide"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q19",
@@ -761,8 +773,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -796,8 +807,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -808,9 +819,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -821,7 +830,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -835,7 +843,7 @@
         "changes": [
           "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -857,7 +865,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -881,7 +890,7 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -901,11 +910,7 @@
           "4"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap",
-          "individual_calculation_slide"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q32",
@@ -948,10 +953,7 @@
           "3"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q36",
@@ -995,9 +997,10 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference"
-        ]
+          "figure_asset_reference",
+          "official_transcription_correction"
+        ],
+        "finding": "公式PDF25ページの分岐AはX≥0。図の概要の等号を「0以上」に修正した。"
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q40",
@@ -1019,7 +1022,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -1029,10 +1031,7 @@
           "1"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q43",
@@ -1053,9 +1052,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1076,10 +1074,7 @@
           "4"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q47",
@@ -1089,7 +1084,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -1101,8 +1095,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1114,8 +1108,7 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -1127,7 +1120,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1138,8 +1132,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1151,7 +1145,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1162,9 +1157,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1176,8 +1170,7 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -1199,7 +1192,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -1209,11 +1201,7 @@
           "3"
         ],
         "answer_evidence": "question_data",
-        "answer_match": true,
-        "changes": [
-          "choice_topic_recap",
-          "individual_calculation_slide"
-        ]
+        "answer_match": true
       },
       {
         "id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q58",
@@ -1224,7 +1212,7 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1236,7 +1224,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1259,9 +1248,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -1286,7 +1273,7 @@
         "changes": [
           "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1298,8 +1285,7 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference",
-          "individual_calculation_slide"
+          "figure_asset_reference"
         ]
       },
       {
@@ -1311,7 +1297,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1323,7 +1310,8 @@
         "answer_match": true,
         "changes": [
           "choice_topic_recap",
-          "figure_asset_reference"
+          "figure_asset_reference",
+          "ask_clarity"
         ]
       },
       {
@@ -1334,7 +1322,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap"
+          "choice_topic_recap",
+          "ask_clarity"
         ]
       },
       {
@@ -1345,7 +1334,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -1357,9 +1345,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1370,8 +1357,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1394,7 +1380,6 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference"
         ]
       },
@@ -1451,8 +1436,7 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1498,7 +1482,7 @@
         "changes": [
           "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1509,9 +1493,8 @@
         "answer_evidence": "question_data",
         "answer_match": true,
         "changes": [
-          "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
@@ -1700,7 +1683,7 @@
         "changes": [
           "choice_topic_recap",
           "figure_asset_reference",
-          "individual_calculation_slide"
+          "ask_clarity"
         ]
       },
       {
