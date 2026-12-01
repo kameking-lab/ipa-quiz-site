@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。光電子増倍管は、光を当てると光電陰極から陽子が飛び出し、ダイノードで増幅される。",
+      "say": "正解はニ。光電子増倍管から陽子が飛び出す、という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "光電陰極から放出されるのは電子です。",
+      "say": "ニは、光が当たると光電陰極から陽子が出る、でした。ここから飛び出すのは電子です。電子がダイノードという電極に当たると、もっと多くの電子が出ます。これを繰り返して信号を強めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。光電管は入射光によって光電子が放出され、光電流が増加します。",
+      "say": "イの光電管では、光を受けて出た電子が流れ、電流が増えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。太陽電池は光起電力効果により光のエネルギーを電気へ変換します。",
+      "say": "ロの太陽電池では、光のエネルギーを受けて電圧が生まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。入射光に応じて光電流を生じるのがフォトダイオードです。",
+      "say": "ハのシリコンフォトダイオードでは、光に応じた電流が流れます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "陽子が飛び出すという点が誤りです。",
+      "say": "光電子増倍管は、光で生まれた電子を、電極にぶつけて増やします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "judgement_span": "光電管に光が当たると、電流が増加する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,7 +202,7 @@
       "judgement_span": "太陽電池に光が当たると、起電力を生じる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,38 @@
       "judgement_span": "シリコンフォトダイオードに光が当たると、電流が流れる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "光電子増倍管は、光を当てると光電陰極から陽子が飛び出し、ダイノードで増幅される。",
-      "error_span": "光電子増倍管は、光を当てると光電陰極から陽子が飛び出し、ダイノードで増幅される。",
+      "judgement_span": "陽子が飛び出し",
+      "error_span": "陽子が飛び出し",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "光電子増倍管の信号の流れ",
+      "rows": [
+        [
+          "光電陰極",
+          "光を受けて電子を放出"
+        ],
+        [
+          "ダイノード",
+          "電子が当たると、さらに電子が出る"
+        ],
+        [
+          "出力",
+          "段を重ねて信号を強める"
+        ]
+      ],
+      "caption": "増える粒は電子",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

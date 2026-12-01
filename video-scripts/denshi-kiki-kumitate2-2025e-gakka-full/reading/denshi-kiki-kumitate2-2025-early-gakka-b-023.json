@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。発光ダイオードです。",
+      "say": "正解はロ。電気を光に変える発光ダイオードです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "発光ダイオードは電気を光へ変換する側の素子であり、設問とは変換の向きが逆です。",
+      "say": "ロの発光ダイオードは、電流を流して光を出します。設問が求める、光を受けて電気の出力を変える部品とは、変換の向きが逆です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。太陽電池は光エネルギーを電気エネルギーに変換します。",
+      "say": "イの太陽電池は、光のエネルギーを受けて電気を作ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。フォトダイオードは光に応じた電流を生じます。",
+      "say": "ハのフォトダイオードは、受け取った光の量に応じて電流が変わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。フォトトランジスタは入射光によって電流が制御されます。",
+      "say": "ニのフォトトランジスタは、受ける光で流れる電流を制御します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "発光ダイオードは電気を光へ変換する側の素子であり、設問とは変換の向きが逆です。",
+      "say": "発光ダイオードは光を出す側で、ほかの三つは光を受け取る側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "judgement_span": "太陽電池",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,7 +202,7 @@
       "judgement_span": "発光ダイオード",
       "error_span": "発光ダイオード",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
@@ -210,7 +210,7 @@
       "judgement_span": "フォトダイオード",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,25 @@
       "judgement_span": "フォトトランジスタ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "光を受ける部品と光を出す部品",
+      "rows": [
+        [
+          "光から電気へ",
+          "太陽電池、フォトダイオード、フォトトランジスタ"
+        ],
+        [
+          "電気から光へ",
+          "発光ダイオード"
+        ]
+      ],
+      "caption": "信号がどちらへ変わるかを見る",
+      "after_segment": "09"
     }
   ]
 }

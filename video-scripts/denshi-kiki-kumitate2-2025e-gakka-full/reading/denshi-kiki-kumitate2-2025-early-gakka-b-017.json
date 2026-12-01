@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "帯域外発射はスプリアス発射と区別されます。",
+      "say": "ハの帯域外発射は、必要な信号の周波数の帯のすぐ外側に出る、変調に伴う余分な電波です。スプリアス発射は、別に分類される不要な電波です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。基本周波数の整数倍に生じる高調波発射はスプリアス発射に含まれます。",
+      "say": "イの高調波発射は、元の周波数の整数倍の電波です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。基本周波数の整数分の1に生じる低調波発射はスプリアス発射に含まれます。",
+      "say": "ロの低調波発射は、元の周波数を整数で割った値の電波です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。意図しない寄生発振などに伴う寄生発射はスプリアス発射に含まれます。",
+      "say": "ニの寄生発射は、意図しない発振などで生まれる電波です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "両者を混同しないことが要点です。",
+      "say": "帯域外発射は信号を載せる変調に伴う発射で、高調波などのスプリアス発射と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "judgement_span": "高調波発射",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,7 +202,7 @@
       "judgement_span": "低調波発射",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,7 +210,7 @@
       "judgement_span": "帯域外発射",
       "error_span": "帯域外発射",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,25 @@
       "judgement_span": "寄生発射",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "不要な電波の区分",
+      "rows": [
+        [
+          "帯域外発射",
+          "変調に伴い、必要な帯域のすぐ外に出る"
+        ],
+        [
+          "スプリアス発射",
+          "高調波・低調波・寄生発射など"
+        ]
+      ],
+      "caption": "どのように生じた電波かで分ける",
+      "after_segment": "09"
     }
   ]
 }

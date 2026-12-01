@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ティーシーピーとアイピーは通信規約です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "通信する機器の間でデータの形式や受渡しを定める規約です。",
+      "say": "コンピュータ同士が通信するときの規約、という記述でした。通信規約は、情報を受け渡すときの共通の決まりです。アイピーは宛先へ届ける仕組みを、ティーシーピーは届いたかや順番を確かめる仕組みを担います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ティーシーピー・アイピーはその通信に使われるプロトコル群です。",
+      "say": "機器どうしで宛先や受け渡し方の決まりをそろえると、情報をやり取りできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,15 +123,15 @@
       "judgement_span": "TCP/IPとは、コンピュータ同士が通信を行う際の通信規約の一つである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "TCP/IPとは、コンピュータ同士が通信を行う際の通信規約の一つである。",
-      "error_span": "TCP/IPとは、コンピュータ同士が通信を行う際の通信規約の一つである。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "○"
+      "covered_by": "07"
     }
   ],
   "symbols": [
@@ -139,6 +139,24 @@
       "literal": "TCP/IP",
       "meaning": "略語、元素又は記号",
       "reading": "ティーシーピー・アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "TCPとIPの役割",
+      "rows": [
+        [
+          "IP",
+          "宛先へデータを届ける"
+        ],
+        [
+          "TCP",
+          "到着や順番を確かめる"
+        ]
+      ],
+      "caption": "データを送るときの共通の決まり",
+      "after_segment": "07"
     }
   ]
 }

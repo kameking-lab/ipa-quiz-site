@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "印加電圧によって抵抗値が変わる非直線抵抗素子です。",
+      "say": "ハのバリスタは、かける電圧に応じて電気の流れにくさが変わります。急に高い電圧が来たとき、電気を流しやすくして回路を保護する用途があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。温度によって抵抗値が変わる素子です。",
+      "say": "イのサーミスタは、温度に応じて抵抗が変わる部品です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ゲートを用いて導通を制御する素子です。",
+      "say": "ロのサイリスタは、ゲートという端子の信号で、電気を流す状態に切り替える部品です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。逆電圧によって接合容量が変わる素子です。",
+      "say": "ニのバラクタダイオードは、逆向きの電圧で、ためられる電荷の量に関わる容量を変えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "印加電圧によって抵抗値が変わる非直線抵抗素子です。",
+      "say": "抵抗が変わる部品は、電圧ならバリスタ、温度ならサーミスタです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "サーミスタ",
-      "error_span": "サーミスタ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "サイリスタ",
-      "error_span": "サイリスタ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "バリスタ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "バラクタダイオード",
-      "error_span": "バラクタダイオード",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,37 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "半導体部品のはたらき",
+      "rows": [
+        [
+          "バリスタ",
+          "電圧で抵抗が変わる"
+        ],
+        [
+          "サーミスタ",
+          "温度で抵抗が変わる"
+        ],
+        [
+          "サイリスタ",
+          "ゲート信号で導通を始める"
+        ],
+        [
+          "バラクタ",
+          "逆電圧で容量が変わる"
+        ]
+      ],
+      "caption": "何によって何が変わるか",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

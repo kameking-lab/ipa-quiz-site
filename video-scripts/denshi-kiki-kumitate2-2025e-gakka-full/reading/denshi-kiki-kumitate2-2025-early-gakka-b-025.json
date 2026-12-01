@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ダクトの圧力損失は、その断面積を大きくするほど増大する。",
+      "say": "正解はハ。ダクトが太いほど圧力損失が増える、という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じ風量では断面積を大きくすると流速が下がり、一般に圧力損失は小さくなります。",
+      "say": "ハは、空気を通す管を太くすると圧力の損失が増える、でした。同じ量の空気が流れるなら、太い管では流れが遅くなります。普通は壁との摩擦による圧力の低下が小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。発生源ごとに捕集して、作業場へ拡散する前に除去します。",
+      "say": "イは、有害物質が出る場所ごとにフードを設ける、でした。出た物質を広がる前に吸い取ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。発生源へ近づけることで、少ない排気量でも捕集しやすくなります。",
+      "say": "ロは、フードを発生する場所に近づける、でした。近いほど吸い取りやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。有害物質を捕集するために必要な風速を確保します。",
+      "say": "ニは、制御風速を確保する、でした。これは、有害物質を吸い取るために必要な風の速さです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "増大するという説明が誤りです。",
+      "say": "局所排気では、発生源に近づけたフードで捕まえ、管で流れる空気の抵抗も考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,32 +193,55 @@
       "verdict": "incorrect",
       "judgement_span": "局所排気装置のフードは、有害物質の発生源ごとに設置する。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "フードは、有害物質の発生源にできるだけ近い位置に設置する。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "ダクトの圧力損失は、その断面積を大きくするほど増大する。",
-      "error_span": "ダクトの圧力損失は、その断面積を大きくするほど増大する。",
+      "judgement_span": "断面積を大きくするほど増大する",
+      "error_span": "断面積を大きくするほど増大する",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "制御風速を十分に確保して設置する。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "局所排気で有害物質を捕まえる",
+      "rows": [
+        [
+          "発生源",
+          "近くにフードを設ける"
+        ],
+        [
+          "吸込み",
+          "必要な風速を確保"
+        ],
+        [
+          "ダクト",
+          "同じ風量なら太いほど圧力損失が小さい"
+        ]
+      ],
+      "caption": "広がる前に発生源の近くで捕集する",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

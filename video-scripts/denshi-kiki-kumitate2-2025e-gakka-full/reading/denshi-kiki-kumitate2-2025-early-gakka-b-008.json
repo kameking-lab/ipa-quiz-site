@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。コレクタ接地は、電圧利得が最も大きいです。",
+      "say": "正解はイ。コレクタ接地の電圧利得が最も大きい、という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コレクタ接地の電圧利得はほぼ1であり、最も大きいという記述が誤りです。",
+      "say": "イは、コレクタ接地で電圧の増幅が最も大きい、でした。電圧利得は、入力の何倍の電圧が出るかです。コレクタ接地では出力の電圧が入力についていくため、倍率はほぼ一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ベース接地は入力側が低インピーダンス、出力側が高インピーダンスとなります。",
+      "say": "ロは、ベース接地で入力側が低く、出力側で高い電気的な抵抗を示す、という特徴です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エミッタ接地は電圧利得と電流利得の両方を得られ、大きな電力利得を持ちます。",
+      "say": "ハは、エミッタ接地で電力の増幅が大きい、でした。電圧と電流の両方を増やせます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ベース接地は高周波での増幅に適した方式です。",
+      "say": "ニは、ベース接地で速く変化する高周波を扱いやすい、という特徴です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "コレクタ接地の電圧利得はほぼ1であり、最も大きいという記述が誤りです。",
+      "say": "コレクタ接地は電圧の倍率がほぼ一で、電圧を大きくする使い方には向きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,10 +191,10 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "コレクタ接地は、電圧利得が最も大きい。",
-      "error_span": "コレクタ接地は、電圧利得が最も大きい。",
+      "judgement_span": "電圧利得が最も大きい",
+      "error_span": "電圧利得が最も大きい",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
@@ -202,15 +202,15 @@
       "judgement_span": "ベース接地は、入力インピーダンスは低く、出力インピーダンスが高い。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "エミッタ接地は、電力利得が最も大きい。",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,29 @@
       "judgement_span": "ベース接地は、高周波特性が最もよい。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "トランジスタの接地方式",
+      "rows": [
+        [
+          "コレクタ接地",
+          "電圧利得はほぼ1"
+        ],
+        [
+          "エミッタ接地",
+          "電力利得が大きい"
+        ],
+        [
+          "ベース接地",
+          "高周波に向く"
+        ]
+      ],
+      "caption": "増やせる量や得意な信号が違う",
+      "after_segment": "09"
     }
   ]
 }

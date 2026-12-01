@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。40デシベルです。",
+      "say": "正解はロ。四十デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "入力の5ミリボルトは0.005ボルトなので、出力の0.5ボルトを入力電圧で割ると、電圧比は100です。",
+      "say": "ロは四十デシベルでした。条件は入力が五ミリボルト、出力がゼロ点五ボルトです。入力をボルトに直すと、ゼロ点ゼロゼロ五です。出力を入力で割ると百倍です。百は十の二乗なので、常用対数は二です。電圧の比では二十を掛けて、四十デシベルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。20デシベルは電圧比10倍に対応しますが、この問題では100倍です。",
+      "say": "イの二十デシベルでは、電圧が十倍です。計算した百倍より小さくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。60デシベルは電圧比1000倍に対応し、問題の比より大きい値です。",
+      "say": "ハの六十デシベルは、千倍になります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。80デシベルは電圧比10000倍に対応し、問題の比より大きい値です。",
+      "say": "ニの八十デシベルは、一万倍になります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "100の常用対数は2で、それに20を掛けると40デシベルになります。",
+      "say": "電圧利得を求めるときは、単位をそろえて出力を入力で割り、デシベルに直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "20 dB",
-      "error_span": "20 dB",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "40 dB",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "60 dB",
-      "error_span": "60 dB",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "80 dB",
-      "error_span": "80 dB",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -236,6 +236,33 @@
       "literal": "dB",
       "meaning": "単位",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "入力電圧と出力電圧から電圧利得を求める",
+      "rows": [
+        [
+          "入力",
+          "5 mV ＝ 0.005 V"
+        ],
+        [
+          "電圧比",
+          "0.5 ÷ 0.005 ＝ 100倍"
+        ],
+        [
+          "デシベル",
+          "20 × log₁₀(100) ＝ 40 dB"
+        ]
+      ],
+      "caption": "同じ電圧の単位にそろえる",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "入力 5 mV",
+        "出力 0.5 V"
+      ]
     }
   ]
 }

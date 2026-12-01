@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。フラックス塗布となる予備加熱となるはんだ付けとなる冷却です。",
+      "say": "正解はニ。フラックス塗布、予備加熱、はんだ付け、冷却の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フラックス塗布後に予備加熱し、溶融はんだで接合して冷却する順序です。",
+      "say": "ニは、まず表面をなじみやすくするフラックスを付ける、という順でした。次に基板を温めます。準備ができたら、溶けたはんだに触れさせて接合し、冷やして固めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。フラックス塗布の後に必要なのは予備加熱であり、予備はんだ付けではありません。",
+      "say": "イは、フラックスの次に予備はんだ付けを行う、でした。ここは予備加熱です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。工程の最初はフラックス塗布であり、予備はんだ付けを先に行う順序ではありません。",
+      "say": "ロは、予備はんだ付けから始める、でした。先に行うのはフラックス塗布です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。フラックスを塗布してから予備加熱するため、最初の二工程が逆です。",
+      "say": "ハは、フラックスより先に予備加熱を行う、でした。設問の最初の二工程が逆です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "フラックス塗布後に予備加熱し、溶融はんだで接合して冷却する順序です。",
+      "say": "フローソルダリングは、表面を整え、温めてから、溶けたはんだで接合します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "フラックス塗布 → 予備はんだ付け → はんだ付け → 冷却",
-      "error_span": "フラックス塗布 → 予備はんだ付け → はんだ付け → 冷却",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "予備はんだ付け → フラックス塗布 → はんだ付け → 冷却",
-      "error_span": "予備はんだ付け → フラックス塗布 → はんだ付け → 冷却",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "予備加熱 → フラックス塗布 → はんだ付け → 冷却",
-      "error_span": "予備加熱 → フラックス塗布 → はんだ付け → 冷却",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
@@ -218,7 +218,7 @@
       "judgement_span": "フラックス塗布 → 予備加熱 → はんだ付け → 冷却",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,33 @@
       "literal": "→",
       "meaning": "反応又は手順の矢印",
       "reading": "となる"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "フローソルダリングの工程",
+      "rows": [
+        [
+          "1. フラックス",
+          "基板に塗る"
+        ],
+        [
+          "2. 予備加熱",
+          "基板を温める"
+        ],
+        [
+          "3. はんだ付け",
+          "溶けたはんだに触れさせる"
+        ],
+        [
+          "4. 冷却",
+          "はんだを固める"
+        ]
+      ],
+      "caption": "表面の準備から接合へ進む",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

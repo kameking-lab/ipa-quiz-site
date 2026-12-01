@@ -138,7 +138,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。6.15ミリメートルです。",
+      "say": "正解はハ。六点一五ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "スリーブの6ミリメートルにシンブルの0.15ミリメートルを加え、6.15ミリメートルと読みます。",
+      "say": "ハは六点一五ミリメートルでした。条件は、本体側の目盛が六ミリまで見え、次の半ミリの線は隠れていることです。回る部分の十五の線が基準に合っているので、ゼロ点一五ミリを足します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。スリーブの6ミリメートルの位置まで見えるため、整数部を5ミリメートルと読むのは誤りです。",
+      "say": "イの五点一五では、本体の整数目盛を一つ少なく数えています。",
       "transform_codes": [
         "label",
         "format",
@@ -174,7 +174,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。スリーブの読みは5.5ミリメートルではなく6ミリメートルです。",
+      "say": "ロの五点六五では、本体を五点五と読んでいます。六の線が見えるので六です。",
       "transform_codes": [
         "label",
         "format",
@@ -187,7 +187,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。スリーブに6.5ミリメートルの目盛は現れていないため、0.5ミリメートルを加えません。",
+      "say": "ニの六点六五では、見えていない半ミリの目盛まで足しています。",
       "transform_codes": [
         "label",
         "format",
@@ -200,7 +200,7 @@
       "id": "15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "スリーブの6ミリメートルにシンブルの0.15ミリメートルを加え、6.15ミリメートルと読みます。",
+      "say": "本体側の整数と半ミリを確認し、回る部分の小さい目盛を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,17 +212,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5.15 mm",
-      "error_span": "5.15 mm",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "5.65 mm",
-      "error_span": "5.65 mm",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     },
     {
       "choice_label": "ハ",
@@ -230,15 +230,15 @@
       "judgement_span": "6.15 mm",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "6.65 mm",
-      "error_span": "6.65 mm",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "14"
     }
   ],
   "symbols": [
@@ -254,5 +254,36 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "マイクロメータの目盛の読み方",
+      "rows": [
+        [
+          "本体",
+          "6.00 mm、次の半ミリは見えない"
+        ],
+        [
+          "回る目盛",
+          "0.15 mm"
+        ],
+        [
+          "合計",
+          "6.00 ＋ 0.15 ＝ 6.15 mm"
+        ]
+      ],
+      "caption": "本体の目盛を先に読む",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "本体は6 mm",
+        "半ミリ線は隠れている",
+        "シンブルは目盛15"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/denshi-kiki-kumitate2/2025-early-b19.webp"
   ]
 }

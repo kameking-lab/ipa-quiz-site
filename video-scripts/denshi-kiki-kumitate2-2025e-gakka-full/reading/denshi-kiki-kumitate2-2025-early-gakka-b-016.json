@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。順方向に対しては小さい抵抗値を示し、逆方向に対しては大きな抵抗値を示したです。",
+      "say": "正解はロ。順方向では抵抗が小さく、逆方向では大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "良品は順方向に電流を通しやすく、逆方向には通しにくいので、この組合せです。",
+      "say": "ロは、順方向の抵抗が小さく、逆方向が大きい組でした。ダイオードは、電気を一方向に通しやすくする部品です。通す方向は抵抗が小さく、反対の方向は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。両方向で抵抗が小さい状態は、正常な整流作用を示していません。",
+      "say": "イは両方向とも小さい、でした。それでは逆向きの電流も通すことになります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。順方向と逆方向の抵抗の大小が逆です。",
+      "say": "ハは順方向が大きく逆方向が小さい、でした。電気を通す向きが逆です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。両方向で抵抗が大きい状態は、正常な順方向導通を示していません。",
+      "say": "ニは両方向とも大きい、でした。それでは順方向でも電気が通りにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "良品は順方向に電流を通しやすく、逆方向には通しにくいので、この組合せです。",
+      "say": "正常なダイオードは、測る向きを変えると、抵抗の値が大きく違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "順方向、逆方向ともに、小さい抵抗値を示した。",
-      "error_span": "順方向、逆方向ともに、小さい抵抗値を示した。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,41 @@
       "judgement_span": "順方向に対しては小さい抵抗値を示し、逆方向に対しては大きな抵抗値を示した。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "順方向に対しては大きい抵抗値を示し、逆方向に対しては小さい抵抗値を示した。",
-      "error_span": "順方向に対しては大きい抵抗値を示し、逆方向に対しては小さい抵抗値を示した。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "順方向、逆方向ともに、大きい抵抗値を示した。",
-      "error_span": "順方向、逆方向ともに、大きい抵抗値を示した。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "正常なダイオードを測った結果",
+      "rows": [
+        [
+          "順方向",
+          "抵抗が小さい"
+        ],
+        [
+          "逆方向",
+          "抵抗が大きい"
+        ]
+      ],
+      "caption": "電気を通す向きを確認する",
+      "after_segment": "09"
     }
   ]
 }
