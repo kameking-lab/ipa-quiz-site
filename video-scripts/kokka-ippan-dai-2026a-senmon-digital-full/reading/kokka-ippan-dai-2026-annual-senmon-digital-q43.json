@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。マイナスブイの添字1足すブイの添字2です。",
+      "say": "正解は1番。出力はブイ2からブイ1を引いた電圧です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "非反転入力は等しい抵抗で分圧されて分子がブイの添字2、分母が2の分数となり、負帰還で反転入力も分子がブイの添字2、分母が2の分数になります。反転入力では分子がブイの添字1足すブイの添字オー、分母が2の分数イコール分子がブイの添字2、分母が2の分数なので、ブイの添字オーイコールマイナスブイの添字1足すブイの添字2です。",
+      "say": "条件は全抵抗が1キロオーム、入力には電流が流れず、電位は両入力で同じです。非反転入力はブイ2とゼロのちょうど真ん中なので、ブイ2の半分です。反転入力はブイ1と出力の間の真ん中です。両方が等しいので、ブイ1と出力の和の半分がブイ2の半分です。両辺を2倍し、ブイ1を引くと出力です。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "理想演算増幅器の負帰還では、入力端子の電位を等しいとして回路を解けます。",
+      "say": "それぞれの入力の両側にある電圧の平均を取り、その2つを同じと置きます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "v₁－v₂",
-      "error_span": "v₁－v₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2(－v₁＋v₂)",
-      "error_span": "2(－v₁＋v₂)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "v₁＋v₂",
-      "error_span": "v₁＋v₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2(v₁＋v₂)",
-      "error_span": "2(v₁＋v₂)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -292,6 +292,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "演算増幅器の2つの入力電圧",
+      "rows": [
+        [
+          "非反転入力",
+          "等しい抵抗で分圧して v₂/2"
+        ],
+        [
+          "反転入力",
+          "等しい抵抗の中点で (v₁ + vₒ)/2"
+        ],
+        [
+          "両入力は同電位",
+          "v₂/2 ＝ (v₁ + vₒ)/2"
+        ],
+        [
+          "出力",
+          "vₒ ＝ v₂ − v₁"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "各抵抗 1 kΩ",
+        "入力端子の電流 0",
+        "入力の電位差 0"
+      ]
     }
   ]
 }

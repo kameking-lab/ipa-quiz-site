@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3ボルトです。",
+      "say": "正解は4番。点エーと点ビーの電位差は3ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "右側を0ボルトとすると、エーとビーの電荷保存より2.5ボルトの添字エー引くブイの添字ビーイコール21、2.5ボルトの添字ビー引くブイの添字エーイコール10.5です。解はブイの添字エーイコール12ボルト、ブイの添字ビーイコール9ボルトなので、電位差は3ボルトです。",
+      "say": "条件は、電源が21ボルトで、コンデンサの容量には1と0.5マイクロファラドがあります。コンデンサは電荷をためる部品で、ためる量は、容量と両端の電圧を掛けて求めます。右端を0、左端を21ボルトにします。中央の点エーとビーには、初めの電荷がありません。電源と直接つながっていないので、それぞれにつながる極板の電荷を足すとゼロです。エー側の容量は左から1、右へ0.5、ビーへ1です。ビー側は左から0.5、右へ1、エーへ1です。式を整理すると、2.5倍のエーの電位からビーの電位を引いた値が21です。逆に、2.5倍のビーの電位からエーの電位を引いた値は10.5です。二つの式の差を取り、7分の2を掛けると3ボルトです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "中央の各接点で電荷の総和を保つ条件から、二点の電位が決まります。",
+      "say": "点エーとビーの電荷の釣り合いを別々に式にして、求めた電位の差を取ります。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0 V",
-      "error_span": "0 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1 V",
-      "error_span": "1 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2 V",
-      "error_span": "2 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4 V",
-      "error_span": "4 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -385,6 +385,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "点AとBに残る電位差",
+      "rows": [
+        [
+          "右端を0 Vにする",
+          "左端は21 V"
+        ],
+        [
+          "Aに接する極板の電荷の和",
+          "2.5Vₐ − Vᵦ ＝ 21"
+        ],
+        [
+          "Bに接する極板の電荷の和",
+          "2.5Vᵦ − Vₐ ＝ 10.5"
+        ],
+        [
+          "連立して差を取る",
+          "Vₐ ＝ 12 V、Vᵦ ＝ 9 V、差は3 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電源 21 V",
+        "静電容量 0.5 μF、1 μF",
+        "初めの電荷 0"
+      ]
     }
   ]
 }

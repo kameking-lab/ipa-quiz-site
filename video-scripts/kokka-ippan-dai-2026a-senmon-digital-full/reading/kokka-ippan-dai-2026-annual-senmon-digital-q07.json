@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。512です。",
+      "say": "正解は3番。全部の組合せを足すと512です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "二項定理でかっこ、1足す1、かっこ閉じの9乗を展開すると、ケーイコール0から9の二項係数の和がそのまま得られる。したがって2の9乗イコール512です。",
+      "say": "条件は、9個の中からゼロ個、1個と、9個まで選ぶ組合せを全部足すことです。選ぶ個数を先に決めずに考えると、どの品物にも、選ぶか選ばないかの2通りがあります。その2通りを9個分掛けます。選ばないものが9個ならゼロ個を選ぶ組合せです。この場合も含め、全部で2の9乗、512になります。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "二項係数だけの和は、二項展開の二つの項に1を入れて求められます。",
+      "say": "選ぶ個数ごとの合計は、9個それぞれに2通りあると考えて求められます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -156,7 +156,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "510",
-      "error_span": "510",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -166,7 +166,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "511",
-      "error_span": "511",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -186,7 +186,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "513",
-      "error_span": "513",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "514",
-      "error_span": "514",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -263,6 +263,32 @@
       "literal": "2⁹=512",
       "reading": "2の9乗イコール512",
       "meaning": "数式"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "9個から何個選ぶかを合計",
+      "rows": [
+        [
+          "各項",
+          "9個のうち k 個を選ぶ組合せ"
+        ],
+        [
+          "全ての選び方",
+          "各個に選ぶ・選ばないの2通り"
+        ],
+        [
+          "合計",
+          "2⁹ ＝ 512"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "対象 9個",
+        "k ＝ 0～9"
+      ]
     }
   ]
 }

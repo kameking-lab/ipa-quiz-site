@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄アは、データを圧縮。空欄イは、平均符号語長。空欄ウは、情報源のエントロピーです。",
+      "say": "正解は5番。順にデータを圧縮、平均符号語長、情報源のエントロピーです。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ハフマン符号は頻出する記号ほど短い符号を割り当てる圧縮方式で、接頭語条件を満たす符号の平均符号語長を最小にする。その平均長は情報源のエントロピーを下回らない。",
+      "say": "ハフマン符号は、元のデータに戻せる圧縮です。5番の平均符号語長は、記号1個を表すのに平均で何ビット使うかです。よく出る記号に短い符号を使うと、全体を短くできます。語頭符号は、ある記号の符号が別の符号の先頭に重ならない決め方です。その条件を守る方法の中で、ハフマン符号は平均の長さを最小にします。情報源のエントロピーは、記号1個が伝える情報量の平均で、これより短くはできません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハフマン符号は頻出する記号に短い符号語を割り当てる圧縮用の符号です。最小にするのは通信路符号の符号化率ではなく、情報源の平均符号語長です。",
+      "say": "1番は誤り訂正のために符号化率を小さくするとしています。ここでは圧縮のために記号の平均の長さを短くします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "情報源のエントロピーが下限となるのは平均符号語長です。ハフマン符号の目的は誤りを訂正することではなく、可逆にデータ量を減らすことです。",
+      "say": "2番の復号誤り確率は読み戻すときに誤る確率です。ハフマン符号が最小にする値は平均の長さです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平均符号語長と情報源のエントロピーの関係は妥当です。目的は頻度に合わせてデータを圧縮することであり、誤り訂正用ではありません。",
+      "say": "3番の平均符号語長と情報源のエントロピーは合っています。目的は、誤りを直すことではなく圧縮です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -180,7 +180,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "圧縮用という点は正しい。最小にするのは平均符号語長であり、その下限は通信路容量ではなく情報源のエントロピーです。",
+      "say": "4番は下限を通信路の容量としています。通信路の容量は情報の運びやすさです。ここでの下限は、元の記号列の情報量で決まります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "頻度の違いを符号の長さに反映させると、平均符号語長を短くできます。",
+      "say": "よく出る記号を短くして、平均の長さを情報源の下限に近づけます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -198,7 +198,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "誤りを訂正／符号化率／通信路の通信路容量",
-      "error_span": "誤りを訂正／符号化率／通信路の通信路容量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -208,7 +208,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誤りを訂正／復号誤り確率／情報源のエントロピー",
-      "error_span": "誤りを訂正／復号誤り確率／情報源のエントロピー",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "誤りを訂正／平均符号語長／情報源のエントロピー",
-      "error_span": "誤りを訂正／平均符号語長／情報源のエントロピー",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -228,7 +228,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "データを圧縮／符号化率／通信路の通信路容量",
-      "error_span": "データを圧縮／符号化率／通信路の通信路容量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -290,6 +290,27 @@
       "literal": "/",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "term_list",
+      "title": "ハフマン符号で短くするもの",
+      "rows": [
+        [
+          "目的",
+          "元に戻せるデータ圧縮"
+        ],
+        [
+          "平均符号語長",
+          "よく出る記号を短くし平均ビット数を減らす"
+        ],
+        [
+          "下限",
+          "情報源のエントロピー"
+        ]
+      ]
     }
   ]
 }

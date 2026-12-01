@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。4です。",
+      "say": "正解は5番。式の値は4に近づきます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "分子と分母に、1足すコサインエックスを掛けます。分母がサインエックスの二乗になるので、式は2と、1足すコサインエックスと、サインエックスで割ったエックスの積です。エックスを0に近づけると、後ろ二つの因子はそれぞれ2と1に近づきます。積は4に近づきます。",
+      "say": "条件はエックスを0に近づけ、分子が2エックス掛けるサイン、分母が1引くコサインです。そのまま0を入れると、分母も分子も0になります。そこで分子と分母に1足すコサインを掛けます。分母は1からコサインの2乗を引くので、サインの2乗です。上下のサインを1個ずつ消すと、エックスをサインで割った形が出ます。エックスが0に近づくと、この比は1に、1足すコサインは2に近づきます。最初の係数2も掛けて4です。",
       "transform_codes": [
         "formula"
       ],
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "分母をサインの二乗に直すと、基本の極限が使えます。",
+      "say": "分母の形を変えると、0の近くでサインとエックスの比が1に近づく性質が使えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -154,7 +154,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0",
-      "error_span": "0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -164,7 +164,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1/2",
-      "error_span": "1/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -174,7 +174,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -236,6 +236,32 @@
       "literal": "x/sin x",
       "reading": "分子がエックス、分母がサイン、エックスの分数",
       "meaning": "数式"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "三角関数の極限の変形",
+      "rows": [
+        [
+          "分母を変形",
+          "(1 − cos x)(1 + cos x) ＝ sin² x"
+        ],
+        [
+          "約分",
+          "2(1 + cos x) × (x/sin x)"
+        ],
+        [
+          "xを0へ",
+          "2 × 2 × 1 ＝ 4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "x → 0",
+        "sin x/x → 1"
+      ]
     }
   ]
 }

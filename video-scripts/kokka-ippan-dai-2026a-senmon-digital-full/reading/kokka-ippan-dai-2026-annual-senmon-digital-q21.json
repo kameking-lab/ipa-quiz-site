@@ -142,7 +142,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述イ、記述エ、記述オです。",
+      "say": "正解は4番。一筆書きできるのは、イとエとオです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "連結グラフが一筆書きできるのは、次数が奇数の頂点が0個か2個の場合です。記述イ、記述エ、記述オがこの条件を満たします。",
+      "say": "頂点につながる線の本数を、次数と呼びます。一筆書きで途中の頂点に来たときは、入る線と出る線を1本ずつ使います。したがって奇数の本数を持てるのは、出発点と終点だけです。つながった図なら、奇数の頂点が0個か2個で一筆書きできます。この問題では、アとウが4個。イとエが2個。オは0個です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "一筆書きの判定では、辺の数が奇数になる頂点の個数を数えます。",
+      "say": "線が交差する位置も、頂点の印がなければ次数を数える頂点には入れません。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒、㋓",
-      "error_span": "㋐、㋒、㋓",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -182,7 +182,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "㋑、㋔",
-      "error_span": "㋑、㋔",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
-      "error_span": "㋑、㋒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -212,7 +212,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "㋓、㋔",
-      "error_span": "㋓、㋔",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -257,6 +257,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "一筆書きと奇数の頂点",
+      "rows": [
+        [
+          "ア・ウ",
+          "奇数の頂点が4個ずつなので不可"
+        ],
+        [
+          "イ・エ",
+          "奇数の頂点が2個ずつで可能"
+        ],
+        [
+          "オ",
+          "奇数の頂点が0個なので可能"
+        ]
+      ]
     }
   ]
 }

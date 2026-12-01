@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。5分の8です。",
+      "say": "正解は5番。指定された分数の値は5分の8です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "底を2にそろえて整理するとかっこ、3掛けるエックス足す2掛けるワイ、かっこ閉じの2乗イコール24掛けるエックス掛けるワイ、すなわちかっこ、3掛けるエックス引く2掛けるワイ、かっこ閉じの2乗イコール0になります。エックス、ワイイコール2、3を与式に代入すると45分の72イコール5分の8です。",
+      "say": "条件は、左の対数の底が4で係数が4、右の対数の底は2です。対数は、底を何乗すると中の数になるかを表します。底を2にそろえると、左はかっこで3エックス足す2ワイ、その全体を2乗した数の対数です。右は対数をまとめると、エックスとワイの積の24倍の対数になります。中の数を等しく置いて整理すると、3エックス引く2ワイをまとめて2乗した値がゼロです。エックスとワイの比が2対3なので、分数には2と3を入れられます。分子は72、分母は45で、約分すると5分の8です。",
       "transform_codes": [
         "format",
         "label",
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "対数の底をそろえると、積と平方の関係が見えてきます。",
+      "say": "分数の上下は同じ2次の式なので、エックスとワイの比だけで値が決まります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -156,7 +156,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3/4",
-      "error_span": "3/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -166,7 +166,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "36/35",
-      "error_span": "36/35",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -186,7 +186,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4/3",
-      "error_span": "4/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -263,6 +263,33 @@
       "literal": ":",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "対数の式からxとyの比を出す",
+      "rows": [
+        [
+          "底を2にそろえる",
+          "(3x + 2y)² ＝ 24xy"
+        ],
+        [
+          "整理",
+          "(3x − 2y)² ＝ 0 なので x:y ＝ 2:3"
+        ],
+        [
+          "比を代入",
+          "72 ÷ 45 ＝ 8/5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "log₄の係数 4",
+        "右辺の定数 2",
+        "x > 0、y > 0"
+      ]
     }
   ]
 }

@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ミュー掛けるエヌの2乗掛ける小文字のエル掛けるエスです。",
+      "say": "正解は2番。ミュー、エヌの2乗、小文字のエル、エスを掛けた値です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "磁束密度はミュー掛けるエヌ掛けるアイで、一巻き当たりの磁束はミュー掛けるエヌ掛けるアイ掛けるエスになります。全巻数エヌ掛ける小文字のエルを掛けて電流アイで割れば、自己インダクタンスはミュー掛けるエヌの2乗掛ける小文字のエル掛けるエスです。",
+      "say": "条件は単位の長さにエヌ回巻き、全体の長さがエル、断面積がエスです。電流をアイとします。コイル内の磁束密度はミューとエヌとアイの積です。面積エスを掛けると、1巻きを通り抜ける磁界の量が出ます。これが磁束です。全体ではエヌ掛けるエル回巻いているので、その回数を掛けます。自己インダクタンスは、全巻き分の磁束を電流で割った値です。",
       "transform_codes": [
         "label",
         "formula"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "インダクタンスには、各巻きに通る磁束と全巻数の両方が効きます。",
+      "say": "エヌは磁界を作る密度と巻き数の両方に出るので、答えで2乗になります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -178,7 +178,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "μnlS",
-      "error_span": "μnlS",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "μnS/l",
-      "error_span": "μnS/l",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "μn²S/l",
-      "error_span": "μn²S/l",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -218,7 +218,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "μnS/l²",
-      "error_span": "μnS/l²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "コイルの巻き数と磁束",
+      "rows": [
+        [
+          "磁束密度",
+          "B ＝ μnI"
+        ],
+        [
+          "1巻きの磁束",
+          "BS ＝ μnIS"
+        ],
+        [
+          "全巻きを貫く磁束",
+          "ψ ＝ (nl)μnIS"
+        ],
+        [
+          "電流で割る",
+          "L ＝ ψ/I ＝ μn²lS"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "単位長さあたり n巻き",
+        "長さ l",
+        "断面積 S",
+        "透磁率 μ"
+      ]
     }
   ]
 }

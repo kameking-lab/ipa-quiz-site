@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電源電圧に、1から自然対数の底の指数関数を引いた値を掛ける式で、指数は抵抗と容量の積で時刻を割った値にマイナスを付けたものです。",
+      "say": "正解は2番。1から小文字のイーの、マイナスティーをアールシーで割った指数の値を引き、電源電圧を掛けた式です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "抵抗とコンデンサに同じ電流が流れます。抵抗の電圧とコンデンサの電圧を足すと電源電圧に等しくなります。初めのコンデンサの電圧は0なので、はじめは急速に上がり、抵抗と容量の積で決まる速さで電源電圧に近づく式になります。",
+      "say": "条件は、最初の電荷がゼロで、時刻ゼロに電圧イーの電源をつなぐことです。抵抗アールと容量シーにつながった回路です。抵抗とコンデンサの電圧の和が電源の電圧です。初めはコンデンサの電圧がゼロで、大きな電流が流れます。コンデンサの電圧が上がるほど、電源との残りの差が小さくなって充電が遅くなります。その差は抵抗と容量の積を時間の尺度として、指数関数で減ります。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "抵抗と容量の積が、充電電圧の変化の速さを決めます。",
+      "say": "充電中は、コンデンサの電圧と電源電圧の差が少しずつ縮まります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "E[1－e^(－Ct/R)]",
-      "error_span": "E[1－e^(－Ct/R)]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "E[1－e^(－Rt/C)]",
-      "error_span": "E[1－e^(－Rt/C)]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ee^(－Ct/R)",
-      "error_span": "Ee^(－Ct/R)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ee^(－t/(CR))",
-      "error_span": "Ee^(－t/(CR))",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -307,6 +307,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "空のコンデンサの充電",
+      "rows": [
+        [
+          "電圧の和",
+          "E ＝ Ri + vC"
+        ],
+        [
+          "電流",
+          "i ＝ C × dvC/dt"
+        ],
+        [
+          "時定数",
+          "RC"
+        ],
+        [
+          "コンデンサの電圧",
+          "vC ＝ E[1 − exp(−t/RC)]"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "初めの電圧 0",
+        "電源 E",
+        "抵抗 R",
+        "容量 C"
+      ]
     }
   ]
 }

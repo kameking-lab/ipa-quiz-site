@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。かっこ、分子がエスの添字2、分母がエスの添字1の分数、かっこ閉じ掛けるエフの添字1です。",
+      "say": "正解は3番。エフ2は、エス1分のエス2をエフ1に掛けた力です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "連結した液体の同じ高さでは圧力が等しく、外側の大気圧も共通です。したがって分子がエフの添字1、分母がエスの添字1の分数イコール分子がエフの添字2、分母がエスの添字2の分数であり、エフの添字2イコールかっこ、分子がエスの添字2、分母がエスの添字1の分数、かっこ閉じ掛けるエフの添字1となります。",
+      "say": "条件は、軽いピストンの断面積がエス1とエス2で、液体でつながっていることです。静止したピストンは同じ高さにあります。圧力は、面積あたりにかかる力です。つながった液体の同じ高さでは、圧力が等しくなります。外の大気圧は両方に同じようにかかるので、加えた力の分だけを比べます。エフ1をエス1で割った値が、エフ2をエス2で割った値と等しいです。両辺にエス2を掛けます。",
       "transform_codes": [
         "formula"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "同じ高さの圧力を比べるには、力をそれぞれの断面積で割ります。",
+      "say": "同じ圧力にするなら、面積が大きいピストンにはその分大きい力が要ります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -175,7 +175,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "F₁",
-      "error_span": "F₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -185,7 +185,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(S₁/S₂)F₁",
-      "error_span": "(S₁/S₂)F₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -205,7 +205,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "[S₁/(S₁＋S₂)]F₁",
-      "error_span": "[S₁/(S₁＋S₂)]F₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -215,7 +215,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "[S₂/(S₁＋S₂)]F₁",
-      "error_span": "[S₂/(S₁＋S₂)]F₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -280,6 +280,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "同じ高さのピストンと圧力",
+      "rows": [
+        [
+          "圧力の条件",
+          "同じ高さなら液体の圧力は同じ"
+        ],
+        [
+          "大気圧を両辺から除く",
+          "F₁/S₁ ＝ F₂/S₂"
+        ],
+        [
+          "求める力",
+          "F₂ ＝ (S₂/S₁)F₁"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "断面積 S₁とS₂",
+        "力 F₁とF₂",
+        "ピストンは同じ高さ"
+      ]
     }
   ]
 }

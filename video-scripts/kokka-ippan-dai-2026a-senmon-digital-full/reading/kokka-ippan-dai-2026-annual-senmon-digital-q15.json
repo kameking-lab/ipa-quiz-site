@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。かっこ、2分のパイ、かっこ閉じ掛ける平方根、かっこ、分子がエル、分母がジーの分数、かっこ閉じ、平方根終わりです。",
+      "say": "正解は2番。時間は、2分のパイに、ジー分のエルの平方根を掛けた値です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "微小振動では単振り子の角振動数は平方根、かっこ、分子がジー、分母がエルの分数、かっこ閉じ、平方根終わりで、周期は2掛けるパイ掛ける平方根、かっこ、分子がエル、分母がジーの分数、かっこ閉じ、平方根終わりになります。振幅の端で静かに放して平衡位置へ初めて達するまでの時間は周期の4分の1なのでかっこ、2分のパイ、かっこ閉じ掛ける平方根、かっこ、分子がエル、分母がジーの分数、かっこ閉じ、平方根終わりです。",
+      "say": "条件は、糸の長さがエルで、重力加速度がジー、振れ角が十分に小さいことです。周期は、揺れが同じ場所と動き方に戻るまでの時間です。小さく振れる振り子は、ジー分のエルの平方根に2パイを掛けると周期が出ます。端から中央に行き、反対の端へ、また中央へ戻り、元の端までで1回です。最初に中央を通る時間は、4つの区間のうち最初の1つなので、周期を4で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "振幅の端から中央までは、微小振動の一周期の4分の1です。",
+      "say": "振り子を端で静かに放すと、一番下までは周期の4分の1です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "(π/4)√(L/g)",
-      "error_span": "(π/4)√(L/g)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(π/4)√(g/L)",
-      "error_span": "(π/4)√(g/L)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(π/2)√(g/L)",
-      "error_span": "(π/2)√(g/L)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "π√(g/L)",
-      "error_span": "π√(g/L)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -292,6 +292,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "振り子が一番下に来る時間",
+      "rows": [
+        [
+          "小さな振れの周期",
+          "T ＝ 2π√(L/g)"
+        ],
+        [
+          "端から中央",
+          "振動1回の1/4"
+        ],
+        [
+          "求める時間",
+          "T/4 ＝ (π/2)√(L/g)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "糸の長さ L",
+        "重力加速度 g",
+        "振れ角 θ は十分に小さい"
+      ]
     }
   ]
 }

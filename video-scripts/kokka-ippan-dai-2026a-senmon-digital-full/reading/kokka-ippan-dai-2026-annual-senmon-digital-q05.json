@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。半径は、4。面積は、16です。",
+      "say": "正解は1番。半径4のとき、面積の最大値は16です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "半径アールのとき円弧の長さは16引く2掛けるアールなので、面積は分子がアール掛けるかっこ、16引く2掛けるアール、かっこ閉じ、分母が2の分数イコール16引くかっこ、アール引く4、かっこ閉じの2乗です。したがって半径4のとき面積16が最大となります。",
+      "say": "条件は、円弧と2本の半径を足した長さが16です。半径をアールとすると、円弧は16から2アールを引いた長さです。扇形の面積は、半径と円弧の長さを掛けた半分です。式を整理すると、16から、アールと4の差の2乗を引く形になります。2乗はゼロ以上です。引く量をゼロにできる半径4のときが最大で、面積は16です。",
       "transform_codes": [
         "label",
         "formula"
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "周の長さが一定なら、半径を変えると円弧の長さも変わります。",
+      "say": "面積から引かれる2乗の部分がゼロになる半径が、最大にする半径です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -164,7 +164,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4／20",
-      "error_span": "4／20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -174,7 +174,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4／32",
-      "error_span": "4／32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6／16",
-      "error_span": "6／16",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -194,7 +194,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "6／20",
-      "error_span": "6／20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -241,6 +241,32 @@
       "literal": "r",
       "reading": "アール",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "周の長さが一定の扇形",
+      "rows": [
+        [
+          "円弧の長さ",
+          "16 − 2r"
+        ],
+        [
+          "面積",
+          "r(16 − 2r)/2 ＝ 16 − (r − 4)²"
+        ],
+        [
+          "最大",
+          "半径4なら面積16"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "周の長さ 16",
+        "半径は r が2本"
+      ]
     }
   ]
 }

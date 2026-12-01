@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは、アンド。空欄イは、四。空欄ウは、同様、それ自体を組み合わせて全ての回路を実現できるです。",
+      "say": "正解は2番。できる回路はアンド、エックスオアには4個、ノアも同じく全ての基本回路を作れます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図の二段目は同じ信号を二入力に与えるため、ナンドの出力を反転してアンドとなります。ナンド四つでエックスオアを実現でき、ノアも単独の組合せで全ての基本回路を実現できます。",
+      "say": "アンドは、入力が両方とも1のときに1を出します。ナンドは、その結果を反転します。2番では、後ろのナンドの両方の入力に同じ信号を入れます。これでもう1回反転し、アンドになります。入力が違うときに1を出すエックスオアは、最初のナンドの出力を二つの中間回路で使い回すと、4個で作れます。ノアも同じ値を両方に入れれば反転ができ、オアやアンドを組み立てられます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出力を反転する図はアンドを実現し、ナンド四つでエックスオアを作ることができます。ノアでもノット・オー掛けるアール・アンドが作れるため、実現できない回路があるという記述は誤りです。",
+      "say": "1番は、ノアだけでは作れない回路があるとしています。ノアだけで反転、オア、アンドを用意できるので、基本回路を組み合わせられます。",
       "transform_codes": [
         "label",
         "formula"
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アンドの判断とノアの完全性は妥当です。ナンドによるエックスオアでは最初のナンドの出力を二つの中間ゲートで共有できるため、四つのゲートで足りる。",
+      "say": "3番は、ナンドでエックスオアを作るのに最低5個としています。最初に二つの入力から作る値は、中間の両方に渡せるため、4個で足ります。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図の後段はナンド出力を反転するので、得られるのはオー掛けるアールではなくアンドです。ノアは入力を束ねるとノットになり、ノットを組み合わせてアンドとオー掛けるアールを作れる。",
+      "say": "4番では、ナンドを2段にするとオアになるとしています。このつなぎ方はナンドの出力を反転し、アンドに戻すものです。",
       "transform_codes": [
         "label",
         "formula"
@@ -213,7 +213,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ノアの完全性は妥当だが、図の出力はアンドです。ナンドでエックスオアを実現するには、両方の入力を受ける最初のゲートと二つの中間ゲート、最後のゲートの四つで足りる。",
+      "say": "5番は、できる回路をオア、エックスオアの最小数を5としています。後段で反転するのでアンドになり、エックスオアは4個で作れます。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "同じ信号をナンドの二入力に入れると、その信号が反転します。",
+      "say": "ナンドもノアも、同じ信号を入力に二つ入れると、信号を反転できます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -233,7 +233,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "AND／四／異なり、それ自体を組み合わせても実現できない回路がある",
-      "error_span": "AND／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -253,7 +253,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AND／五／同様、それ自体を組み合わせて全ての回路を実現できる",
-      "error_span": "AND／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -263,7 +263,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "OR／四／異なり、それ自体を組み合わせても実現できない回路がある",
-      "error_span": "OR／四／異なり、それ自体を組み合わせても実現できない回路がある",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -273,7 +273,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "OR／五／同様、それ自体を組み合わせて全ての回路を実現できる",
-      "error_span": "OR／五／同様、それ自体を組み合わせて全ての回路を実現できる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -373,6 +373,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "NANDで作るANDとXOR",
+      "rows": [
+        [
+          "NANDを2段",
+          "後段の両入力を同じにして反転し、ANDにする"
+        ],
+        [
+          "NANDを4個",
+          "最初の出力を2つの中間ゲートで共有してXOR"
+        ],
+        [
+          "NORだけでも",
+          "NOT・OR・ANDを組み立てられる"
+        ]
+      ]
     }
   ]
 }

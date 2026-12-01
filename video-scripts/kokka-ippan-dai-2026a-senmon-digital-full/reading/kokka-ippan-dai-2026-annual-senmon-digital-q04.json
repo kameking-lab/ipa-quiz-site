@@ -144,7 +144,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4分の27です。",
+      "say": "正解は2番。直線の高さエーは、4分の27です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "頂点から直線までの高さをエイチとすると、囲まれる面積はエイチの2分の3乗に比例する。8倍の面積差は高さの比4倍に対応するから、9引くエーイコール4分の9よりエーイコール4分の27です。",
+      "say": "条件は、放物線の頂点が高さ9で、エックス軸で切った領域の面積がもう一方の8倍です。頂点から切る水平線までの高さをエイチとします。放物線は横の距離の2乗に応じて下がります。だから、水平線との交点までの幅は、エイチの平方根に比例します。高さを4倍にすると横幅は2倍で、形全体の面積は8倍になります。エックス軸での高さの差は9です。求める線までの差はその4分の1の4分の9です。9からその差を引くと4分の27です。",
       "transform_codes": [
         "label",
         "formula"
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "放物線で囲む面積は、頂点から水平線までの高さの2分の3乗に比例します。",
+      "say": "面積8倍からまず高さの差4倍を求め、頂点の高さ9から引きます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -175,7 +175,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "49/8",
-      "error_span": "49/8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "15/2",
-      "error_span": "15/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -205,7 +205,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -215,7 +215,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -285,6 +285,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "放物線の上部にできる領域",
+      "rows": [
+        [
+          "高さ h の領域",
+          "半分の幅は√h、面積は h√h に比例"
+        ],
+        [
+          "高さの比",
+          "8 ＝ 4 × √4"
+        ],
+        [
+          "直線の高さ",
+          "(9 − a) ＝ 9/4 より a ＝ 27/4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "頂点の高さ 9",
+        "面積比 8対1"
+      ]
     }
   ]
 }

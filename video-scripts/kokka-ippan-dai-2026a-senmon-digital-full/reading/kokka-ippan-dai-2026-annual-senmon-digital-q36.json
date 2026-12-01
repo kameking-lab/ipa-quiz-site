@@ -146,7 +146,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。500マイクロファラドです。",
+      "say": "正解は4番。コンデンサは500マイクロファラドです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "抵抗とコイルの直列負荷のインピーダンスは、実部10オーム、虚部10オームです。その逆数の虚部はマイナス0.05ジーメンスです。コンデンサのアドミタンスの虚部は角周波数100と容量の積なので、これがプラス0.05ジーメンスなら打ち消し合います。容量は0.0005ファラド、つまり500マイクロファラドです。",
+      "say": "条件は、抵抗10オーム、コイル0.1ヘンリー、角周波数は毎秒100ラジアンです。力率1では電流と電圧の波がずれません。コイルの交流への抵抗に似た値は、100掛ける0.1で10オームです。直列の抵抗10とコイルの成分10を合わせ、その逆数を取ると、流れやすさのうちずれを作る成分はマイナス0.05ジーメンスです。コンデンサが作る逆向きの成分は、容量に100を掛けた値です。0.05を100で割って、500マイクロファラドです。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "並列回路ではアドミタンスの虚部を足し合わせて、打ち消す条件を求めます。",
+      "say": "並列の枝の電流を足すと、コイルとコンデンサの逆向きのずれを打ち消せます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "10 μF",
-      "error_span": "10 μF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "100 μF",
-      "error_span": "100 μF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "200 μF",
-      "error_span": "200 μF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1000 μF",
-      "error_span": "1000 μF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -332,6 +332,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "コンデンサで力率を1にする",
+      "rows": [
+        [
+          "コイル",
+          "100 × 0.1 ＝ 10 Ω"
+        ],
+        [
+          "直列枝の流れやすさ",
+          "1/(10 + j10) ＝ 0.05 − j0.05 S"
+        ],
+        [
+          "ずれを打ち消す",
+          "100C ＝ 0.05"
+        ],
+        [
+          "容量",
+          "C ＝ 0.0005 F ＝ 500 μF"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "抵抗 10 Ω",
+        "コイル 0.1 H",
+        "角周波数 100 rad/s",
+        "目標力率 1"
+      ]
     }
   ]
 }

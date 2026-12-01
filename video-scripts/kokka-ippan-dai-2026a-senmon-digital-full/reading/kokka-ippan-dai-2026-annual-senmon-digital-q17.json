@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。かっこ、2分の15、かっこ閉じ掛けるピー掛けるブイです。",
+      "say": "正解は5番。気体が吸収した熱は、ピーとブイの積の2分の15倍です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "圧力ピーを保ったまま体積がブイから4ブイへ増えるので、体積の増加は3ブイです。単原子理想気体の内部エネルギーの増加は、圧力と体積増加の積の2分の3倍です。気体はさらに圧力と体積増加の積だけ仕事をするので、合計はピーとブイの積の2分の15倍です。",
+      "say": "条件は、気体が1モルで圧力はピーのまま、体積がブイから4ブイです。増えた体積は3ブイです。受け取った熱は、気体の中のエネルギーを増やす分と、外を押し広げる分に分かれます。単原子の理想気体では、内部エネルギーの増加は、圧力と体積の増加の積の1.5倍です。ここではピーとブイの積の2分の9倍です。外を押す仕事は圧力と体積の増加の積なので3ピー・ブイ。合わせると2分の15ピー・ブイです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "吸収した熱は、内部エネルギーの増加と外へした仕事に分かれます。",
+      "say": "気体の内部に増えた分と、気体が外へした仕事を足すと、吸収熱が出ます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -159,7 +159,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "－3PV",
-      "error_span": "－3PV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -169,7 +169,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "－(3/2)PV",
-      "error_span": "－(3/2)PV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(3/2)PV",
-      "error_span": "(3/2)PV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(9/2)PV",
-      "error_span": "(9/2)PV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -286,6 +286,37 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "定圧膨張で吸収する熱",
+      "rows": [
+        [
+          "体積の変化",
+          "4V − V ＝ 3V"
+        ],
+        [
+          "内部エネルギーの増加",
+          "(3/2)P × 3V ＝ (9/2)PV"
+        ],
+        [
+          "気体がする仕事",
+          "P × 3V ＝ 3PV"
+        ],
+        [
+          "吸収した熱",
+          "(9/2)PV + 3PV ＝ (15/2)PV"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "気体 1 mol",
+        "圧力 P は一定",
+        "体積 V → 4V"
+      ]
     }
   ]
 }

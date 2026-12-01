@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1.43です。",
+      "say": "正解は3番。点シーのワイ座標は1.43です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーからシーまでのエックスの増分は0.84で、エーからビーまでの増分2.94の7分の2です。ワイの値は1.79足す分子がかっこ、0.53引く1.79、かっこ閉じ掛ける2、分母が7の分数イコール1.43になります。",
+      "say": "条件は、点エーが横2.38、縦1.79、点ビーが横5.32、縦0.53です。点シーの横は3.22です。線形補間とは、二つの点を直線でつないで途中の値を求めることです。エーからシーまでは横に0.84進みます。エーからビーまでは2.94なので、進んだ割合は7分の2です。縦は全体で1.26下がるので、シーまではその7分の2、0.36だけ下がります。エーの高さ1.79から引くと1.43です。",
       "transform_codes": [
         "label",
         "formula"
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "線形補間では、横の距離の割合を縦の変化量にも使います。",
+      "say": "横に進んだ割合を出し、縦にも同じ割合だけ変化させます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.07",
-      "error_span": "1.07",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -163,7 +163,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.25",
-      "error_span": "1.25",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -183,7 +183,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1.72",
-      "error_span": "1.72",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -193,7 +193,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2.02",
-      "error_span": "2.02",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -250,6 +250,33 @@
       "literal": "x",
       "reading": "エックス",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "2点間の位置から高さを出す",
+      "rows": [
+        [
+          "横の位置の割合",
+          "(3.22 − 2.38)/(5.32 − 2.38) ＝ 0.84/2.94 ＝ 2/7"
+        ],
+        [
+          "縦の変化",
+          "(0.53 − 1.79) × 2/7 ＝ −0.36"
+        ],
+        [
+          "Cの高さ",
+          "1.79 − 0.36 ＝ 1.43"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A (2.38, 1.79)",
+        "B (5.32, 0.53)",
+        "Cのx座標 3.22"
+      ]
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。12分の平方根、2です。",
+      "say": "正解は1番。体積は12分のルート2です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "底面積は4分の平方根、3で、底面の重心から頂点までの高さは平方根、かっこ、3分の2、かっこ閉じ、平方根終わりです。これらを掛けて3で割ると、体積は12分の平方根、2になります。",
+      "say": "条件は、全ての辺が長さ1です。底面は正三角形なので、面積は4分のルート3です。上の頂点の真下は、底面の中心です。中心から底面の角までの距離は、ルート3分の1です。上の頂点と底面の角を結ぶ辺を斜めの辺と考えると、直角三角形ができます。高さの2乗は、斜めの辺の2乗の1から、底面側の距離の2乗、3分の1を引いた値です。高さは3分の2の平方根です。底面積と高さを掛け、角すいなので3で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "正四面体の高さは、底面の正三角形の重心から頂点までの垂直距離です。",
+      "say": "正四面体の高さを直角三角形で求めてから、底面積を使います。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "√3/12",
-      "error_span": "√3/12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "√2/6",
-      "error_span": "√2/6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "√3/6",
-      "error_span": "√3/6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "√3/4",
-      "error_span": "√3/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -258,6 +258,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "正四面体の底面積と高さ",
+      "rows": [
+        [
+          "底面の正三角形",
+          "面積 √3/4"
+        ],
+        [
+          "底面の中心から頂点まで",
+          "直角三角形から高さ √(2/3)"
+        ],
+        [
+          "体積",
+          "√3/4 × √(2/3) ÷ 3 ＝ √2/12"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "すべての辺の長さ 1",
+        "底面中心から角まで 1/√3"
+      ]
     }
   ]
 }

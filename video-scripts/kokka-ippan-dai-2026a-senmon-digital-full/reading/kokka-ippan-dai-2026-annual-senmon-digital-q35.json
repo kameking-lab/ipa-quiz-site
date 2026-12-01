@@ -164,7 +164,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは、無負荷試験。空欄イは、拘束試験。空欄ウは、エスイコール0です。",
+      "say": "正解は1番。無負荷試験、拘束試験、すべりはゼロ、の順です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "無負荷では回転子の速度が同期速度に近く、すべりを0とみなすと励磁側の情報が得られる。拘束試験では回転子が止まってエスイコール1になるため、直列の巻線抵抗や漏れリアクタンスを調べられる。",
+      "say": "誘導電動機では回転する磁界に引かれて回転子が回ります。すべりは磁界の速さに対し、回転子がどれだけ遅れるかの割合です。1番の無負荷試験では磁界とほぼ同じ速さで回り、すべりをゼロとみなせます。磁界を作る働きの情報が得られます。拘束試験では回転子を止めるので、すべりは1です。巻線の抵抗など直列部分の性質を調べられます。",
       "transform_codes": [
         "formula"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "試験の順序は合っているが、エスイコール1は回転子が止まる拘束時の条件です。無負荷では同期速度に近く、エスは0に近い。",
+      "say": "2番は無負荷のすべりを1としています。1は回転子が止まるときで、無負荷ならゼロに近くなります。",
       "transform_codes": [
         "label",
         "formula"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "無負荷では回転速度と同期速度の差が小さくなる。すべりはこの差を同期速度で割った値なので、無限大ではなく0に近い。",
+      "say": "3番はすべりを無限大としています。磁界と回転子の速さが近いとき、二つの速さの差を使うすべりはゼロに近づきます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エスイコール0とみなすのは無負荷試験です。拘束試験では回転速度を0にして、直列の巻線抵抗と漏れリアクタンスに関する情報を得ます。",
+      "say": "4番は磁界を作る働きを調べる試験を拘束としています。回転させながら負荷をかけない、無負荷試験の方で調べます。",
       "transform_codes": [
         "formula"
       ],
@@ -213,7 +213,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "回転子を拘束したときは回転速度0なので、すべりは1です。励磁アドミタンスを主に調べるのは、すべりを0とみなせる無負荷試験です。",
+      "say": "5番は拘束試験で、すべりは無限大としています。回転子の速さがゼロなら、速さの差を磁界の速さで割ると1です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "回転子の状態によって、励磁側と巻線側で測れる量が変わります。",
+      "say": "自由に回す無負荷試験と止める拘束試験では、すべりが逆の端になります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -241,7 +241,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "無負荷試験／拘束試験／s＝1",
-      "error_span": "無負荷試験／拘束試験／s＝1",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "無負荷試験／拘束試験／sは無限大",
-      "error_span": "無負荷試験／拘束試験／sは無限大",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -261,7 +261,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "拘束試験／無負荷試験／s＝0",
-      "error_span": "拘束試験／無負荷試験／s＝0",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -271,7 +271,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "拘束試験／無負荷試験／sは無限大",
-      "error_span": "拘束試験／無負荷試験／sは無限大",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -386,6 +386,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "compare",
+      "title": "誘導電動機の2種類の試験",
+      "rows": [
+        [
+          "無負荷",
+          "回転子は同期速度に近い、s ≈ 0"
+        ],
+        [
+          "拘束",
+          "回転子を止める、s ＝ 1"
+        ],
+        [
+          "調べる部分",
+          "無負荷は励磁、拘束は直列の抵抗など"
+        ]
+      ]
     }
   ]
 }

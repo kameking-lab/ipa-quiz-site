@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エスの二乗分の1から、イーのマイナスエス乗を含む二つの項を引く式です。",
+      "say": "正解は4番。エスの2乗の逆数から、指数を掛けた2つの項を引く式です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エフが0ではない時刻0から1まで、ティーとイーのマイナスエスティー乗の積を積分します。部分積分すると、境界の項はイーのマイナスエス乗をエスで割った値のマイナスです。残る積分は、1からイーのマイナスエス乗を引いた値を、エスの二乗で割ったものです。二つを足すと4番です。",
+      "say": "条件は、時刻ティーがゼロから1の手前では関数がティーで、1以降はゼロです。ラプラス変換では、関数に時刻ごとの重みを掛け、時間方向に足します。ティーとイーのマイナスエスティー乗の積をゼロから1まで積分します。部分積分という積を扱う計算で、ティーの微分を1にします。端の値の差は、イーのマイナスエス乗をエスで割った値のマイナスです。残る積分は、1引くイーのマイナスエス乗を、エスの2乗で割った値です。",
       "transform_codes": [
         "format",
         "label",
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "関数値が0になる区間は、ラプラス変換の積分に寄与しません。",
+      "say": "関数がゼロでない区間だけを積分し、端の項と残る積分を合わせます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -181,7 +181,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1/s",
-      "error_span": "1/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -191,7 +191,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1/s²",
-      "error_span": "1/s²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -201,7 +201,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1/s²－(1/s²)e^(－s)",
-      "error_span": "1/s²－(1/s²)e^(－s)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1/s²－(1/s²)e^(－2s)－(1/s)e^(－2s)",
-      "error_span": "1/s²－(1/s²)e^(－2s)－(1/s)e^(－2s)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -366,6 +366,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "時刻0から1までのラプラス変換",
+      "rows": [
+        [
+          "積分範囲",
+          "∫₀¹ t exp(−st) dt"
+        ],
+        [
+          "部分積分の端の項",
+          "−exp(−s)/s"
+        ],
+        [
+          "残る積分",
+          "(1 − exp(−s))/s²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0 ≤ t < 1 では f(t) ＝ t",
+        "1 ≤ t では f(t) ＝ 0"
+      ]
     }
   ]
 }

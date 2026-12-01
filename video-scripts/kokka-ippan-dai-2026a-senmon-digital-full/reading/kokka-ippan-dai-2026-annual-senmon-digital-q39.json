@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。3番の行を、格納先の要素への加算代入に書き換える方法です。",
+      "say": "正解は5番。上書きを足し算に替える方法では、結果が28になります。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "3と7をそれぞれ二乗して40で割ると、どちらも余りは9です。3番の行を加算代入に変えると、同じ要素に3と7が足されて10になります。読み出しでも3と7の添字が同じなので、その10を2回足し、さらに8を足して28になります。",
+      "say": "条件は入力が3、7、8で、しまう場所は40個です。ハッシュは値からしまう場所の番号を求める計算です。3と7は2乗を40で割るとどちらも余りが9です。5番は同じ場所に3と7を足し、10を入れます。読むときの番号は変わらないので、3の分も7の分も同じ10を読みます。8は別の場所から1回読み、合わせると28です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "3、7、8の40による剰余は全て異なります。各値が別の要素に保存され、読み戻して足すと18になるため妥当です。",
+      "say": "1番は2乗せず、値を40で割った余りを使います。3、7、8は違う番号なので、それぞれ1回ずつ読みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "三乗を40で割った剰余は順に27、23、32になります。三つの値の格納位置が重ならず、参照時にも同じ場所を使うため18が得られる。",
+      "say": "2番は2乗を3乗に替えて余りを出します。番号は27、23、32と違うので、上書きは起きません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -187,7 +187,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "元のハッシュで3と7はどちらも添字9になるが、衝突した7の添字を再ハッシュすれば1に移る。読み出すときも同じ添字1を使うので、値3と7を1回ずつ足せる。",
+      "say": "3番はぶつかった番号9をもう一度ハッシュします。7の保存先が1に変わり、読むときも1を使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -195,7 +195,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "7が添字9で衝突したとき、空いている添字10に移して格納する。読み出すときもこの変更を再現するため、出力は18になります。",
+      "say": "4番はぶつかったら次の番号へ移します。7は9の次の10に移り、読むときも10を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -203,7 +203,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "格納先の衝突を解消しない変更では、格納値を変えても同じ場所を再び読みます。",
+      "say": "格納時に値を足しても、読み出し時に同じ場所を2回数える問題は残ります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①の行を、「return val % 40;」と書き換える。",
-      "error_span": "①の行を、「return val % 40;」と書き換える。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①の行を、「return val * val * val % 40;」と書き換える。",
-      "error_span": "①の行を、「return val * val * val % 40;」と書き換える。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -233,7 +233,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "②の行の直後に、「if(coll[i]) address = hash(address);」を追加する。さらに、④の行の直後に、「if(coll[i]) address = hash(address);」を追加する。",
-      "error_span": "②の行の直後に、「if(coll[i]) address = hash(address);」を追加する。さらに、④の行の直後に、「if(coll[i]) address = hash(address);」を追加する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "②の行の直後に、「if(coll[i]) address = (address + 1) % 40;」を追加する。さらに、④の行の直後に、「if(coll[i]) address = (address + 1) % 40;」を追加する。",
-      "error_span": "②の行の直後に、「if(coll[i]) address = (address + 1) % 40;」を追加する。さらに、④の行の直後に、「if(coll[i]) address = (address + 1) % 40;」を追加する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -378,6 +378,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "同じ格納先を繰り返し読む",
+      "rows": [
+        [
+          "元の書込み先",
+          "3²と7²を40で割った余りは9、8²の余りは24"
+        ],
+        [
+          "位置9に加算",
+          "3 + 7 ＝ 10"
+        ],
+        [
+          "同じ位置を2回読む",
+          "10 + 10 + 8 ＝ 28"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "入力 3、7、8",
+        "格納先 40個",
+        "目標の合計 18"
+      ]
     }
   ]
 }

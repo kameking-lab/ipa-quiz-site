@@ -158,7 +158,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは、標本化。空欄イは、量子化。空欄ウは、符号化です。",
+      "say": "正解は2番。順番は標本化、量子化、符号化です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一定の時間間隔で振幅を取り出すのが標本化で、その振幅を離散的な段階に当てはめるのが量子化です。離散値をビット列で表す工程が符号化です。",
+      "say": "連続した音の波をコンピューターで扱うには、時間と数値を区切ります。2番の最初の標本化は、一定の間隔を刻み、その時点の波の高さを取ることです。量子化では、取った高さを決められた近い段階に丸めます。最後の符号化は、その段階をゼロと1の並びに置き換えることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最初に一定時間ごとに信号値を取り出すのは標本化です。振幅を整数値に近似する量子化が先で、その値をビット列にする符号化が後になります。",
+      "say": "1番は標本化のすぐ後で符号化します。取った高さを決められた段階にする量子化が先です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "二番目の量子化は妥当だが、最初は標本化で時間軸上の値を取り出す。各離散値を0と1の並びに変換する工程が符号化です。",
+      "say": "3番の最初はビットに直す符号化です。先に時間ごとの波の高さを取り出して、変換する値を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "量子化は振幅値を離散化する後段の工程です。それに先立って時間を区切り、各時点の値を取り出す標本化を行います。",
+      "say": "4番は高さを丸める量子化を先にします。まず時刻を区切り、次にその時点の高さを丸めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "波形の変換で先に行うのは、一定間隔で値を取り出す標本化です。次に振幅を量子化し、最後に符号化する。",
+      "say": "5番は最後に標本化としています。値を取り出すのが標本化、最後にゼロと1に直すのが符号化です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -208,7 +208,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "時刻を区切り、振幅を段階に分け、その段階をビットで表す順序です。",
+      "say": "時間で区切り、高さを丸め、その段階をビットで表す順です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "標本化／符号化／量子化",
-      "error_span": "標本化／符号化／量子化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "符号化／量子化／標本化",
-      "error_span": "符号化／量子化／標本化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -248,7 +248,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "量子化／標本化／符号化",
-      "error_span": "量子化／標本化／符号化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -258,7 +258,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "量子化／符号化／標本化",
-      "error_span": "量子化／符号化／標本化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -333,6 +333,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "波形をビット列にする",
+      "rows": [
+        [
+          "標本化",
+          "一定の時間ごとに値を取る"
+        ],
+        [
+          "量子化",
+          "値を決められた段階に丸める"
+        ],
+        [
+          "符号化",
+          "各段階を0と1で表す"
+        ]
+      ]
     }
   ]
 }

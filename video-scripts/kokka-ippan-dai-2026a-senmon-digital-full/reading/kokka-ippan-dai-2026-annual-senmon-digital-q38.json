@@ -163,7 +163,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは、正規。空欄イは、2のエヌ乗。空欄ウは、存在するです。",
+      "say": "正解は2番。正規文法、2のエヌ乗、3状態のものが存在する、の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "有限オートマトンは正規言語を受理し、イプシロン閉包を取る部分集合構成で状態数の上限は2のエヌ乗となります。図は一つ以上のエーに零個以上のビーが続く列を受理し、未定義の推移を拒否とすれば開始・エーの列・ビーの列の3状態で表せる。",
+      "say": "有限オートマトンは、文字を読むたびに決められた状態へ進む仕組みです。イプシロン推移なら文字を読まずに進みます。2番の正規文法で作る文字列は、この仕組みで判定できます。今あり得る状態の組合せを1つの状態とします。元の状態を入れるかはそれぞれ2通りなので、最大で2のエヌ乗通りです。図が受け入れるのは小文字のエーが1個以上あり、その後に小文字のビーがゼロ個以上の列です。不正な移動はそこで拒否する表し方なら、開始、エーの途中、ビーの途中の3状態です。",
       "transform_codes": [
         "label",
         "formula"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正規文法という選択は合っている。部分集合構成では元のエヌ状態の部分集合を一つの状態にするので、一般に上限はエヌではなく2のエヌ乗となります。",
+      "say": "1番は決定化しても状態はエヌ個までとしています。同時に候補になる状態の組合せは2のエヌ乗個まであります。",
       "transform_codes": [
         "label",
         "formula"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正規文法と2のエヌ乗は妥当です。図の言語は、エーを一つ以上読んだ状態と、その後ビーを読んだ状態を受理とし、許されない推移を描かない3状態で表せる。",
+      "say": "3番は3状態のものがないとしています。エーを読む前、エーを1個以上読んだ後、その後にビーを読んだ状態を区別すれば表せます。",
       "transform_codes": [
         "label",
         "formula"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般の文脈自由言語には有限オートマトンで受理できないものがあります。有限オートマトンで必ず受理できるのは正規言語であり、決定化の上限は2のエヌ乗個です。",
+      "say": "4番は文脈自由文法なら必ず判定できるとしています。決まった数の状態しか持たないので、文脈自由文法の全てには使えません。",
       "transform_codes": [
         "formula"
       ],
@@ -216,7 +216,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2のエヌ乗の上限は妥当です。正規文法が適切で、図では開始・一つ以上のエーを読んだ状態・続くビーを読んだ状態の三つで受理経路を表せる。",
+      "say": "5番も文脈自由文法を挙げています。この仕組みで必ず扱えるのは正規文法です。図の3状態では、空の入力を開始状態で拒否できます。",
       "transform_codes": [
         "label",
         "formula"
@@ -227,7 +227,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "複数の候補状態の集合を、決定性オートマトンの一つの状態として扱えます。",
+      "say": "同時にあり得る状態をひとまとめにすると、読み進める先を1つに決められます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -237,7 +237,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正規／n／存在しない",
-      "error_span": "正規／n／存在しない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -257,7 +257,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "正規／2ⁿ／存在しない",
-      "error_span": "正規／2ⁿ／存在しない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -267,7 +267,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "文脈自由／n／存在する",
-      "error_span": "文脈自由／n／存在する",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -277,7 +277,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "文脈自由／2ⁿ／存在しない",
-      "error_span": "文脈自由／2ⁿ／存在しない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-17"
@@ -387,6 +387,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "状態の候補をまとめて判定",
+      "rows": [
+        [
+          "対象",
+          "正規文法で作る記号列"
+        ],
+        [
+          "決定化",
+          "n個の状態の組合せは最大2ⁿ個"
+        ],
+        [
+          "例",
+          "開始、aを1個以上読んだ、bを読み始めたの3状態"
+        ]
+      ]
     }
   ]
 }

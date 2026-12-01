@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。3分の55アンペアです。",
+      "say": "正解は5番。電源から流れ出す電流は、3分の55アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "抵抗を含まない導線で結ばれた点は同電位なので、三つの抵抗は並列です。枝電流の和は1分の10足す2分の10足す3分の10イコール3分の55アンペアとなります。",
+      "say": "条件は電源が10ボルトで、抵抗が1、2、3オームです。左端と下端は抵抗なしでつながり、同じ電位です。右端と上端も同じ電位です。ひし形に見えても、3本の抵抗は全て同じ二つの電位の間にあります。つまり並列なので、どの抵抗にも10ボルトずつかかります。電流は電圧を抵抗で割り、10アンペア、5アンペア、3分の10アンペアです。これを足すと3分の55アンペアです。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "抵抗を通らず導線だけでつながる点は同電位として整理できます。",
+      "say": "図の見た目より、抵抗なしでつながった点をまとめて考えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5/3 A",
-      "error_span": "5/3 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "10/3 A",
-      "error_span": "10/3 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "25/3 A",
-      "error_span": "25/3 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10 A",
-      "error_span": "10 A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -266,6 +266,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "並列の3本の抵抗に流れる電流",
+      "rows": [
+        [
+          "同じ2つの接点に注目",
+          "1 Ω、2 Ω、3 Ωの全てに10 V"
+        ],
+        [
+          "各枝の電流",
+          "10 A、5 A、10/3 A"
+        ],
+        [
+          "電源の電流",
+          "10 + 5 + 10/3 ＝ 55/3 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電源 10 V",
+        "抵抗 1 Ω、2 Ω、3 Ω"
+      ]
     }
   ]
 }

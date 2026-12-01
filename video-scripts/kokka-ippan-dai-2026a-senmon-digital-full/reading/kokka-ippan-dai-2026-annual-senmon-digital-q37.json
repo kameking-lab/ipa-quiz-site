@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述ア、記述イです。",
+      "say": "正解は2番。挿入にかかる時間のアと、容量管理のイです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "配列では挿入位置より後ろをずらし、リストでは先頭からエヌ番目までたどるので、どちらもエヌの影響を受けます。配列のキューには容量の確認や確保が要るが、リストでは節点を追加できます。",
+      "say": "配列は番号の付いた場所にデータが並びます。リストは次のデータへの目印を順にたどる形です。2番のアでは、配列のエヌ番目はすぐ分かりますが、挿すときに後ろをずらします。リストは差し込む場所までたどります。どちらも時間はエヌの影響を受けます。イのように、配列で順番待ちを作るなら満杯かを確かめます。リストは通常、つなぐ要素を追加できます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述アは妥当です。配列の長さを超える場合の処理が必要で、リストなら通常は節点を追加できるとする記述イも妥当です。",
+      "say": "1番はアだけを選びました。配列で順番待ちを作ると容量を確かめるので、その違いを述べたイも妥当です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述アは妥当だが、リストの節点にはデータのほかにリンクを保存する必要があります。空きがなく同じデータを格納する配列に比べ、リストが要素当たりの容量を減らすという記述ウは誤りです。",
+      "say": "3番は1要素の容量を減らせるというウを含みます。空きのない配列と同じデータを格納するなら、リストにはリンク分の記憶が加わります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イの容量管理の説明は妥当です。挿入位置の探索と挿入を合わせると、配列でもリストでもエヌに応じた処理があるので記述アも入る。",
+      "say": "4番は容量管理のイだけです。配列は後ろを移し、リストは目的の場所まで進むので、時間が位置に左右されるアも妥当です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述イは妥当だが、リストは各要素で次の節点のアドレスなどを別途記憶する。空きのない配列に比べ、同じデータの格納に必要な要素当たりの容量を抑えられるとはいえません。",
+      "say": "5番は容量管理のイに記憶容量についてのウを加えています。リストには次の要素へのリンクも必要なので、ウは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "配列で要素をずらす時間と、リストで要素をたどる時間を分けて考えます。",
+      "say": "配列は挿入後の移動、リストは挿入場所への移動に時間がかかります。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "㋐",
-      "error_span": "㋐",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒",
-      "error_span": "㋐、㋒",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -222,7 +222,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "㋑",
-      "error_span": "㋑",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -232,7 +232,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "㋑、㋒",
-      "error_span": "㋑、㋒",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -279,6 +279,27 @@
       "literal": "n",
       "reading": "エヌ",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "配列とリストを比べる",
+      "rows": [
+        [
+          "配列",
+          "位置はすぐ分かるが、挿入で後ろをずらす"
+        ],
+        [
+          "リスト",
+          "先頭から目的の位置まで順にたどる"
+        ],
+        [
+          "記憶容量",
+          "リストは次の要素へのリンクも格納"
+        ]
+      ]
     }
   ]
 }

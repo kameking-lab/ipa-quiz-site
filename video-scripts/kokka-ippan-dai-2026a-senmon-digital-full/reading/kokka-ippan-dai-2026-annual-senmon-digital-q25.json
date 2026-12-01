@@ -142,7 +142,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。3台を直列にした枝と1台の枝を並列です。",
+      "say": "正解は2番。イの、3台を直列につないだ枝と1台の枝を並列にした構成です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述イは3台直列の枝と1台だけの枝を並列にする。両方の枝が止まる確率を1から引くと1引くかっこ、1引く0.75の3乗、かっこ閉じ掛けるかっこ、1引く0.75、かっこ閉じ近似して0.855となり、五つの中で最も高い。",
+      "say": "条件は、装置が4台で、どれも稼働率が0.75です。直列の枝は全台が動く必要があり、並列の枝は片方でも動けば足ります。イの長い枝は3台が一緒に動くので、0.75の3乗です。別の1台の枝は0.75です。両方の枝が止まる確率は、長い枝が止まる確率と、短い枝が止まる0.25を掛けた値です。1からそれを引くと約0.855になります。4台全部の直列は約0.316です。2台ずつの直列の枝を並列にしたウは約0.809です。両端の1台ずつが止まると動けないエは約0.527です。3台の並列にもう1台を直列にしたオは約0.738です。イが最も高くなります。",
       "transform_codes": [
         "label",
         "formula"
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "並列部分は、全てが止まる確率を1から引いて稼働率を求めます。",
+      "say": "並列の稼働率は、動かない唯一の場合である全枝停止を1から引くと求められます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "㋐",
-      "error_span": "㋐",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "㋒",
-      "error_span": "㋒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "㋓",
-      "error_span": "㋓",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "㋔",
-      "error_span": "㋔",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -278,6 +278,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "4台の装置を組み合わせる",
+      "rows": [
+        [
+          "イの直列3台の枝",
+          "0.75³ ＝ 0.421875"
+        ],
+        [
+          "イの2枝とも停止",
+          "(1 − 0.421875) × 0.25"
+        ],
+        [
+          "イの稼働",
+          "1 − 両枝の停止確率 ≈ 0.855"
+        ],
+        [
+          "他の構成",
+          "ア 約0.316、ウ 約0.809、エ 約0.527、オ 約0.738"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "装置 4台",
+        "1台の稼働率 0.75",
+        "1台の停止確率 0.25"
+      ]
     }
   ]
 }

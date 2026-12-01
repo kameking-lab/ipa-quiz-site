@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。かっこ、分子が2掛けるイプシロンの添字0掛けるエス、分母が3掛けるディーの分数、かっこ閉じ掛けるブイの2乗です。",
+      "say": "正解は1番。2とイプシロンゼロと面積エスと電圧ブイの2乗を掛け、3ディーで割ったエネルギーです。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "誘電体の部分と真空の部分は電界に沿って直列です。各部分の厚さは等しく、誘電体の誘電率が真空の2倍なので、各容量の逆数を足して逆数に戻すと、全体の容量が求まります。その容量の半分に電圧の二乗を掛けると、分子が2掛けるイプシロンの添字0掛けるエス掛けるブイの二乗、分母が3掛けるディーです。",
+      "say": "条件は板の間隔がディー、面積がエスです。半分が真空、残り半分の材料の誘電率は真空の2倍です。誘電率は電荷のためやすさに関わります。板に垂直な方向へ二つの層を順に通るので、直列に並んだと考えます。各容量は誘電率に面積を掛け、厚さで割ります。真空側は2イプシロンゼロエスをディーで割り、材料側はその2倍です。直列なのでそれぞれの逆数を足してから、その合計の逆数を取ります。容量に電圧の2乗を掛けた半分がエネルギーです。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "電界の方向に材料が重なると、それぞれの容量は直列として扱えます。",
+      "say": "厚さ方向の2層を直列として容量を出し、そこからエネルギーを求めます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(3ε₀S/4d)V²",
-      "error_span": "(3ε₀S/4d)V²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(ε₀S/d)V²",
-      "error_span": "(ε₀S/d)V²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(3ε₀S/2d)V²",
-      "error_span": "(3ε₀S/2d)V²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -217,7 +217,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "(8ε₀S/3d)V²",
-      "error_span": "(8ε₀S/3d)V²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -312,6 +312,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "真空と誘電体の直列モデル",
+      "rows": [
+        [
+          "真空部分",
+          "C₁ ＝ 2ε₀S/d"
+        ],
+        [
+          "誘電体部分",
+          "C₂ ＝ 4ε₀S/d"
+        ],
+        [
+          "直列の容量",
+          "C ＝ 4ε₀S/(3d)"
+        ],
+        [
+          "エネルギー",
+          "CV²/2 ＝ 2ε₀SV²/(3d)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "極板間隔 d",
+        "面積 S",
+        "各層の厚さ d/2",
+        "誘電率 ε₀と2ε₀"
+      ]
     }
   ]
 }

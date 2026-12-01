@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは、1。空欄イは、7掛ける10です。",
+      "say": "正解は3番。有効数字は1桁で、積は7掛ける10です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "0.03の先頭の0は位を示すだけで、有効数字は3の1桁です。積69を1桁に丸めると7掛ける10になります。",
+      "say": "条件は測定値が0.03と、2.3掛ける10の3乗です。有効数字は測った精度を表す意味のある桁です。0.03の先頭のゼロは小数点からの位置を示すだけです。意味のある桁は3の1桁です。二つをそのまま掛けると69。答えは有効数字の少ない方にそろえ、1桁に丸めて7掛ける10と書きます。",
       "transform_codes": [
         "formula"
       ],
@@ -159,7 +159,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "先頭の0は桁の位置を示し、乗算結果は少ない方の有効数字にそろえます。",
+      "say": "数を掛けた後、最も少ない有効数字の桁数にそろえます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1／6.9×10",
-      "error_span": "1／6.9×10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1／7.0×10",
-      "error_span": "1／7.0×10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -199,7 +199,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3／6.9×10",
-      "error_span": "3／6.9×10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -209,7 +209,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3／7×10",
-      "error_span": "3／7×10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -291,6 +291,32 @@
       "literal": "3/7×10",
       "reading": "7分の3掛ける10",
       "meaning": "数式"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "掛け算の有効数字",
+      "rows": [
+        [
+          "0.03",
+          "先頭の0を数えず1桁"
+        ],
+        [
+          "積",
+          "2.3 × 10³ × 0.03 ＝ 69"
+        ],
+        [
+          "1桁に丸める",
+          "7 × 10"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2.3 × 10³ は2桁",
+        "0.03 は1桁"
+      ]
     }
   ]
 }

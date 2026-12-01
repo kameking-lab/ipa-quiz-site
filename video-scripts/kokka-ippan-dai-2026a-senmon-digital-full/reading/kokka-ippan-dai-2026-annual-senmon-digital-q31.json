@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。2ボルト、3アールです。",
+      "say": "正解は3番。電流は2とブイを掛けて、3アールで割った値です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "上下対称の接点は同電位で、左右対称に電源をつないだ中央の三点も中間電位になります。左から2分のアール、4分のアール、4分のアール、2分のアールが直列となるので、合成抵抗は分子が3掛けるアール、分母が2の分数、電流は2ボルト、3アール、です。",
+      "say": "条件は同じ抵抗アールが12個で、左端と右端に電圧ブイを加えることです。対称なので、対応する上下の接点は同じ電位です。中央3点も左右の中間の電位です。まとめると、左端から中央までは2個の並列と4個の並列が直列になります。抵抗はアールの半分と4分の1です。右側も同じ分を足し、電圧ブイを全体の抵抗で割ります。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "対称性から等しい電位の点を見つけると、直列と並列に整理できます。",
+      "say": "同じ電位の接点をまとめ、並列のまとまりを直列に足します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "V/(3R)",
-      "error_span": "V/(3R)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -192,7 +192,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3V/(5R)",
-      "error_span": "3V/(5R)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3V/(2R)",
-      "error_span": "3V/(2R)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -222,7 +222,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5V/(2R)",
-      "error_span": "5V/(2R)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -302,6 +302,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "対称な抵抗格子を4区間に分ける",
+      "rows": [
+        [
+          "同電位の点",
+          "中央3点と上下の対応点をそれぞれまとめる"
+        ],
+        [
+          "合成抵抗",
+          "R/2 + R/4 + R/4 + R/2 ＝ 3R/2"
+        ],
+        [
+          "電流",
+          "V ÷ (3R/2) ＝ 2V/(3R)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "同じ抵抗 R が12個",
+        "電源 V",
+        "左右・上下対称"
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。記述ウ、記述エです。",
+      "say": "正解は5番。資源を横取りできないというウと、取る順番をそろえるというエです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "資源を保持者から強制的に取り上げられないことは、デッドロックの必要条件の一つです。獲得順序を共通に固定すると、相互に待ち続ける循環を作れなくなる。",
+      "say": "デッドロックとは、複数の仕事が互いに待ち続け、どちらも進めない状態です。たとえば片方がプリンターを確保して、もう片方が持つファイルを待つとします。もう片方もプリンターを待つと、二つが止まります。ウのように資源を取り上げられないことは、止まり続けるための条件の1つです。エのように全員が先にファイル、その後にプリンターを取ると、互いを逆向きに待つ輪ができません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "単なる資源の競合では、先に取得した処理が終われば他の処理も進める。低優先度の処理が資源を持つ現象は優先順位逆転に関係し、デッドロックの必要条件ではありません。",
+      "say": "1番は、同じ資源の競合と、優先順位の差を条件としています。同じ資源は順番に使えます。また、同じ優先度でも互いに待ち続ければ止まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "記述ウの資源の横取り不可は発生条件の一つです。記述アのような同時要求だけでは相互に待ち続ける循環が生じるとは限らない。",
+      "say": "2番のアは、複数の処理が同時に同じ資源を求める話です。デッドロックには、相手が持っている別の資源を互いに待つことが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "資源獲得順を統一する記述エは、循環待ちを防ぐために有効です。記述アの資源の競合は、処理が互いの資源を待って進めない状態まで示していない。",
+      "say": "3番は対策のエに、同時要求のアを加えています。同じ1つの資源を求めても、先に取った処理が終われば、後の処理も進めます。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述エは妥当だが、デッドロックに処理間の優先順位の差は必要ない。同じ優先度の処理でも、互いが持つ資源を待ち続けると発生する。",
+      "say": "4番のイは、高い優先度の処理が低い処理の資源を待つ場面です。優先順位の差だけでは、互いを待ち続ける状態にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "複数の処理で資源を取る順番を統一すれば、循環する待ちを防げます。",
+      "say": "全員が同じ順番で資源を確保すれば、相手同士を待つ輪を防げます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "㋐、㋑",
-      "error_span": "㋐、㋑",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "㋐、㋒",
-      "error_span": "㋐、㋒",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "㋐、㋓",
-      "error_span": "㋐、㋓",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "㋑、㋓",
-      "error_span": "㋑、㋓",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -280,6 +280,27 @@
       "literal": "㋒",
       "reading": "記述ウ",
       "meaning": "記述または空欄のラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "資源の取り合いとデッドロック",
+      "rows": [
+        [
+          "競合",
+          "同じ資源を求めても、順番に使えるなら進む"
+        ],
+        [
+          "デッドロック",
+          "互いが持つ資源を待ち続ける"
+        ],
+        [
+          "対策",
+          "資源を取る順序を全処理でそろえる"
+        ]
+      ]
     }
   ]
 }

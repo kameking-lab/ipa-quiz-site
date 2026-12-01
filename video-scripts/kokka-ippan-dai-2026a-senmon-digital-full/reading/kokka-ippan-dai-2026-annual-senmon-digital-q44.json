@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アンド回路は、2番。オア回路は、3番です。",
+      "say": "正解は4番。アンドが回路2で、オアが回路3です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2番ではプルアップされた出力が一つでもエルの入力があるとダイオードを通してエルになり、両方エイチのときだけエイチになります。3番ではプルダウンされた出力がどちらかのエイチ入力からダイオードを通してエイチになります。",
+      "say": "ダイオードは決まった向きに電流を通す部品です。回路2は抵抗で出力を高くします。低い入力があると、出力からその入力へ電流が流れ、出力も低くなります。両方の入力が高いときだけ出力が高いので、アンドです。回路3は抵抗で出力を低くします。高い入力があると入力から出力へ流れ、出力は高くなります。片方でも高ければよいので、オアです。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番では入力がエルでも出力から入力へ電流が流れず、出力がエルに引き下げられない。2番ではどちらかの入力がエルなら出力もエルになるので、2番はアンドです。",
+      "say": "1番は回路1をアンドとしています。出力から低い入力へ流れず、出力を低く引き下げられません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "3番がオー掛けるアールになるという判断は正しい。アンドには一方がエルでも出力がエルになる必要があり、その向きのダイオードとプルアップを持つのは2番です。",
+      "say": "2番のオアは回路3なので合っています。出力を低い入力に合わせるアンドには、出力から入力へ流れる回路2が必要です。",
       "transform_codes": [
         "label",
         "formula"
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1番はプルアップされていて、入力がエルでもダイオードが出力をエルへ引き下げない。4番はプルダウンされ、入力がエイチでも出力をエイチへ引き上げる向きにダイオードが付いていない。",
+      "say": "3番は回路1と4を選びます。回路1は出力を低く下げる向き、回路4は高く上げる向きと逆に取り付けられています。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2番はアンドになります。4番ではダイオードがエイチ入力から出力に電流を供給する向きではないため、オー掛けるアールになるのは3番です。",
+      "say": "5番のアンドは回路2なので合っています。回路4では高い入力から出力に電流が流れず、出力を高くできません。",
       "transform_codes": [
         "label",
         "formula"
@@ -210,7 +210,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ダイオードが導通する向きと、抵抗が出力を引き寄せる電位で論理が決まります。",
+      "say": "抵抗が出力を保つ向きと、ダイオードが電流を通す向きを組み合わせます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①／②",
-      "error_span": "①／②",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -230,7 +230,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①／③",
-      "error_span": "①／③",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -240,7 +240,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "①／④",
-      "error_span": "①／④",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -260,7 +260,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "②／④",
-      "error_span": "②／④",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -345,6 +345,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "ダイオードで作るANDとOR",
+      "rows": [
+        [
+          "回路2",
+          "抵抗で出力を高く保ち、低い入力が1つあれば出力も低い"
+        ],
+        [
+          "回路3",
+          "抵抗で出力を低く保ち、高い入力が1つあれば出力も高い"
+        ]
+      ]
     }
   ]
 }

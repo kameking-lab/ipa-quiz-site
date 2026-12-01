@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。分子が3、分母がケーの分数イコール分子が2、分母がケーの添字1の分数足す分子が2、分母がケーの添字2の分数です。",
+      "say": "正解は2番。ケー分の3は、ケー1分の2とケー2分の2の和です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーの伸びは分子が3掛けるエム掛けるジー、分母がケーの分数で、ビーは直列なので伸びの合計が分子が2掛けるエム掛けるジー、分母がケーの添字1の分数足す分子が2掛けるエム掛けるジー、分母がケーの添字2の分数になります。両者を等しく置き、エム掛けるジーで割ると分子が3、分母がケーの分数イコール分子が2、分母がケーの添字1の分数足す分子が2、分母がケーの添字2の分数です。",
+      "say": "条件は、ばねエーに質量3エム、直列のビーに質量2エムをつるすと、伸びが等しくなることです。ばね定数は、ばねの伸びにくさを表します。伸びは、引く力をばね定数で割って求めます。エーの伸びは、3エムジーをケーで割った値です。ビーでは、軽いばね2本の両方に、同じ2エムジーがかかります。2本分の伸びを足した値をエーと同じと置きます。共通のエムジーで割ると、2番の式です。",
       "transform_codes": [
         "label",
         "formula"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "直列のばねには同じ力が働き、全体の伸びは各ばねの伸びの和です。",
+      "say": "直列のばねでは、力を分けず、同じ力で伸びた長さを足します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -178,7 +178,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2/k＝3/k₁＋3/k₂",
-      "error_span": "2/k＝3/k₁＋3/k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "k＝k₁＋k₂",
-      "error_span": "k＝k₁＋k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2k＝3k₁＋3k₂",
-      "error_span": "2k＝3k₁＋3k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -218,7 +218,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3k＝2k₁＋2k₂",
-      "error_span": "3k＝2k₁＋2k₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -328,6 +328,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "1本と直列2本のばねの伸び",
+      "rows": [
+        [
+          "ばねA",
+          "伸び 3mg/k"
+        ],
+        [
+          "ばねB",
+          "伸び 2mg/k₁ + 2mg/k₂"
+        ],
+        [
+          "等しい式",
+          "3/k ＝ 2/k₁ + 2/k₂"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "Aの質量 3m",
+        "Bの質量 2m",
+        "重力加速度 g"
+      ]
     }
   ]
 }

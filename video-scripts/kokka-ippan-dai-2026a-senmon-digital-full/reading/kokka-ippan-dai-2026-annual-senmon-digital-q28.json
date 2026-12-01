@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは、トランスポート層。空欄イは、ネットワーク層。空欄ウは、ティー・シー・ピー。空欄エは、ユー・ディー・ピーです。",
+      "say": "正解は1番。トランスポート層、ネットワーク層、ティーシーピー、ユーディーピーです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "セッション層の次はトランスポート層、その下がネットワーク層です。ティー・シー・ピーはコネクション型で再送などにより信頼性を確保し、ユー・ディー・ピーは到達を保証しないコネクションレス型です。",
+      "say": "オーエスアイ参照モデルは通信の仕事を7段に分けたものです。1番では、やり取りを管理するセッション層の下にトランスポート層が来ます。その下のネットワーク層は宛先へ送る経路を扱います。二つの通信方式は、どちらもトランスポート層です。ティーシーピーは最初につながりを確かめ、届かなければ送り直す仕組みがあります。ユーディーピーは接続を確立せずに送り、到達は保証しません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "階層の順序は合っているが、ユー・ディー・ピーはコネクションレス型です。エス・エム・ティー・ピーは電子メール転送のアプリケーション層のプロトコルです。",
+      "say": "2番はユーディーピーを接続型とし、もう一方にエスエムティーピーを挙げています。前者は接続を作らず、後者は電子メールを転送する上位の方式です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "階層の順序は合っているが、ティー・シー・ピーとユー・ディー・ピーの性質が逆です。ティー・シー・ピーは接続を確立し、ユー・ディー・ピーは接続を確立せずにデータグラムを送る。",
+      "say": "3番はユーディーピーが到達を保証するとしています。再送などで届かせる仕組みを持つ方がティーシーピーです。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "セッション層の下はトランスポート層で、その次がネットワーク層です。エス・エム・ティー・ピーはアプリケーション層のプロトコルなので、記述エはユー・ディー・ピーになります。",
+      "say": "4番はネットワーク層からトランスポート層に下りる順です。下へたどるとトランスポート層が先で、ネットワーク層がその下です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ティー・シー・ピーとユー・ディー・ピーの区別は合っているが、両方ともトランスポート層で動作する。ネットワーク層はその下に位置する。",
+      "say": "5番は二つの通信方式の区別が合っています。両方が動くトランスポート層はネットワーク層の上です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "到達を保証するかどうかの違いは、トランスポート層で扱います。",
+      "say": "通信の段と、先に接続を作る方式かどうかを整理します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -219,7 +219,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "トランスポート層／ネットワーク層／UDP／SMTP",
-      "error_span": "トランスポート層／ネットワーク層／UDP／SMTP",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "トランスポート層／ネットワーク層／UDP／TCP",
-      "error_span": "トランスポート層／ネットワーク層／UDP／TCP",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ネットワーク層／トランスポート層／TCP／SMTP",
-      "error_span": "ネットワーク層／トランスポート層／TCP／SMTP",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -249,7 +249,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ネットワーク層／トランスポート層／TCP／UDP",
-      "error_span": "ネットワーク層／トランスポート層／TCP／UDP",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -326,6 +326,27 @@
       "literal": "SMTP",
       "reading": "エス・エム・ティー・ピー",
       "meaning": "アルファベット表記"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "通信の段と通信方式",
+      "rows": [
+        [
+          "セッション層の下",
+          "トランスポート層、その下はネットワーク層"
+        ],
+        [
+          "TCP",
+          "接続を確立し再送などで到達を確かめる"
+        ],
+        [
+          "UDP",
+          "接続を確立せず到達を保証しない"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4、3、2です。",
+      "say": "正解は3番。5進数では、左から4、3、2です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右から0、2、4、5、6番目の桁が1です。対応する2の累乗、1、4、16、32、64を足すと117です。117は25が四つと5が三つと1が二つの合計なので、5進数では4、3、2です。",
+      "say": "条件は、2進数で1、1、1、0、1、0、1です。2進数は右端を1として、左へ1桁進むとその桁の値が2倍になります。1が立っている桁だけ足すと、64、32、16、4、1で117です。5進数では、右から1、5、25のまとまりです。117の中に25は4個で、残り17です。17は5が3個と1が2個です。だから桁は4、3、2です。",
       "transform_codes": [
         "formula"
       ],
@@ -154,7 +154,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "桁の位置に対応する底の累乗で、同じ値を表し直します。",
+      "say": "いったん桁の値を足して117に直し、それを25、5、1のまとまりに分けます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "341",
-      "error_span": "341",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "343",
-      "error_span": "343",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "441",
-      "error_span": "441",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "443",
-      "error_span": "443",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-11"
@@ -221,6 +221,32 @@
       "literal": "117=4×25+3×5+2",
       "reading": "117イコール4掛ける25足す3掛ける5足す2",
       "meaning": "数式"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "2進数から5進数へ",
+      "rows": [
+        [
+          "2進数の桁の重み",
+          "64 + 32 + 16 + 4 + 1 ＝ 117"
+        ],
+        [
+          "5進数の桁の重み",
+          "117 ＝ 4 × 25 + 3 × 5 + 2"
+        ],
+        [
+          "5進数の桁",
+          "4、3、2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2進数 1110101",
+        "5の累乗 25、5、1"
+      ]
     }
   ]
 }

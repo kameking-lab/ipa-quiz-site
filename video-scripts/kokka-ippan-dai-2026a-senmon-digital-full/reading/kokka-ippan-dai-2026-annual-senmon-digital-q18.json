@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。力の大きさは、アイ掛けるビー掛けるエル掛けるサイン、シータ。向きは、紙面に垂直で表から裏へ向かう向きです。",
+      "say": "正解は2番。大きさはアイ掛けるビー掛けるエル掛けるサインシータで、向きは紙の表から裏です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "力の大きさは外積からアイ掛けるビー掛けるエル掛けるサイン、シータになります。電流の上向き成分と右向きの磁界の外積は紙面の奥を向くので、力は表から裏へ向かう。",
+      "say": "条件は、磁界が右向き、電流が右斜め上で、角度がシータです。導体の長さはエル、電流の大きさはアイです。力に効くのは、磁界に対し直角な電流の部分です。右向きの成分を除くと、上向きの成分はアイ掛けるサインシータです。それに磁界の強さを表すビーと、導体の長さエルを掛けます。磁界が右、電流の直角な部分が上のとき、電磁力の向きは手前から紙の奥へ向かいます。",
       "transform_codes": [
         "formula"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "磁界と直交する電流成分が、力の大きさに効きます。",
+      "say": "磁界と直角な成分で力の大きさを出し、二つの向きから奥向きだと判断します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -181,7 +181,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "IBL／紙面に垂直で表から裏へ向かう向き",
-      "error_span": "IBL／紙面に垂直で表から裏へ向かう向き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -201,7 +201,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "IBL sin θ／紙面に垂直で裏から表へ向かう向き",
-      "error_span": "IBL sin θ／紙面に垂直で裏から表へ向かう向き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "IBL cos θ／紙面に垂直で表から裏へ向かう向き",
-      "error_span": "IBL cos θ／紙面に垂直で表から裏へ向かう向き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "IBL cos θ／紙面に垂直で裏から表へ向かう向き",
-      "error_span": "IBL cos θ／紙面に垂直で裏から表へ向かう向き",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -286,6 +286,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "電流が磁界から受ける力",
+      "rows": [
+        [
+          "磁界と同じ向きの成分",
+          "力に寄与しない"
+        ],
+        [
+          "直角な成分",
+          "I sinθ"
+        ],
+        [
+          "力の大きさ",
+          "IBL sinθ"
+        ],
+        [
+          "向き",
+          "上向き電流と右向き磁界なので紙面の奥"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電流 I",
+        "磁束密度 B",
+        "導体の長さ L",
+        "間の角度 θ"
+      ]
     }
   ]
 }

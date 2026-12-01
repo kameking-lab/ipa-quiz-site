@@ -141,7 +141,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。100です。",
+      "say": "正解は5番。エミッタ接地の電流増幅率は100です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エミッタ電流とコレクタ電流の差からベース電流は0.08ミリアンペアです。エミッタ接地電流増幅率はコレクタ電流をベース電流で割った分子が8、分母が0.08の分数イコール100となります。",
+      "say": "条件はコレクタから入る電流が8ミリアンペア、エミッタから出る電流が8.08ミリアンペアです。出る電流はコレクタとベースの両方から入る電流の和です。引いて求めるベース電流は0.08ミリアンペアです。コレクタ電流がベース電流の何倍かなので、8を0.08で割って100です。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "コレクタ電流とエミッタ電流の差から、ベース電流を求められます。",
+      "say": "出入りする電流の差でベースの電流を求め、それを割る数に使います。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.01",
-      "error_span": "0.01",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -182,7 +182,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.01",
-      "error_span": "1.01",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -202,7 +202,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -262,6 +262,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "電流の差から増幅率を出す",
+      "rows": [
+        [
+          "エミッタ電流",
+          "コレクタ電流 + ベース電流"
+        ],
+        [
+          "ベース電流",
+          "8.08 − 8 ＝ 0.08 mA"
+        ],
+        [
+          "電流増幅率",
+          "8 ÷ 0.08 ＝ 100"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "コレクタ電流 8 mA",
+        "エミッタ電流 8.08 mA"
+      ]
     }
   ]
 }

@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。かっこ、分子が8引く3掛ける平方根、3、分母が8の分数、かっこ閉じ掛けるアールです。",
+      "say": "正解は1番。最高点の高さは、8から3掛けるルート3を引き、その差を8で割ってから半径アールを掛けた値です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "点ビーの高さは、アールから平方根3とアールの積の2分の1を引いた高さです。点エーからの落差を使ってエネルギーを保存させると、点ビーでの速さの二乗は、平方根3と重力加速度と半径の積になります。接線は水平から30度です。その後の上昇は、垂直方向の初速の二乗を重力加速度の2倍で割って求め、平方根3とアールの積の8分の1です。これを点ビーの高さに加えます。",
+      "say": "条件は半径アール、エーとビーの中心角は120度で、エーの高さはアールです。円の中心から見ると、ビーは下にルート3とアールを掛けた値の半分だけあります。この落差で失った高さのエネルギーが、速さのエネルギーになります。速さの2乗は、ルート3と重力加速度とアールの積です。ビーで円弧に沿って飛び出す向きは、水平から30度上です。上向きの速さは、ビーでの速さの半分です。この上向きの速さの2乗を重力加速度の2倍で割ると、上昇分は8分のルート3アールです。ビーの高さにその分を足します。",
       "transform_codes": [
         "format",
         "label",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "最高点の高さは、飛び出す位置の高さに飛行中の上昇分を足したものです。",
+      "say": "地面からの最高点は、飛び出す点の高さと、空中でさらに上がる分の和です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "[(7－2√3)/8]r",
-      "error_span": "[(7－2√3)/8]r",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "r/2",
-      "error_span": "r/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "[(8－√3)/8]r",
-      "error_span": "[(8－√3)/8]r",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "7r/8",
-      "error_span": "7r/8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -350,6 +350,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "円弧から飛び出した後の高さ",
+      "rows": [
+        [
+          "Bの高さ",
+          "r − √3r/2"
+        ],
+        [
+          "Bでの速さの2乗",
+          "v² ＝ √3gr"
+        ],
+        [
+          "飛び出した後の上昇",
+          "v² sin²30°/(2g) ＝ √3r/8"
+        ],
+        [
+          "地面からの最高点",
+          "(8 − 3√3)r/8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "半径 r",
+        "中心角 120°",
+        "出発点の高さ r",
+        "飛び出す角度 30°"
+      ]
     }
   ]
 }

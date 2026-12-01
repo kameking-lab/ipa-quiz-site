@@ -158,7 +158,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。12です。",
+      "say": "正解は5番。円盤3を棒3から棒2へ移すのは手順12です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "最初の七手で小さい三枚を棒3へ移し、手順8で円盤4を棒2へ移す。次の三手で小さい二枚を棒1へ移すので、棒3から棒2への円盤3の移動は手順12になります。",
+      "say": "条件は円盤4枚、最初の棒が1で、目的の棒が2です。大きな円盤を動かすには、上の小さな円盤を別の棒へ移します。小さい3枚を棒3へ移すのに7手です。8手目で円盤4を棒2へ置きます。残る3枚を動かすときは、先に上の2枚を棒1へよけます。それに3手で、11手目まで使います。次に円盤3を棒3から棒2へ動かせます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "再帰の前半と後半の間に、一番大きい円盤の移動が一手入ります。",
+      "say": "大きい円盤を動かす前に、小さい円盤をどける手順を足します。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -186,7 +186,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -206,7 +206,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -216,7 +216,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -291,6 +291,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "円盤を4枚移し替える手順",
+      "rows": [
+        [
+          "手順1～7",
+          "小さい3枚を棒3へ"
+        ],
+        [
+          "手順8",
+          "円盤4を棒2へ"
+        ],
+        [
+          "手順9～11",
+          "小さい2枚を棒3から棒1へ"
+        ],
+        [
+          "手順12",
+          "円盤3を棒3から棒2へ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "円盤 4枚",
+        "最初の棒 1",
+        "目的の棒 2",
+        "残る棒 3"
+      ]
     }
   ]
 }
