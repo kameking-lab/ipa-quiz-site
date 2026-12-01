@@ -1,0 +1,537 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-large-air-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_06.pdf#page=3",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf",
+    "law_reference_date": "2022-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20240724175649/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_06.pdf#page=3",
+    "answer_archive_url": "https://web.archive.org/web/20240724172205/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "風速の鉛直分布は、以下のべき乗則を用いて、近似的に表すことができる。\n\nu(z) ＝ u(z₁)(z/z₁)ᵖ\n\nここで、u（z）は高度z における風速（m/s）、u（z₁）は高度z₁ における風速（m/s）、p はべき数で、大気の熱的安定度によって変わる。\n\n本曇の日中に、東京の市街地において高度10 m で計測した風速が2 m/s であった場合、同じ地点における高度100 m の風速（m/s）はおよそいくらか。ただし、pの値は下表に従うものとする。\n\n| 安定度 | 強不安定 | 並不安定 | 弱不安定 | 中立 | 弱安定 | 並安定 |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n| 都市のp | 0.15 | 0.15 | 0.20 | 0.25 | 0.40 | 0.60 |\n| 郊外のp | 0.07 | 0.07 | 0.10 | 0.15 | 0.35 | 0.55 |\n\nなお、10⁰·⁰⁷＝1.2、10⁰·¹⁰＝1.3、10⁰·¹⁵＝1.4、10⁰·²⁰＝1.6、10⁰·²⁵＝1.8、10⁰·³⁵＝2.2、10⁰·⁴⁰＝2.5、10⁰·⁵⁵＝3.5、10⁰·⁶⁰＝4.0とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.4"
+      },
+      {
+        "label_official": "2",
+        "text": "2.8"
+      },
+      {
+        "label_official": "3",
+        "text": "3.2"
+      },
+      {
+        "label_official": "4",
+        "text": "3.6"
+      },
+      {
+        "label_official": "5",
+        "text": "5.0"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "東京の市街地で、高度100メートルの風速は毎秒およそ何メートルか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。風速のべき乗則。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "風速の鉛直分布は、以下のべき乗則を用いて、近似的に表すことができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "高度ゼットの風速ユーは、高度ゼット1の風速ユーに、分子がゼット、分母がゼット1の比をピー乗した値をかけたものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ここで、ユー、ゼット、は高度ゼットにおける風速、メートル毎秒、ユー、ゼット1、は高度ゼット1における風速、メートル毎秒、ピーはべき数で、大気の熱的安定度によって変わる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "本曇の日中に、東京の市街地において高度10メートルで計測した風速が2メートル毎秒であった場合、同じ地点における高度100メートルの風速、メートル毎秒、はおよそいくらか。ただし、ピーの値は条件の表に従うものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が強不安定。都市のピーは0.15。郊外のピーは0.07。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が並不安定。都市のピーは0.15。郊外のピーは0.07。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が弱不安定。都市のピーは0.20。郊外のピーは0.10。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が中立。都市のピーは0.25。郊外のピーは0.15。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が弱安定。都市のピーは0.40。郊外のピーは0.35。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "安定度が並安定。都市のピーは0.60。郊外のピーは0.55。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.12",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "なお、10の0.07乗、イコール、1.2、10の0.10乗、イコール、1.3、10の0.15乗、イコール、1.4、10の0.20乗、イコール、1.6、10の0.25乗、イコール、1.8、10の0.35乗、イコール、2.2、10の0.40乗、イコール、2.5、10の0.55乗、イコール、3.5、10の0.60乗、イコール、4.0とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.13",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2.4メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.14",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.8メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.15",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.2メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.16",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3.6メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.17",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5.0メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.18",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "東京の市街地で、高度100メートルの風速は毎秒およそ何メートルか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。3.6メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.20",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、測定した高さは10メートル。測定した風速は2メートル毎秒。求める高さは100メートル。都市の中立安定度のべき数は0.25。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3.6メートル毎秒、という内容でした。本曇りの日中は、大気を中立とみなします。市街地で中立なので、べき数は0.25です。高さの比は100を10で割って10です。問題の近似値では、10の0.25乗は1.8です。高さ10メートルでの風速2に1.8をかけると、毎秒3.6メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.22",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "2かける、10分の100、の0.25乗およそ等しい、3.6メートル毎秒となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.21"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.8",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.21"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.21"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "3.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.21"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "u(z) ＝ u(z₁)(z/z₁)ᵖ",
+      "meaning": "高度ゼットの風速ユーは、高度ゼット1の風速ユーに、分子がゼット、分母がゼット1の比をピー乗した値をかけたものです。",
+      "reading": "高度ゼットの風速ユーは、高度ゼット1の風速ユーに、分子がゼット、分母がゼット1の比をピー乗した値をかけたものです。"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "メートル毎秒",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "z₁",
+      "meaning": "ゼット1",
+      "reading": "ゼット1"
+    },
+    {
+      "literal": "u",
+      "meaning": "ユー",
+      "reading": "ユー"
+    },
+    {
+      "literal": "z",
+      "meaning": "ゼット",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "p",
+      "meaning": "ピー",
+      "reading": "ピー"
+    },
+    {
+      "literal": "10 m",
+      "meaning": "10メートル",
+      "reading": "10メートル"
+    },
+    {
+      "literal": "2 m/s",
+      "meaning": "2メートル毎秒",
+      "reading": "2メートル毎秒"
+    },
+    {
+      "literal": "100 m",
+      "meaning": "100メートル",
+      "reading": "100メートル"
+    },
+    {
+      "literal": "10⁰·⁰⁷=1.2",
+      "meaning": "10の0.07乗、イコール、1.2",
+      "reading": "10の0.07乗、イコール、1.2"
+    },
+    {
+      "literal": "10⁰·¹⁰=1.3",
+      "meaning": "10の0.10乗、イコール、1.3",
+      "reading": "10の0.10乗、イコール、1.3"
+    },
+    {
+      "literal": "10⁰·¹⁵=1.4",
+      "meaning": "10の0.15乗、イコール、1.4",
+      "reading": "10の0.15乗、イコール、1.4"
+    },
+    {
+      "literal": "10⁰·²⁰=1.6",
+      "meaning": "10の0.20乗、イコール、1.6",
+      "reading": "10の0.20乗、イコール、1.6"
+    },
+    {
+      "literal": "10⁰·²⁵=1.8",
+      "meaning": "10の0.25乗、イコール、1.8",
+      "reading": "10の0.25乗、イコール、1.8"
+    },
+    {
+      "literal": "10⁰·³⁵=2.2",
+      "meaning": "10の0.35乗、イコール、2.2",
+      "reading": "10の0.35乗、イコール、2.2"
+    },
+    {
+      "literal": "10⁰·⁴⁰=2.5",
+      "meaning": "10の0.40乗、イコール、2.5",
+      "reading": "10の0.40乗、イコール、2.5"
+    },
+    {
+      "literal": "10⁰·⁵⁵=3.5",
+      "meaning": "10の0.55乗、イコール、3.5",
+      "reading": "10の0.55乗、イコール、3.5"
+    },
+    {
+      "literal": "10⁰·⁶⁰=4.0",
+      "meaning": "10の0.60乗、イコール、4.0",
+      "reading": "10の0.60乗、イコール、4.0"
+    },
+    {
+      "literal": "100/10",
+      "meaning": "10分の100",
+      "reading": "10分の100"
+    },
+    {
+      "literal": "3.6 m/s",
+      "meaning": "3.6メートル毎秒",
+      "reading": "3.6メートル毎秒"
+    },
+    {
+      "literal": "⁰·²⁵",
+      "meaning": "の0.25乗",
+      "reading": "の0.25乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "pinned_numbers": [
+    [
+      "測定した高さ",
+      "10 m"
+    ],
+    [
+      "測定した風速",
+      "2 m/s"
+    ],
+    [
+      "求める高さ",
+      "100 m"
+    ],
+    [
+      "都市の中立安定度のべき数",
+      "0.25"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.21",
+      "kind": "calc",
+      "title": "風速のべき乗則",
+      "rows": [
+        [
+          "条件",
+          "10 m / 2 m/s / 100 m / 0.25"
+        ],
+        [
+          "計算 1",
+          "本曇りの日中では大気を中立とみなし、市街地のp＝0.25を用いる"
+        ],
+        [
+          "計算 2",
+          "2×(100/10)⁰·²⁵≒3.6 m/sとなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2×(100/10)⁰·²⁵≒3.6 m/sとなる",
+      "pinned_numbers": [
+        [
+          "測定した高さ",
+          "10 m"
+        ],
+        [
+          "測定した風速",
+          "2 m/s"
+        ],
+        [
+          "求める高さ",
+          "100 m"
+        ],
+        [
+          "都市の中立安定度のべき数",
+          "0.25"
+        ]
+      ]
+    }
+  ]
+}
