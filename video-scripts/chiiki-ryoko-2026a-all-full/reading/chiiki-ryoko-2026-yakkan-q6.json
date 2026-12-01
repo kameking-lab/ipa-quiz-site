@@ -1,0 +1,232 @@
+{
+  "question_id": "chiiki-ryoko-2026-yakkan-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/kankocho/content/002024536.pdf",
+    "answer_url": "https://www.mlit.go.jp/kankocho/content/002024540.pdf",
+    "law_reference_date": "2026-06-01",
+    "official_question_label": "１（６）"
+  },
+  "original": {
+    "prompt": "（６）募集型企画旅行契約の部「旅行者の解除権」に関する次の記述のうち、旅行者が旅行開始前に契約を解\n除するに当たって、取消料の支払いを要するものを１つ選びなさい（いずれも取消料の支払いを要する期\n間内の解除とする。）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "契約書面に「Ａレストランでフランス料理の昼食」と記載されていたが、旅行業者によって「Ｂレス\nトランでフランス料理の昼食」に変更されたとき。"
+      },
+      {
+        "label_official": "イ",
+        "text": "大型台風の影響により旅行地の自治体から避難指示が発令され、旅行の安全かつ円滑な実施が不可能\nとなるおそれが極めて大きいとき。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "旅行者が入院し、その旨を証明する医師の診断書が旅行業者に提出されたとき。"
+      },
+      {
+        "label_official": "エ",
+        "text": "確定書面には、「Ａ航空のビジネスクラス」と記載されていたが、旅行業者によって、「Ｂ航空のビ\nジネスクラス」に変更されたとき。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "標準旅行業約款の募集型企画旅行契約で、旅行開始前の解除に取消料の支払いを要するものを一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。旅行者の解除権。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準旅行業約款。募集型企画旅行契約の部旅行者の解除権に関する次の記述のうち、旅行者が旅行開始前に契約を解除するに当たって、取消料の支払いを要するものを1つ選びなさい、いずれも取消料の支払いを要する期間内の解除とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、契約書面にエーレストランでフランス料理の昼食と記載されていたが、旅行業者によってBレストランでフランス料理の昼食に変更されたとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、大型台風の影響により旅行地の自治体から避難指示が発令され、旅行の安全かつ円滑な実施が不可能となるおそれが極めて大きいとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、旅行者が入院し、その旨を証明する医師の診断書が旅行業者に提出されたとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、確定書面には、エー航空のビジネスクラスと記載されていたが、旅行業者によって、ビー航空のビジネスクラスに変更されたとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標準旅行業約款の募集型企画旅行契約で、旅行開始前の解除に取消料の支払いを要するものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、旅行者が入院し、その旨を証明する医師の診断書が旅行業者に提出されたときです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "取消料が必要。旅行者本人の病気や入院は、診断書があっても当然に無取消料で解除できる事由ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。取消料は不要。契約書面に記載した入場する観光地・施設に係る重要な変更として、解除権の対象となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。取消料は不要。災害により安全かつ円滑な旅行の実施が不可能となるおそれが極めて大きい場合の解除です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。取消料は不要。契約書面に記載された運送機関の会社名が変わる重要な変更に当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "取消料を払わずに解除できる事由に、旅行者の事情が当てはまるかを判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "契約書面に「Ａレストランでフランス料理の昼食」と記載されていたが、旅行業者によって「Ｂレス\nトランでフランス料理の昼食」に変更されたとき。",
+      "error_span": "契約書面に「Ａレストランでフランス料理の昼食」と記載されていたが、旅行業者によって「Ｂレス\nトランでフランス料理の昼食」に変更されたとき。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "大型台風の影響により旅行地の自治体から避難指示が発令され、旅行の安全かつ円滑な実施が不可能\nとなるおそれが極めて大きいとき。",
+      "error_span": "大型台風の影響により旅行地の自治体から避難指示が発令され、旅行の安全かつ円滑な実施が不可能\nとなるおそれが極めて大きいとき。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "旅行者が入院し、その旨を証明する医師の診断書が旅行業者に提出されたとき。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "確定書面には、「Ａ航空のビジネスクラス」と記載されていたが、旅行業者によって、「Ｂ航空のビ\nジネスクラス」に変更されたとき。",
+      "error_span": "確定書面には、「Ａ航空のビジネスクラス」と記載されていたが、旅行業者によって、「Ｂ航空のビ\nジネスクラス」に変更されたとき。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "施設または会社の記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "施設または会社の記号",
+      "reading": "ビー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "旅行者の解除権の判断根拠",
+      "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/ho_shorei.html"
+    }
+  ]
+}

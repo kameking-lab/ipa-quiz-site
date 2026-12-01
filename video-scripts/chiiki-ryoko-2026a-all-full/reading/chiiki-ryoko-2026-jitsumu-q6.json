@@ -1,0 +1,273 @@
+{
+  "question_id": "chiiki-ryoko-2026-jitsumu-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/kankocho/content/002024536.pdf",
+    "answer_url": "https://www.mlit.go.jp/kankocho/content/002024540.pdf",
+    "law_reference_date": "2026-06-01",
+    "official_question_label": "４（１）"
+  },
+  "original": {
+    "prompt": "４．旅客鉄道会社（ＪＲ）に関する以下の設問について、選択肢の中から答を１つ選びなさい。\n（１）次の経路による行程で大人１人が乗車するために必要な運賃の額に関する次の記述のうち、正しいもの\nはどれか。\n（注１）この行程の乗車に必要な乗車券類は、最初の列車の乗車前に購入するものとする。\n（注２）乗車券の有効期間内に全ての列車に乗車するものとする。\n（注３）行程におけるＪＲ九州とＪＲ西日本の境界駅は（博多駅）であり、ＪＲ東海とＪＲ東日本の境界駅\nは（東京駅）である。\n＜行程＞\n久留米駅    （博多駅）   （東京駅）    宇都宮駅\n■久留米駅から博多駅まで新幹線「つばめ」に乗車する。\n■博多駅から東京駅まで新幹線「のぞみ」に乗車する。\n■東京駅から宇都宮駅まで新幹線「やまびこ」に乗車する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "必要な運賃は、久留米駅から宇都宮駅までの乗車距離による額である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②東京駅から宇都宮駅までの\n乗車距離による加算額の①②を合計した額となる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②久留米駅から博多駅までの\n乗車距離による加算額の①②を合計した額となる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②久留米駅から博多駅までの\n乗車距離による加算額、③東京駅から宇都宮駅までの乗車距離による加算額の①②③を合計した額とな\nる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "久留米から宇都宮までの大人一人の運賃について、正しいものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。新幹線の乗車運賃。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "旅客鉄道会社、ジェーアール、に関する以下の設問について、選択肢の中から答を1つ選びなさい。次の経路による行程で大人1人が乗車するために必要な運賃の額に関する次の記述のうち、正しいものはどれか。注1、この行程の乗車に必要な乗車券類は、最初の列車の乗車前に購入するものとする。注2、乗車券の有効期間内に全ての列車に乗車するものとする。注3、行程におけるジェーアール九州とジェーアール西日本の境界駅は、博多駅、であり、ジェーアール東海とジェーアール東日本の境界駅は、東京駅、である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "久留米駅から博多駅までは新幹線つばめ、博多駅から東京駅までは新幹線のぞみ、東京駅から宇都宮駅までは新幹線やまびこに乗ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、必要な運賃は、久留米駅から宇都宮駅までの乗車距離による額である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、必要な運賃は、丸1久留米駅から宇都宮駅までの乗車距離による基準額、丸2東京駅から宇都宮駅までの乗車距離による加算額の丸1丸2を合計した額となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、必要な運賃は、丸1久留米駅から宇都宮駅までの乗車距離による基準額、丸2久留米駅から博多駅までの乗車距離による加算額の丸1丸2を合計した額となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、必要な運賃は、丸1久留米駅から宇都宮駅までの乗車距離による基準額、丸2久留米駅から博多駅までの乗車距離による加算額、丸3東京駅から宇都宮駅までの乗車距離による加算額の丸1丸2丸3を合計した額となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "久留米から宇都宮までの大人一人の運賃について、正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、「全区間の基準額に、久留米から博多と、東京から宇都宮の加算額を加える」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "通算した乗車距離の基準額に、ジェーアール九州区間とジェーアール東日本区間の所定の加算額を加える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。全区間の基準額だけでは、ジェーアール九州及びジェーアール東日本にまたがる区間の加算額を欠く。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。ジェーアール東日本区間の加算額だけでなく、久留米から博多のジェーアール九州区間の加算額も必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ジェーアール九州区間の加算額だけでなく、東京から宇都宮のジェーアール東日本区間の加算額も必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全区間の基準額と、各社の区間で必要になる加算額を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "必要な運賃は、久留米駅から宇都宮駅までの乗車距離による額である。",
+      "error_span": "必要な運賃は、久留米駅から宇都宮駅までの乗車距離による額である。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②東京駅から宇都宮駅までの\n乗車距離による加算額の①②を合計した額となる。",
+      "error_span": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②東京駅から宇都宮駅までの\n乗車距離による加算額の①②を合計した額となる。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②久留米駅から博多駅までの\n乗車距離による加算額の①②を合計した額となる。",
+      "error_span": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②久留米駅から博多駅までの\n乗車距離による加算額の①②を合計した額となる。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "必要な運賃は、①久留米駅から宇都宮駅までの乗車距離による基準額、②久留米駅から博多駅までの\n乗車距離による加算額、③東京駅から宇都宮駅までの乗車距離による加算額の①②③を合計した額とな\nる。",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JR",
+      "meaning": "旅客鉄道会社",
+      "reading": "ジェーアール"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の項目",
+      "reading": "丸1"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の項目",
+      "reading": "丸2"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の項目",
+      "reading": "丸3"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "新幹線の乗車運賃の判断根拠",
+      "source": "https://www.jreast.co.jp/ryokaku/"
+    }
+  ]
+}

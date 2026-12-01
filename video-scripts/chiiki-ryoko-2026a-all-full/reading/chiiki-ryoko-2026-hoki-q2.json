@@ -1,0 +1,220 @@
+{
+  "question_id": "chiiki-ryoko-2026-hoki-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/kankocho/content/002024536.pdf",
+    "answer_url": "https://www.mlit.go.jp/kankocho/content/002024540.pdf",
+    "law_reference_date": "2026-06-01",
+    "official_question_label": "（２）"
+  },
+  "original": {
+    "prompt": "（２）報酬を得て、次の行為を事業として行う場合、旅行業の登録を要しないものを１つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "高速道路のサービスエリアにあるインフォメーションセンターが、旅行者から依頼を受けて他人の\n経営する宿泊施設を手配する行為"
+      },
+      {
+        "label_official": "イ",
+        "text": "鉄道会社が、自社の鉄道を使用し、他人の経営する宿泊施設を利用して宿泊を伴う旅行をセットにし\nた商品を旅行者に販売する行為"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コンビニエンスストアが、旅行に関する相談に応ずる行為"
+      },
+      {
+        "label_official": "エ",
+        "text": "観光案内所が、他人の経営する観光施設の入場券と食事のセットプランを旅行者に販売する行為"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "報酬を得て事業として行う場合、旅行業の登録を要しないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。旅行業登録の対象。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "報酬を得て、次の行為を事業として行う場合、旅行業の登録を要しないものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、高速道路のサービスエリアにあるインフォメーションセンターが、旅行者から依頼を受けて他人の経営する宿泊施設を手配する行為。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、鉄道会社が、自社の鉄道を使用し、他人の経営する宿泊施設を利用して宿泊を伴う旅行をセットにした商品を旅行者に販売する行為。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、コンビニエンスストアが、旅行に関する相談に応ずる行為。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、観光案内所が、他人の経営する観光施設の入場券と食事のセットプランを旅行者に販売する行為。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "報酬を得て事業として行う場合、旅行業の登録を要しないものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、観光案内所が、他人の経営する観光施設の入場券と食事のセットプランを旅行者に販売する行為です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "登録は不要。運送・宿泊を伴わない観光施設の入場と食事だけの手配は、ここでの旅行業の定義に含まれない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。登録が必要。他人の宿泊施設の手配を報酬を得て事業として行うため、旅行業に該当する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。登録が必要。自社の運送だけでなく、他人の宿泊サービスを組み合わせて販売している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。登録が必要。報酬を得て旅行相談を業として行う行為も、旅行業に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "旅行業に当たるかは、何を誰に手配する行為かで判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "高速道路のサービスエリアにあるインフォメーションセンターが、旅行者から依頼を受けて他人の\n経営する宿泊施設を手配する行為",
+      "error_span": "高速道路のサービスエリアにあるインフォメーションセンターが、旅行者から依頼を受けて他人の\n経営する宿泊施設を手配する行為",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "鉄道会社が、自社の鉄道を使用し、他人の経営する宿泊施設を利用して宿泊を伴う旅行をセットにし\nた商品を旅行者に販売する行為",
+      "error_span": "鉄道会社が、自社の鉄道を使用し、他人の経営する宿泊施設を利用して宿泊を伴う旅行をセットにし\nた商品を旅行者に販売する行為",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コンビニエンスストアが、旅行に関する相談に応ずる行為",
+      "error_span": "コンビニエンスストアが、旅行に関する相談に応ずる行為",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "観光案内所が、他人の経営する観光施設の入場券と食事のセットプランを旅行者に販売する行為",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "旅行業登録の対象の判断根拠",
+      "source": "https://laws.e-gov.go.jp/law/327AC0100000239"
+    }
+  ]
+}
