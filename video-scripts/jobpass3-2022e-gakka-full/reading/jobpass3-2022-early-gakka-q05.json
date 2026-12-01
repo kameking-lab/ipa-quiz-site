@@ -1,0 +1,209 @@
+{
+  "question_id": "jobpass3-2022-early-gakka-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の空欄に入れるべき適切な語句を選択肢から選べ。\n\n大手のスーパーマーケットなど消費者に近く、影響力のある小売・流通企業が、独自に企画・開発した製品のことを（　）という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "プライベートブランド"
+      },
+      {
+        "label_official": "イ",
+        "text": "マーケットシェア"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ナショナルブランド"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label_official": "問題1（5）"
+  },
+  "ask": {
+    "text": "空欄に入る適切な語句を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。商品のブランド。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄に入れるべき適切な語句を選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大手のスーパーマーケットなど消費者に近く、影響力のある小売、流通企業が、独自に企画、開発した製品のことを空欄という。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。プライベートブランド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。マーケットシェア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ナショナルブランド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る適切な語句を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。プライベートブランド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、プライベートブランド。小売、流通企業が主体となって企画、開発し、独自のブランドで販売する商品です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの内容は、マーケットシェア。マーケットシェアは市場全体に占める特定の企業や商品の販売額、数量などの割合を表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、ナショナルブランド。ナショナルブランドは一般にメーカーが企画、開発し、広く市場で販売するブランドです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "商品のブランドを決める主体が、小売店かメーカーかに着目します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "プライベートブランド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "マーケットシェア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ナショナルブランド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.c09",
+        "q5.c10",
+        "q5.c11"
+      ],
+      "kind": "compare",
+      "title": "商品のブランド",
+      "rows": [
+        [
+          "ア",
+          "プライベートブランド"
+        ],
+        [
+          "イ",
+          "マーケットシェア"
+        ],
+        [
+          "ウ",
+          "ナショナルブランド"
+        ]
+      ],
+      "active": {
+        "q5.c09": 0,
+        "q5.c10": 1,
+        "q5.c11": 2
+      }
+    }
+  ]
+}

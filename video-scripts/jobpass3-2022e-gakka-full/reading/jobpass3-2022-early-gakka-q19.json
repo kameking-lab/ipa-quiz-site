@@ -1,0 +1,189 @@
+{
+  "question_id": "jobpass3-2022-early-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04first-ans.pdf"
+  },
+  "original": {
+    "prompt": "お客さまへの訪問の基本に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。\n\nａ．新規のお客さまから商品の説明を求められ訪問することになったが、先入観を持たずに打ち合わせをしたかったので、訪問先の情報は事前に調べないことにした。ｂ．面談開始の時間がお客さまのご都合で遅れ、終業時刻を過ぎる見込みのため、上司に訪問先、用件と訪問後に直接帰宅することを伝えることにした。ｃ．訪問当日にやむを得ず訪問できない事情が生じたため、すみやかに上司に報告した後、お客さまにお詫びの連絡を入れたうえで、別の日に訪問させていただくよう調整した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ａ：誤、ｂ：正、ｃ：正"
+      },
+      {
+        "label_official": "イ",
+        "text": "ａ：誤、ｂ：正、ｃ：誤"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ａ：正、ｂ：誤、ｃ：正"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label_official": "問題4（4）"
+  },
+  "ask": {
+    "text": "お客さまへの訪問に関する正誤の組み合わせとして、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。お客さまへの訪問。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "お客さまへの訪問の基本に関する記述の正誤の組み合わせとして、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、新規のお客さまから商品の説明を求められ訪問することになったが、先入観を持たずに打ち合わせをしたかったので、訪問先の情報は事前に調べないことにした。ビー、面談開始の時間がお客さまのご都合で遅れ、終業時刻を過ぎる見込みのため、上司に訪問先、用件と訪問後に直接帰宅することを伝えることにした。シー、訪問当日にやむを得ず訪問できない事情が生じたため、すみやかに上司に報告した後、お客さまにお詫びの連絡を入れたうえで、別の日に訪問させていただくよう調整した。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、誤り、ビー、正しい、シー、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、誤り、ビー、正しい、シー、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、正しい、ビー、誤り、シー、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "お客さまへの訪問に関する正誤の組み合わせとして、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。エー、誤り、ビー、正しい、シー、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、エー、誤り、ビー、正しい、シー、正。訪問前には訪問先の情報を調べる。直帰する場合は上司に連絡し、訪問できなくなった場合は相手に詫びて日程を調整します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "訪問の前には準備し、訪問予定が変わったら社内と相手へ早く連絡します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ａ：誤、ｂ：正、ｃ：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：誤、ｂ：正、ｃ：誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ａ：正、ｂ：誤、ｃ：正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c09"
+      ],
+      "kind": "compare",
+      "title": "お客さまへの訪問",
+      "rows": [
+        [
+          "ア",
+          "ａ：誤、ｂ：正、ｃ：正"
+        ],
+        [
+          "イ",
+          "ａ：誤、ｂ：正、ｃ：誤"
+        ],
+        [
+          "ウ",
+          "ａ：正、ｂ：誤、ｃ：正"
+        ]
+      ],
+      "active": {
+        "q19.c09": 0
+      }
+    }
+  ]
+}
