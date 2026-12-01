@@ -113,10 +113,18 @@
       "choice_label": "○"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題は、この記号がブザーを表すかでした。平らな辺を上にした半円の丸い側から、接続線が2本下へ伸びています。この形は、電気で音を出して人に知らせるブザーを表します。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "「ブザーを表す」という文は正しく、平らな辺を上にした半円の丸い側から、下へ線が二本伸びています。",
+      "say": "半円に接続線が2本付く形を手がかりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -131,7 +139,9 @@
       "judgement_span": "日本産業規格（JIS）によれば、図の電気用図記号はブザーを表す。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "×",
@@ -159,7 +169,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "table",
       "title": "ブザーの電気用図記号",
       "caption": "半円と2本の接続線を確認",
