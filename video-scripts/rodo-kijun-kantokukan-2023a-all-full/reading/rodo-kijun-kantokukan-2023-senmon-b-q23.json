@@ -1,0 +1,285 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-b-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036063.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/900036063.pdf#page=34",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "水平に加速する車内で、天井から下げたおもりの糸と鉛直の角度がθで一定となるとき、車の加速度はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "g sinθ"
+      },
+      {
+        "label_official": "2",
+        "text": "g cosθ"
+      },
+      {
+        "label_official": "3",
+        "text": "g tanθ"
+      },
+      {
+        "label_official": "4",
+        "text": "g/cosθ"
+      },
+      {
+        "label_official": "5",
+        "text": "g/tanθ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。専門B。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水平に加速する車内で、天井から下げたおもりの糸と鉛直の角度がシータで一定となるとき、車の加速度はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。gの記述、sinシータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。gの記述、cosシータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。gの記述、tanシータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。g割るcosシータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。g割るtanシータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。gの記述、tanシータです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「gの記述、tanシータ」という内容でした。Tの記述、cosシータイコールmgで鉛直方向が釣り合い、T sinシータイコールmaが水平方向の運動方程式です。式を割るとaイコールg tanシータになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「gの記述、sinシータ」という内容でした。水平方向の力は張力Tの水平成分T sinシータです。張力はmgより大きいため、aイコールg sinシータにはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「gの記述、cosシータ」という内容でした。鉛直方向に加速しないのでT cosシータイコールmgです。水平方向の加速度はこの鉛直成分では求まらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「g割るcosシータ」という内容でした。g割るcosシータは張力を質量で割った値です。加速度には、その水平成分を取ってsinシータを掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「g割るtanシータ」という内容でした。加速度と重力加速度の比はT sinシータ割るT cosシータイコールtanシータです。gをtanシータで割る関係ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Tの記述、cosシータイコールmgで鉛直方向が釣り合い、T sinシータイコールmaが水平方向の運動方程式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "g sinθ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "g cosθ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "g tanθ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "g/cosθ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "g/tanθ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "θ",
+      "meaning": "ギリシャ文字",
+      "reading": "シータ"
+    },
+    {
+      "literal": "g ",
+      "meaning": "記述ラベル",
+      "reading": "gの記述、"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "T ",
+      "meaning": "記述ラベル",
+      "reading": "Tの記述、"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ]
+}

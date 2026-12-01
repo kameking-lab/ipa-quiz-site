@@ -1,0 +1,286 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-b-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036063.pdf#page=27",
+    "answer_url": "https://www.jinji.go.jp/content/900036063.pdf#page=34",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "抵抗、コイル、コンデンサーの並列回路に実効値120 Vの交流電源を接続する。全電流の実効値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3√5 A"
+      },
+      {
+        "label_official": "2",
+        "text": "2√13 A"
+      },
+      {
+        "label_official": "3",
+        "text": "9 A"
+      },
+      {
+        "label_official": "4",
+        "text": "3√21 A"
+      },
+      {
+        "label_official": "5",
+        "text": "21 A"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "全電流の実効値はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。専門B。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗、コイル、コンデンサーの並列回路に実効値120ボルトの交流電源を接続する。全電流の実効値はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3ルート5アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2ルート13アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3ルート21アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。21アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全電流の実効値はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。3ルート5アンペアです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「3ルート5アンペア」という内容でした。条件は、120ボルトです。抵抗の電流は3アンペア、コイルは12アンペア、コンデンサーは6アンペアです。後二者が逆位相でその差が6アンペアとなり、抵抗の電流と直交するので合成は括弧の中の3の2乗プラス6の2乗、全体の平方根イコール3ルート5アンペアです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抵抗の電流は3アンペア、コイルは12アンペア、コンデンサーは6アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "3√5 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2√13 A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9 A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3√21 A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "21 A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "√5",
+      "meaning": "平方根",
+      "reading": "ルート5"
+    },
+    {
+      "literal": "√13",
+      "meaning": "平方根",
+      "reading": "ルート13"
+    },
+    {
+      "literal": "√21",
+      "meaning": "平方根",
+      "reading": "ルート21"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き数字は指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "√(3の2乗+6の2乗)",
+      "meaning": "平方根の範囲",
+      "reading": "括弧の中の3の2乗+6の2乗、全体の平方根"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "120 V"
+        ],
+        [
+          "途中式",
+          "後二者が逆位相でその差が6 Aとなり、抵抗の電流と直交するので合成は√(32+62)=3√5 Aです"
+        ],
+        [
+          "答え",
+          "3√5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "120 V"
+      ],
+      "progressive": true
+    }
+  ]
+}

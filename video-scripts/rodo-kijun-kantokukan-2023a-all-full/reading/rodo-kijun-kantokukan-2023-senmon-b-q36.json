@@ -1,0 +1,283 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-b-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036063.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/900036063.pdf#page=34",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "金属に電流を流し、これと直交する磁場をかけるとCD間に電圧Vが生じる。自由電子の速さと数密度の組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "V/(aB)、IV/(aeB)"
+      },
+      {
+        "label_official": "2",
+        "text": "V/(aB)、IB/(aeV)"
+      },
+      {
+        "label_official": "3",
+        "text": "V/(aB)、IB/(beV)"
+      },
+      {
+        "label_official": "4",
+        "text": "V/(bB)、IV/(aeB)"
+      },
+      {
+        "label_official": "5",
+        "text": "V/(bB)、IB/(aeV)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "自由電子の速さと数密度の組合せはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。専門B。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "金属に電流を流し、これと直交する磁場をかけるとCD間に電圧Vが生じる。自由電子の速さと数密度の組合せはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。V割る、aB、IV割る、aeB。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。V割る、aB、IB割る、aeV。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。V割る、aB、IB割る、beV。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。V割る、bB、IV割る、aeB。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。V割る、bB、IB割る、aeV。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自由電子の速さと数密度の組合せはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。V割る、bB、IB割る、aeVです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「V割る、bB、IB割る、aeV」という内容でした。ホール電場の大きさはV割るbで、力のつり合いからvイコールV割る、bB、です。Iイコールneabvへ代入するとnイコールIB割る、aeV、となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「V割る、aB、IV割る、aeB」という内容でした。ホール電圧は幅bにわたって生じる。高さaで割って電場を求めると、電場と磁気力のつり合いが正しくならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「V割る、aB、IB割る、aeV」という内容でした。電圧Vが生じるCD間はy方向で、距離はbです。ドリフト速度は電流を求める断面の高さaではなく、幅bを使って求める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「V割る、aB、IB割る、beV」という内容でした。電流は自由電子の数密度にe、速度v、断面積abを掛けたものです。断面積と電圧の向きを入れると、数密度の分母にはaが残る。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「V割る、bB、IV割る、aeB」という内容でした。速さV割る、bB、は正しい。数密度はIイコールneabvへ速度を代入して求めるので、電圧が分母、電流が分子になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ホール電場の大きさはV割るbで、力のつり合いからvイコールV割る、bB、です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "V/(aB)、IV/(aeB)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "V/(aB)、IB/(aeV)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "V/(aB)、IB/(beV)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "V/(bB)、IV/(aeB)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "V/(bB)、IB/(aeV)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "専門B",
+      "rows": [
+        [
+          "選ぶ記述",
+          "V/(bB)、IB/(aeV)"
+        ],
+        [
+          "判断の理由",
+          "ホール電場の大きさはV割るbで、力のつり合いからvイコールV割る、bB、です"
+        ]
+      ]
+    }
+  ]
+}

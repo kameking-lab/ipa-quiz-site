@@ -1,0 +1,320 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-a-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036048.pdf#page=44",
+    "answer_url": "https://www.jinji.go.jp/content/900036048.pdf#page=50",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "生産関数Y＝L^α K^(1−α)（0＜α＜1）の企業が完全競争市場で利潤を最大化するとき、平均労働生産性Y/Lと実質賃金の関係として妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "実質賃金の1/α倍"
+      },
+      {
+        "label_official": "2",
+        "text": "実質賃金の1/(1−α)倍"
+      },
+      {
+        "label_official": "3",
+        "text": "実質賃金のα倍"
+      },
+      {
+        "label_official": "4",
+        "text": "実質賃金の(1−α)倍"
+      },
+      {
+        "label_official": "5",
+        "text": "実質賃金と等しい"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "労働生産性と実質賃金について、妥当ものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。労働生産性と実質賃金。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生産量Yは、労働Lのアルファ乗と、資本Kの、1ひくアルファ乗をかけた値です。アルファは0より大きく1より小さいとします。この企業が完全競争市場で利潤を最大化するとき、労働1単位当たりの平均生産量YをLで割った値と、実質賃金の関係として妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。実質賃金をアルファで割った値。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。実質賃金を、1ひくアルファで割った値。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。実質賃金のアルファ倍。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。実質賃金の、1ひくアルファ倍。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。実質賃金と等しい。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働生産性と実質賃金について、妥当ものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。実質賃金をアルファで割った値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「実質賃金をアルファで割った値」という内容でした。労働を少し増やしたときの生産量は、平均の労働生産性にアルファをかけた値です。利潤が最大の点では、この追加の生産量が実質賃金に等しくなります。したがって、平均の生産量は実質賃金をアルファで割った値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「実質賃金を、1ひくアルファで割った値」という内容でした。1引くアルファは資本Kの指数です。労働の限界生産性を計算すると、平均労働生産性に掛かる係数はアルファとなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「実質賃金のアルファ倍」という内容でした。実質賃金は平均労働生産性のアルファ倍です。平均労働生産性を実質賃金から求めるならアルファで割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「実質賃金の、1ひくアルファ倍」という内容でした。労働の指数はアルファであり、1引くアルファを実質賃金に掛ける式にはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「実質賃金と等しい」という内容でした。平均労働生産性と限界労働生産性には係数アルファの違いがあります。実質賃金と一致するのは限界労働生産性です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "労働を少し増やしたときの生産量は、平均の労働生産性にアルファをかけた値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "実質賃金の1/α倍",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "実質賃金の1/(1−α)倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "実質賃金のα倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "実質賃金の(1−α)倍",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "実質賃金と等しい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "^(1−α)",
+      "meaning": "括弧内全体を指数とする累乗",
+      "reading": "を、括弧の中の1−α乗"
+    },
+    {
+      "literal": "^α",
+      "meaning": "変数を指数とする累乗",
+      "reading": "のα乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "は次の値より小さい。"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "α",
+      "meaning": "ギリシャ文字",
+      "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "労働生産性と実質賃金",
+      "rows": [
+        [
+          "選ぶ記述",
+          "実質賃金の1/α倍"
+        ],
+        [
+          "判断の理由",
+          "労働を少し増やしたときの生産量は、平均の労働生産性にアルファをかけた値です"
+        ]
+      ]
+    }
+  ]
+}

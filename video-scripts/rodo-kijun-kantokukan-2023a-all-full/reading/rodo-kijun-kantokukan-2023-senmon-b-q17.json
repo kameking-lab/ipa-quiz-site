@@ -1,0 +1,348 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-b-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036063.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/900036063.pdf#page=34",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "全受験者の70％が初受験で、その30％が合格した。再受験者の50％が合格したとき、合格者が初受験者である確率はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3/10"
+      },
+      {
+        "label_official": "2",
+        "text": "9/25"
+      },
+      {
+        "label_official": "3",
+        "text": "7/12"
+      },
+      {
+        "label_official": "4",
+        "text": "23/35"
+      },
+      {
+        "label_official": "5",
+        "text": "4/5"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "再受験者の50パーセントが合格したとき、合格者が初受験者である確率はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。専門B。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "全受験者の70パーセントが初受験で、その30パーセントが合格した。再受験者の50パーセントが合格したとき、合格者が初受験者である確率はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10分の3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25分の9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12分の7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。35分の23。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5分の4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "再受験者の50パーセントが合格したとき、合格者が初受験者である確率はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。12分の7です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「12分の7」という内容でした。条件は、70パーセント、30パーセント、50パーセントです。初受験で合格する確率は0.7かける0.3イコール0.21、再受験で合格する確率は0.3かける0.5イコール0.15です。合格者から選ぶので0.21割る、0.21プラス0.15、イコール12分の7となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10分の3」という内容でした。30パーセントは初受験者のうちの合格率です。合格者に占める初受験者の割合には、再受験者の合格も分母に含める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「25分の9」という内容でした。初受験で合格した者は受験者の21パーセントであり、全合格者は36パーセントです。この比は25分の9にはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「35分の23」という内容でした。分母を全合格者36とした場合、初受験の合格者に当たる分子は21です。23を用いる根拠はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「5分の4」という内容でした。初受験の合格者は全合格者36パーセントのうち21パーセント分です。割合は約58パーセントであり、80パーセントより小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "初受験で合格する確率は0.7かける0.3イコール0.21、再受験で合格する確率は0.3かける0.5イコール0.15です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3/10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9/25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "7/12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23/35",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4/5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "3/10",
+      "meaning": "分数",
+      "reading": "10分の3"
+    },
+    {
+      "literal": "9/25",
+      "meaning": "分数",
+      "reading": "25分の9"
+    },
+    {
+      "literal": "7/12",
+      "meaning": "分数",
+      "reading": "12分の7"
+    },
+    {
+      "literal": "23/35",
+      "meaning": "分数",
+      "reading": "35分の23"
+    },
+    {
+      "literal": "4/5",
+      "meaning": "分数",
+      "reading": "5分の4"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "70 %、30 %、50 %"
+        ],
+        [
+          "途中式",
+          "初受験で合格する確率は0.7×0.3=0.21、再受験で合格する確率は0.3×0.5=0.15です"
+        ],
+        [
+          "途中式",
+          "合格者から選ぶので0.21÷(0.21+0.15)=7/12となります"
+        ],
+        [
+          "答え",
+          "7/12"
+        ]
+      ],
+      "pinned_numbers": [
+        "70 %",
+        "30 %",
+        "50 %"
+      ],
+      "progressive": true
+    }
+  ]
+}
