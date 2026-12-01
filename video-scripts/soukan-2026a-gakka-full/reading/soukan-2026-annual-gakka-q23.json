@@ -1,0 +1,273 @@
+{
+  "question_id": "soukan-2026-annual-gakka-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11991_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/003/attached/attach_3935_2.pdf",
+    "question_path": "data/questions/soukan/2026-annual.json",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "電子メールの送受信時にデジタル署名が果たす役割を説明する次の記述のうち，最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "通信時に重要情報が盗聴されるのを防ぐため，送信するメッセージを秘匿できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "受信者が電子メールを受け取ったことを送信者が証明できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "コンピュータウイルスに汚染されたファイルが添付された電子メールを受信した際に，汚染を検知し隔離することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "電子メールが通信路上で第三者に改ざんされていないことを受信者が検証できる。"
+      },
+      {
+        "label_official": "5",
+        "text": "通信時に発生したデータ誤りを自動的に訂正することができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電子メールでのデジタル署名の役割として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。電子メールのデジタル署名。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールの送受信時にデジタル署名が果たす役割を説明する次の記述のうち、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、通信時に重要情報が盗聴されるのを防ぐため、送信するメッセージを秘匿できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、受信者が電子メールを受け取ったことを送信者が証明できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、コンピュータウイルスに汚染されたファイルが添付された電子メールを受信した際に、汚染を検知し隔離することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、電子メールが通信路上で第三者に改ざんされていないことを受信者が検証できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、通信時に発生したデータ誤りを自動的に訂正することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子メールでのデジタル署名の役割として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。電子メールが通信路上で第三者に改ざんされていないことを受信者が検証できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "デジタル署名は、送信者の秘密鍵でハッシュ値に署名し、受信者が公開鍵で検証する仕組みである。これにより、送信者が本人であることと、途中で改ざんされていないこと、完全性、を確認できる。盗聴防止、秘匿、受信の証明、ウイルス検知、誤り訂正はデジタル署名の役割ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。メッセージの秘匿は、受信者の公開鍵や共通鍵による暗号化の役割である。デジタル署名は署名を付けるだけで、本文そのものを隠すことはできない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。デジタル署名が証明するのは送信者の真正性と内容の完全性である。受信者がメールを受け取ったことを送信者が証明するには、受領確認など別の仕組みが必要である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ウイルスに汚染された添付ファイルを検知、隔離するのは、ウイルス対策ソフトやメールフィルタの役割である。署名が正しく付いていても、中身が安全であることは保証されない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。伝送中のビット誤りを自動で訂正するのは、誤り訂正符号、イーシーシーなど、の役割である。デジタル署名は改ざんや誤りを検出できても、訂正する機能はない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "デジタル署名で確かめるのは、送信元と、内容が改ざんされていないことです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "通信時に重要情報が盗聴されるのを防ぐため，送信するメッセージを秘匿できる。",
+      "error_span": "通信時に重要情報が盗聴されるのを防ぐため，送信するメッセージを秘匿できる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "受信者が電子メールを受け取ったことを送信者が証明できる。",
+      "error_span": "受信者が電子メールを受け取ったことを送信者が証明できる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コンピュータウイルスに汚染されたファイルが添付された電子メールを受信した際に，汚染を検知し隔離することができる。",
+      "error_span": "コンピュータウイルスに汚染されたファイルが添付された電子メールを受信した際に，汚染を検知し隔離することができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "電子メールが通信路上で第三者に改ざんされていないことを受信者が検証できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "通信時に発生したデータ誤りを自動的に訂正することができる。",
+      "error_span": "通信時に発生したデータ誤りを自動的に訂正することができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ECC",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "イーシーシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "デジタル署名は、送信者の秘密鍵でハッシュ値に署名し、受信者が公開鍵で検証する仕組みである。これにより、送信者が本人であることと、途中で改ざんされていないこと（完全性）を確認できる。盗聴防止（秘匿）、受信の証明、ウイルス検知、誤り訂正はデジタル署名の役割ではない。",
+      "source": "https://www.engineer.or.jp/c_categories/index02022241.html"
+    }
+  ]
+}
