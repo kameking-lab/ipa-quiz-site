@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ひ素及びその化合物です。",
+      "say": "正解は4番。2023年度に指針値を超えた地点があったのは、ひ素とその化合物です。",
       "transform_codes": [
         "label"
       ],
@@ -134,17 +134,57 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和5年度の測定結果では、ひ素及びその化合物で指針値超過地点があった。",
+      "say": "4番は、ひ素とその化合物でした。環境基準値や指針値は、大気の測定値と比べる目安です。問題は、全地点の平均を尋ねているのではなく、超えた地点があったかを尋ねています。2023年度の環境省の測定結果では、選択肢の中で、ひ素とその化合物に指針値を超えた地点がありました。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のトリクロロエチレンは、有害大気汚染物質の測定対象ですが、この年度の調査では環境基準値の超過地点はありませんでした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のテトラクロロエチレンも測定され、この年度は環境基準値の超過地点がありませんでした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のジクロロメタンは、同じ年度の結果で環境基準値を超えた地点がありませんでした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のアクリロニトリルは指針値と比べる物質で、この調査では超過地点がありませんでした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定結果では、環境基準値と指針値のどちらを超えたのかを確認します。",
+      "say": "年度をそろえ、物質ごとに基準値や指針値を超えた測定地点があったかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -157,9 +197,9 @@
       "verdict": "incorrect",
       "judgement_span": "トリクロロエチレン",
       "error_span": "トリクロロエチレン",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -167,9 +207,9 @@
       "verdict": "incorrect",
       "judgement_span": "テトラクロロエチレン",
       "error_span": "テトラクロロエチレン",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -177,9 +217,9 @@
       "verdict": "incorrect",
       "judgement_span": "ジクロロメタン",
       "error_span": "ジクロロメタン",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
@@ -197,9 +237,9 @@
       "verdict": "incorrect",
       "judgement_span": "アクリロニトリル",
       "error_span": "アクリロニトリル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],

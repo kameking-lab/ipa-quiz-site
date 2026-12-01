@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは人の健康の保護、イは生活環境の保全、ウは全国一律の数値、エは地域の状況や水域の利用目的等、オは水質汚濁です。",
+      "say": "正解は3番。人の健康の保護を全国一律の数値で定め、両方の基準があるのは水質汚濁とする組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -142,17 +142,27 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "人の健康の保護に関する環境基準は全国一律の数値で定められます。生活環境の保全の基準は地域の状況や水域の利用目的等に応じて設定します。水質汚濁には両方の基準があります。",
+      "say": "3番は、人の健康には全国一律、生活環境には地域の状況などに応じた基準という組合せでした。どこに住んでいても、人の健康を同じ水準で守るための数値が必要です。一方、生活環境は場所によって水の使われ方などが違います。水質汚濁の基準には、この両方が設けられています。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
     },
     {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、人の健康と生活環境の順を逆にしました。全国一律なのは、人の健康を守るほうです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水質汚濁には、人の健康と生活環境の両方の基準があります。",
+      "say": "水質の基準を、人の健康を守る側と、地域に応じて生活環境を守る側に分けます。",
       "transform_codes": [
         "format"
       ],
@@ -205,9 +215,9 @@
       "verdict": "incorrect",
       "judgement_span": "ア：ｅ　イ：ｃ　ウ：ｂ　エ：ｄ　オ：ａ",
       "error_span": "ア：ｅ　イ：ｃ　ウ：ｂ　エ：ｄ　オ：ａ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -222,6 +232,24 @@
     {
       "claim": "この問の解説の根拠資料",
       "source": "https://www.env.go.jp/kijun/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "水質汚濁に係る2種類の基準",
+      "rows": [
+        [
+          "人の健康の保護",
+          "全国一律の数値"
+        ],
+        [
+          "生活環境の保全",
+          "地域の状況や水域の用途に応じて設定"
+        ]
+      ],
+      "caption": "何を守る基準かで、設定のしかたが変わる"
     }
   ]
 }

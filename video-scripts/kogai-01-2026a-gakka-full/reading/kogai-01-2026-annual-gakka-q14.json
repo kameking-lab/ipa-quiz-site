@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。異性体の数がピーシーディーディー、ピーシーディーエフ、コプラナーピーシービーの順に多いとした記述です。",
+      "say": "正解は2番。ピーシーディーディーの異性体の数が、ピーシーディーエフより多いという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピーシーディーエフは135種、ピーシーディーディーは75種である。選択肢の大小関係は逆である。",
+      "say": "2番は、ピーシーディーディーの異性体が、ピーシーディーエフより多いとしました。異性体とは、構成する原子が同じでも、つながり方や配置が異なる物質です。ダイオキシン類には、塩素の数や付く位置が異なる多くの型があります。ピーシーディーエフは135種類、ピーシーディーディーは75種類です。この2つの大小が逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -152,10 +152,50 @@
       "choice_label": "2"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は法律で定義される3つのグループで、ピーシーディーディー、ピーシーディーエフ、コプラナーピーシービーです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は毒性等価係数の話で、異なる型の毒性を基準となる物質と比べる係数です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の脂溶性とは、脂に溶けやすい性質です。常温で気化しにくいという記述とは別の性質を述べています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は加熱や紫外線で分解する性質についての記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ダイオキシン類は化合物の種類と異性体の数を区別します。",
+      "say": "ダイオキシン類は、異性体の種類の多さと、毒性を評価する係数を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,16 +206,16 @@
       "verdict": "correct",
       "judgement_span": "ダイオキシン類対策特別措置法では，ポリ塩化ジベンゾ-パラ-ジオキシン（PCDD），ポリ塩化ジベンゾフラン（PCDF）及びコプラナーポリ塩化ビフェニル（コプラナーPCB）の三つが定義されている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は，PCDD ＞PCDF ＞コプラナーPCB の順である。",
-      "error_span": "酸素及び塩素の数や付く位置によって生じるダイオキシン類の異性体の数は，PCDD ＞PCDF ＞コプラナーPCB の順である。",
+      "judgement_span": "PCDD ＞PCDF",
+      "error_span": "PCDD ＞PCDF",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -186,9 +226,9 @@
       "verdict": "correct",
       "judgement_span": "ダイオキシン類の異性体のうち毒性等価係数が定められているのは29 種類であり，最も毒性が強いものに2,3,7,8-TeCDD（テトラクロロジベンゾ-パラ-ジオキシン）がある。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
@@ -196,9 +236,9 @@
       "verdict": "correct",
       "judgement_span": "2,3,7,8-TeCDD は脂溶性であり，20 ℃ではほとんど気化しない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
@@ -206,9 +246,9 @@
       "verdict": "correct",
       "judgement_span": "2,3,7,8-TeCDD は750 ～800 ℃の加熱や紫外線で分解する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -253,6 +293,24 @@
     {
       "claim": "ダイオキシン類の種類と異性体数",
       "source": "https://www.env.go.jp/chemi/dioxin.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "異性体の数が多いグループ",
+      "rows": [
+        [
+          "PCDF",
+          "135種類"
+        ],
+        [
+          "PCDD",
+          "75種類"
+        ]
+      ],
+      "caption": "PCDFの異性体がPCDDより多い"
     }
   ]
 }
