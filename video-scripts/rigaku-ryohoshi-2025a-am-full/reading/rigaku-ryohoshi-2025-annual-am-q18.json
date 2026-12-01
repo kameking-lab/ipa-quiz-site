@@ -1,0 +1,293 @@
+{
+  "question_id": "rigaku-ryohoshi-2025-annual-am-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "55歳の男性。1か月前に急性心筋梗塞で入院し、経皮的冠動脈形成術を受けた。\n退院後に在宅において実施する全身持久力運動で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "運動頻度は週2回以内とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "1回10分以下の運動を勧める。"
+      },
+      {
+        "label_official": "3",
+        "text": "Borg指数11～13の運動を勧める。"
+      },
+      {
+        "label_official": "4",
+        "text": "拡張期血圧120 mmHgでは運動が可能である。"
+      },
+      {
+        "label_official": "5",
+        "text": "運動強度は最高酸素摂取量の10～20 %で実施する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "退院後に在宅において実施する全身持久力運動で正しいのはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。身体機能と評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "55歳の男性。1か月前に急性心筋梗塞で入院し、経皮的冠動脈形成術を受けた。退院後に在宅において実施する全身持久力運動で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。運動頻度は週2回以内とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1回10分以下の運動を勧める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Borg指数11から13の運動を勧める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。拡張期血圧120水銀柱ミリメートルでは運動が可能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。運動強度は最高酸素摂取量の10から20パーセントで実施する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "退院後に在宅において実施する全身持久力運動で正しいのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。Borg指数11から13の運動を勧めるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Borg指数11から13の運動を勧めるという内容でした。正答。Borg指数11から13は適切な運動強度の目安です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、運動頻度は週2回以内とするという内容でした。頻度は週3から5回程度を目安とする。週2回以内では少なすぎ、効果が得られにくい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1回10分以下の運動を勧めるという内容でした。1回の運動時間は、ウォームアップやクールダウンを含めて30分程度かそれ以上が一般的です。10分以下では短すぎる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、拡張期血圧120水銀柱ミリメートルでは運動が可能であるという内容でした。拡張期血圧が120水銀柱ミリメートルなど高値の場合、運動は中止または見合わせの対象となる。運動は可能ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、運動強度は最高酸素摂取量の10から20パーセントで実施するという内容でした。最高酸素摂取量の10から20パーセントは低すぎて、持久力改善の効果が見込めない。目安は40から60パーセント程度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Borg指数11から13は適切な運動強度の目安です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "運動頻度は週2回以内とする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1回10分以下の運動を勧める",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Borg指数11～13の運動を勧める",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "拡張期血圧120 mmHgでは運動が可能である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "運動強度は最高酸素摂取量の10～20 %で実施する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.10",
+        "q18.11",
+        "q18.12",
+        "q18.13"
+      ],
+      "kind": "compare",
+      "title": "身体機能と評価",
+      "rows": [
+        [
+          "3番",
+          "正答"
+        ],
+        [
+          "1番",
+          "頻度は週3から5回程度を目安とする"
+        ],
+        [
+          "2番",
+          "1回の運動時間は、ウォームアップやクールダウンを含めて30分程度かそれ以上が一般的です"
+        ],
+        [
+          "4番",
+          "拡張期血圧が120水銀柱ミリメートルなど高値の場合、運動は中止または見合わせの対象となる"
+        ]
+      ],
+      "active": {
+        "q18.10": 0,
+        "q18.11": 1,
+        "q18.12": 2,
+        "q18.13": 3
+      }
+    }
+  ]
+}

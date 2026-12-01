@@ -1,0 +1,292 @@
+{
+  "question_id": "rigaku-ryohoshi-2025-annual-am-q70",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "肺気量分画のうちの2 つを用いて肺胞換気量を算出する場合、使用するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "残気量"
+      },
+      {
+        "label_official": "2",
+        "text": "1 回換気量"
+      },
+      {
+        "label_official": "3",
+        "text": "死腔換気量"
+      },
+      {
+        "label_official": "4",
+        "text": "予備吸気量"
+      },
+      {
+        "label_official": "5",
+        "text": "予備呼気量"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "肺気量分画のうちの2 つを用いて肺胞換気量を算出する場合、使用するのはどれか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q70.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。身体機能と評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肺気量分画のうちの2 つを用いて肺胞換気量を算出する場合、使用するのはどれか。2 つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q70.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。残気量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q70.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1 回換気量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q70.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。死腔換気量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q70.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。予備吸気量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q70.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。予備呼気量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q70.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "肺気量分画のうちの2 つを用いて肺胞換気量を算出する場合、使用するのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番と3番。1 回換気量。死腔換気量です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q70.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1 回換気量という内容でした。1回換気量は呼吸1回で出入りする空気量であり、計算の出発点となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q70.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、死腔換気量という内容でした。死腔換気量はガス交換に寄与しない分なので、1回換気量から差し引く。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q70.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、残気量という内容でした。残気量は最大呼気後にも肺内に残る空気量で、1回ごとの肺胞換気量の差引計算には使わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q70.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、予備吸気量という内容でした。予備吸気量は安静吸気の後にさらに吸える量で、通常の1回ごとの肺胞換気量の差引計算に用いない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q70.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、予備呼気量という内容でした。予備呼気量は安静呼気の後にさらに吐ける量で、通常の1回ごとの肺胞換気量の差引計算に用いない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q70.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1回換気量は呼吸1回で出入りする空気量であり、計算の出発点となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "残気量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q70.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1 回換気量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q70.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "死腔換気量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q70.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "予備吸気量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q70.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "予備呼気量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q70.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q70.10",
+        "q70.11",
+        "q70.12",
+        "q70.13"
+      ],
+      "kind": "compare",
+      "title": "身体機能と評価",
+      "rows": [
+        [
+          "2番",
+          "1回換気量は呼吸1回で出入りする空気量であり、計算の出発点となる"
+        ],
+        [
+          "3番",
+          "死腔換気量はガス交換に寄与しない分なので、1回換気量から差し引く"
+        ],
+        [
+          "1番",
+          "残気量は最大呼気後にも肺内に残る空気量で、1回ごとの肺胞換気量の差引計算には使わない"
+        ],
+        [
+          "4番",
+          "予備吸気量は安静吸気の後にさらに吸える量で、通常の1回ごとの肺胞換気量の差引計算に用いない"
+        ]
+      ],
+      "active": {
+        "q70.10": 0,
+        "q70.11": 1,
+        "q70.12": 2,
+        "q70.13": 3
+      }
+    }
+  ]
+}
