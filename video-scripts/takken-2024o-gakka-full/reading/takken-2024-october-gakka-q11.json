@@ -1,0 +1,226 @@
+{
+  "question_id": "takken-2024-october-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "建物の所有を目的とする土地の賃貸借契約（一時使用目的の借地契約を除く。）に関する次の記述のうち、借地借家法の規定によれば、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "専ら事業の用に供する建物（居住の用に供するものを除く。）の所有を目的とし、存続期間を20年として借地権を設定する場合、建物買取請求権の規定は適用されず、また、その契約は、公正証書による等書面によってしなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "居住の用に供する建物の所有を目的として借地権を設定する場合において、借地権を消滅させる目的で、その設定後30年を経過した日に借地権の目的である土地の上の建物を借地権設定者に相当の対価で譲渡する旨の特約を定めても、この特約は無効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "借地権を設定する場合において、存続期間を定めなかったときは、その期間は30年となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "当事者が借地権の設定後に最初に借地契約を更新する場合において、存続期間を定めなかったときは、その期間は更新の日から10年となる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "一時使用目的を除く借地について、借地借家法の規定によれば、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。建物所有目的の借地。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建物の所有を目的とする土地の賃貸借契約、一時使用目的の借地契約を除く。に関する次の記述のうち、借地借家法の規定によれば、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。専ら事業の用に供する建物、居住の用に供するものを除く。の所有を目的とし、存続期間を20年として借地権を設定する場合、建物買取請求権の規定は適用されず、また、その契約は、公正証書による等書面によってしなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。居住の用に供する建物の所有を目的として借地権を設定する場合において、借地権を消滅させる目的で、その設定後30年を経過した日に借地権の目的である土地の上の建物を借地権設定者に相当の対価で譲渡する旨の特約を定めても、この特約は無効である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。借地権を設定する場合において、存続期間を定めなかったときは、その期間は30年となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。当事者が借地権の設定後に最初に借地契約を更新する場合において、存続期間を定めなかったときは、その期間は更新の日から10年となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一時使用目的を除く借地について、借地借家法の規定によれば、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。借地権を設定する場合において、存続期間を定めなかったときは、その期間は30年となるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "借地借家法3条により、借地権の存続期間は30年です。契約でこれより長い期間を定めればその期間になり、期間を定めなかった場合は30年になります。したがって3が正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、存続期間20年の事業用借地権、借地借家法23条2項。10年以上30年未満、には、建物買取請求権、13条、などの規定が適用されません。前半は正しいです。しかし同条3項により、この契約は公正証書によってしなければなりません。「公正証書による等書面」で足りるとする点が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、建物譲渡特約付借地権、24条1項、は、設定後30年以上経過した日に建物を相当の対価で借地権設定者に譲渡する旨を定めるものです。建物の用途は限定されておらず、居住用建物の所有目的でも有効に定められます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、借地借家法4条により、最初の更新後の存続期間は更新の日から20年です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "したがって3が正しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "専ら事業の用に供する建物（居住の用に供するものを除く。）の所有を目的とし、存続期間を20年として借地権を設定する場合、建物買取請求権の規定は適用されず、また、その契約は、公正証書による等書面によってしなければならない。",
+      "error_span": "専ら事業の用に供する建物（居住の用に供するものを除く。）の所有を目的とし、存続期間を20年として借地権を設定する場合、建物買取請求権の規定は適用されず、また、その契約は、公正証書による等書面によってしなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "居住の用に供する建物の所有を目的として借地権を設定する場合において、借地権を消滅させる目的で、その設定後30年を経過した日に借地権の目的である土地の上の建物を借地権設定者に相当の対価で譲渡する旨の特約を定めても、この特約は無効である。",
+      "error_span": "居住の用に供する建物の所有を目的として借地権を設定する場合において、借地権を消滅させる目的で、その設定後30年を経過した日に借地権の目的である土地の上の建物を借地権設定者に相当の対価で譲渡する旨の特約を定めても、この特約は無効である。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "借地権を設定する場合において、存続期間を定めなかったときは、その期間は30年となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "当事者が借地権の設定後に最初に借地契約を更新する場合において、存続期間を定めなかったときは、その期間は更新の日から10年となる。",
+      "error_span": "当事者が借地権の設定後に最初に借地契約を更新する場合において、存続期間を定めなかったときは、その期間は更新の日から10年となる。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "借地借家法3条により、借地権の存続期間は30年です。契約でこれより長い期間を定めればその期間になり、期間を定めなかった場合は30年になります。したがって3が正しいです。",
+      "source": "https://laws.e-gov.go.jp/law/403AC0000000090?occasion_date=20240401"
+    }
+  ]
+}

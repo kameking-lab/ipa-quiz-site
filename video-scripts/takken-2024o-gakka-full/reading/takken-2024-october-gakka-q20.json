@@ -1,0 +1,221 @@
+{
+  "question_id": "takken-2024-october-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "土地区画整理法に関する次の記述のうち、誤っているものはどれか。なお、この問において、同法第136 条の3 による大都市等の特例及び条例で定める事務処理の特例は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "仮換地が指定された場合においては、従前の宅地について権原に基づき使用し、又は収益することができる者は、仮換地の指定の効力発生の日から換地処分の公告がある日まで、仮換地又は仮換地について仮に使用し、若しくは収益することができる権利の目的となるべき宅地若しくはその部分について、従前の宅地について有する権利の内容である使用又は収益と同じ使用又は収益をすることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "市町村施行の土地区画整理事業において、市町村は、換地処分をした場合においては、その旨を公告しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "換地計画において定められた保留地は、換地処分の公告があった日の翌日において、施行者が取得する。"
+      },
+      {
+        "label_official": "4",
+        "text": "施行者は、仮換地を指定した場合において、特別の事情があるときは、その仮換地について使用又は収益を開始することができる日を仮換地の指定の効力発生の日と別に定めることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "土地区画整理法に関する記述のうち、誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。土地区画整理。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理法に関する次の記述のうち、誤っているものはどれか。なお、この問において、同法第136 条の3 による大都市等の特例及び条例で定める事務処理の特例は考慮しないものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。仮換地が指定された場合においては、従前の宅地について権原に基づき使用し、又は収益することができる者は、仮換地の指定の効力発生の日から換地処分の公告がある日まで、仮換地又は仮換地について仮に使用し、若しくは収益することができる権利の目的となるべき宅地若しくはその部分について、従前の宅地について有する権利の内容である使用又は収益と同じ使用又は収益をすることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。市町村施行の土地区画整理事業において、市町村は、換地処分をした場合においては、その旨を公告しなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。換地計画において定められた保留地は、換地処分の公告があった日の翌日において、施行者が取得する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。施行者は、仮換地を指定した場合において、特別の事情があるときは、その仮換地について使用又は収益を開始することができる日を仮換地の指定の効力発生の日と別に定めることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理法に関する記述のうち、誤っているものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。市町村施行の土地区画整理事業において、市町村は、換地処分をした場合においては、その旨を公告しなければならないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "市町村施行の場合、市町村は換地処分をしたら遅滞なく都道府県知事に届け出ます、土地区画整理法103条3項。換地処分の公告は、届出を受けた都道府県知事が行います、同条4項。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、土地区画整理法99条1項のとおり、仮換地指定の効力発生日から換地処分の公告の日まで、仮換地について従前の宅地と同じ使用収益ができます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、土地区画整理法104条11項のとおり、保留地は換地処分の公告があった日の翌日に施行者が取得します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、土地区画整理法99条2項のとおり、特別の事情があるときは、使用収益を開始できる日を効力発生日と別に定めることができます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "市町村自らが公告するのではないので、2が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "仮換地が指定された場合においては、従前の宅地について権原に基づき使用し、又は収益することができる者は、仮換地の指定の効力発生の日から換地処分の公告がある日まで、仮換地又は仮換地について仮に使用し、若しくは収益することができる権利の目的となるべき宅地若しくはその部分について、従前の宅地について有する権利の内容である使用又は収益と同じ使用又は収益をすることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "市町村施行の土地区画整理事業において、市町村は、換地処分をした場合においては、その旨を公告しなければならない。",
+      "error_span": "市町村施行の土地区画整理事業において、市町村は、換地処分をした場合においては、その旨を公告しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "換地計画において定められた保留地は、換地処分の公告があった日の翌日において、施行者が取得する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "施行者は、仮換地を指定した場合において、特別の事情があるときは、その仮換地について使用又は収益を開始することができる日を仮換地の指定の効力発生の日と別に定めることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "市町村施行の場合、市町村は換地処分をしたら遅滞なく都道府県知事に届け出ます、土地区画整理法103条3項。換地処分の公告は、届出を受けた都道府県知事が行います、同条4項。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119?occasion_date=20240401"
+    }
+  ]
+}

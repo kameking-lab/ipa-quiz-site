@@ -1,0 +1,220 @@
+{
+  "question_id": "takken-2024-october-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "売買契約の目的物が品質に関して契約の内容に適合しない場合において、当該契約不適合が売主及び買主のいずれの責めにも帰することができない事由によるものであるとき、履行の追完請求権、代金の減額請求権、損害賠償請求権及び契約の解除権のうち、民法の規定によれば、買主が行使することができない権利のみを掲げたものとして正しいものは次の記述のうちどれか。なお、上記帰責性以外の点について、権利の行使を妨げる事情はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "履行の追完請求権、損害賠償請求権、契約の解除権"
+      },
+      {
+        "label_official": "2",
+        "text": "代金の減額請求権、損害賠償請求権、契約の解除権"
+      },
+      {
+        "label_official": "3",
+        "text": "履行の追完請求権、代金の減額請求権"
+      },
+      {
+        "label_official": "4",
+        "text": "損害賠償請求権"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "民法の規定によれば、買主が行使することができない権利のみを掲げたものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。品質の契約不適合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "売買契約の目的物が品質に関して契約の内容に適合しない場合において、当該契約不適合が売主及び買主のいずれの責めにも帰することができない事由によるものであるとき、履行の追完請求権、代金の減額請求権、損害賠償請求権及び契約の解除権のうち、民法の規定によれば、買主が行使することができない権利のみを掲げたものとして正しいものは次の記述のうちどれか。なお、上記帰責性以外の点について、権利の行使を妨げる事情はないものとする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。履行の追完請求権、損害賠償請求権、契約の解除権。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。代金の減額請求権、損害賠償請求権、契約の解除権。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。履行の追完請求権、代金の減額請求権。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。損害賠償請求権。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法の規定によれば、買主が行使することができない権利のみを掲げたものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。損害賠償請求権です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "契約不適合について売主・買主の双方に帰責事由がない場合の各権利は次のとおり。追完請求、民法562条、と代金減額請求、563条、は、買主に帰責事由がある場合にのみ否定される、562条2項・563条3項、ので行使できる。解除、564条・541条・542条、は、債権者である買主に帰責事由がある場合にのみ否定される、543条、ので行使できる。損害賠償、564条・415条1項、は、債務者である売主の責めに帰することができない事由によるときは請求できない、415条1項ただし書。したがって、行使できないのは損害賠償請求権のみであり、選択肢4が正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、履行の追完請求権と契約の解除権は、売主に帰責事由がなくても行使できる、民法562条、564条・541条・542条・543条。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、代金減額請求権と契約の解除権は、売主に帰責事由がなくても行使できる、民法563条、564条・541条・542条・543条。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、履行の追完請求権と代金減額請求権は、買主に帰責事由がない限り行使できる、民法562条2項・563条3項の反対解釈。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "損害賠償、564条・415条1項、は、債務者である売主の責めに帰することができない事由によるときは請求できない、415条1項ただし書。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "履行の追完請求権、損害賠償請求権、契約の解除権",
+      "error_span": "履行の追完請求権、損害賠償請求権、契約の解除権",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "代金の減額請求権、損害賠償請求権、契約の解除権",
+      "error_span": "代金の減額請求権、損害賠償請求権、契約の解除権",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "履行の追完請求権、代金の減額請求権",
+      "error_span": "履行の追完請求権、代金の減額請求権",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "損害賠償請求権",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "契約不適合について売主・買主の双方に帰責事由がない場合の各権利は次のとおり。追完請求、民法562条、と代金減額請求、563条、は、買主に帰責事由がある場合にのみ否定される、562条2項・563条3項、ので行使できる。解除、564条・541条・542条、は、債権者である買主に帰責事由がある場合にのみ否定される、543条、ので行使できる。損害賠償、564条・415条1項、は、債務者である売主の責めに帰することができない事由によるときは請求できない、415条1項ただし書。したがって、行使できないのは損害賠償請求権のみであり、選択肢4が正しい。",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20240401"
+    }
+  ]
+}

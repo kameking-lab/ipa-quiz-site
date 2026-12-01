@@ -1,0 +1,188 @@
+{
+  "question_id": "takken-2024-october-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "Ａの所有する甲土地にＢを地上権者とする地上権（以下この問において「本件地上権」という。）が設定され、その旨の登記がされた後に、甲土地にＣを抵当権者とする抵当権が設定され、その旨の登記がされた場合における次の記述のうち、民法の規定によれば、正しいものはいくつあるか。\nア　ＢがＡとの売買契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。\nイ　Ａが死亡してＢがＡを単独相続し、甲土地の所有権を取得したときは、本件地上権は消滅する。\nウ　ＢがＡとの代物弁済契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。\nエ　ＢがＡとの贈与契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "なし"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "地上権と抵当権が登記された場合、民法の規定によれば、正しいものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。土地の地上権と抵当権。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーの所有する甲土地にビーを地上権者とする地上権、以下この問において「本件地上権」という。が設定され、その旨の登記がされた後に、甲土地にシーを抵当権者とする抵当権が設定され、その旨の登記がされた場合における次の記述のうち、民法の規定によれば、正しいものはいくつあるか。記述ア。ビーがエーとの売買契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。記述イ。エーが死亡してビーがエーを単独相続し、甲土地の所有権を取得したときは、本件地上権は消滅する。記述ウ。ビーがエーとの代物弁済契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。記述エ。ビーがエーとの贈与契約に基づき、甲土地の所有権を取得したときは、本件地上権は消滅する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。なし。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地上権と抵当権が登記された場合、民法の規定によれば、正しいものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。なしです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "民法第179条では、所有権と他の物権が同じ人に帰属すると、その物権は原則として混同で消滅します。ただし、その物が第三者の権利の目的であるときは消滅しません。甲土地にはシーの抵当権があるので、ビーが売買、相続、代物弁済、贈与のいずれで所有権を得ても地上権は残ります。記述アからエは、どれも消滅するとしている点が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "第三者の抵当権があるため、地上権は混同で消滅しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一つ",
+      "error_span": "一つ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二つ",
+      "error_span": "二つ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": "三つ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "なし",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "民法第179条では、所有権と他の物権が同じ人に帰属すると、その物権は原則として混同で消滅します。ただし、その物が第三者の権利の目的であるときは消滅しません。甲土地にはシーの抵当権があるので、ビーが売買、相続、代物弁済、贈与のいずれで所有権を得ても地上権は残ります。記述アからエは、どれも消滅するとしている点が誤りです。",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20240401"
+    }
+  ]
+}

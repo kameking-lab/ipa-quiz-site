@@ -1,0 +1,225 @@
+{
+  "question_id": "takken-2024-october-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "甲土地につき、Ａ、Ｂ、Ｃ、Ｄの4 人がそれぞれ4 分の1 の共有持分を有していて、Ａ、Ｂ、ＣのいずれもＤの所在を知ることができない場合に関する次の記述のうち、民法の規定及び判例によれば、正しいものはどれか。なお、Ｄの共有持分は、相続財産には属していないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "甲土地に、その形状又は効用の著しい変更を伴う変更を加える場合には、共有者の過半数の同意が必要であり、本件ではＡ、Ｂ、Ｃ3 人の同意が必要となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "甲土地の所有 権の登記名義人となっている者が所有者ではないＥである場合、持分に基づいてＥに対して登記の抹消を求めるためには、所在が判明しているＡ、Ｂ、Ｃのうち2 人の同意が必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａ、Ｂ、Ｃ3 人の同意があれば、甲土地を資材置場として賃借したいＦとの間で期間を3年とする賃貸借契約を締結することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ａが裁判所に請求して、裁判所がＤの持分をＡに取得させる旨の決定をした場合、Ｄは、その決定から3年以内に限り、Ａが取得したＤの共有持分の時価相当額をＡに対して支払うよう請求することができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "共有者の所在が分からない場合、民法の規定及び判例によれば、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。土地の共有と所在不明者。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "甲土地につき、エー、ビー、シー、ディーの4 人がそれぞれ4 分の1 の共有持分を有していて、エー、ビー、シーのいずれもディーの所在を知ることができない場合に関する次の記述のうち、民法の規定及び判例によれば、正しいものはどれか。なお、ディーの共有持分は、相続財産には属していないものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。甲土地に、その形状又は効用の著しい変更を伴う変更を加える場合には、共有者の過半数の同意が必要であり、本件ではエー、ビー、C3 人の同意が必要となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。甲土地の所有権の登記名義人となっている者が所有者ではないEである場合、持分に基づいてEに対して登記の抹消を求めるためには、所在が判明しているエー、ビー、シーのうち2 人の同意が必要である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、ビー、C3 人の同意があれば、甲土地を資材置場として賃借したいFとの間で期間を3年とする賃貸借契約を締結することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーが裁判所に請求して、裁判所がディーの持分をエーに取得させる旨の決定をした場合、ディーは、その決定から3年以内に限り、エーが取得したディーの共有持分の時価相当額をエーに対して支払うよう請求することができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "共有者の所在が分からない場合、民法の規定及び判例によれば、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エー、ビー、C3 人の同意があれば、甲土地を資材置場として賃借したいFとの間で期間を3年とする賃貸借契約を締結することができるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "樹木の栽植・伐採を目的とする山林以外の土地に、期間5年以内の賃借権等を設定することは、共有物の管理行為に当たる。管理行為は、各共有者の持分の価格に従い、その過半数で決することができる、民法252条1項・4項2号。資材置場としての土地の賃貸借は建物所有目的ではないため、借地借家法の適用はない。期間3年は、民法252条4項2号、602条2号と同じ区分、の上限5年以内に収まる。エー・ビー・シーの持分合計は4分の3で、持分価格の過半数です。したがって、ディーの所在が不明でも、エー・ビー・C3人の同意でFと賃貸借契約を締結できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、選択肢1、誤り。形状又は効用の著しい変更を伴う変更を加えるには、他の共有者全員の同意が必要である、民法251条1項。過半数では足りない。共有者の所在を知ることができない場合は、共有者の請求により、裁判所が「所在不明共有者以外の共有者の同意で変更を加えることができる」旨の裁判をすることができる、同条2項。この裁判がない限り、エー・ビー・C3人の同意だけでは変更できない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、選択肢2、誤り。所有者でないEが所有権の登記名義人となっている不実の登記について、共有者は持分に基づき、単独で抹消を請求できる。これは保存行為であり、各共有者が単独でできる、民法252条5項。判例も、実体上の権利を有しないのに登記を経由している者に対し、共有者の一人が単独で抹消登記手続を請求できるとしている、最判平成15年7月11日。他の共有者2人の同意は不要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、選択肢4、誤り。裁判所の決定によりエーが所在等不明共有者ディーの持分を取得したとき、ディーは、エーに対して取得持分の時価相当額の支払を請求できる、民法262条の2第1項・4項。民法はこの請求について「決定から3年以内に限り」という期間制限を設けていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "したがって、ディーの所在が不明でも、エー・ビー・C3人の同意でFと賃貸借契約を締結できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "甲土地に、その形状又は効用の著しい変更を伴う変更を加える場合には、共有者の過半数の同意が必要であり、本件ではＡ、Ｂ、Ｃ3 人の同意が必要となる。",
+      "error_span": "甲土地に、その形状又は効用の著しい変更を伴う変更を加える場合には、共有者の過半数の同意が必要であり、本件ではＡ、Ｂ、Ｃ3 人の同意が必要となる。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "甲土地の所有 権の登記名義人となっている者が所有者ではないＥである場合、持分に基づいてＥに対して登記の抹消を求めるためには、所在が判明しているＡ、Ｂ、Ｃのうち2 人の同意が必要である。",
+      "error_span": "甲土地の所有 権の登記名義人となっている者が所有者ではないＥである場合、持分に基づいてＥに対して登記の抹消を求めるためには、所在が判明しているＡ、Ｂ、Ｃのうち2 人の同意が必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ａ、Ｂ、Ｃ3 人の同意があれば、甲土地を資材置場として賃借したいＦとの間で期間を3年とする賃貸借契約を締結することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが裁判所に請求して、裁判所がＤの持分をＡに取得させる旨の決定をした場合、Ｄは、その決定から3年以内に限り、Ａが取得したＤの共有持分の時価相当額をＡに対して支払うよう請求することができる。",
+      "error_span": "Ａが裁判所に請求して、裁判所がＤの持分をＡに取得させる旨の決定をした場合、Ｄは、その決定から3年以内に限り、Ａが取得したＤの共有持分の時価相当額をＡに対して支払うよう請求することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "樹木の栽植・伐採を目的とする山林以外の土地に、期間5年以内の賃借権等を設定することは、共有物の管理行為に当たる。管理行為は、各共有者の持分の価格に従い、その過半数で決することができる、民法252条1項・4項2号。資材置場としての土地の賃貸借は建物所有目的ではないため、借地借家法の適用はない。期間3年は、民法252条4項2号、602条2号と同じ区分、の上限5年以内に収まる。エー・ビー・シーの持分合計は4分の3で、持分価格の過半数です。したがって、ディーの所在が不明でも、エー・ビー・C3人の同意でFと賃貸借契約を締結できる。",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20240401"
+    }
+  ]
+}

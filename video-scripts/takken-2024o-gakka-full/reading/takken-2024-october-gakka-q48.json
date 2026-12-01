@@ -1,0 +1,228 @@
+{
+  "question_id": "takken-2024-october-gakka-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R6_question_answer.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "令和6年地価公示（令和6年3月公表）によれば、令和5年1月以降の1年間の地価の動向は、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。"
+      },
+      {
+        "label_official": "2",
+        "text": "令和4年度宅地建物取引業法の施行状況調査（令和5年10月公表）によれば、令和5年3月末における宅地建物取引士の総登録者数は、200 万人を超えている。"
+      },
+      {
+        "label_official": "3",
+        "text": "令和5年住宅・土地統計調査住宅数概数集計（速報集計）結果（令和6年4月公表）によれば、令和5年10月1日現在における賃貸・売却用及び二次的住宅（別荘など）を除く空き家は、900 万戸に達している。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築着工統計（令和6年1月公表）によれば、令和5年の新設住宅着工戸数は90 万戸を超え、3年連続で増加した。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "地価や住宅などの統計に関する記述のうち、正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。地価と住宅の統計。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。令和6年地価公示、令和6年3月公表、によれば、令和5年1月以降の1年間の地価の動向は、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。令和4年度宅地建物取引業法の施行状況調査、令和5年10月公表、によれば、令和5年3月末における宅地建物取引士の総登録者数は、200 万人を超えている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和5年住宅・土地統計調査住宅数概数集計、速報集計、結果、令和6年4月公表、によれば、令和5年10月1日現在における賃貸・売却用及び二次的住宅、別荘など、を除く空き家は、900 万戸に達している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築着工統計、令和6年1月公表、によれば、令和5年の新設住宅着工戸数は90 万戸を超え、3年連続で増加した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地価や住宅などの統計に関する記述のうち、正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。令和6年地価公示、令和6年3月公表、によれば、令和5年1月以降の1年間の地価の動向は、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇したです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "令和6年地価公示では、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。よって1が正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、令和4年度宅地建物取引業法の施行状況調査による令和5年3月末の宅地建物取引士の総登録者数は100万人台であり、200万人を超えていない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、令和5年住宅・土地統計調査速報集計で900万戸に達したのは空き家の総数です。賃貸・売却用及び二次的住宅を除く空き家は約385万戸。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、令和5年の新設住宅着工戸数は約82万戸、前年比減、で、90万戸を下回り、3年ぶりの減少となった。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "令和6年地価公示では、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "令和6年地価公示（令和6年3月公表）によれば、令和5年1月以降の1年間の地価の動向は、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "令和4年度宅地建物取引業法の施行状況調査（令和5年10月公表）によれば、令和5年3月末における宅地建物取引士の総登録者数は、200 万人を超えている。",
+      "error_span": "令和4年度宅地建物取引業法の施行状況調査（令和5年10月公表）によれば、令和5年3月末における宅地建物取引士の総登録者数は、200 万人を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "令和5年住宅・土地統計調査住宅数概数集計（速報集計）結果（令和6年4月公表）によれば、令和5年10月1日現在における賃貸・売却用及び二次的住宅（別荘など）を除く空き家は、900 万戸に達している。",
+      "error_span": "令和5年住宅・土地統計調査住宅数概数集計（速報集計）結果（令和6年4月公表）によれば、令和5年10月1日現在における賃貸・売却用及び二次的住宅（別荘など）を除く空き家は、900 万戸に達している。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築着工統計（令和6年1月公表）によれば、令和5年の新設住宅着工戸数は90 万戸を超え、3年連続で増加した。",
+      "error_span": "建築着工統計（令和6年1月公表）によれば、令和5年の新設住宅着工戸数は90 万戸を超え、3年連続で増加した。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "令和6年地価公示では、三大都市圏・地方圏ともに、全用途平均・住宅地・商業地のいずれも3年連続で上昇した。よって1が正しい。",
+      "source": "https://laws.e-gov.go.jp/law/327AC1000000176?occasion_date=20240401"
+    }
+  ]
+}
