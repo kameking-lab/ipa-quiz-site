@@ -1,0 +1,168 @@
+{
+  "question_id": "reito-seko1-2025-late-gakka-a-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B25-%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B25-%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "相対湿度50%の空気の乾球温度は、湿球温度よりも低い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問2。乾球温度と湿球温度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "相対湿度50パーセントの空気の乾球温度は、湿球温度よりも低い。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。湿度50パーセントなら、乾球温度より湿球温度が低くなります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、湿度50パーセントの空気で、乾いた温度計のほうが低いとしています。湿球は先端を水でぬらした温度計です。水が蒸発するときに熱を奪うので、乾いた温度計より低い温度を示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": null,
+      "say": "空気が飽和していないと、湿球は水の蒸発で冷えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "相対湿度50%の空気の乾球温度は、湿球温度よりも低い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "相対湿度50%の空気の乾球温度は、湿球温度よりも低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽の選択肢。正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽の選択肢。誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "compare",
+      "title": "湿度50 %での乾球と湿球",
+      "rows": [
+        [
+          "乾球",
+          "空気の温度を測る"
+        ],
+        [
+          "湿球",
+          "ぬらした部分の水が蒸発して温度が下がる"
+        ]
+      ],
+      "caption": "ぬれた温度計は水の蒸発で冷える"
+    }
+  ]
+}

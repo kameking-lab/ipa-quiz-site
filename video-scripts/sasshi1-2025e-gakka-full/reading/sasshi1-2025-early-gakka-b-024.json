@@ -1,0 +1,232 @@
+{
+  "question_id": "sasshi1-2025-early-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B81-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B81-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値の組合せとして、正しいものはどれか。\n建築基準法関係法令によれば、避難施設等における非常用の進入口は、幅（①）cm以上、高さ（②）m以上であることとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "① 95　② 2.0"
+      },
+      {
+        "label_official": "ロ",
+        "text": "① 80　② 2.0"
+      },
+      {
+        "label_official": "ハ",
+        "text": "① 75　② 1.2"
+      },
+      {
+        "label_official": "ニ",
+        "text": "① 60　② 1.2"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "建築基準法関係法令による非常用の進入口の幅と高さで、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。非常用進入口の寸法。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値の組合せとして、正しいものはどれか。建築基準法関係法令によれば、避難施設等における非常用の進入口は、幅空欄1センチメートル以上、高さ空欄2メートル以上であることとされている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、空欄1は95、空欄2は2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、空欄1は80、空欄2は2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、空欄1は75、空欄2は1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、空欄1は60、空欄2は1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令による非常用の進入口の幅と高さで、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。非常用の進入口は、幅75センチメートル以上、高さ1.2メートル以上です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの組み合わせは、幅75センチメートル、高さ1.2メートルを下限とします。非常用の進入口は、火災などのとき、外から消防隊が入るための開口部です。設問の建築基準法施行令では、幅も高さも以上という条件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "非常用進入口の寸法は、幅と高さの下限を一緒に確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "① 95　② 2.0",
+      "error_span": "① 95　② 2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "① 80　② 2.0",
+      "error_span": "① 80　② 2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "① 75　② 1.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "① 60　② 1.2",
+      "error_span": "① 60　② 1.2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "非常用の進入口の幅と高さの下限",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_126_7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "非常用進入口の最小寸法",
+      "rows": [
+        [
+          "幅",
+          "75 cm 以上"
+        ],
+        [
+          "高さ",
+          "1.2 m 以上"
+        ]
+      ],
+      "caption": "幅と高さは下限ちょうどを含む"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "question_id": "sakan3-2025-early-gakka-015",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D21-%E5%B7%A6%E5%AE%98%EF%BC%88%E5%B7%A6%E5%AE%98%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D21-%E5%B7%A6%E5%AE%98%EF%BC%88%E5%B7%A6%E5%AE%98%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "セメントの保管は、地面に直接置いてもよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。セメントの保管。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セメントの保管は、地面に直接置いてもよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。セメントは地面から離して湿気を避けます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、セメントを地面に直接置いて保管してよいとしています。地面からの湿気を袋が吸うと、中のセメントが使う前に変化し、品質が落ちます。床から離し、雨や湿気を避けられる場所で保管します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": null,
+      "say": "袋に入ったセメントも、地面や雨から湿気が入らないように保管します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "セメントの保管は、地面に直接置いてもよい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "セメントの保管は、地面に直接置いてもよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽の選択肢。正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽の選択肢。誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": []
+}

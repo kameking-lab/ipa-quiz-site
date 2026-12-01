@@ -1,0 +1,210 @@
+{
+  "question_id": "kikai-kensa1-2025-late-gakka-b-012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、正しいものはどれか。\n日本産業規格(JIS)によれば、磁粉探傷試験において蛍光磁粉を用いた場合の試験面における照度は、(　)lx以下と規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "20"
+      },
+      {
+        "label_official": "ロ",
+        "text": "50"
+      },
+      {
+        "label_official": "ハ",
+        "text": "80"
+      },
+      {
+        "label_official": "ニ",
+        "text": "100"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本産業規格による蛍光磁粉探傷試験の照度の上限として、正しい数値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。蛍光磁粉探傷の照度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。日本産業規格、ジス、によれば、磁粉探傷試験において蛍光磁粉を用いた場合の試験面における照度は、空欄ルクス以下と規定されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、20。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、50。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、80。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格による蛍光磁粉探傷試験の照度の上限として、正しい数値を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。蛍光磁粉を使うとき、試験面の照度は20ルクス以下です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの20ルクス以下が、この規格の試験面の明るさです。蛍光磁粉は、決められた光を当てると光って見える粉です。周りが明るいと、きずの近くに集まった粉が見えにくくなるので、試験面の照度に上限があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "周りの光を抑えると、傷の位置に集まった磁粉の光が見えやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": "50",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": "80",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": "100",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "lx",
+      "meaning": "単位",
+      "reading": "ルクス"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "問題文・選択肢の表記",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "蛍光磁粉探傷の明るさ",
+      "rows": [
+        [
+          "試験面の照度",
+          "20 lx 以下"
+        ]
+      ],
+      "caption": "蛍光を見分けるため周囲の光を抑える"
+    }
+  ]
+}

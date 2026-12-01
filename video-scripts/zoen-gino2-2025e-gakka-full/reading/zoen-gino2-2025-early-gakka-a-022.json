@@ -1,0 +1,162 @@
+{
+  "question_id": "zoen-gino2-2025-early-gakka-a-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "レベルは、水平角や鉛直角を精密に測る機器である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問22。測量用レベル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "レベルは、水平角や鉛直角を精密に測る機器である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。レベルは、水平な視線を使って高低差を測ります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、レベルで水平角や鉛直角を精密に測るとしています。レベルは水平な視線を作る機器です。目盛りの棒を別々の場所に立て、同じ高さの視線で読めば、場所の高低差が求められます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": null,
+      "say": "レベルを使うと、水平な基準からどれだけ高いか低いかを調べられます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "レベルは、水平角や鉛直角を精密に測る機器である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "レベルは、水平角や鉛直角を精密に測る機器である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽の選択肢。正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽の選択肢。誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "compare",
+      "title": "測量で調べる量",
+      "rows": [
+        [
+          "レベル",
+          "地点の高低差を測る"
+        ],
+        [
+          "角度測定",
+          "水平角や鉛直角を測る"
+        ]
+      ],
+      "caption": "レベルは水平な視準線を使う"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "question_id": "kagaku-bunseki1-2025-early-gakka-b-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B82-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B82-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "全量ピペットの取扱いに関する記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "乾燥させるには、バーナーの遠火で行うとよい。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "液を排出するときは、全量を一気に吹き出すとよい。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "口腔内に入らなければ、有毒物であっても口で吸い上げてよい。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "少量のサンプル液で数回すすいでから、サンプル液を標線まで吸い上げるとよい。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "全量ピペットの取扱いとして、最も適切なものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。全量ピペットの取扱い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "全量ピペットの取扱いに関する記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、乾燥させるには、バーナーの遠火で行うとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、液を排出するときは、全量を一気に吹き出すとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、口腔内に入らなければ、有毒物であっても口で吸い上げてよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、少量のサンプル液で数回すすいでから、サンプル液を標線まで吸い上げるとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全量ピペットの取扱いとして、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。全量ピペットは、少量の試料ですすいでから標線まで吸います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、少量の試料で数回すすいでから、線まで試料を入れる方法です。全量ピペットは決まった体積を移す器具です。内側に残った水で試料が薄まらないよう、同じ試料ですすぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、バーナーで遠くからあぶって乾かす方法です。体積が正確な器具は、加熱で形や体積が変わるのを防ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、液を一気に吹き出す方法です。指定の条件に従って自然に流し、決まった体積を移します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、有毒な液を口で吸ってよいとしています。液や飛沫などに触れる危険があるため、ピペッターで吸います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一定の体積を正しく移すには、内側に残る水と液の出し方に注意します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "乾燥させるには、バーナーの遠火で行うとよい。",
+      "error_span": "乾燥させるには、バーナーの遠火で行うとよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "液を排出するときは、全量を一気に吹き出すとよい。",
+      "error_span": "液を排出するときは、全量を一気に吹き出すとよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "口腔内に入らなければ、有毒物であっても口で吸い上げてよい。",
+      "error_span": "口腔内に入らなければ、有毒物であっても口で吸い上げてよい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "少量のサンプル液で数回すすいでから、サンプル液を標線まで吸い上げるとよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "全量ピペットで試料を移す",
+      "rows": [
+        [
+          "すすぐ",
+          "少量の試料で内側の残り水を置き換える"
+        ],
+        [
+          "量を取る",
+          "試料を標線に合わせる"
+        ],
+        [
+          "流す",
+          "指定の条件で自然に流出させる"
+        ]
+      ],
+      "caption": "口で吸わず、ピペッターを使う"
+    }
+  ]
+}

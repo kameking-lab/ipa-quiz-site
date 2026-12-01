@@ -1,0 +1,274 @@
+{
+  "question_id": "kikai-kensa1-2025-late-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図の回路に流れる電流が2.4 Aの場合、抵抗Bの抵抗値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1 Ω"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2 Ω"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3 Ω"
+      },
+      {
+        "label_official": "ニ",
+        "text": "4 Ω"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "回路に2.4アンペア流れる場合、抵抗ビーの値を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。直並列回路の抵抗値。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから説明する回路に流れる電流が2.4アンペアの場合、抵抗ビーの抵抗値はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "12ボルトの電源から、一つの回路がつながっています。抵抗ビーと2オームの抵抗が並列で、その並列部分と、4オームの抵抗および電流計は直列です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、2オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、3オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、4オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回路に2.4アンペア流れる場合、抵抗ビーの値を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。未知の抵抗ビーは、2オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの2オームが、抵抗ビーです。条件は、電源12ボルト、全体で2.4アンペア、直列に4オーム、並列の片方が2オームです。12を2.4で割り、全体の抵抗は5オームです。そこから直列の4を引くと、並列部分は1オームです。同じ大きさの抵抗2本を並べると、抵抗は半分になります。並列にあるもう一方も2オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列部分をひとまとまりにして直列の抵抗を引き、その後で並列の2本を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1 Ω",
+      "error_span": "1 Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "2 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "3 Ω",
+      "error_span": "3 Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "4 Ω",
+      "error_span": "4 Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア、図中では電流計",
+      "reading": "アンペア、図中では電流計"
+    },
+    {
+      "literal": "B",
+      "meaning": "抵抗ビー",
+      "reading": "抵抗ビー"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "オーム",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "ボルト",
+      "reading": "ボルト"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/questions/kikai-kensa1/2025-late-b-024.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "並列部分の未知の抵抗",
+      "rows": [
+        [
+          "全抵抗",
+          "12 ÷ 2.4 ＝ 5 Ω"
+        ],
+        [
+          "並列部分",
+          "5 − 4 ＝ 1 Ω"
+        ],
+        [
+          "未知の抵抗",
+          "2 Ω と並列で 1 Ω になるので 2 Ω"
+        ]
+      ],
+      "caption": "まず回路全体を求めて直列部分を除く",
+      "pinned_numbers": [
+        "12 V",
+        "2.4 A",
+        "直列 4 Ω",
+        "並列の片側 2 Ω"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kikai-kensa1/2025-late-b-024.png"
+  ]
+}

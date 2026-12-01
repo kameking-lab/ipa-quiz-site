@@ -1,0 +1,169 @@
+{
+  "question_id": "kuukiatsu-kumitate1-2025-late-gakka-a-012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B22-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B22-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって1/100程度の下り勾配を付けておく。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。空気圧主配管の勾配。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって100分の1程度の下り勾配を付けておく。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。工場の主配管は、下流に向けて100分の1程度の下り勾配を付けます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題の下り勾配は100分の1程度です。圧縮空気が冷えると、含まれる水分の一部が水滴になり、管にたまります。この水などをドレンと呼びます。下流へ向けて低くすると、水を排出点に集めやすくなります。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": null,
+      "say": "配管にたまる水は、傾きを設けると排出する場所に集めやすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって1/100程度の下り勾配を付けておく。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって1/100程度の下り勾配を付けておく。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/100",
+      "meaning": "分数",
+      "reading": "100分の1"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽の選択肢。正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽の選択肢。誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "table",
+      "title": "主配管の傾きとドレン",
+      "rows": [
+        [
+          "勾配",
+          "下流へ 1/100 程度"
+        ],
+        [
+          "ドレン",
+          "圧縮空気から分かれた水など"
+        ]
+      ],
+      "caption": "たまった水を排出する場所へ集める"
+    }
+  ]
+}

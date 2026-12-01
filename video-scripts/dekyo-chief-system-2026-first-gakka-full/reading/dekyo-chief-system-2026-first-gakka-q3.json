@@ -1,0 +1,351 @@
+{
+  "question_id": "dekyo-chief-system-2026-first-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c4863ba66.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c56cb3db8.pdf"
+  },
+  "original": {
+    "prompt": "図に示す負帰還増幅回路において、増幅器の増幅度をμ 、帰還回路の帰還率をβ とすると、μβ≫1のとき、負帰還増幅回路全体の利得(閉ループ利得)Gは、G≒［　］となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "μ"
+      },
+      {
+        "label_official": "2",
+        "text": "β"
+      },
+      {
+        "label_official": "3",
+        "text": "1"
+      },
+      {
+        "label_official": "4",
+        "text": "1/μ"
+      },
+      {
+        "label_official": "5",
+        "text": "1/β"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ミュー掛けるベータが1より十分大きいときの閉ループ利得。空欄に最も適したものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。増幅回路の利得。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "負帰還増幅回路で、増幅器の増幅度をミュー、帰還回路の帰還率をベータとする。ミュー掛けるベータが1より十分大きいとき、負帰還増幅回路全体の利得、つまり閉ループ利得ジーは、およそ空欄となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "入力は足す側から加算点に入り、増幅度ミューの増幅器を経て出力されます。出力から分岐した信号は帰還率ベータの帰還回路を通り、同じ加算点の引く側に戻ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ミュー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ベータ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ミュー分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ベータ分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ミュー掛けるベータが1より十分大きいときの閉ループ利得。空欄に最も適したものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。閉ループ利得は、およそベータの逆数です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、帰還率ベータで1を割る式です。帰還率は、出力のうち入り口へ戻す割合です。負帰還では、戻した分を外からの入力から引きます。残った入力に増幅度ミューを掛けると出力です。出力を外からの入力で割ると、利得は、1足すミューとベータの積を分母、ミューを分子とする分数です。条件では、ミューとベータの積が1よりずっと大きいです。分母の1を省くとミューが消え、ベータ分の1が残ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-rev03-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のミューは、増幅器だけの増幅度です。信号を戻した場合の全体の利得とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-rev03-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のベータは、出力のうち戻す割合です。戻す割合が大きいほうが全体の利得は小さくなるので、答えにはその逆数が入ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-rev03-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、増幅器の増幅度ミューの逆数です。負帰還を強くした近似では、分子と分母にあるミューが消えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負帰還が十分に強いとき、利得をほぼ決めるのは戻す割合です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "μ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "β",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1/μ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-rev03-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1/β",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μ",
+      "meaning": "ミュー",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "β",
+      "meaning": "ベータ",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "μβ",
+      "meaning": "ミュー掛けるベータ",
+      "reading": "ミュー掛けるベータ"
+    },
+    {
+      "literal": "≫",
+      "meaning": "より十分大きい",
+      "reading": "より十分大きい"
+    },
+    {
+      "literal": "G",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "≒",
+      "meaning": "およそ",
+      "reading": "およそ"
+    },
+    {
+      "literal": "/",
+      "meaning": "分の",
+      "reading": "分の"
+    },
+    {
+      "literal": "［　］",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/questions/dekyo-chief-system/2026-first-q03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "負帰還が強いときの利得",
+      "rows": [
+        [
+          "差を増幅",
+          "出力 ＝ μ × (外部入力 − β × 出力)"
+        ],
+        [
+          "利得",
+          "G ＝ μ / (1 ＋ μβ)"
+        ],
+        [
+          "近似",
+          "G ≒ μ / (μβ) ＝ 1/β"
+        ]
+      ],
+      "caption": "分母では μβ が 1 より十分大きい",
+      "pinned_numbers": [
+        "増幅度 μ",
+        "帰還率 β",
+        "μβ ≫ 1"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-chief-system/2026-first-q03.png"
+  ]
+}

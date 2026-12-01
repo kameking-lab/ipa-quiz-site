@@ -1,0 +1,342 @@
+{
+  "question_id": "kagaku-bunseki1-2025-early-gakka-b-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B82-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B82-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次の化学式において、下線で示す部分の物質が、酸化剤としてはたらくものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "PbO + C → Pb + CO（下線：C）"
+      },
+      {
+        "label_official": "ロ",
+        "text": "H₂S + Cl₂ → 2HCl + S（下線：H₂S）"
+      },
+      {
+        "label_official": "ハ",
+        "text": "Fe₂O₃ + 2Al → 2Fe + Al₂O₃（下線：Al）"
+      },
+      {
+        "label_official": "ニ",
+        "text": "2KBr + Cl₂ → 2KCl + Br₂（下線：Cl₂）"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "各反応式で指定した物質のうち、酸化剤としてはたらくものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。酸化剤と還元剤。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の化学反応式において、各選択肢で指定する物質が、酸化剤としてはたらくものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、酸化鉛と炭素が反応して、鉛と一酸化炭素ができる。指定する物質は、炭素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、硫化水素と塩素が反応して、塩化水素2分子と硫黄ができる。指定する物質は、硫化水素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、酸化鉄の三価の化合物とアルミニウム2原子が反応して、鉄2原子と酸化アルミニウムができる。指定する物質は、アルミニウム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、臭化カリウム2式量分と塩素が反応して、塩化カリウム2式量分と臭素ができる。指定する物質は、塩素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各反応式で指定した物質のうち、酸化剤としてはたらくものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。酸化剤は、臭化物イオンから電子を受け取る塩素分子です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの下線部は塩素分子です。塩素は臭化物イオンの電子を受け取って塩化物イオンになります。臭化物イオンは電子を失って酸化されます。相手を酸化させるので、塩素が酸化剤です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの炭素は一酸化炭素になり、炭素自身が酸化されます。酸化鉛から鉛を取り出す還元剤の側です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの硫化水素では、硫黄の酸化数がマイナス2から0に上がります。自分が酸化される還元剤です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのアルミニウムは、反応で酸化アルミニウムになります。自身が酸化され、相手の酸化鉄を還元します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酸化剤は電子を受け取る側で、自身は還元されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "PbO + C → Pb + CO（下線：C）",
+      "error_span": "PbO + C → Pb + CO（下線：C）",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "H₂S + Cl₂ → 2HCl + S（下線：H₂S）",
+      "error_span": "H₂S + Cl₂ → 2HCl + S（下線：H₂S）",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "Fe₂O₃ + 2Al → 2Fe + Al₂O₃（下線：Al）",
+      "error_span": "Fe₂O₃ + 2Al → 2Fe + Al₂O₃（下線：Al）",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "2KBr + Cl₂ → 2KCl + Br₂（下線：Cl₂）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PbO",
+      "meaning": "酸化鉛",
+      "reading": "酸化鉛"
+    },
+    {
+      "literal": "C",
+      "meaning": "炭素",
+      "reading": "炭素"
+    },
+    {
+      "literal": "Pb",
+      "meaning": "鉛",
+      "reading": "鉛"
+    },
+    {
+      "literal": "CO",
+      "meaning": "一酸化炭素",
+      "reading": "一酸化炭素"
+    },
+    {
+      "literal": "H₂S",
+      "meaning": "硫化水素",
+      "reading": "硫化水素"
+    },
+    {
+      "literal": "Cl₂",
+      "meaning": "塩素分子",
+      "reading": "塩素分子"
+    },
+    {
+      "literal": "2HCl",
+      "meaning": "塩化水素2分子",
+      "reading": "塩化水素2分子"
+    },
+    {
+      "literal": "S",
+      "meaning": "硫黄",
+      "reading": "硫黄"
+    },
+    {
+      "literal": "Fe₂O₃",
+      "meaning": "酸化鉄の三価の化合物",
+      "reading": "酸化鉄の三価の化合物"
+    },
+    {
+      "literal": "2Al",
+      "meaning": "アルミニウム2原子",
+      "reading": "アルミニウム2原子"
+    },
+    {
+      "literal": "2Fe",
+      "meaning": "鉄2原子",
+      "reading": "鉄2原子"
+    },
+    {
+      "literal": "Al₂O₃",
+      "meaning": "酸化アルミニウム",
+      "reading": "酸化アルミニウム"
+    },
+    {
+      "literal": "2KBr",
+      "meaning": "臭化カリウム2式量分",
+      "reading": "臭化カリウム2式量分"
+    },
+    {
+      "literal": "2KCl",
+      "meaning": "塩化カリウム2式量分",
+      "reading": "塩化カリウム2式量分"
+    },
+    {
+      "literal": "Br₂",
+      "meaning": "臭素分子",
+      "reading": "臭素分子"
+    },
+    {
+      "literal": "→",
+      "meaning": "反応して、生成物ができる",
+      "reading": "反応して、生成物ができる"
+    },
+    {
+      "literal": "+",
+      "meaning": "と",
+      "reading": "と"
+    },
+    {
+      "literal": "下線",
+      "meaning": "指定する物質",
+      "reading": "指定する物質"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "酸化剤と還元剤の見分け方",
+      "rows": [
+        [
+          "酸化剤",
+          "相手から電子を受け取る"
+        ],
+        [
+          "還元剤",
+          "相手に電子を渡す"
+        ],
+        [
+          "この問の酸化剤",
+          "塩素分子"
+        ]
+      ],
+      "caption": "下線の物質が電子を受け取るか確認"
+    }
+  ]
+}
