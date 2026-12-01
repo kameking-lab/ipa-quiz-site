@@ -1,0 +1,358 @@
+{
+  "question_id": "kogai-12-2025-annual-kogai-large-air-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R07_06.pdf#page=4",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR07.pdf",
+    "paper_archive_url": "https://web.archive.org/web/20260412100603/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R07_06.pdf",
+    "answer_archive_url": "https://web.archive.org/web/20251219092244/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR07.pdf"
+  },
+  "original": {
+    "prompt": "有効煙突高さHe ＝200 m、排出量Q ＝2 m³/s の煙源がある。風下方向にx 軸、横風方向にy 軸、高さ方向にz 軸をとった場合、濃度C（ppm）は以下の正規形プルーム拡散式で与えられる。風速u ＝1.3 m/s、水平方向拡散幅σy ＝250 m、鉛直方向拡散幅σz ＝200 m のとき、煙流中心軸直下の地上濃度C（ppm）はおよそいくらか。\n\nC＝Q/(2πuσ_yσ_z)×exp(−y²/(2σ_y²))×［exp(−(Hₑ−z)²/(2σ_z²))＋exp(−(Hₑ＋z)²/(2σ_z²))］×10⁶\n\nただし、πは円周率、exp(−1/2)＝0.61とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.06"
+      },
+      {
+        "label_official": "2",
+        "text": "0.3"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "30"
+      },
+      {
+        "label_official": "5",
+        "text": "600"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "煙流中心軸直下の地上濃度は、およそいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。正規形プルーム式による濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有効煙突高さエイチの添字イーが200メートル、排出量キューが毎秒2立方メートルの煙源があります。風下方向をエックス軸、横風方向をワイ軸、高さ方向をゼット軸とします。濃度シーはピーピーエムで、以下の正規形プルーム拡散式で与えられます。風速ユーは毎秒1.3メートル、水平方向拡散幅シグマワイは250メートル、鉛直方向拡散幅シグマゼットは200メートルのとき、煙流中心軸直下の地上濃度シーはおよそいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "濃度シーは、排出量キューを、2かける円周率パイ、風速ユー、シグマワイ、シグマゼットをかけた値で割ります。さらに、指数関数をかけます。その指数は、ワイの2乗にマイナスを付け、2かけるシグマワイの2乗で割った値です。次に、二つの指数関数の和をかけます。一つ目の指数は、有効煙突高さからゼットを引いた差の2乗にマイナスを付け、2かけるシグマゼットの2乗で割った値です。二つ目の指数は、有効煙突高さとゼットの和の2乗にマイナスを付け、2かけるシグマゼットの2乗で割った値です。最後に10の6乗をかけます。ただし、パイは円周率です。指数がマイナス2分の1の指数関数の値は0.61とします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.06。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。600。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "煙流中心軸直下の地上濃度は、およそいくらか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "プルームは、風に運ばれ、広がっていく煙の流れです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "煙突の高さは200メートル、排出量は毎秒2立方メートルです。風速は毎秒1.3メートル。拡散幅は横に250メートル、縦に200メートルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "真下の地上なので、横のずれと地上からの高さを両方0とします。高さに関する二つの指数の項は、それぞれ0.61です。足して1.22となります。式に代入して、約6ピーピーエムです。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、6。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.c15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "煙流中心軸の直下に着目するため、横風方向の距離と地表からの高さはどちらも0です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.06",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.3",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "6",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q4.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "600",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "He",
+      "meaning": "エイチ・イー",
+      "reading": "エイチ・イー"
+    },
+    {
+      "literal": "m",
+      "meaning": "メートル",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m³/s",
+      "meaning": "立方メートル毎秒",
+      "reading": "立方メートル毎秒"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "ピーピーエム",
+      "reading": "ピーピーエム"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "メートル毎秒",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "σ",
+      "meaning": "シグマ",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率パイ",
+      "reading": "円周率パイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c12",
+        "q4.c13"
+      ],
+      "kind": "calc",
+      "title": "正規形プルーム式による濃度",
+      "rows": [
+        [
+          "中心軸直下",
+          "y = 0、z = 0"
+        ],
+        [
+          "高さによる係数",
+          "0.61 + 0.61 = 1.22"
+        ],
+        [
+          "地上濃度",
+          "2 × 1.22 × 10⁶ ÷ (2π × 1.3 × 250 × 200) ≈ 6 ppm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "有効煙突高さ",
+          "200 m"
+        ],
+        [
+          "排出量",
+          "2 m³/s"
+        ],
+        [
+          "風速",
+          "1.3 m/s"
+        ],
+        [
+          "横・縦の拡散幅",
+          "250 m、200 m"
+        ]
+      ],
+      "caption": "正規形プルーム式による濃度"
+    }
+  ]
+}
