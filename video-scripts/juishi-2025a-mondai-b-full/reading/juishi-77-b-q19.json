@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、エヌオーの2は温室効果ガスであるです。",
+      "say": "正解は5番。二酸化窒素を、ここで問う温室効果ガスに含める説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "誤り、これが正答。代表的な温室効果ガスである窒素酸化物は一酸化二窒素、エヌの2オー、であり、二酸化窒素、エヌオーの2、と混同している。",
+      "say": "5番は二酸化窒素が温室効果ガスという説明です。決められた対象に入るのは、名前が似ている一酸化二窒素です。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。燃料の燃焼により発生するため、工場、自動車、家庭の燃焼設備などが発生源となる。",
+      "say": "1番の工場、自動車、家庭では燃料を燃やす設備があります。燃焼に伴って窒素酸化物が発生します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。2023年度の二酸化窒素の環境基準達成率は、一般環境大気測定局と自動車排出ガス測定局の双方で100パーセントである。",
+      "say": "2番は2023年度の二酸化窒素の環境基準達成率です。この試験が参照する測定局の集計では100パーセントでした。",
       "transform_codes": [
         "number_unit"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。窒素酸化物は揮発性有機化合物などとともに光化学反応を起こし、オゾンなどの生成に関与する。",
+      "say": "3番の光化学オキシダントは、空気中の物質が日光の下で反応してできます。窒素酸化物はその反応に関わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい。大気中で硝酸などに変化し、酸性雨の原因となる。",
+      "say": "4番の酸性雨は雨が酸性に傾く現象です。窒素酸化物が空気中で変化してできる酸も原因の一つです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "窒素と酸素からできる気体でも、二酸化窒素と一酸化二窒素は別の物質です。温室効果ガスとして数えるのは一酸化二窒素です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "主な発生源は工場、自動車および一般家庭である。",
       "error_span": "主な発生源は工場、自動車および一般家庭である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "2023年度における二酸化窒素（NO₂）の環境基準達成率は100%である。",
       "error_span": "2023年度における二酸化窒素（NO₂）の環境基準達成率は100%である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "光化学オキシダントの生成に関与する。",
       "error_span": "光化学オキシダントの生成に関与する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -256,6 +256,28 @@
       "literal": "O",
       "meaning": "原文の記号または識別子",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s10",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "NO₂とN₂Oは別の物質",
+      "rows": [
+        [
+          "NO₂",
+          "二酸化窒素。大気汚染の指標"
+        ],
+        [
+          "N₂O",
+          "一酸化二窒素。温室効果ガス"
+        ]
+      ],
+      "caption": "酸素と窒素の数の違いを確認"
     }
   ]
 }

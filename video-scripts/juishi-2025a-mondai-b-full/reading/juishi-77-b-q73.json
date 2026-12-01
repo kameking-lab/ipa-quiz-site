@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、帝王切開後の母牛の繁殖性は著しく低下するです。",
+      "say": "正解は5番。帝王切開の後に母牛の繁殖性が必ず大きく低下する、とはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "誤り、これが正答。適切に排出、摘出され子宮に重大な傷害がなければ、繁殖性の回復が期待できる。帝王切開後に必ず著しく低下するとはいえない。",
+      "say": "5番は帝王切開の後で繁殖性が著しく下がるとしています。子宮に大きな傷害がなければ、繁殖性が回復することもあります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。無菌的に子宮内に残った死亡胎子から水分が吸収され、乾燥して硬化する。",
+      "say": "1番は死亡した胎子が水分を失って縮み、硬くなるという説明です。これがミイラ変性の意味です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。生存胎子の妊娠に比べて子宮への血流が乏しくなり、妊娠時の子宮動脈の拍動感が弱くなる。",
+      "say": "2番の子宮動脈の弱い拍動は、胎子が生きて育っている妊娠ほど子宮の血流が多くないために見られます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。多胎動物では他の胎子が生存していても、一部の死亡胎子だけがミイラ化することがある。",
+      "say": "3番は多胎のうち一部だけに起こるとしています。複数の胎子がいるとき、死亡した胎子だけが変性することがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい。牛ではピージーエフの2アルファで黄体退行を促し、子宮頸管の開大と胎子排出を誘導する。",
+      "say": "4番のプロスタグランジンエフツーアルファは、牛では黄体を退行させます。妊娠を保つ合図が弱まり、胎子の排出を促せます。",
       "transform_codes": [
         "formula",
         "label"
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "牛ではピージーエフの2アルファによる排出を図り、必要に応じて外科的に対応するが、以後の繁殖性が一律に著しく低下するわけではない。",
+      "say": "胎子ミイラ変性は、子宮の中で死亡した胎子から水分が失われ、硬くなる状態です。母体の状態と子宮の傷みも確認します。",
       "transform_codes": [
         "formula",
         "label"
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "子宮内で死亡した胎子が体液を失って萎縮硬化したものである。",
       "error_span": "子宮内で死亡した胎子が体液を失って萎縮硬化したものである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "子宮動脈の拍動は弱い。",
       "error_span": "子宮動脈の拍動は弱い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "多胎妊娠時に一部の個体でミイラ変性がみられる。",
       "error_span": "多胎妊娠時に一部の個体でミイラ変性がみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "治療はPGF₂αを投与し胎子の排出を促す。",
       "error_span": "治療はPGF₂αを投与し胎子の排出を促す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -240,6 +240,32 @@
       "literal": "PGF",
       "meaning": "原文の記号または識別子",
       "reading": "ピージーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "胎子ミイラ変性と母体の経過",
+      "rows": [
+        [
+          "胎子",
+          "水分を失い縮んで硬くなる"
+        ],
+        [
+          "多胎",
+          "一部にだけ起こる場合がある"
+        ],
+        [
+          "母牛",
+          "処置後の繁殖性は状態による"
+        ]
+      ],
+      "caption": "母体の状態は胎子の所見とは別に評価"
     }
   ]
 }

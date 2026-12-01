@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、騒音です。",
+      "say": "正解は4番。騒音の環境基準は、地域の種類と昼夜の区分で変わります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "騒音の環境基準は地域の類型と昼間、夜間の時間区分ごとに定められる。",
+      "say": "4番の騒音は、住居が多い地域などの区分と、昼間と夜間の区分を組み合わせて基準値を設定します。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。悪臭には悪臭防止法による規制があるが、本問の地域類型と時間区分による環境基準ではない。",
+      "say": "1番の悪臭は、悪臭防止法などで指標や規制を定めます。この設問で問う昼夜別の環境基準ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。振動には振動規制法による規制があるが、本問で問う環境基本法の環境基準には該当しない。",
+      "say": "2番の振動は、振動規制法などに規制の仕組みがあります。地域の類型と時間を使う環境基本法の騒音の基準とは別です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。水質の生活環境項目にも水域類型による基準があるが、騒音のような昼夜の時間区分との組合せではない。",
+      "say": "3番の水質汚濁には、水域の用途などに応じた基準があります。昼と夜で基準を分けるこの設問の答えではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。大気汚染の環境基準は物質ごとの濃度と評価時間などで定められ、本問の地域類型、昼夜区分の体系ではない。",
+      "say": "5番の大気汚染の基準は、物質の濃度や平均を取る時間などで示されます。騒音のように日中と夜間で値を変える区分とは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "環境基準は、人が生活する環境を守るための目標です。静かさが求められる場所や夜間では、騒音の基準が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "悪臭",
       "error_span": "悪臭",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "振動",
       "error_span": "振動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "水質汚濁",
       "error_span": "水質汚濁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -221,8 +221,29 @@
       "verdict": "incorrect",
       "judgement_span": "大気汚染",
       "error_span": "大気汚染",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "騒音と水質の環境基準",
+      "rows": [
+        [
+          "騒音",
+          "地域の類型と昼夜で区分"
+        ],
+        [
+          "水質",
+          "水域の用途などで区分"
+        ]
+      ],
+      "caption": "基準値を変える条件に注目"
     }
   ]
 }

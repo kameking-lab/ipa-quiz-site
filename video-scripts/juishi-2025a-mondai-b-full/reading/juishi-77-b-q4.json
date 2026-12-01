@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。硝酸塩中毒にはメチレンブルー、鉛中毒にはジメルカプロールが対応します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硝酸塩中毒にはメチレンブルー、鉛中毒にはジメルカプロールという組合せが該当する。中毒の作用機序と、還元薬、ビタミン補充、キレート薬などの役割を対応させる。",
+      "say": "2番のエーは硝酸塩中毒で酸素を運ぶ働きを戻す対応です。イーは鉛を体から除きやすくする薬です。両方の組み合わせが成立します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。硝酸塩由来の亜硝酸塩はメトヘモグロビン血症を起こし、メチレンブルーはヘモグロビンへの還元を助ける。",
+      "say": "エーの硝酸塩中毒では、血液が酸素を運びにくくなることがあります。メチレンブルーはヘモグロビンを働ける形に戻すのを助けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。カルバメート中毒ではアトロピンなどを用いる。プラリドキシムは主に有機リン中毒に対する薬で、本組合せは適切でない。",
+      "say": "ビーではカルバメート中毒にプラリドキシムを組み合わせています。この場合は、症状に応じてアトロピンなどを使います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。スイートクローバー中毒ではジクマロールによるビタミンケー拮抗が問題となり、ビタミンケーの1を用いる。エデト酸カルシウム二ナトリウムは鉛のキレート薬である。",
+      "say": "シーのスイートクローバー中毒では、ビタミンケーの働きが妨げられて出血しやすくなります。治療に用いるのはビタミンケーワンです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。シュウ酸カルシウムはエチレングリコールの代謝に伴って形成され、腎障害を起こす物質である。早期にはアルコール脱水素酵素を阻害する薬を用いる。",
+      "say": "ディーではエチレングリコール中毒にシュウ酸カルシウムを使います。これは治療薬ではなく、腎臓を傷める過程でできる結晶です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。ジメルカプロールは鉛を含む重金属に対するキレート薬である。鉛中毒では他のキレート薬と併用される場合もある。",
+      "say": "イーのジメルカプロールは、金属に結びついて体外に除きやすくする薬です。鉛中毒で他の治療薬と併用する場合があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "中毒の作用機序と、還元薬、ビタミン補充、キレート薬などの役割を対応させる。",
+      "say": "解毒薬は中毒の原因ごとに選びます。酸素を運ぶ働きを戻す薬や、体内の金属を捕まえる薬などがあります。",
       "transform_codes": [
         "format"
       ],
@@ -194,8 +194,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s12"
     },
     {
       "choice_label": "2",
@@ -210,24 +210,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "reason_mode": "brief",
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -255,6 +255,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "中毒で使う薬の役割",
+      "rows": [
+        [
+          "硝酸塩中毒",
+          "メチレンブルー"
+        ],
+        [
+          "スイートクローバー中毒",
+          "ビタミンK₁"
+        ],
+        [
+          "鉛中毒",
+          "ジメルカプロールなど"
+        ]
+      ],
+      "caption": "体のどの働きが損なわれたかで選ぶ"
     }
   ]
 }

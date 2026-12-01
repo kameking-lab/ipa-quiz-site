@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。犬の回虫に対する薬の組はピランテルとイベルメクチンです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "犬回虫は線虫であり、ピランテルとイベルメクチンが選択肢中の有効薬に該当する。原虫に対する薬を回虫の駆虫薬と混同しない。",
+      "say": "2番のエーはピランテル、イーはイベルメクチンです。どちらも、回虫のような線虫を対象に使われるものがあります。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。ピランテルは線虫の神経筋接合部に作用し、痙性麻痺を起こして犬回虫を駆除する。",
+      "say": "エーのピランテルは、線虫の神経や筋肉の働きを乱し、寄生した場所から排出されるようにします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。ジミナゼンはバベシアなどに対する抗原虫薬で、犬回虫の駆虫薬ではない。",
+      "say": "ビーのジミナゼンは、バベシアなどの原虫に対して使う薬です。犬回虫の治療で選ぶ薬に入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。スルファモノメトキシンはサルファ剤で、細菌感染症や一部の原虫症に用いられるが犬回虫には適さない。",
+      "say": "シーのスルファモノメトキシンはサルファ剤です。細菌や一部の原虫が対象で、回虫を駆除する薬ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。メトロニダゾールは嫌気性菌や一部の原虫に作用し、回虫の駆虫には用いない。",
+      "say": "ディーのメトロニダゾールは、一部の原虫や酸素の少ない所で増える細菌に使います。線虫の犬回虫は対象が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。イベルメクチンは線虫のグルタミン酸作動性塩化物イオンチャネルなどに作用する。犬回虫に有効な薬であるが、投与量や薬剤感受性に注意が必要である。",
+      "say": "イーのイベルメクチンは、線虫に対して作用する薬の一つです。犬では製剤や個体の安全性を確認して用います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "原虫に対する薬を回虫の駆虫薬と混同しない。",
+      "say": "回虫は細長い線虫の仲間です。寄生虫に効く薬でも、線虫向けの薬と、単細胞の原虫などに使う薬を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,28 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "寄生虫の種類と薬の対象",
+      "rows": [
+        [
+          "線虫に使う薬",
+          "ピランテル・イベルメクチン"
+        ],
+        [
+          "原虫に使う薬の例",
+          "ジミナゼン"
+        ]
+      ],
+      "caption": "回虫は原虫ではなく線虫"
     }
   ]
 }

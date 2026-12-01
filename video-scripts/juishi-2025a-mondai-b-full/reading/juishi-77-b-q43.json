@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、血中尿素窒素、ビーユーエヌです。",
+      "say": "正解は2番。血中尿素窒素は腎臓の評価に使いますが、正式なステージを決める指標には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "含まれない、正答。ビーユーエヌは食事のタンパク量、消化管出血、肝機能などの影響も受け、アイアールアイエスの病期分類指標には採用されていない。",
+      "say": "2番の血中尿素窒素は、腎臓の働きの参考になります。食事や脱水などにも影響され、正式な段階を決める指標には含まれません。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。含まれる。安定し適切に水和された状態の血中クレアチニンは、アイアールアイエスの基本的な病期判定指標である。",
+      "say": "1番の血中クレアチニンは、腎臓が血液をこす力の目安になります。進行度を判定する代表的な指標です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。含まれる。エスディーエムエーは糸球体濾過量の低下を反映し、クレアチニンとともに病期評価に用いられる。",
+      "say": "3番のエスディーエムエーは腎臓から排出される物質です。血中の値を、慢性腎臓病のステージの判定に用います。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。関連する評価項目である。尿比重による尿濃縮能の評価は、特に非高窒素血症性の早期シーケーディーを認識する際に重要となる。ただし尿比重単独でステージ番号を決めるわけではない。",
+      "say": "4番の尿比重は尿がどれほど濃いかを示します。単独でステージ番号は決めませんが、尿を濃くする力や初期の腎障害の判断に役立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。含まれる。ユーピーシーは腎性タンパク尿の程度を評価し、タンパク尿によるサブステージ分類に用いられる。",
+      "say": "5番のユー・ピー・シーは、尿のタンパク質とクレアチニンの比です。腎臓からタンパク質が漏れる程度の細分類に使います。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "慢性腎臓病では、診断に役立つ検査、進行度を決める指標、さらに状態を細かく分類する指標を分けて考えます。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中クレアチニン",
       "error_span": "血中クレアチニン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中対称性ジメチルアルギニン（SDMA）",
       "error_span": "血中対称性ジメチルアルギニン（SDMA）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿比重",
       "error_span": "尿比重",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿タンパク/クレアチニン比（UPC）",
       "error_span": "尿タンパク/クレアチニン比（UPC）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -263,6 +263,28 @@
       "literal": "CKD",
       "meaning": "原文の記号または識別子",
       "reading": "シーケーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "慢性腎臓病で使う指標の役割",
+      "rows": [
+        [
+          "ステージの判定",
+          "クレアチニン・SDMA"
+        ],
+        [
+          "タンパク尿で細分類",
+          "尿タンパク・クレアチニン比"
+        ]
+      ],
+      "caption": "進行度と追加の分類を区別"
     }
   ]
 }

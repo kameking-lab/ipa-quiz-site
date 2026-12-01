@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、きじです。",
+      "say": "正解は3番。届出伝染病としての鳥インフルエンザの、この設問の対象動物にはキジが入りません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "対象でない、正答。きじは本問の届出伝染病としての鳥インフルエンザの対象に含まれない。高病原性、低病原性鳥インフルエンザの対象とは区別する。",
+      "say": "3番のキジは、設問の区分では指定された対象に入りません。ほかの法令上の区分に同じ範囲を当てはめないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。対象である。あひるは届出伝染病としての鳥インフルエンザの対象動物に含まれる。",
+      "say": "1番のアヒルは、この設問が問う届出伝染病の対象に入ります。水辺の鳥でも家きんとして指定されています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。対象である。うずらは届出伝染病としての鳥インフルエンザの対象動物に含まれる。",
+      "say": "2番のウズラも、届出伝染病としての鳥インフルエンザの対象です。小型の鳥という理由で対象から外れません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。対象である。鶏は届出伝染病としての鳥インフルエンザの対象動物に含まれる。",
+      "say": "4番の鶏は、届出伝染病としての鳥インフルエンザの対象動物です。設問は対象に入らない鳥を問うています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。対象である。七面鳥は届出伝染病としての鳥インフルエンザの対象動物に含まれる。",
+      "say": "5番の七面鳥は、この区分で対象に含まれます。鶏と同じく対象に規定された家きんです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "家畜伝染病予防法には複数の区分があります。ここで問う届出伝染病の対象と、高病原性や低病原性など別の区分の対象を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "あひる",
       "error_span": "あひる",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "うずら",
       "error_span": "うずら",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "鶏",
       "error_span": "鶏",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,8 +219,30 @@
       "verdict": "incorrect",
       "judgement_span": "七面鳥",
       "error_span": "七面鳥",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "鳥インフルエンザの法令上の区分",
+      "rows": [
+        [
+          "設問の区分で対象",
+          "アヒル・ウズラ・鶏・七面鳥"
+        ],
+        [
+          "設問の区分で対象外",
+          "キジ"
+        ]
+      ],
+      "caption": "対象は設問が指定した区分で確認"
     }
   ]
 }

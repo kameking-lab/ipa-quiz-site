@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。犬のインスリノーマでは、リンパ節や肝臓への転移と、腫瘍内のアミロイド沈着が見られます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "犬のインスリノーマではリンパ節、肝臓への転移と腫瘍内のアミロイド沈着がみられる。インスリン過剰による低血糖が機能面の特徴である。",
+      "say": "3番のビーはリンパ節や肝臓への転移、シーはアミロイドというタンパク質の沈着です。どちらも犬のインスリノーマで見られます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。インスリノーマは神経内分泌腫瘍として索状、胞巣状などに増殖するのが一般的で、管状、乳頭状増殖が代表所見ではない。",
+      "say": "エーは腫瘍が管や突起の形に増えるとしています。インスリノーマでは細胞が小さな巣やひも状に並ぶことがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。犬のインスリノーマは悪性の挙動を示すものが多く、所属リンパ節や肝臓に転移し得る。",
+      "say": "ビーの転移は、腫瘍が別の場所に広がることです。近くのリンパ節や肝臓に転移することがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。腫瘍組織内にアミロイド沈着を伴うことがある。",
+      "say": "シーのアミロイドは、一定の形に集まったタンパク質です。インスリノーマの組織内にたまることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。胃十二指腸潰瘍はガストリン過剰を来すガストリノーマで特徴的である。",
+      "say": "ディーの胃や十二指腸の潰瘍は、胃酸を増やすガストリノーマで起こりやすくなります。インスリンを出す腫瘍の代表所見ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。表在性壊死性皮膚炎はグルカゴノーマや重度の肝疾患などに関連する。",
+      "say": "イーの表在性壊死性皮膚炎は、皮膚の表面が傷む病態です。グルカゴンを出す腫瘍や重い肝臓の病気などに関連します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "インスリン過剰による低血糖が機能面の特徴である。",
+      "say": "インスリノーマはインスリンを出す細胞の腫瘍です。血糖が低くなるほか、腫瘍が広がる場所や組織の見え方に特徴があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "table",
+      "title": "インスリノーマと別の腫瘍の所見",
+      "rows": [
+        [
+          "インスリノーマの転移",
+          "リンパ節や肝臓"
+        ],
+        [
+          "インスリノーマの組織",
+          "アミロイドがたまる場合がある"
+        ],
+        [
+          "ガストリノーマ",
+          "胃酸が増え潰瘍が生じやすい"
+        ]
+      ],
+      "caption": "どのホルモンを出すかで症状が違う"
     }
   ]
 }

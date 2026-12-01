@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シーとディーです。",
+      "say": "正解は4番。副腎皮質機能亢進症では筋肉が細くなり、肝臓が大きくなることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "コルチゾール過剰は筋タンパクの異化と肝グリコーゲン蓄積を促す。多食、筋萎縮、肝腫大、リンパ球減少などが代表的所見である。",
+      "say": "4番のシーは筋肉の萎縮、ディーは肝臓が大きくなる所見です。コルチゾールの過剰でどちらも生じます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。皮下へのムコ多糖蓄積による粘液水腫は、甲状腺機能低下症に関連する所見である。",
+      "say": "エーのムコ多糖が皮下にたまる変化は、甲状腺の働きが低下した場合などに見られます。ここで選ぶ典型的な所見ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。副腎皮質機能亢進症では一般に多食がみられる。",
+      "say": "ビーは食欲が落ちるとしています。犬の副腎皮質機能亢進症では、食べたがることが多くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。コルチゾール過剰によるタンパク異化の亢進で筋萎縮と筋力低下が起こる。",
+      "say": "シーの筋肉の萎縮は、筋肉が細くなることです。コルチゾールが多いと筋のタンパク質が分解されやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。肝細胞へのグリコーゲン蓄積などによりステロイド性肝障害と肝腫大を生じる。",
+      "say": "ディーの肝腫大は肝臓が大きくなることです。肝細胞にグリコーゲンがたまるなどして起こります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。ストレス白血球像として一般にリンパ球減少がみられる。",
+      "say": "イーは血液中のリンパ球が増えるとしています。コルチゾールの作用で、この細胞の数は減ることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "多食、筋萎縮、肝腫大、リンパ球減少などが代表的所見である。",
+      "say": "副腎皮質から出るコルチゾールの作用が過剰になると、筋肉や肝臓、血球の数などに変化が出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,24 +246,24 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
@@ -278,8 +278,8 @@
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -332,6 +332,37 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "犬でコルチゾールが過剰なとき",
+      "rows": [
+        [
+          "食欲",
+          "増えることが多い"
+        ],
+        [
+          "筋肉",
+          "萎縮"
+        ],
+        [
+          "肝臓",
+          "大きくなることがある"
+        ],
+        [
+          "リンパ球",
+          "減ることがある"
+        ]
+      ],
+      "caption": "筋肉・肝臓・血液にも変化が出る"
     }
   ]
 }

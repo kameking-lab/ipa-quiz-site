@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シーとディーです。",
+      "say": "正解は4番。魚に使う麻酔剤が承認されており、設問でいう通常の使用では獣医師の処方は不要です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水産用医薬品にはビタミン剤、麻酔剤、ワクチンなどが含まれ、油性アジュバント加ワクチンやウイルス性疾病用ワクチンも存在する。獣医師の処方の要否と、使用時に求められる指導、手続は区別する。法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "4番のシーは承認された麻酔剤があること、ディーは処方の要否を述べています。製品の条件や指導の確認は引き続き必要です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。魚類の疾病の予防や治療などを目的とした承認ビタミン剤は、水産用医薬品に含まれる。",
+      "say": "エーはビタミン剤を含めないとしています。魚類の病気の予防や治療に使う承認ビタミン剤は含まれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。油性アジュバントを含む承認水産用ワクチンが存在する。使用者が任意に添加するという意味ではなく、承認製剤の成分として含まれる。",
+      "say": "ビーは油性アジュバントを加えた製品が認められていないとしています。免疫反応を助ける成分として含む承認製品があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。魚類に用いる麻酔剤が水産用医薬品として承認されている。",
+      "say": "シーは魚類に使う麻酔剤が承認されているという説明です。水産用医薬品として承認された製品があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。承認された水産用医薬品は、承認内容に従う通常の使用で獣医師の処方を必要としない。ただし使用指導書やワクチン使用時の指導など、定められた手続は別に遵守する。",
+      "say": "ディーは承認された水産用医薬品の通常の使用に、獣医師の処方が不要という説明です。製品ごとの使用指導などは別に守ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。国内にはイリドウイルス病などのウイルス性疾病に対する承認ワクチンがある。",
+      "say": "イーは国内でウイルス性疾病へのワクチンが承認されていないとしています。ウイルス性の魚病に使う承認ワクチンがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "水産用医薬品には、魚に使う薬やワクチンなどがあります。処方の要否と、使用時に守る指導や手続は別々に確認します。",
       "transform_codes": [
         "format"
       ],
@@ -249,24 +249,24 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
@@ -281,8 +281,8 @@
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -335,6 +335,37 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "水産用医薬品の承認と使用",
+      "rows": [
+        [
+          "麻酔剤",
+          "承認製品がある"
+        ],
+        [
+          "ワクチン",
+          "油性成分を含む製品もある"
+        ],
+        [
+          "ウイルス性疾病",
+          "承認ワクチンがある"
+        ],
+        [
+          "使用",
+          "製品の条件や指導に従う"
+        ]
+      ],
+      "caption": "処方と使用時の指導は別に確認"
     }
   ]
 }

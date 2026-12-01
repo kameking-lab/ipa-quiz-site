@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、飼い主の不在時の症状、行動、を確認するためにビデオ撮影が有用であるです。",
+      "say": "正解は5番。飼い主がいなくなった後の行動を撮影すると、分離不安かどうかを考える手がかりになります。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "適切、正答。不在時の動画から発症時刻、持続時間、発声や破壊行動の様子を客観的に確認できる。",
+      "say": "5番の留守中を撮る方法なら、飼い主が直接見られない行動を確認できます。症状が出た時刻と外出の関係も分かります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。不適切。分離不安に特徴的なのは分離に関連して現れる行動であり、在宅、不在の双方での発声だけでは診断できない。",
+      "say": "1番では在宅時も不在時もよく鳴きます。分離不安を考えるときは、飼い主が離れる場面に行動が結びつくかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適切。多くは外出直後から比較的短時間で症状を示し、数時間後の発症を典型としない。",
+      "say": "2番は外出から数時間後に始まるとしています。分離による反応は外出後の早い時期にも出るため、すぐの行動も確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不適切。在宅中の嘔吐、下痢、震えだけでは分離との関係が示されず、身体疾患なども鑑別する必要がある。",
+      "say": "3番は飼い主が家にいる間の吐き気や震えなどです。在宅時だけなら、身体の病気など別の原因も調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。典型的な破壊行動や不適切な排泄は飼い主との分離時に問題となる。",
+      "say": "4番は飼い主がいるときの物を壊す行動や排せつです。それらだけでは分離との関係が分からず、起きた状況を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "不在時のビデオ記録は、分離との時間的関係の把握と他の行動上の問題との鑑別に役立つ。",
+      "say": "分離不安は飼い主と離れる場面で強く不安になる状態です。留守中を記録すると、いつ始まり、どんな行動をするかが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "飼い主の在宅時と不在時の双方に過剰発声がみられる。",
       "error_span": "飼い主の在宅時と不在時の双方に過剰発声がみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "飼い主の外出から数時間後に症状が発現する。",
       "error_span": "飼い主の外出から数時間後に症状が発現する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "飼い主の在宅時に嘔吐、下痢、震えがみられる。",
       "error_span": "飼い主の在宅時に嘔吐、下痢、震えがみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "飼い主の在宅時に破壊的行動や不適切な場所での排泄がみられる。",
       "error_span": "飼い主の在宅時に破壊的行動や不適切な場所での排泄がみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -219,6 +219,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "留守中の行動を確かめる",
+      "rows": [
+        [
+          "記録",
+          "飼い主が出かけてから撮影"
+        ],
+        [
+          "確認",
+          "始まる時刻と行動の特徴を確認"
+        ]
+      ],
+      "caption": "症状と飼い主が離れた時刻を照合"
     }
   ]
 }

@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、要因エーが疾患ビーの発症に先行するです。",
+      "say": "正解は1番。要因が原因になるには、病気が始まるより前にその要因にさらされる必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "原因として作用する要因は結果である発症に先行しなければならない。因果関係を考える上で時間的先行性は不可欠である。",
+      "say": "1番の要因エーが発症より先という関係は必須です。病気が起きてから現れたものは、その発症の原因にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。まれな曝露でも発症リスクを高め得るため、多くの患者がその要因を持つ必要はない。",
+      "say": "2番は患者の多くが要因エーを持つという条件です。病気に複数の原因があれば、原因の一つを持たない患者もいます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。複数地域での再現性は因果推論を補強するが、地域に限局した要因でもリスクとなり得る。",
+      "say": "3番の複数の国で同じ関係が見つかることは、証拠を強めます。地域に限られた要因でも原因になることはあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。量反応関係は因果推論を補強するが、閾値や複雑な関係を示す場合もあり、常に不可欠ではない。",
+      "say": "4番は量が増えると危険も増える関係です。こうした関係は証拠になりますが、ある量を超えると影響が同程度になる場合もあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。動物実験による再現は有力な補強材料だが、適切な動物モデルがない場合にもヒトや動物のリスク要因は成立する。",
+      "say": "5番の動物実験での再現は、原因を考える手がかりです。人の病気すべてで実験が可能というわけではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "関連の一貫性、量反応関係、実験的再現性などは補強材料となるが、すべてが必須ではない。",
+      "say": "原因は結果より先に起こります。ほかの条件は因果関係の証拠を強めますが、すべてが必須ではありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "要因Aを疾患Bの多くが有している。",
       "error_span": "要因Aを疾患Bの多くが有している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "要因Aと疾患Bの関連が複数の国で報告されている。",
       "error_span": "要因Aと疾患Bの関連が複数の国で報告されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "要因Aが疾患Bに対して量反応関係がある。",
       "error_span": "要因Aが疾患Bに対して量反応関係がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "要因Aによって疾患Bが発症することを動物実験で再現できる。",
       "error_span": "要因Aによって疾患Bが発症することを動物実験で再現できる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -230,6 +230,28 @@
       "literal": "B",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "原因と発症の時間順序",
+      "rows": [
+        [
+          "要因",
+          "発症より前に起きる"
+        ],
+        [
+          "量反応・実験での再現",
+          "あれば証拠を強める"
+        ]
+      ],
+      "caption": "原因を考えるときの必須条件"
     }
   ]
 }

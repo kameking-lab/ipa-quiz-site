@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エリスロポエチンです。",
+      "say": "正解は1番。エリスロポエチンは赤血球を作るよう骨髄に合図します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切、正答。エリスロポエチンは骨髄の赤芽球系前駆細胞を刺激し、赤血球産生を促進する。",
+      "say": "1番のエリスロポエチンは、骨髄で赤血球が育つのを促します。腎臓の病気に伴う貧血などで治療に使うことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適切。ジーシーエスエフは主に好中球系の産生を促す因子で、貧血に対する赤血球産生刺激薬ではない。",
+      "say": "2番の顆粒球コロニー刺激因子は、主に好中球という白血球を増やします。赤血球を増やす合図ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不適切。アイエルの6は炎症や免疫応答に関与するサイトカインで、貧血の標準的治療薬ではない。",
+      "say": "3番のインターロイキン6は炎症などで細胞間の合図になります。赤血球を増やす目的の薬ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。ティーエヌエフアルファは炎症性サイトカインであり、持続的な炎症では造血抑制にも関与する。",
+      "say": "4番の腫瘍壊死因子アルファも炎症を調節する物質です。貧血で赤血球の産生を助ける薬とは作用が違います。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不適切。アイエフエヌガンマは細胞性免疫やマクロファージ活性化に関与し、貧血治療の造血刺激薬ではない。",
+      "say": "5番のインターフェロンガンマは免疫細胞を活性化する合図です。貧血の治療として赤血球を増やすものではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "特に腎性貧血では内因性エリスロポエチン不足が病態に関与する。",
+      "say": "貧血では赤血球やヘモグロビンが不足し、酸素を運びにくくなります。原因によっては、赤血球の産生を助ける薬を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "顆粒球コロニー刺激因子（G－CSF）",
       "error_span": "顆粒球コロニー刺激因子（G－CSF）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "インターロイキン－6（IL－6）",
       "error_span": "インターロイキン－6（IL－6）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "腫瘍壊死因子－α（TNF－α）",
       "error_span": "腫瘍壊死因子－α（TNF－α）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "インターフェロン－γ（IFN－γ）",
       "error_span": "インターフェロン－γ（IFN－γ）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -269,6 +269,27 @@
       "literal": "IFN",
       "meaning": "原文の記号または識別子",
       "reading": "アイエフエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "血液の細胞を増やす合図",
+      "rows": [
+        [
+          "エリスロポエチン",
+          "赤血球の産生を促す"
+        ],
+        [
+          "G-CSF",
+          "主に好中球の産生を促す"
+        ]
+      ],
+      "caption": "赤血球か白血球かを区別"
     }
   ]
 }

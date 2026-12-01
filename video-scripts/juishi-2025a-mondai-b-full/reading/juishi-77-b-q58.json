@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、低信号 ― 高信号 ― 高信号です。",
+      "say": "正解は1番。肉芽腫性髄膜脳脊髄炎の病変が、ティーワンで暗く、ティーツーとフレアで明るく見える組です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切、正答。炎症や浮腫による水分増加を反映し、一般にティー1低信号、ティー2高信号、エフエルエーアイアール高信号となる。",
+      "say": "1番はティーワンが低信号、ティーツーとフレアが高信号です。炎症の場所の水分が増えているときの典型的な組です。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適切。ティー1高信号かつティー2低信号は、一般的な炎症性実質病変の信号パターンではない。",
+      "say": "2番はティーワンが明るく、ティーツーが暗い組です。水分が増えた炎症部位は、通常ティーツーで明るく見えます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不適切。炎症と浮腫のある病変は通常ティー2とエフエルエーアイアールで高信号を示す。",
+      "say": "3番は3種類とも暗い組です。ティーツーとフレアで明るくなることが多い炎症の組み合わせとは合いません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。一般的にはティー1低信号となり、エフエルエーアイアールでも病変信号は抑制されず高信号を示す。",
+      "say": "4番はティーワンとティーツーが明るく、フレアが暗い組です。この病気では、フレアでも病変が明るく見えます。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不適切。エフエルエーアイアールで抑制されるのは主に脳脊髄液の信号であり、炎症性実質病変は通常高信号を保つ。",
+      "say": "5番はティーワンが暗くティーツーが明るい点は合っています。フレアを暗いとした点が、この設問の典型所見と異なります。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "これらは炎症性病変に整合するが、本疾患に特異的な所見ではない。",
+      "say": "エムアールアイは撮り方で同じ場所の明るさが変わります。脳に炎症がある場合は、水分の増えた部分がティーツーなどで明るくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "高信号 ― 低信号 ― 高信号",
       "error_span": "高信号 ― 低信号 ― 高信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "低信号 ― 低信号 ― 低信号",
       "error_span": "低信号 ― 低信号 ― 低信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "高信号 ― 高信号 ― 低信号",
       "error_span": "高信号 ― 高信号 ― 低信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "低信号 ― 高信号 ― 低信号",
       "error_span": "低信号 ― 高信号 ― 低信号",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -245,6 +245,32 @@
       "literal": "T",
       "meaning": "原文の記号または識別子",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "脳の炎症のMRI所見",
+      "rows": [
+        [
+          "T1強調像",
+          "低信号"
+        ],
+        [
+          "T2強調像",
+          "高信号"
+        ],
+        [
+          "T2 FLAIR像",
+          "高信号"
+        ]
+      ],
+      "caption": "同じ病変の明るさを撮り方別に確認"
     }
   ]
 }

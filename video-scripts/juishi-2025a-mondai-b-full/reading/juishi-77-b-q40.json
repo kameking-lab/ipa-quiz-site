@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、キシリトール中毒です。",
+      "say": "正解は3番。犬のキシリトール中毒では、血糖が急に下がることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "犬ではキシリトールが強いインスリン分泌を誘発し、低血糖を起こす。肝障害を伴う場合もある。",
+      "say": "3番のキシリトール中毒ではインスリンが多く出て、血糖が低くなることがあります。この変化は犬で特に注意します。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。ブドウ、レーズン中毒では急性腎障害が重要で、低血糖を主徴とする中毒ではない。",
+      "say": "1番のブドウ中毒で特に問題になるのは急性腎障害です。血糖が下がることを主徴とする中毒とは区別します。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。鉛中毒では消化器症状や神経症状、血液学的異常などが問題となる。",
+      "say": "2番の鉛中毒では、消化器や神経の異常などが問題になります。低血糖が典型ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。ワルファリンはビタミンケーに拮抗し、凝固障害と出血を起こす。",
+      "say": "4番のワルファリン中毒では、血液を固める働きが損なわれ、出血しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。カルプロフェンは非ステロイド性抗炎症薬で、過量摂取では消化管障害や腎障害などが問題となる。",
+      "say": "5番のカルプロフェンは炎症を抑える薬です。中毒では胃腸や腎臓などへの影響が主な問題になります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "急性腎障害を起こすブドウ中毒や、出血を起こすワルファリン中毒と区別する。",
+      "say": "血糖を下げるホルモンがインスリンです。犬がキシリトールを摂取した疑いがあるときは、症状がなくても早く獣医師に連絡します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブドウ中毒",
       "error_span": "ブドウ中毒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉛中毒",
       "error_span": "鉛中毒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワルファリン中毒",
       "error_span": "ワルファリン中毒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "カルプロフェン中毒",
       "error_span": "カルプロフェン中毒",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -227,6 +227,32 @@
       "literal": "K",
       "meaning": "原文の記号または識別子",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s10",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "犬の中毒で注意する主な所見",
+      "rows": [
+        [
+          "ブドウ中毒",
+          "急性腎障害"
+        ],
+        [
+          "キシリトール中毒",
+          "低血糖"
+        ],
+        [
+          "ワルファリン中毒",
+          "出血"
+        ]
+      ],
+      "caption": "原因によって傷む働きが違う"
     }
   ]
 }

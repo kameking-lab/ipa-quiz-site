@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。タンパク質を細かく分解した食事か、初めて食べるタンパク質を使う食事が適切です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "食事反応性腸症ではタンパク加水分解食や新奇タンパク食による食事試験を行う。食事試験中は間食などから別の抗原が入らないよう管理する。",
+      "say": "5番のディーは加水分解食、イーは新奇タンパク食です。腸が反応する食事の成分を避けるために用います。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーについて。不適切。炭水化物を減らすこと自体は食物抗原への反応を避ける方法ではない。",
+      "say": "エーの低炭水化物食は糖質を減らす食事です。原因になりうるタンパク質を変える方法ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーについて。不適切。低脂肪食は腸リンパ管拡張症などで重要だが、食事反応性腸症に対する抗原制限食の基本とは異なる。",
+      "say": "ビーの低脂肪食は、脂肪の消化が問題などの病態で使うことがあります。設問で選ぶ食事の2つには入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーについて。不適切。単にタンパク質量を減らしても原因となる抗原を除けず、必要な栄養の確保も重要である。",
+      "say": "シーはタンパク質の量を減らす食事です。食事反応性腸症では、量だけでなくタンパク質の種類や形を変えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーについて。適切。タンパク質を加水分解して小さなペプチドにすることで、抗原として認識されにくくする。",
+      "say": "ディーのタンパク加水分解食は、タンパク質を小さく分けた食事です。元のタンパク質への反応を起こしにくくします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーについて。適切。これまで摂取していないタンパク源を用い、既に感作された食物抗原への曝露を避ける。",
+      "say": "イーの新奇タンパク食は、その犬が以前に食べていない種類のタンパク質を使います。何を食べてきたかを確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "食事試験中は間食などから別の抗原が入らないよう管理する。",
+      "say": "食事反応性腸症では、食事を変えると慢性的なお腹の症状が改善します。どのタンパク質を、どんな形で食べるかを調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,32 +246,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "食事反応性腸症の食事選び",
+      "rows": [
+        [
+          "低タンパク食",
+          "量を減らす"
+        ],
+        [
+          "加水分解食",
+          "タンパク質を細かくする"
+        ],
+        [
+          "新奇タンパク食",
+          "食べたことがない種類を選ぶ"
+        ]
+      ],
+      "caption": "タンパク質の量・大きさ・種類を区別"
     }
   ]
 }

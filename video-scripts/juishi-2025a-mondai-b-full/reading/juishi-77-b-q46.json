@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、タイプ1の出血は酢酸デスモプレシンの投与により軽減されるです。",
+      "say": "正解は1番。タイプ1ではデスモプレシンを使い、出血を軽くできる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "タイプ1では残存するフォンビレブランド因子の放出をデスモプレシンで促し、一時的な止血能改善が期待できる。",
+      "say": "1番のタイプ1では因子の量が少なくなります。デスモプレシンで体に蓄えられた因子の放出を促し、出血を抑える助けにします。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。タイプ2は因子の質的異常を伴い、重い出血を示すことがある。無徴候から軽度の出血という説明は主にタイプ1に対応する。",
+      "say": "2番はタイプ2を無症状か軽い出血としています。因子の働きが異常なので、出血が重くなることもあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。タイプ3は因子がほぼ欠損する重症型で、一般に常染色体劣性遺伝である。エックス連鎖性の血友病とは異なる。",
+      "say": "3番はタイプ3がエックス染色体を通じて遺伝するとしています。犬で知られるタイプ3は常染色体劣性の形式です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。定量だけでは質的異常を十分に区別できず、マルチマー解析なども必要となる。",
+      "say": "4番は因子の量だけで型が分かるとしています。量以外に、因子の構造や働きも調べる必要があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。ディーダイマーは架橋フィブリンの分解を反映する指標であり、フォンビレブランド病に共通する高値所見ではない。",
+      "say": "5番のディーダイマーは、できた血栓が分解されたときに増える指標です。すべての型で高くなることが特徴ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "タイプ1ではデスモプレシンにより一時的に出血を軽減できる場合がある。",
+      "say": "フォンビレブランド因子は、血小板が傷口にくっつくのを助けます。因子の量や働きの違いで病気の型が分かれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイプ２の症例は無徴候あるいは軽度の出血徴候を示す。",
       "error_span": "タイプ２の症例は無徴候あるいは軽度の出血徴候を示す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイプ３はX染色体劣性遺伝形式を示す。",
       "error_span": "タイプ３はX染色体劣性遺伝形式を示す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "フォンビレブランド因子の定量解析によってタイプの鑑別が可能である。",
       "error_span": "フォンビレブランド因子の定量解析によってタイプの鑑別が可能である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "いずれのタイプでもD－ダイマーの高値を示すのが特徴である。",
       "error_span": "いずれのタイプでもD－ダイマーの高値を示すのが特徴である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -237,6 +237,28 @@
       "literal": "D",
       "meaning": "原文の記号または識別子",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "フォンビレブランド因子の異常",
+      "rows": [
+        [
+          "タイプ1",
+          "主に因子の量が少ない"
+        ],
+        [
+          "タイプ2",
+          "主に因子の働きが異常"
+        ]
+      ],
+      "caption": "量だけでは病気の型を区別できない"
     }
   ]
 }

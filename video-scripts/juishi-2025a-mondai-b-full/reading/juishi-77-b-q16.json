@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ヒツジキュウセンヒゼンダニです。",
+      "say": "正解は1番。ヒツジキュウセンヒゼンダニによる羊の疥癬が、届出伝染病の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ヒツジキュウセンヒゼンダニは、届出伝染病である羊の疥癬の病原体に該当する。",
+      "say": "1番のヒツジキュウセンヒゼンダニは、羊の皮膚に寄生するダニです。このダニによる羊の疥癬が指定されています。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。オウシマダニは吸血や病原体媒介に関与するが、この寄生そのものは本問の届出伝染病ではない。",
+      "say": "2番のオウシマダニも寄生虫ですが、ここで問う羊の疥癬を起こすダニとは種類が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。センコウヒゼンダニによる疥癬と、届出対象のヒツジキュウセンヒゼンダニによる羊の疥癬は区別される。",
+      "say": "3番のセンコウヒゼンダニも疥癬に関わりますが、法令が指定するこの設問のダニはヒツジキュウセンヒゼンダニです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。ウマバエは馬の消化管などに幼虫が寄生するが、本問の届出伝染病の病原体には該当しない。",
+      "say": "4番のウマバエは、主に馬に寄生する昆虫です。羊の疥癬の原因になるダニではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。ケオプスネズミノミはペストなどの媒介に関与するが、それ自身が本問の届出伝染病の病原体ではない。",
+      "say": "5番のケオプスネズミノミはノミの一種です。この設問の届出伝染病の原因となるダニとは分類が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "疥癬は皮膚に寄生するダニで起こります。届出の要否は、寄生虫がいるかだけで決めず、法令が指定する病名や動物を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "オウシマダニ",
       "error_span": "オウシマダニ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "センコウヒゼンダニ",
       "error_span": "センコウヒゼンダニ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウマバエ",
       "error_span": "ウマバエ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,8 +219,29 @@
       "verdict": "incorrect",
       "judgement_span": "ケオプスネズミノミ",
       "error_span": "ケオプスネズミノミ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "届出伝染病で確認する対象",
+      "rows": [
+        [
+          "設問の対象",
+          "羊の疥癬"
+        ],
+        [
+          "病原体",
+          "ヒツジキュウセンヒゼンダニ"
+        ]
+      ],
+      "caption": "病名と動物・原因を組み合わせる"
     }
   ]
 }

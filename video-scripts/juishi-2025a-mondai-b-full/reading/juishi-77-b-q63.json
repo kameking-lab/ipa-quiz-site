@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、治療の第一選択として口唇粘膜フラップで閉鎖するです。",
+      "say": "正解は4番。口唇の粘膜を移して閉じる方法を、最初から選ぶとした説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "不適切、正答。二次口蓋裂の閉鎖には通常、口蓋の粘膜骨膜弁などを用いる。口唇粘膜フラップを第一選択とはしない。",
+      "say": "4番は口唇の粘膜を使う方法を第一選択としています。一般に裂け目の周囲の口蓋の組織を使う方法などを検討します。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適切。先天性口蓋裂は短頭種で多く認められる。",
+      "say": "1番の短頭種は、鼻先が短い犬種です。犬の口蓋裂は、このような犬種で多く見られます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。適切。口腔と鼻腔の交通により、哺乳物の鼻腔への流入や鼻炎を生じ、くしゃみや鼻汁がみられる。",
+      "say": "2番のくしゃみや鼻水は、飲んだ物がすき間から鼻の方に入って起こりえます。口蓋裂で見られる所見です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。適切。嚥下が適切に行えず、乳汁の誤嚥による吸引性肺炎を起こし得る。",
+      "say": "3番は授乳後の吸引性肺炎です。ミルクが気道に入ると肺に炎症を起こすことがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。適切。縫合部の離開や瘻孔の残存により、再手術を要する場合がある。",
+      "say": "5番は手術が複数回必要な場合があるという説明です。すき間が残った場合などに、追加の手術を行うことがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "十分な血流を持つ口蓋組織を用いて緊張の少ない閉鎖を行うことが基本である。",
+      "say": "二次口蓋裂は、口の天井の奥にすき間があり、口と鼻の空間がつながる異常です。食事や呼吸の状態を見て、手術方法を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "くしゃみや鼻汁を主徴とする。",
       "error_span": "くしゃみや鼻汁を主徴とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "哺乳後に吸引性肺炎を生じる。",
       "error_span": "哺乳後に吸引性肺炎を生じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,8 +214,34 @@
       "verdict": "incorrect",
       "judgement_span": "複数回の手術が必要となることがある。",
       "error_span": "複数回の手術が必要となることがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "二次口蓋裂の症状と治療",
+      "rows": [
+        [
+          "鼻",
+          "くしゃみや鼻水"
+        ],
+        [
+          "気道",
+          "ミルクが入り肺炎を起こす場合"
+        ],
+        [
+          "手術",
+          "裂け目の位置に応じて方法を選択"
+        ]
+      ],
+      "caption": "口と鼻を仕切る部分にすき間がある"
     }
   ]
 }

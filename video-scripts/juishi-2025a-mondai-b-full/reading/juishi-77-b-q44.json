@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、肺高血圧症です。",
+      "say": "正解は5番。肺高血圧症では、脳へ一時的に血液が足りなくなり、失神することがあります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "肺高血圧症では心拍出量の確保が困難となり、一過性の脳血流不足による失神を起こし得る。",
+      "say": "5番の肺高血圧症では、肺の血管の圧が高くなります。体へ送り出す血液が一時的に不足すると、失神が起きえます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。てんかんは異常な神経活動による発作であり、一過性の全脳低灌流による失神とは区別する。",
+      "say": "1番のてんかんは脳の異常な電気活動による発作です。意識を失うこともありますが、血流不足による失神とは原因が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。肝性脳症はアンモニアなどに関連する代謝性の脳機能障害である。",
+      "say": "2番の肝性脳症では、肝臓で処理できない物質などが脳に影響します。脳の血流が短時間不足する失神とは区別します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。インスリノーマでは低血糖により意識障害や発作が起こるが、失神の機序とは異なる。",
+      "say": "3番のインスリノーマでは、インスリンが多く出て低血糖が起きます。意識の変化があっても、原因は血流より糖の不足です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。末梢性前庭障害は斜頸、眼振、平衡障害が中心で、通常は意識が保たれる。",
+      "say": "4番の末梢性前庭障害は平衡感覚の異常です。ふらついて倒れることはありますが、一般に意識を失いません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "肺高血圧症による心拍出量の低下はその原因となる。",
+      "say": "失神は、脳に血液が一時的に不足して意識を失い、その後自然に戻る状態です。発作、代謝の異常、平衡の障害と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "てんかん",
       "error_span": "てんかん",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝性脳症",
       "error_span": "肝性脳症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "インスリノーマ",
       "error_span": "インスリノーマ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "末梢性前庭障害",
       "error_span": "末梢性前庭障害",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -218,6 +218,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s14",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "倒れたときに考える違い",
+      "rows": [
+        [
+          "てんかん",
+          "脳の異常な電気活動"
+        ],
+        [
+          "末梢性前庭障害",
+          "平衡感覚の異常"
+        ],
+        [
+          "循環性の失神",
+          "脳への血流が一時的に不足"
+        ]
+      ],
+      "caption": "意識を失う仕組みを区別"
     }
   ]
 }

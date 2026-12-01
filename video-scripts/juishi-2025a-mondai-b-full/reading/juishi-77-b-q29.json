@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、クロマグロです。",
+      "say": "正解は5番。厚生労働省は妊婦に、クロマグロを食べる量に注意するよう呼びかけています。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "該当する、正答。クロマグロはメチル水銀の蓄積を考慮し、妊婦に摂食量、頻度の注意が示される魚種である。",
+      "say": "5番のクロマグロは大きな魚で、食物を通じて水銀がたまりやすくなります。妊婦向けに摂取の目安が示されています。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。該当しない。スルメイカは本問の水銀に関する妊婦向け摂食注意の対象魚介類ではない。",
+      "say": "1番のスルメイカは、この水銀に関する妊婦向けの摂取目安の対象には入りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。該当しない。マサバは本問の対象魚介類ではなく、すべての魚種を一律に摂食制限する注意ではない。",
+      "say": "2番のマサバは、ここで問う水銀を理由とした摂取制限の対象ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。該当しない。カキは本問の水銀に関する妊婦向け摂食注意の対象ではない。",
+      "say": "3番のカキでは別の食品衛生上の注意があります。妊婦向けの水銀に関する選択肢としてはクロマグロを選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。該当しない。ヒジキで問題となる注意事項は主に無機ヒ素に関するもので、水銀の魚介類摂食注意とは異なる。",
+      "say": "4番のヒジキは、無機ヒ素との関連で注意されることがあります。この設問が問う水銀の注意とは別です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "食べる生き物のつながりを通じて、大型の魚にメチル水銀がたまることがあります。妊娠中の注意は、海産物の種類ごとに異なります。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "スルメイカ",
       "error_span": "スルメイカ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "マサバ",
       "error_span": "マサバ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "カキ",
       "error_span": "カキ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒジキ",
       "error_span": "ヒジキ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -219,6 +219,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "海産物と注意する物質",
+      "rows": [
+        [
+          "クロマグロ",
+          "妊婦向けの水銀の注意対象"
+        ],
+        [
+          "ヒジキ",
+          "水銀とは別に無機ヒ素が話題になる"
+        ]
+      ],
+      "caption": "食品ごとの注意の理由を確認"
     }
   ]
 }

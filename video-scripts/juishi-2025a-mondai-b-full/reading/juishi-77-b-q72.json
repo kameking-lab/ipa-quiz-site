@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。豚の卵胞嚢腫には、ジーエヌアールエイチとエイチシージーが用いられます。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "豚の卵胞囊腫ではGnRHやhCGによりエルエイチ作用を与え、排卵または黄体化を促す。黄体退行を目的とするピージーエフの2アルファとは作用が異なる。",
+      "say": "1番のエーは下垂体から排卵の合図を出させる薬、ビーはその合図に似た働きをする薬です。どちらも卵胞に働く流れを利用します。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーについて。適切。GnRHは下垂体からのエルエイチ放出を促し、囊腫卵胞の排卵や黄体化を誘導する目的で用いる。",
+      "say": "エーのジーエヌアールエイチは、脳の下の下垂体へ合図を送ります。排卵などを促す黄体形成ホルモンが出ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーについて。適切。hCGはエルエイチ様作用を持ち、卵胞の黄体化や排卵を促す。",
+      "say": "ビーのエイチシージーは、黄体形成ホルモンに似た作用があります。卵胞が排卵したり黄体に変わったりするように働きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーについて。不適切。ピージーエフの2アルファは主に黄体退行作用を持ち、黄体化していない卵胞囊腫を直接治療する薬ではない。",
+      "say": "シーのプロスタグランジンエフツーアルファは、主に黄体を退行させます。卵胞が残っている場合に排卵を促す薬ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -222,7 +222,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーについて。不適切。プロジェステロンによる周期調節とは区別し、本問ではGnRHまたはhCGで排卵、黄体化を促す。",
+      "say": "ディーのプロジェステロンは、発情の周期を調整するときにも使うホルモンです。設問で求める2剤とは働きが違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -230,7 +230,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーについて。不適切。エストロジェンを追加しても、卵胞囊腫の排卵や黄体化を適切に誘導する治療とはならない。",
+      "say": "イーのエストロジェンは発情に関わります。卵胞嚢腫を治療するために、ここで選ぶ薬ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -238,7 +238,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "黄体退行を目的とするピージーエフの2アルファとは作用が異なる。",
+      "say": "卵胞嚢腫は、卵が出ないまま卵胞が大きく残る状態です。排卵や、卵胞が黄体に変わるための合図を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -260,32 +260,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -358,6 +358,32 @@
       "literal": "LH",
       "meaning": "原文の記号または識別子",
       "reading": "エルエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "table",
+      "title": "卵胞嚢腫とホルモンの合図",
+      "rows": [
+        [
+          "GnRH",
+          "下垂体からLHを出させる"
+        ],
+        [
+          "hCG",
+          "LHに似た作用"
+        ],
+        [
+          "PGF₂α",
+          "主に黄体を退行させる"
+        ]
+      ],
+      "caption": "卵胞を排卵させるか黄体を退行させるか"
     }
   ]
 }

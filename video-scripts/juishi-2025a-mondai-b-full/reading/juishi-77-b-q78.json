@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。水温は魚の体の働きに影響し、亜硝酸が増えると魚に害が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "魚類の健康管理では水温と水質の管理が重要である。亜硝酸の蓄積は酸素運搬障害を引き起こし、溶存ガスの過飽和も健康障害の原因となる。",
+      "say": "5番のディーは水温が体の働きに関係すること、イーは亜硝酸が魚に有害なことです。どちらも飼育水の管理で確認します。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。同じ温度などの条件では、酸素の溶解度は塩分の高い海水の方が淡水より低い。",
+      "say": "エーは海水の方が酸素を多く溶かすとしています。同じ温度などで比べると、塩分が多い水の方が酸素を溶かしにくくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。地下水は溶存窒素が多く、条件によって過飽和となることがある。溶存量が常に少ないとはいえない。",
+      "say": "ビーは地下水の溶存窒素が少ないとしています。水源によっては窒素ガスが多く溶けていることがあり、一律にはいえません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。平均的な海水は弱アルカリ性である。",
+      "say": "シーは平均的な海水を酸性としています。ふつうの海水は、わずかにアルカリ性です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。魚類は変温動物であり、水温が代謝、摂餌、成長、免疫機能などに直接影響する。",
+      "say": "ディーの水温は魚の体温にも影響します。体がエネルギーを使う速さや、餌を食べる量などが変わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。亜硝酸はヘモグロビンをメトヘモグロビンに変化させ、酸素運搬を障害する。",
+      "say": "イーの亜硝酸が増えると、血液のヘモグロビンが酸素を運びにくくなります。飼育水で増えすぎないよう管理します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "亜硝酸の蓄積は酸素運搬障害を引き起こし、溶存ガスの過飽和も健康障害の原因となる。",
+      "say": "魚は水の中で呼吸し、水温に応じて体の働きが変わります。水に溶けた物質のうち、亜硝酸は酸素を運ぶ働きを損ねます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,32 +246,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s19",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "魚の飼育水で確認する項目",
+      "rows": [
+        [
+          "塩分",
+          "高い方が酸素を溶かしにくい"
+        ],
+        [
+          "水温",
+          "体温や代謝に影響"
+        ],
+        [
+          "亜硝酸",
+          "血液が酸素を運びにくくなる"
+        ]
+      ],
+      "caption": "溶けた酸素と血液が運ぶ酸素を区別"
     }
   ]
 }

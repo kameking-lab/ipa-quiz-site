@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、エムアールアイ検査で特徴的な炎症像がみられるです。",
+      "say": "正解は4番。この病気がエムアールアイでいつも特徴的に見えるという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤り、これが正答。エムアールアイは正常となることもあり、異常があっても本疾患に特異的な炎症像とはいえない。",
+      "say": "4番ではエムアールアイに特徴的な炎症像が出るとしています。画像は正常の場合もあり、単独でこの病気を決められません。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。髄膜の炎症により強い頸部痛や頸部の硬直を示す。",
+      "say": "1番の頸部痛は首の痛みです。脳や脊髄を包む膜の炎症で、首を動かしにくくなったり痛がったりします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。全身性の炎症反応に伴ってシーアールピーが上昇し、経過観察にも役立つ。",
+      "say": "2番のシー反応性タンパクは、炎症に反応して血液中で増えます。この病気でも高い値になることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。急性期には脳脊髄液の好中球性細胞増多が特徴的である。",
+      "say": "3番の脳脊髄液は、脳や脊髄の周りを流れる液体です。この病気では、その液に好中球という白血球が増えることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。正しい。免疫介在性炎症を抑えるコルチコステロイドが治療の中心となる。",
+      "say": "5番のコルチコステロイドは、炎症や免疫の反応を抑えます。病名のとおり、この薬に反応することが多くあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エムアールアイだけで特異的に診断できる疾患ではない。",
+      "say": "犬のステロイド反応性髄膜炎・動脈炎では、脳や脊髄を包む膜などに炎症が起きます。症状、血液、脳脊髄液を合わせて判断します。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "C反応性タンパク（CRP）の高値がみられる。",
       "error_span": "C反応性タンパク（CRP）の高値がみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "コルチコステロイドが有効である。",
       "error_span": "コルチコステロイドが有効である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -241,6 +241,32 @@
       "literal": "MRI",
       "meaning": "原文の記号または識別子",
       "reading": "エムアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "髄膜炎・動脈炎の検査所見",
+      "rows": [
+        [
+          "血液",
+          "CRPが増えることがある"
+        ],
+        [
+          "脳脊髄液",
+          "好中球が増えることがある"
+        ],
+        [
+          "MRI",
+          "決まった特徴が出るとは限らない"
+        ]
+      ],
+      "caption": "検査を組み合わせて判断"
     }
   ]
 }

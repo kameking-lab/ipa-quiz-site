@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。肺胞を修復する細胞が増え、炎症で肺胞の壁が厚くなります。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "犬ジステンパーの代表的な肺病変は、アイアイ型肺胞上皮細胞の増生を伴う間質性肺炎である。合胞体やウイルス性封入体を認めることもある。",
+      "say": "1番のエーは肺胞を覆う細胞の増加、ビーは炎症細胞が集まった壁の厚みです。肺胞の壁に起こる変化として両方が合います。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。犬ジステンパーの肺では肺胞上皮の傷害に伴い、アイアイ型肺胞上皮細胞の増生がみられる。",
+      "say": "エーの2型肺胞上皮細胞は、肺胞の表面を修復する細胞です。肺胞が傷むと、立方形の細胞が増えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。ウイルス性間質性肺炎として炎症細胞浸潤や肺胞壁の肥厚を示す。",
+      "say": "ビーは炎症を起こす細胞が肺胞壁に入り、壁が厚くなるという内容です。肺の間質という支えの組織に起こる炎症です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。多病巣性の凝固壊死は本問で問われる典型的な肺病変ではない。中心となるのは間質性肺炎である。",
+      "say": "シーはあちこちの組織で固まったような壊死が起きるとしています。ここで選ぶ典型所見は、肺胞壁の炎症です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。ラングハンス型巨細胞は結核などの肉芽腫性炎症でみられ、犬ジステンパーで生じる合胞体とは区別される。",
+      "say": "ディーのラングハンス型巨細胞は、結核などの肉芽腫性炎症で見られます。ジステンパーで細胞が合体する所見とは区別します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -229,7 +229,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。気管支周囲のリンパ濾胞過形成は一部の慢性呼吸器感染症などで目立つ所見で、犬ジステンパーの代表的肺病変ではない。",
+      "say": "イーは気管支周囲のリンパ濾胞の増加です。免疫細胞の集まりが目立つ慢性の病変などで見られ、ここで選ぶ所見ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -237,7 +237,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "合胞体やウイルス性封入体を認めることもある。",
+      "say": "肺胞は肺にある小さな袋です。犬のジステンパーで肺に炎症が起きると、袋の壁で細胞が増えたり集まったりします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -256,32 +256,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -339,6 +339,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "肺胞の壁と気管支の周囲",
+      "rows": [
+        [
+          "肺胞の表面",
+          "2型肺胞上皮細胞の増加"
+        ],
+        [
+          "肺胞壁",
+          "炎症細胞が集まって厚くなる"
+        ],
+        [
+          "気管支周囲のリンパ濾胞",
+          "この設問では選ばない"
+        ]
+      ],
+      "caption": "どの場所に変化があるか"
     }
   ]
 }

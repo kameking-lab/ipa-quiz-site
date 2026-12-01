@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、終末呼気二酸化炭素濃度です。",
+      "say": "正解は2番。蘇生中は、吐く息の終わりの二酸化炭素濃度で、圧迫による血流の改善を評価できます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切、正答。換気条件が一定なら終末呼気二酸化炭素濃度は肺血流と心拍出量を反映し、胸骨圧迫の有効性の評価に役立つ。",
+      "say": "2番の終末呼気二酸化炭素は、息を吐き終えるときの値です。換気が同程度なら、肺への血流が改善すると上がることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。不適切。乳酸は組織灌流の評価に役立つが、圧迫中の循環変化を連続的かつ即時に捉える指標ではない。",
+      "say": "1番の血中乳酸値は、組織の酸素不足などを調べる目安です。胸骨圧迫の変化をその場ですぐには示しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不適切。圧迫に同期した触知は逆行性の拍動なども含み、有効な前方血流を確実には示さない。",
+      "say": "3番の脈を触る方法では、圧迫で感じる動きが実際の血流をどれほど示すか分かりにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適切。パルスオキシメトリーは低灌流時に信頼できる信号を得にくく、循環改善の評価には適さない。",
+      "say": "4番のパルスオキシメトリーは、血液に結びつく酸素の割合を調べます。心停止中は血流が弱く、測定値が得にくい場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。不適切。心電図は電気活動を示すが、実際に血流が生じているかは保証しない。",
+      "say": "5番の心電図は電気の活動を示します。電気の信号があっても血液が送り出されているとは限りません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "血流があると、体で生じた二酸化炭素が肺へ運ばれ、呼吸で出ます。換気を同じように保てば、吐く息の濃度が血流の手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中乳酸値",
       "error_span": "血中乳酸値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "脈拍の触知",
       "error_span": "脈拍の触知",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "パルスオキシメトリー",
       "error_span": "パルスオキシメトリー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,29 @@
       "verdict": "incorrect",
       "judgement_span": "心電図",
       "error_span": "心電図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "蘇生中に見える血流と電気活動",
+      "rows": [
+        [
+          "終末呼気CO₂",
+          "換気と肺への血流を反映"
+        ],
+        [
+          "心電図",
+          "心臓の電気活動を表示"
+        ]
+      ],
+      "caption": "胸骨圧迫で肺に血液が届くかを評価"
     }
   ]
 }

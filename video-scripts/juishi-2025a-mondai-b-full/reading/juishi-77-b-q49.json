@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ディーとイーです。",
+      "say": "正解は5番。犬の進行性網膜萎縮症は遺伝性で、光を受ける視細胞が傷んでいきます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "進行性網膜萎縮症は視細胞の変性による遺伝性疾患である。眼底では網膜血管の狭細化、タペタムの反射亢進、視神経乳頭の萎縮などを認める。",
+      "say": "5番のディーは遺伝性、イーは視細胞が変性することです。光を受ける細胞が徐々に失われるため、視力に影響が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。進行例では視神経乳頭の蒼白化や萎縮がみられることがある。",
+      "say": "エーは視神経乳頭に異常なしとしています。病気が進むと、網膜から視神経が出るこの部分にも色や形の変化が見える場合があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。遺伝的な視細胞変性であり、コルチコステロイドの点眼で変性を治療することはできない。",
+      "say": "ビーはステロイドの点眼が効くとしています。この遺伝性の視細胞の変性を止める治療としては使えません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。網膜が菲薄化するとタペタム領域の反射は通常増強する。",
+      "say": "シーは眼底のタペタムで反射が下がるとしています。網膜が薄くなるので、奥の反射はむしろ強く見えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。犬種ごとに関連遺伝子や遺伝形式が異なる遺伝性網膜疾患群である。",
+      "say": "ディーは遺伝する病気という説明です。犬種や家系によって関連する遺伝的な変化が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。桿体や錐体といった視細胞が変性し、進行性に視覚が失われる。",
+      "say": "イーの視細胞は光を神経の合図に変えます。この細胞が変性すると視力が落ちていきます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "眼底では網膜血管の狭細化、タペタムの反射亢進、視神経乳頭の萎縮などを認める。",
+      "say": "網膜は目の奥で光を感じる部分です。その視細胞が少しずつ傷むと、暗い所などで見えにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,32 +246,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "steps",
+      "title": "進行性網膜萎縮症で起きる変化",
+      "rows": [
+        [
+          "由来",
+          "遺伝性"
+        ],
+        [
+          "網膜",
+          "視細胞が変性"
+        ],
+        [
+          "眼底",
+          "反射が強く見えることがある"
+        ]
+      ],
+      "caption": "光を受け取る細胞が少しずつ傷む"
     }
   ]
 }

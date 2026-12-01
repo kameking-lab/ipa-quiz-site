@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、ブルータングワクチンです。",
+      "say": "正解は4番。ブルータングのワクチンは、この試験で問う国内の牛の異常産予防には使われていません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "使用されていない、正答。ブルータングワクチンは本問の国内で用いられる牛異常産ワクチンに該当しない。",
+      "say": "4番のブルータングワクチンは、この試験の対象となる日本の牛の異常産予防のワクチンには含まれません。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。使用されている。アカバネ病ワクチンは胎子感染による異常産の予防に用いられる。",
+      "say": "1番のアカバネ病には、牛の異常産予防に国内で使われるワクチンがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。使用されている。アイノウイルス感染症を対象とするワクチンは牛の異常産予防に用いられる。",
+      "say": "2番のアイノウイルス感染症も、牛の胎子に影響しうる病気です。国内で異常産の予防に用いるワクチンに含まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。使用されている。ピートンウイルス感染症を対象とするワクチンは牛の異常産予防に用いられる。",
+      "say": "3番のピートンウイルス感染症は、国内の牛の異常産対策で、対象とするワクチンが使われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。使用されている。チュウザン病ワクチンは牛の異常産予防に用いられる。",
+      "say": "5番のチュウザン病に対しても、牛の異常産予防に用いるワクチンがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "異常産とは、流産や死産、子に異常がある出産などです。牛では、原因となる病気のうち国内で予防に使うワクチンがあるものを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "アカバネ病ワクチン",
       "error_span": "アカバネ病ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "アイノウイルス感染症ワクチン",
       "error_span": "アイノウイルス感染症ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピートンウイルス感染症ワクチン",
       "error_span": "ピートンウイルス感染症ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,30 @@
       "verdict": "incorrect",
       "judgement_span": "チュウザン病ワクチン",
       "error_span": "チュウザン病ワクチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "牛の異常産を防ぐワクチン",
+      "rows": [
+        [
+          "国内で使用",
+          "アイノ・ピートンなど"
+        ],
+        [
+          "設問の対象外",
+          "ブルータング"
+        ]
+      ],
+      "caption": "国内で使われるかを確認"
     }
   ]
 }

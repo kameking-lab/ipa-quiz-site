@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、代謝エネルギー、エムイーです。",
+      "say": "正解は3番。日本では、鶏のエネルギー要求量の評価に代謝エネルギーを使います。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "鶏では代謝エネルギーを用いて飼料のエネルギー価と要求量を評価する。",
+      "say": "3番の代謝エネルギーは、排せつによって失われる分を引いた値です。日本での鶏のエネルギーの評価に使います。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。ジーイーは飼料を完全燃焼させた総エネルギーであり、消化や排泄による損失を反映しない。",
+      "say": "1番の総エネルギーは、食べ物に含まれるエネルギーの全部です。便などに失われる分をまだ引いていません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。ディーイーはジーイーから糞中エネルギーを差し引いたもので、鶏の要求量を示す標準的な評価体系はエムイーである。",
+      "say": "2番の可消化エネルギーは、総エネルギーから便に失われた分を引きます。鶏では便と尿を一緒に出すため、代謝エネルギーが用いられます。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。エヌイーはエムイーから熱増加を差し引いた指標であるが、本問の国内の鶏で用いる基準はエムイーである。",
+      "say": "4番の正味エネルギーは、代謝エネルギーから、飼料を消化して使う際に熱となる分をさらに除いたものです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。アイディアルプロテインは必須アミノ酸の適切な比率に関する考え方で、エネルギー量の指標ではない。",
+      "say": "5番のアイディアルプロテインは、アミノ酸の組み合わせを理想に近づける考え方です。エネルギーの区分ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エムイーは飼料由来エネルギーから糞、尿などへの損失を差し引いた、代謝に利用可能なエネルギーである。",
+      "say": "飼料のエネルギーを、全部体で使えるわけではありません。排せつ物などに失われる分を引いた値で比較します。",
       "transform_codes": [
         "format",
         "label"
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "総エネルギー（GE）",
       "error_span": "総エネルギー（GE）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "可消化エネルギー（DE）",
       "error_span": "可消化エネルギー（DE）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "正味エネルギー（NE）",
       "error_span": "正味エネルギー（NE）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "アイディアルプロテイン",
       "error_span": "アイディアルプロテイン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -251,6 +251,37 @@
       "literal": "NE",
       "meaning": "原文の記号または識別子",
       "reading": "エヌイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s10",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "飼料のエネルギーの区分",
+      "rows": [
+        [
+          "総エネルギー",
+          "飼料に含まれる全部"
+        ],
+        [
+          "可消化エネルギー",
+          "ふんに失われる分を引く"
+        ],
+        [
+          "代謝エネルギー",
+          "尿などに失われる分も引く"
+        ],
+        [
+          "正味エネルギー",
+          "消化・利用で増える熱も引く"
+        ]
+      ],
+      "caption": "失われる分を段階的に引く"
     }
   ]
 }

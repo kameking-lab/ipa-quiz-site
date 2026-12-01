@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、トキソプラズマです。",
+      "say": "正解は1番。妊婦の初感染で流産につながることがあるのはトキソプラズマです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "トキソプラズマは組織シストを含む食肉や成熟オーシストの経口摂取で感染する。妊娠中の初感染では胎盤感染を介して流産や先天性障害を生じ得る。",
+      "say": "1番のトキソプラズマは、口から入って感染することがある原虫です。妊婦が初めて感染すると胎児に影響する場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。アニサキスは魚介類由来の幼虫によって胃腸症状やアレルギーを起こし、胎盤感染による流産を特徴としない。",
+      "say": "2番のアニサキスは魚介類に関わる寄生虫です。人では急な胃の痛みなどが主な問題です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。クリプトスポリジウムは主として腸管に寄生し、水様性下痢を起こす。胎盤感染による流産が特徴ではない。",
+      "say": "3番のクリプトスポリジウムは下痢を起こす原虫です。妊婦の初感染による流産が典型とされる病原体には当たりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。ジアルジアは小腸に寄生して下痢や吸収不良を起こし、本問の先天感染の病原体ではない。",
+      "say": "4番のジアルジアも腸に関わる原虫です。下痢などが主な症状で、この設問で問う胎児への影響とは違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。クドア、セプテンプンクタータは生食したヒラメなどによる一過性の下痢、嘔吐を起こし、胎盤感染による流産とは異なる。",
+      "say": "5番のクドアは一部の魚介類に寄生します。人で起こる主な問題は食後の一時的な嘔吐や下痢です。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "経口感染後に腸管内だけでなく全身へ広がる点が重要である。",
+      "say": "妊娠中に初めて感染すると、原因の原虫が胎児にも影響することがあります。妊娠中は食材の衛生や十分な加熱が大切です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "アニサキス",
       "error_span": "アニサキス",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "クリプトスポリジウム",
       "error_span": "クリプトスポリジウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジアルジア",
       "error_span": "ジアルジア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,34 @@
       "verdict": "incorrect",
       "judgement_span": "クドア・セプテンプンクタータ",
       "error_span": "クドア・セプテンプンクタータ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食べ物に関わる寄生性の病気",
+      "rows": [
+        [
+          "トキソプラズマ",
+          "胎児に影響する場合がある"
+        ],
+        [
+          "クリプトスポリジウム",
+          "主に下痢"
+        ],
+        [
+          "クドア",
+          "食後の嘔吐や下痢"
+        ]
+      ],
+      "caption": "この設問では妊娠中の初感染に注目"
     }
   ]
 }

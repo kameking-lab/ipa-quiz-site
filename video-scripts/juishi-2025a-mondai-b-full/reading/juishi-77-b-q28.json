@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、嫌気無酸素好気活性汚泥法、エー2オー法です。",
+      "say": "正解は3番。エーツーオー法では、窒素とリンを同じ下水処理の工程で減らせます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー2オー法は嫌気槽、無酸素槽、好気槽を組み合わせ、リン蓄積菌によるリン除去と硝化、脱窒による窒素除去を行う。",
+      "say": "3番は嫌気、無酸素、好気の条件を組み合わせる方法です。微生物の働きで窒素をガスに変え、リンを汚泥に取り込みます。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。標準活性汚泥法は主に有機物の除去を目的とし、窒素、リン両方の高度除去を基本構成としない。",
+      "say": "1番の標準活性汚泥法は、微生物の集まりで有機物を減らす方法です。窒素とリンの両方を積極的に除く構成ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。オキシデーションディッチ法は長時間曝気による有機物処理を基本とし、窒素除去も可能だが、窒素、リンの同時除去を目的とする本問の方式ではない。",
+      "say": "2番のオキシデーションディッチ法は、溝のような槽で水を回して処理します。この名称だけではリンの高度除去まで含みません。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。散水濾床法は担体上の生物膜によって主に有機物を分解する方法で、両栄養塩の高度除去を基本としない。",
+      "say": "4番の散水濾床法は、微生物の膜が付いた材料へ下水を流し、有機物などを減らします。両方の高度除去を目的とする方式とは違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。循環式硝化脱窒法は窒素除去を主目的とし、生物学的リン除去のための嫌気段階を組み込むエー2オー法とは異なる。",
+      "say": "5番の循環式硝化脱窒法は、窒素の形を変えて取り除きます。リンの除去を組み込んだエーツーオー法とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "窒素は硝化、脱窒、リンはリン蓄積菌の働きと余剰汚泥の引抜きで除去する。",
+      "say": "窒素とリンが水に残りすぎると、水中で藻などが増えることがあります。酸素の条件が異なる槽を使い、両方を取り除きます。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "標準活性汚泥法",
       "error_span": "標準活性汚泥法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "オキシデーションディッチ法",
       "error_span": "オキシデーションディッチ法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "散水濾床法",
       "error_span": "散水濾床法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "循環式硝化脱窒法",
       "error_span": "循環式硝化脱窒法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -238,6 +238,32 @@
       "literal": "O",
       "meaning": "原文の記号または識別子",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s10",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "下水処理で除く物質",
+      "rows": [
+        [
+          "標準活性汚泥法",
+          "主に有機物"
+        ],
+        [
+          "A2O法",
+          "窒素とリン"
+        ],
+        [
+          "循環式硝化脱窒法",
+          "主に窒素"
+        ]
+      ],
+      "caption": "窒素とリンの両方を除けるか確認"
     }
   ]
 }

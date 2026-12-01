@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シーとディーです。",
+      "say": "正解は4番。離断性骨軟骨症は軟骨が骨に変わる過程の異常が関係し、外れた軟骨を手術で取り除くことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "離断性骨軟骨症は成長期の軟骨内骨化異常に基づく関節疾患である。軟骨片の除去が治療となるが、変形性関節症のリスクは残る。",
+      "say": "4番のシーは骨が作られる過程の異常、ディーは外科的に軟骨片を除く治療です。原因と対応が正しく組み合わさっています。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。成長期の大型犬や超大型犬に多く、小型犬が好発対象ではない。",
+      "say": "エーは小型犬に多いとしています。離断性骨軟骨症は、成長の速い大型犬などでよく問題になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。肩関節などに好発し、肘関節、膝関節、足根関節にも生じる。股関節を主な好発部位とはしない。",
+      "say": "ビーは主に股関節にできるとしています。代表的な場所は肩関節で、肘や膝などでも起こります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。軟骨内骨化の障害によって肥厚した軟骨が傷害され、軟骨弁や遊離片を形成する。",
+      "say": "シーの軟骨内骨化異常は、軟骨が骨に置き換わる過程がうまく進まないことです。傷んだ軟骨がはがれやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは正しいです。不安定な軟骨片を除去し、病変部を処置する外科治療が行われる。",
+      "say": "ディーの軟骨片の除去では、不安定な軟骨を取り除きます。関節内で引っかかったり炎症が起きたりするのを減らします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。手術で症状の改善は期待できるが、既に起こった関節障害や将来の変形性関節症を確実に防ぐことはできない。",
+      "say": "イーは手術で変形性関節症を防げるとしています。痛みなどが改善しても、長期に関節の変化が出る場合があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "軟骨片の除去が治療となるが、変形性関節症のリスクは残る。",
+      "say": "成長中には、軟骨の一部が骨に置き換わっていきます。この過程が乱れると、関節の表面から軟骨の一部がはがれることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,24 +246,24 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
@@ -278,8 +278,8 @@
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "steps",
+      "title": "離断性骨軟骨症の成り立ち",
+      "rows": [
+        [
+          "原因",
+          "軟骨が骨に変わる過程の異常"
+        ],
+        [
+          "治療",
+          "はがれた軟骨片を除去"
+        ],
+        [
+          "その後",
+          "変形性関節症が残る場合がある"
+        ]
+      ],
+      "caption": "治療後も関節の状態を観察"
     }
   ]
 }

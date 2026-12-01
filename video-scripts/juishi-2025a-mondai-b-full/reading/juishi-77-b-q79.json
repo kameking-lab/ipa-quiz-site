@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、エドワジエラ症です。",
+      "say": "正解は5番。エドワジエラ症はウナギにもヒラメにも起こる細菌性の病気です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エドワジエラ属菌による感染症はウナギとヒラメの双方に発生し、養殖で大きな被害を生じる。",
+      "say": "5番のエドワジエラ症は細菌が原因です。ウナギとヒラメの双方で起こり、養殖で被害を起こすという条件に合います。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。リンホシスチス症はウイルス性疾病であり、細菌性疾病ではない。",
+      "say": "1番のリンホシスチス症はウイルスによる病気です。ウナギとヒラメに共通する細菌性の病気という条件を満たしません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。ヘテロスポリス症は微胞子虫による疾病であり、細菌感染症ではない。",
+      "say": "2番のヘテロスポリス症は微胞子虫という寄生性の生物が関わります。細菌性という条件とは合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。類結節症は主にブリ類などで問題となる細菌性疾病で、ウナギとヒラメに共通する代表疾患という条件に合わない。",
+      "say": "3番の類結節症は細菌性ですが、養殖では主にブリ類などで問題になります。設問にある魚2種の組とは違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。せっそう病は主にサケ科魚類におけるエロモナス、サルモニシダ感染症である。",
+      "say": "4番のせっそう病は、主にサケの仲間で知られる細菌性の病気です。ウナギとヒラメに共通する代表例としては選びません。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ウイルス性のリンホシスチス症や微胞子虫性のヘテロスポリス症とは病原体の種類が異なる。",
+      "say": "魚の病気を考えるときは、原因が細菌かどうかと、どの魚に問題になるかを別々に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンホシスチス症",
       "error_span": "リンホシスチス症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘテロスポリス症",
       "error_span": "ヘテロスポリス症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "類結節症",
       "error_span": "類結節症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "せっそう病",
       "error_span": "せっそう病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -218,6 +218,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "養殖魚の病気と原因",
+      "rows": [
+        [
+          "リンホシスチス症",
+          "ウイルス性"
+        ],
+        [
+          "類結節症",
+          "細菌性。主にブリ類など"
+        ],
+        [
+          "エドワジエラ症",
+          "細菌性。ウナギとヒラメで発生"
+        ]
+      ],
+      "caption": "原因の種類と問題になる魚を確認"
     }
   ]
 }

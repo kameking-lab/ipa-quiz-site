@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。子豚は生まれたときの鉄が少なく、急な成長で鉄の必要量が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "子豚は貯蔵鉄が少なく、母乳から得る鉄だけでは急速な成長に伴う需要を満たせない。このため早期の鉄補給が重要となる。",
+      "say": "2番のエーは鉄の蓄えの少なさ、イーは成長で必要量が増えることです。子豚の鉄欠乏を説明する2つの条件がそろいます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。出生時の貯蔵鉄が少なく、成長に必要な量を長く賄えない。",
+      "say": "エーは出生時の体内にたくわえた鉄が少ないという内容です。子豚では、初めから使える鉄が限られます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。基本的な要因は貯蔵鉄と乳汁からの鉄供給の不足であり、腸内細菌による吸収阻害を主因としない。",
+      "say": "ビーは腸内細菌が鉄の吸収を妨げるという説明です。子豚の典型的な鉄欠乏を説明する主な要因ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。豚の母乳は鉄含量が少なく、過剰ではなく供給不足が問題となる。",
+      "say": "シーでは母乳に鉄が多すぎるとしています。母乳から得られる鉄は、子豚の成長に伴う必要量に対して少なめです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。本問では赤血球寿命の短さを主な発症要因とはしない。急速な成長による血液量の増加に対して鉄供給が追い付かないことが重要である。",
+      "say": "ディーは赤血球の寿命が短いことを挙げています。この問題で問う鉄不足は、蓄えが少なく需要が大きいことで説明します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。急速な成長に伴い循環血液量が増え、ヘモグロビン合成に必要な鉄需要が高まる。",
+      "say": "イーでは急速な成長で赤血球を作る量が増えます。ヘモグロビンの材料として必要な鉄の量も増えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "このため早期の鉄補給が重要となる。",
+      "say": "鉄は赤血球の色素を作る材料です。生まれたときの蓄えと、成長して必要となる量の差が大きいと、貧血が起こります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "子豚で鉄が不足しやすい理由",
+      "rows": [
+        [
+          "出生時",
+          "体内の蓄えが少ない"
+        ],
+        [
+          "母乳",
+          "成長に対して鉄が少ない"
+        ],
+        [
+          "成長",
+          "赤血球を作るための鉄が増える"
+        ]
+      ],
+      "caption": "入る鉄と使う鉄の差を考える"
     }
   ]
 }

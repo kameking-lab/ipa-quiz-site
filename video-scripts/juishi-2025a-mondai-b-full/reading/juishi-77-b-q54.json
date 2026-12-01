@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、非エステル化脂肪酸です。",
+      "say": "正解は2番。乾乳期の牛でエネルギーが足りないと、血中の非エステル化脂肪酸が上がります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エネルギー不足で体脂肪の分解が進むと、非エステル化脂肪酸が血中へ放出される。",
+      "say": "2番の非エステル化脂肪酸は、体脂肪が分解されると血液に出ます。エネルギーが足りず、蓄えを使っている手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。総コレステロールは栄養状態や肝機能の影響を受け、脂肪動員の直接的な上昇指標ではない。",
+      "say": "1番の総コレステロールは体内の脂質の指標ですが、蓄えた脂肪を使う変化を直接示す選択肢ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。アルブミンは肝臓で合成されるタンパク質であり、急な体脂肪動員によって上昇する項目ではない。",
+      "say": "3番のアルブミンは肝臓が作る血液のタンパク質です。脂肪が分解されてすぐ上がる成分ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。血糖は恒常性調節を受け、エネルギー不足で高値となることを基本所見としない。",
+      "say": "4番の血糖は、血液にあるブドウ糖です。エネルギー不足だけで血糖が上がるとはいえず、脂肪の分解を示す指標とは違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。尿素窒素はタンパク質摂取や第一胃内の窒素利用などを反映し、脂肪動員を直接示す項目ではない。",
+      "say": "5番の尿素窒素は、主にタンパク質の成分を処理した後に血液に現れます。体脂肪が使われると出る脂肪酸とは別です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "乾乳期にエネルギー摂取が不足すると、脂肪組織からの供給が増えて血中濃度が上昇する。",
+      "say": "乾乳期は次の出産まで乳をしぼらない時期です。食べ物からのエネルギーが足りないと、体に蓄えた脂肪を使い始めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "総コレステロール",
       "error_span": "総コレステロール",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルブミン",
       "error_span": "アルブミン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "血糖",
       "error_span": "血糖",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,8 +214,33 @@
       "verdict": "incorrect",
       "judgement_span": "尿素窒素",
       "error_span": "尿素窒素",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "乳牛が蓄えた脂肪を使うとき",
+      "rows": [
+        [
+          "きっかけ",
+          "食事からのエネルギーが不足"
+        ],
+        [
+          "体",
+          "蓄えた脂肪を分解"
+        ],
+        [
+          "血液",
+          "非エステル化脂肪酸が上がる"
+        ]
+      ],
+      "caption": "乾乳期のエネルギー不足をみる"
     }
   ]
 }

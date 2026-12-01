@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、サルで本疾患を診断した獣医師は直ちに保健所に届け出る義務があるです。",
+      "say": "正解は5番。サルで細菌性赤痢を診断した獣医師は、すぐに保健所へ届け出ます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "細菌性赤痢にかかったサルを診断した獣医師には、感染症法に基づき直ちに保健所を通じて届け出る義務がある。",
+      "say": "5番ではサルで診断した獣医師が保健所へ直ちに届け出ます。感染症法に基づき、動物での発生も把握する仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。治療は補液などの支持療法と、必要に応じて感受性を考慮した抗菌薬を用いる。抗毒素血清が一般的治療ではない。",
+      "say": "1番は抗毒素血清で治療するとしています。一般には脱水への対応と、必要に応じて医師が選ぶ抗菌薬が重要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。典型的には発熱、腹痛、しぶり腹、粘血便などを示す腸炎である。",
+      "say": "2番の嘔吐は起こる場合がありますが、代表的な所見は発熱、腹痛、血や粘液の混じった便などです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。国内では2000年以降も患者の発生が報告されている。",
+      "say": "3番は2000年以降に日本で発生していないとしています。その後も国内で報告されています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。エス. dysenteriaeには志賀毒素を産生するものがあり、重篤な赤痢を起こし得る。病原性が一律に低いとはいえない。",
+      "say": "4番では赤痢菌の一種をほかの赤痢菌より病原性が低いとしています。この比較は正しくありません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "細菌性赤痢は腸で症状が出る病気です。ヒトの診療だけでなく、サルで診断した場合も法令に基づく届出があります。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗毒素血清による治療が一般的である。",
       "error_span": "抗毒素血清による治療が一般的である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "典型的な症状は嘔吐である。",
       "error_span": "典型的な症状は嘔吐である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "Shigella dysenteriaeは他の病原菌よりも病原性が低い。",
       "error_span": "Shigella dysenteriaeは他の病原菌よりも病原性が低い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -228,6 +228,27 @@
       "literal": "S",
       "meaning": "原文の記号または識別子",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "細菌性赤痢の所見と届出",
+      "rows": [
+        [
+          "主な症状",
+          "腹痛・発熱・粘血便"
+        ],
+        [
+          "サルで診断",
+          "獣医師は直ちに保健所へ届出"
+        ]
+      ],
+      "caption": "診療での観察と法律上の対応を区別"
     }
   ]
 }

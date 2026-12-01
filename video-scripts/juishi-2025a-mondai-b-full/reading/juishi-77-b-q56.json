@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、食欲が著しく低下するです。",
+      "say": "正解は2番。酵母様真菌による乳房炎で、食欲が著しく低下するという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤り、これが正答。乳房の炎症や乳汁異常に比べて全身状態が保たれることが多く、著しい食欲低下を一般的な特徴とはしない。",
+      "say": "2番の著しい食欲低下は、酵母様真菌による乳房炎の典型ではありません。乳房や乳の変化があっても、全身の症状は軽い場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。臨床型乳房炎のうち少数を占める原因であり、設問の1から2パーセント程度はその目安である。発生割合は飼養群や調査条件で異なる。",
+      "say": "1番は症状のある乳房炎のうち1から2パーセント程度としています。この試験では比較的まれな原因として扱います。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。乳汁塗抹でグラム陽性に染まる卵円形ないし米粒様の酵母細胞を認め、出芽が確認されることもある。",
+      "say": "3番は顕微鏡で見た菌体の形です。米粒や卵のような形と染まり方が、酵母様真菌の手がかりになります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい。細菌用の抗菌薬は真菌には有効でなく、菌交代などによって悪化を招く可能性がある。",
+      "say": "4番の抗菌薬は細菌を標的にします。原因が酵母様真菌の場合に使い続けると、病態が悪くなる場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。正しい。頻回搾乳により乳房内の菌や炎症産物の排出を促す。",
+      "say": "5番の頻回搾乳は、獣医師が必要に応じて乳房内の内容物を出しやすくする対応です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "局所所見に比べて全身症状が軽いことが多く、抗菌薬の漫然投与は避ける。",
+      "say": "乳房炎でも、全身の症状は原因や重さによって異なります。真菌による場合は、細菌に対する薬を漫然と使わない判断が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "臨床型乳房炎の１～２％程度で発生する。",
       "error_span": "臨床型乳房炎の１～２％程度で発生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "グラム陽性の米粒様または卵円形の菌体が認められる。",
       "error_span": "グラム陽性の米粒様または卵円形の菌体が認められる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗菌薬投与は病態を悪化させる可能性がある。",
       "error_span": "抗菌薬投与は病態を悪化させる可能性がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -233,6 +233,27 @@
       "literal": "~",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "酵母様真菌による乳房炎",
+      "rows": [
+        [
+          "食欲",
+          "著しい低下が典型ではない"
+        ],
+        [
+          "抗菌薬",
+          "真菌に対しては治療を見直す"
+        ]
+      ],
+      "caption": "全身の症状と原因を確認"
     }
   ]
 }

@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、迷走神経性消化不良です。",
+      "say": "正解は4番。迷走神経性消化不良は、牛の蹄葉炎の代表的な発症要因には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適当でない、正答。迷走神経性消化不良は前胃内容の通過障害が主な病態であり、代表的な蹄葉炎の発症要因ではない。",
+      "say": "4番の迷走神経性消化不良では、胃の内容物をうまく先に送れません。この設問で問う蹄葉炎の代表的な原因ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適当である。急激な増体に伴う蹄への負荷や高栄養飼養は蹄障害のリスクとなる。",
+      "say": "1番の急激な増体では、体重を支える蹄にかかる力が増えます。急な成長や飼養の変化が発症につながる場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。適当である。過長蹄は負重の偏りと蹄内部への機械的負担を増加させる。",
+      "say": "2番の過長蹄は蹄が伸びすぎた状態です。体重のかかり方が偏って、蹄が傷みやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。適当である。濃厚飼料の多給などに伴う第一胃アシドーシスは、蹄葉の炎症や循環障害に関係する。",
+      "say": "3番の第一胃アシドーシスは胃の内容が酸性に傾く状態です。炎症や循環への影響が蹄葉の障害につながる場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。適当である。全身性炎症と微小循環の障害を介して、蹄葉の傷害に関与する。",
+      "say": "5番のエンドトキシン血症では、細菌に由来する成分が血中に入り、炎症や血流の変化を起こして蹄葉に影響しえます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "迷走神経性消化不良はこれらの代表的発症要因に当たらない。",
+      "say": "蹄葉は蹄の内側で、骨と硬い蹄をつなぎます。体重による負担や血流の異常が、この組織を傷めることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "急激な増体",
       "error_span": "急激な増体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "過長蹄",
       "error_span": "過長蹄",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "第一胃アシドーシス",
       "error_span": "第一胃アシドーシス",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,8 +214,34 @@
       "verdict": "incorrect",
       "judgement_span": "エンドトキシン血症",
       "error_span": "エンドトキシン血症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "牛の蹄葉炎に関係する負担",
+      "rows": [
+        [
+          "過長蹄",
+          "体重のかかり方が偏る"
+        ],
+        [
+          "第一胃アシドーシス",
+          "炎症などが蹄葉に影響"
+        ],
+        [
+          "迷走神経性消化不良",
+          "設問の代表要因に含めない"
+        ]
+      ],
+      "caption": "蹄への力と血流の変化に注目"
     }
   ]
 }

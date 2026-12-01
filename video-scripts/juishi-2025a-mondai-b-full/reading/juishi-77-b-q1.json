@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、エーとビーです。",
+      "say": "正解は1番。十分に補液した後に、マンニトールとフロセミドが候補になります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "十分な補液後の利尿薬としてマンニトールとフロセミドが該当する。利尿薬は腎機能そのものを回復させる薬ではなく、循環血液量や尿量を評価して用いる。",
+      "say": "1番のエーは浸透圧利尿薬のマンニトール、ビーはループ利尿薬のフロセミドです。両方とも、補液後に必要性を判断する薬です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。マンニトールは糸球体で濾過され、尿細管内の浸透圧を高めて水の再吸収を抑える。",
+      "say": "エーのマンニトールは、尿になる液の中に水を引き留めます。急性腎障害での適応は、補液後に個別に判断します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。フロセミドはヘンレ係蹄上行脚のナトリウムイオン、カリウムイオン、2塩化物イオン共輸送体を阻害するループ利尿薬である。",
+      "say": "ビーのフロセミドは、尿細管で塩類が体に戻るのを抑えます。塩類と水が尿へ出るため、体液の管理に使われます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。ヒドロクロロチアジドは遠位尿細管に作用するサイアザイド系薬で、急性腎不全時の利尿目的の第一選択ではない。",
+      "say": "シーのヒドロクロロチアジドは、別の場所でナトリウムの再吸収を抑えます。この場面で選ぶ代表的な2剤には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。アセタゾラミドは炭酸脱水酵素阻害薬で、重炭酸排泄と代謝性アシドーシスを招き得るため本目的に適さない。",
+      "say": "ディーのアセタゾラミドは、重炭酸の移動に関わる酵素を抑えます。急性腎不全で補液後に用いる代表的な利尿薬ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。デスモプレシンは抗利尿ホルモンの類似薬で、集合管の水再吸収を促進する。",
+      "say": "イーのデスモプレシンは、体に水を戻しやすくして尿量を減らします。利尿薬と逆の働きです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "利尿薬は腎機能そのものを回復させる薬ではなく、循環血液量や尿量を評価して用いる。",
+      "say": "急に腎臓の働きが低下したときは、まず循環や水分の状態を整えます。利尿薬を使うかは、その後の尿量や病状を見て決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -254,32 +254,32 @@
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "水を尿に出す薬と体に戻す薬",
+      "rows": [
+        [
+          "マンニトール",
+          "尿になる液に水を引き留める"
+        ],
+        [
+          "フロセミド",
+          "塩類の再吸収を抑える"
+        ],
+        [
+          "デスモプレシン",
+          "水の再吸収を促す"
+        ]
+      ],
+      "caption": "急性腎障害では先に循環と水分を評価"
     }
   ]
 }

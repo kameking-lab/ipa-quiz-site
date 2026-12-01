@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。草などの繊維を多く含む粗飼料は、サイレージと乾草です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "サイレージと乾草が粗飼料に分類される。粗飼料は繊維が多く反芻機能の維持に役立ち、穀実や油粕などの濃厚飼料とは性質が異なる。",
+      "say": "2番のエーは発酵させたサイレージ、イーは乾かした乾草です。保存方法は違いますが、両方とも繊維の多い粗飼料です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。サイレージは牧草や飼料作物などを乳酸発酵させて貯蔵したもので、一般に粗飼料として扱う。",
+      "say": "エーのサイレージは、牧草などを発酵させて保存した飼料です。草に由来する繊維が含まれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。ヌカ類は穀類加工の副産物で、濃厚飼料に分類される。",
+      "say": "ビーのヌカは、穀物を精白するときに出る外側の部分です。この飼料分類では濃厚飼料に入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。植物性油粕類は採油後の副産物で、主に蛋白質を供給する濃厚飼料である。",
+      "say": "シーの植物性油粕は、種などから油を取った残りです。タンパク質などを補う濃厚飼料になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。ここでいうマメ類は豆実類の飼料であり、濃厚飼料に分類される。マメ科牧草の乾草とは異なる。",
+      "say": "ディーのマメ類は、この設問では種子を飼料に使う区分です。乾草などと異なり、濃厚飼料に入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。乾草は牧草などを乾燥して保存した繊維の多い飼料で、粗飼料に分類される。",
+      "say": "イーの乾草は、牧草などを乾かした飼料です。葉や茎の繊維が多いため、粗飼料の一つです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "粗飼料は繊維が多く反芻機能の維持に役立ち、穀実や油粕などの濃厚飼料とは性質が異なる。",
+      "say": "粗飼料は草などの繊維が多い飼料です。水分の多い草を発酵させる方法と、乾かして保存する方法があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,8 +246,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -262,24 +262,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,28 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "粗飼料と濃厚飼料",
+      "rows": [
+        [
+          "粗飼料",
+          "サイレージ・乾草"
+        ],
+        [
+          "濃厚飼料",
+          "ヌカ・油粕・マメ類など"
+        ]
+      ],
+      "caption": "材料と保存方法を確認"
     }
   ]
 }

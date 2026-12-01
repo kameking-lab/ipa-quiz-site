@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、牛流行熱です。",
+      "say": "正解は4番。牛流行熱は、設問にいう生物学的伝播に分類されます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "牛流行熱ウイルスは吸血性節足動物の体内で増殖して伝播する。",
+      "say": "4番の牛流行熱は、生物学的な媒介に分類される例です。媒介する生物が単に運ぶだけかどうかが判断の違いです。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。吸血昆虫による感染では、感染リンパ球を含む血液が機械的に運ばれる。昆虫体内でウイルスが増殖する伝播ではない。",
+      "say": "1番の牛伝染性リンパ腫では、昆虫が関わっても、この設問で問う生物学的な媒介には分類されません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。アブなどの吸血昆虫がウイルスを含む血液を機械的に運ぶ。",
+      "say": "2番の馬伝染性貧血で昆虫が関わる場合は、機械的な媒介です。牛流行熱の分類とは違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。豚痘ではシラミなどが機械的伝播に関与する。ベクター内での増殖を要する生物学的伝播ではない。",
+      "say": "3番の豚痘で節足動物が関わる場合も、ここでは機械的な媒介として扱います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。鶏痘では蚊が機械的にウイルスを運ぶ。蚊の体内でのウイルス増殖を伴う伝播ではない。",
+      "say": "5番の鶏痘は節足動物が関わることがあります。この設問で選ぶ生物学的な媒介には含まれません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "病原体がベクター体内で増殖、発育するかどうかが、機械的伝播との区別点である。",
+      "say": "媒介する動物の体内で病原体に変化が起こるのが生物学的伝播です。体の表面などで運ぶだけの場合は、機械的伝播と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "牛伝染性リンパ腫（地方病性牛白血病）",
       "error_span": "牛伝染性リンパ腫（地方病性牛白血病）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "豚痘",
       "error_span": "豚痘",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,30 @@
       "verdict": "incorrect",
       "judgement_span": "鶏痘",
       "error_span": "鶏痘",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s10",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "感染症の媒介の分類",
+      "rows": [
+        [
+          "機械的伝播",
+          "病原体を運ぶ"
+        ],
+        [
+          "生物学的伝播",
+          "媒介する生物の体内で変化が起こる"
+        ]
+      ],
+      "caption": "媒介する生物の役割に注目"
     }
   ]
 }

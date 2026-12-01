@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーとイーです。",
+      "say": "正解は2番。馬の副鼻腔蓄膿症は上気道の炎症に続くことがあり、重い場合は円鋸術で対応します。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "馬の副鼻腔蓄膿症は上気道炎や歯科疾患などに続発する。膿性鼻漏や打診音の変化を認め、重症例では外科的な排膿、洗浄を要する。",
+      "say": "2番のエーは鼻などの炎症に続いて起こること、イーは重い場合に膿を外に出す手術です。原因と対応が合っています。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。上気道感染などに続発して副鼻腔に膿が貯留することがあり、歯科疾患も原因となる。",
+      "say": "エーの上気道の炎症とは、鼻やのどの炎症です。これに続いて副鼻腔に膿がたまることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは誤りです。典型的には膿性ないし粘膿性の鼻漏がみられる。",
+      "say": "ビーは水のようにさらさらの鼻漏としています。副鼻腔に膿がたまる場合、典型的には膿が混じる鼻水になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは誤りです。副鼻腔に貯留物があると含気による共鳴が減少し、打診音は濁る。",
+      "say": "シーは鼻すじをたたくと太鼓のような音がするとしています。膿で空気の部分が少なくなると、響きが減り濁った音になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。副鼻腔内は骨と空気が超音波の観察を妨げるため、通常はエックス線やシーティー、内視鏡などで評価する。",
+      "say": "ディーは貯留物を超音波で確認するとしています。骨や空気が観察を妨げるため、画像検査や内視鏡を病状に応じて選びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは正しいです。重症例では円鋸術などで副鼻腔に到達し、排膿や洗浄を行う。",
+      "say": "イーの円鋸術は副鼻腔に開口を作る手術です。重くなって膿を取り除く必要があるときなどに用います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "膿性鼻漏や打診音の変化を認め、重症例では外科的な排膿、洗浄を要する。",
+      "say": "副鼻腔は鼻の周りの骨の中にある空間です。膿がたまると、鼻水の性状や、骨を軽くたたいたときの音に変化が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -248,8 +248,8 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "2",
@@ -264,24 +264,24 @@
       "verdict": "incorrect",
       "judgement_span": "b, c",
       "error_span": "b, c",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -334,6 +334,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s20"
+      ],
+      "kind": "table",
+      "title": "馬の副鼻腔に膿がたまったとき",
+      "rows": [
+        [
+          "鼻漏",
+          "膿が混じる"
+        ],
+        [
+          "打診音",
+          "濁る場合がある"
+        ],
+        [
+          "重症例",
+          "円鋸術などで排膿を検討"
+        ]
+      ],
+      "caption": "膿の性状と重症時の対応を確認"
     }
   ]
 }

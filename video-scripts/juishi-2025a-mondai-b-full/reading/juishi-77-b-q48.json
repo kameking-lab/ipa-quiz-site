@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、急性相タンパク質の上昇が認められるです。",
+      "say": "正解は2番。猫伝染性腹膜炎では、炎症に反応して増えるタンパク質が上がることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "強い炎症に伴い、アルファ1酸性糖タンパクなどの急性相タンパク質が増加する。",
+      "say": "2番の急性相タンパク質は、炎症などに反応して血液中の量が変わります。この病気でも増えることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。猫伝染性腹膜炎は猫コロナウイルスに関連する疾患であり、パルボウイルス感染症ではない。",
+      "say": "1番はパルボウイルスを原因としています。猫伝染性腹膜炎は猫コロナウイルスに関係する病気です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。典型的なのは多クローン性の高グロブリン血症である。単クローン性増加は形質細胞系腫瘍などで問題となる。",
+      "say": "3番は一種類の抗体を作る細胞が増える単クローン性としています。一般には複数の抗体の系統が増える変化が見られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。貯留液は一般にタンパク濃度が高く、単純な漏出液とは異なる性状を示す。",
+      "say": "4番は腹水が漏出液としています。この病気でたまる場合は、炎症に伴いタンパク質を多く含むのが特徴です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。誤り。血中抗体は猫コロナウイルスへの曝露を示すため、抗体価だけでは猫伝染性腹膜炎を確定できない。",
+      "say": "5番は血液中の抗体の値だけで確定するとしています。抗体の量だけでは病気が起きたことを証明できません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "単一の血清抗体検査では確定できず、臨床所見と病原体、病理検査を組み合わせる。",
+      "say": "猫伝染性腹膜炎では、体の複数の場所で炎症が起こる場合があります。血液、腹水などの所見を合わせて評価します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "パルボウイルスが原因である。",
       "error_span": "パルボウイルスが原因である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "単クローン性高グロブリン血症が認められる。",
       "error_span": "単クローン性高グロブリン血症が認められる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "腹水は漏出液であることが多い。",
       "error_span": "腹水は漏出液であることが多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中抗体価測定により確定診断される。",
       "error_span": "血中抗体価測定により確定診断される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -226,6 +226,32 @@
       "literal": "α",
       "meaning": "原文の記号または識別子",
       "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "猫伝染性腹膜炎を調べる所見",
+      "rows": [
+        [
+          "血液",
+          "急性相タンパク質が増える場合"
+        ],
+        [
+          "腹水",
+          "タンパク質が多いことがある"
+        ],
+        [
+          "血中の抗体",
+          "単独では確定できない"
+        ]
+      ],
+      "caption": "単独の抗体検査で確定しない"
     }
   ]
 }

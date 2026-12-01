@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、牛のビタミンイー欠乏症 ― 大脳皮質の層状壊死です。",
+      "say": "正解は4番。牛のビタミンイー欠乏と、大脳皮質の層状壊死の組み合わせが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "誤り、これが正答。牛の大脳皮質の層状壊死はチアミン代謝異常などに伴う大脳皮質壊死症でみられる。ビタミンイー欠乏ではセレン欠乏とともに白筋症などが問題となる。",
+      "say": "4番は牛のビタミンイー欠乏で大脳皮質が層状に壊死するとしています。皮質の壊死はチアミンに関わる異常などで見られます。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。鶏脳脊髄炎では神経細胞の中心性色質融解が特徴的な所見となる。",
+      "say": "1番の鶏脳脊髄炎では、神経細胞の中心部の染まり方が薄くなる所見が見られます。これが中心性色質融解です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。オーエスキー病はヘルペスウイルス感染症で、神経細胞などに核内封入体が認められる。",
+      "say": "2番の豚のオーエスキー病では、神経細胞などの核の中に、顕微鏡で見える封入体が現れることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。牛の神経型リステリア症では脳幹を中心に化膿性炎症と微小膿瘍が形成される。",
+      "say": "3番の牛のリステリア症では、脳幹に小さな膿の集まりができることがあります。この所見を微小膿瘍と呼びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。正しい。スクレイピーはプリオン病で、神経細胞や神経網の空胞化を伴う海綿状変化を示す。",
+      "say": "5番の羊のスクレイピーでは、神経組織に小さな空洞が多数できます。海綿のように見える変化が特徴です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "大脳皮質壊死症と、ビタミンイー、セレン欠乏による栄養性筋変性を区別する。",
+      "say": "病気に特徴的な病変は、大脳、脳幹、筋肉など、どの場所に現れるかで見分けます。牛のビタミンイー不足では筋肉の病変に注目します。",
       "transform_codes": [
         "format",
         "label"
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "鶏脳脊髄炎 ― 神経細胞の中心性色質融解",
       "error_span": "鶏脳脊髄炎 ― 神経細胞の中心性色質融解",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "豚のオーエスキー病 ― 神経細胞内の核内封入体",
       "error_span": "豚のオーエスキー病 ― 神経細胞内の核内封入体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "牛のリステリア症 ― 脳幹部の微小膿瘍形成",
       "error_span": "牛のリステリア症 ― 脳幹部の微小膿瘍形成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "羊のスクレイピー ― 神経細胞の空胞形成",
       "error_span": "羊のスクレイピー ― 神経細胞の空胞形成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -229,6 +229,32 @@
       "literal": "E",
       "meaning": "原文の記号または識別子",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s10",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "中枢神経疾患の組織所見",
+      "rows": [
+        [
+          "牛のリステリア症",
+          "脳幹の微小膿瘍"
+        ],
+        [
+          "牛の大脳皮質壊死症",
+          "大脳の表面に層状の壊死"
+        ],
+        [
+          "羊のスクレイピー",
+          "神経組織の空胞"
+        ]
+      ],
+      "caption": "場所と見え方で区別する"
     }
   ]
 }

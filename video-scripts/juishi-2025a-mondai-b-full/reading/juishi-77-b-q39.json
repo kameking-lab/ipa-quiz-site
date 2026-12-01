@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、生涯にわたる膵消化酵素製剤の投与が必要となるです。",
+      "say": "正解は5番。犬の膵外分泌不全では、足りない消化酵素を生涯にわたって補う必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "適切、正答。失われた消化機能を補うため、一般に生涯にわたって食事に合わせた膵消化酵素製剤の投与が必要となる。",
+      "say": "5番は消化酵素の補充を生涯続けるという内容です。酵素を食事と一緒に補うことで、栄養を消化しやすくします。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。誤り。犬では膵腺房萎縮や慢性膵炎などによって発症し、すべてを先天性疾患とはいえない。",
+      "say": "1番は生まれつきの病気としています。成長後に膵臓の組織が減るなどして発症することがあり、先天性に限りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。誤り。消化吸収不良のため、食欲が保たれたり亢進したりしていても体重減少や多量の便がみられる。",
+      "say": "2番は食欲が落ちるのが主な症状としています。栄養を吸収できず、食欲が保たれていてもやせることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。誤り。膵由来の内因子不足や腸内環境の変化などにより、コバラミン濃度は低下しやすい。",
+      "say": "3番はコバラミンの血中濃度が上がるとしています。コバラミンはビタミンビートゥエルブです。吸収が悪くなり濃度は下がることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。誤り。血中アミラーゼ活性は膵外分泌機能の評価に十分な感度、特異度を持たない。診断には犬の血清トリプシン様免疫反応性、cTLI、が有用である。",
+      "say": "4番の血中アミラーゼは診断に適するとしています。膵外分泌を調べるには、トリプシン様免疫活性という血液の指標を用います。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "食欲の維持、亢進にかかわらず体重が減少し、低コバラミン血症を伴うことがある。",
+      "say": "膵外分泌は、膵臓が消化液を腸へ送る働きです。この働きが足りないと、食べても栄養を吸収しにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "先天性疾患である。",
       "error_span": "先天性疾患である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "食欲低下が主徴である。",
       "error_span": "食欲低下が主徴である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中アミラーゼ活性測定は診断感度と特異度が高い。",
       "error_span": "血中アミラーゼ活性測定は診断感度と特異度が高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -220,6 +220,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s14",
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "膵外分泌不全の所見と対応",
+      "rows": [
+        [
+          "症状",
+          "食欲があっても体重が減る"
+        ],
+        [
+          "検査",
+          "TLIを測る"
+        ],
+        [
+          "対応",
+          "膵消化酵素製剤で補う"
+        ]
+      ],
+      "caption": "食べても栄養を吸収しにくい"
     }
   ]
 }

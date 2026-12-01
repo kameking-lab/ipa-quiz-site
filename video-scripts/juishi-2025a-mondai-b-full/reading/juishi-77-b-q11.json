@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。仮性皮疽は馬の届出伝染病で、取扱いに対応した封じ込め施設を要します。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "仮性皮疽は馬の皮膚やリンパ管などに病変を作る真菌症で、届出伝染病に指定される。起因真菌の取扱いにはビーエスエル3の設備を必要とする。法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "3番のビーは馬を対象とした届出、シーは取扱いに必要な安全設備です。どちらもこの病気の管理に関する正しい記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。起因病原体はHistoplasma属の二形性真菌で、グラム陽性細菌ではない。",
+      "say": "エーはグラム陽性の細菌を原因としています。仮性皮疽は真菌による病気なので、細菌を対象にしたその分類には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。仮性皮疽は馬を対象とする届出伝染病に指定されている。",
+      "say": "ビーは、家畜伝染病予防法の馬を対象とする届出伝染病だとしています。診断した場合は規定に従って届け出ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。起因真菌はビーエスエル3に区分され、その取扱いには対応した封じ込め設備が必要である。",
+      "say": "シーのバイオセーフティレベル3は、病原体を外に出さないための施設の区分です。ここではその区分に対応する管理が必要です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。実用的な予防ワクチンによる防疫は確立しておらず、感染馬の摘発や衛生管理が重要である。",
+      "say": "ディーは有効な予防ワクチンがあるとしています。ワクチンを使った防疫が確立しているという説明にはなりません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -231,7 +231,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。国内では古くに発生したが、2000年以降に散発発生している疾病ではない。",
+      "say": "イーは国内で2000年以降も散発しているとしています。この試験で問う国内の発生状況とは一致しません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -239,7 +239,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "法令、制度は出題時点、試験日2026年2月17日、の内容に基づく。",
+      "say": "馬の仮性皮疽では、発生を知らせる制度と、病原体を安全に管理する設備の両方が大切です。原因が細菌か真菌かも区別します。",
       "transform_codes": [
         "format"
       ],
@@ -252,16 +252,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -276,16 +276,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -343,6 +343,27 @@
       "literal": "BSL",
       "meaning": "原文の記号または識別子",
       "reading": "ビーエスエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18"
+      ],
+      "kind": "table",
+      "title": "仮性皮疽の届出と安全管理",
+      "rows": [
+        [
+          "届出伝染病",
+          "馬が対象"
+        ],
+        [
+          "安全管理",
+          "対応する封じ込め施設を使用"
+        ]
+      ],
+      "caption": "発生の報告と取扱いの管理を区別"
     }
   ]
 }

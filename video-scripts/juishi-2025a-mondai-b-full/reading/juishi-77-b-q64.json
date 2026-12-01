@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。大腿骨の頭の血流が障害され、多くは片側の後ろ脚をかばう歩き方になります。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "レッグペルテス病は若齢小型犬の大腿骨頭に生じる無菌性壊死である。血行障害を背景に骨頭が脆弱化し、多くは片側性の疼痛と跛行を示す。",
+      "say": "3番のビーは骨頭への血流の障害、シーは片側の跛行です。骨頭が傷み、片側の後ろ脚をかばうことが多い病気です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。若齢の小型犬に好発する大腿骨頭の無菌性壊死である。",
+      "say": "エーは大型犬に多いとしています。レッグペルテス病は、主に若い小型犬で見られます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。大腿骨頭への血行障害により骨壊死が起こり、圧潰や変形へ進行する。",
+      "say": "ビーは大腿骨頭の血行障害という説明です。股関節の丸い端に血液が届きにくくなり、骨が壊死します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。多くは片側性の後肢跛行を呈するが、両側性の場合もある。",
+      "say": "シーの片側性跛行は、片方の脚をかばって歩くことです。この病気は両側にも起こりますが、多くは片側です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。代表的には骨頭内の不整な透過性亢進と骨頭の変形、圧潰を認める。局所的な硬化を伴うことはあるが、不透過性亢進だけを特徴とはしない。",
+      "say": "ディーは骨頭がエックス線を通しにくくなるとしています。病変では骨が崩れ、透ける部分や形の変化が見られます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。大腿骨頭頸部切除術などを検討する。三点骨盤骨切り術は主として適応を選んだ股関節形成不全に対する術式である。",
+      "say": "イーの三点骨盤骨切り術は、股関節の骨の向きを直す方法です。大腿骨頭が壊死した場合は、別の手術方法を検討します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "血行障害を背景に骨頭が脆弱化し、多くは片側性の疼痛と跛行を示す。",
+      "say": "大腿骨頭は、股関節にはまる太ももの骨の丸い先端です。血が届かなくなると骨が傷み、脚に体重をかけにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -337,6 +337,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "table",
+      "title": "レッグペルテス病の特徴",
+      "rows": [
+        [
+          "好発",
+          "若い小型犬"
+        ],
+        [
+          "原因",
+          "大腿骨頭の血流が低下"
+        ],
+        [
+          "歩行",
+          "多くは片側をかばう"
+        ]
+      ],
+      "caption": "年齢・体格・骨が傷む理由に注目"
     }
   ]
 }

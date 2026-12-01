@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。タンパク漏出性腎症と副腎皮質機能亢進症は、血栓の原因になりえます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "蛋白漏出性腎症と副腎皮質機能亢進症では凝固亢進が生じ、血栓塞栓症の危険が高まる。血友病や血小板減少症による出血傾向と区別する。",
+      "say": "3番のビーは腎臓からタンパク質が失われる病気です。シーは副腎皮質のホルモンが過剰になる病気です。どちらも血栓のリスクがあります。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは誤りです。第アイエックス因子の欠乏による出血性疾患であり、血栓形成を主徴としない。",
+      "say": "エーの血友病ビーは第9凝固因子が足りない病気です。血が固まりにくく、主な問題は出血です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。尿中へのアンチトロンビンなどの喪失により凝固と抗凝固の均衡が崩れ、血栓塞栓症のリスクが高まる。",
+      "say": "ビーのタンパク漏出性腎症では、尿にタンパク質が漏れます。血を固めるのを抑えるタンパク質も失われ、血栓ができやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーは正しいです。コルチゾール過剰は凝固亢進を引き起こし、肺血栓塞栓症などの素因となる。",
+      "say": "シーの副腎皮質機能亢進症ではコルチゾールの作用が過剰です。血が固まりやすい状態になる場合があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーは誤りです。血小板減少により一次止血が障害され、通常は出血傾向が問題となる。",
+      "say": "ディーの免疫介在性血小板減少症は、血小板が免疫で壊されます。主に注意するのは出血です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーは誤りです。犬では主に僧帽弁逆流による容量負荷と心不全が問題となり、この選択肢中で代表的な凝固亢進の原因には当たらない。",
+      "say": "イーの僧帽弁閉鎖不全症では、心臓の弁が閉じきらず血液が逆流します。犬でこの設問が求める代表的な血栓の原因ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "血友病や血小板減少症による出血傾向と区別する。",
+      "say": "血栓塞栓症は、血のかたまりが血管をふさぐ状態です。血を固める働きと抑える働きのつり合いが崩れると起こります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -337,6 +337,32 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "血が固まりにくい病気と血栓",
+      "rows": [
+        [
+          "血友病B",
+          "凝固因子不足で出血"
+        ],
+        [
+          "タンパク漏出性腎症",
+          "凝固を抑える成分を失う"
+        ],
+        [
+          "副腎皮質機能亢進症",
+          "血が固まりやすくなる場合"
+        ]
+      ],
+      "caption": "凝固を抑える働きが失われるかを確認"
     }
   ]
 }

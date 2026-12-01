@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビーとシーです。",
+      "say": "正解は3番。犬の大腿骨の中央部を外側から見るには、外側広筋と大腿二頭筋をよけます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "大腿骨骨幹部の外側アプローチでは、大腿二頭筋を尾側、外側広筋を頭側へ牽引する。両筋の間から骨幹部外側面を露出する。",
+      "say": "3番のビーは外側広筋、シーは大腿二頭筋です。前後に位置する2つの筋の間が、大腿骨の外側に通じます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーについて。不適切。縫工筋は大腿の頭内側に位置し、骨幹部の標準的な外側アプローチで主要な牽引対象とはならない。",
+      "say": "エーの縫工筋は、太ももの前寄りの内側にあります。中央部の外側を出すときの主な筋ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーについて。適切。大腿骨外側を露出するため、外側広筋を頭側へ牽引する。",
+      "say": "ビーの外側広筋は大腿骨の外側にある筋です。骨を出すときには前に当たる頭側へよけます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シーについて。適切。外側を覆う大腿二頭筋を尾側へ牽引して骨幹部へ到達する。",
+      "say": "シーの大腿二頭筋は太ももの外側を広く覆います。大腿骨の外側面を見えるように、後ろに当たる尾側へよけます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ディーについて。不適切。大腿筋膜張筋は近位頭側に位置し、骨幹部外側の標準的な展開で対となる主要牽引筋ではない。",
+      "say": "ディーの大腿筋膜張筋は、太ももの付け根で前寄りにあります。大腿骨の中央部を外側から出す筋の組には入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イーについて。不適切。大腿直筋は大腿前面に位置し、本アプローチの主要な牽引筋ではない。",
+      "say": "イーの大腿直筋は太ももの前面にあります。この方法で骨の外側を出すために選ぶのは外側広筋です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -235,7 +235,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "両筋の間から骨幹部外側面を露出する。",
+      "say": "大腿骨は太ももの骨です。中央部の外側を覆う前寄りと後ろ寄りの筋肉の間から、骨の表面を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,16 +246,16 @@
       "verdict": "incorrect",
       "judgement_span": "a, b",
       "error_span": "a, b",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "a, e",
       "error_span": "a, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s16"
     },
     {
       "choice_label": "3",
@@ -270,16 +270,16 @@
       "verdict": "incorrect",
       "judgement_span": "c, d",
       "error_span": "c, d",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "d, e",
       "error_span": "d, e",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "s15"
+      "reason_mode": "brief",
+      "covered_by": "s19"
     }
   ],
   "symbols": [
@@ -332,6 +332,27 @@
       "literal": "d, e",
       "meaning": "原文の記号または識別子",
       "reading": "ディーとイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "大腿骨の外側を覆う筋肉",
+      "rows": [
+        [
+          "外側広筋",
+          "頭側へよける"
+        ],
+        [
+          "大腿二頭筋",
+          "尾側へよける"
+        ]
+      ],
+      "caption": "前後の筋肉の間から骨を確認"
     }
   ]
 }
