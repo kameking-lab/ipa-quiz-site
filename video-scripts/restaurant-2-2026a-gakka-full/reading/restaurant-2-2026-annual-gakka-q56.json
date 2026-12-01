@@ -1,0 +1,127 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=5",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "消防法では、「特定防火対象物」全体の収容人員が３０人以上の場合は、その\n\n   施設の管理権限者が防火管理者を選任しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "消防法で、特定防火対象物が30人以上なら選任しなければならないという記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。防火管理者の選任。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防法では、特定防火対象物、全体の収容人員が30人以上の場合は、その施設の管理権限者が防火管理者を選任しなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法で、特定防火対象物が30人以上なら選任しなければならないという記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "飲食店などの特定防火対象物では、収容人員30人以上が選任の基本です。なお、自力で避難することが困難な人が入所する一部の社会福祉施設などには、10人以上という別の基準があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "選任の条件は、防火対象物の用途と収容人員を合わせて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "消防法では、「特定防火対象物」全体の収容人員が３０人以上の場合は、その\n\n   施設の管理権限者が防火管理者を選任しなければならない。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "消防法では、「特定防火対象物」全体の収容人員が３０人以上の場合は、その\n\n   施設の管理権限者が防火管理者を選任しなければならない。",
+      "error_span": "消防法では、「特定防火対象物」全体の収容人員が３０人以上の場合は、その\n\n   施設の管理権限者が防火管理者を選任しなければならない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "飲食店などの特定防火対象物では、収容人員30人以上が選任の基本です。なお、自力で避難することが困難な人が入所する一部の社会福祉施設などには、10人以上という別の基準があります。",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037"
+    }
+  ]
+}

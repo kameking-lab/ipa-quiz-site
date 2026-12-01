@@ -1,0 +1,121 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q94",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=7",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "グラス類の破損品の点検は、「洗浄前」又は「洗浄後」のいずれかに行えばよ\n\n   い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問94。グラスの破損点検。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "グラス類の破損品の点検は、洗浄前、又は、洗浄後、のいずれかに行えばよい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、ばつ。記述は誤っています。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[誤]",
+      "say": "破損の点検を洗浄前・洗浄後のどちらか一方だけで済ませるのは不適切です。洗浄中に傷むことも考え、使用するお客へ欠けや割れのあるグラスを出さないよう確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "洗浄前から片付けまで、欠けや割れが生じうる段階を考えて点検します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "グラス類の破損品の点検は、「洗浄前」又は「洗浄後」のいずれかに行えばよ\n\n   い。",
+      "error_span": "グラス類の破損品の点検は、「洗浄前」又は「洗浄後」のいずれかに行えばよ\n\n   い。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "グラス類の破損品の点検は、「洗浄前」又は「洗浄後」のいずれかに行えばよ\n\n   い。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "サービス中にテーブルクロスが汚れた場合、小さいものであれば、ナプキン\n\n   をその上に広げ応急処置をするが、大きなシミなどの場合は他のテーブルに\n\n   移動してもらうようにする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。テーブルクロスの汚れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス中にテーブルクロスが汚れた場合、小さいものであれば、ナプキンをその上に広げ応急処置をするが、大きなシミなどの場合は他のテーブルに移動してもらうようにする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "小さな汚れを覆う応急対応と、席を移してもらう対応を汚れの程度で使い分ける。大きなシミまでナプキンだけで済ませず、食事を続けるお客の快適さを優先します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "応急処置か席の移動かは、汚れの程度とお客が食事を続けられるかで判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "サービス中にテーブルクロスが汚れた場合、小さいものであれば、ナプキン\n\n   をその上に広げ応急処置をするが、大きなシミなどの場合は他のテーブルに\n\n   移動してもらうようにする。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "サービス中にテーブルクロスが汚れた場合、小さいものであれば、ナプキン\n\n   をその上に広げ応急処置をするが、大きなシミなどの場合は他のテーブルに\n\n   移動してもらうようにする。",
+      "error_span": "サービス中にテーブルクロスが汚れた場合、小さいものであれば、ナプキン\n\n   をその上に広げ応急処置をするが、大きなシミなどの場合は他のテーブルに\n\n   移動してもらうようにする。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ]
+}
