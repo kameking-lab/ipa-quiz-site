@@ -1,0 +1,293 @@
+{
+  "question_id": "chori-shizuoka-2022-annual-gakka-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r4tyourisikenmondai.pdf#page=13",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r4tyouriseitou.pdf#page=1",
+    "law_reference_date": "2022-10-02"
+  },
+  "original": {
+    "prompt": "次の食品成分表に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食品成分表では、食品の可食部1ｇ中に含まれる各成分を、キロカロリー（ｋｃａｌ）、キロジュール（ｋＪ）などで表している。"
+      },
+      {
+        "label_official": "2",
+        "text": "無機質（ミネラル）は、13種類が記載され、単位は種類によってミリグラム（ｍｇ）またはマイクログラム（μｇ）で表される。"
+      },
+      {
+        "label_official": "3",
+        "text": "厚生労働省は、令和2年に「日本食品標準成分表2020年版（八訂）」を公表し、15年ぶりの大幅な改訂を行った。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンは、ビタミンA、D、Ｅ、Ｋ、B1、B2、ナイアシン、葉酸、パントテン酸、Cの10種類が記載されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品成分表に関する記述のうち、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。食品成分表。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品成分表に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、食品成分表では、食品の可食部1グラム中に含まれる各成分を、キロカロリー、kcal、キロジュール、kJ、などで表している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、無機質、ミネラル、は、13種類が記載され、単位は種類によってミリグラム、mg、またはマイクログラム、マイクロg、で表される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、厚生労働省は、令和2年に、日本食品標準成分表2020年版、八訂、を公表し、15年ぶりの大幅な改訂を行った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ビタミンは、ビタミンA、D、E、K、ビー1、ビー2、ナイアシン、葉酸、パントテン酸、Cの10種類が記載されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品成分表に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。無機質、ミネラル、は、13種類が記載され、単位は種類によってミリグラム、mg、またはマイクログラム、マイクロg、で表される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、無機質、ミネラル、は、13種類が記載され、単位は種類によってミリグラム、mg、またはマイクログラム、マイクロg、で表されるという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "八訂では13種類の無機質を、成分によってmgまたはマイクロgで表示する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食品成分表では、食品の可食部1グラム中に含まれる各成分を、キロカロリー、kcal、キロジュール、kJ、などで表しているという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "成分表は可食部100グラム当たりで示し、エネルギー以外の成分にはgやmgなども用いる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、厚生労働省は、令和2年に、日本食品標準成分表2020年版、八訂、を公表し、15年ぶりの大幅な改訂を行ったという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "八訂の公表元は文部科学省です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンは、ビタミンA、D、E、K、ビー1、ビー2、ナイアシン、葉酸、パントテン酸、Cの10種類が記載されているという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "八訂にはビタミンビー6、B12、ビオチンなども記載されている。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "八訂では13種類の無機質を、成分によってmgまたはマイクロgで表示する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食品成分表では、食品の可食部1ｇ中に含まれる各成分を、キロカロリー（ｋｃａｌ）、キロジュール（ｋＪ）などで表している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "無機質（ミネラル）は、13種類が記載され、単位は種類によってミリグラム（ｍｇ）またはマイクログラム（μｇ）で表される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "厚生労働省は、令和2年に「日本食品標準成分表2020年版（八訂）」を公表し、15年ぶりの大幅な改訂を行った",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンは、ビタミンA、D、Ｅ、Ｋ、B1、B2、ナイアシン、葉酸、パントテン酸、Cの10種類が記載されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μ",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "マイクロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "食品成分表",
+      "rows": [
+        [
+          "2番",
+          "八訂では13種類の無機質を、成分によってmgまたはμgで表示する"
+        ],
+        [
+          "1番",
+          "成分表は可食部100 g当たりで示し"
+        ],
+        [
+          "3番",
+          "八訂の公表元は文部科学省である"
+        ],
+        [
+          "4番",
+          "八訂にはビタミンB6、B12、ビオチンなども記載されている"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "question_id": "chori-shizuoka-2022-annual-gakka-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r4tyourisikenmondai.pdf#page=20",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r4tyouriseitou.pdf#page=1",
+    "law_reference_date": "2022-10-02"
+  },
+  "original": {
+    "prompt": "次の大量調理施設衛生管理マニュアルに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ノロウイルス汚染のおそれのある食品は、85～90℃で90秒間以上又はこれと同等以上まで加熱されていることを確認する。"
+      },
+      {
+        "label_official": "2",
+        "text": "食品を食缶等で取り扱う場合には、床面から30ｃｍ以上の台に乗せて床面からの跳ね水等による汚染を防止する。"
+      },
+      {
+        "label_official": "3",
+        "text": "調理従事者は、毎日作業開始前に自らの健康状態を衛生管理者に報告する。"
+      },
+      {
+        "label_official": "4",
+        "text": "加熱調理後、食品を冷却する場合は、3時間以内に中心温度を20℃付近まで下げるよう工夫する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "大量調理施設衛生管理マニュアルに関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。大量調理施設衛生管理マニュアル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の大量調理施設衛生管理マニュアルに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ノロウイルス汚染のおそれのある食品は、85から90度で90秒間以上又はこれと同等以上まで加熱されていることを確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、食品を食缶等で取り扱う場合には、床面から30センチメートル以上の台に乗せて床面からの跳ね水等による汚染を防止する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、調理従事者は、毎日作業開始前に自らの健康状態を衛生管理者に報告する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、加熱調理後、食品を冷却する場合は、3時間以内に中心温度を20度付近まで下げるよう工夫する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大量調理施設衛生管理マニュアルに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。加熱調理後、食品を冷却する場合は、3時間以内に中心温度を20度付近まで下げるよう工夫する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "加熱調理は、食品に熱を加える調理です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、加熱調理後、食品を冷却する場合は、3時間以内に中心温度を20度付近まで下げるよう工夫するという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "加熱後の冷却は、30分以内に中心温度を20度付近、または60分以内に10度付近に下げるよう工夫する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ノロウイルス汚染のおそれのある食品は、85から90度で90秒間以上又はこれと同等以上まで加熱されていることを確認するという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ノロウイルス汚染のおそれがある場合は、中心温度85から90度で90秒間以上または同等以上が目安です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、食品を食缶等で取り扱う場合には、床面から30センチメートル以上の台に乗せて床面からの跳ね水等による汚染を防止するという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "食缶などへのはね水を防ぐため、マニュアルは床面から30センチメートル以上の台を用いる方法を示します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、調理従事者は、毎日作業開始前に自らの健康状態を衛生管理者に報告するという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "作業開始前に、従事者は自らの健康状態を衛生管理者に知らせる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "加熱後の冷却は、30分以内に中心温度を20度付近、または60分以内に10度付近に下げるよう工夫する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ノロウイルス汚染のおそれのある食品は、85～90℃で90秒間以上又はこれと同等以上まで加熱されていることを確認する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "食品を食缶等で取り扱う場合には、床面から30ｃｍ以上の台に乗せて床面からの跳ね水等による汚染を防止する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "調理従事者は、毎日作業開始前に自らの健康状態を衛生管理者に報告する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "加熱調理後、食品を冷却する場合は、3時間以内に中心温度を20℃付近まで下げるよう工夫する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10",
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "大量調理施設衛生管理マニュアル",
+      "rows": [
+        [
+          "加熱調理",
+          "食品に熱を加える調理"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}
