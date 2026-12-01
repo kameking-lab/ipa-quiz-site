@@ -1,0 +1,284 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "A～Eの5人は、Xの誕生日を祝うため、それぞれ買い出しをしてからXの家に集合することにした。次のことが分かっているとき、確実にいえるのはどれか。\n○ 5人は、ケーキ、ピザ、ジュース、花束、ぬいぐるみのうち、それぞれ異なるいずれか一つを購入した。なお、複数人が同時にXの家に到着することはなかった。\n○ AがXの家に到着したとき、ジュースを購入した者、花束を購入した者、ぬいぐるみを購入した者の3人が既に到着していた。\n○ Bは5番目にXの家に到着した。\n○ CがXの家に到着したとき、ぬいぐるみを購入した者だけが既に到着していた。\n○ ジュースを購入した者はDの次にXの家に到着した。\n○ EはCの次にXの家に到着し、ピザを購入した者はEの次に到着した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aが購入したのはケーキである。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bが購入したのはピザである。"
+      },
+      {
+        "label_official": "3",
+        "text": "Cが購入したのはジュースである。"
+      },
+      {
+        "label_official": "4",
+        "text": "Dは3番目にXの家に到着した。"
+      },
+      {
+        "label_official": "5",
+        "text": "Eは2番目にXの家に到着した。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次のことが分かっているとき、確実にいえるのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。買い出しと到着順。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからイーの5人は、エックスの誕生日を祝うため、それぞれ買い出しをしてからエックスの家に集合することにした。次のことが分かっているとき、確実にいえるのはどれか。白丸5人は、ケーキ、ピザ、ジュース、花束、ぬいぐるみのうち、それぞれ異なるいずれか一つを購入した。なお、複数人が同時にエックスの家に到着することはなかった。白丸エーがエックスの家に到着したとき、ジュースを購入した者、花束を購入した者、ぬいぐるみを購入した者の3人が既に到着していた。白丸ビーは5番目にエックスの家に到着した。白丸シーがエックスの家に到着したとき、ぬいぐるみを購入した者だけが既に到着していた。白丸ジュースを購入した者はディーの次にエックスの家に到着した。白丸イーはシーの次にエックスの家に到着し、ピザを購入した者はイーの次に到着した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーが購入したのはケーキである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーが購入したのはピザである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーが購入したのはジュースである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーは3番目にエックスの家に到着した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イーは2番目にエックスの家に到着した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のことが分かっているとき、確実にいえるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。シーが購入したのはジュースであるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "シーの到着時にいたのはぬいぐるみを買った1人だけで、シーは2番目、イーは3番目に着いた。エーとビーは4番目と5番目なので、1番目のディーの直後に着いたシーがジュースを買った。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーはイーの直後に到着したのでピザを購入した。ケーキを購入したのは5番目のビーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ピザを買った人は3番目のイーの直後に着いた4番目のエーであり、5番目のビーではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "シーは2番目でイーは3番目、エーとビーは4番目と5番目であり、ディーは残る1番目です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ぬいぐるみを購入した人だけが到着済みだった時に着いたシーが2番目です。その直後のイーは3番目です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "到着順位と買った品物を分けて、確定するところから結び付けます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aが購入したのはケーキである。",
+      "error_span": "Aが購入したのはケーキである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bが購入したのはピザである。",
+      "error_span": "Bが購入したのはピザである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Cが購入したのはジュースである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Dは3番目にXの家に到着した。",
+      "error_span": "Dは3番目にXの家に到着した。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Eは2番目にXの家に到着した。",
+      "error_span": "Eは2番目にXの家に到着した。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "E",
+      "reading": "イー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "X",
+      "reading": "エックス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "D",
+      "reading": "ディー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "○",
+      "reading": "白丸",
+      "meaning": "記号の読み"
+    }
+  ]
+}

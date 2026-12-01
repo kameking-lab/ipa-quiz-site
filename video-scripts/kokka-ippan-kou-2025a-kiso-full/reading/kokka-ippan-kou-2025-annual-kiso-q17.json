@@ -1,0 +1,304 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=17",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "一周1,500mの池の周りを、AとBが同じ位置から同時にスタートし、Aは歩いて、Bは走って、それぞれ時計回りに進むことにした。Aの速さが時速3kmで、BがAを最初に追い越すまでに20分かかったとき、Bの速さはAの速さの何倍か。\nただし、AとBはそれぞれ一定の速さで進むものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.5倍"
+      },
+      {
+        "label_official": "2",
+        "text": "2倍"
+      },
+      {
+        "label_official": "3",
+        "text": "2.5倍"
+      },
+      {
+        "label_official": "4",
+        "text": "3倍"
+      },
+      {
+        "label_official": "5",
+        "text": "3.5倍"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "池の周りの追い越しについて、条件に合うものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。池の周りの追い越し。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一周1500メートルの池の周りを、エーとビーが同じ位置から同時にスタートし、エーは歩いて、ビーは走って、それぞれ時計回りに進むことにした。エーの速さが時速3キロメートルで、ビーがエーを最初に追い越すまでに20分かかったとき、ビーの速さはエーの速さの何倍か。ただし、エーとビーはそれぞれ一定の速さで進むものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.5倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2.5倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.5倍。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "池の周りの追い越しについて、条件に合うものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2.5倍です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "20分間にエーは1000メートル進み、ビーは一周分を余分に進んで2500メートルになります。同じ時間の道のりの比は2.5です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ビーの時速が4.5キロメートルなら、エーとの差は時速1.5キロメートルです。20分間の差は500メートルなので一周分に足りない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ビーの時速が6キロメートルなら20分間の距離差は1000メートルであり、1500メートルに届かない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ビーの時速が9キロメートルなら20分間の距離差は2000メートルです。1500メートルの差は20分より前に生じる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ビーの時速が10.5キロメートルなら20分間の距離差は2500メートルとなり、すでに一度追い越している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "同じ地点から同じ向きに進んだとき、最初の追い越しまでの道のりの差は一周分です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.5倍",
+      "error_span": "1.5倍",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2倍",
+      "error_span": "2倍",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2.5倍",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3倍",
+      "error_span": "3倍",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.5倍",
+      "error_span": "3.5倍",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1,500",
+      "reading": "1500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "0m",
+      "reading": "0メートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "3km",
+      "reading": "3キロメートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "1,000",
+      "reading": "1000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "2,500",
+      "reading": "2500",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "5km",
+      "reading": "5キロメートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "6km",
+      "reading": "6キロメートル",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "2,000",
+      "reading": "2000",
+      "meaning": "数字の桁区切り"
+    },
+    {
+      "literal": "9km",
+      "reading": "9キロメートル",
+      "meaning": "数値の単位"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "大、中、小3種類の豆のさやがあり、大には4粒、中には3粒、小には2粒の豆が入っている。ある日の朝食と夕食に、A、B、Cの3人に、それぞれ毎食の豆の粒の合計が各人の年齢と同じ数になるように豆の入ったさやを配った。次のことが分かっているとき、A、B、Cの年齢の合計はいくらか。\n○ 朝食では、3人にそれぞれ7個のさやを配り、配ったさやの種類の内訳は、3人とも3種類であった。\n○ 夕食では、3人にそれぞれ8個のさやを配り、配ったさやの種類の内訳は、Aは大と中、Bは大と小、Cは中と小であった。\n○ Bに配った大のさやの数は、朝食、夕食とも、3個であった。\n○ 3人に夕食で配ったさやの数の合計は、3種類とも、それぞれ10個以下であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50歳"
+      },
+      {
+        "label_official": "2",
+        "text": "54歳"
+      },
+      {
+        "label_official": "3",
+        "text": "58歳"
+      },
+      {
+        "label_official": "4",
+        "text": "62歳"
+      },
+      {
+        "label_official": "5",
+        "text": "66歳"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "次のことが分かっているとき、エー、ビー、シーの年齢の合計はいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。豆の数と年齢。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大、中、小3種類の豆のさやがあり、大には4粒、中には3粒、小には2粒の豆が入っている。ある日の朝食と夕食に、エー、ビー、シーの3人に、それぞれ毎食の豆の粒の合計が各人の年齢と同じ数になるように豆の入ったさやを配った。次のことが分かっているとき、エー、ビー、シーの年齢の合計はいくらか。白丸朝食では、3人にそれぞれ7個のさやを配り、配ったさやの種類の内訳は、3人とも3種類であった。白丸夕食では、3人にそれぞれ8個のさやを配り、配ったさやの種類の内訳は、エーは大と中、ビーは大と小、シーは中と小であった。白丸ビーに配った大のさやの数は、朝食、夕食とも、3個であった。白丸3人に夕食で配ったさやの数の合計は、3種類とも、それぞれ10個以下であった。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。50歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。54歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。58歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。62歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。66歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のことが分かっているとき、エー、ビー、シーの年齢の合計はいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。66歳です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "朝食のエーは大5・中1・小1で上限25歳、夕食は大1個以上で下限25歳なのでエーは25歳です。夕食の中はエーの7個と合わせて10個以下、小はビーの5個と合わせて10個以下なので、シーは中3・小5で19歳となり、ビーの22歳を加えて66歳です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "夕食のエーは大が少なくとも1個なので25歳以上、ビーは22歳、シーは中が少なくとも1個なので17歳以上です。50歳ではこの下限を下回ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "夕食のさやだけからもエーは25歳以上、ビーは22歳、シーは17歳以上なので、合計54歳にはなりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エーとビーだけで少なくとも47歳となり、合計58歳ならシーが11歳以下になります。シーは夕食に8個のさやを受け取るのであり得ない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "シーの夕食の小は、ビーの小5個と合わせて10個以下なので、シーの小は5個以下、中は3個以上です。したがってシーは19歳以上で、合計は少なくとも66歳となります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "同じ年齢を朝食と夕食の両方の配り方で表せることが条件です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50歳",
+      "error_span": "50歳",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "54歳",
+      "error_span": "54歳",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "58歳",
+      "error_span": "58歳",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "62歳",
+      "error_span": "62歳",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "66歳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "○",
+      "reading": "白丸",
+      "meaning": "記号の読み"
+    }
+  ]
+}

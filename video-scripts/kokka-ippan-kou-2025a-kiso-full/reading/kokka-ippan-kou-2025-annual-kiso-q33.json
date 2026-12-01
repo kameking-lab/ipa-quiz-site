@@ -1,0 +1,288 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=27",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "和文に対する英訳が最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "彼女は大学で法律を勉強すべきだった。／She must have studied law at university."
+      },
+      {
+        "label_official": "2",
+        "text": "運動は勉強と同じくらい大切である。／Exercising is no less important than studying."
+      },
+      {
+        "label_official": "3",
+        "text": "彼らは会っても握手をすることはない。／They never meet without shaking hands."
+      },
+      {
+        "label_official": "4",
+        "text": "あなたは手紙を書いたことがありますか。／Would you mind writing a letter?"
+      },
+      {
+        "label_official": "5",
+        "text": "彼は知らない人に話しかけられることが好きではない。／He doesn't like speaking to a stranger."
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "和文に対する英訳が最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。和文と対応する英訳。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "和文に対する英訳が最も妥当なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。彼女は大学で法律を勉強すべきだった。。英訳。She must have studied law at university.。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。運動は勉強と同じくらい大切である。。英訳。Exercising is no less important than studying.。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。彼らは会っても握手をすることはない。。英訳。They never meet without shaking hands.。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。あなたは手紙を書いたことがありますか。。英訳。Would you mind writing a letter?。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。彼は知らない人に話しかけられることが好きではない。。英訳。He doesn't like speaking to a stranger.。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "和文に対する英訳が最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。運動は勉強と同じくらい大切である、に対応する Exercising is no less important than studyingです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "no less important than は、あるものに劣らず重要だという表現です。運動が勉強と同じくらい大切だという日本語に対応します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "musthavestudiedは過去の事実について、勉強したに違いない、と推量する表現です。勉強すべきだった、はshouldhavestudiedで表せる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "never、以下同じ、withoutからは、以下同じ、するときは必ずからする、を意味する。英文では会うと必ず握手をする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "英文は、手紙を書いていただけますか、と依頼している。経験を尋ねるならHaveyoueverwrittenエーletter疑問符となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "speakingtoは自分から話しかけることです。受け身の、話しかけられる、はbeingspokentoで表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ノーレスは、前者が後者に劣らず同じくらい大切だと伝える表現です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "彼女は大学で法律を勉強すべきだった。／She must have studied law at university.",
+      "error_span": "彼女は大学で法律を勉強すべきだった。／She must have studied law at university.",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "運動は勉強と同じくらい大切である。／Exercising is no less important than studying.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "彼らは会っても握手をすることはない。／They never meet without shaking hands.",
+      "error_span": "彼らは会っても握手をすることはない。／They never meet without shaking hands.",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "あなたは手紙を書いたことがありますか。／Would you mind writing a letter?",
+      "error_span": "あなたは手紙を書いたことがありますか。／Would you mind writing a letter?",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "彼は知らない人に話しかけられることが好きではない。／He doesn't like speaking to a stranger.",
+      "error_span": "彼は知らない人に話しかけられることが好きではない。／He doesn't like speaking to a stranger.",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "a",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "?",
+      "reading": "疑問符",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "t",
+      "reading": "ティー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "「",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "」",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "…",
+      "reading": "、以下同じ、",
+      "meaning": "省略記号"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "1～6の目を持つサイコロを一つ投げて、2回連続して偶数の目が出た場合、あるいは2回連続して奇数の目が出た場合のいずれかの場合にサイコロ投げを終了し、それ以外の場合には、このサイコロ投げの終了の条件を満たすまで、サイコロを投げ続けることにした。このサイコロ投げがちょうど3回で終了する確率はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/8"
+      },
+      {
+        "label_official": "2",
+        "text": "1/4"
+      },
+      {
+        "label_official": "3",
+        "text": "3/8"
+      },
+      {
+        "label_official": "4",
+        "text": "1/2"
+      },
+      {
+        "label_official": "5",
+        "text": "3/4"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "このサイコロ投げがちょうど3回で終了する確率はいくらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。サイコロの偶奇。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1から6の目を持つサイコロを一つ投げて、2回連続して偶数の目が出た場合、あるいは2回連続して奇数の目が出た場合のいずれかの場合にサイコロ投げを終了し、それ以外の場合には、このサイコロ投げの終了の条件を満たすまで、サイコロを投げ続けることにした。このサイコロ投げがちょうど3回で終了する確率はいくらか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8分の1。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4分の1。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8分の3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2分の1。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4分の3。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このサイコロ投げがちょうど3回で終了する確率はいくらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4分の1です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "最初の2回の偶奇が異なり、3回目が2回目と同じ偶奇なら終了する。それぞれ確率2分の1なので、積は4分の1です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "奇・偶・偶のような出方1通りの確率です。偶・奇・奇も同じ確率で起こる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "偶奇の並び8通りのうち対象は2通りであり、3通りにはなりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "2分の1は最初の2回で終了する確率です。3回ちょうどで終わるには、最初の2回が異なることも必要です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "3回以内で終わる確率であり、2回で終わる場合の2分の1も含んでいる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ちょうど3回で終わるには、初めの2回では終了条件を満たしません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/8",
+      "error_span": "1/8",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3/8",
+      "error_span": "3/8",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": "1/2",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3/4",
+      "error_span": "3/4",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "1/8",
+      "reading": "8分の1",
+      "meaning": "分数"
+    },
+    {
+      "literal": "1/4",
+      "reading": "4分の1",
+      "meaning": "分数"
+    },
+    {
+      "literal": "3/8",
+      "reading": "8分の3",
+      "meaning": "分数"
+    },
+    {
+      "literal": "1/2",
+      "reading": "2分の1",
+      "meaning": "分数"
+    },
+    {
+      "literal": "3/4",
+      "reading": "4分の3",
+      "meaning": "分数"
+    }
+  ]
+}

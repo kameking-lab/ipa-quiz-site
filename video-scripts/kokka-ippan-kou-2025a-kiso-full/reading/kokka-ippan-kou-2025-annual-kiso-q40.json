@@ -1,0 +1,432 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=31",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "次は、情報通信ネットワークに関する記述であるが、A、B、Cに当てはまるものの組合せとして最も妥当なのはどれか。",
+    "conditions": [
+      "IPアドレスとは、インターネット上で通信先のコンピュータなどの機器を特定するために用いられる識別番号である。次は、IPv4によるIPアドレスの例である。",
+      "1100 0000 1010 1000 0000 0001 0000 0001",
+      "このようにIPv4の場合、32ビットのアドレスを8ビットずつに区切り、それを10進数で表した［A］の数字を四つ並べて表記しており、最大で2³²（約40億）個のアドレスが利用できる。しかし、IPv4ではアドレスの枯渇が懸念され、現在、128ビットで構成されるIPv6に移行中であり、この場合、IPv4と比べて、最大で［B］倍のアドレスが利用できる。",
+      "DNSとは、［C］とIPアドレス相互の検索を行うシステムであり、これにより、ユーザはURLや電子メールアドレスを入力するだけでインターネット上のコンピュータにアクセスできる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0～127／2⁶⁴／ドメイン名"
+      },
+      {
+        "label_official": "2",
+        "text": "0～127／2⁹⁶／プロバイダ名"
+      },
+      {
+        "label_official": "3",
+        "text": "0～255／2⁶⁴／プロバイダ名"
+      },
+      {
+        "label_official": "4",
+        "text": "0～255／2⁹⁶／ドメイン名"
+      },
+      {
+        "label_official": "5",
+        "text": "0～255／2⁹⁶／プロバイダ名"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次は、情報通信ネットワークに関する記述であるが、エー、ビー、シーに当てはまるものの組合せとして最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。インターネットの識別番号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次は、情報通信ネットワークに関する記述であるが、エー、ビー、シーに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "アイ・ピーアドレスとは、インターネット上で通信先のコンピュータなどの機器を特定するために用いられる識別番号である。次は、IPv4によるアイ・ピーアドレスの例である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、1、0、0。0、0、0、0。1、0、1、0。1、0、0、0。0、0、0、0。0、0、0、1。0、0、0、0。0、0、0、1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "このようにIPv4の場合、32ビットのアドレスを8ビットずつに区切り、それを10進数で表した空欄エーの数字を四つ並べて表記しており、最大で2の32乗、約40億、個のアドレスが利用できる。しかし、IPv4ではアドレスの枯渇が懸念され、現在、128ビットで構成されるIPv6に移行中であり、この場合、IPv4と比べて、最大で空欄ビー倍のアドレスが利用できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー・エヌ・エスとは、空欄シーとアイ・ピーアドレス相互の検索を行うシステムであり、これにより、ユーザはユー・アール・エルや電子メールアドレスを入力するだけでインターネット上のコンピュータにアクセスできる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは、0から127。空欄ビーは、2の64乗。空欄シーは、ドメイン名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは、0から127。空欄ビーは、2の96乗。空欄シーは、プロバイダ名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは、0から255。空欄ビーは、2の64乗。空欄シーは、プロバイダ名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは、0から255。空欄ビーは、2の96乗。空欄シーは、ドメイン名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エーは、0から255。空欄ビーは、2の96乗。空欄シーは、プロバイダ名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次は、情報通信ネットワークに関する記述であるが、エー、ビー、シーに当てはまるものの組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄エーは、0から255。空欄ビーは、2の96乗。空欄シーは、ドメイン名です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "8ビットの最小値は0、最大値は2の8乗から1を引いた255です。128ビットと32ビットのアドレス数の比は、2の128乗を2の32乗で割った2の96乗です。ディーエヌエスはドメイン名とアイピーアドレスの対応を検索します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "8ビットで表せる最大値は255であり、IPv6とIPv4のアドレス空間の比は2の128乗割る2の32乗イコール2の96乗です。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "倍率は正しいが、127は7ビットで表せる最大値です。ディー・エヌ・エスが扱う名前はドメイン名です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "8ビットの範囲は正しいが、ビット数の差は96であり、ディー・エヌ・エスの検索対象はドメイン名です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "数値の組合せは正しい。ディー・エヌ・エスがアイ・ピーアドレスに対応づけるのはプロバイダの名称ではなくドメイン名です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-19",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "アイピーアドレスの通り数はビット数で決まり、ディーエヌエスが名前との対応を扱います。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0～127／2⁶⁴／ドメイン名",
+      "error_span": "0～127／2⁶⁴／ドメイン名",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0～127／2⁹⁶／プロバイダ名",
+      "error_span": "0～127／2⁹⁶／プロバイダ名",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0～255／2⁶⁴／プロバイダ名",
+      "error_span": "0～255／2⁶⁴／プロバイダ名",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "0～255／2⁹⁶／ドメイン名",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0～255／2⁹⁶／プロバイダ名",
+      "error_span": "0～255／2⁹⁶／プロバイダ名",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "IP",
+      "reading": "アイ・ピー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "1100 ",
+      "reading": "1100、",
+      "meaning": "表の項目区切り"
+    },
+    {
+      "literal": "0000 ",
+      "reading": "0000、",
+      "meaning": "表の項目区切り"
+    },
+    {
+      "literal": "1010 ",
+      "reading": "1010、",
+      "meaning": "表の項目区切り"
+    },
+    {
+      "literal": "1000 ",
+      "reading": "1000、",
+      "meaning": "表の項目区切り"
+    },
+    {
+      "literal": "0001 ",
+      "reading": "0001、",
+      "meaning": "表の項目区切り"
+    },
+    {
+      "literal": "³²",
+      "reading": "の32乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "[",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "]",
+      "reading": "、",
+      "meaning": "引用・括弧の区切り"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": "DNS",
+      "reading": "ディー・エヌ・エス",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "URL",
+      "reading": "ユー・アール・エル",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "⁶⁴",
+      "reading": "の64乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "127/2",
+      "reading": "2分の127",
+      "meaning": "分数"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "⁹⁶",
+      "reading": "の96乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "255/2",
+      "reading": "2分の255",
+      "meaning": "分数"
+    },
+    {
+      "literal": "¹²⁸",
+      "reading": "の128乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "÷",
+      "reading": "割る",
+      "meaning": "演算子または関係記号"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "図Ⅰは、立方体の8個のかどを切り口が全て合同な正三角形になるように切り取った立体を示している。この状態から、図Ⅱ－1、2、3のように、図Ⅰの切り口の正三角形と平行に、同じ厚さで少しずつ切り取っていく。この作業を繰り返したとき、途中で現れる立体として最も妥当なのは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "四つの三角形を面に持つ四面体。"
+      },
+      {
+        "label_official": "2",
+        "text": "ひし形の面が並ぶ多面体。"
+      },
+      {
+        "label_official": "3",
+        "text": "六つの平行四辺形を面に持つ箱形の立体。"
+      },
+      {
+        "label_official": "4",
+        "text": "二つの四角錐が頂点だけで接する立体。"
+      },
+      {
+        "label_official": "5",
+        "text": "二つの四角錐が底面を共有する立体。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "立方体を切り進める途中で現れる立体として最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。立方体の切断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1は、立方体の8個のかどを切り口が全て合同な正三角形になるように切り取った立体を示している。この状態から、図2引く1、2、3のように、図1の切り口の正三角形と平行に、同じ厚さで少しずつ切り取っていく。この作業を繰り返したとき、途中で現れる立体として最も妥当なのは、次のうちどれか。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "立方体の八つの頂点から、外側を少しずつ切る図です。切断が進むと頂点にできた三角形の面が広がり、元の立方体の面は縮みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。四つの三角形を面に持つ四面体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ひし形の面が並ぶ多面体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。六つの平行四辺形を面に持つ箱形の立体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二つの四角錐が頂点だけで接する立体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。二つの四角錐が底面を共有する立体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "立方体を切り進める途中で現れる立体として最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。二つの四角錐が底面を共有する立体です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "各切断面が元の6面の中心に届くと、立方体の元の面はその中心の点だけになります。その6点を頂点とし、切断面の三角形8枚から成る正八面体が残る。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "8か所を同じ深さで切るので中心に関する対称性が保たれる。四面体の頂点は中心に関して対になりません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "四角形の面が12枚ある立体です。四角形になり得るのは立方体の元の6面であり、8か所の切断面にはこの形の四角形が現れない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "角を切った8枚の面が残るので、四角形6面だけの箱形にはなりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "平面で外側を切り落として残る部分は凸です。この形では二つの四角錐内の点を結んだ線分が立体の外を通り得る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "切断面の三角形が広がり、元の立方体の面の中心が頂点になる段階があります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "四つの三角形を面に持つ四面体。",
+      "error_span": "四つの三角形を面に持つ四面体。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ひし形の面が並ぶ多面体。",
+      "error_span": "ひし形の面が並ぶ多面体。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "六つの平行四辺形を面に持つ箱形の立体。",
+      "error_span": "六つの平行四辺形を面に持つ箱形の立体。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "二つの四角錐が頂点だけで接する立体。",
+      "error_span": "二つの四角錐が頂点だけで接する立体。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "二つの四角錐が底面を共有する立体。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "reading": "1",
+      "meaning": "ローマ数字の番号"
+    },
+    {
+      "literal": "Ⅱ",
+      "reading": "2",
+      "meaning": "ローマ数字の番号"
+    },
+    {
+      "literal": "-",
+      "reading": "引く",
+      "meaning": "演算子または関係記号"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

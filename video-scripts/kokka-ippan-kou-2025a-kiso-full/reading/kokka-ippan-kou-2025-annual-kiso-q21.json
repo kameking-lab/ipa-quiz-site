@@ -1,0 +1,300 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "2次関数 y＝|x²－3x| のグラフとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "原点と正のx軸上の点を通り、その間でx軸より下にある上に開く放物線。"
+      },
+      {
+        "label_official": "2",
+        "text": "負のx軸上の点と原点でx軸に接し、その間が山形になっているグラフ。"
+      },
+      {
+        "label_official": "3",
+        "text": "原点と正のx軸上の点を通り、その間でx軸より上にある下に開く放物線。"
+      },
+      {
+        "label_official": "4",
+        "text": "原点と正のx軸上の点でx軸に接し、全体がx軸以下のグラフ。"
+      },
+      {
+        "label_official": "5",
+        "text": "原点と正のx軸上の点でx軸に接し、その間が山形になっているグラフ。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ワイが、エックスの二乗から3エックスを引いた値の絶対値となるグラフとして最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。絶対値を含む二次関数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二次関数。ワイは、エックスの二乗から3掛けるエックスを引いた値の絶対値です。このグラフとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "選択肢は、横がエックス軸、縦がワイ軸の五つのグラフです。横軸と交わる位置、軸の上下、曲がる向きが異なります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原点と横軸の正の位置を通ります。その間は横軸の下、外側は上にある放物線です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。横軸の負の位置と原点に達します。その間は横軸の上で山の形、外側も横軸の上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。原点と横軸の正の位置を通ります。その間は横軸の上で山の形、外側は横軸の下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原点と横軸の正の位置に達します。その間は横軸の下で谷の形、外側も横軸の下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。原点と横軸の正の位置に達します。その間は横軸の上で山の形、外側も横軸の上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ワイが、エックスの二乗から3エックスを引いた値の絶対値となるグラフとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。原点と横軸の正の位置の間に山があり、その外側でも横軸より上にあるグラフです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "エックスの二乗から3エックスを引くと、エックスと、エックスから3を引いた値との積です。エックスが0より大きく、3未満の範囲だけこの積が負です。その区間を横軸について上に折り返すと、0と3の間が山形になり、外側は元の放物線のままです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "これは絶対値を付ける前のワイイコールエックスの2乗マイナス3エックスの形です。絶対値を取った後は負の部分がエックス軸より上に移る。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "絶対値によって全体が非負になる点は合っているが、零点は負の側ではなくエックスイコール0とエックスイコール3です。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "この放物線は零点の外で負になります。絶対値を取った関数はその区間でも負になりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "この図の値は全体に0以下で、絶対値の値域と反対です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "絶対値は負の部分だけを横軸について折り返し、零点はそのままです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "原点と正のx軸上の点を通り、その間でx軸より下にある上に開く放物線。",
+      "error_span": "原点と正のx軸上の点を通り、その間でx軸より下にある上に開く放物線。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "負のx軸上の点と原点でx軸に接し、その間が山形になっているグラフ。",
+      "error_span": "負のx軸上の点と原点でx軸に接し、その間が山形になっているグラフ。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "原点と正のx軸上の点を通り、その間でx軸より上にある下に開く放物線。",
+      "error_span": "原点と正のx軸上の点を通り、その間でx軸より上にある下に開く放物線。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "原点と正のx軸上の点でx軸に接し、全体がx軸以下のグラフ。",
+      "error_span": "原点と正のx軸上の点でx軸に接し、全体がx軸以下のグラフ。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "原点と正のx軸上の点でx軸に接し、その間が山形になっているグラフ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "y",
+      "reading": "ワイ",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "x",
+      "reading": "エックス",
+      "meaning": "アルファベットのラベルまたは変数"
+    },
+    {
+      "literal": "²",
+      "reading": "の2乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "-",
+      "reading": "マイナス",
+      "meaning": "負の符号"
+    },
+    {
+      "literal": "=",
+      "reading": "イコール",
+      "meaning": "演算子または関係記号"
+    },
+    {
+      "literal": "|",
+      "reading": "、",
+      "meaning": "記号の読み"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

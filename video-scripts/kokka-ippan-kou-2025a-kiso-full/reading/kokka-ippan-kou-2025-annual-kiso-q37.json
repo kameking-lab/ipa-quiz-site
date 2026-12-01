@@ -1,0 +1,248 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-kiso-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016205.pdf#page=29",
+    "answer_url": "https://www.jinji.go.jp/content/000016205.pdf#page=33"
+  },
+  "original": {
+    "prompt": "物価に関する記述として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "消費者物価は、消費者が小売段階で購入する財・サービスの価格や、企業間で売買される商品の価格など、一国の経済全体の物価動向を反映したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "物価が持続的に上昇する現象はインフレーションであり、物価が持続的に下落する現象はデフレーションである。また、不況下で物価上昇が続く現象はスタグフレーションと呼ばれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "インフレーションのうち、賃金や原材料価格の上昇、消費や投資の増大など、主に需要面に起因するものはコスト・プッシュ・インフレーションと呼ばれる。"
+      },
+      {
+        "label_official": "4",
+        "text": "住宅ローンなどの負債を抱えている者についてみると、インフレーションのときには実質的な返済負担が重くなる一方、デフレーションのときには逆に軽くなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "GDP（国内総生産）について、取引された時点の価格を用いたものが実質GDPであり、物価変動の影響を除いたものが名目GDPである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "物価に関する記述として最も妥当なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。物価の変動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "物価に関する記述として最も妥当なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。消費者物価は、消費者が小売段階で購入する財・サービスの価格や、企業間で売買される商品の価格など、一国の経済全体の物価動向を反映したものである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。物価が持続的に上昇する現象はインフレーションであり、物価が持続的に下落する現象はデフレーションである。また、不況下で物価上昇が続く現象はスタグフレーションと呼ばれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。インフレーションのうち、賃金や原材料価格の上昇、消費や投資の増大など、主に需要面に起因するものはコスト・プッシュ・インフレーションと呼ばれる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。住宅ローンなどの負債を抱えている者についてみると、インフレーションのときには実質的な返済負担が重くなる一方、デフレーションのときには逆に軽くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジーディーピー、国内総生産、について、取引された時点の価格を用いたものが実質ジーディーピーであり、物価変動の影響を除いたものが名目ジーディーピーである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "物価に関する記述として最も妥当なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。物価が持続的に上昇する現象はインフレーションであり、物価が持続的に下落する現象はデフレーションである。また、不況下で物価上昇が続く現象はスタグフレーションと呼ばれるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "一般物価の持続的な上昇はインフレーション、持続的な下落はデフレーションです。景気停滞とインフレーションが併存するとスタグフレーションとなります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "消費者物価指数は世帯が購入する財やサービスの価格を対象とします。企業間で取引される商品の価格動向は企業物価指数で捉える。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "コスト・プッシュ型は原材料高など供給側の費用上昇に由来する。消費や投資による需要の増大から生じるのはディマンド・プル型です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "名目の債務額が一定なら、物価の上昇はその実質価値を下げ、物価の下落は実質価値を上げる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "その時点の価格を使うのは名目ジーディーピーです。物価変動の影響を取り除いたのが実質ジーディーピーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "物価上昇が続いても、景気が同時に伸びているとは限りません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "消費者物価は、消費者が小売段階で購入する財・サービスの価格や、企業間で売買される商品の価格など、一国の経済全体の物価動向を反映したものである。",
+      "error_span": "消費者物価は、消費者が小売段階で購入する財・サービスの価格や、企業間で売買される商品の価格など、一国の経済全体の物価動向を反映したものである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "物価が持続的に上昇する現象はインフレーションであり、物価が持続的に下落する現象はデフレーションである。また、不況下で物価上昇が続く現象はスタグフレーションと呼ばれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "インフレーションのうち、賃金や原材料価格の上昇、消費や投資の増大など、主に需要面に起因するものはコスト・プッシュ・インフレーションと呼ばれる。",
+      "error_span": "インフレーションのうち、賃金や原材料価格の上昇、消費や投資の増大など、主に需要面に起因するものはコスト・プッシュ・インフレーションと呼ばれる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "住宅ローンなどの負債を抱えている者についてみると、インフレーションのときには実質的な返済負担が重くなる一方、デフレーションのときには逆に軽くなる。",
+      "error_span": "住宅ローンなどの負債を抱えている者についてみると、インフレーションのときには実質的な返済負担が重くなる一方、デフレーションのときには逆に軽くなる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "GDP（国内総生産）について、取引された時点の価格を用いたものが実質GDPであり、物価変動の影響を除いたものが名目GDPである。",
+      "error_span": "GDP（国内総生産）について、取引された時点の価格を用いたものが実質GDPであり、物価変動の影響を除いたものが名目GDPである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GDP",
+      "reading": "ジーディーピー",
+      "meaning": "略語・用語の読み"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    }
+  ]
+}
