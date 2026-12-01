@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。曲げ応力です。",
+      "say": "正解はイ。単純応力の区分から外れるのは曲げ応力です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "曲げでは断面に引張りと圧縮が生じる。本問の単純応力の区分から外れるものとして曲げ応力を選ぶ。",
+      "say": "イの曲げ応力は、部材を曲げたときに生じます。棒を曲げると、曲がりの外側が伸ばされ、内側が縮みます。一つの断面の中で、引っ張りと圧縮が両方起こります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、せん断応力は本問の単純応力に含まれる。",
+      "say": "ロのせん断応力は、断面に沿って材料をずらそうとする力で生じます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、圧縮応力は本問の単純応力に含まれる。",
+      "say": "ハの圧縮応力は、材料を押し縮める力で生じます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、引張応力は本問の単純応力に含まれる。",
+      "say": "ニの引張応力は、材料を引き伸ばす力で生じます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲げでは、一つの断面に引張り側と圧縮側が生じます。",
+      "say": "曲げるときは、断面のどちら側にどのような力がかかるかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "せん断応力",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "圧縮応力",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "引張応力",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "断面に生じる応力",
+      "rows": [
+        [
+          "引張・圧縮",
+          "伸ばす・押し縮める"
+        ],
+        [
+          "せん断",
+          "面に沿ってずらす"
+        ],
+        [
+          "曲げ",
+          "断面の両側で伸びと縮みが生じる"
+        ]
+      ]
     }
   ]
 }

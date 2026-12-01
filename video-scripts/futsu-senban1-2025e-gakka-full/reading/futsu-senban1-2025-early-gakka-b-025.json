@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。精密な作業場の作業面の照度を二百ルクス以上とする記述です。",
+      "say": "正解はニ。精密作業をする面の照度は三百ルクス以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "労働安全衛生規則では、精密な作業を行う作業面の照度は三百ルクス以上です。二百ルクスを下限とした記述が誤りです。",
+      "say": "ニは、精密な作業をする面を二百ルクス以上としています。照度は、作業面に当たる光の明るさを表す値です。労働安全衛生規則の下限は三百ルクスです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、刃部の検査では、機械の構造上危険のおそれがない場合を除いて、運転を停止する必要があります。",
+      "say": "イは機械の刃を検査するとき、危険があれば運転を止めるという内容です。作業者が動く刃に触れるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、といしを取り替えたときは三分間以上、作業を始める前は一分間以上の試運転が必要です。",
+      "say": "ロの三分間以上の試運転は、といしを取り替えた直後の決まりです。作業を始める前の一分間以上とは場面が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、手が回転する刃物に巻き込まれるおそれがあるときは、事業者は手袋を使用させてはなりません。",
+      "say": "ハは、回る刃に手が巻き込まれそうなら手袋を使わせないという決まりです。手袋が引っ掛かると、手まで刃側に引かれるためです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業場の照度の下限は、精密作業など、作業の種類で決まります。",
+      "say": "作業面の照度の下限は、どんな作業をするかに応じて決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "機械の刃部を検査する場合、労働者に危険を及ぼすおそれのあるときは、機械の運転を停止しなければならない。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "研削といしを取り替えたときには、3分間以上の試運転をしなければならない。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ボール盤、面取り盤等の回転する刃物に作業中の労働者の手が巻き込まれるおそれがあるときは、当該労働者に手袋を使用させてはならない。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -196,6 +196,23 @@
     {
       "claim": "労働安全衛生規則第百八条、第百十一条及び第百十八条に定める刃部の検査、手袋の使用、といし交換後の試運転の条件",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "精密作業の照度",
+      "rows": [
+        [
+          "対象",
+          "精密作業を行う作業面"
+        ],
+        [
+          "規則の下限",
+          "300 lx以上"
+        ]
+      ]
     }
   ]
 }

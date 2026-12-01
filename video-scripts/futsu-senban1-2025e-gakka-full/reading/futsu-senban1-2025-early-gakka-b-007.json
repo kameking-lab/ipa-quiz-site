@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。オートコリメータです。",
+      "say": "正解はロ。大型の定盤の平面度にはオートコリメータを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "オートコリメータは反射鏡の微小な角度変化を測定できる。定盤上の各位置の傾きを測り、平面度を求める際に使う。",
+      "say": "ロのオートコリメータは、鏡で返る光から非常に小さな傾きを測る器具です。定盤の各位置で鏡の傾きを測ると、少しずつ違う高さを求められます。それらを比べて、面全体が平らか調べます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、測定投影機は輪郭などを拡大投影して測る機器であり、大きな定盤の平面度測定には適さない。",
+      "say": "イの測定投影機は、品物の輪郭を拡大して寸法などを調べる器具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、触針式表面粗さ測定機は表面の微細な凹凸を測るもので、定盤全体の平面度とは測定の尺度が異なる。",
+      "say": "ハの触針式測定機は、針で表面をなぞって細かなでこぼこを測ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、オプチカルパラレルは平行度の検査などに用いるが、本問の大型定盤の測定機器ではありません。",
+      "say": "ニのオプチカルパラレルは、光のしま模様を使い、接する測定面の平行度などを調べます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定盤の平面度は、各位置での傾きを調べて求められます。",
+      "say": "大きな定盤は、各位置での傾きから面全体の平らさを調べられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,14 +163,14 @@
       "verdict": "incorrect",
       "judgement_span": "測定投影機",
       "error_span": "測定投影機",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "オートコリメータ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "触針式表面粗さ測定機",
       "error_span": "触針式表面粗さ測定機",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "オプチカルパラレル",
       "error_span": "オプチカルパラレル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -196,6 +196,31 @@
       "literal": "2000mm×1000mm",
       "meaning": "精密定盤の二辺の呼び寸法",
       "reading": "二千ミリメートルかける千ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "表面を測る道具の得意分野",
+      "rows": [
+        [
+          "オートコリメータ",
+          "小さな傾き"
+        ],
+        [
+          "測定投影機",
+          "拡大した輪郭"
+        ],
+        [
+          "触針式表面粗さ測定機",
+          "細かな凹凸"
+        ],
+        [
+          "オプチカルパラレル",
+          "測定面の平行度など"
+        ]
+      ]
     }
   ]
 }

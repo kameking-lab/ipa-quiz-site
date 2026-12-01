@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。3アンペアです。",
+      "say": "正解はハ。分岐手前の電流は三アンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "並列なので、どちらの抵抗にも百二十ボルトがかかります。百二十を百二十で割ると一アンペア、百二十を六十で割ると二アンペアです。共通の線ではこの二つを足して、三アンペアになります。",
+      "say": "条件は、百二十ボルトの電源に、百二十オームと六十オームの抵抗が並列につながることです。並列では、どちらにも同じ電圧がかかります。電圧をそれぞれの抵抗で割ると、一アンペアと二アンペアです。枝へ分かれる前の電流は合計三アンペアです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列回路では、枝ごとに求めた電流を足すと分岐前の電流が出ます。",
+      "say": "並列では、枝ごとの電流を別々に求めてから足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "3A",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -224,5 +224,35 @@
       "meaning": "数値の単位",
       "reading": "アンペア"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "並列回路の全電流",
+      "rows": [
+        [
+          "120 Ωの枝",
+          "120 V ÷ 120 Ω = 1 A"
+        ],
+        [
+          "60 Ωの枝",
+          "120 V ÷ 60 Ω = 2 A"
+        ],
+        [
+          "流れの合計",
+          "1 A + 2 A = 3 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源 120 V",
+        "抵抗 120 Ω",
+        "抵抗 60 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/futsu-senban1/2025-early-b-024.png"
   ]
 }

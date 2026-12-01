@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。正回転と逆回転を頻繁に繰り返すと、過熱することがある。",
+      "say": "正解はニ。頻繁に正転と逆転を繰り返すと、過熱することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "正転と逆転を頻繁に切り替えると、始動や制動に伴う電流が繰り返し流れます。その結果、電動機が過熱することがあります。",
+      "say": "ニは、回転の向きを何度も切り替えると熱くなるという内容です。止めたり動き始めたりするときは、大きな電流が流れることがあります。短い間隔でその動作を繰り返すと、熱がたまります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、同期回転速度は、百二十に周波数五十を掛け、極数四で割った毎分千五百回転です。",
+      "say": "イは周波数五十ヘルツ、極が四つで毎分二千回転という説明です。磁界が回る同期速度は、百二十と周波数の積を極数で割ります。百二十掛ける五十を四で割ると、毎分千五百回転です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、三本の順送りでは相順は逆になりません。二本を入れ替えると回転方向が変わります。",
+      "say": "ロは三本の電源線を順送りにすると逆転するという説明です。電気が来る順番を逆にするには、三本のうち二本を交換します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、直入れの始動直後は、回り始める前でも電流は大きくなります。回転速度に比例するという説明は誤りです。",
+      "say": "ハは始動時の電流が回転の速さに比例するという説明です。直入れでは、電圧を直接かけるため、止まった状態からでも大きな電流が流れます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電動機の正転と逆転を繰り返すと、始動や制動による発熱が重なります。",
+      "say": "電動機では、切り替える回数が多いほど、始動や制動での発熱に注意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "正回転と逆回転を頻繁に繰り返すと、過熱することがある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -200,6 +200,28 @@
       "literal": "Hz",
       "meaning": "周波数",
       "reading": "ヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "三相誘導電動機の同期速度",
+      "rows": [
+        [
+          "速度の式",
+          "120 × 周波数 ÷ 極数"
+        ],
+        [
+          "代入",
+          "120 × 50 ÷ 4 = 1,500 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源周波数 50 Hz",
+        "極数 4"
+      ],
+      "progressive": true
     }
   ]
 }

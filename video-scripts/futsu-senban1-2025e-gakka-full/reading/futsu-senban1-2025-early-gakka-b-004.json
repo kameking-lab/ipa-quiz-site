@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。高速で回転する軸受は、軸受部に封入されるグリースの量が多いほど、発熱は少ない。",
+      "say": "正解はイ。高速軸受にグリースを詰めるほど発熱が減るという説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "グリースを詰めすぎると攪拌抵抗が増えて発熱することがある。量が多いほど発熱が少ないという関係ではありません。",
+      "say": "イはグリースを多くすると発熱が減るとしています。高速で回る部品が余分なグリースをかき混ぜると抵抗が増えます。その抵抗で熱が出るため、量を増やすだけでは改善しません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、噴霧潤滑は油を供給して熱を運び去るため、冷却の面でも効果を持つ。",
+      "say": "ロの噴霧潤滑は、細かな油の粒を運びながら供給するため、グリースより冷却しやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、摩擦低減と焼付き防止は潤滑剤の主要な役割です。",
+      "say": "ハの焼付きは、こすれる部分が熱でくっつくことです。潤滑剤は接触を減らし、摩擦と焼付きを抑えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、極圧添加剤は高い接触圧力の条件で保護膜を形成し、焼付きを抑える。",
+      "say": "ニの極圧添加剤は、強い圧力がかかる摩擦面に反応して膜を作り、金属の表面を守ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "グリース潤滑では、潤滑剤の量が多すぎると軸受の発熱が増えることがあります。",
+      "say": "軸受に入れるグリースは、回転の抵抗を増やし過ぎない量にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "噴霧潤滑は、グリース潤滑方式に比べると冷却効果に優れている。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,17 +175,34 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "潤滑剤は、摩擦抵抗を減らし、焼付きを防止する効果がある。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "極圧添加剤を加えた潤滑油は、金属表面に極圧膜を形成し、金属表面を保護する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "潤滑で熱を考える",
+      "rows": [
+        [
+          "グリースを詰め過ぎる",
+          "かき混ぜる抵抗で発熱"
+        ],
+        [
+          "噴霧潤滑",
+          "油を送り冷却にも役立つ"
+        ]
+      ]
     }
   ]
 }

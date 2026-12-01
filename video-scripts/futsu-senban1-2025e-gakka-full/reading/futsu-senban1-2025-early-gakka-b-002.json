@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ケーは、組織を示す。",
+      "say": "正解はハ。ケーは結合度で、組織を表すのは八です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ケーは砥粒を保持する強さを示す結合度です。砥粒の間隔に関わる組織は、続く数字の八で示します。",
+      "say": "ハのケーは、といしの細かな刃をつなぎ止める強さを示します。これが結合度です。粒の分布や間隔に関わる組織を表すのは、その後ろの八です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ダブリューエーはと粒の種類を示す部分です。",
+      "say": "イのダブリューエーは、といしで削る粒の種類を表します。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、80は粒の大きさの区分である粒度を表す。",
+      "say": "ロの八十は、粒の大きさの区分である粒度です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ブイは結合剤の種類を示す記号です。",
+      "say": "ニのブイは、粒を固める結合剤の種類を表します。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "研削といしの表示は、記号を左から順に見て、それぞれの意味を読み取ります。",
+      "say": "といしの表示は、並んだ文字や数字の位置ごとに意味を読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "WAは、と粒の種類を示す。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "80は、と粒の粒度を示す。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "Vは、結合剤の種類を示す。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -214,6 +214,31 @@
       "literal": "V",
       "meaning": "原文の英字・型式・変数",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "研削といしWA80K8Vの表示",
+      "rows": [
+        [
+          "WA",
+          "と粒の種類"
+        ],
+        [
+          "80",
+          "粒度"
+        ],
+        [
+          "K・8",
+          "結合度・組織"
+        ],
+        [
+          "V",
+          "結合剤の種類"
+        ]
+      ]
     }
   ]
 }

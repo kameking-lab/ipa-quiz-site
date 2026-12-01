@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。シンニングは、ドリルを押し込む抵抗を減らします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シンニングはドリル先端のチゼルエッジ付近を薄くする加工です。押込みに必要な力を減らし、切削抵抗を小さくする効果がある。",
+      "say": "ドリルの中心近くには、材料を押し分ける部分があります。シンニングでは、そこの刃を薄くして材料に食い込みやすくします。穴をあけるときに押し込む力が小さくなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シンニングでドリル先端のチゼルエッジ付近を細くすると、押し込む力を抑えられます。",
+      "say": "ドリル先端の中心付近を加工すると、穴あけで必要な力が減ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "ドリルのシンニングは、主として、切削抵抗を小さくするために行う。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "ドリルのシンニングは、主として、切削抵抗を小さくするために行う。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "シンニングで抵抗を減らす",
+      "rows": [
+        [
+          "加工する部位",
+          "先端の中心付近"
+        ],
+        [
+          "作用",
+          "材料に食い込みやすくする"
+        ],
+        [
+          "結果",
+          "押し込む力が小さくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

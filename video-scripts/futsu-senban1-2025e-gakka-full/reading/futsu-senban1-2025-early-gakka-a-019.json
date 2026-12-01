@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。表面の凹凸を示す値の一つが算術平均粗さです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "粗さ曲線の中心からの高さの偏差を、正負を打ち消さないよう大きさで平均した値です。仕上げ面の凹凸を表す指標の一つです。",
+      "say": "算術平均粗さは、表面の基準線からの高さのずれを平均する値です。出っ張りもくぼみも、ずれの大きさとして数えます。凸と凹が足し引きで消えない計算です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "算術平均粗さは、粗さ曲線の高さの偏差を平均して表します。",
+      "say": "算術平均粗さは、出っ張りとくぼみの両方を大きさとして平均します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "仕上げ面の表面性状パラメータの一つに、算術平均粗さ（Ra）がある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -118,7 +118,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "仕上げ面の表面性状パラメータの一つに、算術平均粗さ（Ra）がある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -138,6 +138,28 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "算術平均粗さRa",
+      "rows": [
+        [
+          "基準",
+          "粗さ曲線の中心の線"
+        ],
+        [
+          "ずれ",
+          "山も谷も距離の大きさを取る"
+        ],
+        [
+          "Ra",
+          "その平均"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

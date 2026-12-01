@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。面板とは、主軸端に取り付けて、複雑な形状の工作物をも取り付けられる円板をいう。",
+      "say": "正解はロ。面板は、複雑な形の品物も固定できる主軸端の円板です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "面板は主軸の先に取り付ける円板です。普通のチャックでは持ちにくい複雑な形の工作物も、面板に固定できます。",
+      "say": "ロの面板は、主軸と一緒に回る大きな板です。普通のチャックのつめでつかみにくい形でも、板の上に金具を付けて固定できます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、固定振れ止めはベッド側に固定する。往復台とともに動く移動振れ止めとは異なる。",
+      "say": "イは固定振れ止めを往復台に付けるという内容です。固定の方は、往復台が動く土台のベッドに付きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、サドル上を横方向に動くのは横送り台であり、上部送り台とは区別する。",
+      "say": "ハは上部送り台を横に動く台としています。サドルの上を横に移動するのは、横送り台です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ベッド上に固定するのは固定振れ止めであり、名称が逆です。",
+      "say": "ニは移動振れ止めをベッドに付けるという内容です。移動式は、往復台に付けて刃の送りと一緒に動きます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "旋盤の部品名は、取付け位置と工作物を支える方法を合わせて覚えます。",
+      "say": "普通旋盤の部品は、どこに付き、何と一緒に動くかで判別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "面板とは、主軸端に取り付けて、複雑な形状の工作物をも取り付けられる円板をいう。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "上部送り台とは、サドル上を横方向に移動する台をいう。",
       "error_span": "上部送り台とは、サドル上を横方向に移動する台をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -184,8 +184,29 @@
       "verdict": "incorrect",
       "judgement_span": "移動振れ止めとは、ベッド上に取り付ける振れ止めをいう。",
       "error_span": "移動振れ止めとは、ベッド上に取り付ける振れ止めをいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "普通旋盤の取付け部品",
+      "rows": [
+        [
+          "面板",
+          "主軸端に付く円板"
+        ],
+        [
+          "固定振れ止め",
+          "ベッドに固定"
+        ],
+        [
+          "移動振れ止め",
+          "往復台と一緒に動く"
+        ]
+      ]
     }
   ]
 }

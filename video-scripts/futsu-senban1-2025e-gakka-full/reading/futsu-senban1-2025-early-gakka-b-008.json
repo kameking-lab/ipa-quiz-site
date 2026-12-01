@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。特定の結果、特性、と要因との関係を系統的に表し、問題の因果関係を整理することで、原因を追求する。",
+      "say": "正解はハ。原因のつながりを整理するのは、特性要因図の使い方です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "結果と要因の因果関係を系統的に整理するのは特性要因図の使い方です。パレート図の説明ではありません。",
+      "say": "ハは、結果と原因をつないで、問題の原因を探す方法を述べています。これが特性要因図です。パレート図では、件数や損失が大きい項目を順に並べ、どこから改善するかを考えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、パレート図では項目を大きい順に並べ、重要な問題を見つけやすくする。",
+      "say": "イの最大の問題は、パレート図で最も大きい棒を見れば分かります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、棒の大きさと並びから、問題の多い項目の順位を把握できる。",
+      "say": "ロの順位は、棒を大きい順に並べているため、左から順に読めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、累積比率などから、各項目が全体に占める割合を把握できる。",
+      "say": "ニの全体に占める割合は、項目の値を合計と比べて求めます。全体のどこまでを占めるかは累積の線でも読めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パレート図では、問題の多さを項目ごとに比べて優先順位を判断します。",
+      "say": "原因のつながりには特性要因図、問題の大きさの順位にはパレート図を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "どの項目が最も大きな問題かを見つける。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "問題の多さの順位を知る。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -186,9 +186,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "問題の項目が全体のどの程度を占めているかを知る。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "品質の問題を図で調べる",
+      "rows": [
+        [
+          "パレート図",
+          "項目を大きい順に並べる"
+        ],
+        [
+          "特性要因図",
+          "結果と原因のつながりを整理する"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。日本産業規格、ジスによれば、組やすりには、荒目、中目、細目及び油目の4種類がある。",
+      "say": "正解はロ。組やすりの種類に中目を入れた説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "組やすりの目の種類の説明に中目を入れた点が誤りです。中荒目と区別する。",
+      "say": "ロは、組やすりの目を荒目、中目、細目、油目としています。目とは、やすりの歯の粗さを表す区分です。この組やすりでは、中目ではなく中荒目が入ります。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、18・24・32は本問のハンドハクソーの刃数として適切な記述です。",
+      "say": "イのハンドハクソーは手で引くのこぎりです。二十五ミリメートル当たり十八、二十四、三十二の歯数が挙げられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、えぼしたがねは狭い溝のはつりなどに使用する。",
+      "say": "ハのえぼしたがねは刃が細く、狭い溝を打って削るのに使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、平きさげやささばきさげなど、形状の異なるきさげ工具を使い分ける。",
+      "say": "ニの平きさげやささばきさげは、表面の高い部分を薄く削り取る工具で、先の形を使い分けます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "やすりの目の粗さは、工具の種類に対応した呼び方まで確認します。",
+      "say": "やすりは、普通の呼び方と規格が区分する目の名前を照合して覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,8 +167,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）によれば、ハンドハクソーにおける25mm当たりの刃数として、18、24、32がある。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -176,14 +176,14 @@
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）によれば、組やすりには、荒目、中目、細目及び油目の4種類がある。",
       "error_span": "日本産業規格（JIS）によれば、組やすりには、荒目、中目、細目及び油目の4種類がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "えぼしたがね（ともたがね）は、主として溝はつりに使用する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "きさげ作業に用いる工具には、「平きさげ」や「ささばきさげ」等がある。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -206,6 +206,23 @@
       "literal": "mm",
       "meaning": "長さ",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "組やすりの目の区分",
+      "rows": [
+        [
+          "種類",
+          "荒目・中荒目・細目・油目"
+        ],
+        [
+          "設問の食い違い",
+          "中目と中荒目"
+        ]
+      ]
     }
   ]
 }

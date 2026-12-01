@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ピーは、ブイとアイと、コサインファイの積に等しい。",
+      "say": "正解はロ。交流の有効電力は、電圧と電流と力率の積です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "交流の有効電力は、電圧と電流を掛け、さらに力率を掛けた値です。ここでの力率は、電圧と電流の位相差をファイとしたときのコサインです。",
+      "say": "ロの式では、電圧と電流を掛け、さらにコサインファイを掛けます。ファイは電圧と電流の波のずれです。このずれがあると、積の全部が仕事に使われるわけではないので、力率を掛けます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、掛けるのは電流です。周波数を表すエフを電流の代わりに入れることはできません。",
+      "say": "ハはエフを電圧に掛けています。エフは波が繰り返す頻度である周波数で、ここで掛けるのは電流アイです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "交流の有効電力は、電圧と電流に力率を掛けて求めます。",
+      "say": "交流で実際に使われる電力には、電圧と電流のずれが影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "P＝V×I×cosφ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -237,6 +237,30 @@
       "literal": "＝",
       "meaning": "等号",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "交流の有効電力",
+      "rows": [
+        [
+          "電圧と電流の積",
+          "V × I"
+        ],
+        [
+          "力率を掛ける",
+          "P = V × I × cos φ"
+        ]
+      ],
+      "pinned_numbers": [
+        "電圧 V（V）",
+        "電流 I（A）",
+        "位相差 φ",
+        "力率 cos φ"
+      ],
+      "progressive": true
     }
   ]
 }

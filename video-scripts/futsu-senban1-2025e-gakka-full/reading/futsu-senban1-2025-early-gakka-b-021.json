@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エスユーエス316です。",
+      "say": "正解はイ。オーステナイト系はエスユーエス三百十六です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エスユーエス316はオーステナイト系ステンレス鋼です。鋼種番号と組織による分類を対応させる。",
+      "say": "イのエスユーエス三百十六は、オーステナイトという内部構造に分類されます。ステンレス鋼は、合金の成分や組織によって違う性質を持ちます。鋼種の記号を見て分類を確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、エスユーエス410はマルテンサイト系であり、オーステナイト系ではありません。",
+      "say": "ロのエスユーエス四百十は、焼入れで硬くできるマルテンサイト系です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、エスユーエス430はフェライト系です。",
+      "say": "ハのエスユーエス四百三十は、フェライト系と呼ばれる内部構造の鋼です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、エスユーエス630は析出硬化系のステンレス鋼です。",
+      "say": "ニのエスユーエス六百三十は、熱処理で材料の中にできる細かな粒で強くする析出硬化系です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ステンレス鋼の分類は、材料記号の鋼種番号と対応しています。",
+      "say": "ステンレス鋼は、エスユーエスの後ろの数字まで読むと種類が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "SUS316",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -221,6 +221,31 @@
       "literal": "SUS",
       "meaning": "原文の英字・型式・変数",
       "reading": "エスユーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ステンレス鋼の種類記号",
+      "rows": [
+        [
+          "SUS316",
+          "オーステナイト系"
+        ],
+        [
+          "SUS410",
+          "マルテンサイト系"
+        ],
+        [
+          "SUS430",
+          "フェライト系"
+        ],
+        [
+          "SUS630",
+          "析出硬化系"
+        ]
+      ]
     }
   ]
 }

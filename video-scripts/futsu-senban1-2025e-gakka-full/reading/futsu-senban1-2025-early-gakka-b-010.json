@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄一が固定、空欄二が太陽、空欄三が遊星です。",
+      "say": "正解はイ。中心を固定する太陽歯車と、その周りを回る遊星歯車です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "中心が固定された太陽歯車の周りを、遊星歯車が自転しながら公転する。天体の動きになぞらえた名称です。",
+      "say": "イは固定、太陽、遊星の順です。太陽歯車は中心の位置が変わらず、遊星歯車は自分で回りながら中心の周りを回ります。太陽と惑星の位置関係にたとえた名前です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "太陽歯車と遊星歯車の関係は、中心のまわりを回りながら自転する動きで覚えられます。",
+      "say": "固定されているのは中心の位置で、その周りを遊星歯車が動きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "①固定　②太陽　③遊星",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -217,6 +217,23 @@
       "literal": "③",
       "meaning": "原文の番号",
       "reading": "三番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "遊星歯車装置の動き",
+      "rows": [
+        [
+          "太陽歯車",
+          "中心の位置が固定"
+        ],
+        [
+          "遊星歯車",
+          "自転しながら中心の周りを回る"
+        ]
+      ]
     }
   ]
 }

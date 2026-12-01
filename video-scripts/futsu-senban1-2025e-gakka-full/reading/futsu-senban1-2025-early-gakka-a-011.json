@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。右ねじ用の右ねじれタップでは、切りくずを軸の付け根へ運びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "右ねじ用の右ねじれスパイラルタップでは、溝によって切りくずがシャンク側へ運ばれる。止まり穴のねじ立てなどで切りくずを外へ排出する。",
+      "say": "タップは穴の内側にねじの溝を作る工具です。右ねじれの溝は、右ねじを切ったときに、くずを取り付け軸の側へ運びます。底のある穴でも、くずを入口から外へ出せます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スパイラルタップは、溝のねじれを使って切りくずを運びます。",
+      "say": "底のある穴では、タップの溝でくずを入口へ戻せると加工しやすくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "溝が軸線に対して右にねじれているスパイラルタップにおいて、右ねじの場合、切りくずがシャンク側に排出される。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "溝が軸線に対して右にねじれているスパイラルタップにおいて、右ねじの場合、切りくずがシャンク側に排出される。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "右ねじれタップのくずの流れ",
+      "rows": [
+        [
+          "発生",
+          "穴の奥でねじを切る"
+        ],
+        [
+          "移動",
+          "ねじれた溝がシャンク側に運ぶ"
+        ],
+        [
+          "排出",
+          "穴の入口から外へ出る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。硬度を上げる。",
+      "say": "正解はロ。硬度を上げることは、焼なましの目的に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "硬度を上げることは焼なましの目的ではありません。一般に軟化、組織調整、応力除去などを目的とします。",
+      "say": "ロは硬さを上げるために焼なましを行うという内容です。焼なましは材料を加熱してゆっくり冷まし、組織や内部の力を整える処理です。一般に軟らかくして、加工しやすくする目的で使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、軟化や組織調整によって、加工しやすさを改善する目的がある。",
+      "say": "イの被削性は、刃で削るときの加工のしやすさです。焼なましで改善することがあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、熱処理条件に応じて、成分の偏りを減らし均質化する目的がある。",
+      "say": "ハの均質化は、鋼の中で成分が場所によって偏るのを少なくすることです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、内部応力を除去するための焼なましも行われる。",
+      "say": "ニの内部応力は、加工を終えてからも材料に残る力です。加熱して減らすことができます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼なましは、材料の軟化や組織の調整、内部応力の除去などに使います。",
+      "say": "焼なましは、材料を加工しやすくしたり、内部に残る力を減らしたりします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "被削性を向上させる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "成分を均質化させる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "内部応力を除去する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "焼なましで変えるもの",
+      "rows": [
+        [
+          "被削性",
+          "刃で削りやすくする"
+        ],
+        [
+          "成分",
+          "偏りを減らして均質にする"
+        ],
+        [
+          "内部応力",
+          "残った力を減らす"
+        ]
+      ]
     }
   ]
 }

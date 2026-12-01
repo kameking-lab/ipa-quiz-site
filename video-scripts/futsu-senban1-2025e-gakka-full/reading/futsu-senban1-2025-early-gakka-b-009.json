@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。右ねじである。",
+      "say": "正解はニ。刻印の末尾がエルエイチなので、左ねじです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "刻印の最後のエルエイチは左ねじを表します。右ねじと説明した選択肢が誤りです。",
+      "say": "ニは右ねじという説明です。刻印のエルエイチは、左ねじを表す文字です。ねじの進む向きは、径やピッチを表す数字と分けて読みます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、エム48は呼び径48ミリメートルのメートルねじを表し、ピー2はこの径では細目のピッチです。",
+      "say": "イは呼び径四十八ミリメートルのメートル細目ねじです。エム四十八は径を示し、ピッチ二ミリメートルはこの径の細目に当たります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、リード4ミリメートルをピッチ2ミリメートルで割ると条数は2となる。",
+      "say": "ロの条件は、リードが四ミリメートル、ピッチが二ミリメートルです。リードは一回転で進む距離、ピッチは隣の山との間隔です。四を二で割ると、ねじの筋は二条です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、大文字エイチを含む6エイチは、めねじの公差域クラスを示します。",
+      "say": "ハは六エイチのめねじという説明です。大文字のエイチを含む六エイチは、穴側にあるめねじの公差の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ねじの刻印は、径、リード、ピッチ、等級、ねじの向きを順に伝えます。",
+      "say": "刻印では、ねじの径、溝の間隔、精度、回す向きを別々に示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "呼び径48mmのメートル細目ねじである。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -179,16 +179,16 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "リード4mmの二条ねじである。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "等級6Hのめねじである。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "右ねじである。",
       "error_span": "右ねじである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -235,6 +235,32 @@
       "literal": "P",
       "meaning": "原文の英字・型式・変数",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "calc",
+      "title": "刻印のリードとねじの条数",
+      "rows": [
+        [
+          "1回転の移動",
+          "リード 4 mm"
+        ],
+        [
+          "溝の間隔",
+          "ピッチ 2 mm"
+        ],
+        [
+          "条数",
+          "4 mm ÷ 2 mm = 2"
+        ]
+      ],
+      "pinned_numbers": [
+        "リード L4＝4 mm",
+        "ピッチ P2＝2 mm"
+      ],
+      "progressive": true
     }
   ]
 }

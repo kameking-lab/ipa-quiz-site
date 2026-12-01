@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。二つの弧に斜めの矢印を重ねた記号と、減圧弁の組合せです。",
+      "say": "正解はニ。ニの記号は可変絞りで、減圧弁とした組合せが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "二つの弧は流れを絞る部分、斜めの矢印は調整できることを示します。可変絞りなので、減圧弁という名称との組合せは誤りです。",
+      "say": "ニでは、向かい合う弧が流れの通路を狭める絞りです。斜めの矢印は、その開き方を調整できる印です。二つを合わせると、流量を変えられる可変絞りになります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、シャトル弁の記号です。左右からの流れのうち、片側が出力へつながります。",
+      "say": "イのシャトル弁は、左右に入口があり、片側から入った流れを出口へつなぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、丸をばねで押さえる描き方は、ばね付きチェック弁を示します。",
+      "say": "ロのばね付きチェック弁は、丸い弁をばねで押さえ、反対方向への流れを止めます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、四角の横にあるばねに対して圧力が働く、直動形リリーフ弁を表す記号です。",
+      "say": "ハの直動形リリーフ弁は、油圧がばねに打ち勝つと開き、圧力を逃がします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図記号の線と矢印は、弁の構造や流れをどう変えるかを伝えます。",
+      "say": "絞りの図に斜めの矢印があれば、絞る量を変えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ：シャトル弁",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -203,7 +203,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ：チェック弁（ばね付）",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -211,7 +211,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ：直動形リリーフ弁",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -247,5 +247,29 @@
       "meaning": "ラベルと内容の区切り",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "油圧図記号で見る部品",
+      "rows": [
+        [
+          "シャトル弁",
+          "左右の入力の片側を出力へつなぐ"
+        ],
+        [
+          "チェック弁",
+          "逆流を止める"
+        ],
+        [
+          "可変絞り",
+          "開き方を変えられる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/futsu-senban1/2025-early-b-005.png"
   ]
 }

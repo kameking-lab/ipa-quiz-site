@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。電解研磨法とは、工作物を陰極として、電解作用により表面を平滑な光沢面とする方法である。",
+      "say": "正解はイ。電解研磨では、磨く品物を陽極にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電解研磨では工作物を陽極として表面を溶解する。陰極とする点が誤りです。",
+      "say": "イは、品物を陰極につなぐとしています。電解研磨では品物を陽極につなぎ、電気の作用で金属を表面から溶かします。でこぼこの高い部分が削られ、表面がなめらかになります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、化学研磨は適切な溶液による化学作用を利用する方法です。",
+      "say": "ロの化学研磨は、溶液に浸した金属の表面を化学反応で滑らかにします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、バフに付けた研磨剤で表面を磨く方法です。",
+      "say": "ハのバフは、布などでできた磨く道具です。そこに研磨剤を付けて表面に当てます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、容器の回転や振動による相対運動で、工作物と研磨剤などを接触させて研磨する。",
+      "say": "ニのバレル研磨は、容器を回したり振動させたりして、品物と研磨材をこすり合わせます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電解研磨で工作物の表面が溶けるのは、工作物を陽極につないでいるためです。",
+      "say": "電解研磨では、溶かして磨く品物が陽極です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,14 +163,14 @@
       "verdict": "correct",
       "judgement_span": "電解研磨法とは、工作物を陰極として、電解作用により表面を平滑な光沢面とする方法である。",
       "error_span": "電解研磨法とは、工作物を陰極として、電解作用により表面を平滑な光沢面とする方法である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "化学研磨法とは、金属表面の平滑さを改善するため、種々の組成の溶液中に浸せきし、平滑な光沢面とする方法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -178,16 +178,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "バフ研磨法とは、バフの周囲又は表面に種々の研磨剤などを付けて研磨する方法である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "バレル研磨法とは、被研磨物を研磨剤などとともに回転又は振動容器中に入れて研磨する方法である。",
-      "error_span": "",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -196,6 +196,31 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "表面をなめらかにする方法",
+      "rows": [
+        [
+          "電解研磨",
+          "陽極で表面を溶かす"
+        ],
+        [
+          "化学研磨",
+          "溶液と反応させる"
+        ],
+        [
+          "バフ研磨",
+          "研磨剤を付けたバフで磨く"
+        ],
+        [
+          "バレル研磨",
+          "容器の中で材料と研磨剤を動かす"
+        ]
+      ]
     }
   ]
 }

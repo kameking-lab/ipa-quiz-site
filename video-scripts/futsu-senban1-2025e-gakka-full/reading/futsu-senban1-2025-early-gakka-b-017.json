@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。超音波探傷で、エコーの大きさから距離、反射までの時間から欠陥の大きさを求める、という記述です。",
+      "say": "正解はイ。超音波探傷では、欠陥までの距離を音が戻る時間から求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "超音波が戻るまでの時間から、欠陥までの距離を求めます。欠陥の大きさの評価には、エコーの強さなどを用います。選択肢では二つの対応が逆です。",
+      "say": "イは反射の強さで距離を、時間で傷の大きさを調べるという説明です。距離が長いと音の往復に時間がかかるので、時間から距離を求めます。戻る音の強さなどは、傷の大きさを評価する手がかりです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、浸透液は表面に開口した欠陥へ入り込み、その指示を検出する。",
+      "say": "ロの浸透探傷は、色の付いた液などが表面に開いた傷に入ることを利用します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、強磁性体の磁束の乱れに磁粉が集まることを利用する。",
+      "say": "ハの磁粉探傷は、磁気を通しやすい材料の傷の付近で粉が集まることを利用します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、透過放射線の強度の差を画像の濃淡として調べ、内部欠陥を検出する。",
+      "say": "ニの放射線透過試験は、欠陥の部分と周囲とで放射線の通り方が異なり、画像に濃淡が出ることを利用します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "超音波探傷では、エコーが戻る時間と強さで読み取る内容が違います。",
+      "say": "超音波探傷では、戻る時間と戻る音の強さで、調べる内容が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "浸透探傷法とは、着色染料等の浸透液を用いて、試験体表面に開口した欠陥を探傷する試験法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "磁粉探傷法とは、磁化させた強磁性体の試験体表面及びその近傍の欠陥を、磁粉により探傷する試験法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "放射線透過試験法とは、透過写真の濃淡で内部欠陥の有無を探傷する試験法である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "超音波の反射から分かること",
+      "rows": [
+        [
+          "戻る時間",
+          "欠陥までの距離"
+        ],
+        [
+          "音の強さなど",
+          "欠陥の大きさの評価"
+        ]
+      ]
     }
   ]
 }
