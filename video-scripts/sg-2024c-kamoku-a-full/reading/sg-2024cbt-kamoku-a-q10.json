@@ -1,0 +1,239 @@
+{
+  "question_id": "sg-2024cbt-kamoku-a-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "社内ネットワークからインターネットへのアクセスを中継し, Web コンテンツをキャッシュすることによってアクセスを高速にする仕組みで、セキュリティ確保にも利用されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DMZ"
+      },
+      {
+        "label_official": "イ",
+        "text": "IPマスカレード(NAPT)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイアウォール"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロキシサーバ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "社内ネットワークからインターネットへについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。社内ネットワークからインターネットへ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社内ネットワークからインターネットへのアクセスを中継し、Web コンテンツをキャッシュすることによってアクセスを高速にする仕組みで、セキュリティ確保にも利用されるものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。DMZ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。IPマスカレード、NAPT。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ファイアウォール。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。プロキシサーバ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社内ネットワークからインターネットへについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、プロキシサーバです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、プロキシサーバという内容でした。フォワードプロキシは社内端末の代わりに外部へ要求を送り、保存できる応答を再利用できます。接続先の制御やログ記録にも使えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、DMZという内容でした。DMZは、外部公開サーバなどを内部ネットワークから分離するための領域です。Webの要求を代理で処理して応答を保存する装置ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、IPマスカレード、NAPT、という内容でした。NAPTはIPアドレスとポート番号を変換し、複数の端末で外部向けアドレスを共有できるようにします。Webコンテンツはキャッシュしません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ファイアウォールという内容でした。ファイアウォールはルールに基づいて通信を許可・遮断します。設問では、通信の中継に加えて取得済みのコンテンツを再利用する機能を問うています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "プロキシサーバは、クライアントからのインターネットアクセス要求を中継し、Webコンテンツをキャッシュすることでアクセス速度を向上させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DMZ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "IPマスカレード(NAPT)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイアウォール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "プロキシサーバ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.10",
+        "q10.12",
+        "q10.09",
+        "q10.13"
+      ],
+      "kind": "compare",
+      "title": "社内ネットワークからインターネットへ",
+      "rows": [
+        [
+          "ア",
+          "DMZは、外部公開サーバなどを内部ネットワークから分離するための領域です"
+        ],
+        [
+          "ウ",
+          "ファイアウォールはルールに基づいて通信を許可・遮断します"
+        ],
+        [
+          "エ",
+          "フォワードプロキシは社内端末の代わりに外部へ要求を送り、保存できる応答を再利用できます"
+        ]
+      ],
+      "active": {
+        "q10.10": 0,
+        "q10.12": 1,
+        "q10.09": 2
+      }
+    }
+  ]
+}
