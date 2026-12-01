@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。帯のこの上部せり装置は、加工材から大きく離して取り付ける。",
+      "say": "正解はハです。上部せり装置を加工材から大きく離して取り付けるという方法が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "上部せり装置は加工材の近くに合わせて、露出する帯のこの長さを抑えます。大きく離すという記述が不適切です。",
+      "say": "ハは、帯のこを支える上部せり装置を、木材から大きく離すという記述です。帯のこは輪になった刃が回る機械です。上のガイドを材の近くに合わせると、支えから切る場所までの長さが短くなり、刃の露出も抑えられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。曲線に合ったのこ幅を選ぶことは、無理な曲げや進路の乱れを防ぐために必要です。安全な作業の記述です。",
+      "say": "イは、切る曲線の半径に合う刃の幅を使うという記述です。急な曲線に幅広い刃を使うと、刃が無理に曲げられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。交換後に張りとのこ車の傾きを調整し、帯のこが適切に走行するようにします。この記述は適切です。",
+      "say": "ロは、刃を交換したら張りとのこ車の傾きを調整するという記述です。輪になった刃が車の適切な位置を通るようにします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。帯のこの側面からの操作を避け、適切な位置で送材するという安全上の注意です。この記述は適切です。",
+      "say": "ニは、帯のこの側面からの操作を避けるという記述です。安全に材を送れる位置で操作します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "大きく離すという記述が不適切です。",
+      "say": "上部せり装置を材に近づけ、露出する帯のこの長さを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "のこ幅は、挽き曲げの曲率半径に合ったものを使用する",
+      "judgement_span": "曲率半径に合ったもの",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
@@ -173,16 +173,16 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "帯のこを新たに取り替えたときは、のこの張りとのこ車の傾きを調整する",
+      "judgement_span": "のこの張りとのこ車の傾き",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "帯のこの上部せり装置は、加工材から大きく離して取り付ける",
-      "error_span": "帯のこの上部せり装置は、加工材から大きく離して取り付ける",
+      "judgement_span": "加工材から大きく離して",
+      "error_span": "加工材から大きく離して",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -191,8 +191,29 @@
       "verdict": "correct",
       "judgement_span": "帯のこ側面からの操作は避ける",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "帯のこ盤で調整する箇所",
+      "rows": [
+        [
+          "のこ幅",
+          "切る曲線に合うものを選ぶ"
+        ],
+        [
+          "刃を替えた後",
+          "張りとのこ車の傾きを調整"
+        ],
+        [
+          "上部せり装置",
+          "材に近づける"
+        ]
+      ]
     }
   ]
 }

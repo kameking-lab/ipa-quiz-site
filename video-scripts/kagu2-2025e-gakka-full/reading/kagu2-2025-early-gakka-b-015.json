@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。材の送りを速くするほど、ナイフマークのピッチ、幅、は広く。",
+      "say": "正解はイです。材を送る速さを上げるほど、刃の跡の間隔は広くなります。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "刃の数と回転数が同じなら、単位時間内に刃が通る回数は同じです。送りを速くすると、刃が一回通る間に木材が進む距離が増え、ナイフマークのピッチ、つまり隣り合う跡の間隔が広くなります。",
+      "say": "イは、材を速く送ると跡の幅が広がるという記述です。かんな盤の丸い軸には刃が付き、回るたびに木を削ります。刃の数と回転数が変わらなければ、刃と刃が木に当たる間の時間は一定です。速く送ると、その間に木が進む距離が増えます。その距離が跡から次の跡までの幅です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。送りを遅くすると、一回の切削の間に材が進む距離は減ります。ピッチは狭くなるので、広く、が誤りです。",
+      "say": "ロは、材を遅く送ると跡の間隔が広がるとしています。ゆっくり送ると、次の刃が当たるまでに材が進む距離は短くなります。",
       "transform_codes": [
         "label",
         "format"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ピッチは隣り合うナイフマークの間隔です。刃数と回転数が一定なら、送りを速くするとピッチは広くなります。まばら、はマークの分布を表す語であり、この設問で問う幅の表現は、広く、です。",
+      "say": "ハは、速く送ると跡がまばらになるという表現です。跡の密度は下がりますが、設問のピッチは隣の跡までの長さです。幅を答える表現は「広く」です。",
       "transform_codes": [
         "label",
         "format"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。刃数と回転数が同じでも送り速度が変わればピッチは変わります。速度によらず同じとする点が誤りです。",
+      "say": "ニは、送る速さを変えても跡の幅が同じだとしています。刃が当たる時間が同じでも、その間に材が進む距離は変わります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "送りを速くすると、刃が一回通る間に木材が進む距離が増え、ナイフマークのピッチ、つまり隣り合う跡の間隔が広くなります。",
+      "say": "刃が当たる時間の間隔が一定なら、材を速く送るほど跡と跡の距離が広がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "材の送りを速くするほど、ナイフマークのピッチ(幅)は広く",
+      "judgement_span": "ピッチ(幅)は広く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -181,26 +181,47 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "材の送りを遅くするほど、ナイフマークのピッチ(幅)は広く",
-      "error_span": "材の送りを遅くするほど、ナイフマークのピッチ(幅)は広く",
+      "judgement_span": "送りを遅くするほど",
+      "error_span": "送りを遅くするほど",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "材の送りを速くするほど、ナイフマークのピッチ(幅)はまばらに",
-      "error_span": "材の送りを速くするほど、ナイフマークのピッチ(幅)はまばらに",
+      "judgement_span": "ピッチ(幅)はまばらに",
+      "error_span": "ピッチ(幅)はまばらに",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "材の送りを速くしても遅くしても、ナイフマークのピッチ(幅)は同じに",
-      "error_span": "材の送りを速くしても遅くしても、ナイフマークのピッチ(幅)は同じに",
+      "judgement_span": "ピッチ(幅)は同じに",
+      "error_span": "ピッチ(幅)は同じに",
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ナイフマークの幅",
+      "rows": [
+        [
+          "刃数と回転数",
+          "一定"
+        ],
+        [
+          "速く送る",
+          "刃が当たる間に材が長く進む"
+        ],
+        [
+          "仕上がり",
+          "跡の間隔が広くなる"
+        ]
+      ]
     }
   ]
 }

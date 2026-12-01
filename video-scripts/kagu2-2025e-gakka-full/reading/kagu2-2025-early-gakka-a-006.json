@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。ヒューズが過負荷で切れても、容量を勝手に大きくしてはいけません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ヒューズは過大な電流から回路を保護するためのものです。過負荷の原因を取り除かず容量だけを大きくすると、保護の働きを損ないます。",
+      "say": "過負荷で切れたヒューズを大きい容量に替えるという記述です。過負荷とは、回路が扱える以上に電流が流れることです。ヒューズは、中身が溶けて回路を切り、配線などを守ります。容量だけを増やすと、危険な電流でも回路が切れなくなるおそれがあります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "過負荷の原因を取り除かず容量だけを大きくすると、保護の働きを損ないます。",
+      "say": "ヒューズが切れたら過負荷の原因を確認し、指定された容量のものを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "過負荷の状態でヒューズが切れたときは、使用していたヒューズよりも容量の大きいものに取り替えるとよい",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "容量の大きいものに取り替える",
+      "error_span": "容量の大きいものに取り替える",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "過負荷の状態でヒューズが切れたときは、使用していたヒューズよりも容量の大きいものに取り替えるとよい",
-      "error_span": "過負荷の状態でヒューズが切れたときは、使用していたヒューズよりも容量の大きいものに取り替えるとよい",
+      "verdict": "correct",
+      "judgement_span": "容量の大きいものに取り替える",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }

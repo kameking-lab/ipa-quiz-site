@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。エチルアルコールです。",
+      "say": "正解はハです。特定悪臭物質に指定されていないのは、エチルアルコールです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エチルアルコールは、この設問の中で特定悪臭物質に該当しないものです。イソブタノールとの取り違えに注意します。",
+      "say": "ハのエチルアルコールは、エタノールとも呼ばれます。特定悪臭物質とは、生活環境に影響する悪臭を防ぐため、法令で名前を指定した物質です。独特なにおいがあるかではなく、法令の一覧に載っているかで判断します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。キシレンは特定悪臭物質に含まれます。環境省の指定物質の一覧でも確認できるため、選ぶ肢ではありません。",
+      "say": "イのキシレンは、悪臭防止法の特定悪臭物質に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。イソブタノールは特定悪臭物質です。同じアルコールという分類でも、エチルアルコールとは指定の扱いが異なります。",
+      "say": "ニのイソブタノールは、特定悪臭物質に含まれます。名前にアルコールの仲間という共通点があっても、エタノールと指定の扱いは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。トルエンは特定悪臭物質に含まれます。においの有無という印象ではなく、法令上の指定で判断します。",
+      "say": "ロのトルエンは、法令で特定悪臭物質として指定されています。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "イソブタノールとの取り違えに注意します。",
+      "say": "エチルアルコールとイソブタノールは別の物質なので、法令の一覧では別々に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "キシレン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,6 +194,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "特定悪臭物質の指定",
+      "rows": [
+        [
+          "指定あり",
+          "キシレン・トルエン・イソブタノール"
+        ],
+        [
+          "指定なし",
+          "エチルアルコール"
+        ]
+      ]
     }
   ]
 }

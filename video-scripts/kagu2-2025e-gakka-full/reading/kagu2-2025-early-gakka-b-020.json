@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。くぎの打ち始めから打ち終わり近くまで平面で打ち、打ち終わりに球面で打ち込む。",
+      "say": "正解はハです。平面で打ち進め、打ち終わりに球面を使います。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "打ち始めは平面、打ち終わりは球面を使います。最後に球面を使うことで、周囲の木地への打痕を抑えます。玄能の二つの打撃面は同じ役割ではなく、打込みの段階によって使い分けます。",
+      "say": "ハは、最初に平面で打ち、最後だけ球面を使う手順です。玄能は、両側に打つ面がある木工用のかなづちです。平らな面でくぎの頭を押さえて打ち進めます。頭が木に近づいたら、丸い面の中央で打つと、周りの木に打ち跡が付きにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。打ち始めには平面を使いますが、仕上げまで同じ面で打ち続ける手順は最適ではありません。終わりには球面を使います。",
+      "say": "イは、始めから終わりまで平面で打っています。最後まで平面だと、面のふちがくぎの周りの木に当たることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。球面を打ち始めから使い続ける手順は適切ではありません。打ち始めは平面を使ってくぎを打ち進めます。",
+      "say": "ロは、始めから終わりまで球面で打っています。くぎがまだ高い位置にある間は、平面で頭を受けて打ち進めます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。平面と球面の使用順序が逆です。平面で打ち進め、最後の仕上げに球面を使う手順を選びます。",
+      "say": "ニは、初めに球面、最後に平面を使っています。木の表面近くを傷付けにくいのは、丸い面で仕上げる順番です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "玄能の二つの打撃面は同じ役割ではなく、打込みの段階によって使い分けます。",
+      "say": "くぎが木から出ている間は平面、木に近づいた仕上げは球面を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,23 +165,23 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "くぎの打ち始めから打ち終わりまで平面で打ち込む",
-      "error_span": "くぎの打ち始めから打ち終わりまで平面で打ち込む",
+      "judgement_span": "打ち終わりまで平面",
+      "error_span": "打ち終わりまで平面",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "くぎの打ち始めから打ち終わりまで球面で打ち込む",
-      "error_span": "くぎの打ち始めから打ち終わりまで球面で打ち込む",
+      "judgement_span": "打ち終わりまで球面",
+      "error_span": "打ち終わりまで球面",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "くぎの打ち始めから打ち終わり近くまで平面で打ち、打ち終わりに球面で打ち込む",
+      "judgement_span": "打ち終わりに球面",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -189,10 +189,27 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "くぎの打ち始めから打ち終わり近くまで球面で打ち、打ち終わりに平面で打ち込む",
-      "error_span": "くぎの打ち始めから打ち終わり近くまで球面で打ち、打ち終わりに平面で打ち込む",
-      "reason_mode": "brief",
+      "judgement_span": "打ち終わりに平面",
+      "error_span": "打ち終わりに平面",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "玄能の打つ面を替える",
+      "rows": [
+        [
+          "打ち始めから終わり近く",
+          "平面で打つ"
+        ],
+        [
+          "打ち終わり",
+          "球面で木の表面への打ち跡を抑える"
+        ]
+      ]
     }
   ]
 }

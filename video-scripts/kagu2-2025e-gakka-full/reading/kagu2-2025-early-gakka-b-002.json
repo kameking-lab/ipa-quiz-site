@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。スツールです。",
+      "say": "正解はハです。腰掛けるためのスツールです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "スツールは腰掛けるための家具で、座面で身体を直接支えます。人体系家具に該当します。身体を直接支えるかどうかに注目すると、収納用や作業用の家具と区別できます。",
+      "say": "ハのスツールは、背もたれのない腰掛けです。座ると座面に体の重さがかかります。人体系家具とは、このように人の体を直接支える家具です。寝るときに体を支えるベッドも同じ分類です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ワゴンは物を載せて移動させるための家具です。人の身体を直接支える家具という分類には当たりません。",
+      "say": "イのワゴンは、物を載せて運ぶ家具です。車輪の上で支えるのは人の体ではなく載せた物です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。書棚は書籍などを収める家具です。収納を目的とし、身体を支えるための家具ではありません。",
+      "say": "ロの書棚は、本を置いて収納する家具です。人が直接その上に腰掛けて使うものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ダイニングテーブルは食事などに使う台です。身体を直接支えるスツールとは分類が異なります。",
+      "say": "ニのダイニングテーブルは、食器を置いて食事をする作業面を支える家具です。人の体を支える主役は、そのテーブルで使う椅子です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "身体を直接支えるかどうかに注目すると、収納用や作業用の家具と区別できます。",
+      "say": "人体系家具は、座面や寝面で体を直接受け止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "書棚",
       "error_span": "書棚",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,8 +191,29 @@
       "verdict": "incorrect",
       "judgement_span": "ダイニングテーブル",
       "error_span": "ダイニングテーブル",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "家具が直接支えるもの",
+      "rows": [
+        [
+          "スツール",
+          "座る人の体"
+        ],
+        [
+          "ワゴン・書棚",
+          "運ぶ物や収納する本"
+        ],
+        [
+          "ダイニングテーブル",
+          "食事をする作業面"
+        ]
+      ]
     }
   ]
 }

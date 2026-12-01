@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。製図のアールは、円や円弧の半径を表します。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "寸法補助記号アールが示すのは半径です。直径と半径は異なるため、アールを直径の記号とする記述は誤りです。図面上の数値を読む際は、記号が指定する寸法の意味も確認します。",
+      "say": "アールを直径とする記述が誤りです。半径は、円の中心からふちまでの距離です。直径は、円のふちから中心を通って反対側まで渡る長さです。アールと一緒の数は、中心からふちまでの長さとして読みます。",
       "transform_codes": [
         "label"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "図面上の数値を読む際は、記号が指定する寸法の意味も確認します。",
+      "say": "製図のアールは、中心から円のふちまでの距離です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,17 +109,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "製図に使用される寸法補助記号Rは、直径を表している",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "直径を表している",
+      "error_span": "直径を表している",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "製図に使用される寸法補助記号Rは、直径を表している",
-      "error_span": "製図に使用される寸法補助記号Rは、直径を表している",
+      "verdict": "correct",
+      "judgement_span": "直径を表している",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "円を測る2つの長さ",
+      "rows": [
+        [
+          "半径 R",
+          "中心から円のふちまで"
+        ],
+        [
+          "直径",
+          "中心を通って円のふちから反対のふちまで"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。角のみ盤で止め穴を作るときは、ほぞ穴の両端を先に掘ります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "止め穴では、まず両端の位置を加工して穴の範囲を定め、その間を掘り進めます。両端を最後にするという手順は適切ではありません。",
+      "say": "穴の両端を最後に掘るという記述です。ほぞ穴は、相手の部材の出っ張りを差し込む穴です。角のみ盤は、木に四角い穴を掘る機械です。止め穴の両端を先に掘って終点を決め、その間の木を掘り取ります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "両端を最後にするという手順は適切ではありません。",
+      "say": "角のみ盤では、止め穴の端の位置を先に決めてから、間を掘ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "角のみ盤で止め穴を掘るときは、ほぞ穴の両端を最後に掘るとよい",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "ほぞ穴の両端を最後に掘る",
+      "error_span": "ほぞ穴の両端を最後に掘る",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "角のみ盤で止め穴を掘るときは、ほぞ穴の両端を最後に掘るとよい",
-      "error_span": "角のみ盤で止め穴を掘るときは、ほぞ穴の両端を最後に掘るとよい",
+      "verdict": "correct",
+      "judgement_span": "ほぞ穴の両端を最後に掘る",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "止め穴を掘る順番",
+      "rows": [
+        [
+          "先に掘る",
+          "ほぞ穴の両端"
+        ],
+        [
+          "後で掘る",
+          "両端の間"
+        ]
+      ]
     }
   ]
 }
