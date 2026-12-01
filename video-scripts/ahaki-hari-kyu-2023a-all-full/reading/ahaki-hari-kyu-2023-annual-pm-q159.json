@@ -1,0 +1,279 @@
+{
+  "question_id": "ahaki-hari-kyu-2023-annual-pm-q159",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_31_harikyu_pm.pdf#page=23",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_31_hk.html"
+  },
+  "original": {
+    "prompt": "次の文で示す症例について、問題159、問題160 の問いに答えよ。\n「40歳の女性。仕事でパソコン作業が多く、午後から締め付けられるような両側性の頭痛を発症する。頭痛は非拍動性で悪心・嘔吐はない。飲酒で増悪しない。」",
+    "conditions": [
+      "考えられる疾患はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "片頭痛"
+      },
+      {
+        "label_official": "2",
+        "text": "群発頭痛"
+      },
+      {
+        "label_official": "3",
+        "text": "緊張型頭痛"
+      },
+      {
+        "label_official": "4",
+        "text": "三叉神経・自律神経性頭痛"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "考えられる疾患はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問159。文で示す症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文で示す症例について、問題159、問題160 の問いに答えよ。40歳の女性。仕事でパソコン作業が多く、午後から締め付けられるような両側性の頭痛を発症する。頭痛は非拍動性で悪心・嘔吐はない。飲酒で増悪しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "考えられる疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。片頭痛。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。群発頭痛。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。緊張型頭痛。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。三叉神経・自律神経性頭痛。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "考えられる疾患はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。緊張型頭痛です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、緊張型頭痛という内容でした。両側の締め付けられるような非拍動性の痛みは緊張型頭痛の典型的な性状である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、片頭痛という内容でした。片頭痛では拍動性の痛みや悪心などが手掛かりになる。設例では締め付け型で悪心がない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、群発頭痛という内容でした。群発頭痛では一側の眼の周囲の強い痛みや、流涙・鼻漏などの自律神経症状を伴うことが多い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、三叉神経・自律神経性頭痛という内容でした。三叉神経・自律神経性頭痛は群発頭痛を含む分類で、一側の痛みと同側の自律神経症状が手掛かりとなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両側が締め付けられる非拍動性の痛みで、悪心や嘔吐を伴わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "片頭痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "群発頭痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "緊張型頭痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "三叉神経・自律神経性頭痛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "文で示す症例",
+      "rows": [
+        [
+          "3番",
+          "両側の締め付けられるような非拍動性の痛みは緊張型頭痛の典型的な性状である"
+        ],
+        [
+          "1番",
+          "片頭痛では拍動性の痛みや悪心などが手掛かりになる"
+        ],
+        [
+          "2番",
+          "群発頭痛では一側の眼の周囲の強い痛みや、流涙・鼻漏などの自律神経症状を伴うことが多い"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}
