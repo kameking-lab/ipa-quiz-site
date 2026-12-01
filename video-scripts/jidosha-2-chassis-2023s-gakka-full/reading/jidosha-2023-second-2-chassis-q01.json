@@ -1,0 +1,318 @@
+{
+  "question_id": "jidosha-2023-second-2-chassis-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示すプラネタリ・ギヤ・ユニットでプラネタリ・キャリヤを固定し、サン・ギヤを矢印の方向に1,300回転させたときのインターナル・ギヤの回転方向と回転数の組み合わせとして、適切なものは次のうちどれか。なお、図中の（ ）内の数値はギヤの歯数を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "矢印と逆の方向に650回転"
+      },
+      {
+        "label_official": "2",
+        "text": "矢印と同じ方向に650回転"
+      },
+      {
+        "label_official": "3",
+        "text": "矢印と逆の方向に2,600回転"
+      },
+      {
+        "label_official": "4",
+        "text": "矢印と同じ方向に2,600回転"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "遊星歯車の回転について。適切なものの組合せはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。遊星歯車の回転。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で説明するプラネタリ、ギヤ、ユニットでプラネタリ、キャリヤを固定し、サン、ギヤを矢印の方向に1300回転させたときのインターナル、ギヤの回転方向と回転数の組み合わせとして、適切なものは次のうちどれか。なお、図中の空欄内の数値はギヤの歯数を示す。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "中央のサン、ギヤは38歯、外側のインターナル、ギヤは76歯です。間にあるピニオンは19歯です。ピニオンを支えるキャリヤを固定します。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、矢印と逆の方向に650回転。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、矢印と同じ方向に650回転。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、矢印と逆の方向に2600回転。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、矢印と同じ方向に2600回転。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "遊星歯車の回転について。適切なものの組合せはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。矢印と逆の方向に650回転。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "回転数は、決めた時間の間に何回まわったかを表す数です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "条件は、サン、ギヤ1300回転、サン38歯、内歯車76歯です。キャリヤが止まっているので、サン、ギヤが動かした同じ数の歯が外側の歯車を通ります。38を76で割ると2分の1。1300回転に掛けると650回転です。歯のかみ合いで外側の歯車はサン、ギヤと逆向きに回ります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、矢印と逆の方向に650回転、という内容でした。キャリヤ固定では内歯車がサン、ギヤと逆方向に回り、回転数は1300掛ける38割る76イコール650回です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、矢印と同じ方向に650回転、という内容でした。650回は合うが、キャリヤ固定ではサン、ギヤと内歯車は逆方向に回る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、矢印と逆の方向に2600回転、という内容でした。回転方向は逆で合うが、内歯車は歯数が2倍なので回転数はサン、ギヤの半分になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、矢印と同じ方向に2600回転、という内容でした。内歯車はサン、ギヤと逆方向に回り、歯数比から回転数は半分になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "キャリヤ固定では内歯車がサン、ギヤと逆方向に回り、回転数は1300掛ける38割る76イコール650回です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "矢印と逆の方向に650回転",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "矢印と同じ方向に650回転",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "矢印と逆の方向に2,600回転",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "矢印と同じ方向に2,600回転",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/automotive/jidosha-2023-second-2-chassis-q01.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/automotive/jidosha-2023-second-2-chassis-q01.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.12",
+        "q1.13"
+      ],
+      "kind": "calc",
+      "title": "遊星歯車の回転",
+      "rows": [
+        [
+          "歯数比",
+          "38 ÷ 76 ＝ 1/2"
+        ],
+        [
+          "外側の回転数",
+          "1,300 × 1/2 ＝ 650回転"
+        ],
+        [
+          "回転方向",
+          "サン・ギヤと逆"
+        ]
+      ],
+      "pinned_numbers": [
+        "サン・ギヤ1,300回転",
+        "サン38歯",
+        "内歯車76歯"
+      ],
+      "progressive": true
+    }
+  ]
+}
