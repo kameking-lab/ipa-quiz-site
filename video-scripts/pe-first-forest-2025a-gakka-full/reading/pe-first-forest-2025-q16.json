@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。雨水は種々のプロセスを経て斜面から流出し、山地河川の流出波形を形成するがの肢です。",
+      "say": "正解は4番。雨の強さの図と、流れ出る水の量の図の名前を逆にした四番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "誤りは名称が逆。",
+      "say": "四番は、山から流れ出る水量の時間変化と、雨の強さの時間変化を取り違えています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "流量、流出強度の時系列はハイドログラフ、降雨強度の時系列はハイエトグラフ。",
+      "say": "流量などを時間に沿って表すのはハイドログラフ、降雨の強さを表すのはハイエトグラフです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "縦軸が水の流出か降雨かを確認する。",
+      "say": "横軸が同じ時間でも、縦軸が流量か降雨の強さかで名前が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。浸透能を超えた降雨によるホートン型流出と、地下水面上昇により飽和域から生じる流出は発生機構が異なる。",
+      "say": "一番は、雨が土へしみ込める速さを越える場合と、土が水でいっぱいになる場合を区別する説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。樹冠に当たった水は滴下、蒸発による遮断損失、樹幹流に分配される。樹冠を通過する雨と林床に届く水の内訳を区別する。",
+      "say": "二番は、枝葉を覆う樹冠に当たった雨の行き先を扱います。落ちる水、蒸発する水、幹を伝う水に分かれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。下層の透水性が小さいと一時的な飽和帯が生じ、斜面方向の土層内流として河道へ流出する。",
+      "say": "三番では、土の下へ水がしみ込みにくいと、一時的に水がたまり、斜面に沿って流れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。合理式は流出係数、降雨強度、流域面積から計画ピーク流量を見積もる方法で、施設の放水路等の設計に用いられる。",
+      "say": "五番の合理式は、雨の強さ、流域の面積、流れ出る割合から、最も多いときの流量を見積もります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "最も不適切な記述を選ぶ問題であり、選択肢4の記述が不適切です。",
+      "say": "降った量を時間で見る図と、川へ出た量を時間で見る図を分けて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -250,7 +250,7 @@
       "judgement_span": "雨水は種々のプロセスを経て斜面から流出し、山地河川の流出波形を形成するが、流出強度の時系列を示した図はハイエトグラフと呼ばれ、これに対して降雨強度の時系列を示した図はハイドログラフと呼ばれている。",
       "error_span": "雨水は種々のプロセスを経て斜面から流出し、山地河川の流出波形を形成するが、流出強度の時系列を示した図はハイエトグラフと呼ばれ、これに対して降雨強度の時系列を示した図はハイドログラフと呼ばれている。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -259,6 +259,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "時間変化を表す図",
+      "rows": [
+        [
+          "ハイエトグラフ",
+          "雨の強さ"
+        ],
+        [
+          "ハイドログラフ",
+          "流量・流出の強さ"
+        ]
+      ]
     }
   ]
 }
