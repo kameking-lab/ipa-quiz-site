@@ -1,0 +1,289 @@
+{
+  "question_id": "jidosha-2024-first-3-diesel-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_3d.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示すギヤ式オイル・ポンプに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ドライブ・ギヤとドリブン・ギヤの回転により、ギヤの吸入口に発生する負圧によってオイルを吸入する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ギヤの歯先とポンプ・ボデーとの隙間の点検には、シックネス・ゲージを用いる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ドライブ・ギヤ及びドリブン・ギヤの側面とポンプ・カバーとの隙間が大きくなると、ポンプの性能が著しく低下する。"
+      },
+      {
+        "label_official": "4",
+        "text": "オイル・ストレーナは、詰まるとリリーフ・バルブが作動する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "潤滑装置について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。潤滑装置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すギヤ式オイル、ポンプに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "潤滑装置の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ドライブ、ギヤとドリブン、ギヤの回転により、ギヤの吸入口に発生する負圧によってオイルを吸入する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ギヤの歯先とポンプ、ボデーとの隙間の点検には、シックネス、ゲージを用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ドライブ、ギヤ及びドリブン、ギヤの側面とポンプ、カバーとの隙間が大きくなると、ポンプの性能が著しく低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。オイル、ストレーナは、詰まるとリリーフ、バルブが作動する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "潤滑装置について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。オイル、ストレーナは、詰まるとリリーフ、バルブが作動する、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、オイル、ストレーナは、詰まるとリリーフ、バルブが作動する、という内容でした。ポンプのリリーフバルブは吐出圧が高くなったときに開きます。吸入口のストレーナが詰まると、通常は吸入量が減って吐出圧が下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ドライブ、ギヤとドリブン、ギヤの回転により、ギヤの吸入口に発生する負圧によってオイルを吸入する、という内容でした。ギヤの歯が離れて空間が広がる吸入口に負圧が生じ、油を吸い込みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ギヤの歯先とポンプ、ボデーとの隙間の点検には、シックネス、ゲージを用いる、という内容でした。すき間に所定の厚さのゲージを差し込んで、歯先と本体のクリアランスを測れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ドライブ、ギヤ及びドリブン、ギヤの側面とポンプ、カバーとの隙間が大きくなると、ポンプの性能が著しく低下する、という内容でした。ギヤ側面のすき間が過大になると吐出側から吸入側へ油が漏れ、吐出圧や供給量が下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "吸入口のストレーナが詰まると、通常は吸入量が減って吐出圧が下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ドライブ・ギヤとドリブン・ギヤの回転により、ギヤの吸入口に発生する負圧によってオイルを吸入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ギヤの歯先とポンプ・ボデーとの隙間の点検には、シックネス・ゲージを用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ドライブ・ギヤ及びドリブン・ギヤの側面とポンプ・カバーとの隙間が大きくなると、ポンプの性能が著しく低下する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "オイル・ストレーナは、詰まるとリリーフ・バルブが作動する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "潤滑装置の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/f1017d583cbda9fa46e69e3d59cb1dedf2c038fc7a95dbfb21f4ba55aebb8dec.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "潤滑装置",
+      "rows": [
+        [
+          "4番の記述",
+          "ポンプのリリーフバルブは吐出圧が高くなったときに開きます。吸入口のストレーナが詰まると"
+        ],
+        [
+          "1番の記述",
+          "ギヤの歯が離れて空間が広がる吸入口に負圧が生じ、油を吸い込みます"
+        ],
+        [
+          "2番の記述",
+          "すき間に所定の厚さのゲージを差し込んで、歯先と本体のクリアランスを測れます"
+        ]
+      ]
+    }
+  ]
+}
