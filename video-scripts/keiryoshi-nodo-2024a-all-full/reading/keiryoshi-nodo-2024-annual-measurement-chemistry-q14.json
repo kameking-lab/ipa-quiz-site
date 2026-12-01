@@ -1,0 +1,334 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-chemistry-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/1_R06kanka.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ベンズアルデヒドとエチレングリコール（1,2-エタンジオール）の o-キシレン溶液に触媒として硫酸を加え、100 ℃で十分に反応させた。主生成物の構造式として正しいものを一つ選べ。ただし、用いたベンズアルデヒドとエチレングリコールの物質量は等しいものとする。",
+    "conditions": [
+      "（構造式は添付の原図を参照。選択肢の文字列は結合関係の補助表記。）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "m-(O–CH₂–CH₂–OH)–C₆H₄–CHO"
+      },
+      {
+        "label_official": "2",
+        "text": "CHOの結合位置を1位として、ベンゼン環の2位と3位をO–CH₂–CH₂–Oで架橋した構造（原図2）"
+      },
+      {
+        "label_official": "3",
+        "text": "CHOの結合位置を1位として、ベンゼン環の3位と4位をO–CH₂–CH₂–Oで架橋した構造（原図3）"
+      },
+      {
+        "label_official": "4",
+        "text": "C₆H₅–CH(OH)–O–CH₂–CH₂–OH"
+      },
+      {
+        "label_official": "5",
+        "text": "C₆H₅–CHをO–CH₂–CH₂–Oで閉環した五員環構造"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "環状アセタールの構造について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-chemistry.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。環状アセタールの構造。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ベンズアルデヒドとエチレングリコール、1、2のエタンジオール、のオーのキシレン溶液に触媒として硫酸を加え、100摂氏度で十分に反応させた。主生成物の構造式として正しいものを一つ選べ。ただし、用いたベンズアルデヒドとエチレングリコールの物質量は等しいものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各選択肢の構造式は結合関係に沿って読みます。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "原図の5肢には、ベンゼン環の枝、酸素を含む輪、または鎖が描かれています。環や鎖のつながりを選択肢として読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ホルミル基がついたベンゼン環で、その基から3番の位置に、酸素、メチレン基2つ、ヒドロキシ基とつながる鎖がつく構造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ホルミル基の位置を1番として、ベンゼン環の2番と3番を、酸素、メチレン基2つ、酸素の鎖でつないだ構造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q14.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ホルミル基の位置を1番として、ベンゼン環の3番と4番を、酸素、メチレン基2つ、酸素の鎖でつないだ構造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q14.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フェニル基につく炭素に、水素とヒドロキシ基があり、酸素、メチレン基2つ、ヒドロキシ基の鎖もつながる構造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q14.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。フェニル基と水素がつく炭素を、酸素、メチレン基2つ、酸素の鎖で閉じた5員環の構造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q14.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "環状アセタールの構造について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q14.c12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。フェニル基と水素がつく炭素を、酸素、メチレン基2つ、酸素の鎖で閉じた5員環の構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q14.c13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「フェニル基と水素がつく炭素を、酸素、メチレン基2つ、酸素の鎖で閉じた5員環の構造」という内容でした。酸触媒下でアルデヒドとジオールが脱水縮合し、五員環の環状アセタールをつくる。元のカルボニル炭素はフェニル基、エイチ、二つのオーに結合し、二つのオーはシーエイチの添え字2、シーエイチの添え字2でつながるので原図5となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ホルミル基がついたベンゼン環で、その基から3番の位置に、酸素、メチレン基2つ、ヒドロキシ基とつながる鎖がつく構造」という内容でした。ベンゼン環に新たなエーテル置換基を導入する反応ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q14.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ホルミル基の位置を1番として、ベンゼン環の2番と3番を、酸素、メチレン基2つ、酸素の鎖でつないだ構造」という内容でした。芳香環の二つの炭素へ酸素を結合させる反応ではなく、シーエイチオーの炭素が反応中心である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q14.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ホルミル基の位置を1番として、ベンゼン環の3番と4番を、酸素、メチレン基2つ、酸素の鎖でつないだ構造」という内容でした。原図3もシーエイチオーを残して芳香環を置換しておりアセタール生成と合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q14.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「フェニル基につく炭素に、水素とヒドロキシ基があり、酸素、メチレン基2つ、ヒドロキシ基の鎖もつながる構造」という内容でした。これはヘミアセタール段階であり、十分に反応した主生成物はさらに脱水して閉環する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q14.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アルデヒドがジオールの2つの酸素と結合すると、元のカルボニル炭素を含む5員環ができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "m-(O–CH₂–CH₂–OH)–C₆H₄–CHO",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q14.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CHOの結合位置を1位として、ベンゼン環の2位と3位をO–CH₂–CH₂–Oで架橋した構造（原図2）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q14.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "CHOの結合位置を1位として、ベンゼン環の3位と4位をO–CH₂–CH₂–Oで架橋した構造（原図3）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q14.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C₆H₅–CH(OH)–O–CH₂–CH₂–OH",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q14.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "C₆H₅–CHをO–CH₂–CH₂–Oで閉環した五員環構造",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-chemistry.q14.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "数値の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "o",
+      "meaning": "英字・略号",
+      "reading": "オー"
+    },
+    {
+      "literal": "-",
+      "meaning": "式または区切りの記号",
+      "reading": "の"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添え字",
+      "reading": "の添え字2"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字・略号",
+      "reading": "オー"
+    },
+    {
+      "literal": "CH",
+      "meaning": "英字・略号",
+      "reading": "シーエイチ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "–",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "CHO",
+      "meaning": "英字・略号",
+      "reading": "シーエイチオー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": "原図の5肢には、ベンゼン環の枝、酸素を含む輪、または鎖が描かれています。環や鎖のつながりを選択肢として読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanka-q14.png"
+  ]
+}

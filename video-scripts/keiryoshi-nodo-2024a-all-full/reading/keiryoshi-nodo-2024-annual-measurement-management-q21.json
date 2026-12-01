@@ -1,0 +1,340 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-management-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "次の（ア）～（ウ）は、品質管理で用いられる、管理図、パレート図、ヒストグラムについて説明したものである。図の名称と説明文の組合せとして正しいものを下の中から一つ選べ。",
+    "conditions": [
+      "（ア）不具合原因等の項目別にデータを集計し、出現頻度の高い順に項目を並べた棒グラフを描くとともに、出現頻度の累積百分率を折れ線グラフとして重ね書きした図で、どの項目を重点的に対処すればよいかを検討するために用いることができる。",
+      "（イ）測定値等のデータが存在する範囲をいくつかの区間に分割し、区間ごとのデータの出現頻度を、出現頻度に比例する面積をもち、区間幅を横幅にもつ長方形を並べて表現した図で、データの分布を視覚的に表現するために用いることができる。",
+      "（ウ）管理限界とともに、サンプルの一連の測定値または統計量の値を、時間等の特定の順序で打点したもので、工程が統計的管理状態にあるか否かを判断するために用いることができる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：ヒストグラム、イ：パレート図、ウ：管理図"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：ヒストグラム、イ：管理図、ウ：パレート図"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：管理図、イ：ヒストグラム、ウ：パレート図"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：パレート図、イ：管理図、ウ：ヒストグラム"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：パレート図、イ：ヒストグラム、ウ：管理図"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "品質管理の3種類の図について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。品質管理の3種類の図。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄アから空欄ウは、品質管理で用いられる、管理図、パレート図、ヒストグラムについて説明したものである。図の名称と説明文の組合せとして正しいものを下の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄ア不具合原因等の項目別にデータを集計し、出現頻度の高い順に項目を並べた棒グラフを描くとともに、出現頻度の累積百分率を折れ線グラフとして重ね書きした図で、どの項目を重点的に対処すればよいかを検討するために用いることができる。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "空欄イ測定値等のデータが存在する範囲をいくつかの区間に分割し、区間ごとのデータの出現頻度を、出現頻度に比例する面積をもち、区間幅を横幅にもつ長方形を並べて表現した図で、データの分布を視覚的に表現するために用いることができる。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "空欄ウ管理限界とともに、サンプルの一連の測定値または統計量の値を、時間等の特定の順序で打点したもので、工程が統計的管理状態にあるか否かを判断するために用いることができる。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c07",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "選択肢の表は、本文で説明するあ、い、うの順に、図の名称を組み合わせています。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。あ。ヒストグラム、い。パレート図、う。管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q21.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。あ。ヒストグラム、い。管理図、う。パレート図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q21.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。あ。管理図、い。ヒストグラム、う。パレート図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q21.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。あ。パレート図、い。管理図、う。ヒストグラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q21.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。あ。パレート図、い。ヒストグラム、う。管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q21.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質管理の3種類の図について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q21.c14",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。あ。パレート図、い。ヒストグラム、う。管理図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q21.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「あ。パレート図、い。ヒストグラム、う。管理図」という内容でした。頻度順の棒と累積比率の折れ線を重ねるアはパレート図、区間ごとの分布を面積で表すイはヒストグラム、時間順の統計量と管理限界を示すウは管理図。組合せ5が合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q21.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「あ。ヒストグラム、い。パレート図、う。管理図」という内容でした。アとイを逆にしている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q21.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「あ。ヒストグラム、い。管理図、う。パレート図」という内容でした。三つとも説明に対応しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q21.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「あ。管理図、い。ヒストグラム、う。パレート図」という内容でした。アとウを取り違えている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q21.c19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「あ。パレート図、い。管理図、う。ヒストグラム」という内容でした。イとウを取り違えている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q21.c20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "頻度順はパレート図、量の分布はヒストグラム、時間に沿う変化は管理図で表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：ヒストグラム、イ：パレート図、ウ：管理図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q21.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：ヒストグラム、イ：管理図、ウ：パレート図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q21.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：管理図、イ：ヒストグラム、ウ：パレート図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q21.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：パレート図、イ：管理図、ウ：ヒストグラム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q21.c19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：パレート図、イ：ヒストグラム、ウ：管理図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q21.c15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "選択肢の表は、本文で説明するあ、い、うの順に、図の名称を組み合わせています。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanri-q21.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-management.q21.c15",
+        "measurement-management.q21.c20"
+      ],
+      "kind": "table",
+      "title": "品質管理の3種類の図",
+      "rows": [
+        [
+          "パレート図",
+          "頻度順の棒と累積比率"
+        ],
+        [
+          "ヒストグラム",
+          "区間別の頻度分布"
+        ],
+        [
+          "管理図",
+          "時系列と管理限界"
+        ]
+      ]
+    }
+  ]
+}

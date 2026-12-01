@@ -1,0 +1,427 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-management-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "図(a)、(b)、(c)は、3台の測定器A、B、Cについて、標準の値Mに対する測定器の読みyの値と、その関係式をグラフで示したものである。測定器の比較についての下の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [
+      "ここで、各図で感度係数をそれぞれβ_a、β_b、β_cで表しており、縦軸、横軸のスケールは同じとする。また、記号≈は両辺がほぼ等しいことを示す。",
+      "図　標準の値Mと測定器の読みyの関係（原図参照）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "測定のSN比の大きさを比較することで、測定器の校正後の誤差の比較を行うことができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "測定器の感度係数がβ_a>β_bで誤差分散がσ_a²≈σ_b²の関係にある場合、測定器Bより測定器Aの方がSN比は大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "測定器の感度係数がβ_b<β_cのとき、測定器Cが測定器BよりSN比が大きくなるとは限らない。"
+      },
+      {
+        "label_official": "4",
+        "text": "測定器の感度係数がβ_a≈β_cで誤差分散がσ_a²<σ_c²の関係にある場合、測定器Cより測定器Aの方がSN比は大きくなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "測定器の感度係数がβ_a=2β_bで誤差分散がσ_a²≈σ_b²の関係にある場合、測定器AのSN比は測定器Bの約2倍大きくなる。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "測定器の感度とばらつきについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。測定器の感度とばらつき。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図、エー、ビー、シー、は、3台の測定器エー、ビー、シーについて、標準の値エムに対する測定器の読みワイの値と、その関係式をグラフで示したものである。測定器の比較についての下の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各グラフで感度係数をベータの添え字エー、ビー、シーで表します。縦軸と横軸の目盛りは同じです。およそ等しいという記号は、両辺がほぼ等しいことを表します。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "グラフは次に説明します。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つのグラフは横が標準の値エム、縦が測定器の読みワイで、すべて同じ目盛りです。測定器エーの直線は急で、点は近くに集まります。ビーの直線はエーより緩く、点のまとまり方は似ています。シーの直線はエーと同程度の傾きで、点が大きく散らばります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。測定のエスエヌ比の大きさを比較することで、測定器の校正後の誤差の比較を行うことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q16.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。測定器の感度係数がベータの添え字エーより大きいベータの添え字ビーで誤差分散がシグマの添え字エーの2乗およそ等しいシグマの添え字ビーの2乗の関係にある場合、測定器ビーより測定器エーの方がエスエヌ比は大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q16.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。測定器の感度係数がベータの添え字ビーより小さいベータの添え字シーのとき、測定器シーが測定器ビーよりエスエヌ比が大きくなるとは限らない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q16.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。測定器の感度係数がベータの添え字エーおよそ等しいベータの添え字シーで誤差分散がシグマの添え字エーの2乗はシグマより小さいの添え字シーの2乗の関係にある場合、測定器シーより測定器エーの方がエスエヌ比は大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q16.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。測定器の感度係数がベータの添え字エーイコール2ベータの添え字ビーで誤差分散がシグマの添え字エーの2乗およそ等しいシグマの添え字ビーの2乗の関係にある場合、測定器エーのエスエヌ比は測定器ビーの約2倍大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q16.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定器の感度とばらつきについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q16.c13",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。測定器の感度係数がベータの添え字エーイコール2ベータの添え字ビーで誤差分散がシグマの添え字エーの2乗およそ等しいシグマの添え字ビーの2乗の関係にある場合、測定器エーのエスエヌ比は測定器ビーの約2倍大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q16.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「測定器の感度係数がベータの添え字エーイコール2ベータの添え字ビーで誤差分散がシグマの添え字エーの2乗およそ等しいシグマの添え字ビーの2乗の関係にある場合、測定器エーのエスエヌ比は測定器ビーの約2倍大きくなる」という内容でした。エスエヌ比は、感度の2乗を誤差の分散で割った値です。読みの散らばりがほぼ同じという条件なら、感度2倍は、2の2乗で約4倍のエスエヌ比になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q16.c15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「測定のエスエヌ比の大きさを比較することで、測定器の校正後の誤差の比較を行うことができる」という内容でした。校正後の誤差分散は1、イータなので比較できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q16.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「測定器の感度係数がベータの添え字エーより大きいベータの添え字ビーで誤差分散がシグマの添え字エーの2乗およそ等しいシグマの添え字ビーの2乗の関係にある場合、測定器ビーより測定器エーの方がエスエヌ比は大きくなる」という内容でした。分母がほぼ同じで分子ベータの2乗の大きいエーのエスエヌ比が大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q16.c17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「測定器の感度係数がベータの添え字ビーより小さいベータの添え字シーのとき、測定器シーが測定器ビーよりエスエヌ比が大きくなるとは限らない」という内容でした。シーの誤差分散が大きければ感度の増大を打ち消すため断定できない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q16.c18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「測定器の感度係数がベータの添え字エーおよそ等しいベータの添え字シーで誤差分散がシグマの添え字エーの2乗はシグマより小さいの添え字シーの2乗の関係にある場合、測定器シーより測定器エーの方がエスエヌ比は大きくなる」という内容でした。感度がほぼ同じなら分散の小さいエーのエスエヌ比が大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q16.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "感度が2倍で誤差の分散が同程度なら、信号対雑音比は約4倍です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測定のSN比の大きさを比較することで、測定器の校正後の誤差の比較を行うことができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q16.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "測定器の感度係数がβ_a>β_bで誤差分散がσ_a²≈σ_b²の関係にある場合、測定器Bより測定器Aの方がSN比は大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q16.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "測定器の感度係数がβ_b<β_cのとき、測定器Cが測定器BよりSN比が大きくなるとは限らない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q16.c17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "測定器の感度係数がβ_a≈β_cで誤差分散がσ_a²<σ_c²の関係にある場合、測定器Cより測定器Aの方がSN比は大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q16.c18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "測定器の感度係数がβ_a=2β_bで誤差分散がσ_a²≈σ_b²の関係にある場合、測定器AのSN比は測定器Bの約2倍大きくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q16.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "SN",
+      "meaning": "英字・略号",
+      "reading": "エスエヌ"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "_a",
+      "meaning": "添え字",
+      "reading": "の添え字エー"
+    },
+    {
+      "literal": "_b",
+      "meaning": "添え字",
+      "reading": "の添え字ビー"
+    },
+    {
+      "literal": "β",
+      "meaning": "数式の記号",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "σ",
+      "meaning": "数式の記号",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "≈",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "およそ等しい"
+    },
+    {
+      "literal": ">",
+      "meaning": "式または区切りの記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "_c",
+      "meaning": "添え字",
+      "reading": "の添え字シー"
+    },
+    {
+      "literal": "<",
+      "meaning": "大小関係",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "η",
+      "meaning": "数式の記号",
+      "reading": "イータ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つのグラフは横が標準の値エム、縦が測定器の読みワイで、すべて同じ目盛りです。測定器エーの直線は急で、点は近くに集まります。ビーの直線はエーより緩く、点のまとまり方は似ています。シーの直線はエーと同程度の傾きで、点が大きく散らばります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanri-q16.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-management.q16.c14",
+      "kind": "calc",
+      "title": "測定器の感度とばらつき",
+      "rows": [
+        [
+          "比較条件",
+          "βA＝2βB、σA²≒σB²"
+        ],
+        [
+          "信号対雑音比",
+          "感度の2乗÷分散"
+        ],
+        [
+          "AとB",
+          "(2倍)²＝約4倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "感度2倍",
+        "分散は同程度",
+        "SN比約4倍"
+      ],
+      "progressive": true
+    }
+  ]
+}

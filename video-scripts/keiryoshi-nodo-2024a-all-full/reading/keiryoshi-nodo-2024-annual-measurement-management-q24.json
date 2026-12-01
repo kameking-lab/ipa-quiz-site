@@ -1,0 +1,273 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-management-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "「JIS Z9020-2 管理図－第2部：シューハート管理図」に基づくシューハート管理図（以下、単に管理図という）についての次の記述のうち、誤っているものを一つ選べ。ここで、標準値とは管理図による管理のために事前に与えられた工程のパラメータの値をいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管理図には、管理特性に対応して、計量値管理図と計数値管理図の二種類がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "標準値には、規定の要求値や目標値、工程が管理状態にあるときの長期にわたるデータから推定した値などがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "標準値は、工程のデータを基にするので、工程における生産コストやサービスの必要性に関わる経済性に配慮して定めることはない。"
+      },
+      {
+        "label_official": "4",
+        "text": "標準値が与えられていない場合の管理図は、工程を統計的管理状態にすることを目的として、偶然原因以外による変動を検出するために用いる。"
+      },
+      {
+        "label_official": "5",
+        "text": "標準値が与えられている場合の管理図では、複数の観測値からなる群の統計量の値と、それに対応する標準値との差異が、偶然原因だけによる変動から予測されるばらつきの大きさとは異なるかどうかを統計的に判断する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "シューハート管理図について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。シューハート管理図。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「ジスゼット9020引く2管理図マイナス第2部。シューハート管理図」に基づくシューハート管理図、以下、単に管理図という、についての次の記述のうち、誤っているものを一つ選べ。ここで、標準値とは管理図による管理のために事前に与えられた工程のパラメータの値をいう。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q24.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管理図には、管理特性に対応して、計量値管理図と計数値管理図の二種類がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q24.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。標準値には、規定の要求値や目標値、工程が管理状態にあるときの長期にわたるデータから推定した値などがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q24.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。標準値は、工程のデータを基にするので、工程における生産コストやサービスの必要性に関わる経済性に配慮して定めることはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q24.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。標準値が与えられていない場合の管理図は、工程を統計的管理状態にすることを目的として、偶然原因以外による変動を検出するために用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q24.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。標準値が与えられている場合の管理図では、複数の観測値からなる群の統計量の値と、それに対応する標準値との差異が、偶然原因だけによる変動から予測されるばらつきの大きさとは異なるかどうかを統計的に判断する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q24.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シューハート管理図について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q24.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。標準値は、工程のデータを基にするので、工程における生産コストやサービスの必要性に関わる経済性に配慮して定めることはない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q24.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「標準値は、工程のデータを基にするので、工程における生産コストやサービスの必要性に関わる経済性に配慮して定めることはない」という内容でした。標準値を定める際には技術的要求だけでなく、生産コストやサービスの必要性など経済的な事情も考慮できる。経済性に配慮することはないとする3が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q24.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「管理図には、管理特性に対応して、計量値管理図と計数値管理図の二種類がある」という内容でした。連続的な測定値と個数、比率等に対応する管理図の分類である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q24.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「標準値には、規定の要求値や目標値、工程が管理状態にあるときの長期にわたるデータから推定した値などがある」という内容でした。要求値、目標値、安定状態の過去データからの推定値などが参照される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q24.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「標準値が与えられていない場合の管理図は、工程を統計的管理状態にすることを目的として、偶然原因以外による変動を検出するために用いる」という内容でした。特別な原因による変動を見つけ、工程を安定させるために使う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q24.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「標準値が与えられている場合の管理図では、複数の観測値からなる群の統計量の値と、それに対応する標準値との差異が、偶然原因だけによる変動から予測されるばらつきの大きさとは異なるかどうかを統計的に判断する」という内容でした。群統計量と既定の標準値との違いを偶然変動と比較して判断する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q24.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "管理図の標準値を決めるときは、技術面に加え費用などの経済面も考慮します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "管理図には、管理特性に対応して、計量値管理図と計数値管理図の二種類がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q24.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "標準値には、規定の要求値や目標値、工程が管理状態にあるときの長期にわたるデータから推定した値などがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q24.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "標準値は、工程のデータを基にするので、工程における生産コストやサービスの必要性に関わる経済性に配慮して定めることはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q24.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "標準値が与えられていない場合の管理図は、工程を統計的管理状態にすることを目的として、偶然原因以外による変動を検出するために用いる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q24.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "標準値が与えられている場合の管理図では、複数の観測値からなる群の統計量の値と、それに対応する標準値との差異が、偶然原因だけによる変動から予測されるばらつきの大きさとは異なるかどうかを統計的に判断する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q24.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "略語",
+      "reading": "ジス"
+    },
+    {
+      "literal": "-",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "−",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "Z",
+      "meaning": "英字・略号",
+      "reading": "ゼット"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ]
+}

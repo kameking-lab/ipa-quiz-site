@@ -1,0 +1,296 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-chemistry-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/1_R06kanka.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "質量百分率60 %のふっ化水素酸（HF）（比重1.2）のモル濃度（mol L⁻¹）は幾らか。次の中から最も近いものを一つ選べ。ただし、HFの分子量は20.0とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15 mol L⁻¹"
+      },
+      {
+        "label_official": "2",
+        "text": "18 mol L⁻¹"
+      },
+      {
+        "label_official": "3",
+        "text": "30 mol L⁻¹"
+      },
+      {
+        "label_official": "4",
+        "text": "36 mol L⁻¹"
+      },
+      {
+        "label_official": "5",
+        "text": "60 mol L⁻¹"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ふっ化水素酸のモル濃度に最も近いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-chemistry.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。ふっ化水素酸のモル濃度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量百分率60パーセントのふっ化水素酸、化学式エイチエフ、比重1.2のモル濃度は1リットル当たり何モルか。最も近いものを1つ選んでください。ただし、ふっ化水素の分子量は20.0とします。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q7.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q7.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。18モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。36モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q7.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。60モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q7.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ふっ化水素酸のモル濃度に最も近いものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q7.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。36モル毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q7.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「36モル毎リットル」という内容でした。溶液1リットルは比重1.2なので1200グラムです。60パーセントが溶けているふっ化水素なので、1200に0.60を掛けて720グラム。分子量20.0なので、720を20.0で割って36モル毎リットルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q7.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「15モル毎リットル」という内容でした。1リットル中のエイチエフは300グラムではなく720グラムである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「18モル毎リットル」という内容でした。18モルは溶液0.5リットルに含まれる物質量であり、モル濃度は36となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q7.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「30モル毎リットル」という内容でした。比重を1とすると30となるが、比重1.2を掛ける必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q7.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「60モル毎リットル」という内容でした。60は質量百分率の数値でありモル濃度ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q7.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1リットルの溶液に溶けている物質の質量を出し、1モルの質量で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15 mol L⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q7.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "18 mol L⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q7.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30 mol L⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q7.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "36 mol L⁻¹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-chemistry.q7.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "60 mol L⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q7.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mol L⁻¹",
+      "meaning": "濃度の単位",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "HF",
+      "meaning": "英字・略号",
+      "reading": "エイチエフ"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-chemistry.q7.c10",
+      "kind": "calc",
+      "title": "ふっ化水素酸のモル濃度",
+      "rows": [
+        [
+          "溶液1 Lの質量",
+          "1200 g"
+        ],
+        [
+          "溶質の質量",
+          "1200×0.60＝720 g"
+        ],
+        [
+          "濃度",
+          "720÷20.0＝36 mol/L"
+        ]
+      ],
+      "pinned_numbers": [
+        "1 L",
+        "60 %",
+        "20.0 g/mol",
+        "36 mol/L"
+      ],
+      "progressive": true
+    }
+  ]
+}

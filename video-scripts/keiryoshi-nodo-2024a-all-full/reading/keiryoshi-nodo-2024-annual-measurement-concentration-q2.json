@@ -1,0 +1,282 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-concentration-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/3_R06kannou.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "硝酸イオン（NO₃⁻）と亜硝酸イオン（NO₂⁻）が含まれる溶液の窒素濃度を測定し、得られた濃度を硝酸イオン濃度に換算したところ184 mg/Lであった。一方、この溶液に含まれる亜硝酸イオン濃度を測定したところ92.0 mg/Lであった。このとき、この溶液に含まれる硝酸イオン濃度として最も近いものを、次の中から一つ選べ。ただし、硝酸イオンおよび亜硝酸イオン以外に窒素濃度に影響する成分は含まないものとする。また、窒素および酸素の原子量はそれぞれ14.0および16.0とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "45 mg/L"
+      },
+      {
+        "label_official": "2",
+        "text": "60 mg/L"
+      },
+      {
+        "label_official": "3",
+        "text": "92 mg/L"
+      },
+      {
+        "label_official": "4",
+        "text": "124 mg/L"
+      },
+      {
+        "label_official": "5",
+        "text": "156 mg/L"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "硝酸イオンの濃度換算について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-concentration.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。硝酸イオンの濃度換算。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-concentration.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "硝酸イオン、硝酸イオン、と亜硝酸イオン、亜硝酸イオン、が含まれる溶液の窒素濃度を測定し、得られた濃度を硝酸イオン濃度に換算したところ184ミリグラム毎リットルであった。一方、この溶液に含まれる亜硝酸イオン濃度を測定したところ92.0ミリグラム毎リットルであった。このとき、この溶液に含まれる硝酸イオン濃度として最も近いものを、次の中から一つ選べ。ただし、硝酸イオンおよび亜硝酸イオン以外に窒素濃度に影響する成分は含まないものとする。また、窒素および酸素の原子量はそれぞれ14.0および16.0とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-concentration.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。45ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-concentration.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。60ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-concentration.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。92ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-concentration.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。124ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-concentration.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。156ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-concentration.q2.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "硝酸イオンの濃度換算について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-concentration.q2.c09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。60ミリグラム毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-concentration.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「60ミリグラム毎リットル」という内容でした。亜硝酸イオンは窒素1個と酸素2個なので式量46、硝酸イオンは酸素が3個なので式量62です。92.0を46で割ると亜硝酸イオンは毎リットル2.00ミリモルです。同じモル数の硝酸イオンは2.00掛ける62で124ミリグラム毎リットルです。全量を硝酸イオンに換算した184から124を引き、実際の硝酸イオンは60ミリグラム毎リットルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-concentration.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「45ミリグラム毎リットル」という内容でした。45では全窒素の硝酸換算値が169ミリグラム毎リットルとなり不足する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-concentration.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「92ミリグラム毎リットル」という内容でした。両イオンの式量が違うので184引く92.0とは計算できない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-concentration.q2.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「124ミリグラム毎リットル」という内容でした。124は亜硝酸分の硝酸換算値であり、求める残りの硝酸濃度ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-concentration.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「156ミリグラム毎リットル」という内容でした。全窒素の硝酸換算値を満たさず、硝酸分を過大に見積もっている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-concentration.q2.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "亜硝酸イオンを同じモル数の硝酸イオンの質量に換算し、全量の換算値から引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "45 mg/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-concentration.q2.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "60 mg/L",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-concentration.q2.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "92 mg/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-concentration.q2.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "124 mg/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-concentration.q2.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "156 mg/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-concentration.q2.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg/L",
+      "meaning": "数値の単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-concentration.q2.c10",
+      "kind": "calc",
+      "title": "硝酸イオンの濃度換算",
+      "rows": [
+        [
+          "亜硝酸イオンの物質量",
+          "92.0÷46＝2.00 mmol/L"
+        ],
+        [
+          "硝酸イオン換算",
+          "2.00×62＝124 mg/L"
+        ],
+        [
+          "実際の硝酸イオン",
+          "184−124＝60 mg/L"
+        ]
+      ],
+      "pinned_numbers": [
+        "184 mg/L",
+        "92.0 mg/L",
+        "46 g/mol",
+        "62 g/mol",
+        "60 mg/L"
+      ],
+      "progressive": true
+    }
+  ]
+}

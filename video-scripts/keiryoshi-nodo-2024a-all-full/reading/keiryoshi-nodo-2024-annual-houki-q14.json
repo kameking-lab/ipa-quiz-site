@@ -1,0 +1,335 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-houki-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/5_R06houki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf",
+    "law_reference_date": "2024-12-15"
+  },
+  "original": {
+    "prompt": "指定製造事業者に関する次の記述の（ア）～（ウ）に入る語句の組合せとして、正しいものを一つ選べ。",
+    "conditions": [
+      "指定製造事業者は、その指定に係る工場又は事業場において、（ア）特定計量器を製造するときは、当該特定計量器が経済産業省令で定める技術上の基準に適合し、かつ、その器差が経済産業省令で定める（イ）を超えないようにしなければならない。",
+      "また、指定製造事業者は、経済産業省令で定めるところにより、その指定に係る工場又は事業場において製造する（ア）特定計量器について、（ウ）を行い、その（ウ）記録を作成し、これを保存しなければならない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：法第76条第1項の承認に係る型式に属する、イ：検定公差、ウ：検定"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：取引又は証明における計量に使用する、イ：使用公差、ウ：検定"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：取引又は証明における計量に使用する、イ：使用公差、ウ：検査"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：法第76条第1項の承認に係る型式に属する、イ：使用公差、ウ：検査"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：法第76条第1項の承認に係る型式に属する、イ：検定公差、ウ：検査"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "指定製造事業者の検査について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。指定製造事業者の検査。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q14.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "指定製造事業者に関する次の記述の空欄アから空欄ウに入る語句の組合せとして、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q14.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "指定製造事業者は、その指定に係る工場又は事業場において、空欄ア特定計量器を製造するときは、当該特定計量器が経済産業省令で定める技術上の基準に適合し、かつ、その器差が経済産業省令で定める空欄イを超えないようにしなければならない。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q14.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "また、指定製造事業者は、経済産業省令で定めるところにより、その指定に係る工場又は事業場において製造する空欄ア特定計量器について、空欄ウを行い、その空欄ウ記録を作成し、これを保存しなければならない。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q14.c06",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の列は、あが対象となる計量器、いが許される誤差、うが製造者自身で行う作業です。選択肢ごとに読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。あ。法第76条第1項の承認に係る型式に属する、い。検定公差、う。検定。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。あ。取引又は証明における計量に使用する、い。使用公差、う。検定。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。あ。取引又は証明における計量に使用する、い。使用公差、う。検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。あ。法第76条第1項の承認に係る型式に属する、い。使用公差、う。検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。あ。法第76条第1項の承認に係る型式に属する、い。検定公差、う。検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "houki.q14.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定製造事業者の検査について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q14.c13",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。あ。法第76条第1項の承認に係る型式に属する、い。検定公差、う。検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "houki.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「あ。法第76条第1項の承認に係る型式に属する、い。検定公差、う。検査」という内容でした。指定製造事業者の義務は承認型式に属する計量器に係り、器差は検定公差以内とし、自ら検査して記録を作成、保存する。使用公差や行政の検定と区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "houki.q14.c15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「あ。法第76条第1項の承認に係る型式に属する、い。検定公差、う。検定」という内容でした。対象と公差は合うが、行うのは検査であり検定ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「あ。取引又は証明における計量に使用する、い。使用公差、う。検定」という内容でした。対象の表現、公差、検定の全てが異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「あ。取引又は証明における計量に使用する、い。使用公差、う。検査」という内容でした。検査は合うが対象と使用公差が異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「あ。法第76条第1項の承認に係る型式に属する、い。使用公差、う。検査」という内容でした。対象と検査は合うが、公差は検定公差。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "承認された型式について、製造者は検定公差を守り、自らの検査の記録を保存します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：法第76条第1項の承認に係る型式に属する、イ：検定公差、ウ：検定",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：取引又は証明における計量に使用する、イ：使用公差、ウ：検定",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：取引又は証明における計量に使用する、イ：使用公差、ウ：検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：法第76条第1項の承認に係る型式に属する、イ：使用公差、ウ：検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ア：法第76条第1項の承認に係る型式に属する、イ：検定公差、ウ：検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q14.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の列は、あが対象となる計量器、いが許される誤差、うが製造者自身で行う作業です。選択肢ごとに読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/houki-q14.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q14.c14",
+        "houki.q14.c19"
+      ],
+      "kind": "table",
+      "title": "指定製造事業者の検査",
+      "rows": [
+        [
+          "対象",
+          "承認された型式"
+        ],
+        [
+          "誤差の上限",
+          "検定公差"
+        ],
+        [
+          "製造者の義務",
+          "検査の記録を保存"
+        ]
+      ]
+    }
+  ]
+}

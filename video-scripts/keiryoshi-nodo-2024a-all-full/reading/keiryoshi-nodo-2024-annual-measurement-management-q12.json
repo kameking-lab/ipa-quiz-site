@@ -1,0 +1,258 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-management-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "標準とトレーサビリティに関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "測定標準は、測定器の校正や測定の信頼性の確認などに用いるため、量の値とその不確かさが明確になっていることが必須である。"
+      },
+      {
+        "label_official": "2",
+        "text": "「標準不確かさが1 µΩの100 Ω測定標準抵抗器」は、量の定義を現示した測定標準の一つである。"
+      },
+      {
+        "label_official": "3",
+        "text": "実用標準とは、測定器又は測定システムを校正又は検証するために、日常的に用いる測定標準のことである。"
+      },
+      {
+        "label_official": "4",
+        "text": "分析機器の校正や管理で使用される標準物質は、不確かさが不明であっても、量の値が明確であれば、トレーサビリティを確保するための測定標準として使用することができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "測定結果の相対的な大小関係の把握のみが目的の場合、SIへのトレーサビリティの確保は必要ではないことがある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "測定標準と不確かさについて、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。測定標準と不確かさ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準とトレーサビリティに関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。測定標準は、測定器の校正や測定の信頼性の確認などに用いるため、量の値とその不確かさが明確になっていることが必須である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「標準不確かさが1 µオメガの100オーム測定標準抵抗器」は、量の定義を現示した測定標準の一つである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。実用標準とは、測定器又は測定システムを校正又は検証するために、日常的に用いる測定標準のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分析機器の校正や管理で使用される標準物質は、不確かさが不明であっても、量の値が明確であれば、トレーサビリティを確保するための測定標準として使用することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q12.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。測定結果の相対的な大小関係の把握のみが目的の場合、エスアイへのトレーサビリティの確保は必要ではないことがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q12.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定標準と不確かさについて、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q12.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。分析機器の校正や管理で使用される標準物質は、不確かさが不明であっても、量の値が明確であれば、トレーサビリティを確保するための測定標準として使用することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「分析機器の校正や管理で使用される標準物質は、不確かさが不明であっても、量の値が明確であれば、トレーサビリティを確保するための測定標準として使用することができる」という内容でした。測定標準を通じてトレーサビリティを確保するには、量の値だけでなく不確かさの評価が必要。不確かさ不明でもよいとする4が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「測定標準は、測定器の校正や測定の信頼性の確認などに用いるため、量の値とその不確かさが明確になっていることが必須である」という内容でした。測定標準には量の値とその不確かさが必要。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「「標準不確かさが1 µオメガの100オーム測定標準抵抗器」は、量の定義を現示した測定標準の一つである」という内容でした。既知の量の値と不確かさをもつ抵抗器は測定標準となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q12.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「実用標準とは、測定器又は測定システムを校正又は検証するために、日常的に用いる測定標準のことである」という内容でした。日常の校正、検証に用いる実用標準の説明に合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q12.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「測定結果の相対的な大小関係の把握のみが目的の場合、エスアイへのトレーサビリティの確保は必要ではないことがある」という内容でした。目的に応じて合意標準への相対比較で足りる場合がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q12.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "標準により値を受け渡すときは、その値の不確かさも受け渡します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測定標準は、測定器の校正や測定の信頼性の確認などに用いるため、量の値とその不確かさが明確になっていることが必須である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q12.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「標準不確かさが1 µΩの100 Ω測定標準抵抗器」は、量の定義を現示した測定標準の一つである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q12.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "実用標準とは、測定器又は測定システムを校正又は検証するために、日常的に用いる測定標準のことである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q12.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "分析機器の校正や管理で使用される標準物質は、不確かさが不明であっても、量の値が明確であれば、トレーサビリティを確保するための測定標準として使用することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q12.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "測定結果の相対的な大小関係の把握のみが目的の場合、SIへのトレーサビリティの確保は必要ではないことがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q12.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数式の記号",
+      "reading": "オメガ"
+    },
+    {
+      "literal": "SI",
+      "meaning": "英字・略号",
+      "reading": "エスアイ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ]
+}

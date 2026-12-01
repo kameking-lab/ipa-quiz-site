@@ -1,0 +1,311 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-chemistry-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/1_R06kanka.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "電子ボルト（eV）はエネルギーの単位の一つであり、光子、電子、原子などのエネルギーの単位として用いられる。1 eVは、電気素量 e（= 1.602176634×10⁻¹⁹ C）をもつ荷電粒子が真空中で1 Vの電位差で加速されるときに得る運動エネルギーで1.602176634×10⁻¹⁹ Jである。いま、E（eV）のエネルギーをもつ光子の波長が λ（m）であるとき、E と λ の関係を示す式として正しいものを次の中から一つ選べ。ただし、プランク定数は h（J s）、真空中の光速は c（m s⁻¹）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "E = hλ/(ce)"
+      },
+      {
+        "label_official": "2",
+        "text": "E = he/(cλ)"
+      },
+      {
+        "label_official": "3",
+        "text": "E = hc/(eλ)"
+      },
+      {
+        "label_official": "4",
+        "text": "E = λe/(hc)"
+      },
+      {
+        "label_official": "5",
+        "text": "E = λc/(he)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "光子のエネルギーと波長の関係を示す正しい式を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-chemistry.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。光子のエネルギー。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子ボルト、記号イーブイはエネルギーの単位の1つで、光子、電子、原子などに用います。電気素量イーは、1.602176634掛ける10のマイナス19乗クーロンです。1電子ボルトは、この電荷を持つ荷電粒子が真空中で1ボルトの電位差で加速されるときに得る運動エネルギーです。その値は1.602176634掛ける10のマイナス19乗ジュールです。エネルギーがイー電子ボルトの光子の波長をラムダメートルとするとき、エネルギーのイーと波長ラムダの関係を示す正しいものを1つ選んでください。ただし、プランク定数をエイチ、単位はジュール秒、真空中の光速をシー、単位はメートル毎秒とします。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q6.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大文字のイーは、エイチとラムダの積を、シーと電気素量イーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q6.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大文字のイーは、エイチと電気素量イーの積を、シーとラムダの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大文字のイーは、エイチとシーの積を、電気素量イーとラムダの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大文字のイーは、ラムダと電気素量イーの積を、エイチとシーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q6.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大文字のイーは、ラムダとシーの積を、エイチと電気素量イーの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q6.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光子のエネルギーと波長の関係を示す正しい式を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q6.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。大文字のイーは、エイチとシーの積を、電気素量イーとラムダの積で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q6.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「大文字のイーは、エイチとシーの積を、電気素量イーとラムダの積で割った値」という内容でした。光子のエネルギーをジュールで表すと、プランク定数と光速を掛けて波長で割った値です。1電子ボルトは電気素量に相当するジュール数なので、電子ボルトで表すには、このジュールの値をさらに電気素量イーで割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「大文字のイーは、エイチとラムダの積を、シーと電気素量イーの積で割った値」という内容でした。波長が長いほどエネルギーが大きくなる式であり逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「大文字のイーは、エイチと電気素量イーの積を、シーとラムダの積で割った値」という内容でした。シーとイーの位置が逆であり、ジェーからイーブイへの換算も合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q6.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「大文字のイーは、ラムダと電気素量イーの積を、エイチとシーの積で割った値」という内容でした。正しい式エイチシー、イーラムダ、の逆数になっている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q6.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「大文字のイーは、ラムダとシーの積を、エイチと電気素量イーの積で割った値」という内容でした。波長との比例関係が逆で、エイチとシーの位置も合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q6.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ジュールで表した光子のエネルギーを、1電子ボルトに相当するジュール数で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "E = hλ/(ce)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q6.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "E = he/(cλ)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q6.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "E = hc/(eλ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-chemistry.q6.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "E = λe/(hc)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q6.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "E = λc/(he)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q6.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "c",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・略号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "eV",
+      "meaning": "英字・略号",
+      "reading": "イーブイ"
+    },
+    {
+      "literal": "λ",
+      "meaning": "数式の記号",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "hc",
+      "meaning": "英字・略号",
+      "reading": "エイチシー"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-chemistry.q6.c10",
+      "kind": "calc",
+      "title": "光子のエネルギー",
+      "rows": [
+        [
+          "光子のエネルギー",
+          "hc/λ J"
+        ],
+        [
+          "単位換算",
+          "1 eV＝e J"
+        ],
+        [
+          "電子ボルト表示",
+          "hc/(eλ) eV"
+        ]
+      ],
+      "pinned_numbers": [
+        "光の速さ c",
+        "波長 λ",
+        "電気素量 e",
+        "1 eV＝1.602176634×10⁻¹⁹ J"
+      ],
+      "progressive": true
+    }
+  ]
+}

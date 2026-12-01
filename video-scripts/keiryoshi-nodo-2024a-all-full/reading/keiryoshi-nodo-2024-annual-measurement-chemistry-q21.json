@@ -1,0 +1,344 @@
+{
+  "question_id": "keiryoshi-nodo-2024-annual-measurement-chemistry-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/1_R06kanka.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "天然の水素には、水素（軽水素）、重水素、三重水素の3つの同位体が存在する。これらのうち、重水素と三重水素それぞれの中性子数および放射性の有無について、正しく示されている組み合わせを1～5の中から一つ選べ。",
+    "conditions": [
+      "選択肢は重水素（中性子数／放射性）、三重水素（中性子数／放射性）の順。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "重水素：1／無、三重水素：2／無"
+      },
+      {
+        "label_official": "2",
+        "text": "重水素：1／無、三重水素：2／有"
+      },
+      {
+        "label_official": "3",
+        "text": "重水素：1／有、三重水素：2／無"
+      },
+      {
+        "label_official": "4",
+        "text": "重水素：2／無、三重水素：3／有"
+      },
+      {
+        "label_official": "5",
+        "text": "重水素：2／有、三重水素：3／有"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "重水素と三重水素の中性子数と放射性を正しく示す組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-chemistry.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。水素の同位体。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "天然の水素には、水素、軽水素、重水素、三重水素の3つの同位体が存在する。これらのうち、重水素と三重水素それぞれの中性子数および放射性の有無について、正しく示されている組み合わせを1から5の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "選択肢は重水素、中性子数、放射性、三重水素、中性子数、放射性、の順。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は、重水素の中性子数と放射性の有無、続いて三重水素の中性子数と放射性の有無を示します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。重水素。1、無、三重水素。2、無。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q21.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。重水素。1、無、三重水素。2、有。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q21.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。重水素。1、有、三重水素。2、無。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q21.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。重水素。2、無、三重水素。3、有。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q21.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。重水素。2、有、三重水素。3、有。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q21.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "重水素と三重水素の中性子数と放射性を正しく示す組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-chemistry.q21.c12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。重水素。1、無、三重水素。2、有。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q21.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「重水素。1、無、三重水素。2、有」という内容でした。水素の原子番号は1。重水素の2乗エイチは中性子1個で安定、三重水素の3乗エイチは中性子2個でベータのマイナス乗崩壊する放射性同位体である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-chemistry.q21.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「重水素。1、無、三重水素。2、無」という内容でした。三重水素の放射性を無とする点が誤りである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-chemistry.q21.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「重水素。1、有、三重水素。2、無」という内容でした。重水素は安定で三重水素は放射性なので有無が逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-chemistry.q21.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「重水素。2、無、三重水素。3、有」という内容でした。質量数を中性子数としている。陽子1個を差し引く必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-chemistry.q21.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「重水素。2、有、三重水素。3、有」という内容でした。両方の中性子数と重水素の放射性が誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-chemistry.q21.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水素の同位体は陽子が1個で共通し、中性子の数が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "重水素：1／無、三重水素：2／無",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q21.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "重水素：1／無、三重水素：2／有",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-chemistry.q21.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "重水素：1／有、三重水素：2／無",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q21.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "重水素：2／無、三重水素：3／有",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q21.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "重水素：2／有、三重水素：3／有",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-chemistry.q21.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "³",
+      "meaning": "上付き指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "⁻",
+      "meaning": "上付き指数",
+      "reading": "のマイナス乗"
+    },
+    {
+      "literal": "β",
+      "meaning": "数式の記号",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は、重水素の中性子数と放射性の有無、続いて三重水素の中性子数と放射性の有無を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/kanka-q21.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-chemistry.q21.c13",
+        "measurement-chemistry.q21.c18"
+      ],
+      "kind": "table",
+      "title": "水素の同位体",
+      "rows": [
+        [
+          "重水素",
+          "中性子1個、放射性なし"
+        ],
+        [
+          "三重水素",
+          "中性子2個、放射性あり"
+        ]
+      ]
+    }
+  ]
+}
