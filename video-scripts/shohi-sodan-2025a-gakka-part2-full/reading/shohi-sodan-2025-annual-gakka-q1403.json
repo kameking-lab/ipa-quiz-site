@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。個人情報保護委員会は、犯罪捜査を目的として、その職員に、個人情報取扱事業者の事務所に立ち入らせることができる。",
+      "say": "正解はウ。個人情報保護委員会が犯罪捜査のために立ち入れる、という記述です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "個人情報保護委員会の立入検査権限は犯罪捜査のためではありません。",
+      "say": "ウは、個人情報保護委員会が犯罪捜査のために立ち入るという話でした。立入検査は、委員会が法律に沿って個人情報が扱われているかを調べる手続きです。その権限を犯罪の捜査に使えるわけではありません。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。独立行政法人等は民間事業者の規律とは別の公的部門の規律を受け、個人情報取扱事業者の定義から除かれる。",
+      "say": "アは、独立行政法人が個人情報取扱事業者の定義から除かれるという話でした。独立行政法人などの公的部門には、民間事業者と別に設けられた規律があります。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。学術研究目的には法定の条件による目的外利用の例外がある。",
+      "say": "イは、学術研究で必要なときに、元の利用目的を超えて扱える場合の話でした。学術研究の例外がありますが、本人の権利や利益を不当に害するおそれがある場合は除きます。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "捜査を目的に行使できるとする点が誤り。",
+      "say": "同じ立入りでも、行政の監督として調べることと、犯罪を捜査することでは目的が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -161,23 +161,23 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "個人情報データベース等を事業の用に供している者を「個人情報取扱事業者」というが、独立行政法人は除外される。",
-      "error_span": "個人情報データベース等を事業の用に供している者を「個人情報取扱事業者」というが、独立行政法人は除外される。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "個人情報取扱事業者である学術研究機関が、個人情報を学術研究の用に供する目的で取り扱う必要があるときは、本人の権利利益を不当に侵害するおそれがある場合を除き、あらかじめ本人の同意を得ないで、特定された利用目的の達成に必要な範囲を超えて個人情報を取り扱うことができる。",
-      "error_span": "個人情報取扱事業者である学術研究機関が、個人情報を学術研究の用に供する目的で取り扱う必要があるときは、本人の権利利益を不当に侵害するおそれがある場合を除き、あらかじめ本人の同意を得ないで、特定された利用目的の達成に必要な範囲を超えて個人情報を取り扱うことができる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "個人情報保護委員会は、犯罪捜査を目的として、その職員に、個人情報取扱事業者の事務所に立ち入らせることができる。",
-      "error_span": null,
+      "judgement_span": "犯罪捜査を目的として",
+      "error_span": "犯罪捜査を目的として",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -197,6 +197,30 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "個人情報保護法の区別",
+      "rows": [
+        [
+          "立入検査",
+          "法に沿った取扱いを監督する"
+        ],
+        [
+          "独立行政法人",
+          "公的部門の規律が適用"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1
+      }
     }
   ]
 }

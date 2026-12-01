@@ -123,7 +123,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。クレジットカード。",
+      "say": "正解は1番。クレジットカードです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。デビットカードは即時払いで、クレジットカードより決済額の割合が小さい。",
+      "say": "2番はデビットカードでした。デビットは、通常、使った時点で口座から代金が引かれます。この集計ではクレジットより決済額の割合は小さいです。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電子マネーの割合はクレジットカードを下回る。",
+      "say": "3番は電子マネーでした。電子マネーには、先にお金を入れて使うものなどがあります。この年の決済額の割合はクレジットより小さいです。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。コード決済は拡大しているが、当該集計で最大の割合ではありません。",
+      "say": "4番はコード決済でした。スマートフォンなどのコードを使う支払いで、利用は広がっていますが、当該集計で決済額が最も大きい区分ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "当該集計ではキャッシュレス決済額のうちクレジットカードが最大の割合を占める。",
+      "say": "1番のクレジットカードは、支払った代金を後で請求する決済です。設問の割合は、何回使われたかでなく、いくら決済したかで比べます。2024年のキャッシュレス決済額で最大だったのはクレジットカードです。",
       "transform_codes": [
         "format"
       ],
@@ -185,23 +185,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "デビットカード",
-      "error_span": "デビットカード",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電子マネー",
-      "error_span": "電子マネー",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "コード決済",
-      "error_span": "コード決済",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -216,6 +216,27 @@
       "literal": "[]",
       "meaning": "無記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "決済額の順位を見る基準",
+      "rows": [
+        [
+          "対象",
+          "2024年のキャッシュレス決済"
+        ],
+        [
+          "比較する量",
+          "利用回数ではなく決済額"
+        ],
+        [
+          "最大",
+          "クレジットカード"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。6ヵ月。",
+      "say": "正解は2番。変動金利型は一般に6か月ごとに金利を見直します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "変動金利は一般に6か月ごとに見直す。",
+      "say": "2番は6か月でした。変動金利型は、借りた後も基準の金利に合わせ、適用する金利を定期的に見直す方法です。一般的な見直しは半年ごとです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。一般的な金利見直し周期は3か月ではなく半年です。",
+      "say": "1番は3か月でした。設問の一般的な見直しは、年4回ではなく年2回です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般的な金利見直し周期は9か月ではありません。",
+      "say": "3番は9か月でした。半年ごとの見直しとは間隔が異なります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "返済額の見直し周期とは区別する。",
+      "say": "適用金利を確認する間隔と、実際の毎月返済額を変える間隔は、別の条件です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "３ヵ月",
-      "error_span": "３ヵ月",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "９ヵ月",
-      "error_span": "９ヵ月",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１年",
-      "error_span": "１年",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -216,6 +216,23 @@
       "literal": "[]",
       "meaning": "無記入欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "見直しの対象",
+      "rows": [
+        [
+          "適用金利",
+          "一般に6か月ごと"
+        ],
+        [
+          "毎月の返済額",
+          "別のルールが定められる場合がある"
+        ]
+      ]
     }
   ]
 }

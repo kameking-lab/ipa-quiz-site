@@ -94,7 +94,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤っている。",
+      "say": "正解はばつ。盗難カードでの不正出金は、預金者に軽い過失があっても補償が残る場合があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -106,7 +106,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "盗難カードの不正払戻しで軽過失がある場合は一定割合の補償となる。",
+      "say": "記述は、金融機関が預金者の軽い不注意を証明すると、補償がなくなるという話でした。盗難カードによる不正な払戻しの制度では、軽い過失と重大な過失を区別します。軽い過失の場合も、条件を満たせば、原則として補償対象の額の4分の3が補償されます。",
       "transform_codes": [
         "format"
       ],
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軽過失があれば補償ゼロという制度ではありません。",
+      "say": "盗難カードによる不正な払戻しでは、軽い過失を理由に補償が全部なくなるわけではありません。",
       "transform_codes": [
         "format"
       ],
@@ -128,7 +128,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "○（正しい）",
-      "error_span": "○（正しい）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -151,6 +151,23 @@
       "literal": "×",
       "meaning": "誤っていることを示す記号",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "盗難カードと預金者の過失",
+      "rows": [
+        [
+          "軽い過失あり",
+          "要件を満たせば原則として対象額の3/4"
+        ],
+        [
+          "重大な過失・故意",
+          "軽い過失とは別の扱い"
+        ]
+      ]
     }
   ]
 }

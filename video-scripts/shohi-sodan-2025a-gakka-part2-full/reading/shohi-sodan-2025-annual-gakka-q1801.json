@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。金融商品取引業者が適合性の原則を定めた規定に違反した場合であっても、当該金融商品取引業者が行政処分を受けることはない。",
+      "say": "正解はイ。適合性の原則に違反しても行政処分を受けない、という記述です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "適合性原則違反は業務改善命令等の行政処分の対象となり得る。",
+      "say": "イは、適合性の原則に違反しても、役所から処分を受けないという話でした。適合性とは、客の知識、経験や財産などに合った勧誘をする原則です。その違反は、業務の改善を命じるなどの行政処分の対象になり得ます。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。特定投資家には原則として適合性原則等の適用除外がある。",
+      "say": "アは、特定投資家に原則として適合性の原則が適用されないという話でした。特定投資家は、一定の知識や経験などを前提として法律が区分する投資家です。一般投資家と適用される規律が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。著しく適合性を逸脱する勧誘は、不法行為として損害賠償責任を生じ得る。",
+      "say": "ウは、客に適さない勧誘を著しく行い損害を与えたとき、賠償が問題になるという話でした。違反の程度によっては、損害を与えた不法行為として、客が損害賠償を求められます。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "処分されないとする点が誤り。",
+      "say": "行政から業務改善を求められることと、客に損害を賠償することは、別の責任です。",
       "transform_codes": [
         "format"
       ],
@@ -161,15 +161,15 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "適合性の原則は、金融商品取引業者が行う金融商品取引契約の締結の勧誘の相手方が特定投資家である場合には、原則として適用されない。",
-      "error_span": "適合性の原則は、金融商品取引業者が行う金融商品取引契約の締結の勧誘の相手方が特定投資家である場合には、原則として適用されない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "金融商品取引業者が適合性の原則を定めた規定に違反した場合であっても、当該金融商品取引業者が行政処分を受けることはない。",
-      "error_span": null,
+      "judgement_span": "行政処分を受けることはない",
+      "error_span": "行政処分を受けることはない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "金融商品取引業者が、適合性の原則から著しく逸脱した勧誘をして顧客に金融商品取引を行わせて損害を与えたときは、不法行為に該当して、損害賠償の対象となる。",
-      "error_span": "金融商品取引業者が、適合性の原則から著しく逸脱した勧誘をして顧客に金融商品取引を行わせて損害を与えたときは、不法行為に該当して、損害賠償の対象となる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     }
@@ -202,6 +202,30 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "適合性違反で問題になる責任",
+      "rows": [
+        [
+          "行政上",
+          "業務改善命令などの対象になり得る"
+        ],
+        [
+          "民事上",
+          "著しく逸脱した勧誘で損害賠償が問題になる"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-3": 1
+      }
     }
   ]
 }
