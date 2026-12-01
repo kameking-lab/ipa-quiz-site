@@ -1,0 +1,342 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf",
+    "law_reference_date": "2024-12-15"
+  },
+  "original": {
+    "prompt": "計量法に規定する特定計量器で、精度等級3級、ひょう量30 t、目量10 kgの非自動はかりの検定公差はどれか。次の中から正しいものを一つ選べ。",
+    "conditions": [
+      "各選択肢のグラフは横軸が質量(t)、縦軸が検定公差(kg)（原図参照）。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 tまで±5 kg、10～20 tで±10 kg、20～30 tで±15 kgとなる原図1。"
+      },
+      {
+        "label_official": "2",
+        "text": "5 tまで±10 kg、5～10 tで±20 kg、10～30 tで±30 kgとなる原図2。"
+      },
+      {
+        "label_official": "3",
+        "text": "5 tまで±10 kg、5～20 tで±20 kg、20～30 tで±30 kgとなる原図3。"
+      },
+      {
+        "label_official": "4",
+        "text": "5 tまで±5 kg、5～20 tで±10 kg、20～30 tで±15 kgとなる原図4。"
+      },
+      {
+        "label_official": "5",
+        "text": "5 tまで±5 kg、5～15 tで±10 kg、15～30 tで±15 kgとなる原図5。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "計量法上、非自動はかりの検定公差について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。非自動はかりの検定公差。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "計量法に規定する特定計量器で、精度等級3級、ひょう量30ティー、目量10キログラムの非自動はかりの検定公差はどれか。次の中から正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各選択肢のグラフの横軸は質量をトンで、縦軸は検定公差をキログラムで示します。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "各グラフの横軸は荷重の質量をトン、縦軸は検定公差の大きさをキログラムで示します。公差は途中で2回、階段状に変わります。境界と値を各選択肢で読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10ティーまでプラスマイナス5キログラム、10から20ティーでプラスマイナス10キログラム、20から30ティーでプラスマイナス15キログラムとなる原図1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q23.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5ティーまでプラスマイナス10キログラム、5から10ティーでプラスマイナス20キログラム、10から30ティーでプラスマイナス30キログラムとなる原図2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q23.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5ティーまでプラスマイナス10キログラム、5から20ティーでプラスマイナス20キログラム、20から30ティーでプラスマイナス30キログラムとなる原図3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q23.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5ティーまでプラスマイナス5キログラム、5から20ティーでプラスマイナス10キログラム、20から30ティーでプラスマイナス15キログラムとなる原図4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q23.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5ティーまでプラスマイナス5キログラム、5から15ティーでプラスマイナス10キログラム、15から30ティーでプラスマイナス15キログラムとなる原図5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q23.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量法上、非自動はかりの検定公差について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q23.c12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。5ティーまでプラスマイナス5キログラム、5から20ティーでプラスマイナス10キログラム、20から30ティーでプラスマイナス15キログラムとなる原図4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q23.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「5ティーまでプラスマイナス5キログラム、5から20ティーでプラスマイナス10キログラム、20から30ティーでプラスマイナス15キログラムとなる原図4」という内容でした。3級のはかりでは、目量500個分までの荷重は公差が目量の半分です。500を超え2000個分までは目量1個分、2000を超えると目量の1.5倍です。このはかりの目量10キログラムを使うと、境界は5トンと20トンです。順にプラスマイナス5、10、15キログラムになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q23.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10ティーまでプラスマイナス5キログラム、10から20ティーでプラスマイナス10キログラム、20から30ティーでプラスマイナス15キログラムとなる原図1」という内容でした。最初の境界を10ティーとしており、正しい500イーイコール5ティーと異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q23.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「5ティーまでプラスマイナス10キログラム、5から10ティーでプラスマイナス20キログラム、10から30ティーでプラスマイナス30キログラムとなる原図2」という内容でした。公差が検定公差の2倍で、二つ目の境界も10ティーと誤る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q23.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「5ティーまでプラスマイナス10キログラム、5から20ティーでプラスマイナス20キログラム、20から30ティーでプラスマイナス30キログラムとなる原図3」という内容でした。境界は合うが公差が2倍となっており、使用公差と混同している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q23.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「5ティーまでプラスマイナス5キログラム、5から15ティーでプラスマイナス10キログラム、15から30ティーでプラスマイナス15キログラムとなる原図5」という内容でした。二つ目の境界が15ティーであり、2000イーイコール20ティーと異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q23.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "荷重を目量で何個分かに換算し、等級に応じた境界と公差を当てはめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 tまで±5 kg、10～20 tで±10 kg、20～30 tで±15 kgとなる原図1。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q23.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5 tまで±10 kg、5～10 tで±20 kg、10～30 tで±30 kgとなる原図2。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q23.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5 tまで±10 kg、5～20 tで±20 kg、20～30 tで±30 kgとなる原図3。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q23.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "5 tまで±5 kg、5～20 tで±10 kg、20～30 tで±15 kgとなる原図4。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q23.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5 tまで±5 kg、5～15 tで±10 kg、15～30 tで±15 kgとなる原図5。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q23.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "±",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "各グラフの横軸は荷重の質量をトン、縦軸は検定公差の大きさをキログラムで示します。公差は途中で2回、階段状に変わります。境界と値を各選択肢で読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/keishitsu-q23.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-mass.q23.c13",
+      "kind": "calc",
+      "title": "非自動はかりの検定公差",
+      "rows": [
+        [
+          "目量500個分以下",
+          "5 t以下、±5 kg"
+        ],
+        [
+          "500を超え2000まで",
+          "5 t超20 t以下、±10 kg"
+        ],
+        [
+          "2000を超える",
+          "20 t超、±15 kg"
+        ]
+      ],
+      "pinned_numbers": [
+        "精度3級",
+        "目量10 kg",
+        "境界5 tと20 t"
+      ],
+      "progressive": true
+    }
+  ]
+}

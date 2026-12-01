@@ -1,0 +1,364 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "一次遅れ形計量器に大きさ2のステップ入力を与えたところ、指示値が下表のとおり変化した。この計量器の時定数はおよそ何秒か、次の中から最も近いものを一つ選べ。",
+    "conditions": [
+      "なお、必要があれば自然対数の底を2.72としてよい。",
+      "表　計量器指示値の時間変化",
+      "時間(s)：0.1、0.2、0.5、1.0、1.5、2.0",
+      "指示値：0.36、0.66、1.26、1.73、1.90、1.96"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.1 s"
+      },
+      {
+        "label_official": "2",
+        "text": "0.5 s"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0 s"
+      },
+      {
+        "label_official": "4",
+        "text": "1.5 s"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0 s"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一次遅れ計器の時定数について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。一次遅れ計器の時定数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一次遅れ形計量器に大きさ2のステップ入力を与えたところ、指示値が下表のとおり変化した。この計量器の時定数はおよそ何秒か、次の中から最も近いものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、必要があれば自然対数の底を2.72としてよい。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表計量器指示値の時間変化。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "時間、エス。0.1、0.2、0.5、1.0、1.5、2.0。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "指示値。0.36、0.66、1.26、1.73、1.90、1.96。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c08",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表を時間、指示値の順に読みます。0.1秒で0.36、0.2秒で0.66、0.5秒で1.26、1.0秒で1.73、1.5秒で1.90、2.0秒で1.96です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.1秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q9.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.5秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q9.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.0秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q9.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.5秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q9.c13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.0秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q9.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一次遅れ計器の時定数について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q9.c15",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。0.5秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q9.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「0.5秒」という内容でした。入力が急に2になった後、表示は少しずつ2に近づきます。時定数の時点では、2に、1から自然対数の底の逆数を引いた値を掛けます。およそ2の63.2パーセントで1.264です。表で近い表示は1.26なので、時間は0.5秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q9.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「0.1秒」という内容でした。0.1秒では最終値の約18パーセントで、時定数の時刻ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q9.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1.0秒」という内容でした。1.0秒の1.73は最終値の約86.5パーセントで、約2タウに相当。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q9.c19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1.5秒」という内容でした。1.5秒は約95パーセントで、約3タウに相当。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q9.c20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2.0秒」という内容でした。2.0秒は約98パーセントで、約4タウに相当。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q9.c21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "指示値が最終値の約63パーセントに達する時刻を表から探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.1 s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q9.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.5 s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q9.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.0 s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q9.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q9.c19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q9.c20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "s",
+      "meaning": "数値の単位",
+      "reading": "秒"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "τ",
+      "meaning": "数式の記号",
+      "reading": "タウ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表を時間、指示値の順に読みます。0.1秒で0.36、0.2秒で0.66、0.5秒で1.26、1.0秒で1.73、1.5秒で1.90、2.0秒で1.96です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/keishitsu-q9.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-mass.q9.c16",
+      "kind": "calc",
+      "title": "一次遅れ計器の時定数",
+      "rows": [
+        [
+          "最終値",
+          "2"
+        ],
+        [
+          "時定数時の表示",
+          "2×(1−1/e)≒1.264"
+        ],
+        [
+          "表の値",
+          "0.5秒で1.26"
+        ]
+      ],
+      "pinned_numbers": [
+        "入力2",
+        "約63.2 %",
+        "時定数0.5秒"
+      ],
+      "progressive": true
+    }
+  ]
+}

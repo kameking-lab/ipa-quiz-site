@@ -1,0 +1,321 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-management-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/6_R06kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "測定のSN比ηは、測定対象量の値Mと測定器の読みyとの間に関係式y=α+βM+εを仮定したとき、η=β²/σ²で与えられる。ここで、αはy切片、βは感度係数、εは読みyに含まれる誤差であり、σ²はεの分散である。このような測定のSN比に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ηは、Mの二乗の逆数と同じ単位を持っている。"
+      },
+      {
+        "label_official": "2",
+        "text": "ηを求めるときにはσ²の値を推定する必要があるが、σ²の値の推定にはMの真の値がかならず必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ηの逆数は、測定器を校正した後の測定対象量の推定値の誤差分散を表す。"
+      },
+      {
+        "label_official": "4",
+        "text": "SN比は、β²/σ²のように真数で表される場合と、その対数変換に基づいてデシベル表示される場合がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "ηを用いて2台の測定器を比較したとき、ηの値が大きい測定器の方が校正後の誤差は小さい。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "測定の信号対雑音比について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-management.q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。測定の信号対雑音比。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-management.q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定のエスエヌ比イータについて、測定対象量エムと測定器の読みワイの間に、ワイはアルファにベータとエムの積とイプシロンを足した値と仮定します。このとき、イータはベータの2乗をシグマの2乗で割った値です。アルファはワイ切片、ベータは感度係数、イプシロンは読みワイに含まれる誤差です。シグマの2乗はイプシロンの分散です。測定のエスエヌ比に関する次の記述から、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-management.q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イータは、エムの二乗の逆数と同じ単位を持っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イータを求めるときにはシグマの2乗の値を推定する必要があるが、シグマの2乗の値の推定にはエムの真の値がかならず必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イータの逆数は、測定器を校正した後の測定対象量の推定値の誤差分散を表す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスエヌ比は、感度係数ベータの2乗を分散シグマの2乗で割った値のように真数で表される場合と、その対数変換に基づいてデシベル表示される場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q15.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イータを用いて2台の測定器を比較したとき、イータの値が大きい測定器の方が校正後の誤差は小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q15.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定の信号対雑音比について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-management.q15.c09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。イータを求めるときにはシグマの2乗の値を推定する必要があるが、シグマの2乗の値の推定にはエムの真の値がかならず必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q15.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「イータを求めるときにはシグマの2乗の値を推定する必要があるが、シグマの2乗の値の推定にはエムの真の値がかならず必要である」という内容でした。分散は、繰り返し測った読みがどれだけ散らばるかを表す値です。同じものを同じ条件で測って散らばりを求められるので、測定対象の本当の値が分からなくても分散を推定できます。感度を使って測定する前の量に戻すときは、誤差の分散を感度の2乗で割ります。これはエスエヌ比の逆数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-management.q15.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「イータは、エムの二乗の逆数と同じ単位を持っている」という内容でした。ベータの単位が、ワイ、エム、シグマの2乗が、ワイ、の2乗なのでイータの単位は、エム、のマイナス2乗。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-management.q15.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「イータの逆数は、測定器を校正した後の測定対象量の推定値の誤差分散を表す」という内容でした。読みの誤差をベータで割るため、校正後の分散は1、イータ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-management.q15.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エスエヌ比は、感度係数ベータの2乗を分散シグマの2乗で割った値のように真数で表される場合と、その対数変換に基づいてデシベル表示される場合がある」という内容でした。真数と対数によるディービー表示の両方が用いられる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-management.q15.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「イータを用いて2台の測定器を比較したとき、イータの値が大きい測定器の方が校正後の誤差は小さい」という内容でした。同じ量、条件で比較するとイータが大きいほど1、イータの誤差分散は小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-management.q15.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "感度を2乗し、ばらつきを表す分散で割ると信号対雑音比になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ηは、Mの二乗の逆数と同じ単位を持っている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q15.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ηを求めるときにはσ²の値を推定する必要があるが、σ²の値の推定にはMの真の値がかならず必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-management.q15.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ηの逆数は、測定器を校正した後の測定対象量の推定値の誤差分散を表す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q15.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "SN比は、β²/σ²のように真数で表される場合と、その対数変換に基づいてデシベル表示される場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q15.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ηを用いて2台の測定器を比較したとき、ηの値が大きい測定器の方が校正後の誤差は小さい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-management.q15.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "η",
+      "meaning": "数式の記号",
+      "reading": "イータ"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "σ",
+      "meaning": "数式の記号",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "SN",
+      "meaning": "英字・略号",
+      "reading": "エスエヌ"
+    },
+    {
+      "literal": "⁻²",
+      "meaning": "上付き指数",
+      "reading": "のマイナス2乗"
+    },
+    {
+      "literal": "β",
+      "meaning": "数式の記号",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "dB",
+      "meaning": "英字・略号",
+      "reading": "ディービー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-management.q15.c10",
+      "kind": "calc",
+      "title": "測定の信号対雑音比",
+      "rows": [
+        [
+          "信号対雑音比",
+          "η＝β²/σ²"
+        ],
+        [
+          "逆校正の誤差分散",
+          "σ²/β²＝1/η"
+        ]
+      ],
+      "pinned_numbers": [
+        "感度 β",
+        "分散 σ²",
+        "逆数 1/η"
+      ],
+      "progressive": true
+    }
+  ]
+}

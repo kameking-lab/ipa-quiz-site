@@ -1,0 +1,339 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "図のように、小さな光源、スリット、スクリーンが配置されている。光源から出た単一波長のコヒーレント光を 2 個のスリットに通すと、スクリーン上に明暗の縞が観察される。このとき、明縞の最小間隔を表す式として、正しいものを次の中から一つ選べ。ただし、光の波長を λ、スリット間の距離を d、スリットとスクリーンの間の距離を L とし、d ≪ L とする。また、x ≪ 1 のとき、√(1 + x) ≈ 1 + x/2 の一次近似を用いる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2λd/L"
+      },
+      {
+        "label_official": "2",
+        "text": "λd/L"
+      },
+      {
+        "label_official": "3",
+        "text": "dL/λ"
+      },
+      {
+        "label_official": "4",
+        "text": "2λL/d"
+      },
+      {
+        "label_official": "5",
+        "text": "λL/d"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "二重スリットの干渉縞について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。二重スリットの干渉縞。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q17.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、小さな光源、スリット、スクリーンが配置されている。光源から出た単一波長のコヒーレント光を2個のスリットに通すと、スクリーン上に明暗の縞が観察される。このとき、明縞の最小間隔を表す式として、正しいものを次の中から一つ選べ。ただし、光の波長をラムダ、スリット間の距離をディー、スリットとスクリーンの間の距離をエルとし、ディー ≪ エルとする。また、エックス ≪ 1のとき、ルート、1足すエックス、 およそ等しい1足すエックス、2の一次近似を用いる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q17.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左に光源、中央の板に上下2つのスリット、右にスクリーンがあります。上下のスリットの間隔がディー、板からスクリーンまでの水平距離がエルです。光源は2つのスリットの中央の高さにあります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q17.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2とラムダとディーの積をエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q17.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ラムダとディーの積をエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q17.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーとエルの積をラムダで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q17.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2とラムダとエルの積をディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q17.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ラムダとエルの積をディーで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q17.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二重スリットの干渉縞について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q17.c11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ラムダとエルの積をディーで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q17.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ラムダとエルの積をディーで割った値」という内容でした。スクリーン上の中心から高さワイの点まで、スリット2つからの道のりの差を考えます。距離エルが大きいので、道のりの差はディー掛けるワイ割るエルと近似できます。光が強め合う明るい縞では、差は波長ラムダの整数倍です。隣の縞とは差が1波長分違うので、縞間隔はラムダ掛けるエル割るディーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q17.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2とラムダとディーの積をエルで割った値」という内容でした。縞間隔はスクリーン距離エルに比例し、スリット間隔ディーに反比例するため、比例関係が逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q17.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ラムダとディーの積をエルで割った値」という内容でした。エルとディーの位置が逆で、遠方にスクリーンを動かすと間隔が縮む式になってしまう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q17.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ディーとエルの積をラムダで割った値」という内容でした。縞間隔は波長ラムダに比例するが、この式はラムダに反比例している。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q17.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2とラムダとエルの積をディーで割った値」という内容でした。2ラムダエル、ディーは一つの明縞を飛ばした二間隔分であり、最小間隔ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q17.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "光路差が1波長変わると、スクリーン上で隣の明るい縞になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2λd/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q17.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "λd/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q17.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "dL/λ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q17.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2λL/d",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q17.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "λL/d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q17.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "λ",
+      "meaning": "数式の記号",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "√",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "≈",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "およそ等しい"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": " + ",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左に光源、中央の板に上下2つのスリット、右にスクリーンがあります。上下のスリットの間隔がディー、板からスクリーンまでの水平距離がエルです。光源は2つのスリットの中央の高さにあります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/ichiki-q17.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q17.c12",
+      "kind": "calc",
+      "title": "二重スリットの干渉縞",
+      "rows": [
+        [
+          "道のりの差",
+          "dy/L"
+        ],
+        [
+          "明線の条件",
+          "dy/L＝mλ"
+        ],
+        [
+          "隣の縞まで",
+          "λL/d"
+        ]
+      ],
+      "pinned_numbers": [
+        "スリット間隔 d",
+        "スクリーンまで L",
+        "波長 λ"
+      ],
+      "progressive": true
+    }
+  ]
+}

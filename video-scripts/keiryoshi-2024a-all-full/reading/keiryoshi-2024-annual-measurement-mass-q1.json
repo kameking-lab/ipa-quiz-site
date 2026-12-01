@@ -1,0 +1,283 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "次に示す量の中から、次元1の量（無次元量）ではないものを選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "平面角"
+      },
+      {
+        "label_official": "2",
+        "text": "屈折率"
+      },
+      {
+        "label_official": "3",
+        "text": "質量分率"
+      },
+      {
+        "label_official": "4",
+        "text": "ヤング率"
+      },
+      {
+        "label_official": "5",
+        "text": "摩擦係数"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次元1の量ではないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。量の次元と単位。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す量の中から、次元1の量、無次元量、ではないものを選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。平面角。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。屈折率。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。質量分率。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヤング率。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q1.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。摩擦係数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q1.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次元1の量ではないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q1.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ヤング率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ヤング率」という内容でした。ヤング率は応力をひずみで割った量で、単位はピーエー、次元は質量掛ける長さのマイナス1乗掛ける時間のマイナス2乗となる。他の四つは同種の量の比などで定義される次元1の量。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「平面角」という内容でした。弧長と半径の比であり次元1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「屈折率」という内容でした。真空中の光速と媒質中の位相速度の比であり次元1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q1.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「質量分率」という内容でした。成分質量と全質量の比であり次元1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q1.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「摩擦係数」という内容でした。摩擦力と垂直抗力の比であり次元1。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q1.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "物理量を同じ種類の量の比で表すと次元が消えますが、ヤング率には応力の次元が残ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "平面角",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q1.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "屈折率",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q1.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "質量分率",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q1.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ヤング率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q1.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "摩擦係数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q1.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁻¹",
+      "meaning": "上付き指数",
+      "reading": "のマイナス1乗"
+    },
+    {
+      "literal": "⁻²",
+      "meaning": "上付き指数",
+      "reading": "のマイナス2乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "英字・略号",
+      "reading": "ピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-mass.q1.c10",
+        "measurement-mass.q1.c15"
+      ],
+      "kind": "table",
+      "title": "量の次元と単位",
+      "rows": [
+        [
+          "ヤング率",
+          "応力÷ひずみ、単位Pa"
+        ],
+        [
+          "ひずみ",
+          "長さの変化の割合"
+        ]
+      ]
+    }
+  ]
+}

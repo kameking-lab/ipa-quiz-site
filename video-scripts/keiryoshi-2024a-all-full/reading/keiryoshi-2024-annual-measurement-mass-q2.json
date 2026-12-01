@@ -1,0 +1,346 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ある計量器の校正を行ったときの校正の不確かさを評価する。不確かさの要因A、BおよびCの標準不確かさが以下のとき、合成標準不確かさとして最も近い値を一つ選べ。",
+    "conditions": [
+      "ただし、各不確かさの要因に相関関係はなく、各標準不確かさに対する感度係数は1とし、自由度を無限大とする。",
+      "要因Aの標準不確かさ：4.1",
+      "要因Bの標準不確かさ：6.7",
+      "要因Cの標準不確かさ：13.9"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14"
+      },
+      {
+        "label_official": "2",
+        "text": "15"
+      },
+      {
+        "label_official": "3",
+        "text": "16"
+      },
+      {
+        "label_official": "4",
+        "text": "25"
+      },
+      {
+        "label_official": "5",
+        "text": "260"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "合成標準不確かさについて、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。合成標準不確かさ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある計量器の校正を行ったときの校正の不確かさを評価する。不確かさの要因エー、ビーおよびシーの標準不確かさが以下のとき、合成標準不確かさとして最も近い値を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、各不確かさの要因に相関関係はなく、各標準不確かさに対する感度係数は1とし、自由度を無限大とする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要因エーの標準不確かさ。4.1。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "要因ビーの標準不確かさ。6.7。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "要因シーの標準不確かさ。13.9。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q2.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q2.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q2.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q2.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。260。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q2.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "合成標準不確かさについて、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q2.c13",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。16。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「16」という内容でした。不確かさが4.1、6.7、13.9です。3つを2乗して足すと254.91です。その平方根は約15.97なので、選択肢では16です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q2.c15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「14」という内容でした。最大成分だけを採用しており他の寄与を落としている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q2.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「15」という内容でした。合成値15.97に対して16より離れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q2.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「25」という内容でした。4.1足す6.7足す13.9イコール24.7という単純和は無相関成分の合成ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q2.c18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「260」という内容でした。二乗和に近いが、平方根をとった標準不確かさではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q2.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入力同士が無相関で同じ重みなら、不確かさをそれぞれ2乗して足し、平方根を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q2.c15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q2.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q2.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q2.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "260",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q2.c18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-mass.q2.c14",
+      "kind": "calc",
+      "title": "合成標準不確かさ",
+      "rows": [
+        [
+          "各要因",
+          "4.1、6.7、13.9"
+        ],
+        [
+          "2乗して足す",
+          "4.1²＋6.7²＋13.9²＝254.91"
+        ],
+        [
+          "平方根",
+          "約15.97"
+        ]
+      ],
+      "pinned_numbers": [
+        "4.1",
+        "6.7",
+        "13.9",
+        "約16"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "液位計に関する次の記述のうち、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "浮子式液位計は、液面の浮子の位置を検出する。"
+      },
+      {
+        "label_official": "2",
+        "text": "差圧式液位計は、液面を挟む上下2点間の差圧を検出する。"
+      },
+      {
+        "label_official": "3",
+        "text": "透過式超音波液位計は、液面で反射する超音波パルスの伝搬時間を検出する。"
+      },
+      {
+        "label_official": "4",
+        "text": "静電容量式液位計は、二つの電極間の静電容量を検出する。"
+      },
+      {
+        "label_official": "5",
+        "text": "ガイドパルス式液位計は、ガイドプローブ上を伝搬するガイド波パルスの伝搬時間を検出する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "超音波の液位計について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。超音波の液位計。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q11.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "液位計に関する次の記述のうち、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q11.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。浮子式液位計は、液面の浮子の位置を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q11.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。差圧式液位計は、液面を挟む上下2点間の差圧を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q11.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。透過式超音波液位計は、液面で反射する超音波パルスの伝搬時間を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q11.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。静電容量式液位計は、二つの電極間の静電容量を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q11.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ガイドパルス式液位計は、ガイドプローブ上を伝搬するガイド波パルスの伝搬時間を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q11.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "超音波の液位計について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q11.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。透過式超音波液位計は、液面で反射する超音波パルスの伝搬時間を検出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q11.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「透過式超音波液位計は、液面で反射する超音波パルスの伝搬時間を検出する」という内容でした。液面で反射した超音波の伝搬時間を測るのは反射式。透過式は送受信間の超音波の透過、遮断等を利用するため、3は方式名と原理が合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q11.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「浮子式液位計は、液面の浮子の位置を検出する」という内容でした。液面に追従する浮子の変位から液位を得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q11.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「差圧式液位計は、液面を挟む上下2点間の差圧を検出する」という内容でした。液柱による静水圧差から液位を換算する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q11.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「静電容量式液位計は、二つの電極間の静電容量を検出する」という内容でした。液体と気体の誘電率の違いにより液位に応じた容量変化が生じる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q11.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ガイドパルス式液位計は、ガイドプローブ上を伝搬するガイド波パルスの伝搬時間を検出する」という内容でした。プローブに沿ったパルスと液面からの反射の時間を利用する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q11.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "液面から返る音を使うのが反射式で、音が通るかを利用するのが透過式です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "浮子式液位計は、液面の浮子の位置を検出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q11.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "差圧式液位計は、液面を挟む上下2点間の差圧を検出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q11.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "透過式超音波液位計は、液面で反射する超音波パルスの伝搬時間を検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q11.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "静電容量式液位計は、二つの電極間の静電容量を検出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q11.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ガイドパルス式液位計は、ガイドプローブ上を伝搬するガイド波パルスの伝搬時間を検出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q11.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-mass.q11.c10",
+        "measurement-mass.q11.c15"
+      ],
+      "kind": "table",
+      "title": "超音波の液位計",
+      "rows": [
+        [
+          "反射式",
+          "液面で返った音の伝搬時間"
+        ],
+        [
+          "透過式",
+          "透過や遮断を利用"
+        ]
+      ]
+    }
+  ]
+}

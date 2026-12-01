@@ -1,0 +1,261 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "放射線に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アルファ線とはヘリウム原子核の流れである。"
+      },
+      {
+        "label_official": "2",
+        "text": "ベータ線とは電子の流れである。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガンマ線とは陽子の流れである。"
+      },
+      {
+        "label_official": "4",
+        "text": "中性子線とは中性子の流れである。"
+      },
+      {
+        "label_official": "5",
+        "text": "アルファ線、ベータ線、ガンマ線、中性子線の中で、アルファ線が最も透過能力が低い。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "放射線の種類について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。放射線の種類。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q23.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射線に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q23.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アルファ線とはヘリウム原子核の流れである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q23.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ベータ線とは電子の流れである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q23.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガンマ線とは陽子の流れである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q23.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中性子線とは中性子の流れである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q23.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アルファ線、ベータ線、ガンマ線、中性子線の中で、アルファ線が最も透過能力が低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q23.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射線の種類について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q23.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ガンマ線とは陽子の流れである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q23.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ガンマ線とは陽子の流れである」という内容でした。ガンマ線は高エネルギーの電磁波、光子、であり、陽子の流れではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q23.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「アルファ線とはヘリウム原子核の流れである」という内容でした。アルファ粒子は陽子2個と中性子2個からなるヘリウム原子核である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q23.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ベータ線とは電子の流れである」という内容でした。ベータマイナス線は電子の流れである。ベータプラス線は陽電子であるが、本問の公式正答は肢3である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q23.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「中性子線とは中性子の流れである」という内容でした。中性子線は電荷を持たない中性子による粒子線である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q23.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「アルファ線、ベータ線、ガンマ線、中性子線の中で、アルファ線が最も透過能力が低い」という内容でした。通常の比較ではアルファ線は物質中で短距離にエネルギーを失い、紙や表皮などで遮蔽される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q23.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ガンマ線は光と同じ電磁波の仲間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アルファ線とはヘリウム原子核の流れである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q23.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ベータ線とは電子の流れである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q23.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ガンマ線とは陽子の流れである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q23.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中性子線とは中性子の流れである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q23.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "アルファ線、ベータ線、ガンマ線、中性子線の中で、アルファ線が最も透過能力が低い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q23.c14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-basic.q23.c10",
+        "measurement-basic.q23.c15"
+      ],
+      "kind": "table",
+      "title": "放射線の種類",
+      "rows": [
+        [
+          "ガンマ線",
+          "高いエネルギーの電磁波"
+        ],
+        [
+          "陽子",
+          "電荷を持つ粒子"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "定積分 ∫_{−1}^{1} e^(2x+4) dx の値として正しいものを次の中から一つ選べ。ただし、e は自然対数の底である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "e⁵ − e"
+      },
+      {
+        "label_official": "2",
+        "text": "e⁶ − e²"
+      },
+      {
+        "label_official": "3",
+        "text": "0"
+      },
+      {
+        "label_official": "4",
+        "text": "(e⁵ − e)/2"
+      },
+      {
+        "label_official": "5",
+        "text": "(e⁶ − e²)/2"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "指数関数の定積分について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。指数関数の定積分。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイナス1から1まで、自然対数の底イーの、2エックス足す4乗を、エックスで定積分した値として、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イーの5乗からイーを引いた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イーの6乗からイーの2乗を引いた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イーの5乗からイーを引いて2で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q8.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イーの6乗からイーの2乗を引いて2で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q8.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指数関数の定積分について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q8.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。イーの6乗からイーの2乗を引いて2で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q8.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「イーの6乗からイーの2乗を引いて2で割った値」という内容でした。イーの2エックス足す4乗を微分すると、指数の中の係数2が外に掛かります。元の式を積分するので、逆に2で割ります。上の端エックスが1ではイーの6乗の半分、下の端マイナス1ではイーの2乗の半分です。この差が定積分の値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「イーの5乗からイーを引いた値」という内容でした。上下限での指数は6と2であり、5と1ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「イーの6乗からイーの2乗を引いた値」という内容でした。指数は正しいが、内側の微分係数2に対応する係数2分の1が欠けている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q8.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「0」という内容でした。被積分関数は積分区間全体で正なので積分値は0にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q8.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「イーの5乗からイーを引いて2で割った値」という内容でした。係数2分の1は正しいが、上下限に対応する指数が誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q8.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "指数の中のエックスの係数で割った関数を作り、積分する区間の端の値の差を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "e⁵ − e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q8.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "e⁶ − e²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q8.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q8.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(e⁵ − e)/2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q8.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "(e⁶ − e²)/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q8.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q8.c10",
+      "kind": "calc",
+      "title": "指数関数の定積分",
+      "rows": [
+        [
+          "原始関数",
+          "e^(2x＋4)/2"
+        ],
+        [
+          "上端 x＝1",
+          "e⁶/2"
+        ],
+        [
+          "下端 x＝−1",
+          "e²/2"
+        ],
+        [
+          "差",
+          "(e⁶−e²)/2"
+        ]
+      ],
+      "pinned_numbers": [
+        "下端−1",
+        "上端1"
+      ],
+      "progressive": true
+    }
+  ]
+}

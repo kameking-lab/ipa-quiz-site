@@ -1,0 +1,315 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ある交流電源に50 Ωの抵抗器を接続し、オシロスコープを使ってその抵抗器の両端の電圧波形を測定した結果、ピーク・ピーク値で100 Vであった。電圧波形が理想的な正弦波で、力率が1のとき、この抵抗器で消費される電力の実効値はいくらか。次の中から、最も近い値を一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "200 W"
+      },
+      {
+        "label_official": "2",
+        "text": "100 W"
+      },
+      {
+        "label_official": "3",
+        "text": "70.7 W"
+      },
+      {
+        "label_official": "4",
+        "text": "50 W"
+      },
+      {
+        "label_official": "5",
+        "text": "25 W"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "正弦波の実効値と消費電力について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。正弦波の実効値と消費電力。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある交流電源に50オームの抵抗器を接続し、オシロスコープを使ってその抵抗器の両端の電圧波形を測定した結果、ピーク、ピーク値で100ボルトであった。電圧波形が理想的な正弦波で、力率が1のとき、この抵抗器で消費される電力の実効値はいくらか。次の中から、最も近い値を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。200ワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。100ワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。70.7ワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。50ワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。25ワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q14.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正弦波の実効値と消費電力について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q14.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。25ワット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「25ワット」という内容でした。ピークからピークまで100ボルトなので、中央からピークまでは50ボルトです。正弦波では実効値は振幅をルート2で割った値です。その2乗を50オームで割ると、平均で25ワットです。設問はこの平均消費電力の値を求めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「200ワット」という内容でした。ピーク、ピーク電圧をそのまま実効値とすると100の2乗、50イコール200ワットとなり誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「100ワット」という内容でした。電圧の実効値換算に合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q14.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「70.7ワット」という内容でした。電圧と電力の換算を混同しており、ブイの添え字アールエムエスの2乗、アールに合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「50ワット」という内容でした。振幅50ボルトを実効値とみなした値であり2倍大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q14.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ピーク間の電圧差の半分が振幅です。実効値に直して、抵抗で使う平均電力を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "200 W",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q14.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "100 W",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q14.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "70.7 W",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q14.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "50 W",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q14.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "25 W",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q14.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "W",
+      "meaning": "数値の単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "_rms",
+      "meaning": "添え字",
+      "reading": "の添え字アールエムエス"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字・略号",
+      "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-mass.q14.c10",
+      "kind": "calc",
+      "title": "正弦波の実効値と消費電力",
+      "rows": [
+        [
+          "正弦波の振幅",
+          "100÷2＝50 V"
+        ],
+        [
+          "電圧実効値",
+          "50/√2 V"
+        ],
+        [
+          "平均消費電力",
+          "(50²/2)÷50＝25 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "ピーク間100 V",
+        "50 Ω",
+        "25 W"
+      ],
+      "progressive": true
+    }
+  ]
+}

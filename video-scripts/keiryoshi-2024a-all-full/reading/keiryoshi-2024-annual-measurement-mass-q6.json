@@ -1,0 +1,303 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "光に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "明度：同様に照射されている白又は透過率が高い面の明るさと比較して、相対的に判断される対象面の明るさ。"
+      },
+      {
+        "label_official": "2",
+        "text": "光度：光源からある方向に向かう光の、単位立体角当たりの光束。"
+      },
+      {
+        "label_official": "3",
+        "text": "輝度：光が伝わる経路上の断面の単位面積当たり、かつ、経路方向の単位立体角当たりの光束。"
+      },
+      {
+        "label_official": "4",
+        "text": "照度：光の照射を受ける面に単位時間当たりに入射する光束。"
+      },
+      {
+        "label_official": "5",
+        "text": "光量：光束の時間積分値。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "光束と照度について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。光束と照度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q6.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。明度。同様に照射されている白又は透過率が高い面の明るさと比較して、相対的に判断される対象面の明るさ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q6.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。光度。光源からある方向に向かう光の、単位立体角当たりの光束。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。輝度。光が伝わる経路上の断面の単位面積当たり、かつ、経路方向の単位立体角当たりの光束。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。照度。光の照射を受ける面に単位時間当たりに入射する光束。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q6.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。光量。光束の時間積分値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q6.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光束と照度について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q6.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。照度。光の照射を受ける面に単位時間当たりに入射する光束。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q6.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「照度。光の照射を受ける面に単位時間当たりに入射する光束」という内容でした。光束は、光の流れの強さを表す量で、単位はルーメンです。照度は受け取った光束を面積で割って求めます。ルーメン毎平方メートル、つまりルクスです。照度を定義するときに時間でさらに割りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「明度。同様に照射されている白又は透過率が高い面の明るさと比較して、相対的に判断される対象面の明るさ」という内容でした。基準となる白等との相対的な明るさという明度の説明。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「光度。光源からある方向に向かう光の、単位立体角当たりの光束」という内容でした。光度は方向別の光束密度でシーディーイコールエルエム、エスアール。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q6.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「輝度。光が伝わる経路上の断面の単位面積当たり、かつ、経路方向の単位立体角当たりの光束」という内容でした。経路に垂直な断面の面積と立体角で光束を割る輝度の定義に合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q6.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「光量。光束の時間積分値」という内容でした。光束を時間積分した光量はエルエム、エスなどで表される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q6.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "照度は、面に届く光束をその面積で割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "明度：同様に照射されている白又は透過率が高い面の明るさと比較して、相対的に判断される対象面の明るさ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q6.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "光度：光源からある方向に向かう光の、単位立体角当たりの光束。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q6.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "輝度：光が伝わる経路上の断面の単位面積当たり、かつ、経路方向の単位立体角当たりの光束。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q6.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "照度：光の照射を受ける面に単位時間当たりに入射する光束。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q6.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "光量：光束の時間積分値。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q6.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "cd",
+      "meaning": "英字・略号",
+      "reading": "シーディー"
+    },
+    {
+      "literal": "lm",
+      "meaning": "英字・略号",
+      "reading": "エルエム"
+    },
+    {
+      "literal": "sr",
+      "meaning": "英字・略号",
+      "reading": "エスアール"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "·",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・略号",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-mass.q6.c10",
+        "measurement-mass.q6.c15"
+      ],
+      "kind": "table",
+      "title": "光束と照度",
+      "rows": [
+        [
+          "光束",
+          "ルーメン"
+        ],
+        [
+          "照度",
+          "光束÷受光面の面積、ルクス"
+        ]
+      ]
+    }
+  ]
+}

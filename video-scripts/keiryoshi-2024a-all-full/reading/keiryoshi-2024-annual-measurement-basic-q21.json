@@ -1,0 +1,293 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "容器に閉じ込められた理想気体の状態変化に関する次の記述の中から、誤っているものを一つ選べ。ただし、気体の内部エネルギーの変化を ΔU、気体が吸収する熱を Q、気体がされる仕事を W とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "熱力学の第一法則から、ΔU = Q + W が成り立つ。"
+      },
+      {
+        "label_official": "2",
+        "text": "気体の定積変化では、ΔU = Q である。"
+      },
+      {
+        "label_official": "3",
+        "text": "気体の等温変化では、ΔU = 0 である。"
+      },
+      {
+        "label_official": "4",
+        "text": "気体の定圧変化では、W = 0 である。"
+      },
+      {
+        "label_official": "5",
+        "text": "気体の断熱変化では、Q = 0 である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "理想気体の熱と仕事について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。理想気体の熱と仕事。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "容器に閉じ込められた理想気体の状態変化に関する次の記述の中から、誤っているものを一つ選べ。ただし、気体の内部エネルギーの変化を差を表すデルタユー、気体が吸収する熱をキュー、気体がされる仕事をダブリューとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q21.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。熱力学の第一法則から、差を表すデルタユーイコールキュープラスダブリューが成り立つ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q21.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。気体の定積変化では、差を表すデルタユーイコールキューである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q21.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。気体の等温変化では、差を表すデルタユーイコール0である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。気体の定圧変化では、ダブリューイコール0である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q21.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。気体の断熱変化では、キューイコール0である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q21.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想気体の熱と仕事について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q21.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。気体の定圧変化では、ダブリューイコール0である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q21.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「気体の定圧変化では、ダブリューイコール0である」という内容でした。容器の圧力が一定でも、気体の体積が変わることはあります。気体が広がると、外を押して仕事をします。気体が受ける仕事の符号で数えるなら、圧力と体積の増加の積にマイナスを付けます。したがって圧力が一定という条件だけでは仕事は0になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q21.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「熱力学の第一法則から、差を表すデルタユーイコールキュープラスダブリューが成り立つ」という内容でした。系に加えられる仕事を正と定義しているので、差を表すデルタユーイコールキュープラスダブリューで符号は正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q21.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「気体の定積変化では、差を表すデルタユーイコールキューである」という内容でした。定積なら体積変化の仕事は0なので、内部エネルギー変化は吸収熱に等しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q21.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「気体の等温変化では、差を表すデルタユーイコール0である」という内容でした。理想気体の内部エネルギーは温度だけに依存するため、等温なら変化しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q21.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「気体の断熱変化では、キューイコール0である」という内容でした。断熱は熱の出入りがない過程なので、キューイコール0である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q21.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "気体が押されて仕事を受ける場合と、気体が広がって仕事をする場合で、符号が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "熱力学の第一法則から、ΔU = Q + W が成り立つ。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q21.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "気体の定積変化では、ΔU = Q である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q21.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "気体の等温変化では、ΔU = 0 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q21.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "気体の定圧変化では、W = 0 である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q21.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "気体の断熱変化では、Q = 0 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q21.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Δ",
+      "meaning": "数式の記号",
+      "reading": "差を表すデルタ"
+    },
+    {
+      "literal": "U",
+      "meaning": "英字・略号",
+      "reading": "ユー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字・略号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・略号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-basic.q21.c10",
+        "measurement-basic.q21.c15"
+      ],
+      "kind": "table",
+      "title": "理想気体の熱と仕事",
+      "rows": [
+        [
+          "気体が仕事を受ける",
+          "ΔU＝Q＋W"
+        ],
+        [
+          "圧力一定で体積が増える",
+          "W＝−pΔV"
+        ]
+      ]
+    }
+  ]
+}

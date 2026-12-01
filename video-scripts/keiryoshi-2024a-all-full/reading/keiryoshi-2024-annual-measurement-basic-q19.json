@@ -1,0 +1,319 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "仕事関数が 5.1 eV の金属に、波長 150 nm の光を当てたときに放出される電子の最大速さとして、最も近いものを次の中から一つ選べ。ただし、電気素量を 1.6 × 10⁻¹⁹ C、電子の質量を 9.1 × 10⁻³¹ kg、プランク定数を 6.6 × 10⁻³⁴ J s、真空中の光の速さを 3.0 × 10⁸ m/s とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.1 × 10⁵ m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "1.7 × 10⁵ m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "3.3 × 10⁵ m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "1.1 × 10⁶ m/s"
+      },
+      {
+        "label_official": "5",
+        "text": "1.7 × 10⁶ m/s"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放出される電子の最大の速さに最も近いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。光を受けた金属から出る電子。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仕事関数が5.1電子ボルトの金属に、波長150ナノメートルの光を当てます。放出される電子の最大の速さとして、最も近いものを1つ選んでください。ただし電気素量は1.6掛ける10のマイナス19乗クーロン、電子の質量は9.1掛ける10のマイナス31乗キログラム、プランク定数は6.6掛ける10のマイナス34乗ジュール秒、真空中の光速は3.0掛ける10の8乗メートル毎秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q19.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.1掛ける10の5乗エム、エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q19.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.7掛ける10の5乗エム、エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.3掛ける10の5乗エム、エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.1掛ける10の6乗エム、エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q19.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.7掛ける10の6乗エム、エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q19.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放出される電子の最大の速さに最も近いものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q19.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。1.1掛ける10の6乗エム、エス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q19.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1.1掛ける10の6乗エム、エス」という内容でした。光子1個のエネルギーは、プランク定数と光速を掛けて波長150ナノメートルで割り、1.32掛ける10のマイナス18乗ジュールです。仕事関数5.1電子ボルトをジュールに直して引くと、運動エネルギーは5.04掛ける10のマイナス19乗ジュールです。それを2倍して電子の質量で割り、平方根を取ると、毎秒約105万メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q19.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1.1掛ける10の5乗エム、エス」という内容でした。1.1掛ける10の5乗エム、エスでは運動エネルギーが約5.51掛ける10のマイナス21乗ジェーで、求めた値より約二桁小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q19.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1.7掛ける10の5乗エム、エス」という内容でした。1.7掛ける10の5乗エム、エスでは運動エネルギーが約1.31掛ける10のマイナス20乗ジェーにしかならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q19.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「3.3掛ける10の5乗エム、エス」という内容でした。3.3掛ける10の5乗エム、エスでは運動エネルギーが約4.95掛ける10のマイナス20乗ジェーで、一桁小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q19.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1.7掛ける10の6乗エム、エス」という内容でした。1.7掛ける10の6乗エム、エスは光子エネルギーをほぼすべて運動エネルギーにした速さであり、仕事関数を差し引いていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q19.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "光子のエネルギーから、電子が金属から抜けるために必要な分を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.1 × 10⁵ m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q19.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.7 × 10⁵ m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q19.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.3 × 10⁵ m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q19.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1.1 × 10⁶ m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q19.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.7 × 10⁶ m/s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q19.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁵",
+      "meaning": "上付き指数",
+      "reading": "の5乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字・略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "⁶",
+      "meaning": "上付き指数",
+      "reading": "の6乗"
+    },
+    {
+      "literal": "⁻²¹",
+      "meaning": "上付き指数",
+      "reading": "のマイナス21乗"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・略号",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "⁻²⁰",
+      "meaning": "上付き指数",
+      "reading": "のマイナス20乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q19.c10",
+      "kind": "calc",
+      "title": "光を受けた金属から出る電子",
+      "rows": [
+        [
+          "光子のエネルギー",
+          "hc/λ＝1.32×10⁻¹⁸ J"
+        ],
+        [
+          "仕事関数",
+          "5.1 eV＝8.16×10⁻¹⁹ J"
+        ],
+        [
+          "最大の運動エネルギー",
+          "5.04×10⁻¹⁹ J"
+        ],
+        [
+          "最大速さ",
+          "√(2K/m)≒1.05×10⁶ m/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "150 nm",
+        "5.1 eV",
+        "1.05×10⁶ m/s"
+      ],
+      "progressive": true
+    }
+  ]
+}

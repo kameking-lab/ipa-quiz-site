@@ -1,0 +1,320 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "(3/16)ⁿ を小数で表すと、整数部から小数第六位まで 0 が続き、小数第七位に 0 でない数が現れる。このとき、整数 n として正しいものを次の中から一つ選べ。ただし、log₁₀2 = 0.301、log₁₀3 = 0.477 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "6"
+      },
+      {
+        "label_official": "3",
+        "text": "7"
+      },
+      {
+        "label_official": "4",
+        "text": "8"
+      },
+      {
+        "label_official": "5",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "小数の桁と指数について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。小数の桁と指数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16分の3のエヌ乗を小数で表すと、整数部から小数第6位まで0が続き、小数第7位に0でない数が現れます。整数エヌとして正しいものを1つ選んでください。ただし、底が10の2の対数は0.301、3の対数は0.477とします。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q2.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q2.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小数の桁と指数について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q2.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「9」という内容でした。小数第7位から値が現れる数は、10のマイナス7乗以上、10のマイナス6乗未満です。16分の3のエヌ乗の常用対数は、エヌに、3の対数から2の対数の4倍を引いた値を掛けたものです。その値はマイナス0.727です。両側をマイナス0.727で割るので、不等号の向きが逆になります。エヌは約8.25より大きく9.63以下で、入る整数は9です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「5」という内容でした。エヌイコール5では 、16分の3、の5乗およそ等しい2.32掛ける10のマイナス4乗となり、小数第四位に最初の非零数字が現れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「6」という内容でした。エヌイコール6では約4.35掛ける10のマイナス5乗であり、小数第五位に最初の非零数字が現れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q2.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「7」という内容でした。エヌイコール7では約8.15掛ける10のマイナス6乗であり、小数第六位に最初の非零数字が現れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q2.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「8」という内容でした。エヌイコール8では約1.53掛ける10のマイナス6乗であり、まだ小数第六位に非零数字が現れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q2.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小数第7位が最初の0でない桁になる範囲を不等式にして、常用対数で指数を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q2.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q2.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q2.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q2.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q2.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3/16",
+      "meaning": "数値の分数",
+      "reading": "16分の3"
+    },
+    {
+      "literal": "⁵",
+      "meaning": "上付き指数",
+      "reading": "の5乗"
+    },
+    {
+      "literal": "⁻⁴",
+      "meaning": "上付き指数",
+      "reading": "のマイナス4乗"
+    },
+    {
+      "literal": "≈",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "およそ等しい"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "⁻⁵",
+      "meaning": "上付き指数",
+      "reading": "のマイナス5乗"
+    },
+    {
+      "literal": "⁻⁶",
+      "meaning": "上付き指数",
+      "reading": "のマイナス6乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q2.c10",
+      "kind": "calc",
+      "title": "小数の桁と指数",
+      "rows": [
+        [
+          "数の範囲",
+          "10⁻⁷≦(3/16)ⁿ＜10⁻⁶"
+        ],
+        [
+          "底の対数",
+          "0.477−4×0.301＝−0.727"
+        ],
+        [
+          "整数の範囲",
+          "6/0.727＜n≦7/0.727"
+        ],
+        [
+          "答え",
+          "n＝9"
+        ]
+      ],
+      "pinned_numbers": [
+        "3/16",
+        "10⁻⁷",
+        "10⁻⁶",
+        "n＝9"
+      ],
+      "progressive": true
+    }
+  ]
+}

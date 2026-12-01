@@ -1,0 +1,340 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf",
+    "law_reference_date": "2024-12-15"
+  },
+  "original": {
+    "prompt": "「JIS B8572-1:2008 燃料油メーター 取引又は証明用 第1部：自動車等給油メーター」に規定されている自動車等給油メーターの検定流量に関する次の文章の①から③に入る語句の組合せとして、正しいものを一つ選べ。",
+    "conditions": [
+      "検定流量は、使用最小流量及び大流量（①の②以上の任意の1流量。）の2流量とする。ただし、計量システムの検定を行う場合であって、使用実態などによりこの流量によれない場合は、計量システムに表記された使用最小流量から使用最大流量の範囲のうちで、使用実態に応じて可能な最小流量及び最大流量の2流量とする。また、流量の調節ができないものにあっては、③とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①使用最小流量、②2倍、③1流量"
+      },
+      {
+        "label_official": "2",
+        "text": "①使用最小流量、②3倍、③任意の2流量"
+      },
+      {
+        "label_official": "3",
+        "text": "①使用最大流量、②4/10、③1流量"
+      },
+      {
+        "label_official": "4",
+        "text": "①使用最大流量、②6/10、③1流量"
+      },
+      {
+        "label_official": "5",
+        "text": "①使用最大流量、②8/10、③任意の2流量"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "給油メーターの検定流量について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。給油メーターの検定流量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「ジスビー8572引く1。2008燃料油メーター取引又は証明用第1部。自動車等給油メーター」に規定されている自動車等給油メーターの検定流量に関する次の文章の①から③に入る語句の組合せとして、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "検定流量は、使用最小流量及び大流量、①の②以上の任意の1流量。の2流量とする。ただし、計量システムの検定を行う場合であって、使用実態などによりこの流量によれない場合は、計量システムに表記された使用最小流量から使用最大流量の範囲のうちで、使用実態に応じて可能な最小流量及び最大流量の2流量とする。また、流量の調節ができないものにあっては、③とする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は、丸1に入る基準流量、丸2に入る倍率、丸3に入る調節できない場合の流量の数の順です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。①使用最小流量、②2倍、③1流量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q24.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。①使用最小流量、②3倍、③任意の2流量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q24.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。①使用最大流量、②10分の4、③1流量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q24.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。①使用最大流量、②10分の6、③1流量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q24.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。①使用最大流量、②10分の8、③任意の2流量。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q24.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給油メーターの検定流量について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q24.c12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。①使用最大流量、②10分の6、③1流量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q24.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「①使用最大流量、②10分の6、③1流量」という内容でした。大流量は使用最大流量の10分の6以上の任意の1流量。流量調節ができないものは1流量とするため、三つを満たす4が正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q24.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「①使用最小流量、②2倍、③1流量」という内容でした。大流量の基準を使用最小流量の2倍としている点が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q24.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「①使用最小流量、②3倍、③任意の2流量」という内容でした。大流量の基準と、調節できない場合に2流量とする点が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q24.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「①使用最大流量、②10分の4、③1流量」という内容でした。大流量の下限は10分の4でなく10分の6。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q24.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「①使用最大流量、②10分の8、③任意の2流量」という内容でした。大流量の下限が10分の8で、調節できない場合も2流量としている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q24.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通常は使用最小流量と大流量の2点を使い、調節できなければ1点を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①使用最小流量、②2倍、③1流量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q24.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①使用最小流量、②3倍、③任意の2流量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q24.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "①使用最大流量、②4/10、③1流量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q24.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "①使用最大流量、②6/10、③1流量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q24.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "①使用最大流量、②8/10、③任意の2流量",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q24.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "略語",
+      "reading": "ジス"
+    },
+    {
+      "literal": "-",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "4/10",
+      "meaning": "数値の分数",
+      "reading": "10分の4"
+    },
+    {
+      "literal": "6/10",
+      "meaning": "数値の分数",
+      "reading": "10分の6"
+    },
+    {
+      "literal": "8/10",
+      "meaning": "数値の分数",
+      "reading": "10分の8"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は、丸1に入る基準流量、丸2に入る倍率、丸3に入る調節できない場合の流量の数の順です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/keishitsu-q24.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-mass.q24.c13",
+        "measurement-mass.q24.c18"
+      ],
+      "kind": "table",
+      "title": "給油メーターの検定流量",
+      "rows": [
+        [
+          "大流量",
+          "使用最大流量の6/10以上"
+        ],
+        [
+          "調節できない場合",
+          "1流量"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "実数 x について、「x ≦ 0 または x ≧ 1」が成り立つための十分条件として、誤っているものを次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "x ＜ −2"
+      },
+      {
+        "label_official": "2",
+        "text": "x = −1"
+      },
+      {
+        "label_official": "3",
+        "text": "x ＞ −1"
+      },
+      {
+        "label_official": "4",
+        "text": "x ＞ 1"
+      },
+      {
+        "label_official": "5",
+        "text": "x = 2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "実数の範囲と十分条件について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。実数の範囲と十分条件。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "実数エックスについて、「エックス以下0またはエックス以上1」が成り立つための十分条件として、誤っているものを次の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス小さいマイナス2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックスイコールマイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックス大きいマイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックス大きい1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q1.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックスイコール2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q1.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実数の範囲と十分条件について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q1.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エックス大きいマイナス1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エックス大きいマイナス1」という内容でした。十分条件とは、満たせば結論が必ず成立する条件です。エックスがマイナス1より大きい範囲には2分の1も入ります。2分の1は0以下でも1以上でもないので、これが反例です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エックス小さいマイナス2」という内容でした。エックス小さいマイナス2なら必ずエックス以下0なので十分条件となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エックスイコールマイナス1」という内容でした。エックスイコールマイナス1はエックス以下0を満たすので十分条件となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q1.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エックス大きい1」という内容でした。エックス大きい1なら必ずエックス以上1なので十分条件となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q1.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エックスイコール2」という内容でした。エックスイコール2はエックス以上1を満たすので十分条件となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q1.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "その条件に入る数字が1つでも結論の範囲から外れれば、十分条件になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "x ＜ −2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q1.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "x = −1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q1.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "x ＞ −1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q1.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "x ＞ 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q1.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "x = 2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q1.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "≤",
+      "meaning": "大小関係",
+      "reading": "以下"
+    },
+    {
+      "literal": "≥",
+      "meaning": "大小関係",
+      "reading": "以上"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "<",
+      "meaning": "大小関係",
+      "reading": "小さい"
+    },
+    {
+      "literal": "−",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ">",
+      "meaning": "大小関係",
+      "reading": "大きい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-basic.q1.c10",
+        "measurement-basic.q1.c15"
+      ],
+      "kind": "table",
+      "title": "実数の範囲と十分条件",
+      "rows": [
+        [
+          "結論の範囲",
+          "xが0以下、または1以上"
+        ],
+        [
+          "反例",
+          "x＝1/2"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "複素数 z = (1 + √3 i)/2 に対応する複素平面上の点が、原点を中心に反時計回りに 60° 回転した。このとき、回転後の点に対応する複素数として正しいものを次の中から一つ選べ。ただし、i は虚数単位である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(−1 + √3 i)/2"
+      },
+      {
+        "label_official": "2",
+        "text": "−1"
+      },
+      {
+        "label_official": "3",
+        "text": "(−1 − √3 i)/2"
+      },
+      {
+        "label_official": "4",
+        "text": "(1 − √3 i)/2"
+      },
+      {
+        "label_official": "5",
+        "text": "1"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "複素平面の回転について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。複素平面の回転。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "複素数ゼットは、1に、ルート3とアイを掛けた値を足し、その全体を2で割った値です。この複素数に対応する点が、複素平面の原点を中心に反時計回りに60度回転しました。回転後に対応する正しい複素数を1つ選んでください。ただし、アイは虚数単位です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス1にルート3掛けるアイを足して2で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。マイナス1からルート3掛けるアイを引いて2で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1からルート3掛けるアイを引いて2で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q3.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q3.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "複素平面の回転について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q3.c09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。マイナス1にルート3掛けるアイを足して2で割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「マイナス1にルート3掛けるアイを足して2で割った値」という内容でした。点は実部が2分の1、虚部が2分のルート3で、原点からの距離は1です。横軸からの角度は60度です。そこから反時計回りに60度回すので、新しい角度は120度です。余弦がマイナス2分の1、正弦が2分のルート3になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「マイナス1」という内容でした。偏角は180度であり、元の偏角60度からの回転角は120度となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「マイナス1からルート3掛けるアイを引いて2で割った値」という内容でした。偏角は240度であり、元の点から反時計回りに180度回転した点である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q3.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1からルート3掛けるアイを引いて2で割った値」という内容でした。偏角はマイナス60度であり、元の点の共役複素数に当たる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q3.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1」という内容でした。偏角は0度であり、元の点を時計回りに60度回転した点である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q3.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "大きさが1の複素数を掛けると、相手の複素数をその角度だけ回せます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "(−1 + √3 i)/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q3.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q3.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(−1 − √3 i)/2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q3.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(1 − √3 i)/2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q3.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q3.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "負号",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q3.c10",
+      "kind": "calc",
+      "title": "複素平面の回転",
+      "rows": [
+        [
+          "出発点の角度",
+          "60°"
+        ],
+        [
+          "回転量",
+          "反時計回り60°"
+        ],
+        [
+          "新しい角度",
+          "120°"
+        ],
+        [
+          "複素数",
+          "(−1＋√3 i)/2"
+        ]
+      ],
+      "pinned_numbers": [
+        "60°",
+        "120°",
+        "距離1"
+      ],
+      "progressive": true
+    }
+  ]
+}

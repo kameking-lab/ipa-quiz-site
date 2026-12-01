@@ -1,0 +1,303 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "行列 A = ((x, 1), (−2, y)) に対して、A = A⁻¹ が成り立つとき、x + y の値として正しいものを次の中から一つ選べ。ただし、A⁻¹ は行列 A の逆行列である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−2"
+      },
+      {
+        "label_official": "2",
+        "text": "−1"
+      },
+      {
+        "label_official": "3",
+        "text": "0"
+      },
+      {
+        "label_official": "4",
+        "text": "1"
+      },
+      {
+        "label_official": "5",
+        "text": "2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "行列と逆行列について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。行列と逆行列。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "行列エーは2行2列で、1行目がエックスと1、2行目がマイナス2とワイです。エーがエーの逆行列と等しいとき、エックス足すワイの正しい値を1つ選んでください。エーのマイナス1乗は、この行列の逆行列です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q9.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q9.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q9.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q9.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q9.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q9.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "行列と逆行列について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q9.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q9.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「0」という内容でした。同じ行列を2回掛けた右上の成分は、左の行列の1行目と右の行列の2列目を使います。エックス掛ける1と、1掛けるワイを足すので、エックス足すワイです。結果の単位行列は右上が0なので、この和は0です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q9.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「マイナス2」という内容でした。エックス足すワイイコールマイナス2ではエーの2乗の右上成分がマイナス2となり、単位行列ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q9.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「マイナス1」という内容でした。エックス足すワイイコールマイナス1ではエーの2乗の右上成分が0にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q9.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1」という内容でした。1は単位行列の対角成分であり、右上成分ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q9.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2」という内容でした。エックス足すワイイコール2ではエーの2乗の右上成分が2となり条件に反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q9.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "行列が自分自身の逆行列なら、同じ行列を2回掛けると単位行列になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q9.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q9.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q9.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q9.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q9.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": " + ",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q9.c10",
+      "kind": "calc",
+      "title": "行列と逆行列",
+      "rows": [
+        [
+          "条件",
+          "A＝A⁻¹ → A²＝単位行列"
+        ],
+        [
+          "A²の右上",
+          "x×1＋1×y"
+        ],
+        [
+          "単位行列の右上",
+          "0"
+        ]
+      ],
+      "pinned_numbers": [
+        "右上の成分0"
+      ],
+      "progressive": true
+    }
+  ]
+}

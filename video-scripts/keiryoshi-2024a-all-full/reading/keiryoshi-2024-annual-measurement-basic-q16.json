@@ -1,0 +1,338 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "物体 A が凸レンズを通してスクリーン上に M 倍の大きさで結像されている。物体 A と凸レンズの距離を a としたとき、このレンズの焦点距離を表す式として、正しいものを次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a(1 + M)"
+      },
+      {
+        "label_official": "2",
+        "text": "aM/(1 + M)"
+      },
+      {
+        "label_official": "3",
+        "text": "aM²/(1 + M)"
+      },
+      {
+        "label_official": "4",
+        "text": "M/(a(1 + M))"
+      },
+      {
+        "label_official": "5",
+        "text": "1/(a(1 + M))"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "凸レンズの倍率と焦点距離について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。凸レンズの倍率と焦点距離。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q16.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q16.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "物体エーが凸レンズを通してスクリーン上にエム倍の大きさで結像されている。物体エーと凸レンズの距離をエーとしたとき、このレンズの焦点距離を表す式として、正しいものを次の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q16.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左の物体エーから中央の凸レンズまでの距離が小文字のエーです。レンズの向こうにスクリーンがあり、物体の足元、レンズの中央、スクリーンの中央を水平な光軸が通ります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q16.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーに1足すエムを掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q16.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとエムの積を1足すエムで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q16.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーにエムの2乗を掛け、1足すエムで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q16.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エムをエーと1足すエムの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q16.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1をエーと1足すエムの積で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q16.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "凸レンズの倍率と焦点距離について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q16.c11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーとエムの積を1足すエムで割った値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q16.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとエムの積を1足すエムで割った値」という内容でした。スクリーンに映る実像の倍率は、像までの距離を物体までの距離で割った値です。像までの距離は倍率エムと物体までのエーの積です。焦点距離の逆数は、物体距離の逆数と像距離の逆数の和です。代入して逆数を取ると、エーとエムを掛け、1足すエムで割った値になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q16.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーに1足すエムを掛けた値」という内容でした。エー、1足すエム、 は物体からスクリーンまでの距離エープラスビーであり、焦点距離ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q16.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーにエムの2乗を掛け、1足すエムで割った値」という内容でした。倍率は像距離ビーイコールエムエーに一度入るだけで、余分なエムを掛ける必要はない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q16.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エムをエーと1足すエムの積で割った値」という内容でした。この式の次元は長さの逆数であり、焦点距離の次元にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q16.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1をエーと1足すエムの積で割った値」という内容でした。この式も長さの逆数であり、焦点距離を表さない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q16.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "像までの距離を物体までの距離と倍率で表し、レンズの式に入れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a(1 + M)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q16.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "aM/(1 + M)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q16.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "aM²/(1 + M)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q16.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "M/(a(1 + M))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q16.c15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/(a(1 + M))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q16.c16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": " + ",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "Ma",
+      "meaning": "英字・略号",
+      "reading": "エムエー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左の物体エーから中央の凸レンズまでの距離が小文字のエーです。レンズの向こうにスクリーンがあり、物体の足元、レンズの中央、スクリーンの中央を水平な光軸が通ります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/ichiki-q16.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q16.c12",
+      "kind": "calc",
+      "title": "凸レンズの倍率と焦点距離",
+      "rows": [
+        [
+          "像距離",
+          "b＝Ma"
+        ],
+        [
+          "レンズの式",
+          "1/f＝1/a＋1/b"
+        ],
+        [
+          "焦点距離",
+          "f＝aM/(1＋M)"
+        ]
+      ],
+      "pinned_numbers": [
+        "物体距離 a",
+        "倍率 M"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ロバーバル機構を有するはかりにおいて、計量皿の中央に置いた試料とおもりが釣り合った状態を図1に示す。計量皿の試料を左右いずれかの方向に動かした後、静止したさおの状態として、正しいものを一つ選べ。",
+    "conditions": [
+      "図1　さお・おもり・試料・計量皿からなる平行リンク機構（原図参照）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中央から右に移動し、試料側が下がる（原図1）。"
+      },
+      {
+        "label_official": "2",
+        "text": "中央から左に移動し、試料側が下がる（原図2）。"
+      },
+      {
+        "label_official": "3",
+        "text": "中央から右に移動し、試料側が上がる（原図3）。"
+      },
+      {
+        "label_official": "4",
+        "text": "中央から左に移動し、試料側が上がる（原図4）。"
+      },
+      {
+        "label_official": "5",
+        "text": "中央から右に移動しても、さおは水平を保つ（原図5）。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ロバーバルはかりのつり合いについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。ロバーバルはかりのつり合い。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ロバーバル機構を有するはかりにおいて、計量皿の中央に置いた試料とおもりが釣り合った状態を図1に示す。計量皿の試料を左右いずれかの方向に動かした後、静止したさおの状態として、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図1は、さお、おもり、試料、計量皿を、平行な連結部でつないだ仕組みです。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上と下の2本の水平のさおが、左右の縦の連結部でつながっています。中央で台がさおを支え、右に計量皿と試料、左におもりがあります。各図は試料を右か左に移した後のさおの向きを示します。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中央から右に移動し、試料側が下がる、原図1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q19.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。中央から左に移動し、試料側が下がる、原図2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q19.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中央から右に移動し、試料側が上がる、原図3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q19.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中央から左に移動し、試料側が上がる、原図4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q19.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。中央から右に移動しても、さおは水平を保つ、原図5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q19.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ロバーバルはかりのつり合いについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q19.c12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。中央から右に移動しても、さおは水平を保つ、原図5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q19.c13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「中央から右に移動しても、さおは水平を保つ、原図5」という内容でした。原図の上下の平行なさおと計量皿支持部は平行四辺形のリンクを作る。皿の位置を変えても皿は回転せず、皿上の荷重位置のずれによるモーメントはリンクの反力で支えられる。理想的なロバーバル機構では皿上の位置によらず釣合いが保たれるため5。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q19.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「中央から右に移動し、試料側が下がる、原図1」という内容でした。皿上を右へ動かしても試料の質量は同じであり、試料側が下がる状態にはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q19.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「中央から左に移動し、試料側が下がる、原図2」という内容でした。左へ動かしたことだけでは釣合いは崩れない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q19.c16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「中央から右に移動し、試料側が上がる、原図3」という内容でした。右へ動かしたことだけで試料側が上がることはない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q19.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「中央から左に移動し、試料側が上がる、原図4」という内容でした。左へ動かしたことだけで試料側が上がることはない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q19.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平行四辺形の仕組みが、皿の上のどこに試料を置いても皿の角度を保ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "中央から右に移動し、試料側が下がる（原図1）。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q19.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "中央から左に移動し、試料側が下がる（原図2）。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q19.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中央から右に移動し、試料側が上がる（原図3）。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q19.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中央から左に移動し、試料側が上がる（原図4）。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q19.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "中央から右に移動しても、さおは水平を保つ（原図5）。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q19.c13"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上と下の2本の水平のさおが、左右の縦の連結部でつながっています。中央で台がさおを支え、右に計量皿と試料、左におもりがあります。各図は試料を右か左に移した後のさおの向きを示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/keishitsu-q19.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "measurement-mass.q19.c13",
+        "measurement-mass.q19.c18"
+      ],
+      "kind": "table",
+      "title": "ロバーバルはかりのつり合い",
+      "rows": [
+        [
+          "機構",
+          "平行四辺形のリンク"
+        ],
+        [
+          "皿の中で荷重を移動",
+          "さおは水平を保つ"
+        ]
+      ]
+    }
+  ]
+}

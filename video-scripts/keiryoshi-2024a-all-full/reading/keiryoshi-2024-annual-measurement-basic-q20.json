@@ -1,0 +1,361 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "次の記述の中の空欄に入る組み合わせとして、正しいものを以下の中から一つ選べ。",
+    "conditions": [
+      "質量 m のある固体を、密度 ρ_L の液体の中に沈め、その見かけの質量 m′ をひょう量し、固体の密度 ρ_S を測定する。液体の固体への浸み込みがなければ、見かけの質量 m′ は固体の体積を V とすると（A）となる。したがって、固体の密度 ρ_S は（B）となる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（A）m − ρ_LV、（B）(m/(m − m′))ρ_L"
+      },
+      {
+        "label_official": "2",
+        "text": "（A）m − ρ_LV、（B）((m − m′)/m)ρ_L"
+      },
+      {
+        "label_official": "3",
+        "text": "（A）m − ρ_SV、（B）(m/(m − m′))ρ_L"
+      },
+      {
+        "label_official": "4",
+        "text": "（A）m − ρ_SV、（B）((m − m′)/m)ρ_L"
+      },
+      {
+        "label_official": "5",
+        "text": "（A）ρ_LV、（B）(m/m′)ρ_L"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "液中の見かけの質量について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。液中の見かけの質量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の中の空欄に入る組み合わせとして、正しいものを以下の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "質量エムのある固体を、密度ローの添え字エルの液体の中に沈め、その見かけの質量エムプライムをひょう量し、固体の密度ローの添え字エスを測定する。液体の固体への浸み込みがなければ、見かけの質量エムプライムは固体の体積をブイとすると、エー、となる。したがって、固体の密度ローの添え字エスは、ビー、となる。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "選択肢の表の左列は空欄エーに入る見かけの質量の式、右列は空欄ビーに入る固体の密度の式です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは固体の質量から液体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量を、質量から見かけの質量を引いた値で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q20.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは固体の質量から液体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量から見かけの質量を引き、固体の質量で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q20.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは固体の質量から固体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量を、質量から見かけの質量を引いた値で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q20.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは固体の質量から固体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量から見かけの質量を引き、固体の質量で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q20.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エーは液体の密度と固体の体積の積。空欄ビーは、固体の質量を見かけの質量で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q20.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "液中の見かけの質量について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q20.c12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空欄エーは固体の質量から液体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量を、質量から見かけの質量を引いた値で割り、液体の密度を掛けた値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q20.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「空欄エーは固体の質量から液体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量を、質量から見かけの質量を引いた値で割り、液体の密度を掛けた値」という内容でした。体積ブイの固体が沈むと、同じ体積の液体を押しのけます。液体の質量はその密度ローの添え字エルとブイの積です。見かけの質量を出すにはこれを実際のエムから引きます。質量の差を液体の密度で割ると固体の体積になり、実際の質量エムをその体積で割ると、固体の密度が出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q20.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「空欄エーは固体の質量から液体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量から見かけの質量を引き、固体の質量で割り、液体の密度を掛けた値」という内容でした。エーは正しいが、ビーは正しい比エム、エム引くエムプライム、 を逆にしている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q20.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「空欄エーは固体の質量から固体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量を、質量から見かけの質量を引いた値で割り、液体の密度を掛けた値」という内容でした。ビーは正しいが、浮力を決めるのは固体の密度ローの添え字エスではなく液体の密度ローの添え字エルである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q20.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「空欄エーは固体の質量から固体の密度と固体の体積の積を引いた値。空欄ビーは、固体の質量から見かけの質量を引き、固体の質量で割り、液体の密度を掛けた値」という内容でした。エーの密度とビーの比の向きがいずれも誤っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q20.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「空欄エーは液体の密度と固体の体積の積。空欄ビーは、固体の質量を見かけの質量で割り、液体の密度を掛けた値」という内容でした。ローの添え字エルブイは浮力の質量相当量であり、見かけの質量そのものではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q20.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "液体に沈めると、押しのけた液体の重さだけ軽く見えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（A）m − ρ_LV、（B）(m/(m − m′))ρ_L",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q20.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（A）m − ρ_LV、（B）((m − m′)/m)ρ_L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q20.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（A）m − ρ_SV、（B）(m/(m − m′))ρ_L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q20.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（A）m − ρ_SV、（B）((m − m′)/m)ρ_L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q20.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "（A）ρ_LV、（B）(m/m′)ρ_L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q20.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_L",
+      "meaning": "添え字",
+      "reading": "の添え字エル"
+    },
+    {
+      "literal": "_S",
+      "meaning": "添え字",
+      "reading": "の添え字エス"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "数式の記号",
+      "reading": "ロー"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": " − ",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "_LV",
+      "meaning": "添え字",
+      "reading": "の添え字エルブイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "選択肢の表の左列は空欄エーに入る見かけの質量の式、右列は空欄ビーに入る固体の密度の式です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/keiryoshi/2024/ichiki-q20.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q20.c13",
+      "kind": "calc",
+      "title": "液中の見かけの質量",
+      "rows": [
+        [
+          "見かけの質量",
+          "m′＝m−ρ_LV"
+        ],
+        [
+          "固体の体積",
+          "V＝(m−m′)/ρ_L"
+        ],
+        [
+          "固体の密度",
+          "ρ_S＝mρ_L/(m−m′)"
+        ]
+      ],
+      "pinned_numbers": [
+        "真の質量 m",
+        "見かけの質量 m′",
+        "液体の密度 ρ_L"
+      ],
+      "progressive": true
+    }
+  ]
+}

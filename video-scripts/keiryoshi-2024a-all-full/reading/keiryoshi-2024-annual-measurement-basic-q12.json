@@ -1,0 +1,320 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "ある会社の第一工場と第二工場で同一部品を 4：5 の割合で製造している。この部品の不良率は第一工場では 4%で、第二工場では 3%であった。いま、全部品から 1 個を取り出し、それが不良品であったとき、その部品が第一工場からのものである確率として正しい値を次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12/32"
+      },
+      {
+        "label_official": "2",
+        "text": "13/32"
+      },
+      {
+        "label_official": "3",
+        "text": "15/31"
+      },
+      {
+        "label_official": "4",
+        "text": "16/31"
+      },
+      {
+        "label_official": "5",
+        "text": "21/31"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "不良品と条件付き確率について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。不良品と条件付き確率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある会社の第一工場と第二工場で同一部品を4。5の割合で製造している。この部品の不良率は第一工場では4パーセントで、第二工場では3パーセントであった。いま、全部品から1個を取り出し、それが不良品であったとき、その部品が第一工場からのものである確率として正しい値を次の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。32分の12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。32分の13。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。31分の15。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。31分の16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q12.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。31分の21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q12.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不良品と条件付き確率について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q12.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。31分の16。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「31分の16」という内容でした。生産割合が4対5なので、全部で900個作ったと仮定します。第1工場は400個で、4パーセントの16個が不良です。第2工場は500個で、3パーセントの15個が不良です。不良品全体の31個から、第1工場の16個を数えるので、確率は31分の16です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「32分の12」という内容でした。不良品に限定した分母は16足す15イコール31であり、32ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「32分の13」という内容でした。第一工場の不良品に相当する重みは4掛ける4イコール16、分母は31である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q12.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「31分の15」という内容でした。31分の15は不良品が第二工場からのものである確率で、問われる向きと逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q12.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「31分の21」という内容でした。第一工場の不良品の重みは16であり、21ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q12.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "不良品だと分かっているときは、全不良品のうち、指定された工場の製品がどれだけあるかを数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12/32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q12.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "13/32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q12.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "15/31",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q12.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "16/31",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q12.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "21/31",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q12.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "12/32",
+      "meaning": "数値の分数",
+      "reading": "32分の12"
+    },
+    {
+      "literal": "13/32",
+      "meaning": "数値の分数",
+      "reading": "32分の13"
+    },
+    {
+      "literal": "15/31",
+      "meaning": "数値の分数",
+      "reading": "31分の15"
+    },
+    {
+      "literal": "16/31",
+      "meaning": "数値の分数",
+      "reading": "31分の16"
+    },
+    {
+      "literal": "21/31",
+      "meaning": "数値の分数",
+      "reading": "31分の21"
+    },
+    {
+      "literal": " + ",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q12.c10",
+      "kind": "calc",
+      "title": "不良品と条件付き確率",
+      "rows": [
+        [
+          "第1工場",
+          "400×0.04＝16個"
+        ],
+        [
+          "第2工場",
+          "500×0.03＝15個"
+        ],
+        [
+          "条件付き確率",
+          "16÷(16＋15)＝16/31"
+        ]
+      ],
+      "pinned_numbers": [
+        "生産割合4対5",
+        "不良率4 %と3 %",
+        "合計31個"
+      ],
+      "progressive": true
+    }
+  ]
+}

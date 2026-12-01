@@ -1,0 +1,280 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-basic-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/7_R06ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf"
+  },
+  "original": {
+    "prompt": "セシウム 134 は、約 2 年の半減期をもつ。セシウム 134 原子の個数が、現在の個数に対して 1/10 になるのは何年後か、最も近いものを次の中から一つ選べ。ただし、log₂10 = 3.32 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.5 年後"
+      },
+      {
+        "label_official": "2",
+        "text": "2.0 年後"
+      },
+      {
+        "label_official": "3",
+        "text": "3.5 年後"
+      },
+      {
+        "label_official": "4",
+        "text": "6.5 年後"
+      },
+      {
+        "label_official": "5",
+        "text": "7.5 年後"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "セシウム134の原子数が10分の1になるまでの年数に最も近いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-basic.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。セシウム134の半減期。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-basic.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セシウム134の半減期は約2年です。セシウム134の原子の数が、現在の10分の1になる年数に最も近いものを1つ選んでください。ただし、底が2の10の対数は3.32とします。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-basic.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.5年後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.0年後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.5年後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6.5年後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q18.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7.5年後。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q18.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セシウム134の原子数が10分の1になるまでの年数に最も近いものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-basic.q18.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。6.5年後。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「6.5年後」という内容でした。2年ごとに原子数が半分になります。10分の1になるために必要な半減の回数は、底が2の10の対数で約3.32回です。1回に2年なので約6.64年、最も近い選択肢は6.5年です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-basic.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1.5年後」という内容でした。1.5年は半減期より短く、残存割合は2分の1より大きいため10分の1に達しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-basic.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2.0年後」という内容でした。2.0年後の残存割合は2分の1であり、10分の1ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-basic.q18.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「3.5年後」という内容でした。3.5年後は約0.297が残り、10分の1より大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-basic.q18.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「7.5年後」という内容でした。7.5年では求めた6.64年より0.86年長く、6.5年より遠い。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-basic.q18.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "残る割合を半減期の回数で表し、対数で何回の半減が必要か求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 年後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q18.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 年後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q18.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.5 年後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q18.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "6.5 年後",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-basic.q18.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7.5 年後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-basic.q18.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/2",
+      "meaning": "数値の分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "1/10",
+      "meaning": "数値の分数",
+      "reading": "10分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-basic.q18.c10",
+      "kind": "calc",
+      "title": "セシウム134の半減期",
+      "rows": [
+        [
+          "半減期",
+          "2年"
+        ],
+        [
+          "残る割合",
+          "(1/2)^(t/2)＝1/10"
+        ],
+        [
+          "年数",
+          "2×log₂10＝6.64年"
+        ]
+      ],
+      "pinned_numbers": [
+        "2年",
+        "残り1/10",
+        "6.64年"
+      ],
+      "progressive": true
+    }
+  ]
+}

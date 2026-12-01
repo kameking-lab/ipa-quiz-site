@@ -1,0 +1,304 @@
+{
+  "question_id": "keiryoshi-2024-annual-measurement-mass-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/8_R06keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/75seikaibangou.pdf",
+    "law_reference_date": "2024-12-15"
+  },
+  "original": {
+    "prompt": "計量法に規定する特定計量器で、精度等級3級、ひょう量6 kg、目量1 g、使用する場所の重力加速度の範囲が「9.802 m/s²～9.807 m/s²」と表記された非自動はかりについて、重力加速度が9.797 m/s²の場所で検定を行った。2 kg分銅を負荷したとき、1.996 kgを表示した。",
+    "conditions": [
+      "重力加速度の範囲の上限である9.807 m/s²の場所における表示値はいくらか。正しいものを一つ選べ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.995 kg"
+      },
+      {
+        "label_official": "2",
+        "text": "1.996 kg"
+      },
+      {
+        "label_official": "3",
+        "text": "1.997 kg"
+      },
+      {
+        "label_official": "4",
+        "text": "1.998 kg"
+      },
+      {
+        "label_official": "5",
+        "text": "1.999 kg"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "計量法上、重力加速度とはかりの表示について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "measurement-mass.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。重力加速度とはかりの表示。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "measurement-mass.q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "計量法に規定する特定計量器で、精度等級3級、ひょう量6キログラム、目量1グラム、使用する場所の重力加速度の範囲が「9.802メートル毎秒の2乗から9.807メートル毎秒の2乗」と表記された非自動はかりについて、重力加速度が9.797メートル毎秒の2乗の場所で検定を行った。2キログラム分銅を負荷したとき、1.996キログラムを表示した。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "measurement-mass.q21.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "重力加速度の範囲の上限である9.807メートル毎秒の2乗の場所における表示値はいくらか。正しいものを一つ選べ。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "measurement-mass.q21.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.995キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q21.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.996キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.997キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q21.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.998キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q21.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.999キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q21.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量法上、重力加速度とはかりの表示について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "measurement-mass.q21.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。1.998キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q21.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1.998キログラム」という内容でした。移動前に1.996キログラムを表示し、重力加速度は9.797でした。移動後は9.807に増えます。表示を同じ比率だけ増やすので、1.996に9.807を掛け、9.797で割ります。約1.99804キログラムで、1グラム刻みの表示は1.998です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "measurement-mass.q21.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1.995キログラム」という内容でした。重力が大きい場所で表示が減るとしており向きが逆。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "measurement-mass.q21.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1.996キログラム」という内容でした。重力加速度の増加分を考慮していない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "measurement-mass.q21.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1.997キログラム」という内容でした。増加は約2グラムであり1グラムではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "measurement-mass.q21.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1.999キログラム」という内容でした。増加約2グラムを超えており比による換算と合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "measurement-mass.q21.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ質量でも、重力加速度の大きい場所に移すと、重さを測るはかりの表示は増えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.995 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q21.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.996 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q21.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.997 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q21.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1.998 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "measurement-mass.q21.c11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.999 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "measurement-mass.q21.c15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "m/s²",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒の2乗"
+    },
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "measurement-mass.q21.c11",
+      "kind": "calc",
+      "title": "重力加速度とはかりの表示",
+      "rows": [
+        [
+          "移動前の表示",
+          "1.996 kg"
+        ],
+        [
+          "重力加速度の比",
+          "9.807/9.797"
+        ],
+        [
+          "表示",
+          "1.996×9.807/9.797≒1.998 kg"
+        ]
+      ],
+      "pinned_numbers": [
+        "1.996 kg",
+        "9.797 m/s²",
+        "9.807 m/s²",
+        "目量1 g"
+      ],
+      "progressive": true
+    }
+  ]
+}
