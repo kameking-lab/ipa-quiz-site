@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。機能性表示食品は、消費者庁による審査を受け許可された食品である。",
+      "say": "正解は3番。機能性表示食品を消費者庁が個別に審査して許可する、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "機能性表示食品は事業者の責任で消費者庁に届け出る制度で、個別許可を受ける制度ではありません。",
+      "say": "3番は「機能性表示食品は消費者庁が審査して許可」でした。機能性表示食品では、事業者が表示の根拠などを消費者庁に届け出ます。国が商品ごとに審査して許可する仕組みは、特定保健用食品です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。特定保健用食品は、許可を受けて特定の保健の用途に適する旨を表示する。",
+      "say": "1番は「特定保健用食品は、特定の保健の目的が期待できると表示する」でした。例えば決められた表示を、許可された食品が行えます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。栄養機能食品はビタミンやミネラルなどの栄養成分の補給を目的とする。",
+      "say": "2番は「栄養機能食品は、必要な栄養成分を補うための食品」でした。定められた基準を満たせば、その栄養成分の働きを表示できます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。保健機能食品は制度ごとの要件に沿って、栄養や健康の維持に関する機能を表示できます。",
+      "say": "4番は「保健機能食品では、健康に関わる働きを表示できる」でした。どんな手続や条件で表示できるかは、食品の種類によって違います。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保健機能食品の制度は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "保健機能食品は、個別許可、届出、基準に沿った表示を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "機能性表示食品は、消費者庁による審査を受け許可された食品である。",
       "error_span": "機能性表示食品は、消費者庁による審査を受け許可された食品である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,34 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "保健機能食品の表示制度",
+      "rows": [
+        [
+          "特定保健用食品",
+          "国が個別に許可"
+        ],
+        [
+          "機能性表示食品",
+          "事業者の責任で届出"
+        ],
+        [
+          "栄養機能食品",
+          "基準に従い栄養成分の機能を表示"
+        ]
+      ],
+      "caption": "制度によって手続が違う"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特定保健用食品と機能性表示食品の手続の違い",
+      "source": "https://www.caa.go.jp/policies/policy/food_labeling/foods_with_health_claims/"
     }
   ]
 }

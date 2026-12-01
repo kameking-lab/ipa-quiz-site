@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。料理名はボルシチ。国はアメリカです。",
+      "say": "正解は3番。ボルシチをアメリカの料理とした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ボルシチはウクライナをはじめとする東欧などに伝わるスープです。",
+      "say": "3番は「ボルシチとアメリカ」でした。ボルシチはウクライナなど東欧で知られるスープです。アメリカの料理として考える組合せではありません。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エスカルゴはフランスで食べられるカタツムリ料理です。",
+      "say": "2番は「エスカルゴとフランス」でした。エスカルゴはフランスで食べられるカタツムリの料理です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。パエリアはスペインのバレンシア地方に由来する米料理です。",
+      "say": "4番は「パエリアとスペイン」でした。バレンシア地方に由来する米料理です。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ザウアークラウトはキャベツを塩漬けして乳酸発酵させるドイツなどの料理です。",
+      "say": "ボルシチは東欧、エスカルゴはフランス、パエリアはスペインと対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,14 +173,14 @@
       "judgement_span": "ザウアークラウト ―― ドイツ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "エスカルゴ ―― フランス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "correct",
       "judgement_span": "ボルシチ ―― アメリカ",
       "error_span": "ボルシチ ―― アメリカ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -235,6 +235,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "料理と地域の組合せ",
+      "rows": [
+        [
+          "ザウアークラウト",
+          "ドイツ"
+        ],
+        [
+          "エスカルゴ",
+          "フランス"
+        ],
+        [
+          "ボルシチ",
+          "ウクライナなど東欧"
+        ],
+        [
+          "パエリア",
+          "スペイン"
+        ]
+      ],
+      "caption": "ボルシチはウクライナなど東欧のスープ"
     }
   ]
 }

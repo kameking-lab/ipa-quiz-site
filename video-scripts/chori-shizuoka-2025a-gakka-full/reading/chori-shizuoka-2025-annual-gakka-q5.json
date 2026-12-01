@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。食品ロスが問題視されており、令和元年5月には食品ロスの削減の推進に関する法律が公布されたです。",
+      "say": "正解は1番。食品ロスの削減の推進に関する法律が令和元年5月に公布されたという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "食品ロス削減推進法は令和元年5月に公布され、食品ロスを減らすための基本方針などを定めた。",
+      "say": "1番は「令和元年5月に食品ロス削減の法律が公布」でした。食品ロスは、まだ食べられるのに捨てられる食品です。この法律は、国や事業者などが削減を進めるための基本を定めています。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。米の消費は1960年代の高水準から長期的に低下してきた。",
+      "say": "2番は「米の摂取量のピークは1990年」でした。日本の米の消費は1960年代の高い水準から、長期的に減ってきました。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。炭水化物のエネルギー比率は食生活の変化に伴い長期的には低下してきた。",
+      "say": "3番は「食事のエネルギーに占める炭水化物の割合が増加」でした。食生活の変化に伴い、その割合は長期的には低下しました。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。推計食品ロス量は2017年度の約612万トンから2022年度の約472万トンに減少した。",
+      "say": "4番は「食品ロスは2017年より2022年の方が多い」でした。推計は2017年度の約612万トンから、2022年度の約472万トンに減っています。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日本の食料生産と消費は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "法律が公布された時期と、実際に推計された食品ロス量の変化を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "食品ロスが問題視されており、令和元年5月には「食品ロスの削減の推進に関する法律」が公布された。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "米の摂取量は1990年がピークであった。",
       "error_span": "米の摂取量は1990年がピークであった。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -240,8 +240,30 @@
   ],
   "evidence": [
     {
-      "claim": "食品ロス削減推進法は令和元年5月に公布され、食品ロスを減らすための基本方針などを定めた。",
-      "source": "https://laws.e-gov.go.jp/law/501AC1000000019"
+      "claim": "2017年度と2022年度の食品ロス量の推計",
+      "source": "https://www.maff.go.jp/j/press/shokuhin/recycle/attach/pdf/240621-5.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "timeline",
+      "title": "食品ロスの推計と法律",
+      "rows": [
+        [
+          "2017年度",
+          "約612万トン"
+        ],
+        [
+          "2019年5月",
+          "食品ロス削減推進法が公布"
+        ],
+        [
+          "2022年度",
+          "約472万トン"
+        ]
+      ],
+      "caption": "2017年度から2022年度に推計量は減少"
     }
   ]
 }

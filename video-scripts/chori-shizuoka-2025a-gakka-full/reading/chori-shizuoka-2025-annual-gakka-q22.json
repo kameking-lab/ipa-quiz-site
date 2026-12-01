@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。茶やコーヒーに含まれるカフェイン等の微量成分を特殊成分という。",
+      "say": "正解は3番。茶やコーヒーに含まれるカフェインは特殊成分の例、という記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "嗜好飲料のカフェインは、主要栄養素の外に分類される特殊成分の例です。",
+      "say": "3番は「カフェインなどの少量含まれるものを特殊成分と呼ぶ」でした。特殊成分とは、食品に含まれる成分のうち、主な栄養素とは別に扱うものです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。調理や加工で成分が分解、流出したり水分量が変化したりすると、栄養価も変わり得る。",
+      "say": "1番は「食品の栄養価は調理や加工の影響を受けない」でした。例えば水に溶けやすいビタミンは、ゆで汁へ移ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。成分表の値は原則として可食部100グラム当たりで示す。",
+      "say": "2番は「成分表は食べられない部分も含めた100グラム」でした。成分は、食べられる部分100グラムを基準にします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水は生命に必須だが、五大栄養素の分類にはビタミンとミネラルが含まれます。",
+      "say": "4番は「水は五大栄養素に含まれる」でした。水は体に欠かせませんが、五大栄養素は糖質などの炭水化物、脂質、たんぱく質、ビタミン、ミネラルです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の成分は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "食品成分を読むときは、可食部を基準にし、カフェインのような特殊成分と栄養素を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本食品標準成分表の各成分は、食品の不可食部を含めた100ｇ中に含まれる値を表している。",
       "error_span": "日本食品標準成分表の各成分は、食品の不可食部を含めた100ｇ中に含まれる値を表している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "茶やコーヒーに含まれるカフェイン等の微量成分を特殊成分という。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品の成分を読むポイント",
+      "rows": [
+        [
+          "成分表",
+          "可食部100 g当たり"
+        ],
+        [
+          "特殊成分の例",
+          "茶やコーヒーのカフェイン"
+        ],
+        [
+          "水",
+          "体に必要。5大栄養素の分類外"
+        ]
+      ],
+      "caption": "成分表は食べられる部分を基準にする"
     }
   ]
 }

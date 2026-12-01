@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。副腎髄質では、コラーゲンを材料に多種類のステロイドホルモンを合成、分泌している。",
+      "say": "正解は2番。副腎髄質がコラーゲンからステロイドホルモンを作るという記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ステロイドホルモンはコレステロールを原料として副腎皮質などで作られる。",
+      "say": "2番は「副腎髄質でコラーゲンからステロイドホルモンを作る」でした。副腎は腎臓の上にある小さな器官です。その外側にある皮質が、コレステロールを材料にステロイドホルモンを作ります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アドレナリンとノルアドレナリンには血糖を上げる方向の作用があります。",
+      "say": "1番は「アドレナリンなどは血糖値を上げる」でした。必要なときに使えるよう、血液中の糖を増やす方向に働きます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。インスリンは膵臓のベータ細胞から分泌され、血糖値を低下させる。",
+      "say": "4番は「膵臓のインスリンは血糖を下げる」でした。血液中の糖を、体の細胞が取り込めるように働きます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "サイロキシンは甲状腺から分泌されるヨウ素を含むホルモンです。",
+      "say": "副腎の外側の皮質と、内側の髄質では、作るホルモンが違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "副腎髄質では、コラーゲンを材料に多種類のステロイドホルモンを合成、分泌している。",
       "error_span": "副腎髄質では、コラーゲンを材料に多種類のステロイドホルモンを合成、分泌している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "サイロキシンは、甲状腺から分泌され、ヨウ素を含んでいる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -221,6 +221,28 @@
       "literal": "β",
       "meaning": "略語または記号",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ホルモンと作る場所",
+      "rows": [
+        [
+          "副腎皮質",
+          "ステロイドホルモンを作る"
+        ],
+        [
+          "副腎髄質",
+          "アドレナリンなどを出す"
+        ],
+        [
+          "膵臓",
+          "血糖を下げるインスリンを出す"
+        ]
+      ],
+      "caption": "ステロイドホルモンはコレステロールが材料"
     }
   ]
 }

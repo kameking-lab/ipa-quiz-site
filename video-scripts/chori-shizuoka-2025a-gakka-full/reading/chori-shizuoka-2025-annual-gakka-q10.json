@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。感染症は日本脳炎。感染経路は蚊に刺されることにより感染する。",
+      "say": "正解は2番。日本脳炎は蚊を介して感染するという組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "日本脳炎ウイルスは主にコガタアカイエカなどの蚊を介して感染する。",
+      "say": "2番は「日本脳炎は蚊に刺されることによって感染する」でした。病原体を運ぶ生き物を介する経路です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。結核は主に結核菌を含む飛沫核を吸い込むことで感染する。",
+      "say": "1番は「結核は汚染された食べ物を食べて感染」でした。一般的には、結核菌を含む細かな粒子を空気と一緒に吸い込むことによります。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エー型肝炎は主に汚染された食品や水を介する経口感染で広がる。",
+      "say": "3番は「エー型肝炎はせきの飛沫で感染」でした。一般には、汚染された食品や水などを口にする経路で感染します。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。破傷風は傷口などから菌が侵入することで起こる。",
+      "say": "4番は「破傷風は汚れた水を飲んで感染」でした。破傷風では、原因となる菌が傷口から入る経路を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感染症と感染経路は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "病気によって、蚊を介する、吸い込む、口に入る、傷口から入るといった経路が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "結核 ―― 汚染された飲食物を食べることにより感染する",
       "error_span": "結核 ―― 汚染された飲食物を食べることにより感染する",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "日本脳炎 ―― 蚊に刺されることにより感染する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "破傷風 ―― 汚染された水を飲むことにより感染する",
       "error_span": "破傷風 ―― 汚染された水を飲むことにより感染する",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -250,6 +250,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "感染症と経路",
+      "rows": [
+        [
+          "日本脳炎",
+          "蚊を介する"
+        ],
+        [
+          "結核",
+          "空気を介する"
+        ],
+        [
+          "A型肝炎",
+          "口から入る"
+        ],
+        [
+          "破傷風",
+          "傷口などから入る"
+        ]
+      ],
+      "caption": "予防するには経路を区別する"
     }
   ]
 }

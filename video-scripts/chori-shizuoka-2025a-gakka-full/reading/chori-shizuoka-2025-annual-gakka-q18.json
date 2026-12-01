@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アルコールは、大部分が大腸で吸収されるです。",
+      "say": "正解は3番。アルコールの大部分が大腸で吸収される、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "摂取したアルコールの大部分は小腸から吸収される。",
+      "say": "3番は「アルコールは大部分が大腸で吸収される」でした。吸収とは、飲んだものの成分が体の中に取り込まれることです。アルコールの大部分を吸収するのは、小腸です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肝臓で作られる胆汁は脂肪を乳化し、消化と吸収を助ける。",
+      "say": "1番は「肝臓が、脂質の消化を助ける胆汁を作る」でした。胆汁は脂肪を細かな粒にして、消化を助けます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食物繊維が多い食品では、一部の栄養素の消化や吸収が低下する場合があります。",
+      "say": "2番は「食物繊維が多い食品では消化吸収率が低くなりやすい」でした。食品の繊維が多いと、一部の成分が消化や吸収されにくい場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。膵液アミラーゼはでん粉を加水分解し、麦芽糖などを生じる。",
+      "say": "4番は「膵液アミラーゼがでん粉を麦芽糖に分ける」でした。膵臓から出る酵素が、長いでん粉を短い糖へ切り分けます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消化吸収の仕組みは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "アルコールの大部分が吸収される場所は小腸です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝臓は、脂質の消化吸収を助ける胆汁を生成する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "アルコールは、大部分が大腸で吸収される。",
       "error_span": "アルコールは、大部分が大腸で吸収される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "膵液アミラーゼは、でん粉を麦芽糖に分解する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

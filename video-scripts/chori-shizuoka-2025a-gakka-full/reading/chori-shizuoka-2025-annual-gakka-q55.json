@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。生のでん粉をアルファでん粉という。",
+      "say": "正解は1番。生のでん粉をアルファでん粉と呼ぶ記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水を加えて加熱し、糊化したでん粉をアルファでん粉と呼ぶ。生のでん粉はベータでん粉という。",
+      "say": "1番は「生のでん粉をアルファでん粉と呼ぶ」でした。生のでん粉はベータでん粉です。水と一緒に加熱すると粒が水を吸って膨らみ、粘りが出ます。これを糊化といい、糊化したものがアルファでん粉です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。じゃがいもでん粉は比較的低い温度で糊化し、粘度が高い糊をつくる。",
+      "say": "2番は「じゃがいもでん粉は比較的低い温度で糊化し、粘りや保水力が高い」でした。水を抱え込み、粘りの強い糊を作ります。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。砂糖には水分を抱え込む性質があり、でん粉の老化を抑える働きがあります。加え方は製法によって変わる。",
+      "say": "4番は「餡やようかんでは砂糖を一度に加え、糊化した状態を保つ」でした。砂糖には水分を抱え、でん粉の状態の変化を抑える働きがあります。加える手順は製法によって異なります。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "糊化後の速やかな乾燥は、でん粉の老化を抑える方法の一つです。",
+      "say": "でん粉は、生の状態ならベータ、水と加熱して糊化した状態ならアルファと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "生のでん粉をαでん粉という。",
       "error_span": "生のでん粉をαでん粉という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -183,7 +183,7 @@
       "judgement_span": "でん粉の糊化直後に急速に乾燥させて、でん粉の老化を防いでいる食品として、せんべいや即席麺がある。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -224,6 +224,24 @@
       "literal": "β",
       "meaning": "略語または記号",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "でん粉の状態と名称",
+      "rows": [
+        [
+          "生のでん粉",
+          "βでん粉"
+        ],
+        [
+          "糊化したでん粉",
+          "αでん粉"
+        ]
+      ],
+      "caption": "水と加熱で状態が変わる"
     }
   ]
 }

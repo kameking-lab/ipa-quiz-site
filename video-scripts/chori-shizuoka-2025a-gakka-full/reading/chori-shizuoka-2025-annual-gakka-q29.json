@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。保存料は、腐敗細菌の繁殖を防止するが殺菌力は非常に弱いです。",
+      "say": "正解は3番。保存料は腐敗の原因となる細菌の増殖を抑え、殺菌力は弱いという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "保存料は微生物を主に死滅させるのではなく、増殖を抑える目的で使う。",
+      "say": "3番は「保存料は細菌が増えるのを防ぐが、殺菌力は弱い」でした。保存料は、食品が傷む原因になる微生物の数が増えにくいようにするものです。菌を死滅させる殺菌とは目的が違います。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加圧加熱殺菌は水の沸点を超える温度で行う。中心75度で1分間は通常の加熱調理の目安です。",
+      "say": "1番は「中心75度で1分間相当なら加圧加熱殺菌」でした。その温度と時間の組合せだけで、圧力をかける方式とはいえません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ボツリヌス菌は嫌気性で、無酸素にするだけでは増殖を防げない。",
+      "say": "2番は「酸素がない保存ではボツリヌス菌を抑えられる」でした。酸素を除くだけでは安全を確保できません。包装された食品も、表示された保存条件に従います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。塩漬けでは自由水が減って水分活性が低下するため、多くの微生物が増殖しにくくなる。",
+      "say": "4番は「塩漬けで自由水が増え、水分活性が高くなる」でした。塩を加えると、微生物が使いやすい水が減り、水分活性は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品の保存法は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "保存料や塩漬けは、微生物が増えにくい状態を作るために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "保存料は、腐敗細菌の繁殖を防止するが殺菌力は非常に弱い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "食品を保存する働き",
+      "rows": [
+        [
+          "保存料",
+          "微生物の増殖を抑える"
+        ],
+        [
+          "塩漬け",
+          "微生物が使える水を減らす"
+        ]
+      ],
+      "caption": "増えるのを抑えることと殺菌は区別"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。微生物は酵母。主な加工食品は納豆です。",
+      "say": "正解は2番。納豆に使う微生物を酵母とした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "納豆の製造に使う微生物は細菌の納豆菌です。",
+      "say": "2番は「酵母と納豆」でした。納豆は、細菌の一種である納豆菌の働きで作られます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブルーチーズは青かびを使って熟成させる。",
+      "say": "1番は「かびとブルーチーズ」でした。青い模様のもとになるのは、製造に使う青かびです。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヨーグルトの発酵には乳酸菌を用います。",
+      "say": "3番は「細菌とヨーグルト」でした。乳酸を作る細菌などが働き、乳が酸っぱくなります。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食酢の醸造では酢酸菌がエタノールから酢酸を作る。",
+      "say": "4番は「細菌と酢」でした。酢酸菌が酢の酸味のもとを作ります。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品加工と微生物は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "納豆、ヨーグルト、酢には、それぞれ異なる細菌の働きを利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "かび ―― ブルーチーズ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "酵母 ―― 納豆",
       "error_span": "酵母 ―― 納豆",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "細菌 ―― ヨーグルト",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "細菌 ―― 酢",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -245,6 +245,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "発酵食品で働く微生物",
+      "rows": [
+        [
+          "ブルーチーズ",
+          "青かび"
+        ],
+        [
+          "納豆",
+          "納豆菌"
+        ],
+        [
+          "ヨーグルト",
+          "乳酸菌など"
+        ],
+        [
+          "酢",
+          "酢酸菌"
+        ]
+      ],
+      "caption": "納豆の微生物は酵母ではなく細菌"
     }
   ]
 }

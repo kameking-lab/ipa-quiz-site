@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食塩摂取量は、減少傾向を示しているが、年齢とともに増加する。",
+      "say": "正解は3番。食塩の摂取量は減少傾向ですが、設問が参照する結果では年齢が高い層で多めという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "食塩摂取量は長期的に減少してきた。",
+      "say": "3番は「食塩摂取量は減っているが、年齢とともに増える」でした。長期的な変化は、年を変えて調査結果を比べます。年齢による違いは、同じ調査で年齢の層を比べます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脂質のエネルギー摂取比率の平均は50パーセントには達していない。",
+      "say": "1番は「脂質は平均でエネルギーの50パーセント」でした。平均でエネルギーの半分を占めるほどには達していません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1人1日当たりの平均エネルギー摂取量は1000キロカロリーより多い。",
+      "say": "2番は「平均のエネルギー摂取量は1日1000キロカロリー」でした。設問の統計での平均は、それより多いです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。成人の野菜摂取量の平均は目標の350グラムに届いていない。",
+      "say": "4番は「ほとんどの人が目標の野菜350グラムを取る」でした。成人の平均は、その目標量に届いていません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "年齢階級別では中高年に若年層より多い傾向がみられる。",
+      "say": "食生活の調査では、年ごとの傾向と、その年の年齢層ごとの違いを分けて読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂質のエネルギー比率は50％で最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。",
       "error_span": "脂質のエネルギー比率は50％で最近わずかに増加傾向にあり、20歳以上では男性の方が脂質のエネルギー摂取率は高い傾向にある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "食塩摂取量は、減少傾向を示しているが、年齢とともに増加する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350ｇをほとんどの人が摂取している。",
       "error_span": "野菜摂取量は、近年増加傾向を示しており、1日当たりの目標摂取量である350ｇをほとんどの人が摂取している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -246,6 +246,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "食塩摂取量の推移と年齢差",
+      "rows": [
+        [
+          "長期の推移",
+          "年の違う調査を比較"
+        ],
+        [
+          "年齢差",
+          "同じ調査の年齢層を比較"
+        ]
+      ],
+      "caption": "比べる相手が違う"
     }
   ]
 }

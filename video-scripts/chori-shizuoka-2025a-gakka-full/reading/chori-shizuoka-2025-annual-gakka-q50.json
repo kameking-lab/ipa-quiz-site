@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。大量調理施設衛生管理マニュアルでは、調理室内の温度は、30度以下、湿度は80パーセント以下が望ましいとしている。",
+      "say": "正解は3番。調理場の温度が30度以下なら望ましいとする記述が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "マニュアルでは調理場の温度を25度以下、湿度を80パーセント以下に保つことが望ましいとしている。",
+      "say": "3番は「マニュアルでは調理場を30度以下、湿度80パーセント以下にする」でした。大量調理施設のマニュアルは、温度25度以下、湿度80パーセント以下が望ましいとしています。湿度は合っていますが、温度の数字が違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。汚染作業区域と非汚染作業区域を分けることで、汚染の拡大を防ぎます。",
+      "say": "1番は「汚染作業区域と非汚染作業区域を分ける」でした。汚れが付きやすい原料を扱う場所と、加熱後などの食品を扱う場所を分けます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。未加熱の食材と調理済みの食品が接触しないように置き場所や器具を分ける。",
+      "say": "2番は「調理前と調理後の食品が触れないようにする」でした。調理前の食品から、仕上がった食品に菌などが移るのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。排水設備には逆流の防止や、排水から固形物や油脂を除く機能が求められる。",
+      "say": "4番は「排水設備は逆流や固形物や油の流出を防ぐ」でした。排水側の汚れを調理場などへ戻さないための構造です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理施設と設備は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "大量調理施設の調理場は、望ましい温度が25度以下、湿度が80パーセント以下です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "大量調理施設衛生管理マニュアルでは、調理室内の温度は、30℃以下、湿度は80％以下が望ましいとしている。",
       "error_span": "大量調理施設衛生管理マニュアルでは、調理室内の温度は、30℃以下、湿度は80％以下が望ましいとしている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -245,8 +245,30 @@
   ],
   "evidence": [
     {
-      "claim": "マニュアルでは調理場の温度を25℃以下、湿度を80%以下に保つことが望ましいとしている。",
-      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
+      "claim": "調理場で望ましい温度・湿度と作業区域",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理場の衛生管理",
+      "rows": [
+        [
+          "温度",
+          "25℃以下が望ましい"
+        ],
+        [
+          "湿度",
+          "80%以下が望ましい"
+        ],
+        [
+          "作業区域",
+          "汚染作業と非汚染作業を区別"
+        ]
+      ],
+      "caption": "温度と湿度を別々に確認"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アフラトキシンは魚類、鳥類、哺乳類等に毒性を示し、主な症状は中枢神経系の障害である。",
+      "say": "正解は2番。アフラトキシンの主な影響を中枢神経の障害とする記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アフラトキシンはかび毒で、主に肝臓に対する毒性や発がん性が問題になります。",
+      "say": "2番は「アフラトキシンは主に中枢神経に障害を起こす」でした。アフラトキシンは、かびが作る有害な成分です。主に肝臓への影響や、がんを起こす可能性が問題になります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。原発事故後、食品中の放射性セシウムの基準値が定められた。",
+      "say": "3番は「原発事故を受けて食品中の放射性物質の基準を作った」でした。放射性物質についても、食品への影響を抑えるために基準値があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。農薬の残留基準は食品衛生法に基づいて定められている。",
+      "say": "4番は「農薬が食品に残る場合に備え、残留基準がある」でした。食品に残る量を管理するために、食品衛生法に基づく基準が定められています。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "カドミウムへの長期ばく露は腎機能障害などを起こし、イタイイタイ病の原因になります。",
+      "say": "アフラトキシンは、主に肝臓への影響が問題になるかび毒です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "カドミウムを長期間摂取することが原因でイタイイタイ病を発症する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "アフラトキシンは魚類、鳥類、哺乳類等に毒性を示し、主な症状は中枢神経系の障害である。",
       "error_span": "アフラトキシンは魚類、鳥類、哺乳類等に毒性を示し、主な症状は中枢神経系の障害である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "東日本大震災による原子力発電所事故を受け、食品中の放射性物質の基準値が設定された。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "農薬は、食品中に残留し、人体に有害な影響を与えるおそれがあるため、食品衛生法で残留基準が設定されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

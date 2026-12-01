@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。調理後直ちに提供される食品以外の食品は、10度以下または65度以上で管理する。",
+      "say": "正解は2番。すぐ提供しない調理済み食品を、10度以下か65度以上で管理するという記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "調理後にすぐ提供しない食品は、微生物が増殖しやすい温度帯を避け、10度以下または65度以上に保つ。",
+      "say": "2番は「すぐ提供しない場合は10度以下か65度以上」でした。調理の後に時間を置く場合も、微生物が増えやすい温度帯を避けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。検食は食材や調理済み食品を約50グラムずつ密封し、マイナス20度以下で2週間以上保存する。",
+      "say": "1番は「検食は10度以下で1か月以上保存」でした。検食は、万が一の原因を調べられるよう残す試料です。マニュアルは、マイナス20度以下で2週間以上保存することを定めています。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。生鮮食品は1回で使い切る量を原則として調理当日に仕入れる。",
+      "say": "3番は「生鮮食品は使い切る量を前日に仕入れる」でした。このマニュアルでは、1回で使い切る量を調理当日に仕入れるようにします。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一般の加熱調理食品は中心75度で1分間以上、または同等以上の加熱を確認する。",
+      "say": "4番は「中心が60度で1分間以上ならよい」でした。一般の加熱食品では、中心75度で1分間以上、または同等以上を確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大量調理施設の衛生管理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "大量調理では、加熱、提供までの保管、検食を分けて温度や時間を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "調理後直ちに提供される食品以外の食品は、10℃以下または65℃以上で管理する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,8 +246,30 @@
   ],
   "evidence": [
     {
-      "claim": "調理後にすぐ提供しない食品は、微生物が増殖しやすい温度帯を避け、10℃以下または65℃以上に保つ。",
-      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000168026.html"
+      "claim": "保管と提供、検食、生鮮食品の仕入れ、加熱の条件",
+      "source": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11130500-Shokuhinanzenbu/0000168026.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理施設の温度管理",
+      "rows": [
+        [
+          "提供までの管理",
+          "10℃以下または65℃以上"
+        ],
+        [
+          "検食",
+          "−20℃以下で2週間以上"
+        ],
+        [
+          "一般の加熱食品",
+          "中心75℃で1分間以上または同等以上"
+        ]
+      ],
+      "caption": "処理の目的によって数字が違う"
     }
   ]
 }

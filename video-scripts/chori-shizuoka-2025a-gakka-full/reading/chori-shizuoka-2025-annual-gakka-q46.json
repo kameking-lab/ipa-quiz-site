@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。加熱調理操作とは、外観や性状に変化を起こさずに、食品に熱エネルギーを与える調理操作である。",
+      "say": "正解は3番。加熱しても食品の見た目や性質は変わらない、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加熱するとたんぱく質の凝固やでん粉の糊化が起き、食品の外観や性状が変わる。",
+      "say": "3番は「食品に熱を与えても外観や性状は変わらない」でした。例えば卵は加熱するとたんぱく質が固まります。形や色、硬さが変わることは、加熱の大切な働きです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。切る、つぶすなどは力を加えて形状や食感を変える代表的な非加熱操作です。",
+      "say": "2番は「非加熱は力を加えて食品の外観や性質を変える」でした。切る、つぶすなど、熱を使わずに性質を変える操作があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。調味操作は味を整えるほか、調味料の作用で食感が変化する場合もある。",
+      "say": "4番は「調味は、もち味や食感を変える仕上げの操作」でした。塩や砂糖を加えることで、味や食材の状態を整えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "調理操作は食材を料理にする過程で行う洗浄、切断、加熱などの個々の操作です。",
+      "say": "加熱、切る操作、調味のどれでも、食品の性質が変わることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "judgement_span": "調理操作とは、一連の調理過程の中心となる、洗う、切る、煮る等の1つ1つの処理のことをいう。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "加熱調理操作とは、外観や性状に変化を起こさずに、食品に熱エネルギーを与える調理操作である。",
       "error_span": "加熱調理操作とは、外観や性状に変化を起こさずに、食品に熱エネルギーを与える調理操作である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -216,6 +216,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理操作と食材の変化",
+      "rows": [
+        [
+          "加熱",
+          "例として卵のたんぱく質が固まる"
+        ],
+        [
+          "非加熱",
+          "切る、つぶすなどで形を変える"
+        ],
+        [
+          "調味",
+          "食材の味や状態を整える"
+        ]
+      ],
+      "caption": "どの力を使うかが違う"
     }
   ]
 }

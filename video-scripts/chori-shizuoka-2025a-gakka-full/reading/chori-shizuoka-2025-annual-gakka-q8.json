@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。各年齢の生存者が平均してあと何年生きられるかを示したものを平均寿命という。",
+      "say": "正解は4番。どの年齢からでも残りの平均年数を平均寿命と呼ぶ、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "各年齢からの平均的な残りの年数は平均余命で、平均寿命は0歳時点の平均余命です。",
+      "say": "4番は「ある年齢から平均であと何年生きるかが平均寿命」でした。その年齢からの残りの平均年数は平均余命と呼びます。平均寿命と呼ぶのは0歳での平均余命です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。人口静態統計は、特定時点の人口やその構成を把握する。",
+      "say": "1番は「人口静態統計はある1つの時点で人口の特徴を見る」でした。ある時点の年齢構成などを集計します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。疾病統計は罹患の状況や病気の分布を把握するために使う。",
+      "say": "3番は「疾病統計でどの病気にどれだけかかっているかを調べる」でした。病気がどのくらい起き、どこで広がっているかを知る資料です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "人口動態統計は出生や死亡などを集計し、地域の人口変化を調べる資料になります。",
+      "say": "平均寿命は0歳からの平均余命で、それ以外の年齢からの残り年数は平均余命と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "人口静態統計とは、特定の一時点における人口集団の年齢別、労働力等の特性を把握する統計である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -177,14 +177,14 @@
       "judgement_span": "人口動態統計は、公衆衛生上の基礎資料として欠くことのできないもので、地域における人口の動きが把握できる統計である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "疾病統計とは、人々がどのような病気にどれだけかかっているか、疾病の発生や蔓延の実態を正しく把握するための統計である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "各年齢の生存者が平均してあと何年生きられるかを示したものを平均寿命という。",
       "error_span": "各年齢の生存者が平均してあと何年生きられるかを示したものを平均寿命という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -216,6 +216,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "平均寿命と平均余命",
+      "rows": [
+        [
+          "平均余命",
+          "ある年齢からの残りの平均年数"
+        ],
+        [
+          "平均寿命",
+          "0歳での平均余命"
+        ]
+      ],
+      "caption": "基準とする年齢に注目"
     }
   ]
 }

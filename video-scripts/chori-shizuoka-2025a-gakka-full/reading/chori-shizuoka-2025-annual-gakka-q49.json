@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。浸透速度は、温度が高く、食品内外の濃度差が大きく、食品の表面積が広いほど速いです。",
+      "say": "正解は4番。温度が高く、内外の濃度差や表面積が大きいほど、調味料は速くしみ込むという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "温度や食品内外の濃度差が大きく、表面積も広いほど調味料は一般に速く浸透する。",
+      "say": "4番は「温度、濃度差、表面積で浸透速度が上がる」でした。食材の中と外の濃さに差があると、成分が動きます。細かく切ると接する面が広がり、調味料が入る場所が増えます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。約ゼロ点ハチゴパーセントは食塩の適度な濃度の目安として挙げられる。砂糖の目安は一般にこれより高い。",
+      "say": "1番は「砂糖はゼロ点ハチゴパーセントが適度」でした。その値は食塩の濃度の目安として使われる値で、砂糖にそのまま当てはめません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加熱で細胞組織が変化した食材では、濃度差による成分の拡散も調味料の移動に関わる。",
+      "say": "2番は「加熱後のしみ込みを浸透圧に応じて考える」でした。加熱で組織が変化した食材では、成分が濃い方から薄い方へ広がる拡散も考えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。砂糖の分子は食塩の成分より大きく、調味料の浸透速度は一律にこのような比になりません。",
+      "say": "3番は「砂糖は食塩の4倍の速さでしみ込む」でした。成分の性質や食材で変わるので、一定の倍率ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調味料の働きは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "調味料のしみ込みやすさは、温度、濃度差、調味液と触れる面積で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "浸透速度は、温度が高く、食品内外の濃度差が大きく、食品の表面積が広いほど速い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "味がしみ込みやすい条件",
+      "rows": [
+        [
+          "温度",
+          "高いほど速まりやすい"
+        ],
+        [
+          "濃度差",
+          "食材の内外で大きいほど速まりやすい"
+        ],
+        [
+          "表面積",
+          "広いほど接する部分が増える"
+        ]
+      ],
+      "caption": "食材と調味液の接し方を考える"
     }
   ]
 }

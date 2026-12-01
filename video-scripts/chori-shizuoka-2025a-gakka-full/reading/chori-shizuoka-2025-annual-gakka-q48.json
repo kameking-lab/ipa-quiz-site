@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。電子レンジ加熱は、水分を含まない食品を短時間で加熱できるです。",
+      "say": "正解は3番。水分を含まない食品を電子レンジで短時間に加熱できる、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電子レンジ加熱には水分などによる電磁波の吸収が関わり、水分の少ない食品では加熱のされ方が異なる。",
+      "say": "3番は「水分を含まない食品でも電子レンジで短時間に加熱」でした。電子レンジは、食品の水分などが電磁波のエネルギーを吸収して温まる仕組みです。水分の少ない食品では、同じように短時間で加熱できるとは限りません。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。湿式加熱は水や蒸気を主な熱媒体とし、煮る、ゆでる、蒸すなどを含む。",
+      "say": "1番は「水を主に使って熱を伝えるのが湿式加熱」でした。煮たりゆでたりするときは、水や煮汁から熱が伝わります。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。揚げ物は高温の油から熱が伝わり、食品や衣の水分が蒸発する一方で油を吸収する。",
+      "say": "2番は「揚げ物は180度前後の油で、衣などから水が抜け、油を吸う」でした。油は水より高い温度で食材に熱を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "煮る操作は水やだしを熱媒体とし、多様な材料に使う基本的な加熱法です。",
+      "say": "どのように熱が届くかは、水、油、電子レンジで違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。",
       "error_span": "電子レンジ加熱は、水分を含まない食品を短時間で加熱できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "judgement_span": "煮る操作は、熱源も材料の範囲も広く、加熱調理の中心になっている。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -227,6 +227,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "加熱の方法と熱の伝わり方",
+      "rows": [
+        [
+          "湿式加熱",
+          "水や煮汁で熱を移す"
+        ],
+        [
+          "揚げる",
+          "高温の油で熱を移す"
+        ],
+        [
+          "電子レンジ",
+          "食品の水分などが電磁波を吸収"
+        ]
+      ],
+      "caption": "食材の水分も電子レンジの加熱に関わる"
     }
   ]
 }

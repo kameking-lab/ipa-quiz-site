@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。効果は抑制効果。代表例はレモン果汁と砂糖です。",
+      "say": "正解は3番。レモン果汁と砂糖を組み合わせると酸味の感じ方が弱まる、という抑制効果です。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "レモン果汁に砂糖を加えると、甘味の作用で酸味が弱く感じられる。",
+      "say": "3番は「抑制効果とレモン果汁、砂糖」でした。抑制とは、別の味が加わって、ある味が弱く感じられることです。酸っぱいレモン果汁に砂糖の甘さが加わると、酸味が弱く感じられます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。コーヒーに砂糖を加え、苦味を弱めるのは抑制効果の例です。",
+      "say": "2番は「コーヒーと砂糖が相乗効果」でした。砂糖を入れると苦味の感じ方が弱まるため、ここでは味を抑える方の例です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。グルタミン酸とイノシン酸を合わせてうま味が強まるのは相乗効果です。",
+      "say": "4番は「グルタミン酸とイノシン酸が対比効果」でした。異なるうま味の成分を合わせて、うま味を強く感じる相乗効果の例です。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "餡に少量の塩を加えて甘味を引き立てるのは対比効果です。",
+      "say": "味が弱く感じられる抑制と、組合せでうま味が強まる相乗を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "judgement_span": "抑制効果 ―― 餡と塩",
       "error_span": "抑制効果 ―― 餡と塩",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
@@ -188,7 +188,7 @@
       "verdict": "correct",
       "judgement_span": "抑制効果 ―― レモン果汁と砂糖",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -235,6 +235,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "味を合わせたときの感じ方",
+      "rows": [
+        [
+          "抑制",
+          "レモン果汁と砂糖で酸味が弱く感じられる"
+        ],
+        [
+          "相乗",
+          "グルタミン酸とイノシン酸でうま味が強まる"
+        ]
+      ],
+      "caption": "感じる味が弱まるか強まるかを区別"
     }
   ]
 }

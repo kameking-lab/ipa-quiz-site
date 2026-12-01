@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50から65パーセントである。",
+      "say": "正解は4番。1歳以上の炭水化物の目標量は、総エネルギーの50から65パーセントという記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "食事摂取基準では1歳以上で、炭水化物の目標量を総エネルギーの50から65パーセントとする。",
+      "say": "4番は「1歳以上は総エネルギーの50から65パーセント」でした。この数字は、食べ物の重さの割合ではなく、1日に取るエネルギーのうち炭水化物から取る割合です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。炭水化物から食物繊維を除いたものを一般に糖質という。",
+      "say": "1番は「炭水化物から食物繊維を除くと脂質」でした。一般に、食物繊維を除いたものは糖質と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。マルトースはブドウ糖2分子からなる二糖類です。肝臓や筋肉に蓄えられる多糖類はグリコーゲンです。",
+      "say": "2番は「マルトースは肝臓や筋肉にある多糖類」でした。マルトースはブドウ糖が2個つながった麦芽糖で、肝臓や筋肉に蓄える多糖類はグリコーゲンです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "利用可能な炭水化物の一般的なエネルギー換算係数は1グラム当たり約4キロカロリーです。",
+      "say": "炭水化物の目標量は、1日の総エネルギーを基準にした割合で示します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "炭水化物から食物繊維を除いたものを脂質という。",
       "error_span": "炭水化物から食物繊維を除いたものを脂質という。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -185,14 +185,14 @@
       "judgement_span": "炭水化物は、エネルギー源として重要であり、1ｇで9ｋｃａｌのエネルギーをもつ。",
       "error_span": "炭水化物は、エネルギー源として重要であり、1ｇで9ｋｃａｌのエネルギーをもつ。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "日本人の食事摂取基準に示されている、1歳以上の全ての年齢における炭水化物の目標量は、総エネルギーの50～65％である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -247,6 +247,28 @@
     {
       "claim": "食事摂取基準では1歳以上で、炭水化物の目標量を総エネルギーの50〜65%とする。",
       "source": "https://www.mhlw.go.jp/stf/newpage_44138.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "炭水化物と糖の用語",
+      "rows": [
+        [
+          "食事摂取基準の目標",
+          "1歳以上は50〜65%"
+        ],
+        [
+          "マルトース",
+          "ブドウ糖2個が結合"
+        ],
+        [
+          "グリコーゲン",
+          "肝臓や筋肉に蓄える多糖類"
+        ]
+      ],
+      "caption": "炭水化物の目標は総エネルギーに占める割合"
     }
   ]
 }

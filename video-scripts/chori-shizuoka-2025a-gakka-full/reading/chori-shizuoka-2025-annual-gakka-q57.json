@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。茶碗蒸し、卵豆腐、プディングのすだちを防ぐには、85から90度になるよう火力を調整する。",
+      "say": "正解は3番。茶碗蒸しなどのすだちを防ぐには、85度から90度になるよう穏やかに加熱するという記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "茶碗蒸しなどは加熱を穏やかに保ち、卵液を沸騰させないようにするとすが入りにくい。",
+      "say": "3番は「卵の料理のすだちを防ぐため、85度から90度に調整する」でした。すだちは、固まった卵に小さな穴ができることです。卵液を強く煮立てず、穏やかに固めると穴ができにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。卵黄は一般に80度より低い温度から凝固する。",
+      "say": "1番は「卵黄は80度を超えてから固まり始める」でした。卵黄は、それより低い温度から固まり始めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。卵黄表面の青黒い色は硫化鉄による。加熱しすぎや保存に伴う卵白のペーハー上昇で生じやすい。",
+      "say": "2番は「長くゆでたときの青黒い変色は新しい卵ほど起きやすい」でした。加熱時間などが影響し、新しい卵ほど起きやすいとはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。卵白の泡立ちには主に卵白たんぱく質が関わる。レシチンは主に卵黄に含まれ、乳化に役立つ。",
+      "say": "4番は「卵白のレシチンがメレンゲの泡を作る」でした。泡を支えるのは卵白のたんぱく質で、レシチンは主に卵黄にあります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "卵の加熱は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "卵液をなめらかに固めるには、火を強くしすぎず、温度を調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "卵黄は、80℃を超えると凝固し始める。",
       "error_span": "卵黄は、80℃を超えると凝固し始める。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "茶碗蒸し、卵豆腐、プディングのすだちを防ぐには、85～90℃になるよう火力を調整する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -241,6 +241,24 @@
       "literal": "pH",
       "meaning": "略語または記号",
       "reading": "ペーハー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "卵液をなめらかに固める",
+      "rows": [
+        [
+          "加熱",
+          "85〜90℃になるよう火力を調整"
+        ],
+        [
+          "仕上がり",
+          "強い沸騰を避けて穴を抑える"
+        ]
+      ],
+      "caption": "すだちは固まった卵にできる小さな穴"
     }
   ]
 }

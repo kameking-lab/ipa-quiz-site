@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビタミンはビタミンケー。働きは、脂質の代謝に必要な補酵素となる。",
+      "say": "正解は4番。ビタミンケーが脂質代謝の補酵素になるという組合せが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビタミンケーは血液凝固因子などの活性化に関わる。",
+      "say": "4番は「ビタミンケーが脂質を代謝するときの補酵素になる」でした。ビタミンケーは、例えば血液を固める働きに必要なたんぱく質が働けるようにします。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビタミンエーは視覚機能や上皮組織の正常な維持に関わる。",
+      "say": "1番は「ビタミンエーは皮膚や粘膜を正常に保つ」でした。粘膜は体の内側の表面を覆う組織で、その働きを保ちます。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。活性型ビタミンディーは腸管でのカルシウムやリンの吸収を促す。",
+      "say": "2番は「ビタミンディーは腸からカルシウムとリンを取り込みやすくする」でした。取り込んだ成分は骨づくりにも使います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビタミンイーは抗酸化作用を持ち、細胞膜の脂質などの酸化を抑える。",
+      "say": "3番は「ビタミンイーは脂質の酸化を防ぐ」でした。細胞を包む膜の脂質などが酸化して傷むのを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビタミンの働きは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "血液を固める働きに関わるのは、ビタミンケーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンA ―― 皮膚や粘膜を正常に保つ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンD ―― 腸管からのカルシウム、リンの吸収促進",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "ビタミンＫ ―― 脂質の代謝に必要な補酵素となる",
       "error_span": "ビタミンＫ ―― 脂質の代謝に必要な補酵素となる",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -264,6 +264,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "脂溶性ビタミンの働き",
+      "rows": [
+        [
+          "A",
+          "皮膚・粘膜を正常に保つ"
+        ],
+        [
+          "D",
+          "カルシウムやリンの吸収を助ける"
+        ],
+        [
+          "E",
+          "体の脂質の酸化を抑える"
+        ],
+        [
+          "K",
+          "血液凝固に関わる"
+        ]
+      ],
+      "caption": "ビタミンKは血液が固まる働きに関わる"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。調理の役割は、安全性を向上させることのみである。",
+      "say": "公式正答は4番です。調理の役割を安全性の向上だけとした記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "調理には安全性を高めるほか、消化しやすさや食べやすさ、嗜好性を高める役割があります。",
+      "say": "4番は「調理の役割は、安全性を高めることのみ」でした。切ると食べやすくなり、加熱すると消化しやすくなることがあります。味や見た目を整えることも、調理の役割です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。人は火や道具を使って食材を加工、加熱し、多様な食文化を発展させた。",
+      "say": "1番は「火や道具で加工して食べるのが食文化の一部」でした。どう調理して食べるかは、地域や時代によって違います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。献立や食事の計画、食卓の構成は、食べる人に合わせた広い意味での調理に含まれます。",
+      "say": "2番は「献立や食卓を食べる人に合わせて考えることも調理の一環」でした。何をどう出すかを考えるのも、広い意味で調理に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外食や調理済み食品により家庭内で行う調理の一部を外部に任せやすくなった。",
+      "say": "3番は「外食や調理済み食品があれば、家庭内調理が不要になってきた」でした。調理の一部を外に任せやすくなったという傾向はありますが、家庭の調理が不要と一律にいうことはできません。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理の意義と目的は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "調理には、安全性、消化や食べやすさ、味や見た目を整える役割があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "調理の役割は、安全性を向上させることのみである。",
       "error_span": "調理の役割は、安全性を向上させることのみである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理が果たす役割",
+      "rows": [
+        [
+          "安全性",
+          "衛生的に扱う"
+        ],
+        [
+          "食べやすさ",
+          "切る、やわらかくする"
+        ],
+        [
+          "消化や味",
+          "加熱や調味で整える"
+        ]
+      ],
+      "caption": "安全性を上げることだけに限られない"
     }
   ]
 }

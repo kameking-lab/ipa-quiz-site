@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。煮豆の調理の際、調味料を一度に加えると、急激な脱水のため、しわが寄りやすいです。",
+      "say": "正解は2番。煮豆で調味料を一度に加えると、豆にしわが寄りやすいという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "濃い調味液を一度に加えると豆から水分が出てしわが寄りやすいので、糖分などを分けて加える。",
+      "say": "2番は「調味料を一度に足すと急に水分が抜けてしわになる」でした。周りの液が急に濃くなると、豆の中の水分が外に出やすくなります。水分が減ると表面が縮んでしわが寄ります。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。豆の種皮は吸水速度に影響し、種類によっては米より長く水に浸ける必要があります。",
+      "say": "3番は「豆は皮が薄いので、米より短い時間で水を吸う」でした。豆をやわらかくするためには、米より長く水に浸すことがよくあります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。重曹を加えると煮汁がアルカリ性になり、ビタミンビー1の分解が進みやすくなる。",
+      "say": "4番は「重曹を入れるとビタミンビーイチが減るのを防げる」でした。重曹で液がアルカリ性に寄ると、ビタミンビーイチが壊れやすくなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "小豆やえんどうの主成分は炭水化物とたんぱく質です。",
+      "say": "煮豆の周りの液を急に濃くすると、水分が抜けてしわが寄りやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "あずき、えんどう等の豆類の主成分は、たんぱく質と脂質である。",
       "error_span": "あずき、えんどう等の豆類の主成分は、たんぱく質と脂質である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "煮豆の調理の際、調味料を一度に加えると、急激な脱水のため、しわが寄りやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "₁",
       "meaning": "添字",
       "reading": "1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "煮豆にしわが寄る流れ",
+      "rows": [
+        [
+          "外側",
+          "調味液が急に濃くなる"
+        ],
+        [
+          "豆の中",
+          "水分が外に出る"
+        ],
+        [
+          "表面",
+          "縮んでしわが寄る"
+        ]
+      ],
+      "caption": "調味料を一度に加える場合の変化"
     }
   ]
 }

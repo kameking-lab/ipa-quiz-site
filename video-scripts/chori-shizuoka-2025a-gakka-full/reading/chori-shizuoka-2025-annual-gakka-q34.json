@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ヒスタミンは、調理加熱で分解されるです。",
+      "say": "正解は2番。ヒスタミンが普通の調理の加熱で分解される、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品にできたヒスタミンは熱に安定で、通常の加熱調理では除去できません。",
+      "say": "2番は「ヒスタミンは調理加熱で分解」でした。魚などにできたヒスタミンは熱に強く、焼いたり煮たりしても除けません。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ヒスタミン食中毒は、食後30分から1時間程度で発症することが多いです。",
+      "say": "3番は「食べて30分から1時間ほどで発症」でした。食べた後の比較的短い時間に、顔が赤くなるなどの症状が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。魚は速やかに冷却、低温管理することでヒスタミン産生菌の増殖を抑えられる。",
+      "say": "4番は「漁獲後の魚は室温に置かず、速やかに冷やす」でした。できてから取り除くのは難しいので、温度管理でできるのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "顔面の紅潮、頭痛、じんましんに似た発疹などが代表的な症状です。",
+      "say": "ヒスタミンは加熱で除きにくいため、食品を早く冷やして発生を防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,14 +169,14 @@
       "judgement_span": "主な症状は、顔面等の紅潮、頭痛、じんましん様の発疹である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "ヒスタミンは、調理加熱で分解される。",
       "error_span": "ヒスタミンは、調理加熱で分解される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ヒスタミン食中毒の予防",
+      "rows": [
+        [
+          "漁獲直後",
+          "室温に放置せず速やかに冷却"
+        ],
+        [
+          "できた後",
+          "通常の加熱調理では除けない"
+        ]
+      ],
+      "caption": "できる前の温度管理が大切"
     }
   ]
 }

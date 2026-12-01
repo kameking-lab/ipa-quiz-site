@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは、ホルムアルデヒド。空欄ビーは、トルエンです。",
+      "say": "正解は1番。接着剤のホルムアルデヒドと、塗料のトルエンの組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ホルムアルデヒドは建材の接着剤、トルエンは塗料の溶剤などに用いられることがあります。",
+      "say": "1番は「空欄エーがホルムアルデヒド、ビーがトルエン」でした。建材の接着剤に関係するのがホルムアルデヒドです。トルエンは塗料の材料を溶かす溶剤として使われることがあります。こうした成分が室内の空気に出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アスベストはかつて断熱材などに用いられた繊維状鉱物で、設問の接着剤の成分には当てはまらない。",
+      "say": "2番は「接着剤にアスベスト」でした。アスベストは繊維状の鉱物で、設問の接着剤に入る化学物質として挙げたものとは違います。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ダイオキシン類とスズは、設問の接着剤と塗料の成分の組合せに当てはまらない。",
+      "say": "4番は「ダイオキシン類とスズ」でした。接着剤と塗料の用途に対応する組合せではありません。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "設問で想定する接着剤と塗料溶剤に関わる代表例はホルムアルデヒドとトルエンです。",
+      "say": "設問の用途では、接着剤の成分と塗料の溶剤を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "ホルムアルデヒド ―― トルエン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -189,7 +189,7 @@
       "judgement_span": "アセトアルデヒド ―― エチレン",
       "error_span": "アセトアルデヒド ―― エチレン",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -235,6 +235,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "室内空気に関わる化学物質",
+      "rows": [
+        [
+          "接着剤",
+          "ホルムアルデヒド"
+        ],
+        [
+          "塗料",
+          "トルエン"
+        ],
+        [
+          "防虫剤",
+          "パラジクロロベンゼン"
+        ]
+      ],
+      "caption": "元になる材料と成分を対応させる"
     }
   ]
 }

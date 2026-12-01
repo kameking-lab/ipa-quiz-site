@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。調理師は、免許証の記載事項に変更を生じたときは、免許証の書換交付を申請することができるです。",
+      "say": "正解は1番。免許証に書かれた事項が変わったとき、書換交付を申請できるという記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "氏名など免許証の記載事項が変われば、書換交付を申請できます。",
+      "say": "1番は「免許証の内容に変更があれば書換交付を申請できる」でした。例えば氏名が変わったときに、変更した内容で免許証を出してもらう手続です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。調理師法は対象施設の営業者などに、調理師を置くよう努めることを求めます。",
+      "say": "2番は「飲食店などには調理師を必ず置く」でした。法律は対象施設の営業者などに、調理師を置くよう努めることを求めます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。調理師免許を交付するのは都道府県知事です。",
+      "say": "3番は「厚生労働大臣が調理師免許を出す」でした。免許を出すのは都道府県知事です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。所定の施設で従事する調理師の就業届は2年ごとに提出する。",
+      "say": "4番は「働く調理師は3年ごとに届け出る」でした。対象となる施設での就業の届出は2年ごとです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調理師免許は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "調理師の免許を出すのは都道府県知事で、記載内容が変われば書換交付を申請できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "調理師は、免許証の記載事項に変更を生じたときは、免許証の書換交付を申請することができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "調理師とは、調理師の名称を用いて調理の業務に従事することができる者として厚生労働大臣の免許を受けた者をいう。",
       "error_span": "調理師とは、調理師の名称を用いて調理の業務に従事することができる者として厚生労働大臣の免許を受けた者をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "飲食店等で調理業務に従事する調理師は、3年ごとに就業調理師の届出をしなければならない。",
       "error_span": "飲食店等で調理業務に従事する調理師は、3年ごとに就業調理師の届出をしなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -230,12 +230,30 @@
   ],
   "evidence": [
     {
-      "claim": "氏名など免許証の記載事項が変われば、書換交付を申請できます。",
+      "claim": "調理師法における調理師免許、設置の努力義務、就業の届出",
       "source": "https://laws.e-gov.go.jp/law/333AC1000000147"
-    },
+    }
+  ],
+  "visuals": [
     {
-      "claim": "氏名など免許証の記載事項が変われば、書換交付を申請できます。",
-      "source": "https://laws.e-gov.go.jp/law/333CO0000000232"
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "調理師の免許・設置・届出",
+      "rows": [
+        [
+          "免許",
+          "都道府県知事が交付"
+        ],
+        [
+          "設置",
+          "対象施設では置くよう努める"
+        ],
+        [
+          "就業届",
+          "対象施設で働く場合は2年ごと"
+        ]
+      ],
+      "caption": "義務と努力義務、届出の年数を区別"
     }
   ]
 }
