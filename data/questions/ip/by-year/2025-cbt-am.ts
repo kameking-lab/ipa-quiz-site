@@ -23,7 +23,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "b，c"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。請負では受託側が自社の従業員に指揮命令する。aとcは委託元A社が直接指揮しているため、作業場所にかかわらず偽装請負に当たる。bはB社が指揮しており、この条件には当たらない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "請負では、作業者への指示を請負側のB社が行います。aとcでは発注側のA社がB社の作業者に直接指示しており、作業場所にかかわらず偽装請負に当たるためウです。アはcが抜けています。イとエに含まれるbでは、B社が自社の作業者に指示しています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q001.webp"
@@ -58,7 +58,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ISO 9001"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。ISO/IEC 27017は、クラウドサービスの提供・利用に関する情報セキュリティ管理策の指針である。ISO 14001は環境、JIS Q 15001は個人情報保護、ISO 9001は品質マネジメントを扱う。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのISO/IEC 27017は、クラウドサービスの提供者と利用者に向けた情報セキュリティ管理策の指針です。例えば、クラウドでの双方の責任分担を扱います。アのISO 14001は環境、イのJIS Q 15001は個人情報保護、エのISO 9001は品質のマネジメントシステムを規定します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=2)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q002.webp"
@@ -93,7 +93,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a，c，d"
     },
     "answer": "イ",
-    "explanation": "正解はイ。官民データは国や地方公共団体だけに限られず、独立行政法人や事業者などが管理・利用・提供するデータを含む。提示された県庁、大学、電力事業者、独立行政法人の四つが対象になる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "官民データ活用推進基本法の対象には、国や地方公共団体だけでなく、独立行政法人や事業者などが管理・利用・提供するデータも含まれます。県庁a、大学b、電力事業者c、独立行政法人dをすべて含むイが適切です。アはd、ウはc、エはbが抜けています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q003.webp"
@@ -128,7 +128,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "VRIO分析"
     },
     "answer": "エ",
-    "explanation": "正解はエ。VRIOは経済価値、希少性、模倣困難性、組織の観点から経営資源と競争優位の関係を分析する。4Pはマーケティング施策、PPMは事業の組合せ、SWOTは強み・弱み・機会・脅威の整理に使う。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのVRIO分析は、価値、希少性、模倣困難性、組織の四つの観点で、自社の経営資源が競争優位につながるかを評価します。アの4Pは製品・価格・流通・販促の施策、イのPPMは複数事業への資源配分、ウのSWOTは内部と外部の環境を整理する分析です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q004.webp"
@@ -163,7 +163,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "期末棚卸高は下がり，売上原価は上がる。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。仕入単価は上昇を続けているため、期末単価は期中平均より高い。期末棚卸高は増加する。売上原価は「期首棚卸高＋仕入高－期末棚卸高」なので、差し引く棚卸高が増える分だけ下がる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "仕入単価は期末が最も高いので、期末在庫の数量に期末単価を掛けると、平均単価で評価するより期末棚卸高は上がります。売上原価＝期首棚卸高＋当期仕入高－期末棚卸高なので、売上原価は下がり、ウです。アは売上原価の増減が逆、イは単価差を反映せず、エは棚卸高と売上原価の増減がともに逆です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=3)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q005.webp"
@@ -199,7 +199,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "長年の取引関係にある企業担当者に対して，これまで納入してきた製品の新バージョンが完成したので，その製品に関する広告宣伝メールを送信した。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。広告宣伝メールは原則として受信者の事前同意が必要であり、拒否された後だけ止めればよいとはいえない。公表された業務用アドレスや既存の取引関係には例外があり、事務連絡や請求だけのメールは広告宣伝とは区別される。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "広告宣伝メールは送信前に同意を得るのが原則です。受信拒否が届いた後だけ止めればよいと考えて送ったイは、この原則に反します。アの広告受信を拒否していない公表済みの業務用アドレスと、エの既存取引先には、事前同意の例外があります。ウは事務連絡と請求だけで広告宣伝が目的ではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q006.webp"
@@ -234,7 +234,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "SLA"
     },
     "answer": "イ",
-    "explanation": "正解はイ。PoCはProof of Conceptの略で、新しい技術やアイディアが実現可能かを小規模な試行で確かめる概念実証である。CRMは顧客関係管理、RASは信頼性・可用性・保守性、SLAはサービス品質の合意を指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのPoCは、実際の開発の前に小規模な試行を行い、技術や発想が実現できるかを確かめる概念実証です。アのCRMは顧客との関係管理、ウのRASは信頼性・可用性・保守性の観点、エのSLAはサービス品質についての合意です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=4)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q007.webp"
@@ -269,7 +269,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "b，c，d"
     },
     "answer": "イ",
-    "explanation": "正解はイ。学習目的との適合性、出所と来歴、目的に合ったアノテーションを確認する。画像の正解自体を人間が同定しにくいデータを除くことも、誤った教師データを混ぜない対策になる。a～dはいずれも品質確保に役立つ。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "aで目的への適合性、bで入手元と来歴、cで付けるラベルの妥当性を確認します。dも、人間が同定しにくい画像に誤ったラベルが付くのを避ける策なので、四つを含むイです。アはcとd、ウはbとc、エはaが抜けています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q008.webp"
@@ -304,7 +304,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "問題解決や利用者獲得などゲーム的な要素のない分野に，デジタル技術を活用したゲームの要素を取り入れることによって，利用者の参加を動機づける。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。ハッカソンでは参加者が短期間で試作品を開発し、成果を発表する。討論を行うアはディベート、ゲームの要素で参加を促すエはゲーミフィケーションの説明である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウは複数のチームが短期間に試作品を開発し、成果を発表して競うハッカソンです。アは異なる立場で討論するディベート、イは合宿によるセキュリティの人材育成、エはゲームの要素を取り入れて参加を促すゲーミフィケーションです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=5)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q009.webp"
@@ -339,7 +339,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ハルシネーション"
     },
     "answer": "エ",
-    "explanation": "正解はエ。ハルシネーションは、生成AIが事実に反する内容をもっともらしく出力する現象である。同じ意見が増幅されるエコーチェンバーや、偽の画像・映像を作るディープフェイクとは区別する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのハルシネーションは、生成AIが事実に反する内容をもっともらしく出力する現象です。アは同じ意見が集まって増幅されるエコーチェンバー、イはAIなどの発展による技術的特異点、ウは画像や音声などの精巧な偽造を指します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q010.webp"
@@ -374,7 +374,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "複数の工作機械や産業用ロボットなどを有機的に結合し，生産プロセス全体を統括的に制御・管理する。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。FMSはフレキシブル生産システムで、工作機械や搬送装置、ロボットなどを連携させ、多品種の生産に柔軟に対応する。必要な部品を必要な分だけ供給するウは、ジャストインタイムの考え方である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのFMSでは、工作機械やロボットなどを統合して制御し、品種や生産量の変化に対応します。アは技術革新を経営に生かす取組、イは各工程での資材の流れの管理、ウは必要な部品を必要な分だけ供給するジャストインタイムの考え方です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q011.webp"
@@ -409,7 +409,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "輸送業者，金融業者などが提供する役務を，他社の役務と区別するために表示する商標である。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。サービスマークは、商品ではなく役務の提供元を区別する商標である。運送や金融などのサービスに使用する標章が該当する。商品を区別するイとウは商品商標の説明である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのように、輸送や金融といった役務を他社の役務と区別するために使う標章がサービスマークです。アは企業そのものの識別に着目しています。イは製造業者などの商品を、ウは小売業者のプライベートブランドの商品を区別する商標です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=6)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q012.webp"
@@ -444,7 +444,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "RFP"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。RFIは情報提供依頼書で、製品や技術、導入事例などを調べるために提供者へ情報を求める文書である。RFPは提案依頼書で、具体的な要件に対する提案を求める段階で使う。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのRFIは、調達の検討に必要な製品情報や技術、導入事例などを提供者に求める情報提供依頼書です。アのEDIは取引データの電子交換、イのKPIは目標に対する進捗を測る業績指標です。エのRFPでは、具体的な条件を示して提案を求めます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q013.webp"
@@ -479,7 +479,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "SWOT分析"
     },
     "answer": "イ",
-    "explanation": "正解はイ。IPランドスケープは、知財情報を市場や事業の情報と組み合わせて分析し、経営判断に生かす取組である。CVCは事業会社によるベンチャー投資、MOTは技術経営、SWOTは内外環境の分析を指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのIPランドスケープは、特許などの知財情報を市場や事業の情報と組み合わせて分析し、経営・事業戦略に生かします。アのCVCは事業会社によるベンチャー投資、ウのMOTは技術を経営に生かす取組全般、エのSWOTは強み・弱みと機会・脅威を整理する分析です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q014.webp"
@@ -514,7 +514,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "マトリックス組織"
     },
     "answer": "ア",
-    "explanation": "正解はア。カンパニー制は、企業内の事業単位を独立した会社のように運営する組織形態である。権限と採算責任を各単位に持たせ、意思決定を速める。機能別組織は営業や開発などの職能を単位にする。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのカンパニー制では、事業単位を社内の独立した会社のように扱い、権限と採算責任を持たせます。イは営業や開発などの機能別、ウは特定の目標のための時限的な編成、エは職能と事業など二つの軸を組み合わせる編成です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=7)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q015.webp"
@@ -549,7 +549,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c"
     },
     "answer": "イ",
-    "explanation": "正解はイ。正当な理由のない他人の識別符号の第三者提供と、他人のID・パスワードによる無断アクセスが対象であり、aとcを選ぶ。マルウェア作成のbは、不正アクセス禁止法の規制行為と区別する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "aの他人の識別符号の無断提供と、cの識別符号を無断で使うアクセスが規制の対象なのでイです。bのマルウェアの作成は、設問の不正アクセス禁止法で問われる行為とは異なります。アはbまで含み、ウはbだけ、エは規制対象のaを欠きます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q016.webp"
@@ -584,7 +584,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "大量の計算処理で正しい値を算出する一連のプロセスを通じて，暗号資産を取得する手段である。"
     },
     "answer": "ア",
-    "explanation": "正解はア。プロセスマイニングは、システムに残るイベントログを用いて業務の実際の流れを可視化・分析する。抜本的な再構築のイはBPR、文章の分析のウはテキストマイニング、エは暗号資産のマイニングである。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アは実際の操作ログなどをたどって業務の流れを再現し、停滞や手戻りから改善点を見つけるプロセスマイニングです。イは業務を抜本的に再設計するBPR、ウは文章を対象にするテキストマイニング、エは暗号資産のマイニングです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=8)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q017.webp"
@@ -619,7 +619,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "特定のファイルやデータベースなどの情報資産に対し，参照や更新などの権限の認可や制限を確実にする手段"
     },
     "answer": "ア",
-    "explanation": "正解はア。アクセシビリティは、年齢や障害などの特性によらず利用できるようにする観点である。イはCRM、ウは利用者体験、エはアクセス制御を説明している。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アは年齢や障害などの特性にかかわらず利用できるようにするアクセシビリティの考え方です。イは顧客との関係を深めるCRM、ウは使う前後を含む利用者体験、エは情報資産への参照や更新の権限を管理するアクセス制御です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q018.webp"
@@ -654,7 +654,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "図鑑にスマートフォンをかざすことによって，図鑑の絵や写真に重なって生物の動画が見られる。"
     },
     "answer": "ア",
-    "explanation": "正解はア。VRはコンピュータで作った仮想空間を体験する技術である。アは仮想の災害現場を体験している。現実の映像に家具や説明などを重ねるイ～エはARに当たる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アの防災訓練では、ゴーグルの中に作られた仮想の災害現場を体験するのでVRです。イは実際の部屋に家具、ウは現地の風景に過去の建物や説明、エは目の前の図鑑に動画を重ねます。いずれも現実の環境に情報を加えるARの例です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=9)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q019.webp"
@@ -689,7 +689,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ベンダー企業の技術者が保有している技術資格"
     },
     "answer": "イ",
-    "explanation": "正解はイ。システム化構想では、業務に使える技術や市場の動向を広く調べ、方向性を考える。具体的な開発コストや役割、担当者の資格は、構想を具体化した後の計画・調達で検討する情報である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イの技術動向を調べると、対象業務にどのような技術を適用できるかを比較し、システム化の方向を検討できます。アの費用の具体化は計画段階、ウの発注元の役割は構築体制の検討、エの保有資格は委託先や要員の評価に関わります。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q020.webp"
@@ -724,7 +724,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "フリーランス"
     },
     "answer": "イ",
-    "explanation": "正解はイ。フリーミアムは、基本機能を無料で提供し、追加機能などで料金を得るモデルである。フリーウェアは無償提供されるソフトウェア、フリーライドはただ乗り、フリーランスは独立して働く形態を指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "基本機能は無料で提供し、追加機能に料金を設定するイのフリーミアムは、無料利用者の一部が有料に移行することで収益を得ます。アは無料のソフトウェア、ウは費用などを負担せず便益にあずかること、エは組織に雇用されず独立して働く形態です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q021.webp"
@@ -759,7 +759,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ビッグデータを，様々な手法で分析するデータサイエンス"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。担当者10人が提出する見込みと実績を毎月集計する用途には、表計算などのオフィスツールが適している。既に入力された少量の定型データなので、AIの学習やIoTによる自動収集を必要としない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "入力済みの見込みと実績を月ごとに集計し、グラフにするなら、集計・可視化機能を持つウのオフィスツールで対応できます。アのAIには学習、イのIoTには機器からのデータ収集、エのデータサイエンスには大規模な分析という、この用途では不要な作業が含まれます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=10)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q022.webp"
@@ -794,7 +794,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。経営と業務執行を分けるbと、独立した視点で監督する社外取締役を置くcは、経営の監督を強める。株式公開買付けによる買収そのものは、監督体制を強化する施策とはいえない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "bの経営と業務執行の分離は監督と実行の役割を分け、cの社外取締役は社外の立場で経営を監督します。両方を含むウが適切です。アとイに含まれるaの株式公開買付けは株式の取得方法です。エはbが抜けています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q023.webp"
@@ -829,7 +829,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ホワイトカラーの定型的な事務作業を，ソフトウェアのロボットに代替させることによって，自動化や効率化を図る。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。RPAはソフトウェアのロボットで定型的な事務操作を自動化する。外部委託のアはアウトソーシング、工場の物理的なロボットを扱うイは生産自動化であり、RPAとは対象が異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのRPAは、定型的な事務の画面操作などをソフトウェアで代行します。アは業務を外部に委託するアウトソーシング、イは物理的なロボットを用いる工場の自動化、ウは利用者自身によるシステムの管理・運用です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=11)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q024.webp"
@@ -864,7 +864,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "服飾雑貨製造会社が，自社の商品企画に活用することを目的として，過去の全ての自社商品に関する大量の画像及び社内会議の音声データをデータベースに保存し，従業員がいつでも検索できるようにした。"
     },
     "answer": "ア",
-    "explanation": "正解はア。ブロックチェーンは取引履歴を鎖状に結び、複数の参加者が共有・検証する仕組みである。改ざんや履歴の不整合を防ぐデジタル社債の事例が該当する。処理の高速化や予約変更、単なるデータ蓄積だけでは該当しない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "取引記録をつないで複数の参加者が共有・検証できるブロックチェーンは、アのデジタル社債の取引履歴の改ざんや不整合を防ぐ用途に適しています。イは応答時間の短縮、ウは予約変更の利便性、エは社内データの保存と検索が目的です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q025.webp"
@@ -899,7 +899,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "2,700"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。売掛金は売上計上済みで未回収の金額である。取引①②は回収済みなので残らない。未回収の取引③1,300万円と④1,000万円を足して2,300万円となる。⑤は受注のみなので売掛金に含めない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "5月31日までに売上を計上し、まだ回収していないのは③の1,300万円と④の1,000万円です。残高は1,300＋1,000＝2,300万円でウです。①②は4月30日に回収済みです。アの1,000万円は③が抜け、イの1,400万円は④に未計上の⑤を足した額です。エは受注だけで売上未計上の⑤の400万円まで含めています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=12)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q026.webp"
@@ -935,7 +935,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "SOA（Service Oriented Architecture）"
     },
     "answer": "イ",
-    "explanation": "正解はイ。EAは組織全体の業務と情報システムを体系的に整理し、現状とあるべき姿の差を埋める移行計画を作る手法である。BIは情報分析、MOTは技術経営、SOAはサービスを組み合わせる設計の考え方である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのEAでは、業務と情報システムを組織全体で整理し、現状から目標とする姿への移行を計画します。アのBIは意思決定のためのデータ分析、ウのMOTは技術を生かす経営、エのSOAは機能を独立したサービスとして組み合わせる設計です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q027.webp"
@@ -970,7 +970,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "自然言語で指示された内容に従って，事前に学習したデータを基に，新しいコンテンツを生成する。"
     },
     "answer": "エ",
-    "explanation": "正解はエ。生成AIは学習済みモデルを使い、指示に応じて文章や画像などを作る。学習が不要というアは誤り。将来値を予測するイは予測モデル、決めた手順で業務操作を行うウはRPAの説明である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "学習済みモデルが自然言語での指示に応じて文章や画像などを作るエが生成AIです。アはモデルの事前学習を見落としています。イは将来の値を求める予測、ウは定められた手順で業務操作を自動化するRPAを説明しています。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q028.webp"
@@ -1005,7 +1005,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "戦略を実現するために重要となる成功要因"
     },
     "answer": "イ",
-    "explanation": "正解はイ。ビジョンは将来実現したい姿を示す。存在意義や使命はミッションであり、行動や判断の価値基準はバリューである。業績管理指標はKPI、重要成功要因はKSFとして区別する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのビジョンは企業の使命を踏まえて、将来のある時点で実現したい姿を示します。アは存在意義や使命そのものを表すミッション、ウは達成度を測るKPI、エは戦略を実現するための重要成功要因であるKSFです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=13)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q029.webp"
@@ -1040,7 +1040,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：ソースプログラム，b：通信プロトコル"
     },
     "answer": "エ",
-    "explanation": "正解はエ。具体的な表現であるソースプログラムは保護の対象になる。一方、プログラム言語や規約、解法は保護の対象から区別されるため、通信プロトコルをbに置く。アルゴリズム自体も具体的な表現とは別に扱う。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ソースプログラムは具体的な表現として著作権法の保護対象になります。通信プロトコルは通信の規約なので、組合せはエです。アとイにあるアルゴリズムは解法そのもので、aには入りません。アとウにある操作マニュアルは創作的な文章や図であれば保護対象になるため、bには入りません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q030.webp"
@@ -1075,7 +1075,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "個々の顧客に関する情報や対応履歴などを管理することによって，きめ細かい顧客対応を実施し，顧客満足度の向上を支援するシステム"
     },
     "answer": "イ",
-    "explanation": "正解はイ。ERPは企業内の基幹業務と情報を統合し、経営資源を全体として管理する。営業支援のアはSFA、企業間の供給網を扱うウはSCM、顧客対応を管理するエはCRMに当たる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのERPは、経理、人事、生産、販売などのデータを一元化し、企業内の経営資源を横断的に管理します。アのSFAは営業活動の支援、ウのSCMは調達から販売までの供給網の管理、エのCRMは顧客との関係を管理します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=14)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q031.webp"
@@ -1110,7 +1110,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "レコードキーピング"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。ライフログは移動、検索、投稿など個人の生活や活動の記録を指す。トランザクションは一まとまりの処理などを表す語で、個人の活動記録を総称するものではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "ウのライフログは、移動、検索、投稿など、個人の日々の行動を時間に沿って記録したものです。アのアクティビティは活動そのもの、イのトランザクションは取引や一まとまりの処理、エのレコードキーピングは記録の保管・管理を指します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q032.webp"
@@ -1145,7 +1145,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "運転の主体は人間であり，自動ブレーキや急発進防止システムのように，前方又は後方の状況によって，システムが運転の一部を支援する。"
     },
     "answer": "ア",
-    "explanation": "正解はア。この問題の条件付運転自動化では、条件内はシステムが運転し、継続が困難になったときは人間が引き継ぐ。人間が運転主体であるウ・エは運転支援の段階であり、レベル3とは異なる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのレベル3では、決められた条件の下ではシステムが運転を担い、続行が困難で引継ぎを求められた場合は人が運転します。イは限られた条件内で人の対応を前提としない自動運転の説明です。ウは操舵と加減速の両方を支援し、エは運転の一部を支援しますが、どちらも主体は人です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q033.webp"
@@ -1180,7 +1180,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "7,500"
     },
     "answer": "イ",
-    "explanation": "正解はイ。販売単価は6,000万円÷5,000個＝12,000円。変動費7,000円を引くと追加1個の利益増は5,000円である。利益を400万円から1,000万円に増やすには600万円が必要なので、600万円÷5,000円＝1,200個を追加販売する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "単価は6,000万円÷5,000個＝12,000円です。変動費7,000円を引くと追加販売1個につき利益は5,000円増えます。目標までの差は1,000－400＝600万円なので、必要なのは600万円÷5,000円＝1,200個でイです。アの500個では250万円しか増えません。ウの6,200個は既に売った5,000個を含む累計で、エの7,500個は追加数として必要数を超えます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=15)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q034.webp"
@@ -1216,7 +1216,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ポジショニング"
     },
     "answer": "エ",
-    "explanation": "正解はエ。ポジショニングは、競合と比べて自社製品をどのような位置に置くかを決め、差別化を明確にする。市場を分けるのがセグメンテーション、狙う市場を選ぶのがターゲティング、認知や購買を促すのがプロモーションである。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=16)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのポジショニングでは、顧客から見て競合とどこが異なるかを明確にし、市場での位置付けを決めます。アのセグメンテーションは市場を分けること、イのターゲティングは狙う市場を選ぶこと、ウのプロモーションは認知や購買を促す活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=16)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q035.webp"
@@ -1251,7 +1251,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "使用性"
     },
     "answer": "ア",
-    "explanation": "正解はア。可用性は、合意した時間帯にサービスを利用できる性質であり、利用できた時間の割合で表せる。機能性は必要な機能、効率性は資源と性能、使用性は使いやすさに関する観点である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "合意したサービス時間のうち、利用できた時間が占める割合は、アの可用性を測る指標です。イの機能性は必要な機能が備わるか、ウの効率性は性能と資源の使用量、エの使用性は利用者にとっての使いやすさを見ます。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q036.webp"
@@ -1286,7 +1286,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：SLA，b：SLM"
     },
     "answer": "エ",
-    "explanation": "正解はエ。サービス品質の合意を記す文書はSLAである。その達成状況を確認し、品質を維持・改善する活動がSLMである。NDAは秘密保持契約、SCMは供給網の管理なので、この空欄には入らない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "サービス品質について利用者と提供者が結ぶ合意書aはSLAです。その達成状況を測り、維持・改善する活動bはSLMなのでエです。アとイのNDAは秘密保持の契約であり、アとウのSCMは供給網を管理する活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=17)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q037.webp"
@@ -1321,7 +1321,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "組織の情報資産に関わるリスクマネジメントが効果的に実施されているかどうかの検証又は評価"
     },
     "answer": "エ",
-    "explanation": "正解はエ。情報セキュリティ監査は、情報資産を巡るリスクマネジメントの実施状況を検証・評価する。物理的な盗難防止ツールそのものでも、経営としてIT戦略を策定する活動そのものでもない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エは情報資産に関するリスクへの対策が有効に行われているかを検証する情報セキュリティ監査です。アはITの利活用やガバナンスを対象とするシステム監査、イは物理的な盗難防止策、ウは経営としてIT戦略・方針を策定し実行する活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q038.webp"
@@ -1356,7 +1356,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "a：特徴を継承，b：開発工程を順に実施"
     },
     "answer": "ア",
-    "explanation": "正解はア。アジャイルは、最初に全要件を確定する方式の課題に対し、短い開発と確認を繰り返して変更に対応する考え方である。工程を順に一度ずつ進めることではなく、変化への迅速な対応が特徴となる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アジャイルは短い周期で作って確認し、途中の変更に迅速に対応することで従来の方式の課題を改善するため、アです。イとエの「開発工程を順に実施」はウォーターフォールの特徴です。ウとエの「特徴を継承」は、短い周期で変更を取り込む狙いと合いません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=18)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q039.webp"
@@ -1391,7 +1391,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "変更要求は，全てプロジェクトマネージャが承認した後に変更管理委員会で審議される。"
     },
     "answer": "イ",
-    "explanation": "正解はイ。変更管理委員会は、変更による費用・日程・品質などへの影響を評価し、承認や却下を判断する。費用の増加や納期の延期は却下の理由になり得る。スコープ変更を一律に受け付けない組織ではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "変更管理委員会は費用や日程などへの影響を評価し、許容できない場合は却下できるのでイです。アのように審議者が第三者に限られるわけではなく、ウのようにスコープ変更を伴わないものだけを扱うわけでもありません。エは全件の事前承認をプロジェクトマネージャに求めている点が誤りです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q040.webp"
@@ -1426,7 +1426,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c，d"
     },
     "answer": "エ",
-    "explanation": "正解はエ。クリティカルパス法とプレシデンスダイアグラム法は、作業間の順序や依存関係から日程を組み立てる技法である。DFDはデータの流れ、回帰分析は変数間の関係を扱うため、この目的には当たらない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "cのクリティカルパス法は全体日程を決める作業の経路を求め、dのプレシデンスダイアグラム法は作業の前後関係を表します。どちらも日程作成に使うのでエです。アとイに含まれるaのDFDはデータの流れを表します。アとウに含まれるbの回帰分析は変数の関係を推定します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q041.webp"
@@ -1461,7 +1461,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "フリースポット"
     },
     "answer": "ア",
-    "explanation": "正解はア。フリーアクセスフロアは床を二重構造にして、下部に配線などの空間を確保する。フリーアドレスは固定席を設けない運用、フリースポットは無線LANを利用できる場所などを指す。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アのフリーアクセスフロアは床を二重にし、その下に配線を通す空間を確保します。イのフリーアドレスは座席を固定しない運用、ウのフリースペースは用途を固定しない空間、エのフリースポットは利用者に無線LAN接続を提供する場所などを指します。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=19)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q042.webp"
@@ -1496,7 +1496,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "会計年度における営業部門の旅費精算の書類と証票類から，監査人がサンプリングして，営業員の処理内容の適切性を確認する。"
     },
     "answer": "ア",
-    "explanation": "正解はア。営業部門が作成した精算内容を経理部門が別の立場で審査・承認することで、日常的な組織間のけん制が働く。上長の承認だけで経理が支払うイとは異なる。エは日常業務の相互確認ではなく監査である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アでは営業員が申請した旅費の根拠を別部門の経理が審査・承認するため、精算のたびに組織間のけん制が働きます。イでは経理が内容を独立に確認せず、ウの旅行会社は予約の手配をするだけです。エは後から抽出して行う監査です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q043.webp"
@@ -1531,7 +1531,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "プロトタイピング"
     },
     "answer": "エ",
-    "explanation": "正解はエ。プロトタイピングでは、早い段階で試作品を作り、利用者に操作や画面を確認してもらう。要求の認識違いや不足を、完成前に発見しやすくすることが目的である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "エのプロトタイピングでは、完成前に試作品を利用者に触ってもらい、要求の不足や認識のずれを見つけます。アは短い周期で動く製品を改善する開発、イは工程を順に進める開発、ウはリスクを評価しながら開発を反復するモデルです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=20)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q044.webp"
@@ -1566,7 +1566,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "スケジュール：90%，コスト：100%"
     },
     "answer": "ア",
-    "explanation": "正解はア。20日目の完成見込みは100本×20÷40＝50本なので、スケジュールは40÷50×100＝80%。40本分の計画コストは2,000万円×40÷100＝800万円であり、実績1,000万円÷800万円×100＝125%となる。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "20日目の完成見込みは100×20÷40＝50本で、実績40本からスケジュール指標は40÷50×100＝80%です。40本分の計画費用は2,000万円×40÷100＝800万円なので、コスト指標は1,000÷800×100＝125%です。よってアです。イとエの100%は実績が計画より200万円多いことを反映せず、ウとエの90%は50本に対する40本の割合ではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q045.webp"
@@ -1602,7 +1602,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "利用者教育"
     },
     "answer": "イ",
-    "explanation": "正解はイ。完成したソフトウェアを本番環境へ配置・インストールする手順を定めて実施するのは、ソフトウェア導入である。統合は構成要素を組み合わせる作業、妥当性確認は利用目的を満たすかの確認である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "イのソフトウェア導入では、完成したものを本番環境に配置して使える状態にします。アの統合は開発した構成要素を組み合わせる作業、ウの妥当性確認は利用目的に合うことを確かめる作業、エの利用者教育は操作などを利用者に教える活動です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=21)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q046.webp"
@@ -1637,7 +1637,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "利用者とパネルのインタフェース"
     },
     "answer": "エ",
-    "explanation": "正解はエ。使用性は利用者が操作を理解し、目的を達成しやすいかという観点である。ATMでは、利用者が実際に触れるパネルの表示や操作手順を考慮する。内部の機器・OS間の接続とは区別する。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "使用性を考える対象は、利用者が表示を読み、操作して目的を達成するエの利用者とパネルの接点です。アはOSとパネルの接続、イはソフトウェア間の通信など、ウはハードウェアとOSのやり取りを扱い、利用者が直接操作する部分ではありません。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q047.webp"
@@ -1672,7 +1672,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "c"
     },
     "answer": "ア",
-    "explanation": "正解はア。スコープは、そのプロジェクトで実現する成果物や作業の範囲である。作成する成果物aが対象になる。市販の管理ツールbは実行のための道具、顧客の要求文書cは範囲を定めるための入力情報である。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "プロジェクトのスコープは、作る成果物や、そのために必要な作業の範囲です。aが直接該当するのでアです。イとウに含まれるbの市販ツールは作業に使う道具です。ウとエに含まれるcは顧客が作った文書で、スコープを決める際の入力資料です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=22)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q048.webp"
@@ -1707,7 +1707,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ホームページ上に掲載しているFAQの内容が充実する。"
     },
     "answer": "ウ",
-    "explanation": "正解はウ。チャットボットの自動応答なら、オペレーターが勤務していない時間にも質問を受け付けられる。人の対応スキルやFAQの内容は、導入しただけで自動的に向上するものではない。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "チャットボットは人が勤務していない時間帯にも自動で応答できるため、ウのように受付時間を広げられます。アのチャット対応力とイの電話対応力は人の技能に関わり、エのFAQの充実には掲載情報の見直しが必要です。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q049.webp"
@@ -1742,7 +1742,7 @@ export const IP_QUESTIONS_2025_CBT_AM: Question[] = [
       "エ": "ルール化された定型的な操作を人間の代わりにソフトウェアが自動で行う仕組み"
     },
     "answer": "ア",
-    "explanation": "正解はア。チャットボットは、入力された質問などに対して会話形式で自動応答するソフトウェアである。イはIoT、ウは物理的なロボット、エは定型操作の自動化であるRPAを説明している。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
+    "explanation": "アは質問を受けたソフトウェアが会話形式で応答するチャットボットです。イは機器がネットワークでデータをやり取りするIoT、ウは物を運ぶなど物理的に動作するロボット、エは定型操作を自動化するRPAです。\n\n出典：[IPA公式問題](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_qs.pdf#page=23)／[IPA公式解答例](https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf)",
     "hasImage": true,
     "imageUrls": [
       "/questions/ip/2025-cbt-am/q050.webp"
