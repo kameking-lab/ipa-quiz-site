@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。胃、血管の収縮です。",
+      "say": "正解は4番。交感神経が活発になると、胃の血管が収縮します。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "交感神経の活動が高まると胃の血管は収縮する。1番交感神経が活発になると瞳孔は散大する。2番肝臓ではグリコーゲンの分解が進んで血糖が上がる。",
+      "say": "4番は、体が運動などに備えるとき、比較的優先度の低い消化への血流を減らすという反応です。交感神経により、胃の血管が細くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -129,10 +129,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は瞳孔が小さくなるとしていますが、交感神経が働くと広がります。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番のグリコーゲンは、糖を蓄える形です。活動に備えるときは分解して血液に糖を供給します。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は腸の動きが盛んになるとしますが、消化の働きは抑えられます。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番交感神経の活動が高まると腸の運動は抑制される。",
+      "say": "交感神経が優位なときは、活動に向けて瞳孔が広がり、消化の働きは抑えられます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,26 +175,26 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "目　―  瞳孔収縮",
-      "error_span": "目　―  瞳孔収縮",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "瞳孔収縮",
+      "error_span": "瞳孔収縮",
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "肝臓  ―  グリコーゲンの合成",
-      "error_span": "肝臓  ―  グリコーゲンの合成",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "グリコーゲンの合成",
+      "error_span": "グリコーゲンの合成",
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "腸　―  運動亢進",
-      "error_span": "腸　―  運動亢進",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "運動亢進",
+      "error_span": "運動亢進",
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
@@ -196,6 +226,32 @@
     {
       "claim": "交感神経の活動が高まると胃の血管は収縮する。 （1）交感神経が活発になると瞳孔は散大する。 （2）肝臓ではグリコーゲンの分解が進んで血糖が上がる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "交感神経が活発な場合の反応",
+      "rows": [
+        [
+          "目",
+          "瞳孔が広がる"
+        ],
+        [
+          "肝臓",
+          "グリコーゲンを分解"
+        ],
+        [
+          "腸",
+          "動きが抑えられる"
+        ],
+        [
+          "胃",
+          "血管が細くなる"
+        ]
+      ],
+      "caption": "交感神経が活発な場合の反応"
     }
   ]
 }

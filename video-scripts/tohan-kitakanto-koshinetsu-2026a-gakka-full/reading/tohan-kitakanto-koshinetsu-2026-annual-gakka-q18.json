@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、160ビーは、1920シーは、1です。",
+      "say": "正解は3番。月160時間、過去5年間で合計1920時間、管理者の経験がある場合は通算1年以上です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。この要件では、各月160時間以上の従事を基準として月単位で数える。ビー。期間が通算1年以上のとき、別の計算方法では過去5年の合計1920時間以上が必要となる。",
+      "say": "3番は、所定の研修を修了した人の経験の数え方です。1か月に160時間以上働いた月を12か月数える方法があります。別の方法は、通算1年以上働き、過去5年で合計1920時間以上です。160時間を12か月分にすると1920時間ですが、月ごとの条件と総時間の条件は別です。管理経験がある場合の従事期間も、通算1年以上です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -139,7 +139,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "店舗管理者等の経験者について規定される従事期間は通算1年以上である。",
+      "say": "追加研修の修了者の要件では、月ごとの時間で数える場合と、期間と総時間で数える場合を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：80　ｂ：1,920　ｃ：２",
-      "error_span": "ａ：80　ｂ：1,920　ｃ：２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -159,7 +159,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：80　ｂ：960　ｃ：２",
-      "error_span": "ａ：80　ｂ：960　ｃ：２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：160　ｂ：960　ｃ：１",
-      "error_span": "ａ：160　ｂ：960　ｃ：１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -221,6 +221,35 @@
     {
       "claim": "ａ この要件では、各月160時間以上の従事を基準として月単位で数える。\nｂ 期間が通算1年以上のとき、別の計算方法では過去5年の合計1,920時間以上が必要となる。\nｃ 店舗管理者等の経験者について規定される従事期間は通算1年以上である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "店舗管理者の従事期間の数え方",
+      "rows": [
+        [
+          "月単位",
+          "160時間以上の月が12か月"
+        ],
+        [
+          "別の数え方",
+          "通算1年以上＋過去5年間で1,920時間以上"
+        ],
+        [
+          "管理経験のある場合",
+          "通算1年以上"
+        ]
+      ],
+      "caption": "店舗管理者の従事期間の数え方",
+      "progressive": true,
+      "pinned_numbers": [
+        "月160時間以上",
+        "12か月以上",
+        "過去5年の総時間 1,920時間以上",
+        "管理経験あり・通算1年以上"
+      ]
     }
   ]
 }

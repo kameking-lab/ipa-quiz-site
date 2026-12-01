@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は1番。濃度を保つ用法のシーと、物質を選んで運ぶディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。吸収・分布より代謝・排泄が優勢になると血中濃度は低下する。ビー。薬効が頭打ちになっても、濃度が上がると副作用や毒性の危険は高まる。シー。用量と使用間隔は血中濃度が有効域に保たれるように設定される。",
+      "say": "エーは吸収が代謝や排泄より速いと濃度が下がるとしています。成分が減る方が優勢になってから低下します。ビーの大量の服用では、効き目が頭打ちになっても、副作用は出やすくなります。シーの使用量や間隔は、効果が出る範囲の濃度を保つために決めます。ディーのトランスポーターは、細胞の膜にあり、決まった物質を内外に運ぶタンパク質です。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "トランスポーターは細胞膜を貫き、極性物質やイオンを選択的に運ぶタンパク質である。",
+      "say": "薬の量や使う間隔は、効き目を得ながら毒性が出る濃度に近づかないように決めています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 吸収・分布より代謝・排泄が優勢になると血中濃度は低下する。\nｂ 薬効が頭打ちになっても、濃度が上がると副作用や毒性の危険は高まる。\nｃ 用量と使用間隔は血中濃度が有効域に保たれるように設定される。\nｄ トランスポーターは細胞膜を貫き、極性物質やイオンを選択的に運ぶタンパク質である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "血中濃度の変化と薬の使い方",
+      "rows": [
+        [
+          "濃度が下がるとき",
+          "代謝・排泄が優勢"
+        ],
+        [
+          "用量・間隔",
+          "効果が出る濃度の範囲を保つ"
+        ],
+        [
+          "過量",
+          "効き目が頭打ちでも害は増える"
+        ]
+      ],
+      "caption": "血中濃度の変化と薬の使い方"
     }
   ]
 }

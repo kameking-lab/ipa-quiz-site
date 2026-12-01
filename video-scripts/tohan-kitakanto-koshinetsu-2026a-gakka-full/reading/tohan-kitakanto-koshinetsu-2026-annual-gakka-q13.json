@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は2番。一般用医薬品はお薬手帳に記録する重要性がない、としたディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。薬剤師に購入者が使用予定者本人か確認させる必要がある。ビー。要指導医薬品と一般用医薬品は混在させず陳列する。シー。同じ要指導医薬品を他の薬局や店舗から購入した状況も薬剤師が確認する。",
+      "say": "エーでは薬剤師が、買う人が使用予定者本人かを確かめます。ビーは要指導と一般用を混ぜずに陳列する規定です。シーでは、別のお店で同じ要指導医薬品を買ったことがないかも確かめます。ディーの手帳の記録は、一般用医薬品でも成分が重なることなどを見つけるために重要です。",
       "transform_codes": [
         "label",
         "format"
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "お薬手帳には要指導医薬品と一般用医薬品のどちらの使用歴も記録することが重要である。",
+      "say": "服用した薬を記録しておくと、ほかの薬との重複などが分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,8 +205,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -221,24 +221,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -279,6 +279,28 @@
     {
       "claim": "ａ 薬剤師に購入者が使用予定者本人か確認させる必要がある。\nｂ 要指導医薬品と一般用医薬品は混在させず陳列する。\nｃ 同じ要指導医薬品を他の薬局や店舗から購入した状況も薬剤師が確認する。\nｄ お薬手帳には要指導医薬品と一般用医薬品のどちらの使用歴も記録することが重要である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "要指導医薬品を販売するとき",
+      "rows": [
+        [
+          "薬剤師が確認",
+          "使用する本人か、他店での購入状況"
+        ],
+        [
+          "陳列",
+          "一般用と混在させない"
+        ],
+        [
+          "お薬手帳",
+          "一般用医薬品も記録が重要"
+        ]
+      ],
+      "caption": "要指導医薬品を販売するとき"
     }
   ]
 }

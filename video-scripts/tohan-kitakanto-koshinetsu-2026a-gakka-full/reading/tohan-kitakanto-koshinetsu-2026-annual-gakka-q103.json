@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは誤り、ビーは誤り、シーは誤り、ディーは誤りです。",
+      "say": "正解は5番。エーからディーまで、いずれも誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。してはいけないこと、相談すること、その他の注意、から構成される。ビー。重要な事項には枠囲いや文字色、文字の大きさの変更が用いられる。シー。してはいけないこと、は禁忌や避けるべき併用など使用者が守る注意を記載する欄である。",
+      "say": "エーの項目名は「説明すること」でなく「相談すること」です。ビーの重要な注意は、枠や文字の色で見つけやすくします。シーの「してはいけないこと」は、使う人が避ける条件や併用を書きます。ディーの一般用検査薬は、陽性なら健診を待つのでなく、早く医療機関で診察を受けるよう示します。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "一般用検査薬の陽性結果は確定診断ではないため、速やかに医師の診断を受けるよう記載される。",
+      "say": "使用上の注意では、使わない条件、相談が必要な場合、検査結果への対応などを読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 「してはいけないこと」「相談すること」「その他の注意」から構成される。\nｂ 重要な事項には枠囲いや文字色、文字の大きさの変更が用いられる。\nｃ 「してはいけないこと」は禁忌や避けるべき併用など使用者が守る注意を記載する欄である。\nｄ 一般用検査薬の陽性結果は確定診断ではないため、速やかに医師の診断を受けるよう記載される。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "添付文書の使用上の注意",
+      "rows": [
+        [
+          "してはいけないこと",
+          "避ける使用条件や併用など"
+        ],
+        [
+          "相談すること",
+          "使う前や異変が出た後の相談"
+        ],
+        [
+          "一般用検査薬の陽性",
+          "速やかに医療機関を受診"
+        ]
+      ],
+      "caption": "添付文書の使用上の注意"
     }
   ]
 }

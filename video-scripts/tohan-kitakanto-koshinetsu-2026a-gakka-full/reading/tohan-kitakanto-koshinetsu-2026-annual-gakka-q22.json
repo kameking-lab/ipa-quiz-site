@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは誤り、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は5番。薬の毒性の指標を述べたディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。製造販売後の調査・試験の実施基準はジーピーエスピーである。ビー。ヒトを対象とする臨床試験の基準はジーシーピーである。シー。製造販売後安全管理の基準はジーブイピーである。",
+      "say": "エーの製造販売後の試験や調査はジーピーエスピーです。ビーの人を対象とする臨床試験はジーシーピーです。ジーエルピーは人を対象としない安全性試験の基準です。シーの製造販売後に安全を管理する基準はジーブイピーです。ディーのエルディー50は急性毒性の評価に使う指標のひとつです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エルディー50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。",
+      "say": "何を、いつ調べるかで基準を分けます。毒性の指標は、試験の基準を表す略語とは意味が別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,32 +206,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -325,6 +325,32 @@
     {
       "claim": "ａ 製造販売後の調査・試験の実施基準はGPSPである。\nｂ ヒトを対象とする臨床試験の基準はGCPである。\nｃ 製造販売後安全管理の基準はGVPである。\nｄ LD50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の安全性を確認する基準",
+      "rows": [
+        [
+          "GPSP",
+          "製造販売後の調査・試験"
+        ],
+        [
+          "GCP",
+          "人を対象とする臨床試験"
+        ],
+        [
+          "GLP",
+          "人を対象としない安全性試験"
+        ],
+        [
+          "GVP",
+          "製造販売後の安全管理"
+        ]
+      ],
+      "caption": "医薬品の安全性を確認する基準"
     }
   ]
 }

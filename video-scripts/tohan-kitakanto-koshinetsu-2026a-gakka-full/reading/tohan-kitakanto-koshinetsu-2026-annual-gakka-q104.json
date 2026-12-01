@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は3番。運転、授乳、飲酒、長期使用について、すべて正しい記述です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。眠気やまぶしさなどによる事故を防ぐため、運転操作をしないよう記載する薬がある。ビー。乳汁中に移行して乳児に悪影響を及ぼす成分が配合されている場合、服用または授乳を避ける旨が記載される。シー。飲酒と合わせると薬効や副作用が強まる場合、服用前後の飲酒禁止が記載される。",
+      "say": "エーの眠気や強いまぶしさは、運転の事故につながるので、服用後の運転を避けます。ビーの成分は母乳に移る場合があり、服用や授乳に制限があります。シーのように飲酒で副作用が増す場合、使用の前後に飲まないよう示します。ディーでは、症状が改善したかどうかに関わらず、長く使い続けない製品があります。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "漫然とした使用を避ける必要がある医薬品には、長期連用禁止の注意が記載される。",
+      "say": "「してはいけないこと」は、事故や副作用を防ぐために、使い始める前に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,16 +228,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,32 @@
     {
       "claim": "ａ 眠気やまぶしさなどによる事故を防ぐため、運転操作をしないよう記載する薬がある。\nｂ 乳汁中に移行して乳児に悪影響を及ぼす成分が配合されている場合、服用または授乳を避ける旨が記載される。\nｃ 飲酒と合わせると薬効や副作用が強まる場合、服用前後の飲酒禁止が記載される。\nｄ 漫然とした使用を避ける必要がある医薬品には、長期連用禁止の注意が記載される。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "「してはいけないこと」の主な項目",
+      "rows": [
+        [
+          "運転",
+          "眠気や見え方の異常に注意"
+        ],
+        [
+          "授乳",
+          "成分による乳児への影響に注意"
+        ],
+        [
+          "飲酒",
+          "薬の作用や副作用が強まることがある"
+        ],
+        [
+          "長期連用",
+          "漫然と使い続けない"
+        ]
+      ],
+      "caption": "「してはいけないこと」の主な項目"
     }
   ]
 }

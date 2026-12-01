@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは正しい、ディーは誤りです。",
+      "say": "正解は2番。アンプル入りかぜ薬の回収のエーと、かぜ薬の注意を改訂したシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。アンプル入りかぜ薬で重篤なショックによる死亡例があり、1965年に製品回収が要請された。ビー。間質性肺炎の重篤例を受けて1996年に緊急安全性情報の配布が指示された製剤は小柴胡湯である。シー。間質性肺炎の症例報告を受け、厚生労働省は一般用かぜ薬全般の使用上の注意の改訂を指示した。",
+      "say": "エーのアンプル入りかぜ薬では、急な重い副作用が起き、1965年に回収が求められました。ビーは間質性肺炎の重い報告が出た漢方を桂枝湯としますが、小柴胡湯です。シーでは一般用かぜ薬の使用後に間質性肺炎の疑いが報告され、使用上の注意が改訂されました。ディーの米国での報告は、代わりの成分プソイドエフェドリンではなく、フェニルプロパノールアミンに関するものです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "米国で出血性脳卒中との関連が報告され、自主的な販売中止が要請された成分はフェニルプロパノールアミンである。",
+      "say": "市販後に重大な副作用の報告が集まると、注意の改訂、回収、成分の変更につながる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,8 +208,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -224,24 +224,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -292,6 +292,32 @@
     {
       "claim": "ａ アンプル入りかぜ薬で重篤なショックによる死亡例があり、1965年に製品回収が要請された。\nｂ 間質性肺炎の重篤例を受けて1996年に緊急安全性情報の配布が指示された製剤は小柴胡湯である。\nｃ 間質性肺炎の症例報告を受け、厚生労働省は一般用かぜ薬全般の使用上の注意の改訂を指示した。\nｄ 米国で出血性脳卒中との関連が報告され、自主的な販売中止が要請された成分はフェニルプロパノールアミンである。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "副作用の報告と安全対策",
+      "rows": [
+        [
+          "アンプル入りかぜ薬",
+          "1965年に回収要請"
+        ],
+        [
+          "小柴胡湯",
+          "間質性肺炎の報告。緊急安全性情報"
+        ],
+        [
+          "一般用かぜ薬全般",
+          "間質性肺炎の報告で注意を改訂"
+        ],
+        [
+          "PPA",
+          "出血性脳卒中の報告を受け切替え"
+        ]
+      ],
+      "caption": "副作用の報告と安全対策"
     }
   ]
 }

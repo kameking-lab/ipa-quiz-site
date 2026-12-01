@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は2番。手指用製品を述べたエーと、塩素系成分を述べたディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。成分や濃度などが基準に収まる手指・皮膚用の消毒製品は医薬部外品として流通できる。ビー。プール等で用いられ塩素臭などが比較的抑えられた成分の説明はジクロロイソシアヌル酸ナトリウムに当たる。シー。多くのウイルスに効果がないという記述はクレゾール石ケン液の説明であり、イソプロパノールも一部のウイルスを不活化する。",
+      "say": "エーの手指などの消毒薬は、成分や濃度が決められた範囲なら医薬部外品です。ビーのプールなどに使うのは有機塩素系の成分の説明です。シーのイソプロパノールも、一部のウイルスには働きます。ディーの塩素系の消毒成分は強く酸化しますが、皮膚への刺激が強く、普通は皮膚の消毒に使いません。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "塩素系成分は広範な微生物に作用する一方、刺激性が強いため通常は人体の消毒には用いない。",
+      "say": "消毒薬は、手指や設備など、使う対象と製品の表示に合わせて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -220,24 +220,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 成分や濃度などが基準に収まる手指・皮膚用の消毒製品は医薬部外品として流通できる。\nｂ プール等で用いられ塩素臭などが比較的抑えられた成分の説明はジクロロイソシアヌル酸ナトリウムに当たる。\nｃ 多くのウイルスに効果がないという記述はクレゾール石ケン液の説明であり、イソプロパノールも一部のウイルスを不活化する。\nｄ 塩素系成分は広範な微生物に作用する一方、刺激性が強いため通常は人体の消毒には用いない。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "消毒薬の用途と注意",
+      "rows": [
+        [
+          "手指や皮膚",
+          "基準内の製品は医薬部外品として流通できる"
+        ],
+        [
+          "プールなどの設備",
+          "有機塩素系成分を用いる場合"
+        ],
+        [
+          "塩素系成分",
+          "皮膚への刺激が強く通常は人体に使わない"
+        ]
+      ],
+      "caption": "消毒薬の用途と注意"
     }
   ]
 }

@@ -162,7 +162,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは誤り、ビーは正しい、シーは正しいです。",
+      "say": "正解は4番。添付文書を読む表示のビーと、アルコール量を記載するシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。使用期限の法定表示の例外の目安は適切に保存した場合に製造後3年を超えて品質が安定することである。ビー。医薬品の内袋だけを取り出して使用する場合にも注意を読めるよう、外箱に添付文書の必読表示がある。",
+      "say": "エーの使用期限を表示しなくてよい例外は、正しく保存して製造後3年を超えて安定する薬です。ビーの外箱の必読表示は、製品だけ取り出して注意を読まずに使うのを防ぎます。シーの滋養強壮用の液剤は、1回量にアルコールが0点1ミリリットルを超えて含まれるとき、その量を表示します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "対象となる内服液剤に1回量当たり0.1ミリリットルを超えるアルコールが含まれる場合はその旨と分量を表示する。",
+      "say": "外箱には、開封前でも注意に気付けるよう、使用期限や添付文書を読む案内などがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,24 +195,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -227,8 +227,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -269,6 +269,28 @@
     {
       "claim": "ａ 使用期限の法定表示の例外の目安は適切に保存した場合に製造後3年を超えて品質が安定することである。\nｂ 医薬品の内袋だけを取り出して使用する場合にも注意を読めるよう、外箱に添付文書の必読表示がある。\nｃ 対象となる内服液剤に1回量当たり0.1mLを超えるアルコールが含まれる場合はその旨と分量を表示する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "医薬品の外箱の表示",
+      "rows": [
+        [
+          "使用期限の表示義務の例外",
+          "製造後3年を超えて安定と確認"
+        ],
+        [
+          "添付文書",
+          "必ず読むよう外箱に表示"
+        ],
+        [
+          "滋養強壮用内服液剤",
+          "1回分でアルコールが0.1 mL超なら表示"
+        ]
+      ],
+      "caption": "医薬品の外箱の表示"
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは誤り、ビーは正しい、シーは正しいです。",
+      "say": "正解は4番。外箱への記載のビーと、添加物の表示に関するシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。製品にはリスク区分の表示が必要だが、陳列方法そのものは法定表示事項ではない。ビー。用法・用量や必要な注意を添付文書に代えて外箱等に表示する製品もある。",
+      "say": "エーの外箱に必要なのはリスク区分の表示で、店での陳列方法そのものではありません。ビーのように、使い方や注意を外箱に記載した製品もあります。シーの外箱は面積が限られるため、重要な添加物を載せ、残りは添付文書を見るよう示す場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "外箱にはアレルギーにつながり得る添加物などを優先して記載し、ほかは添付文書を参照するよう示す場合がある。",
+      "say": "外箱では薬の区分や主な注意を確認し、添加物の詳しい情報は添付文書も読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,24 +178,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -239,6 +239,28 @@
     {
       "claim": "ａ 製品にはリスク区分の表示が必要だが、陳列方法そのものは法定表示事項ではない。\nｂ 用法・用量や必要な注意を添付文書に代えて外箱等に表示する製品もある。\nｃ 外箱にはアレルギーにつながり得る添加物などを優先して記載し、ほかは添付文書を参照するよう示す場合がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "外箱に表示される内容",
+      "rows": [
+        [
+          "リスク区分",
+          "表示が必要"
+        ],
+        [
+          "用法・用量・注意",
+          "製品によって外箱に記載"
+        ],
+        [
+          "添加物",
+          "重要な成分のみ外箱に示す場合"
+        ]
+      ],
+      "caption": "外箱に表示される内容"
     }
   ]
 }

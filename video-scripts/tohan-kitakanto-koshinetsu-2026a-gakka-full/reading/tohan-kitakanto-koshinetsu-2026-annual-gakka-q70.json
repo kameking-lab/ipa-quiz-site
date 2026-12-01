@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シーです。",
+      "say": "正解は4番。尿の色を述べたビーと、コレステロールが材料になると述べたシーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。リノール酸にはコレステロールと結合して代謝されやすい形にする作用が期待される。ビー。リボフラビンの色により尿が黄色くなることがあり、これだけで使用中止は不要である。シー。コレステロールは細胞の構成成分であり、胆汁酸や副腎皮質ホルモンの産生にも必要である。",
+      "say": "エーのリノール酸は、コレステロールが体の中で処理されやすい形になる作用を期待します。ビーのリボフラビンは黄色いので、尿が黄色くなるだけなら中止が必要な異常ではありません。シーのコレステロールは細胞やホルモンなどの材料です。ディーのエルディーエルは、肝臓から体の各部へコレステロールを運びます。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "末梢のコレステロールを肝臓へ運ぶのはエイチディーエルであり、エルディーエルは肝臓から末梢へ運ぶ。",
+      "say": "血液の中でコレステロールを運ぶ方向で、エルディーエルとエイチディーエルを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,24 +204,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -236,8 +236,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ リノール酸にはコレステロールと結合して代謝されやすい形にする作用が期待される。\nｂ リボフラビンの色により尿が黄色くなることがあり、これだけで使用中止は不要である。\nｃ コレステロールは細胞の構成成分であり、胆汁酸や副腎皮質ホルモンの産生にも必要である。\nｄ 末梢のコレステロールを肝臓へ運ぶのはHDLであり、LDLは肝臓から末梢へ運ぶ。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "コレステロールを運ぶ役割",
+      "rows": [
+        [
+          "LDL",
+          "肝臓から体の各部へ"
+        ],
+        [
+          "HDL",
+          "体の各部から回収して肝臓へ"
+        ],
+        [
+          "コレステロール",
+          "細胞・胆汁酸・副腎皮質ホルモン等の材料"
+        ]
+      ],
+      "caption": "コレステロールを運ぶ役割"
     }
   ]
 }

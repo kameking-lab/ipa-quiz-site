@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは正しい、シーは誤り、ディーは正しいです。",
+      "say": "正解は2番。ヒマシ油は3歳未満でも使えるとした、シーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。トリメブチンは消化管平滑筋に作用して運動を調節する。ビー。ピコスルファートは大腸で腸内細菌に分解されて刺激作用を示す。シー。ヒマシ油の瀉下作用は急激かつ強く、3歳未満の乳幼児には使用しない。",
+      "say": "エーのトリメブチンは、胃や腸の壁の筋肉に直接働き、運動を調節します。ビーのピコスルファートは大腸で腸内細菌に分解されて働きます。シーのヒマシ油は排便を促す作用が急で強いため、3歳未満には使いません。ディーのマルツエキスは、麦芽糖を腸内細菌が分解して生じる気体で便通を助けます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "マルツエキスの麦芽糖が発酵して生じるガスによって排便が促される。",
+      "say": "便秘薬は、腸への働き方や作用の強さ、使える年齢が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,32 @@
     {
       "claim": "ａ トリメブチンは消化管平滑筋に作用して運動を調節する。\nｂ ピコスルファートは大腸で腸内細菌に分解されて刺激作用を示す。\nｃ ヒマシ油の瀉下作用は急激かつ強く、3歳未満の乳幼児には使用しない。\nｄ マルツエキスの麦芽糖が発酵して生じるガスによって排便が促される。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "整腸薬・便秘薬の成分",
+      "rows": [
+        [
+          "トリメブチン",
+          "消化管の運動を調節"
+        ],
+        [
+          "ピコスルファート",
+          "大腸で分解され作用"
+        ],
+        [
+          "ヒマシ油",
+          "作用が急で強い。3歳未満は使用しない"
+        ],
+        [
+          "マルツエキス",
+          "麦芽糖の発酵で便通を助ける"
+        ]
+      ],
+      "caption": "整腸薬・便秘薬の成分"
     }
   ]
 }

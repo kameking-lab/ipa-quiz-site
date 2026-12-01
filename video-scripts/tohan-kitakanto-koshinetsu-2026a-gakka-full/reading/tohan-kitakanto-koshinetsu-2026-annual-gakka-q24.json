@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。税制の対象をスイッチオーティーシーだけに限るビーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。試験時の手引きでは令和9年1月から所定の消化器官用薬や一般用検査薬も対象となる。ビー。対象にはスイッチオーティーシー以外の一定の一般用医薬品も含まれる。シー。適切なセルフメディケーションは医療費の増加や負担への対応に役立つ。",
+      "say": "エーは令和9年1月から対象に所定の胃腸薬や一般用検査薬も加わるという内容です。ビーの医療用から転用した薬以外にも対象があります。シーの自己管理の推進は、医療費の増加などの課題に対応する取組です。ディーの登録販売者は健康の相談を受け、薬を選び、必要なら受診を勧めます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "健康相談、適切な販売や必要時の受診勧奨は登録販売者が担う支援である。",
+      "say": "税制で対象とする薬を確認し、症状によっては市販薬だけで対処せず受診します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,32 +206,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -285,6 +285,28 @@
     {
       "claim": "ａ 試験時の手引きでは令和9年1月から所定の消化器官用薬や一般用検査薬も対象となる。\nｂ 対象にはスイッチOTC以外の一定の一般用医薬品も含まれる。\nｃ 適切なセルフメディケーションは医療費の増加や負担への対応に役立つ。\nｄ 健康相談、適切な販売や必要時の受診勧奨は登録販売者が担う支援である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "セルフメディケーション税制と支援",
+      "rows": [
+        [
+          "対象",
+          "スイッチOTC以外の所定の製品も含む"
+        ],
+        [
+          "2027年1月から",
+          "所定の消化器官用薬や検査薬も対象"
+        ],
+        [
+          "登録販売者の役割",
+          "健康相談・医薬品の選択・受診勧奨"
+        ]
+      ],
+      "caption": "セルフメディケーション税制と支援"
     }
   ]
 }

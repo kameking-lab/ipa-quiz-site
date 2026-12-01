@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は1番。使い方の記載、改訂、受診時の持参、保管は、すべて正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。用法・用量や必要な注意は一般用医薬品の添付文書または容器・被包への法定記載事項である。ビー。新しい有効性や安全性の知見が得られれば添付文書は必要に応じて改訂される。シー。受診時に添付文書があれば、医師や薬剤師へ使用した薬や注意事項を正確に伝えやすい。",
+      "say": "エーでは、使い方などの必要な注意を、添付文書や容器、包みに書きます。ビーのように新しい情報が分かれば改訂します。シーの受診時には添付文書を持参すると、使った製品やその成分を医師たちに伝えられます。ディーのように必要なときに読めるよう、使い終わるまで保管します。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "使用期間中は必要に応じて確認できるよう添付文書を保管する。",
+      "say": "添付文書を保管しておくと、正しい使い方の再確認と、受診時の説明に役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 用法・用量や必要な注意は一般用医薬品の添付文書または容器・被包への法定記載事項である。\nｂ 新しい有効性や安全性の知見が得られれば添付文書は必要に応じて改訂される。\nｃ 受診時に添付文書があれば、医師や薬剤師へ使用した薬や注意事項を正確に伝えやすい。\nｄ 使用期間中は必要に応じて確認できるよう添付文書を保管する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "一般用医薬品の添付文書",
+      "rows": [
+        [
+          "記載",
+          "用法・用量・取扱い上の注意"
+        ],
+        [
+          "改訂",
+          "新しい情報に応じて随時"
+        ],
+        [
+          "受診時",
+          "持参すると使った薬を伝えやすい"
+        ]
+      ],
+      "caption": "一般用医薬品の添付文書"
     }
   ]
 }

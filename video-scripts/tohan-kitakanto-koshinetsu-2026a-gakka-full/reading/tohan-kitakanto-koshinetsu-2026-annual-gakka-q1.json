@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は4番。複数の都道府県で登録を受けられるとしたディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。かつての学歴や実務経験の受験要件は撤廃された。ビー。販売に従事する薬局や店舗の所在地、または配置先の区域を管轄する知事に申請する。シー。申請者に認知・判断・意思疎通が適切に行えないおそれがある場合は、精神の機能の障害に関する医師の診断書を添える。",
+      "say": "エーの学歴や実務経験による受験制限は廃止されました。ビーの登録申請は、働く店舗の所在地などを管轄する知事に出します。シーは、認知や意思疎通に支障のおそれがある場合に診断書を付けるという話です。ディーのように複数の知事に申請しても、登録を受けるのはそのうち1か所です。",
       "transform_codes": [
         "label",
         "format"
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "複数の都道府県に申請しても、販売従事登録はそのうち一つだけ受けられる。",
+      "say": "受験要件と、合格後に販売に従事するための登録を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,24 +205,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,8 +237,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -279,6 +279,28 @@
     {
       "claim": "ａ かつての学歴や実務経験の受験要件は撤廃された。\nｂ 販売に従事する薬局や店舗の所在地、または配置先の区域を管轄する知事に申請する。\nｃ 申請者に認知・判断・意思疎通が適切に行えないおそれがある場合は、精神の機能の障害に関する医師の診断書を添える。\nｄ 複数の都道府県に申請しても、販売従事登録はそのうち一つだけ受けられる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "登録販売者の受験と販売従事登録",
+      "rows": [
+        [
+          "受験",
+          "学歴や実務経験による受験制限は撤廃"
+        ],
+        [
+          "申請先",
+          "働く場所等を所管する知事"
+        ],
+        [
+          "登録",
+          "申請先が複数でも1か所"
+        ]
+      ],
+      "caption": "登録販売者の受験と販売従事登録"
     }
   ]
 }

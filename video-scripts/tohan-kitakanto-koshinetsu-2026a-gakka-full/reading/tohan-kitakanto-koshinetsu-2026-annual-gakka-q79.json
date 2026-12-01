@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは誤り、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。検査紙を浸す時間のシーと、尿の酸性度のディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。尿タンパクの検査には起床直後の早朝尿が適している。ビー。出始めは尿道の付着物などが混入しやすいため、中間尿を採取する。シー。長時間試験紙を浸すと検出成分が溶け出し、測定が不正確になることがある。",
+      "say": "エーの尿タンパクは起きた直後の尿が適しています。ビーの出始めの尿は尿道などの付着物が混ざりやすく、途中の尿を採ります。シーの長く浸しすぎた検査紙からは成分が溶け出すことがあります。ディーの尿の酸性度は食事などで変わり、結果に影響する場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "尿のピーエイチが中性や弱アルカリ性に傾くと、測定値に影響することがある。",
+      "say": "尿を採るときと、検査紙を使うときの方法を守ると、結果に余計な影響が出にくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -288,6 +288,32 @@
     {
       "claim": "ａ 尿タンパクの検査には起床直後の早朝尿が適している。\nｂ 出始めは尿道の付着物などが混入しやすいため、中間尿を採取する。\nｃ 長時間試験紙を浸すと検出成分が溶け出し、測定が不正確になることがある。\nｄ 尿のpHが中性や弱アルカリ性に傾くと、測定値に影響することがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "尿糖・尿タンパクの検査の条件",
+      "rows": [
+        [
+          "尿タンパク",
+          "起床直後の尿が向く"
+        ],
+        [
+          "採る部分",
+          "出始めを避け中間尿を採る"
+        ],
+        [
+          "試験紙",
+          "決められた時間だけ浸す"
+        ],
+        [
+          "尿が中性〜弱アルカリ性",
+          "結果に影響することがある"
+        ]
+      ],
+      "caption": "尿糖・尿タンパクの検査の条件"
     }
   ]
 }

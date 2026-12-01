@@ -176,7 +176,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは誤り、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は5番。医薬品医療機器総合機構のウェブサイトから電子報告できる、としたディーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。健康危機管理は医薬品に加え、食中毒、感染症、飲料水に関する事態も対象とする。ビー。因果関係が確定していない症例でも報告でき、安全対策上必要なら誤用や過量使用による被害も報告する。シー。複数の専門家が関与しても必ず全員で連名にする必要はなく、把握できた欄を記載して報告する。",
+      "say": "エーの健康危機管理には、薬による被害に加え、感染症や食中毒、飲み水による被害も入ります。ビーの副作用報告は、原因が確定していなくても対象です。誤った使用での被害も、安全対策のため必要なら報告します。シーは関係者全員で書き、欄を全部埋めるとしますが、情報を知った専門家が把握できた範囲で提出します。ディーの電子報告は令和3年4月から可能です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "2021年4月からピーエムディーエーのウェブサイトへの直接入力による電子的な報告も可能である。",
+      "say": "副作用が確定するのを待たず、報告が必要と判断した時点で、分かっている情報を届けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,32 +209,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -288,6 +288,28 @@
     {
       "claim": "ａ 健康危機管理は医薬品に加え、食中毒、感染症、飲料水に関する事態も対象とする。\nｂ 因果関係が確定していない症例でも報告でき、安全対策上必要なら誤用や過量使用による被害も報告する。\nｃ 複数の専門家が関与しても必ず全員で連名にする必要はなく、把握できた欄を記載して報告する。\nｄ 2021年4月からPMDAのウェブサイトへの直接入力による電子的な報告も可能である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬関係者の副作用等の報告",
+      "rows": [
+        [
+          "対象",
+          "因果関係が確定していない事例も含む"
+        ],
+        [
+          "報告者",
+          "情報に直接接した専門家が提出"
+        ],
+        [
+          "電子報告",
+          "2021年4月からPMDAのサイトで可能"
+        ]
+      ],
+      "caption": "医薬関係者の副作用等の報告"
     }
   ]
 }

@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。体質で生薬の組み合わせを選ぶ考え方を、生薬製剤に当てたディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。漢方では体質や症状を踏まえた、証、に合う処方を選ぶことが有効性と安全性の確保につながる。ビー。試験の手引きでは一般用に用いることができる漢方処方は300程度とされている。シー。体質の改善を目的とする生薬製剤では、1か月程度続けて服用する場合がある。",
+      "say": "エーの証とは、体質や症状を合わせて体の状態を捉える漢方の考え方です。ビーでは、一般用として使える漢方処方は手引きでおよそ300とされます。シーの生薬製剤にも、体質の改善を目指して1か月ほど使う場合があります。ディーの生薬製剤は、個々の成分の働きに着目して組み合わせます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "使用者の証に合わせて処方を選ぶのは漢方の考え方であり、生薬製剤一般の定義ではない。",
+      "say": "漢方処方は体質や症状に合う決められた処方を選び、生薬製剤は個々の成分の働きを組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,32 +215,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ正",
-      "error_span": "ｄ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -281,6 +281,28 @@
     {
       "claim": "ａ 漢方では体質や症状を踏まえた「証」に合う処方を選ぶことが有効性と安全性の確保につながる。\nｂ 試験の手引きでは一般用に用いることができる漢方処方は300程度とされている。\nｃ 体質の改善を目的とする生薬製剤では、1か月程度続けて服用する場合がある。\nｄ 使用者の証に合わせて処方を選ぶのは漢方の考え方であり、生薬製剤一般の定義ではない。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "漢方処方製剤と生薬製剤",
+      "rows": [
+        [
+          "漢方処方製剤",
+          "体質や症状から「証」を考えて選ぶ"
+        ],
+        [
+          "一般用の漢方処方",
+          "手引きでは約300"
+        ],
+        [
+          "生薬製剤",
+          "個々の生薬成分の働きを組み合わせる"
+        ]
+      ],
+      "caption": "漢方処方製剤と生薬製剤"
     }
   ]
 }

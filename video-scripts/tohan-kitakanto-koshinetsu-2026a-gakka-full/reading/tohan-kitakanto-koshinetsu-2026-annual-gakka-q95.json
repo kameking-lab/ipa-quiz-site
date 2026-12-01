@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは正しい、シーは誤りです。",
+      "say": "正解は3番。うつ病の診断歴を述べたエーと、かみ方のビーが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。うつ病の診断歴がある人は、禁煙の離脱症状によりうつ症状が悪化するおそれがあるため使用を避ける。ビー。普通のガムのようにかむとニコチンを唾液とともに飲み込みやすく、胃腸症状が出ることがある。",
+      "say": "エーでは、禁煙で現れる離脱症状からうつ症状が悪化するおそれがあるため、使用を避けます。ビーのかむ製剤は普通のガムのようにかみ続けると、成分を唾液と飲み込み、吐き気などが起こりやすくなります。シーは逆で、口の中が酸性だと成分が吸収されにくいため、コーヒーなどの直後を避けます。",
       "transform_codes": [
         "label",
         "format"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "口腔内が酸性になるとニコチンが吸収されにくくなるため、コーヒー等の摂取直後は使用を避ける。",
+      "say": "かむ禁煙補助剤では、普通のガムと同じ扱いにせず、製品の使い方に従います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,16 +177,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -201,8 +201,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -238,6 +238,28 @@
     {
       "claim": "ａ うつ病の診断歴がある人は、禁煙の離脱症状によりうつ症状が悪化するおそれがあるため使用を避ける。\nｂ 普通のガムのようにかむとニコチンを唾液とともに飲み込みやすく、胃腸症状が出ることがある。\nｃ 口腔内が酸性になるとニコチンが吸収されにくくなるため、コーヒー等の摂取直後は使用を避ける。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "かんで使う禁煙補助剤の注意",
+      "rows": [
+        [
+          "うつ病の診断歴",
+          "使用を避ける"
+        ],
+        [
+          "かみ続ける",
+          "成分を飲み込み、吐き気などが出やすい"
+        ],
+        [
+          "酸性の飲み物の直後",
+          "吸収が低下するため避ける"
+        ]
+      ],
+      "caption": "かんで使う禁煙補助剤の注意"
     }
   ]
 }

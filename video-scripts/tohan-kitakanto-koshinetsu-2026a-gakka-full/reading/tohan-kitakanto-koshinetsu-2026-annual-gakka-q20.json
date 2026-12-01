@@ -146,7 +146,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは正しい、ビーは正しい、シーは正しいです。",
+      "say": "正解は4番。立入検査、収去や報告を求める権限、罰則については、すべて正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。都道府県知事等は、薬事監視員に立入検査や構造設備・帳簿の検査をさせることができる。ビー。必要な報告を求め、試験に必要な最少分量に限って疑わしい物を収去させることができる。",
+      "say": "エーの知事などは、薬事監視員に店や薬局に立ち入って設備や帳簿を調べさせられます。ビーの収去とは、疑わしい物を試験するため持ち帰ることです。試験に必要な最少量に限ります。知事などは必要な報告も求められます。シーのように報告を怠ったり、うその報告をしたりすれば罰則があります。",
       "transform_codes": [
         "label",
         "format"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "命じられた報告の懈怠や虚偽報告には罰則が設けられている。",
+      "say": "監視指導には、現場の検査、試験用の収去、業者への報告要求があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,24 +178,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -239,6 +239,28 @@
     {
       "claim": "ａ 都道府県知事等は、薬事監視員に立入検査や構造設備・帳簿の検査をさせることができる。\nｂ 必要な報告を求め、試験に必要な最少分量に限って疑わしい物を収去させることができる。\nｃ 命じられた報告の懈怠や虚偽報告には罰則が設けられている。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "薬事監視で確かめる方法",
+      "rows": [
+        [
+          "立入検査",
+          "構造設備や帳簿などの検査"
+        ],
+        [
+          "収去",
+          "試験に必要な最少分量"
+        ],
+        [
+          "報告",
+          "怠ったり虚偽だったりすれば罰則"
+        ]
+      ],
+      "caption": "薬事監視で確かめる方法"
     }
   ]
 }

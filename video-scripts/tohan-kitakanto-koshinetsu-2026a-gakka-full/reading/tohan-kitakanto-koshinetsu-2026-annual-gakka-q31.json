@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は2番。高齢者は副作用の危険が低くなる、としたビーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。記載要領の留意事項では65歳以上を高齢者の目安とする。ビー。高齢者は肝臓や腎臓の生理機能などの低下によって副作用リスクが高くなる場合がある。シー。嚥下機能が低下していると錠剤などを喉につまらせやすい。",
+      "say": "エーの添付文書の高齢者の目安は65歳以上です。ビーの肝臓や腎臓の働きが衰えると、成分が体に残って副作用が増す場合があります。シーは飲み込む力が弱く、薬が喉につまる場合です。ディーの持病は一般用医薬品で悪化したり、治療に影響したりします。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "基礎疾患が一般用医薬品によって悪化したり治療が妨げられたりすることがある。",
+      "say": "高齢者には体の働きや持病に個人差があるので、使う薬や飲み込む力も確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
     {
       "claim": "ａ 記載要領の留意事項では65歳以上を高齢者の目安とする。\nｂ 高齢者は肝臓や腎臓の生理機能などの低下によって副作用リスクが高くなる場合がある。\nｃ 嚥下機能が低下していると錠剤などを喉につまらせやすい。\nｄ 基礎疾患が一般用医薬品によって悪化したり治療が妨げられたりすることがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "高齢者が薬を使うとき",
+      "rows": [
+        [
+          "添付文書の目安",
+          "65歳以上"
+        ],
+        [
+          "体の機能",
+          "肝臓・腎臓などの働きに個人差"
+        ],
+        [
+          "服用",
+          "飲み込みや治療中の病気に注意"
+        ]
+      ],
+      "caption": "高齢者が薬を使うとき"
     }
   ]
 }

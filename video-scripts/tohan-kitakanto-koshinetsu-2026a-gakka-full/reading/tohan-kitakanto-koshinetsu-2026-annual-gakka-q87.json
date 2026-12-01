@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。ビサコジルが炭酸ガスを出すとした、ディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。繰り返し使用すると直腸の感受性が下がり効果が弱まるため、連用しない。ビー。グリセリン浣腸で排便時に血圧が低下し立ちくらみが起こった報告がある。シー。注入剤の残液は再利用すると感染のおそれがあるため廃棄する。",
+      "say": "エーの浣腸薬は繰り返すと直腸が刺激に慣れ、効きにくくなるため連用しません。ビーのグリセリンでは、血圧が下がって立ちくらみが出た報告があります。シーの残った注入剤は、感染を防ぐため廃棄します。ディーのビサコジルは粘膜を刺激する成分で、気泡を生じさせる働きとは違います。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ビサコジルは直腸粘膜を直接刺激し、炭酸ガスを発生させるのは炭酸水素ナトリウムを含む坐剤である。",
+      "say": "浣腸薬では、繰り返し使うことによる慣れと、残液を使うことで起きる感染に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 繰り返し使用すると直腸の感受性が下がり効果が弱まるため、連用しない。\nｂ グリセリン浣腸で排便時に血圧が低下し立ちくらみが起こった報告がある。\nｃ 注入剤の残液は再利用すると感染のおそれがあるため廃棄する。\nｄ ビサコジルは直腸粘膜を直接刺激し、炭酸ガスを発生させるのは炭酸水素ナトリウムを含む坐剤である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "浣腸薬の使用上の注意",
+      "rows": [
+        [
+          "繰り返しの使用",
+          "慣れで効きにくくなるおそれ"
+        ],
+        [
+          "グリセリン",
+          "排便時の血圧低下や立ちくらみ"
+        ],
+        [
+          "注入剤の残液",
+          "再利用せず廃棄"
+        ]
+      ],
+      "caption": "浣腸薬の使用上の注意"
     }
   ]
 }

@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは誤りです。",
+      "say": "正解は3番。エーの栄養機能食品では、基準を満たす場合に栄養の働きを表示できます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。栄養機能食品は規格基準を満たせば個別の許可を受けずに機能を表示できる。ビー。特定保健用食品は有効性や安全性などの国の審査を経て許可される。",
+      "say": "エーの栄養機能食品は、決められた基準を満たせば個別の許可を求めません。ビーは特定保健用食品を届出でよいとしますが、国が審査して許可します。シーのように健康食品は法的には食品ですが、薬への影響があるので、使っている物を確かめます。",
       "transform_codes": [
         "label",
         "format"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "健康食品による相互作用等を考慮し、販売時に摂取状況を確認することが重要である。",
+      "say": "食品の表示制度の違いと、健康食品と薬を一緒に使う場合の注意を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,16 +177,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -201,8 +201,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -238,6 +238,28 @@
     {
       "claim": "ａ 栄養機能食品は規格基準を満たせば個別の許可を受けずに機能を表示できる。\nｂ 特定保健用食品は有効性や安全性などの国の審査を経て許可される。\nｃ 健康食品による相互作用等を考慮し、販売時に摂取状況を確認することが重要である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "保健機能食品の制度",
+      "rows": [
+        [
+          "栄養機能食品",
+          "基準を満たして表示。個別許可不要"
+        ],
+        [
+          "特定保健用食品",
+          "国の審査・許可"
+        ],
+        [
+          "機能性表示食品",
+          "事業者の責任で届出"
+        ]
+      ],
+      "caption": "保健機能食品の制度"
     }
   ]
 }
