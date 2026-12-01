@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。97.04メートル。",
+      "say": "正解は2番。エーからビーの距離は約97.04メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "零方向を基準に測った300度と230度の差から、点シーでの二辺の角は70度です。余弦定理を使います。100の二乗と10の二乗の和から、2かける100かける10かける70度の余弦を引きます。その結果の平方根は約97.0359です。",
+      "say": "2番は、約97.04メートルでした。直接見通せない点の近くに置く測定用の点を、偏心点と呼びます。条件は、シーからエーが100メートル、シーからビーが10メートルです。同じ基準方向からの角が300度と230度なので、間の角は70度です。余弦定理で、100の二乗と10の二乗を足します。そこから100と10と70度のコサインを掛けた値の2倍を引きます。平方根を取ると、約97.04メートルです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "偏心点を頂点とする三角形で、既知の二辺とその間の角から距離を求めます。",
+      "say": "観測した角は共通の起点から測っているので、差を取って三角形の中の角にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "97.02ｍ",
-      "error_span": "97.02ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "97.06ｍ",
-      "error_span": "97.06ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "97.08ｍ",
-      "error_span": "97.08ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "97.10ｍ",
-      "error_span": "97.10ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -308,6 +308,33 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "2辺とその間の角から距離を求める",
+      "rows": [
+        [
+          "内角",
+          "300° − 230° ＝ 70°"
+        ],
+        [
+          "ABの2乗",
+          "100² ＋ 10² − 2 × 100 × 10 × cos 70°"
+        ],
+        [
+          "AB",
+          "平方根を取ると約97.04 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "CA 100 m",
+        "CB 10 m",
+        "水平角300°・230°"
+      ]
     }
   ]
 }

@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イとオです。",
+      "say": "正解は4番。北の方向に関する用語を誤ったイとオです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "原図には座標北、真北、磁北、ビー点方向の4方向が描かれる。偏角は真北と磁北のなす角であり、座標北と真北の角は子午線収差に対応します。",
+      "say": "4番は、イとオを誤りとする組合せでした。真北は北極へ向かう北、磁北は方位磁針が指す北、座標北は地図の座標軸に沿う北です。偏角は真北と磁北の間の角です。座標北と磁北の間を偏角とするイは誤りです。オは真北と磁北の関係を、磁方向角と呼んでいる点が違います。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。真北からビーへの方位角と磁北からビーへの磁方位角はともに正しい。",
+      "say": "1番は、アの方位角とウの磁方位角でした。ビーへの角を真北から測れば方位角、磁北から測れば磁方位角です。どちらも合っています。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。真北からの方位角と座標北からの方向角はともに正しい。",
+      "say": "2番は、アの方位角とエの方向角でした。真北からなら方位角、座標北からなら方向角です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イは座標北と磁北の角を偏角と誤称します。偏角は真北と磁北の角。ウの磁方位角は正しい。",
+      "say": "3番は、イの偏角とウの磁方位角でした。イは偏角を測る基準が違います。ウの磁北からビーへの角は、磁方位角で合っています。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エの、座標の北からビーへの方向角、は定義どおり。一方オの磁北から真北への角は偏角であり、磁方向角、とは呼ばないため、この組合せは誤り1つしか含まない。",
+      "say": "5番は、エの方向角とオの磁方向角でした。オは誤りですが、エは座標北からビーへの角を方向角と呼んでいるので正しいです。",
       "transform_codes": [
         "label",
         "format"
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがってイとオが誤りで4。",
+      "say": "何と何の角度かは、角の出発点にした北と、もう一方が指す方向を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "アウ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "イウ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "エオ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -304,6 +304,31 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "北を基準にした角の名称",
+      "rows": [
+        [
+          "真北からBへ",
+          "方位角"
+        ],
+        [
+          "磁北からBへ",
+          "磁方位角"
+        ],
+        [
+          "座標北からBへ",
+          "方向角"
+        ],
+        [
+          "真北と磁北の間",
+          "偏角"
+        ]
+      ]
     }
   ]
 }

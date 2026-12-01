@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イとエです。",
+      "say": "正解は4番。補助者を置かなくなったイと、登録を取り消された社員のエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記述イは正しい記述です。土地家屋調査士法施行規則23条2項は、補助者を置かなくなったとき、遅滞なく所属調査士会に届け出るよう定める。記述エは正しい記述です。土地家屋調査士法38条1号は、調査士登録の取消しを調査士法人の社員の法定脱退事由とします。",
+      "say": "4番は、補助者を置かなくなったら届け出るイと、調査士の登録を取り消された社員が脱退するエでした。調査士を助ける補助者を置かなくなったときは、所属する調査士会へ遅滞なく届け出ます。また、調査士法人の社員は事業の構成員です。調査士登録を取り消された場合、法律によりその法人から脱退します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述アは誤りです。土地家屋調査士法34条2項は、定款変更から2週間以内に変更事項を主たる事務所所在地の調査士会及び調査士会連合会へ届け出る義務を定める。届出先は設問の法務局ではない。",
+      "say": "アは、定款を変えたときの届け出先を法務局とする話でした。定款は法人の基本ルールです。変更事項は、主な事務所のある調査士会と調査士会連合会に届け出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ウは誤りです。土地家屋調査士法施行規則18条は、調査士が2以上の事務所を設けることを禁じる。連合会への届出でその禁止が解除される規定はない。",
+      "say": "ウは、連合会へ届け出ると事務所を2か所以上設けられるという話でした。調査士個人が複数の事務所を設けることは、届け出だけでは認められません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述オは誤りです。土地家屋調査士法16条1項2号は、心身の故障により業務を行えないとき連合会が登録を取り消すことができると定め、義務的取消しではない。",
+      "say": "オは、心身の状態により仕事ができないとき、連合会が必ず登録を取り消すという話でした。法律は取り消せると定めていますが、必ず取り消す義務とはしていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "土地家屋調査士法人の要件に照らして、正しい記述を一つずつ判定します。",
+      "say": "届出の相手と、法律上決まって起きる効果かどうかを分けて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -214,7 +214,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -254,6 +254,27 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://laws.e-gov.go.jp/law/354M50000010053?occasion_date=20250401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "調査士法人と調査士会の手続き",
+      "rows": [
+        [
+          "補助者を置かなくなった",
+          "所属の調査士会へ遅滞なく届出"
+        ],
+        [
+          "社員の調査士登録が取消し",
+          "法律上の脱退"
+        ],
+        [
+          "定款を変更",
+          "調査士会と連合会へ届出"
+        ]
+      ]
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イー点とディー点を結ぶ直線です。",
+      "say": "正解は4番。長さが最も近いのは、イーとディーを結ぶ直線です。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー、ビー、イーの三角形で、350度に対応する小さい角は10度です。ビーの内角は150度になります。正弦定理で、辺エーイーは6に150度の正弦をかけ、10度の正弦で割って約17.28です。次にエー、ディー、イーの三角形では、エーの角が20度、ディーとイーがともに80度です。辺ディーイーは17.28に20度の正弦をかけ、80度の正弦で割ると、約6.00になります。",
+      "say": "4番は、イーとディーの間を選ぶ答えでした。条件は、エーとビーの長さが6、エーの角が20度、ディーの角が80度です。イーの外側の350度は、内側の10度に当たります。エービーイーの三角形では、残るビーの角は150度です。正弦定理は、三角形で辺の長さとその向かいの角の正弦を対応させます。6に150度の正弦を掛け、10度の正弦で割ると、エーイーが約17.28です。次のエーディーイーの三角形では、17.28に20度の正弦を掛け、80度の正弦で割ります。イーディーは約6です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "二つの三角形で正弦定理を順に使うと、エーとビーの間の6.00に近い辺が求まります。",
+      "say": "2つの三角形に共通するエーイーを先に求め、目的のイーディーにつなぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｃ点とＥ点を結ぶ直線",
-      "error_span": "Ｃ点とＥ点を結ぶ直線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂ点とＧ点を結ぶ直線",
-      "error_span": "Ｂ点とＧ点を結ぶ直線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -191,7 +191,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ点とＦ点を結ぶ直線",
-      "error_span": "Ｂ点とＦ点を結ぶ直線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ点とＦ点を結ぶ直線",
-      "error_span": "Ｃ点とＦ点を結ぶ直線",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -261,6 +261,34 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "正弦定理でつなぐ2つの三角形",
+      "rows": [
+        [
+          "最初の内角",
+          "360° − 350° ＝ 10°"
+        ],
+        [
+          "AE",
+          "6 × sin 150° ÷ sin 10° ≈ 17.28"
+        ],
+        [
+          "ED",
+          "17.28 × sin 20° ÷ sin 80° ≈ 6.00"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "AB 6.00",
+        "角E 350°の外回り",
+        "角A 20°",
+        "角D 80°"
+      ]
     }
   ]
 }

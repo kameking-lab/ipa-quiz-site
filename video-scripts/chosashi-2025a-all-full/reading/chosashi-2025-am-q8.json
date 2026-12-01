@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。4.22メートル。",
+      "say": "正解は1番。道路の幅は約4.22メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビーからエーに向かう座標の差は、エックス方向にマイナス6.03、ワイ方向に5.76メートルです。エックス方向の差に方向角の正弦をかけ、そこからワイ方向の差に方向角の余弦をかけた値を引きます。その絶対値は約4.22メートルです。",
+      "say": "1番は、幅4.22メートルでした。道路の両側は平行なので、幅は片側からもう片側までの垂直距離です。条件の座標から、ビーを起点としたエーへの差は、エックスがマイナス6.03、ワイがプラス5.76メートルです。道路の向きは166度43分15秒です。横向きの成分は、エックスの差にその角の正弦を掛け、ワイの差に余弦を掛けた値を引くと出ます。符号を外した長さが約4.22メートルです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "道路の幅員は、平行な境界線の間を垂直に測った距離です。",
+      "say": "斜めに結んだ長さから、道路線に垂直な分だけを取り出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4.32ｍ",
-      "error_span": "4.32ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4.42ｍ",
-      "error_span": "4.42ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4.52ｍ",
-      "error_span": "4.52ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4.62ｍ",
-      "error_span": "4.62ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -288,6 +288,33 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "道路に垂直な距離",
+      "rows": [
+        [
+          "BからAへのXの差",
+          "15.94 − 21.97 ＝ −6.03 m"
+        ],
+        [
+          "BからAへのYの差",
+          "18.87 − 13.11 ＝ 5.76 m"
+        ],
+        [
+          "道路幅",
+          "縦と横の差を道路に垂直な向きへ換算 → 約4.22 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "道路の方向角166°43′15″",
+        "X差−6.03 m",
+        "Y差＋5.76 m"
+      ]
     }
   ]
 }

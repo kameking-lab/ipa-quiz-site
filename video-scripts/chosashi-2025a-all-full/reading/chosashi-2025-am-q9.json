@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。5.524メートル。",
+      "say": "正解は2番。ビーからエフダッシュまでは約5.524メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "点エーからエフダッシュ側の線までの高さが8メートルのとき、幅は10メートルから8メートルに減ります。高さをエイチとすると、幅は10からエイチの4分の1を引いた値です。台形の面積を計算し、10エイチからエイチの二乗の8分の1を引いた値を50とおくと、エイチは約5.359です。高さ12メートルまで伸ばすと横の差は3メートルで、斜辺は153の平方根です。この斜辺に5.359を12で割った比をかけると、約5.524メートルです。",
+      "say": "2番は、約5.524メートルでした。条件は、元の幅10メートル、高さ8メートルの所の幅8メートル、目標面積50平方メートルです。高さが4メートル増えるごとに幅は1メートル減ります。台形は、2つの幅の平均に高さを掛けます。高さをエイチとすると、面積は10倍のエイチから、エイチの二乗の8分の1を引いた量です。50になる小さい方の高さは約5.359メートルです。辺ビーシーの方向は、高さ12のとき横に3ずれるので、斜めの長さは153の平方根です。その斜めの長さに、5.359割る12を掛けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "面積から求めた垂直方向の高さを、辺ビーシーに沿う距離に換算します。",
+      "say": "面積から先に垂直な高さを出し、辺に沿う斜めの長さへ換算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5.358ｍ",
-      "error_span": "5.358ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5.533ｍ",
-      "error_span": "5.533ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5.546ｍ",
-      "error_span": "5.546ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5.550ｍ",
-      "error_span": "5.550ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -323,6 +323,38 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "面積50 m²になる位置",
+      "rows": [
+        [
+          "高さhでの幅",
+          "10 − h/4"
+        ],
+        [
+          "台形の面積",
+          "10h − h²/8 ＝ 50"
+        ],
+        [
+          "求めた高さ",
+          "h ≈ 5.359 m"
+        ],
+        [
+          "斜めの距離",
+          "√153 × 5.359 ÷ 12 ≈ 5.524 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "下の幅10 m",
+        "高さ8 mで幅8 m",
+        "基準の高さ12 m",
+        "面積50 m²"
+      ]
     }
   ]
 }

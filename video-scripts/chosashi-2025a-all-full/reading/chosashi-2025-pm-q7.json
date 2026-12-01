@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イとウです。",
+      "say": "正解は3番。代表者が交替するイと、復代理人を選ぶウです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述イは正しい記述です。法人の代表者が交替しても法人自体は同一で、ビーに与えた登記申請代理権は当然には消滅しない。記述ウは正しい記述です。本人の許諾による復代理人選任は元の代理人ビーの代理権を消滅させず、ビーも引き続き申請できます。",
+      "say": "3番は、代表者が変わっても法人の代理権が続くイと、復代理人を選んでも元の代理人が申請できるウでした。代理権は、本人に代わって手続きする権限です。法人の代表者が変わっても、本人である法人は同じです。本人の許可を得て別の代理人を選ぶ場合にも、元の代理人の権限は消えません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述アは誤りです。登記識別情報の暗号化、提供は本人しか行えない行為であり、通常の分合筆代理権に加えて特別の授権が必要である。",
+      "say": "アは、分筆や合筆の一般の委任だけで登記識別情報を扱えるという話でした。本人確認に使う登記識別情報の暗号化や提供には、特別に権限を与える必要があります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述エは誤りです。代理人ビーの死亡で代理権は消滅し、相続人シーが調査士でも委任上の地位を当然承継しない。",
+      "say": "エは、代理人が亡くなった後、その相続人が調査士なら代理できるという話でした。代理人が死亡すると、その代理権は消えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述オは誤りです。登録免許税の還付金受領は登記申請代理権とは別の権限で、委任状の分合筆申請一切という文言だけでは受領できない。",
+      "say": "オは、登記の申請を任せるだけで、税の還付金も受け取れるという話でした。還付金を受け取るには、申請とは別の権限が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "代理の要件に照らして、正しい記述を一つずつ判定します。",
+      "say": "代理人が代わりにできることは、委任状などで与えられた範囲で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -218,7 +218,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -277,6 +277,23 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://laws.e-gov.go.jp/law/417M60000010018?occasion_date=20250401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "登記申請の代理権",
+      "rows": [
+        [
+          "法人代表が交替",
+          "本人の法人は同じで代理権は続く"
+        ],
+        [
+          "復代理人を選任",
+          "元の代理人の権限も続く"
+        ]
+      ]
     }
   ]
 }

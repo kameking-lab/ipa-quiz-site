@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。19999.980メートル。",
+      "say": "正解は2番。補正後のシーのワイ座標は、1万9999.980メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -155,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "点エーの元期のワイ座標はマイナス0.010メートルです。元期から今期への補正量、マイナス0.010メートルを加えると、点エーの今期の座標はマイナス0.020メートルです。そこにエーからシーへの基線ベクトルの成分、プラス20000.030メートルを加えて、シーの今期の座標は20000.010メートルです。シーの今期から元期へは、0.030メートルを引きます。",
+      "say": "2番は、シーの元期のワイが1万9999.980メートルという答えです。元期は座標の基準となる時点、今期は観測した時点です。条件は、エーの元期がマイナス0.010で、今期への補正もマイナス0.010メートルです。足してエーの今期はマイナス0.020です。今期に測ったエーとシーの差、プラス2万0.030を足すと、シーの今期は2万0.010です。元期に戻すので、シーの元期から今期への補正0.030を引きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "観測結果を今期でつないでから、シーの座標を元期へ戻します。",
+      "say": "同じ時点の座標で点をつないだ後、新しい点の座標を基準時点に戻します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "19999.960ｍ",
-      "error_span": "19999.960ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "20000.000ｍ",
-      "error_span": "20000.000ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20000.040ｍ",
-      "error_span": "20000.040ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "20000.060ｍ",
-      "error_span": "20000.060ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -283,6 +283,34 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/sokuchikijun/chikakuhendo-hosei.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "基準時点と観測時点の換算",
+      "rows": [
+        [
+          "Aの今期",
+          "−0.010 − 0.010 ＝ −0.020 m"
+        ],
+        [
+          "Cの今期",
+          "−0.020 ＋ 20,000.030 ＝ 20,000.010 m"
+        ],
+        [
+          "Cの元期",
+          "20,000.010 − 0.030 ＝ 19,999.980 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A元期−0.010 m",
+        "A補正−0.010 m",
+        "ACの差＋20,000.030 m",
+        "C補正＋0.030 m"
+      ]
     }
   ]
 }

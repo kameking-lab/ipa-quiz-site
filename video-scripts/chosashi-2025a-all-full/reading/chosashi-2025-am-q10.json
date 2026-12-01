@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。17.92メートル。",
+      "say": "正解は3番。シーからキューの距離は約17.92メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三角形エービーシーの面積は、38.60と55.30と74度25分の正弦をかけて2で割り、約1028.057平方メートルです。余弦定理から、角エーシービーは約39.608度です。これに40度を足した79.608度が、角エーシーイーです。平行四辺形エーピーキューシーの面積を同じ値に置き、58.32と79.608度の正弦の積で割ると、シーキューは約17.92メートルです。",
+      "say": "3番は、約17.92メートルでした。条件は、エービーが38.60、ビーシーが55.30、エーシーが58.32メートルです。エービーシーの角は74度25分で、ビーシーイーの角は40度です。まず三角形の面積は、38.60と55.30にその間の角の正弦を掛け、2で割ります。約1028.057平方メートルです。余弦定理でエーシービーの角は約39.608度です。40度を足し、平行四辺形で使う角は約79.608度です。平行四辺形の面積を三角形と同じにするので、面積を58.32と角の正弦で割って、シーキューを出します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "交換の前後で面積が同じになる条件を使うと、シーキューの長さが決まります。",
+      "say": "交換前の三角形の面積を出し、新しい平行四辺形でもその面積を保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "17.63ｍ",
-      "error_span": "17.63ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "17.77ｍ",
-      "error_span": "17.77ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "18.11ｍ",
-      "error_span": "18.11ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "18.30ｍ",
-      "error_span": "18.30ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -338,6 +338,35 @@
     {
       "claim": "設問の判定に使用する公式参照資料",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "三角形と平行四辺形の面積を合わせる",
+      "rows": [
+        [
+          "三角形の面積",
+          "38.60 × 55.30 × sin 74°25′ ÷ 2 ≈ 1,028.057 m²"
+        ],
+        [
+          "Cで使う角",
+          "約39.608° ＋ 40° ＝ 約79.608°"
+        ],
+        [
+          "CQ",
+          "1,028.057 ÷ (58.32 × sin 79.608°) ≈ 17.92 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "AB 38.60 m",
+        "BC 55.30 m",
+        "AC 58.32 m",
+        "角ABC 74°25′",
+        "角BCE 40°"
+      ]
     }
   ]
 }
