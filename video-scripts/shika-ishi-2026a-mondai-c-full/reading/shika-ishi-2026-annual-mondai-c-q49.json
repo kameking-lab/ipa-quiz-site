@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、ディー。糖尿病。栄養飢餓状態です。",
+      "say": "ビーの糖尿病と、ディーの栄養飢餓状態です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "糖利用が不足すると脂肪酸分解からケトン体が増える。インスリン作用不足の糖尿病と、糖質摂取不足の飢餓で尿ケトン体陽性を疑う。",
+      "say": "体が糖を十分に使えないと、代わりに脂肪を使います。そのときできるケトン体が増え、尿に出ます。糖尿病ではインスリンの働きが不足し、飢餓では糖を取れないことが原因です。",
       "transform_codes": [],
       "choice_label": [
         "b",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。肝硬変はケトン尿の代表的原因ではない。",
+      "say": "エーの肝硬変は肝臓の働きが落ちる病気ですが、尿のケトン体が増える代表的な原因としては選びません。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。尿路感染症は白血球、亜硝酸塩などに関係するが、ケトン尿を直接説明しない。",
+      "say": "シーの尿路感染症では、尿の中の白血球や亜硝酸塩を手掛かりにします。",
       "transform_codes": [
         "label",
         "format"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。甲状腺機能低下症はケトン体産生亢進の代表病態ではない。",
+      "say": "イーの甲状腺機能低下症は、甲状腺ホルモンが不足します。脂肪からケトン体が多くできる代表例は糖尿病や飢餓です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "インスリン作用不足の糖尿病と、糖質摂取不足の飢餓で尿ケトン体陽性を疑う。",
+      "say": "糖を取り込めない場合と、体に入る糖が不足する場合の両方で、脂肪を使う割合が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,8 +223,34 @@
       "verdict": "incorrect",
       "judgement_span": "甲状腺機能低下症",
       "error_span": "甲状腺機能低下症",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "ケトン体が増える経路",
+      "rows": [
+        [
+          "糖尿病",
+          "インスリンの働きが不足"
+        ],
+        [
+          "飢餓",
+          "食べ物から得る糖が不足"
+        ],
+        [
+          "共通点",
+          "脂肪を使い尿にケトン体が出る"
+        ]
+      ]
     }
   ]
 }
