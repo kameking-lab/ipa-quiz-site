@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。30アンペアです。",
+      "say": "正解は2番。150ボルトに上げたときの電流は30アンペアです。",
       "transform_codes": [
         "format",
         "label",
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "100ボルト割る20アンペアイコール5オーム。",
+      "say": "2番の30アンペアは、同じ抵抗のまま電圧を上げたときの値です。始めは100ボルトで20アンペアでした。オームの法則では、電圧を電流で割ると抵抗値です。100を20で割り、抵抗は5オーム。次は150ボルトを5オームで割るので、30アンペアになります。",
       "transform_codes": [
         "format",
         "formula",
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。抵抗値は100割る20イコール5オームであり、150ボルトにすれば20アンペアのままではありません。",
+      "say": "1番は電流が20アンペアのまま、という選択肢です。同じ抵抗なら電圧を上げると電流も増えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。40アンペアでは、150ボルトに対する抵抗が3.75オームとなり元の5オームと一致しません。",
+      "say": "3番の40アンペアを5オームに流すなら200ボルトが必要で、150ボルトでは足りません。",
       "transform_codes": [
         "format",
         "label",
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。50アンペアでは、150ボルトに対する抵抗が3オームとなり元の5オームと一致しません。",
+      "say": "4番の50アンペアなら5オームには250ボルトが必要なので、今回の値としては大きすぎます。",
       "transform_codes": [
         "format",
         "label",
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "150ボルト割る5オームイコール30アンペアとなります。",
+      "say": "同じ抵抗を使うときは、初めの電圧と電流で求めた抵抗値を、次の計算にも使います。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20 A",
-      "error_span": "20 A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -215,16 +215,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "40 A",
-      "error_span": "40 A",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "50 A",
-      "error_span": "50 A",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -253,6 +253,64 @@
       "literal": "÷",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "同じ抵抗で電圧を上げる",
+      "rows": [
+        [
+          "抵抗値",
+          "100 V ÷ 20 A = 5 Ω"
+        ],
+        [
+          "変更後の電流",
+          "150 V ÷ 5 Ω = 30 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "変更前 100 V・20 A",
+        "変更後 150 V",
+        "同じ抵抗"
+      ],
+      "active": {
+        "s10": 0,
+        "s14": 1
+      }
+    },
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "ほかの電流が流れる電圧",
+      "rows": [
+        [
+          "20 A",
+          "100 V"
+        ],
+        [
+          "40 A",
+          "200 V"
+        ],
+        [
+          "50 A",
+          "250 V"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2
+      }
     }
   ]
 }

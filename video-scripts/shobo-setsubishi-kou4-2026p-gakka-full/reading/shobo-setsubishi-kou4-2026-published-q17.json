@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。75パーセントです。",
+      "say": "正解は2番。力率は75パーセントです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "力率は有効電力割る皮相電力。",
+      "say": "2番の75パーセントを、電圧と電流から求めます。条件は、単相交流100ボルト、電流12アンペア、消費電力900ワットです。まず100に12を掛けると、1200ボルトアンペアです。これは皮相電力、つまり電圧と電流から見た電力です。力率は、そのうち実際に消費される電力の割合です。900を1200で割ると0.75。百分率では75パーセントです。",
       "transform_codes": [
         "formula"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "900割る括弧、100かける12、括弧閉じイコール0.75イコール75パーセントとなります。",
+      "say": "単相交流の力率は、実際の消費電力を、電圧と電流の積で割って求めます。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "65%",
-      "error_span": "65%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "85%",
-      "error_span": "85%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "95%",
-      "error_span": "95%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -216,6 +216,36 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "力率の計算",
+      "rows": [
+        [
+          "皮相電力",
+          "100 V × 12 A = 1,200 VA"
+        ],
+        [
+          "消費する割合",
+          "900 W ÷ 1,200 VA = 0.75"
+        ],
+        [
+          "百分率",
+          "0.75 × 100 = 75%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "単相交流 100 V",
+        "電流 12 A",
+        "消費電力 900 W"
+      ]
     }
   ]
 }

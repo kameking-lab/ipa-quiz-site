@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。50ボルトです。",
+      "say": "正解は2番。一次側に加える電圧は50ボルトです。",
       "transform_codes": [
         "format",
         "label",
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "理想変圧器の電圧比は巻数比に等しい。",
+      "say": "2番の50ボルトを、巻線の回数から求めます。コイルは一次側が10回巻き、二次側が300回巻きです。二次側で必要な電圧は1500ボルトです。理想変圧器では、電圧が巻数に比例します。300を10で割ると、二次は一次の30倍。1500を30で割ると、一次は50ボルトです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。巻数比は一次対二次が1対30であり、一次30ボルトなら二次900ボルトとなります。",
+      "say": "1番の30ボルトだと、二次側は30の30倍で900ボルトにしかなりません。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一次120ボルトなら二次3600ボルトとなり、本問の1500ボルトと一致しません。",
+      "say": "3番の120ボルトだと、30倍した二次側が3600ボルトとなり、1500ボルトを超えます。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一次150ボルトなら二次4500ボルトとなり、本問の1500ボルトと一致しません。",
+      "say": "4番の150ボルトも、30倍すると4500ボルトで、求める1500ボルトとは違います。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "1500かける10割る300イコール50ボルトです。",
+      "say": "必要な二次電圧から戻るときは、二次の巻数を一次の巻数で割った倍率で、二次電圧を割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "30 V",
-      "error_span": "30 V",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,16 +207,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "120 V",
-      "error_span": "120 V",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "150 V",
-      "error_span": "150 V",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -240,6 +240,65 @@
       "literal": "÷",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "巻数比から一次電圧へ",
+      "rows": [
+        [
+          "二次側の倍率",
+          "300回 ÷ 10回 = 30倍"
+        ],
+        [
+          "一次電圧",
+          "1,500 V ÷ 30 = 50 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "一次 10回巻",
+        "二次 300回巻",
+        "二次電圧 1,500 V",
+        "理想変圧器"
+      ],
+      "active": {
+        "s10": 0,
+        "s14": 1
+      }
+    },
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "ほかの一次電圧を入れた場合",
+      "rows": [
+        [
+          "30 V",
+          "900 V"
+        ],
+        [
+          "120 V",
+          "3,600 V"
+        ],
+        [
+          "150 V",
+          "4,500 V"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2
+      }
     }
   ]
 }

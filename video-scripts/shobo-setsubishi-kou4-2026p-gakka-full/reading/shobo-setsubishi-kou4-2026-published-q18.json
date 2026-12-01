@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。永久磁石可動コイル形です。",
+      "say": "正解は2番。交流にそのまま使えないのは、永久磁石可動コイル形です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "永久磁石可動コイル形は、そのままでは交流に使用できず、直流用として扱う。",
+      "say": "2番は、永久磁石の中でコイルを動かして指針を振る計器でした。交流では、電流の方向が交互に変わります。電流が逆になるとコイルを回す力も逆になります。指針が片側に安定して振れないため、そのままでは交流を測れません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。可動鉄片形は電流の磁化作用を利用し、交流でも使用できます。",
+      "say": "1番の可動鉄片形は、磁化された鉄片の動きを使います。電流が逆向きになっても指針を振る向きが同じなので、交流を測れます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。熱電対形は発熱作用を利用するため、交流の測定にも使用できます。",
+      "say": "3番の熱電対形では、電流で生じる熱を使います。電流の向きが変わっても発熱するので、交流に使えます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。整流形は交流を整流して測るので、交流測定に使用できます。",
+      "say": "4番の整流形は、電流の向きをそろえる整流を先に行い、その後で指針を動かします。だから交流を測れます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "指示電気計器では、永久磁石可動コイル形が判断の要点です。",
+      "say": "交流の計器は、電流が反転しても指針が同じ向きに振れる仕組みかを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "可動鉄片形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱電対形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,44 @@
       "verdict": "incorrect",
       "judgement_span": "整流形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "交流を測る指示計器",
+      "rows": [
+        [
+          "永久磁石可動コイル形",
+          "回す力も反転"
+        ],
+        [
+          "可動鉄片形",
+          "指針を振る向きは同じ"
+        ],
+        [
+          "熱電対形",
+          "電流の発熱を利用"
+        ],
+        [
+          "整流形",
+          "電流の向きをそろえる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

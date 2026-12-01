@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。火災復旧スイッチを手動で操作する。",
+      "say": "正解は1番。火災復旧スイッチを手動で操作します。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ピー型1級受信機は火災信号を保持するため、原因を確認したうえで火災復旧スイッチを手動操作します。",
+      "say": "1番は、受信機の火災復旧スイッチを手で操作する方法です。受信機は、感知器などからの信号を集めて火災を表示する機器です。ピー型1級は火災の表示を保持します。火災ではないことと原因を確認したうえで、復旧スイッチを使います。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。感知器が復旧しても、受信機の火災表示等が自動的にすべて復旧するわけではありません。",
+      "say": "2番は、感知器が元に戻れば受信機も自動復旧する、という記述です。受信機は表示を保持するので、感知器が戻るだけでは足りません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。主電源を切るのは通常の火災復旧操作ではなく、火災復旧スイッチを使います。",
+      "say": "3番の、電源を切るという手順は、火災復旧スイッチによる操作とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。発信機を操作することは火災信号を発する側の操作で、受信機の復旧方法ではありません。",
+      "say": "4番の発信機は、人が火災を見つけたときに信号を送る側です。受信機の表示を元に戻すのは、受信機にある復旧スイッチです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "火災受信機の復旧の設問の答えは1番です。",
+      "say": "非火災報と確認できた場合、保持された表示は受信機の火災復旧スイッチで戻します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -171,24 +171,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "感知器が復旧すれば自動的に復旧する。",
-      "error_span": "感知器が復旧すれば自動的に復旧する。",
+      "judgement_span": "自動的に復旧する",
+      "error_span": "自動的に復旧する",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "電源の主スイッチを切らないと復旧しない。",
-      "error_span": "電源の主スイッチを切らないと復旧しない。",
-      "reason_mode": "detailed",
+      "judgement_span": "電源の主スイッチを切らないと",
+      "error_span": "電源の主スイッチを切らないと",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "発信機の操作によって復旧させる。",
-      "error_span": "発信機の操作によって復旧させる。",
+      "judgement_span": "発信機の操作によって",
+      "error_span": "発信機の操作によって",
       "reason_mode": "detailed",
       "covered_by": "s12"
     }
@@ -198,6 +198,33 @@
       "literal": "P",
       "meaning": "英字・変数",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "非火災報と確認した後の復旧",
+      "rows": [
+        [
+          "確認",
+          "非火災報であることと原因"
+        ],
+        [
+          "受信機",
+          "火災表示を保持"
+        ],
+        [
+          "復旧",
+          "受信機の火災復旧スイッチ"
+        ]
+      ]
     }
   ]
 }

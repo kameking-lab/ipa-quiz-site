@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。400です。",
+      "say": "正解は4番。空欄に入る床面積は、400平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "屋上以外の道路の用に供する部分は、本問では床面積400平方メートル以上が基準です。",
+      "say": "4番は、屋上以外の道路の床面積を400平方メートル以上とする選択肢です。道路の用に供する、とはその場所を道路として使うことです。消防法施行令は、屋上かどうかで基準を分けています。屋上以外では、ちょうど400平方メートルでも設置の対象です。屋上の基準は600平方メートル以上です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "消防設備の基準では、400が判断の要点です。",
+      "say": "道路として使う部分は、屋上以外が400平方メートル以上、屋上が600平方メートル以上です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "200",
-      "error_span": "200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "300",
-      "error_span": "300",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -188,6 +188,30 @@
       "literal": "m²",
       "meaning": "物理量の単位",
       "reading": "平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "道路部分の火災報知設備",
+      "rows": [
+        [
+          "屋上以外",
+          "400 m²以上"
+        ],
+        [
+          "屋上",
+          "600 m²以上"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1
+      }
     }
   ]
 }
