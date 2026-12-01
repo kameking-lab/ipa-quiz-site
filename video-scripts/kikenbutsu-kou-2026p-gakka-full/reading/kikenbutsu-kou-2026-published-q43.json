@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。光や熱では分解されないので、透明のびんで保存する。",
+      "say": "正解は5番。誤りは、硝酸は光や熱で分解せず透明のびんで保存する、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "硝酸は光や熱で分解します。",
+      "say": "5番は、光や熱で分解しないとしています。分子式のエイチ、エヌ、オー3は硝酸です。硝酸は光や熱の影響で分解します。保存ではこの影響を避けるため、指定された遮光性のある容器を使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エイチ、エヌ、オー3は硝酸で強い酸化力を持つため、この説明は適切です。",
+      "say": "1番の酸化力とは、相手の物質を酸化する力です。硝酸はこの力が強い酸です。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。有機物と接触し発火させるおそれがあるため、混触を避けるという性質に合う。",
+      "say": "2番の有機物と接触すると発火のおそれがあるため、混触を避けます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。湿気を含む空気中で発煙するという説明は、原問の硝酸の性状に合う。",
+      "say": "3番の湿った空気の中で発煙することは、硝酸の性質の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。皮膚に接触すると薬傷を起こす腐食性があり、この説明は適切です。",
+      "say": "4番の皮膚に触れると薬傷、つまり薬品によるやけどを起こすおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "分解しないので透明びんで保存するという説明が誤り。",
+      "say": "硝酸は光や熱の影響を受け、強い酸化性と腐食性もあるので、遮光と混触防止が必要です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化力は、極めて強い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機物に接触すると、有機物を発火させるおそれがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "湿気を含む空気中で発煙する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,14 +212,14 @@
       "verdict": "incorrect",
       "judgement_span": "皮膚に触れた場合、薬傷を起こす。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "光や熱では分解されないので、透明のびんで保存する。",
-      "error_span": "光や熱では分解されないので、透明のびんで保存する。",
+      "judgement_span": "光や熱では分解されない",
+      "error_span": "光や熱では分解されない",
       "reason_mode": "detailed",
       "covered_by": "s10"
     }
@@ -234,6 +234,34 @@
       "literal": "HNO",
       "meaning": "英字・変数",
       "reading": "エイチ、エヌ、オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "硝酸の保管・取扱い",
+      "rows": [
+        [
+          "光・熱",
+          "分解するため避ける"
+        ],
+        [
+          "酸化力",
+          "有機物との混触を防ぐ"
+        ],
+        [
+          "腐食性",
+          "皮膚への接触を防ぐ"
+        ]
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱または光により分解して、メタンと二酸化炭素を発生する。",
+      "say": "正解は4番。誤りは、アセトアルデヒドの分解で二酸化炭素が生じるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "分解で生じるのはメタンと一酸化炭素であり、二酸化炭素とする点が誤り。",
+      "say": "4番は、アセトアルデヒドの分解でメタンと二酸化炭素が出るとしています。この問題で問う分解と、酸素を使って燃える燃焼は別の反応です。問題の分解で生じる気体を、二酸化炭素と取り違えています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アセトアルデヒドは酸化されて酢酸になるため、この反応の説明は正しい。",
+      "say": "1番の酸化されて酢酸になるのは、分解とは異なる反応です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水やエタノールと任意の割合で溶けるという溶解性の説明は正しい。",
+      "say": "2番の水やエタノールとは、任意の割合で混ざる性質があります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。還元性を持つ物質であり、この説明は原問の性状に合う。",
+      "say": "3番の還元性とは、相手を還元し、自分が酸化される性質です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。常温20度セルシウスで引火の危険性があるため、温度と着火源の管理が必要です。",
+      "say": "5番の20度でも引火するおそれがあるので、火花や火気に注意します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アセトアルデヒドの性状の設問の答えは4番です。",
+      "say": "アセトアルデヒドは、酸化で酢酸になる反応と、分解で生じる物質を区別します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化されると、酢酸になる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "水やエタノールに任意の割合で溶解する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,8 +210,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "熱または光により分解して、メタンと二酸化炭素を発生する。",
-      "error_span": "熱または光により分解して、メタンと二酸化炭素を発生する。",
+      "judgement_span": "二酸化炭素",
+      "error_span": "二酸化炭素",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "常温（20℃）で引火の危険性がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -229,6 +229,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "アセトアルデヒドの性質",
+      "rows": [
+        [
+          "酸化",
+          "酢酸になる"
+        ],
+        [
+          "水・エタノール",
+          "任意の割合で混ざる"
+        ],
+        [
+          "取扱い",
+          "常温でも引火のおそれ"
+        ]
+      ]
     }
   ]
 }

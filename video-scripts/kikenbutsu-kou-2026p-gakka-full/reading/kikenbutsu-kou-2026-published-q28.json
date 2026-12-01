@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。塩素酸カリウム、加熱すると分解して酸素を発生する。",
+      "say": "正解は1番。正しい組合せは、塩素酸カリウムが加熱で分解し、酸素を放出する、です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "塩素酸カリウムは加熱分解で酸素を放出する酸化性固体であり、この対応が正しい。",
+      "say": "1番は、塩素酸カリウムと加熱による分解です。分解とは、もとの物質が別の物質に変わることです。この物質は加熱で分解して酸素を出すため、周りの燃焼を助けるおそれがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。過塩素酸ナトリウムは水に溶けるため、水には溶けないとする性状が誤り。",
+      "say": "2番の過塩素酸ナトリウムは水に溶けるため、水には溶けないとする点が違います。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過酸化カリウムの水との反応で問題になるのは酸素等であり、水素を出すとした点が誤り。",
+      "say": "3番の過酸化カリウムは水との接触を避ける物質で、ここで発生する気体を水素とした点が違います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。過マンガン酸カリウムは無色又は白色ではない。特徴ある有色の結晶であり、説明が誤り。",
+      "say": "4番の過マンガン酸カリウムは色があるので、無色か白色の粉末とする記述は違います。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。硝酸ナトリウムには潮解性があり、潮解性はないとする説明が誤り。",
+      "say": "5番の硝酸ナトリウムには、空気の水分を吸って溶ける潮解性があります。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "危険物の物質別の性状の設問の答えは1番です。",
+      "say": "同じ酸化性固体でも、加熱や水との反応、見た目や湿気への性質は品目ごとに確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -193,34 +193,66 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "過塩素酸ナトリウム……水には溶けない。",
-      "error_span": "過塩素酸ナトリウム……水には溶けない。",
-      "reason_mode": "detailed",
+      "judgement_span": "水には溶けない",
+      "error_span": "水には溶けない",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "過酸化カリウム……水と反応して水素と熱を発生する。",
-      "error_span": "過酸化カリウム……水と反応して水素と熱を発生する。",
-      "reason_mode": "detailed",
+      "judgement_span": "水素",
+      "error_span": "水素",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "過マンガン酸カリウム……無色または白色の粉末である。",
-      "error_span": "過マンガン酸カリウム……無色または白色の粉末である。",
-      "reason_mode": "detailed",
+      "judgement_span": "無色または白色",
+      "error_span": "無色または白色",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "硝酸ナトリウム……潮解性はない。",
-      "error_span": "硝酸ナトリウム……潮解性はない。",
-      "reason_mode": "detailed",
+      "judgement_span": "潮解性はない",
+      "error_span": "潮解性はない",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "酸化性固体の比較",
+      "rows": [
+        [
+          "塩素酸カリウム",
+          "加熱による分解に注意"
+        ],
+        [
+          "過塩素酸ナトリウム",
+          "水に溶ける"
+        ],
+        [
+          "過マンガン酸カリウム",
+          "有色の結晶"
+        ],
+        [
+          "硝酸ナトリウム",
+          "潮解性がある"
+        ]
+      ]
     }
   ]
 }

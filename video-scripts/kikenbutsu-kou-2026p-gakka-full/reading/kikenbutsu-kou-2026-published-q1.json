@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。類別、第1類性質、酸化性固体品名、アルキルリチウムです。",
+      "say": "正解は1番。誤りは、アルキルリチウムを第1類の酸化性固体とした組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アルキルリチウムは第3類の自然発火性・禁水性物質であり、第1類の酸化性固体に入れる点が誤り。",
+      "say": "1番は、アルキルリチウムを第1類に入れています。酸化性固体は、ほかの物質の酸化を進める固体です。アルキルリチウムは、空気や水との反応に注意する第3類の品名に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。赤りんは第2類の可燃性固体であり、類別と性質の対応は正しい。",
+      "say": "2番の赤りんは燃える固体なので、第2類に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。第3石油類は第4類の引火性液体に含まれ、示された対応に誤りはありません。",
+      "say": "3番の第3石油類は引火性液体である第4類の品名です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。有機過酸化物は第5類の自己反応性物質に含まれ、この対応は正しい。",
+      "say": "4番の有機過酸化物は、自らの分解などが激しく進む第5類です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。硝酸は第6類の酸化性液体であり、引火性液体とは区別します。",
+      "say": "5番の硝酸は、酸化性液体に分類される第6類です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "危険物の類別と品名では、類別、第1類性質、酸化性固体品名、アルキルリチウムが判断の要点です。",
+      "say": "危険物を分類するときは、消防法別表で品名と、その類を区別する性質を照合します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -190,8 +190,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "類別：第1類　性質：酸化性固体　品名：アルキルリチウム",
-      "error_span": "類別：第1類　性質：酸化性固体　品名：アルキルリチウム",
+      "judgement_span": "類別：第1類",
+      "error_span": "類別：第1類",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "類別：第4類　性質：引火性液体　品名：第3石油類",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "類別：第5類　性質：自己反応性物質　品名：有機過酸化物",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -226,6 +226,38 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "品名と危険物の類",
+      "rows": [
+        [
+          "アルキルリチウム",
+          "第3類"
+        ],
+        [
+          "赤りん",
+          "第2類"
+        ],
+        [
+          "第3石油類",
+          "第4類"
+        ],
+        [
+          "有機過酸化物・硝酸",
+          "第5類・第6類"
+        ]
+      ]
     }
   ]
 }

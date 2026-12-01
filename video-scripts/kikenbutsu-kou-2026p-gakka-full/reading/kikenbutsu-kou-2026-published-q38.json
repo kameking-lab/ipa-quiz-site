@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。発火・爆発の抑制剤として、水の他にアルコール、アミン等がある。",
+      "say": "正解は2番。発火や爆発を抑えるものとして、アミンなどを挙げる記述が妥当ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アミン等は分解を促進する危険があり、発火・爆発の抑制剤として挙げる点が不適切。",
+      "say": "2番は、過酸化ベンゾイルに別の薬品を加えることを、発火などの抑制策としています。過酸化ベンゾイルは、分解が進む危険のある自己反応性物質です。記述にあるように薬品を加えて安定にする、と考えるのは誤りです。決められた保管状態と、混触を避ける条件を守ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。乾燥状態で着火すると爆発的に燃焼するという説明は、原問の過酸化ベンゾイルの性状に合う。",
+      "say": "1番の乾燥すると危険が増すため、指定された状態を保つことが大切です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水にほとんど溶けないという性状の説明は適切。水湿潤と水への溶解は別です。",
+      "say": "3番の水にほとんど溶けないことと、指定の状態で湿らせて保管できることは別の性質です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。衝撃・摩擦によって爆発的に分解するおそれがあるので、この説明は適切。",
+      "say": "4番の衝撃や摩擦は分解につながるおそれがあるため、避けます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。融点以上に加熱すると爆発的に分解する危険があり、この説明は適切。",
+      "say": "5番の加熱すると激しい分解のおそれがあり、融点を安全に扱える温度とみなせません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "過酸化ベンゾイルの性状の設問の答えは2番です。",
+      "say": "過酸化ベンゾイルは、熱や摩擦、衝撃、混触を避け、指定された保管状態を保ちます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,14 +185,14 @@
       "verdict": "incorrect",
       "judgement_span": "乾燥状態で着火すると、爆発的に燃焼する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "発火・爆発の抑制剤として、水の他にアルコール、アミン等がある。",
-      "error_span": "発火・爆発の抑制剤として、水の他にアルコール、アミン等がある。",
+      "judgement_span": "発火・爆発の抑制剤として",
+      "error_span": "発火・爆発の抑制剤として",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "水にはほとんど溶けない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "衝撃・摩擦により、爆発的に分解するおそれがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,36 @@
       "verdict": "incorrect",
       "judgement_span": "融点以上に加熱すると、爆発的に分解する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "過酸化ベンゾイルの取扱い",
+      "rows": [
+        [
+          "避ける刺激",
+          "加熱・摩擦・衝撃"
+        ],
+        [
+          "混触",
+          "指定のない薬品を加えない"
+        ],
+        [
+          "保管状態",
+          "乾燥による危険に注意"
+        ]
+      ]
     }
   ]
 }

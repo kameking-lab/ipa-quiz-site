@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。作業服は、素早く脱着する。",
+      "say": "正解は5番。適切でないのは、作業服を素早く脱いだり着たりすることです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "作業服を素早く脱着すると摩擦・剥離で帯電しやすい。",
+      "say": "5番は、素早い作業服の脱ぎ着を帯電対策としています。帯電は、物に電気がたまることです。布同士がすれたり離れたりすると、電気がたまることがあります。急いで脱ぎ着することは、この電気を逃がす対策になりません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。導電性の履物を用い、人体の電荷を逃がす方法は帯電防止策として適切です。",
+      "say": "1番の導電性の履物は、電気を通しやすいので、体にたまった電気を逃がします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。接地用リストストラップで人体から電荷を逃がす方法は、帯電防止策に当たる。",
+      "say": "2番の接地用リストストラップは、手首から電気を逃がす器具です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。入室時に接地棒へ素手で触れて電荷を逃がすことは、原問の帯電防止策に当たる。",
+      "say": "3番の接地棒に素手で触れる対策は、体と地面をつないで電気を逃がします。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。床への散水は湿度や導電性を高める帯電防止策として、原問では適切なものに当たる。",
+      "say": "4番の床への散水は、床を通して電気を逃がしやすくする対策として、この設問では適切です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "速い脱着を推奨する点が不適切。",
+      "say": "帯電対策は、摩擦を増やす行動ではなく、たまった電気を逃がせる方法を選びます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "履物を導電性のものにする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "接地用リストストラップを装着する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "施設内への入室時には、接地棒に素手で触れる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,16 +209,44 @@
       "verdict": "incorrect",
       "judgement_span": "床に散水する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "作業服は、素早く脱着する。",
-      "error_span": "作業服は、素早く脱着する。",
+      "judgement_span": "素早く脱着",
+      "error_span": "素早く脱着",
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "帯電を防ぐ対策",
+      "rows": [
+        [
+          "導電性の履物・接地器具",
+          "体から電気を逃がす"
+        ],
+        [
+          "床への散水",
+          "設問では電気を逃がしやすくする対策"
+        ],
+        [
+          "素早い脱ぎ着",
+          "摩擦で帯電するおそれ"
+        ]
+      ]
     }
   ]
 }

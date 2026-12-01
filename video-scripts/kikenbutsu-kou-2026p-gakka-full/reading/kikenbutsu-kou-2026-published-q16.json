@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。固形アルコール、表面燃焼です。",
+      "say": "正解は1番。誤りは、固形アルコールの通常の燃焼形態を表面燃焼とする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "固形アルコールは主に蒸発燃焼します。",
+      "say": "1番は、固形アルコールの固体の表面が直接燃えるという組合せです。蒸発燃焼とは、材料から出た蒸気が燃えることです。固形アルコールでは、加熱で出るアルコールの蒸気が燃えるので、主に蒸発燃焼です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ニトロセルロースは自ら含む酸素による内部燃焼をするので、示された組合せは正しい。",
+      "say": "2番のニトロセルロースの内部燃焼は、物質に含まれる酸素が関わって進む燃え方です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。木材は熱分解で生じた可燃性物が燃える分解燃焼であり、示された組合せは正しい。",
+      "say": "3番の木材の分解燃焼は、熱で分かれて生じる燃える気体が燃える形です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。コークスは固体の表面で燃える表面燃焼であり、示された組合せは正しい。",
+      "say": "4番のコークスは、固体の表面で酸素と反応する表面燃焼です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ナフタレンは蒸気となって燃える蒸発燃焼であり、示された組合せは正しい。",
+      "say": "5番のナフタレンは、蒸気になった成分が燃える蒸発燃焼です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "固体という外観だけから表面燃焼と判断した点が誤り。",
+      "say": "外見が固体でも、固体表面、蒸気、熱で分かれてできた気体のどれが燃えるかを見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -184,8 +184,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "固形アルコール……表面燃焼",
-      "error_span": "固形アルコール……表面燃焼",
+      "judgement_span": "表面燃焼",
+      "error_span": "表面燃焼",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ニトロセルロース……内部（自己）燃焼",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "木材……分解燃焼",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "コークス……表面燃焼",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,8 +218,40 @@
       "verdict": "incorrect",
       "judgement_span": "ナフタレン……蒸発燃焼",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "主な燃焼形態",
+      "rows": [
+        [
+          "固形アルコール・ナフタレン",
+          "蒸発燃焼"
+        ],
+        [
+          "ニトロセルロース",
+          "内部燃焼"
+        ],
+        [
+          "木材",
+          "分解燃焼"
+        ],
+        [
+          "コークス",
+          "表面燃焼"
+        ]
+      ]
     }
   ]
 }

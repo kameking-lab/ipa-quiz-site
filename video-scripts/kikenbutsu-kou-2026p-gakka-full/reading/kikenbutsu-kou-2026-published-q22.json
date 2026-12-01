@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。銀です。",
+      "say": "正解は2番。アルミニウムと組み合わせるのは銀です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "銀は提示金属の中でアルミニウムとの電位差が最も大きく、この組合せの起電力が最大となります。",
+      "say": "2番は、銀です。起電力は、電池が電気を流そうとする力を電圧で表したものです。金属の組合せでは、電子を手放してイオンになりやすい度合いの差が手がかりになります。アルミニウムはイオンになりやすく、選択肢では銀が最もなりにくい側にあります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。鉄との組合せでは、提示された金属の中でアルミニウムとの電位差が最大にはならない。",
+      "say": "1番の鉄もアルミニウムとは性質が異なりますが、銀ほど電位の差が大きくありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。銅もアルミニウムと電池を作るが、銀との組合せより起電力は小さく、最大ではありません。",
+      "say": "3番の銅はアルミニウムよりイオンになりにくいですが、銀との組合せの方が電位の差が大きくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。鉛とアルミニウムの電位差は、提示された銀とアルミニウムの場合より小さいため最大ではありません。",
+      "say": "4番の鉛とアルミニウムにも電位差はありますが、銀ほど大きくはありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ニッケルとアルミニウムの電位差は、提示された銀とアルミニウムの場合より小さいため最大ではありません。",
+      "say": "5番のニッケルは提示された銀よりもアルミニウムとの電位の差が小さくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "電池の起電力では、銀が判断の要点です。",
+      "say": "問題の電池では、アルミニウムから電位が最も離れている金属を選びます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "Fe",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "Cu",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "Pb",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ni",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -273,6 +273,34 @@
       "literal": "Ni",
       "meaning": "元素記号",
       "reading": "ニッケル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "アルミニウムと金属の組合せ",
+      "rows": [
+        [
+          "アルミニウム",
+          "イオンになりやすい側"
+        ],
+        [
+          "銀",
+          "選択肢で最も離れている"
+        ],
+        [
+          "結果",
+          "銀との組合せで起電力が最大"
+        ]
+      ]
     }
   ]
 }

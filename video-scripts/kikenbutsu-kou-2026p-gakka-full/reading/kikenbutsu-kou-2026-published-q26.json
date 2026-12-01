@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。第1類の危険物は、酸化性固体であり、分解して他の可燃物を酸化する。",
+      "say": "正解は1番。正しいのは、第1類は酸化性固体で、ほかの可燃物の酸化を進めるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第1類は酸化性固体で、分解等により他の可燃物の酸化を促進するという説明が正しい。",
+      "say": "1番は、第1類を酸化性固体としています。酸化性は、ほかの物質の酸化を進める性質です。第1類そのものが燃えることより、分解などで他の可燃物の燃焼を助ける点が重要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第3類は自然発火性物質及び禁水性物質であり、自己反応性固体という分類ではありません。",
+      "say": "2番の第3類を自己反応性固体としていますが、第3類の区分は自然発火性物質と禁水性物質です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。第4類は引火性液体であり、可燃性固体まで含める説明は誤りです。",
+      "say": "3番の第4類は引火性液体で、可燃性固体まで含めていません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。第5類は自己反応性物質。可燃性固体で一律に着火しやすいという類の説明ではありません。",
+      "say": "4番の第5類は自己反応性物質で、固体だけに限った区分ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。第6類は酸化性液体。引火性液体として分類する点が誤りです。",
+      "say": "5番の第6類は酸化性液体で、引火性液体とする点が違います。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "危険物の類別と性状の設問の答えは1番です。",
+      "say": "危険物の類を判断するときは、固体か液体かと、燃焼や反応に関する特徴を合わせて見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -192,33 +192,65 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "第3類の危険物は、自己反応性の固体である。",
-      "error_span": "第3類の危険物は、自己反応性の固体である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "第4類の危険物は、可燃性固体または液体であり、自然発火するものもある。",
-      "error_span": "第4類の危険物は、可燃性固体または液体であり、自然発火するものもある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "第5類の危険物は、可燃性固体であり、いずれも着火しやすい。",
-      "error_span": "第5類の危険物は、可燃性固体であり、いずれも着火しやすい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "第6類の危険物は、引火性液体で引火性を有するものもある。",
-      "error_span": "第6類の危険物は、引火性液体で引火性を有するものもある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "危険物の類と性質",
+      "rows": [
+        [
+          "第1類・第6類",
+          "酸化性固体・酸化性液体"
+        ],
+        [
+          "第3類",
+          "自然発火性・禁水性"
+        ],
+        [
+          "第4類",
+          "引火性液体"
+        ],
+        [
+          "第5類",
+          "自己反応性物質"
+        ]
+      ]
     }
   ]
 }

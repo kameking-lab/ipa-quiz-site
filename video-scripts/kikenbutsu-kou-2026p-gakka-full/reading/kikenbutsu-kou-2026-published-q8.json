@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、かけるビー、かけるシー、まるです。",
+      "say": "正解は4番。エーとビーが誤り、シーが正しい組合せです。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "仮使用は変更工事部分以外について市町村長等の承認を受ける。",
+      "say": "4番は、エーとビーをばつ、シーをまるとしています。仮使用は、変更工事中に許可された部分を一時的に使うことです。工事をする部分ではなく、それ以外の部分が対象です。承認するのは消防長や消防署長ではなく、市町村長等です。承認という手続きの名前は合っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは変更の工事に係る部分以外の部分が正しいので、エーをまるとするのは誤り。さらに、承認をいうシーは正しいのにかけるとしている。",
+      "say": "1番のエーをまる、シーをばつとしていますが、対象は工事部分以外で、必要な手続きは承認です。",
       "transform_codes": [
         "format",
         "formula",
@@ -197,7 +197,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーは所轄消防長等ではなく市町村長等の承認であり、ビーを正とする組合せは誤り。",
+      "say": "2番のビーをまるとした点が違います。承認するのは市町村長等です。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーとビーの両方に誤りがあり、シーの承認を誤りとする点も不適切。",
+      "say": "3番の組合せはエーとビーをまるにしていますが、対象部分と承認する者の両方が違います。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シーの承認は正しいが、ビーの承認主体を正としているため組合せ全体は誤り。",
+      "say": "5番のシーをまるとした点は合いますが、消防長等を承認者とするビーはばつです。",
       "transform_codes": [
         "label"
       ],
@@ -227,7 +227,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エーとビーは誤、承認をいうシーは正。",
+      "say": "仮使用は、市町村長等の承認を受け、変更工事に関係しない部分を一時的に使う手続きです。",
       "transform_codes": [
         "label"
       ],
@@ -239,15 +239,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：○　B：×　C：×",
-      "error_span": "A：○　B：×　C：×",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：×　B：○　C：×",
-      "error_span": "A：×　B：○　C：×",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -255,7 +255,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：○　B：○　C：×",
-      "error_span": "A：○　B：○　C：×",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -271,8 +271,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：×　B：○　C：○",
-      "error_span": "A：×　B：○　C：○",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -331,6 +331,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "仮使用の3つの条件",
+      "rows": [
+        [
+          "A 対象",
+          "変更工事部分以外"
+        ],
+        [
+          "B 承認する者",
+          "市町村長等"
+        ],
+        [
+          "C 手続き",
+          "承認"
+        ]
+      ]
     }
   ]
 }

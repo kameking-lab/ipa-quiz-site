@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。硫黄です。",
+      "say": "正解は2番。燃焼時に有害な気体を生じるものとして、この設問では硫黄です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硫黄は燃焼すると有害な二酸化硫黄を生じるので、この設問の正答となります。",
+      "say": "2番は、硫黄を挙げています。燃焼すると、もとの物質が酸素と結びついて別の物質になります。硫黄の燃焼で生じる二酸化硫黄は、呼吸器を刺激する有害な気体です。他の選択肢は金属で、主な生成物は金属の酸化物です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。鉄粉の燃焼生成物は主に金属酸化物であり、この設問が問う有害な気体の代表ではありません。",
+      "say": "1番の鉄粉が燃えると主に鉄の酸化物が生じます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アルミニウム粉の燃焼は主に金属酸化物を生成し、ここで問う有害気体の発生とは異なる。",
+      "say": "3番のアルミニウム粉は、主な生成物がアルミニウムの酸化物です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。亜鉛粉の酸化物と、硫黄から生じる有害な気体の二酸化硫黄を区別します。",
+      "say": "4番の亜鉛粉は酸化亜鉛を生じ、硫黄の燃焼で生じる気体とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。マグネシウムの燃焼生成物と、有害気体である二酸化硫黄を生じる硫黄とを区別します。",
+      "say": "5番のマグネシウムは主に酸化マグネシウムを生じます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "燃焼で生じる有害気体では、硫黄が判断の要点です。",
+      "say": "燃える物質を見たうえで、できる酸化物が気体か、金属酸化物かを区別します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄粉",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルミニウム粉",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "亜鉛粉",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,32 @@
       "verdict": "incorrect",
       "judgement_span": "マグネシウム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "燃焼で生じる物質",
+      "rows": [
+        [
+          "硫黄",
+          "有害な気体の二酸化硫黄"
+        ],
+        [
+          "鉄・アルミニウムなど",
+          "主にそれぞれの金属酸化物"
+        ]
+      ]
     }
   ]
 }

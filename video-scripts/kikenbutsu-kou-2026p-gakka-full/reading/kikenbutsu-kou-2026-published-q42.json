@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。水によく溶ける。",
+      "say": "正解は3番。誤りは、アニリンは水によく溶ける、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アニリンは水によく溶ける物質ではありません。",
+      "say": "3番は、アニリンが水によく溶けるとしています。アニリンは、窒素を含むアミノ基を持つ液体です。少しは水に溶けますが、よく溶けるという記述には当てはまりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。純粋なアニリンは無色の液体であり、この外観の説明は適切です。",
+      "say": "1番の純粋なアニリンは無色の液体です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アニリンには特有の臭気があるという説明は、原問の性状に合う。",
+      "say": "2番の特有のにおいがあることは、アニリンの性質として挙げられます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。光や空気によって変色する性質があるため、この説明は適切です。",
+      "say": "4番の光や空気に触れたときに色が変わることがあり、純粋なときの無色と区別します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。さらし粉水溶液によって赤紫色に変色するという説明は、原問の性状に合う。",
+      "say": "5番のさらし粉の水溶液と接触したときに赤紫色が出るのは、アニリンの反応の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この溶解性の説明が誤り。",
+      "say": "アニリンは水に少し溶け、純粋なときの色と、光や空気で変化した色も区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "無色の液体である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "水によく溶ける。",
-      "error_span": "水によく溶ける。",
+      "judgement_span": "水によく溶ける",
+      "error_span": "水によく溶ける",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "光や空気により変色する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,36 @@
       "verdict": "incorrect",
       "judgement_span": "さらし粉水溶液により変色し、赤紫色になる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "アニリンの性状",
+      "rows": [
+        [
+          "純粋な状態",
+          "無色の液体"
+        ],
+        [
+          "水との関係",
+          "溶けにくい"
+        ],
+        [
+          "光・空気",
+          "変色することがある"
+        ]
+      ]
     }
   ]
 }

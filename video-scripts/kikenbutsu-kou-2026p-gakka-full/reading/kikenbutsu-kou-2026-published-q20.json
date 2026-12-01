@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーです。",
+      "say": "正解は3番。ビーの窒息効果と、シーの油火災・電気火災への適応です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーの酸素濃度低下による窒息効果と、シーの油・電気火災への適応が正しい組合せ。",
+      "say": "3番は、ビーとシーを選んでいます。窒息消火は、火の周りの酸素を減らして燃え続けられなくする方法です。二酸化炭素はこの作用があり、油火災や電気火災に適応します。ただし、高濃度の二酸化炭素は人体に危険です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは誤り。二酸化炭素は空気より重く、ビーの窒息効果は正しいがエーを含むため誤り。",
+      "say": "1番のビーは合いますが、エーが二酸化炭素を空気より軽いとする点は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーの油・電気火災への適応は正しいが、エーの空気より軽いという説明が誤り。",
+      "say": "2番のシーの火災への適応は合うものの、エーの重さの説明が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーは正しいが、ディーは誤り。密閉場所では窒息等の人体への危険があります。",
+      "say": "4番のビーは正しいですが、ディーの密閉した場所でも人体に危険がないという説明は正しくありません。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シーは正しいが、ディーの密閉場所でも人体に危険がないという断定は誤り。",
+      "say": "5番のシーは合いますが、ディーは高濃度の二酸化炭素が人体に及ぼす危険を見落としています。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "二酸化炭素消火剤では、ビーとシーが判断の要点です。",
+      "say": "二酸化炭素の消火作用と、密閉された場所などで人の健康に及ぼす危険を分けて考えます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -234,16 +234,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "AとB",
-      "error_span": "AとB",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "AとC",
-      "error_span": "AとC",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -258,16 +258,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "BとD",
-      "error_span": "BとD",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "CとD",
-      "error_span": "CとD",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -316,6 +316,34 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "二酸化炭素消火剤",
+      "rows": [
+        [
+          "B 消火作用",
+          "酸素の割合を下げる"
+        ],
+        [
+          "C 適応",
+          "油火災・電気火災"
+        ],
+        [
+          "A・Dの誤り",
+          "空気より重く、高濃度は人体に危険"
+        ]
+      ]
     }
   ]
 }

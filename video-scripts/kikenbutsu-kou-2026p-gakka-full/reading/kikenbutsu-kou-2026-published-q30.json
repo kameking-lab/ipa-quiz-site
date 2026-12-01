@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空気との接触を防ぐためです。",
+      "say": "正解は2番。保護液で、空気との接触を防ぐためです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "保護液で空気との接触を遮断し、自然発火等を防止することが、この設問の主な理由。",
+      "say": "2番は、空気との接触を防ぐという説明です。保護液は、保管する物質の周りを覆う液です。自然発火性のある物質は、火を近づけなくても空気との反応で熱を出すことがあります。適した保護液で、空気との接触を減らします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。保護液の主な目的は昇華防止ではない。自然発火性物質と空気の接触を防ぐためです。",
+      "say": "1番の昇華は、固体が直接気体になる変化ですが、この問題の保護液の主な目的ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。裸火を避けるだけでは空気中での自然発火を防げず、保護液の主な役割の説明ではありません。",
+      "say": "3番の火気を避けるだけでは、空気と反応して自然に発火する危険を防げません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。保護液を用いる主な理由は酸素の発生防止ではなく、空気と接触させないことにある。",
+      "say": "4番の酸素を発生させないことより、外の空気に触れないようにする役割です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。保護液は温度を引火点以下に保つためのものではなく、空気との遮断のために使う。",
+      "say": "5番の引火点以下に温度を下げる方法ではなく、液で空気との接触を防ぐ方法です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "第3類と保護液では、空気との接触を防ぐためが判断の要点です。",
+      "say": "第3類で保護液を用いる目的は、物質を覆って空気との接触を防ぐことです。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -184,8 +184,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "昇華を防ぐため",
-      "error_span": "昇華を防ぐため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -200,25 +200,49 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "火気を避けるため",
-      "error_span": "火気を避けるため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "酸素の発生を防ぐため",
-      "error_span": "酸素の発生を防ぐため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "引火点以下に保つため",
-      "error_span": "引火点以下に保つため",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "保護液の役割",
+      "rows": [
+        [
+          "危険の原因",
+          "空気に触れて熱を出す物質がある"
+        ],
+        [
+          "保護液",
+          "物質を覆い空気と接触させない"
+        ]
+      ]
     }
   ]
 }

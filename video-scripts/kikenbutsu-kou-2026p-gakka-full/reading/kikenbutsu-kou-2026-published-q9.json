@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。製造所等の位置、構造及び設備の変更を要しない範囲で危険物の品名及び数量を変更したが、届出を行わなかった。",
+      "say": "正解は5番。この取消しや使用停止の事由に当たらないのは、設備などを変えず品名や数量を変えた場合の届出漏れです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "位置・構造・設備の変更を要しない品名等の変更の届出漏れは、ここで問う取消し等の事由には該当しません。",
+      "say": "5番は、位置、構造、設備を変えず、危険物の品名や量を変えたのに届出をしなかった場合です。この変更にも届出は必要です。ただし、届出の義務に違反することと、この条文により許可を取り消したり使用を止めたりできることは、別の判断です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。外観に異常がないことを理由に定期点検の時期を延ばすことはできず、該当しない事由ではありません。",
+      "say": "1番の定期点検は、見た目に異常がないだけで、次の年度まで延期できるものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。数量を変えなくても無許可のポンプ増設は設備変更の問題となり、取消し等の事由に該当し得る。",
+      "say": "2番のポンプの無許可の増設は、量を変えなくても、設備を許可なく変更したことになります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。改修命令の期限を過ぎてもそのまま使用した場合は、取消しや使用停止等の事由に該当し得る。",
+      "say": "3番の修理の命令を期限までに実行せず使い続ければ、命令に違反することになります。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。変更工事後に完成検査前の使用を開始した場合は、取消し等の事由に該当し得る。",
+      "say": "4番の変更工事が終わっても、完成検査を受けず使い始めることはできません。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "許可の取消しと使用停止の設問の答えは5番です。",
+      "say": "届出をしなかった違反と、法律が列挙する使用停止や許可取消しの事由は区別します。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "法令で定める定期点検の時期を過ぎたが、外観上異常がないので、点検時期を次年度に延長することとした。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "貯蔵し、又は取り扱う危険物の数量を変更しないで、製造所等の危険物を取り扱うポンプ設備を、許可を受けずに増設した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "配管の漏えい部分の改修を命ぜられたが、改修の履行期間を過ぎても、そのまま使用を継続した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -210,16 +210,44 @@
       "verdict": "incorrect",
       "judgement_span": "製造所等の構造の変更工事が完成したので、完成検査を受ける前に使用を開始した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "製造所等の位置、構造及び設備の変更を要しない範囲で危険物の品名及び数量を変更したが、届出を行わなかった。",
-      "error_span": "製造所等の位置、構造及び設備の変更を要しない範囲で危険物の品名及び数量を変更したが、届出を行わなかった。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "取消し・使用停止の事由を判定",
+      "rows": [
+        [
+          "該当する例",
+          "定期点検の不実施・無許可の設備変更"
+        ],
+        [
+          "該当する例",
+          "改修命令に違反・完成検査前に使用"
+        ],
+        [
+          "品名・数量の変更の届出漏れ",
+          "違反だが設問の取消し等の事由には該当しない"
+        ]
+      ]
     }
   ]
 }

@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。108.2リットルです。",
+      "say": "正解は4番。酸素の体積は、20度、1気圧で約108.2リットルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2シー、エイチ3オー、エイチプラス3オー2から次に2シー、オー2プラス4エイチ2オーより4.5モル。",
+      "say": "4番は、108.2リットルです。条件はメタノール3モル、求める体積は20度で1気圧です。原子の数をそろえると、メタノール2モルに酸素3モルが必要です。メタノール3モルには酸素4.5モルです。0度なら4.5に22.4を掛けて100.8リットルです。同じ圧力では、体積は絶対温度に比例します。100.8に293を273で割った値を掛けると、約108.2リットルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。54.1リットルでは不足する。メタノール3モルには酸素4.5モルが必要で、さらに20度セルシウスへの補正を行う。",
+      "say": "1番の54.1リットルは正しい酸素の体積の約半分で、必要量を満たしません。",
       "transform_codes": [
         "format",
         "label",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。67.2リットルは0度セルシウスで気体3モルの体積。必要な酸素量4.5モルと温度条件を反映していない。",
+      "say": "2番の67.2リットルは、0度で気体3モル分です。必要な酸素は4.5モルで、温度も20度です。",
       "transform_codes": [
         "format",
         "label",
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。100.8リットルは酸素4.5モルの0度セルシウスでの体積であり、20度セルシウスの条件への補正が必要。",
+      "say": "3番の100.8リットルは酸素4.5モルの0度での体積です。20度に直すと増えます。",
       "transform_codes": [
         "format",
         "label",
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。216.4リットルは正しい体積のおよそ2倍。酸素の係数はメタノール1モルにつき1.5モルです。",
+      "say": "5番の216.4リットルは求める値の約2倍です。メタノール1モルに酸素1.5モルを使います。",
       "transform_codes": [
         "format",
         "label",
@@ -208,7 +208,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "4.5かける22.4かける293割る273約108.2リットルとなります。",
+      "say": "まず燃焼の式で酸素のモル数を決め、同じ圧力で絶対温度の比を使って体積を直します。",
       "transform_codes": [
         "format",
         "formula",
@@ -222,15 +222,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "54.1L",
-      "error_span": "54.1L",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "67.2L",
-      "error_span": "67.2L",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "100.8L",
-      "error_span": "100.8L",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -254,7 +254,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "216.4L",
-      "error_span": "216.4L",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     }
@@ -334,6 +334,45 @@
       "literal": "≒",
       "meaning": "式・化学式の記号",
       "reading": "約"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "酸素のモル数と体積の換算",
+      "rows": [
+        [
+          "完全燃焼",
+          "メタノール2 molにO₂ 3 mol"
+        ],
+        [
+          "必要な酸素",
+          "3 mol × 3/2 = 4.5 mol"
+        ],
+        [
+          "0 °Cでの体積",
+          "4.5 × 22.4 L = 100.8 L"
+        ],
+        [
+          "20 °Cでの体積",
+          "100.8 L × 293/273 ≈ 108.2 L"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "メタノール3 mol",
+        "1気圧",
+        "0 °Cで22.4 L/mol",
+        "求める温度20 °C"
+      ]
     }
   ]
 }

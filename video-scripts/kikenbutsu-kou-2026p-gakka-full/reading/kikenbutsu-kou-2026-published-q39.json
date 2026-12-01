@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。腐卵臭を有している。",
+      "say": "正解は2番。誤りは、硫黄そのものが腐った卵のようなにおいを持つという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硫黄自体は腐卵臭を持たない。",
+      "say": "2番は、硫黄そのものに腐卵臭があるとしています。腐卵臭とは腐った卵のようなにおいです。このにおいは硫化水素などの化合物と関係するもので、硫黄という元素の単体に当てはめるのは誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。硫黄が黄色の固体又は粉末という説明は適切。色と燃焼時の生成物を区別します。",
+      "say": "1番の黄色い固体か粉末という説明は、硫黄の一般的な外見です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。高温で多くの金属と反応し硫化物をつくるという説明は適切です。",
+      "say": "3番の金属と高温で反応してできる硫化物は、硫黄と金属が結びついた物質です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。硫黄は電気の不良導体であるため、この性状の説明は適切です。",
+      "say": "4番の不良導体は電気を通しにくい材料で、硫黄はこの性質を持ちます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。硫黄が燃焼すると二酸化硫黄を生じるので、この説明は適切です。",
+      "say": "5番の硫黄が燃えたときは二酸化硫黄が生じます。硫黄そのもののにおいとは別です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腐卵臭は硫化水素と混同した説明であり、この肢が誤り。",
+      "say": "硫黄単体の性質と、硫黄を含む化合物のにおいや燃焼時の生成物を分けます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,14 +185,14 @@
       "verdict": "incorrect",
       "judgement_span": "黄色の固体または粉末である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "腐卵臭を有している。",
-      "error_span": "腐卵臭を有している。",
+      "judgement_span": "腐卵臭",
+      "error_span": "腐卵臭",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "高温で多くの金属と反応して硫化物をつくる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,6 +219,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "硫黄と化合物の区別",
+      "rows": [
+        [
+          "硫黄単体",
+          "黄色い固体・腐卵臭はない"
+        ],
+        [
+          "硫化水素",
+          "腐卵臭のある化合物"
+        ],
+        [
+          "硫黄が燃えたとき",
+          "二酸化硫黄が生じる"
+        ]
+      ]
     }
   ]
 }

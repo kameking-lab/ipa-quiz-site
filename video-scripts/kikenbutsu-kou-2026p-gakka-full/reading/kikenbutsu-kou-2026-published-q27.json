@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。20度セルシウスで液状のものがある。",
+      "say": "正解は1番。誤りは、第2類に20度で液状のものがある、という記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第2類は可燃性固体であり、20度セルシウスで液状のものがあるとする説明が誤り。",
+      "say": "1番は、第2類に常温で液体のものがあるとしています。第2類は、燃えやすい固体に関する区分です。ここでいう20度で液状という説明は、区分の性質と合いません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第2類には引火しやすい固体もあり、40度セルシウス未満で引火するものがあるという説明は適切。",
+      "say": "2番の引火しやすい固体も含まれており、40度未満で引火するものがあります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。微粉末が空気中で燃える粉じん爆発を起こすものがあり、この説明は適切。",
+      "say": "3番の粉じん爆発とは、細かい粒が空気中に広がって急に燃える現象で、これを起こす品目があります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。可燃性固体と酸化剤の接触は燃焼を激しくする危険があり、この説明は適切。",
+      "say": "4番の酸化剤はほかの物質の燃焼を助けるので、接触を避けます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。金属粉等には酸との反応で水素を発生するものがあり、原問の説明は適切。",
+      "say": "5番の酸と接触すると水素が出る品目もあるため、固体の見た目だけで安全とは判断できません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第2類の危険物の設問の答えは1番です。",
+      "say": "第2類は可燃性固体で、引火や粉じん、ほかの物質との接触による危険は品目ごとに異なります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -189,8 +189,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "20℃で液状のものがある。",
-      "error_span": "20℃で液状のものがある。",
+      "judgement_span": "液状のものがある",
+      "error_span": "液状のものがある",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "40℃未満で引火するものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "粉じん爆発を起こすものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化剤と接触すると危険である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸に溶けて水素を発生するものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -232,6 +232,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "第2類は可燃性固体",
+      "rows": [
+        [
+          "20 °Cでの状態",
+          "固体"
+        ],
+        [
+          "引火性・粉じん",
+          "品目ごとの性質を確認"
+        ],
+        [
+          "取扱い",
+          "酸化剤との接触を避ける"
+        ]
+      ]
     }
   ]
 }

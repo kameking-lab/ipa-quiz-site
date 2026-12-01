@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。安定剤として酸化剤を入れ、容器は密封して貯蔵する。",
+      "say": "正解は3番。誤りは、酸化剤を安定剤として入れて保管するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "酸化剤を安定剤として加えるのは不適切。",
+      "say": "3番は、酸化剤を加えて第5類を安定させる、としています。第5類は自己反応性物質で、その物質だけでも分解が激しく進むことがあります。酸化剤を一律に加えることは、安全な保管法ではありません。指定された保管条件を品目ごとに確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第5類は熱・衝撃・摩擦で分解や爆発の危険があるため、これらを避ける取扱いは適切。",
+      "say": "1番の加熱、衝撃、摩擦は分解などを進めるきっかけになるので、避けます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通風のよい冷暗所で熱の影響を避けるという貯蔵方法は適切です。",
+      "say": "2番の風通しのよい冷暗所に置くのは、熱や光の影響を減らすためです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酸や重金属との接触を避けるべきものがあり、分解を促進する混入物に注意する説明は適切。",
+      "say": "4番の酸や重金属との接触を避ける品目があり、別の物質の混入に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。乾燥等による危険を抑えるためアルコール又は水で湿らせて保管するものがあります。",
+      "say": "5番のものによっては乾き過ぎによる危険を減らすため、指定された液で湿った状態を保ちます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "混触により危険を高めるため、この肢が誤り。",
+      "say": "第5類では、熱や衝撃、混触を避け、湿らせて保管するかどうかも品目ごとの指定に従います。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "加熱、衝撃、摩擦を避けて取り扱う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,14 +193,14 @@
       "verdict": "incorrect",
       "judgement_span": "通風のよい冷暗所に貯蔵する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "安定剤として酸化剤を入れ、容器は密封して貯蔵する。",
-      "error_span": "安定剤として酸化剤を入れ、容器は密封して貯蔵する。",
+      "judgement_span": "安定剤として酸化剤を入れ",
+      "error_span": "安定剤として酸化剤を入れ",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸または重金属に接触させてはいけないものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,36 @@
       "verdict": "incorrect",
       "judgement_span": "アルコールまたは水に湿らせて貯蔵するものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "第5類の保管条件",
+      "rows": [
+        [
+          "共通して注意",
+          "加熱・衝撃・摩擦を避ける"
+        ],
+        [
+          "品目によって注意",
+          "酸や重金属との接触"
+        ],
+        [
+          "湿った状態で保管する品目",
+          "指定された方法を使う"
+        ]
+      ]
     }
   ]
 }

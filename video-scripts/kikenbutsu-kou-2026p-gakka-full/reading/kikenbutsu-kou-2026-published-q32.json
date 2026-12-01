@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。乾燥砂で覆う。",
+      "say": "正解は4番。鉄粉の火災では、乾燥砂で覆う方法です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "乾燥砂で覆い空気を遮断する方法が適切。",
+      "say": "4番は、乾燥砂で覆う方法です。鉄粉は、鉄が細かな粒になったものです。燃えている粒の上を乾いた砂で覆うと、空気との接触を減らします。この問題の選択肢では、水分を与えないこの方法が適切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。泡は水分を含むため鉄粉火災には最適ではない。注水系の消火と区別します。",
+      "say": "1番の泡の消火剤は水分を含むので、乾いた材料で覆う方法とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。二酸化炭素消火剤は鉄粉火災の最適な選択肢ではなく、乾燥砂で覆う方法を選ぶ。",
+      "say": "2番の二酸化炭素消火剤よりも、この問題は乾いた砂で鉄粉を覆う方式を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鉄粉火災に注水すると反応等の危険があるので、最も適切な消火方法にはならない。",
+      "say": "3番の水をかける方法は、高温の鉄粉では反応などの危険があるため、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。強化液は水系の消火剤であり、鉄粉火災では乾燥砂を用いる方法が適切。",
+      "say": "5番の強化液は水を含む消火剤なので、乾燥砂で覆う方法とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "乾いた砂を使うことが要点です。",
+      "say": "鉄粉の火災では、消火剤が水を含むかと、燃えている粉を安全に覆えるかを確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -184,24 +184,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "泡消火剤を放射する。",
-      "error_span": "泡消火剤を放射する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "二酸化炭素消火剤を放射する。",
-      "error_span": "二酸化炭素消火剤を放射する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "注水する。",
-      "error_span": "注水する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -216,9 +216,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "強化液消火剤を放射する。",
-      "error_span": "強化液消火剤を放射する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "鉄粉火災の消火剤",
+      "rows": [
+        [
+          "適切な選択肢",
+          "乾燥砂で覆う"
+        ],
+        [
+          "泡・水・強化液",
+          "水分を含む"
+        ],
+        [
+          "二酸化炭素",
+          "この問題の最適な方法ではない"
+        ]
+      ]
     }
   ]
 }

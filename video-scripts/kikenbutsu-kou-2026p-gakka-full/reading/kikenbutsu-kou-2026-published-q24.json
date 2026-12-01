@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、付加ビー、エチレンシー、エタンです。",
+      "say": "正解は1番。エーは付加、ビーはエチレン、シーはエタンです。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "三重結合に水素が付加します。",
+      "say": "1番は、付加、エチレン、エタンの組合せです。付加とは、結合している原子の間に新しい原子が加わる反応です。アセチレンには炭素同士の三重結合があります。アセチレン1モルに水素1モルが加わると、二重結合のエチレンになります。水素がもう1モル加わると、単結合のエタンになります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水素付加で炭素数は増えない。アセチレンの炭素2個からプロピレンにはならない。",
+      "say": "2番のプロピレンは炭素が3個で、水素だけを加えて炭素2個から増えるわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。1モル付加でエチレンまでは正しいが、2モルで炭素1個のメタンになるわけではありません。",
+      "say": "3番のエチレンは合いますが、メタンは炭素1個で、炭素2個を保つ反応には合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。生成物のエチレン・エタンは正しいが、反応の種類は置換ではなく付加です。",
+      "say": "4番のエチレンとエタンは合いますが、原子が入れ替わる置換でなく、水素が加わる付加です。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。置換とした点も、1モルの水素でメタンを生じるとした点も誤りです。",
+      "say": "5番の置換とメタンの組合せは、炭素2個を残したまま水素を加える反応と違います。",
       "transform_codes": [
         "format",
         "label",
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "1モルの水素でエチレン、2モルでエタンとなり、この組合せが正しい。",
+      "say": "水素が順に加わっても炭素は2個のままで、三重結合から二重結合、単結合へ変わります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -231,32 +231,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：付加　B：プロピレン　C：エチレン",
-      "error_span": "A：付加　B：プロピレン　C：エチレン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：付加　B：エチレン　C：メタン",
-      "error_span": "A：付加　B：エチレン　C：メタン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：置換　B：エチレン　C：エタン",
-      "error_span": "A：置換　B：エチレン　C：エタン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "A：置換　B：メタン　C：エタン",
-      "error_span": "A：置換　B：メタン　C：エタン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -305,6 +305,39 @@
       "literal": "B",
       "meaning": "英字・変数",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "アセチレンに水素が付加する反応",
+      "rows": [
+        [
+          "初め",
+          "C₂H₂・炭素同士は三重結合"
+        ],
+        [
+          "水素1 molを付加",
+          "C₂H₄・エチレン"
+        ],
+        [
+          "水素2 molを付加",
+          "C₂H₆・エタン"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "アセチレン1 mol",
+        "水素1 molまたは2 mol"
+      ]
     }
   ]
 }

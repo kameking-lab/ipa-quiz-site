@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。加熱により分解または爆発のおそれがある。",
+      "say": "正解は5番。共通するのは、加熱で分解または爆発のおそれがあることです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "第5類は自己反応性物質であり、加熱による分解又は爆発の危険が共通します。",
+      "say": "5番は、熱で分解や爆発を起こすおそれを挙げています。第5類は自己反応性物質です。自己反応性とは、熱などをきっかけに、その物質だけでも分解などが急に進む性質です。外見や水への溶け方よりも、この性質が類に共通します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第5類には無機物もあるので、有機化合物であることを全ての共通性質にはできない。",
+      "say": "1番の有機化合物だけではなく、無機物も第5類に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外観や色は物質で異なり、白色固体又は無色液体に限定できない。",
+      "say": "2番の外観は品目で違い、白い固体か無色の液体だけとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水への溶解性は物質によって異なり、全てに共通する性質ではありません。",
+      "say": "3番の水に溶けるかは品目ごとに違います。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。沸点が100度セルシウス以下であるとの共通性はない。加熱による分解の危険も考える。",
+      "say": "4番の沸点が100度以下という共通条件はなく、加熱で分解する危険を見ます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "第5類の共通性状の設問の答えは5番です。",
+      "say": "第5類に共通するのは、見た目や沸点ではなく、加熱で自己反応が進む危険です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -186,15 +186,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "有機化合物である。",
-      "error_span": "有機化合物である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "白色の固体または無色の液体である。",
-      "error_span": "白色の固体または無色の液体である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -202,16 +202,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水に溶ける。",
-      "error_span": "水に溶ける。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "沸点は100℃以下である。",
-      "error_span": "沸点は100℃以下である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -228,6 +228,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "第5類に共通する性状",
+      "rows": [
+        [
+          "類の区分",
+          "自己反応性物質"
+        ],
+        [
+          "熱を受けたとき",
+          "分解や爆発のおそれ"
+        ],
+        [
+          "品目で異なる",
+          "外観・水溶性・沸点"
+        ]
+      ]
     }
   ]
 }

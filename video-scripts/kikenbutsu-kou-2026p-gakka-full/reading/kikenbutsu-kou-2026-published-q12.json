@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。危険物保安監督者選任・解任届出書です。",
+      "say": "正解は4番。備付け書類に当たらないのは、危険物保安監督者の選任・解任届出書です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "移動タンク貯蔵所には危険物保安監督者を選任する制度が適用されないので、この届出書は該当しません。",
+      "say": "4番は、保安監督者を選んだり交代させたりしたときの届出書です。保安監督者は、施設の取扱作業を監督する役割です。移動タンク貯蔵所には、その役を選ぶこの制度が適用されないので、この届出書は備付け対象ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。完成検査済証は移動タンク貯蔵所に備える書類に当たり、該当しないものではありません。",
+      "say": "1番の完成検査済証は、タンクの設備が検査を終えたことを示す書類です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。定期点検の記録は備える対象であり、移動式であることを理由に不要にはならない。",
+      "say": "2番の定期点検の点検記録は、確認した時期や内容を残す備付け書類です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。危険物貯蔵所譲渡引渡届出書は備える対象の書類に含まれ、この肢を選ばない。",
+      "say": "3番の譲渡引渡届出書は、所有などが移った場合の届出で、備付ける書類に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。品名・数量・指定数量の倍数の変更届出書は備える書類に含まれる。",
+      "say": "5番の品名、量、指定数量の倍数を変えたときの届出書も、備付け対象です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "移動タンク貯蔵所の書類では、危険物保安監督者選任・解任届出書が判断の要点です。",
+      "say": "移動タンクは検査や変更の書類を備え、保安監督者の届出とは区別します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "完成検査済証",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "定期点検の点検記録",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,14 +202,14 @@
       "verdict": "incorrect",
       "judgement_span": "危険物貯蔵所譲渡引渡届出書",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "危険物保安監督者選任・解任届出書",
-      "error_span": "危険物保安監督者選任・解任届出書",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -218,8 +218,36 @@
       "verdict": "incorrect",
       "judgement_span": "危険物貯蔵所品名、数量又は指定数量の倍数変更届出書",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "移動タンクの備付け書類",
+      "rows": [
+        [
+          "検査・点検",
+          "完成検査済証・定期点検記録"
+        ],
+        [
+          "該当する変更",
+          "譲渡引渡・品名や数量の変更の届出書"
+        ],
+        [
+          "保安監督者",
+          "選任・解任の届出書は対象外"
+        ]
+      ]
     }
   ]
 }

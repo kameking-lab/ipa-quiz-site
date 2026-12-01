@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。居住地の属する都道府県です。",
+      "say": "正解は3番。免状の記載事項にないのは、居住地が属する都道府県です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "居住地の属する都道府県は定められた記載事項ではありません。",
+      "say": "3番は、今住む場所の都道府県を挙げています。免状は、本人と扱える危険物を確認する資格証です。現住所の都道府県は記載事項に含まれず、本籍地の属する都道府県とは扱いが違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。氏名及び生年月日は免状の記載事項に含まれるため、該当しないものではありません。",
+      "say": "1番の氏名と生年月日は、資格を持つ人を確認するための記載事項です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。過去10年以内に撮影した写真は免状に関する所定事項に含まれ、この肢を選ばない。",
+      "say": "2番の過去10年以内に撮影した写真は、本人を確認するために使います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。交付年月日及び交付番号は免状の記載事項であり、これを除外しません。",
+      "say": "4番の交付年月日と交付番号は、いつどの免状を交付したかを確認する記載事項です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。免状の種類は取扱範囲を示す記載事項に含まれるので、この肢を選ばない。",
+      "say": "5番の免状の種類は、資格で扱える範囲を確認する記載事項です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "本籍地との違いに注意します。",
+      "say": "危険物取扱者免状で問われる本籍地の都道府県と、今住む都道府県を混同しないようにします。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "氏名及び生年月日",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,14 +194,14 @@
       "verdict": "incorrect",
       "judgement_span": "過去10年以内に撮影した写真",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "居住地の属する都道府県",
-      "error_span": "居住地の属する都道府県",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "免状の交付年月日及び交付番号",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,8 +218,36 @@
       "verdict": "incorrect",
       "judgement_span": "免状の種類",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "危険物取扱者免状の記載事項",
+      "rows": [
+        [
+          "居住地の都道府県",
+          "記載事項に含まれない"
+        ],
+        [
+          "本人の情報",
+          "氏名・生年月日・写真"
+        ],
+        [
+          "免状の情報",
+          "交付日・番号・種類"
+        ]
+      ]
     }
   ]
 }

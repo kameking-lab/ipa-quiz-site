@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ガソリン2、000リットルと灯油6、000リットルです。",
+      "say": "正解は1番。ガソリン2000リットルと灯油6000リットルの組合せで、指定数量の16倍です。",
       "transform_codes": [
         "format",
         "label",
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "2、000割る200プラス6、000割る1、000イコール16倍。",
+      "say": "1番は、ガソリン2000リットルと灯油6000リットルです。指定数量とは、品目ごとの法令上の基準量です。ガソリンの基準は200リットルなので、2000を200で割って10倍です。灯油の基準は1000リットルなので、6000を1000で割って6倍です。合わせて16倍になります。",
       "transform_codes": [
         "format",
         "formula"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。3、000割る1、000プラス5、000割る2、000イコール5.5倍となり、1の16倍より小さい。",
+      "say": "2番の灯油3000リットルは3倍、重油5000リットルは2.5倍で、合計5.5倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。4、000割る2、000プラス4、000割る1、000イコール6倍となり、最大の組合せではありません。",
+      "say": "3番の重油4000リットルは2倍、軽油4000リットルは4倍で、合計6倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シリンダー油は第4石油類で指定数量は6、000リットル。5、000割る1、000プラス3、000割る6、000イコール5.5倍となり、1の16倍より小さい。",
+      "say": "4番の軽油5000リットルは5倍、シリンダー油3000リットルは0.5倍で、合計5.5倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シリンダー油の指定数量は6、000リットルなので、6、000割る6、000プラス2、000割る200イコール11倍。数量のエルだけで比較せず、倍数に直して合算します。",
+      "say": "5番のシリンダー油6000リットルは1倍、ガソリン2000リットルは10倍で、合計11倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -200,7 +200,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "各組合せの指定数量の倍数の合計のうち最大です。",
+      "say": "実際の量ではなく、各品目で指定数量の何倍かを計算し、その合計を比べます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -218,32 +218,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "灯油3,000Lと重油5,000L",
-      "error_span": "灯油3,000Lと重油5,000L",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "重油4,000Lと軽油4,000L",
-      "error_span": "重油4,000Lと軽油4,000L",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "軽油5,000Lとシリンダー油3,000L",
-      "error_span": "軽油5,000Lとシリンダー油3,000L",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "シリンダー油6,000Lとガソリン2,000L",
-      "error_span": "シリンダー油6,000Lとガソリン2,000L",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -267,6 +267,45 @@
       "literal": "÷",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "品目ごとの指定数量の倍数",
+      "rows": [
+        [
+          "ガソリン",
+          "2,000 L ÷ 200 L = 10倍"
+        ],
+        [
+          "灯油",
+          "6,000 L ÷ 1,000 L = 6倍"
+        ],
+        [
+          "1番の合計",
+          "10 ＋ 6 = 16倍"
+        ],
+        [
+          "2〜5番の合計",
+          "5.5倍・6倍・5.5倍・11倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "指定数量 ガソリン200 L",
+        "灯油・軽油1,000 L",
+        "重油2,000 L",
+        "シリンダー油6,000 L"
+      ]
     }
   ]
 }

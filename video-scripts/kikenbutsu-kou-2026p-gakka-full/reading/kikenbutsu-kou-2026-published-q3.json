@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。製造所等の危険物取扱者は、予防規程を定めなければならない。",
+      "say": "正解は2番。誤りは、危険物取扱者が予防規程を定めるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "定める主体は製造所等の所有者等であり、危険物取扱者を主体にした点が誤り。",
+      "say": "2番は、取扱者に予防規程を定める義務があるとしています。予防規程は、事業場で火災を防ぐために作る決まりです。規程を定める責任は、製造所などの所有者等にあります。危険物を扱う資格を持っている人と、規程を定める責任者は区別します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。予防規程を定め市町村長等の認可を受けるという説明は、原問の制度に合う。",
+      "say": "1番の予防規程を定めたら、市町村長等の認可を受けます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。予防規程を定める義務のある製造所等で、規程を定めずに危険物を貯蔵し、又は取り扱った場合は罰則の対象となるため、正しい説明。",
+      "say": "3番の規程を定める義務がある施設で、定めずに危険物を扱うと、罰則の対象になることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。火災予防上必要な場合に市町村長等から変更を命じられることがあるため、正しい説明。",
+      "say": "4番の火災予防のために必要なら、市町村長等が規程の変更を命じることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。所有者等と従業者が予防規程を守るという説明は適切。作成主体と遵守する者を区別します。",
+      "say": "5番の規程を守るのは、所有者等だけでなく、その従業者も含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "予防規程の設問の答えは2番です。",
+      "say": "予防規程は、定める者、認可する者、守る者を分けて考えます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -186,14 +186,14 @@
       "verdict": "incorrect",
       "judgement_span": "予防規程は、製造所等の火災を予防するために定めるもので、市町村長等の認可を受けなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "製造所等の危険物取扱者は、予防規程を定めなければならない。",
-      "error_span": "製造所等の危険物取扱者は、予防規程を定めなければならない。",
+      "judgement_span": "危険物取扱者は、予防規程を定め",
+      "error_span": "危険物取扱者は、予防規程を定め",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "予防規程を定めなければならない製造所等で、それを定めずに危険物を貯蔵し、又は取り扱った場合は罰せられることがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "予防規程に関して、火災予防のため必要があるときは、市町村長等から予防規程の変更を命ぜられることがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,8 +218,36 @@
       "verdict": "incorrect",
       "judgement_span": "製造所等の所有者等及びその従業者は、予防規程を守らなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "予防規程の役割",
+      "rows": [
+        [
+          "定める",
+          "施設の所有者等"
+        ],
+        [
+          "認可する",
+          "市町村長等"
+        ],
+        [
+          "守る",
+          "所有者等と従業者"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。燃焼に必要な酸素供給源は、空気であり、可燃物自身が含有する酸素は、酸素供給源に該当しない。",
+      "say": "正解は5番。誤りは、燃焼に必要な酸素を供給できるのは空気だけ、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "酸素供給源は空気だけではありません。",
+      "say": "5番は、酸素供給源を空気だけに限っています。酸素供給源とは、燃焼に必要な酸素を与えるものです。空気は身近な例ですが、酸素を放出する物質もあります。空気があるかどうかだけでは、燃焼が起こらないとは判断できません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。酸素との反応で熱と光を伴う燃焼という説明は、この設問の一般的説明に合う。",
+      "say": "1番の酸素との反応で熱と光が出る、という記述は一般的な燃焼の説明です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。可燃物・酸素供給源・点火源という燃焼の三要素を挙げており、適切な説明。",
+      "say": "2番の可燃物、酸素を供給するもの、点火源が、燃焼の3要素です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。完全燃焼によりより安定した酸化物に変わるという説明は適切です。",
+      "say": "3番の完全燃焼では、十分な酸素で反応し、より安定な酸化物へ変わります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。有機物の不完全燃焼で一酸化炭素やすすが生じるという説明は適切です。",
+      "say": "4番の有機物が酸素不足で十分に燃えないと、一酸化炭素やすすが出ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "可燃物自体に含まれる酸素も供給源になり、この断定が誤り。",
+      "say": "燃焼の酸素供給源は空気に限らず、完全に燃えるかどうかは酸素の供給の程度にもよります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "物質が酸素と反応して酸化物を生成する反応のうち、熱と光の発生を伴うものは燃焼と呼ばれる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼が起こるには、可燃物と酸素供給源および反応を開始させるための点火源が必要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "可燃物が完全燃焼した場合は、より安定した酸化物に変わる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,16 +209,44 @@
       "verdict": "incorrect",
       "judgement_span": "有機物の燃焼では、酸素が不足した場合には一酸化炭素、すすなどが生成される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "燃焼に必要な酸素供給源は、空気であり、可燃物自身が含有する酸素は、酸素供給源に該当しない。",
-      "error_span": "燃焼に必要な酸素供給源は、空気であり、可燃物自身が含有する酸素は、酸素供給源に該当しない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "燃焼の条件と生成物",
+      "rows": [
+        [
+          "燃焼の3要素",
+          "可燃物・酸素供給源・点火源"
+        ],
+        [
+          "酸素供給源",
+          "空気に限らない"
+        ],
+        [
+          "酸素が不足",
+          "一酸化炭素やすすが生じる場合"
+        ]
+      ]
     }
   ]
 }
