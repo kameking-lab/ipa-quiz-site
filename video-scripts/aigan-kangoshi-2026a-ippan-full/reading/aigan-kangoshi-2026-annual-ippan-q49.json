@@ -136,7 +136,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。薬剤感受性試験の結果を考慮する、という記述です。",
+      "say": "正解は4番。どの抗菌薬が細菌に効くかを調べた結果を考慮します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "抗菌薬は薬剤感受性試験の結果などを踏まえて適切に選ぶ。",
+      "say": "4番の薬剤感受性試験は、原因となった細菌にどの薬が効くかを調べる検査です。その結果で薬を見直すと、無駄な投与を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。発症前の予防投与を一律に行う考え方は適切でない。",
+      "say": "1番は発症する前に予防として投与するという内容です。特別な適応がある場合を除き、漫然と予防投与すると耐性の問題につながります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。抗菌薬はウイルスそのものには作用しない。",
+      "say": "2番は原因がウイルスだけの場合です。抗菌薬が標的とするのは細菌なので、ウイルスだけには効きません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。二次選択薬を多用することが目的ではありません。",
+      "say": "3番は二次選択薬を多用することを勧めています。ほかの薬が使えないときに残しておく薬を、必要性なく選ぶのは避けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。投与期間は獣医師の指示に従う。",
+      "say": "5番は症状が良くなればすぐ投薬をやめるという内容です。投与期間は病気や治療経過に応じ、獣医師の指示で決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "aigan-kangoshi-2026-annual-ippan-q49-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ウイルスだけの感染への投与や二次選択薬の多用、症状が軽くなった段階での独断による中止は慎重使用に反する。",
+      "say": "抗菌薬は細菌を標的にします。必要なときに、試験結果などをもとに適切な薬を選ぶことで、耐性菌の増加を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,6 +255,32 @@
       "error_span": "症状改善がみられたら直ちに投薬を中止する。",
       "reason_mode": "brief",
       "covered_by": "aigan-kangoshi-2026-annual-ippan-q49-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "aigan-kangoshi-2026-annual-ippan-q49-12",
+        "aigan-kangoshi-2026-annual-ippan-q49-10",
+        "aigan-kangoshi-2026-annual-ippan-q49-14"
+      ],
+      "kind": "steps",
+      "title": "抗菌薬を慎重に使う",
+      "rows": [
+        [
+          "原因",
+          "細菌かどうかを確認"
+        ],
+        [
+          "選択",
+          "感受性試験の結果を考慮"
+        ],
+        [
+          "投与期間",
+          "診断と治療経過に沿って判断"
+        ]
+      ],
+      "caption": "必要性・薬の選択・期間の順に考える"
     }
   ]
 }
