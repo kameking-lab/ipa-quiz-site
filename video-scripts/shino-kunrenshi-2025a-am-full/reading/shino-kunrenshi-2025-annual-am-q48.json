@@ -70,7 +70,7 @@
       "verdict": "incorrect",
       "judgement_span": "Sjögren 症候群",
       "error_span": "Sjögren 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は2番と3番。甲状腺眼症と、顔面神経麻痺です。",
+      "say": "正解は二番と三番。甲状腺眼症と顔面神経麻痺で起こります。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "兎眼は眼瞼を閉じきれない状態です。甲状腺眼症では眼球突出や眼瞼後退によって起こります。顔面神経麻痺では眼輪筋が麻痺して起こります。したがって 2 と 3 が正答です。眼球突出や眼瞼後退により閉瞼できなくなります。眼輪筋の麻痺で閉瞼できなくなります、麻痺性兎眼。",
+      "say": "二番は甲状腺眼症、三番は顔面神経麻痺でした。兎眼は、まぶたが完全に閉じない状態です。甲状腺眼症では目が前へ出るなどして閉じづらくなります。顔面神経麻痺では、まぶたを閉じる筋を動かしにくくなります。",
       "transform_codes": [],
       "choice_label": [
         "2",
@@ -197,7 +197,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、睫毛内反は睫毛が眼球に向かう異常です。閉瞼不全の原因ではありません。",
+      "say": "一番は睫毛内反でした。まつげが目の側へ向く異常です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -205,7 +205,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シェーグレン症候群はドライアイを来しますが、閉瞼不全の原因ではなく、兎眼の原因としては扱われません。",
+      "say": "四番はシェーグレン症候群でした。涙が出にくくなって目が乾きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、サルコイドーシスはぶどう膜炎などを起こしますが、兎眼の典型的原因ではありません。",
+      "say": "五番はサルコイドーシスでした。目では内部の炎症が代表的で、閉じにくさで選ぶ肢ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "眼輪筋の麻痺で閉瞼できなくなります、麻痺性兎眼。",
+      "say": "目が前へ出て閉じにくい場合と、閉じる筋を動かせない場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -231,6 +231,28 @@
       "literal": "Sjögren",
       "meaning": "原文の英語表記",
       "reading": "シェーグレン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "まぶたが閉じにくい理由",
+      "rows": [
+        [
+          "甲状腺眼症",
+          "眼球の突出など"
+        ],
+        [
+          "顔面神経麻痺",
+          "まぶたを閉じる筋が動きにくい"
+        ]
+      ]
     }
   ]
 }

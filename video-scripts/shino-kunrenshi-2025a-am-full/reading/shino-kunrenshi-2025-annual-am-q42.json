@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "眼瞼内反",
       "error_span": "眼瞼内反",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は1番と4番。眼瞼下垂と、牽引乳頭です。",
+      "say": "正解は一番と四番。まぶたが下がる眼瞼下垂と、網膜が引かれる牽引乳頭です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "偽斜視は、眼位は正位なのに、見かけ上ずれて見える状態です。眼瞼下垂では、上眼瞼が下がって見かけの眼位が変わる。牽引乳頭では、網膜が乳頭側へ牽引されて黄斑の位置がずれ、角膜反射の位置からずれて見える。この2つが原因にあたる。上眼瞼が角膜にかかって見かけの眼位が変わるため、偽斜視の原因になる。",
+      "say": "一番は眼瞼下垂、四番は牽引乳頭でした。偽斜視では、目の向きがそろっていても見かけがずれます。まぶたが下がると、黒目の見える範囲が変わります。網膜が引かれると、ものを注視する中心の位置がずれ、角膜の光の反射が片寄って見えます。",
       "transform_codes": [],
       "choice_label": [
         "1",
@@ -197,7 +197,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、眼瞼けいれんは瞼の不随意な収縮で、眼位が見かけ上ずれる機序とは異なる。",
+      "say": "二番はまぶたが勝手に収縮する眼瞼けいれんで、見かけの眼位がずれる仕組みとは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、眼瞼内反は睫毛が眼球に接触する病態で、眼位を見かけ上ずらす原因としては挙げられない。",
+      "say": "三番は眼瞼内反でした。まぶたの縁が内側を向き、まつげが目に当たります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、睫毛乱生は睫毛が角膜に当たる病態で、見かけの眼位には関与しない。",
+      "say": "五番は睫毛乱生でした。まつげの向きが乱れて角膜などに当たる状態です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,9 +221,31 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上眼瞼が角膜にかかって見かけの眼位が変わるため、偽斜視の原因になる。",
+      "say": "まぶたで黒目が隠れる場合と、注視する網膜の位置がずれる場合を押さえます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "目がずれて見える理由",
+      "rows": [
+        [
+          "眼瞼下垂",
+          "まぶたが下がり黒目の見える範囲が変わる"
+        ],
+        [
+          "牽引乳頭",
+          "網膜が引かれ、注視の中心がずれる"
+        ]
+      ]
     }
   ]
 }

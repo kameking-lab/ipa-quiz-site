@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "緑内障",
       "error_span": "緑内障",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "網膜色素変性",
       "error_span": "網膜色素変性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "網膜静脈閉塞",
       "error_span": "網膜静脈閉塞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -211,7 +211,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。下垂体腺腫です。",
+      "say": "正解は二番。左右対称な鼻側の変化は、視交叉を圧迫する下垂体腺腫に合います。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "眼底写真と断層スキャンの解析図を左右で比べると、網膜の神経節細胞層に左右対称の変化が見られます。下垂体腺腫で視交叉が圧迫されると、交叉する鼻側網膜の線維が両眼で障害されるため、このパターンに合います。",
+      "say": "二番は下垂体腺腫でした。両目とも、鼻に近い側の網膜で神経の細胞の層が薄くなっています。その側の神経は、脳の手前の視交叉で反対側へ渡ります。直下の下垂体に腫瘍ができて押すと、左右対称に傷むことがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -229,7 +229,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、緑内障は眼圧が正常でも起こりうる。ただし、菲薄化は通常、乳頭の陥凹拡大と神経線維束欠損に沿った弓状の分布であり、本症例の左右対称な半側の鏡像状の分布とは異なる。",
+      "say": "一番は緑内障でした。眼圧が正常でも起こりますが、神経の束に沿った弓形の傷み方が代表的です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -237,7 +237,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、網膜色素変性は夜盲、求心性の視野狭窄、骨小体様の色素沈着が特徴です。眼底にそのような所見はなく、片側半分の鏡像状の障害でもない。",
+      "say": "三番は網膜色素変性でした。暗い所が見えにくくなり、眼底の色素の変化が手掛かりです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -245,7 +245,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、網膜静脈閉塞は典型的には網膜出血や浮腫を伴います。提示画像には明らかな網膜出血、浮腫がなく、両眼鼻側ジー シー シーの菲薄化を説明しません。",
+      "say": "四番は網膜静脈閉塞でした。静脈が詰まるため、網膜の出血やむくみを考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -253,7 +253,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、虚血性視神経症の典型的な急性視神経乳頭所見や視野障害の分布では、提示された両眼鼻側ジー シー シーの菲薄化を説明しにくくなります。",
+      "say": "五番は虚血性視神経症でした。視神経の血流が悪くなる病気で、両目の鼻側半分が鏡のように傷む所見を説明しにくいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -261,7 +261,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左右対称の鼻側網膜の変化から、視交叉の病変を考えます。",
+      "say": "左右の鼻側網膜が対称に傷むときは、神経が交差する場所を考えます。",
       "transform_codes": [],
       "choice_label": null
     }

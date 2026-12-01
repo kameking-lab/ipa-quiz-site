@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "両眼の外方回旋",
       "error_span": "両眼の外方回旋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "両眼の内方回旋",
       "error_span": "両眼の内方回旋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。右眼外方回旋、左眼内方回旋です。",
+      "say": "正解は三番。頭を左に傾けると右目が外方へ、左目が内方へ回ります。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "頭部を傾けると、網膜像の傾きを抑えるために、眼球が頭部の傾きと逆方向へ回旋します、眼球の代償性回旋、オキュラー カウンターロール。左へ頭部を傾けると、両眼とも上端が右、頭部とは逆、へ回ります。これは右眼では上端が耳側へ向かう外方回旋、左眼では上端が鼻側へ向かう内方回旋にあたります。したがって、右眼外方回旋、左眼内方回旋が正解です。",
+      "say": "三番は右目が外方、左目が内方へ回る組合せでした。頭を左に倒すと、目は景色の傾きを小さくするよう両目の上端を右へ回します。右目では右が耳側、左目では右が鼻側なので、呼び方が異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、両眼が外方回旋すると、両眼の上端が互いに離れる向きに回ります。両眼は同じ向き、共役、に回旋するため、このような動きは起こりません。",
+      "say": "一番は両目とも外方でした。両方の上端がそれぞれの耳へ離れる動きは、右へそろう動きと異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、両眼の内方回旋は両眼の上端が互いに近づく向きです。頭部傾斜による反応は共役性の回旋であり、これには当たりません。",
+      "say": "二番は両目とも内方でした。両方の上端を鼻へ寄せる動きではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、回旋の向きが逆です。この組合せは右への頭部傾斜で起こる反応にあたります。",
+      "say": "四番は右目が内方、左目が外方でした。その組合せでは、両目の上端は左へ回ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、両眼とも回旋するので、右眼が変化しないということはありません。",
+      "say": "五番は右目が変化しない組合せでした。頭の傾きに対して両目が回ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、右眼外方回旋、左眼内方回旋が正解です。",
+      "say": "まず両目の上端が同じ方向に回ると考え、片目ずつ鼻側か耳側かを判定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -230,6 +230,33 @@
       "literal": "ocular counterroll",
       "meaning": "原文の英語表記",
       "reading": "オキュラー カウンターロール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "頭を左へ傾けたとき",
+      "rows": [
+        [
+          "両目の上端",
+          "右へ回る"
+        ],
+        [
+          "右目",
+          "耳側へ外方回旋"
+        ],
+        [
+          "左目",
+          "鼻側へ内方回旋"
+        ]
+      ]
     }
   ]
 }

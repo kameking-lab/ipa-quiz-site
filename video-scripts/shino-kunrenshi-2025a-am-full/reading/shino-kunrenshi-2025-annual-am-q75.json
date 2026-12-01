@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "右外直筋後転術",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "右下斜筋減弱術",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "左下直筋後転術",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -211,7 +211,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。右原田 伊藤法です。",
+      "say": "正解は一番。主に眼球の外向きの回旋を直す右原田伊藤法です。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "頭を傾けるときの眼位の変化から、垂直方向のずれが頭部傾斜に関係していると考えます。原田伊藤法は主に眼球の外方への回旋を補正する術式です。この症例で頭部傾斜の改善を図る手術としては適切でないと判断します。",
+      "say": "一番は右原田伊藤法でした。この症例では頭を傾けたときの左右の目の高さのずれが手掛かりです。原田伊藤法は主に眼球が外向きに回り過ぎるずれを直す術式です。上下や横のずれに対応するほかの術式と目的が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -229,7 +229,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、右眼が外上転しているため外斜視成分もあります。右外直筋後転術はこの水平偏位を補正する選択肢となります。",
+      "say": "二番は右外直筋後転術でした。右目を外に引く働きを弱め、横のずれに対応します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -237,7 +237,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、右上斜筋麻痺では右下斜筋の過動を伴うことが多く、右下斜筋減弱術は標準的な術式です。",
+      "say": "三番は右下斜筋減弱術でした。右下斜筋が強く働いて目が上がる場合に、その作用を弱めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -245,7 +245,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、右眼の上方偏位を減らすために右上直筋後転術を行うことがあります。",
+      "say": "四番は右上直筋後転術でした。右目を上げる筋を弱め、上下のずれを減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -253,7 +253,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、左下直筋は右上斜筋の協力筋、ヨーク マッスル、で、後転すると垂直偏位が減ります。",
+      "say": "五番は左下直筋後転術でした。左目を下げる筋を弱めて、左右の目の高さをそろえる考え方です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -261,7 +261,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "眼位の上下のずれと、眼球の回旋のずれを分けて術式を考えます。",
+      "say": "上下や横へのずれを正す目的と、眼球が回るずれを正す目的を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -281,6 +281,33 @@
       "literal": "yoke muscle",
       "meaning": "原文の英語表記",
       "reading": "ヨーク マッスル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "術式が狙うずれ",
+      "rows": [
+        [
+          "原田伊藤法",
+          "眼球の外方回旋"
+        ],
+        [
+          "外直筋の作用を弱める",
+          "横方向のずれ"
+        ],
+        [
+          "上下に引く筋の作用を弱める",
+          "高さのずれ"
+        ]
+      ]
     }
   ]
 }

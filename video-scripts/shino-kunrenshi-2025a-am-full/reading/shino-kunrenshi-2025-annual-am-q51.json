@@ -46,7 +46,7 @@
       "verdict": "incorrect",
       "judgement_span": "黄斑円孔",
       "error_span": "黄斑円孔",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -78,7 +78,7 @@
       "verdict": "incorrect",
       "judgement_span": "網膜中心動脈閉塞",
       "error_span": "網膜中心動脈閉塞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は2番と4番。加齢黄斑変性と、糖尿病黄斑浮腫です。",
+      "say": "正解は二番と四番。滲出型の加齢黄斑変性と糖尿病黄斑浮腫が該当します。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "抗ブイ イー ジー エフ薬は、血管内皮増殖因子の作用を抑えます。これにより脈絡膜新生血管や血管透過性の亢進を抑えます。硝子体内に注射し、滲出型加齢黄斑変性、糖尿病黄斑浮腫、網膜静脈閉塞症に伴う黄斑浮腫、病的近視の脈絡膜新生血管などに使います。したがって2と4が正解です。",
+      "say": "二番は加齢黄斑変性、四番は糖尿病黄斑浮腫でした。抗ブイイージーエフ薬は、血管が増えたり水分が漏れたりするのを促す物質の働きを抑えます。異常な血管が伸びる滲出型の加齢黄斑変性や、糖尿病で黄斑がむくむ場合に使われます。",
       "transform_codes": [],
       "choice_label": [
         "2",
@@ -197,7 +197,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、黄斑円孔は硝子体の牽引などで生じます。治療は硝子体手術で、抗ブイ イー ジー エフ薬は使いません。",
+      "say": "一番は黄斑円孔でした。網膜の見える中心に穴が開く状態で、血管から漏れる病気とは仕組みが異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、網膜色素変性は視細胞が変性する遺伝性疾患で、抗ブイ イー ジー エフ薬の適応ではありません。",
+      "say": "三番は網膜色素変性でした。光に反応する視細胞が傷む病気です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、網膜中心動脈閉塞は急性の虚血性疾患で、治療は眼圧下降や血管拡張などの緊急処置です。抗ブイ イー ジー エフ薬は使いません。網膜静脈閉塞症の黄斑浮腫と区別します。",
+      "say": "五番は網膜中心動脈閉塞でした。網膜に血液を運ぶ動脈が詰まる状態です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって2と4が正解です。",
+      "say": "抗ブイイージーエフ薬は、異常な血管の増加や、血管からの水分の漏れを抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -231,6 +231,28 @@
       "literal": "VEGF",
       "meaning": "原文の記号または英字",
       "reading": "ブイ イー ジー エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "抗VEGF薬を使う例",
+      "rows": [
+        [
+          "滲出型加齢黄斑変性",
+          "異常な血管が伸びる"
+        ],
+        [
+          "糖尿病黄斑浮腫",
+          "血管から漏れて黄斑がむくむ"
+        ]
+      ]
     }
   ]
 }

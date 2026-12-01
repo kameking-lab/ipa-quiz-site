@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "対応欠如",
       "error_span": "対応欠如",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "一眼の抑制",
       "error_span": "一眼の抑制",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "調和性異常対応",
       "error_span": "調和性異常対応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -210,7 +210,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。正常対応です。",
+      "say": "正解は一番。灯が両目それぞれと同じ側に分かれて見える正常対応です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "右眼は緑の三灯を右に、左眼は赤の二灯を左に見ています。二つの像が重ならず、それぞれの眼と同じ側に見える同側性複視です。内斜視とこの位置関係を合わせると、正常対応と判断します。",
+      "say": "一番は、左右の網膜が正常な位置関係で対応する場合でした。右目で緑三灯が右に、左目で赤二灯が左に見えています。内斜視で左右の像が交差せず、それぞれ同じ側に離れるのは正常対応に合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -228,7 +228,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対応欠如を複視一般と同一視できません。本図の複視は内斜視に対応した左右配置を示し、正常対応と判断します。",
+      "say": "二番は対応欠如でした。像が二つに見えることだけでは、網膜の対応がないとは判断できません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -236,7 +236,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、二重対応は検査条件によって正常対応と異常対応が現れる状態です。本図の5灯という数だけを二重対応の根拠にはできず、同側性複視の配置は内斜視の正常対応と合います。",
+      "say": "三番は正常と異常が条件で変わる二重対応でした。本問で分かるのは、提示された配置が正常対応に合うことです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -244,7 +244,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一眼の抑制では、片眼の色の灯だけが見えます。右眼抑制なら赤2灯、左眼抑制なら緑3灯だけが見えます。図は両色が見えているので当てはまりません。",
+      "say": "四番は一眼の抑制でした。片方の像が抑えられるなら、見える灯は赤か緑の一方だけです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -252,7 +252,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、調和性異常対応では斜視偏位に適応して融像し、通常は4灯として見えます。本図の5灯の同側性複視とは異なります。",
+      "say": "五番は調和性異常対応でした。斜視があっても像が一つになるよう適応するため、通常は四灯に見えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -260,7 +260,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四灯試験では、見えた灯の数だけでなく、左右の位置関係も確かめます。",
+      "say": "二色とも見えるときは、灯の数に加えて、それぞれの色が見える側を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -270,6 +270,33 @@
       "literal": "Worth",
       "meaning": "原文の英語表記",
       "reading": "ワース"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "右目に緑レンズを着けた内斜視",
+      "rows": [
+        [
+          "右側",
+          "右目の緑が3灯"
+        ],
+        [
+          "左側",
+          "左目の赤が2灯"
+        ],
+        [
+          "判定",
+          "同側に分かれる正常対応"
+        ]
+      ]
     }
   ]
 }

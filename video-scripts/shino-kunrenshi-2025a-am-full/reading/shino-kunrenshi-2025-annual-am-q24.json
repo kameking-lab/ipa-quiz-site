@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "対座法と測定原理が同じである。",
       "error_span": "対座法と測定原理が同じである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -171,7 +171,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。標準視標の面積は4平方ミリメートル であるという記述です。",
+      "say": "正解は四番。標準の目印の面積は四平方ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ハンフリー 視野計の標準視標はゴールドマン 三 視標で、面積は4平方ミリメートルです。したがって選択肢4が正解です。",
+      "say": "四番は視標の面積が四平方ミリメートル、という記述でした。視標は視野を調べるために一瞬出す光の目印です。ハンフリー視野計の標準はゴールドマン三で、この面積を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。閾値は見える最小の輝度なので、閾値が低いほど少ない光でも見え、感度は高いことになります。",
+      "say": "一番は閾値が低いほど感度も低い、という記述でした。さらに暗い光に気づけるなら、光への感度は高いといえます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -197,7 +197,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。ディー ビー は減衰量を表します。ディー ビー が大きいほど刺激は暗く、輝度が低く、大きい ディー ビー が見えれば感度が高いことになります。",
+      "say": "二番はデシベルが大きいほど明るい、という記述でした。この検査の数字は光を弱めた量なので、大きいほど暗い光です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。ハンフリー 視野計は静的量的視野計で、輝度を変えて閾値を測ります。対座法は検者の視野と比較する方法で、原理が異なります。",
+      "say": "三番は対座法と原理が同じ、という記述でした。対座法は検者と向き合い、互いの視野を比べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、誤りです。テンツー プログラムは中心10度以内、半径10度、を測定します。",
+      "say": "五番はテンツーが半径五度まで、という記述でした。中心から半径十度の範囲を調べます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって選択肢4が正解です。",
+      "say": "標準の光の面積と、検査する視野の角度は別の設定です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -261,6 +261,33 @@
       "literal": "III",
       "meaning": "原文の記号または英字",
       "reading": "三"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "ハンフリー視野計の設定",
+      "rows": [
+        [
+          "標準視標",
+          "Goldmann III、4 mm²"
+        ],
+        [
+          "10-2プログラム",
+          "中心から半径10°"
+        ],
+        [
+          "dBが大きい",
+          "弱めた光が見える"
+        ]
+      ]
     }
   ]
 }

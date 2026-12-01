@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "平均寿命と健康寿命との差は、介護・医療が必要な年数の目安となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。我が国の健康寿命は、平均寿命と等しいです。",
+      "say": "正解は一番。健康寿命が平均寿命と等しい、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "誤りは1。平均寿命には日常生活に制限のある期間も含まれるため、健康寿命とは通常一致しない。",
+      "say": "一番は日本の健康寿命と平均寿命が等しい、という記述でした。平均寿命には、健康上の理由で日常生活に制限がある期間も入ります。制限なく過ごす期間を数える健康寿命とは同じになりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -188,7 +188,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、日常生活上の制限や活動の状況は健康寿命の算定に関係する。",
+      "say": "二番は日常生活動作が関わる、という記述でした。体の状態で日常の生活に制限があるかが指標に関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、健康寿命の延伸は医療、介護負担を考えるうえで重要です。",
+      "say": "三番は健康寿命を延ばすことと医療費の話でした。支援が必要な期間を考えるうえでも重要な指標です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、健康寿命は、日常生活を制限なく過ごせる期間の平均を表す。",
+      "say": "四番は制限のない平均年数、という定義でした。日常生活を制限なく過ごせる期間が健康寿命です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、両者の差は、日常生活に制限を伴う期間の概略を示す。",
+      "say": "五番は二つの寿命の差を支援が必要な年数の目安とする記述でした。差は生活が制限される期間の概略を示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,9 +220,32 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均寿命には日常生活に制限のある期間も含まれるため、健康寿命とは通常一致しない。",
+      "say": "平均寿命と健康寿命の差には、日常生活に制限のある期間が表れます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "2つの寿命が数える期間",
+      "rows": [
+        [
+          "平均寿命",
+          "制限がある期間も含む"
+        ],
+        [
+          "健康寿命",
+          "日常生活に制限のない期間"
+        ]
+      ]
     }
   ]
 }

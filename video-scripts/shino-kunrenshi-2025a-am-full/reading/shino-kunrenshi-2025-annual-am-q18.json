@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "Riddoch 現象",
       "error_span": "Riddoch 現象",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "Stiles-Crawford 効果",
       "error_span": "Stiles-Crawford 効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "色収差",
       "error_span": "色収差",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "色順応",
       "error_span": "色順応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -210,7 +210,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。プルキンエ 移動です。",
+      "say": "正解は一番。薄暗くなると青の方が相対的に明るく感じるプルキンエ移動です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "周囲が暗くなると、錐体中心の明所視から、杆体が働く暗所視に移るにつれ、目が最も敏感な波長は短い方へ移ります。そのため、赤い止まれの標識は、青い横断歩道の標識より暗く感じられます。これがプルキンエ移動です。",
+      "say": "一番はプルキンエ移動でした。明るいときと暗いときでは、目が感じ取りやすい色が変わります。暗い所で働く杆体は、赤より青寄りの光に敏感です。夕方に赤い標識が暗く、青い標識が明るく感じられるのはこのためです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -228,7 +228,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、リドック 現象は、視野欠損部で動く物体だけが認識できる現象、動体視の保持。色の明るさの変化とは関係がありません。",
+      "say": "二番はリドック現象でした。見えにくい視野でも、物が動くと気付くことがある現象です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -236,7 +236,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、スタイルズ クロフォード 効果は、瞳孔の周辺部を通る光ほど網膜錐体での感度が低くなる現象。薄暮での色の見え方の変化とは関係がありません。",
+      "say": "三番はスタイルズ・クロフォード効果でした。瞳孔に入る場所によって、明るい所での光の感じ方が変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -244,7 +244,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、色収差は、波長により屈折率が違うことで生じる像のずれ。標識の明暗の差の原因ではありません。",
+      "say": "四番は色収差でした。光の色によってレンズで曲がる角度が違い、像がずれます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -252,7 +252,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、色順応は、照明の色が変わっても物体の色の見えを保とうとする働き。明るさの変化による赤と青の見え方の違いは説明できない。",
+      "say": "五番は色順応でした。照明の色が変わっても、物の色をある程度同じと感じる働きです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -260,7 +260,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薄暮では、色による相対的な明るさが明所とは変わります。",
+      "say": "夕方に赤より青が目立ちやすくなるのは、感じ取りやすい光の色が変わるためです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -285,6 +285,33 @@
       "literal": "Stiles",
       "meaning": "原文の英語表記",
       "reading": "スタイルズ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "薄暮時の色の見え方",
+      "rows": [
+        [
+          "赤い標識",
+          "相対的に暗くなる"
+        ],
+        [
+          "青い標識",
+          "相対的に明るく見える"
+        ],
+        [
+          "現象名",
+          "プルキンエ移動"
+        ]
+      ]
     }
   ]
 }

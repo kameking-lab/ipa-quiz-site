@@ -78,7 +78,7 @@
       "verdict": "incorrect",
       "judgement_span": "先天上斜筋麻痺",
       "error_span": "先天上斜筋麻痺",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は1番と4番。乳児内斜視と、眼振阻止症候群です。",
+      "say": "正解は一番と四番。乳児内斜視と、目の揺れを抑える眼振阻止症候群です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "交差固視とは、右眼で左側を、左眼で右側を見るように、内斜視の大角度の眼が内転位で固視を交代する状態です。乳児内斜視は斜視角が大きく、典型的に交差固視を示します。眼振阻止症候群では、内転位で眼振が抑えられるため、内斜視にして固視します。したがって1と4が正解です。",
+      "say": "一番は乳児内斜視、四番は眼振阻止症候群でした。交差固視では、右目で左側、左目で右側を見ます。乳児内斜視では両目が内へ大きく寄り、左右の目で反対側を見ます。眼振阻止症候群では、目を内へ向けると揺れが抑えられるため、その位置で見ます。",
       "transform_codes": [],
       "choice_label": [
         "1",
@@ -197,7 +197,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、間欠性外斜視は外斜視が間欠的に出る疾患で、交差固視ではありません。",
+      "say": "二番は間欠性外斜視でした。目がときどき外にずれる状態で、内向きの目を交互に使う交差固視とは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、交代性上斜位は、遮閉した眼が上転する眼位の異常です。交差固視は伴いません。",
+      "say": "三番は交代性上斜位でした。片目を覆うとその目が上にずれる現象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、先天上斜筋麻痺は、頭部傾斜、障害側への傾斜、などを示す上下斜視です。交差固視は特徴ではありません。",
+      "say": "五番は先天上斜筋麻痺でした。目を動かす筋の働きが生まれつき弱く、上下のずれなどがみられます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,9 +221,31 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1と4が正解です。",
+      "say": "右側を左目で、左側を右目で注視するのが交差固視です。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "交差固視が現れる理由",
+      "rows": [
+        [
+          "乳児内斜視",
+          "内側へのずれが大きい"
+        ],
+        [
+          "眼振阻止症候群",
+          "目を内側へ向けると揺れが弱まる"
+        ]
+      ]
     }
   ]
 }

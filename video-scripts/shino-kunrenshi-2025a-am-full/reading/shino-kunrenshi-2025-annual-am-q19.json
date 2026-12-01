@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "調節ラグ ― 焦点深度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "輻湊不全 ― 輻湊近点の延長",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。輻湊けいれん 遠視化です。",
+      "say": "正解は四番。輻湊けいれんで起きるのは見かけ上の近視化です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "輻湊けいれん、近見反応けいれん、では、輻湊だけでなく調節も過剰に働きます。そのため見かけ上は近視化、偽近視様、します。遠視化、は組合せとして誤りで、これが正解です。",
+      "say": "四番は輻湊けいれんと遠視化の組合せでした。輻湊は近くを見るときに目を鼻側へ寄せる動きです。けいれんではピントを近くに合わせる働きも強まり、一時的に近視のようになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい組合せです。固視ずれ、フィクセーション ディスパリティ、は、パヌム の融像感覚圏の範囲内で生じる微小な眼位ずれです。",
+      "say": "一番は固視ずれとパヌムの融像感覚圏でした。左右の像が少しずれても、脳が一つの像にまとめられる範囲のことです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい組合せです。調節安静位、暗焦点、は、視標のない エンプティ フィールド や暗所で調節が落ち着く位置です。エンプティ フィールド マイオピア と関連します。",
+      "say": "二番は調節安静位とエンプティフィールドでした。見る目印がない状態で、ピント合わせが自然に落ち着く位置を指します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -204,7 +204,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、正しい組合せです。調節ラグは、近見時に調節反応が刺激より少ない状態です。この不足分は焦点深度の範囲内で許容されます。",
+      "say": "三番は調節ラグと焦点深度でした。近くに合わせる調節が少し足りなくても、はっきり見える範囲で補われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、正しい組合せです。輻湊不全では輻湊が弱いため、輻湊近点が遠ざかります、延長。",
+      "say": "五番は輻湊不全で輻湊近点が遠くなる、という組合せでした。目を寄せにくいと、両目で一つに見られる最も近い点が遠ざかります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遠視化、は組合せとして誤りで、これが正解です。",
+      "say": "目を寄せ過ぎる反応と、寄せにくいため近くまで見られない状態を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -245,6 +245,29 @@
       "literal": "myopia",
       "meaning": "原文の英語表記",
       "reading": "マイオピア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "近くを見るときの異常",
+      "rows": [
+        [
+          "輻湊けいれん",
+          "調節も強まり、見かけ上近視になる"
+        ],
+        [
+          "輻湊不全",
+          "両目で見られる最も近い点が遠ざかる"
+        ]
+      ]
     }
   ]
 }

@@ -54,7 +54,7 @@
       "verdict": "incorrect",
       "judgement_span": "両眼性弱視である。",
       "error_span": "両眼性弱視である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "屈折異常が原因で発症する。",
       "error_span": "屈折異常が原因で発症する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -78,7 +78,7 @@
       "verdict": "incorrect",
       "judgement_span": "調節に伴い時々内斜視になる。",
       "error_span": "調節に伴い時々内斜視になる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -173,7 +173,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は1番と4番。固視異常があると、弱視眼に読み分け困難があるです。",
+      "say": "正解は一番と四番。固視異常と、物が並ぶと読み分けにくい特徴があります。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "斜視弱視は、斜視眼の像が抑制されて視覚発達が妨げられることで生じる片眼性の機能的弱視です。中心窩以外で見る偏心固視など固視の異常を伴うことがあります。また、視力表で単独視標より並列視標が見えにくくなる読み分け困難、クラウディング、が目立ちます。したがって 1 と 4 が正しい選択肢です。",
+      "say": "一番は固視異常、四番は読み分け困難でした。目の向きがずれると、脳がずれた側の像を使わず、視力が育ちにくくなります。中心から外れた場所で目印を見ることがあり、文字が並ぶと一文字だけのときより読みにくくなります。",
       "transform_codes": [],
       "choice_label": [
         "1",
@@ -197,7 +197,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、斜視弱視は、斜視眼が抑制される片眼性の弱視が典型です。両眼性の弱視は、高度の屈折異常や形態覚遮断で起こるものです。",
+      "say": "二番は両眼性という記述でした。典型的には、ずれた側の片目に弱視が起こります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、屈折異常が原因で起こるのは屈折異常弱視です。斜視弱視の原因は斜視眼の抑制です。",
+      "say": "三番は屈折異常が原因という記述でした。それはピントのぼけによる弱視で、斜視弱視ではずれた側の像が使われないことが原因です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -213,7 +213,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、調節に伴って時々内斜視になるのは調節性内斜視、間欠性、の特徴です。斜視弱視そのものの特徴ではありません。",
+      "say": "五番は近くを見る調節でときどき内斜視になる、という記述でした。調節性内斜視の特徴です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって 1 と 4 が正しい選択肢です。",
+      "say": "斜視弱視では、どこで目印を見るかと、並んだ記号を読めるかを押さえます。",
       "transform_codes": [],
       "choice_label": null
     }

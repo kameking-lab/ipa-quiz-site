@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "39° 外転位",
       "error_span": "39° 外転位",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "23° 内転位",
       "error_span": "23° 内転位",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -175,7 +175,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。51度 内転位です。",
+      "say": "正解は四番。下斜筋の上転は五十一度の内転位で最大です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "下斜筋の上転作用は、内転位で最大になります。筋の走行と視軸のなす角が約51度であり、内転51度で視軸と筋の作用面が一致するためです。したがって、51度 内転位、が正解です。",
+      "say": "四番は五十一度内転位でした。内転は目を鼻の方へ向ける動きで、上転は上に向ける動きです。下斜筋の引く方向は斜めなので、鼻側に約五十一度向けた位置で、上への動きが最も表れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、外転位では、下斜筋の作用は主にエクストーション、外旋、側が中心になり、上転作用は小さくなります。39度は該当しません。",
+      "say": "一番は三十九度外転位でした。外転は耳の方を向くので、上転が最大になる向きと反対です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -201,7 +201,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外転位では上転作用は最大になりません。外転位は下斜筋の上転が最も弱くなる側です。",
+      "say": "二番は二十三度外転位でした。この肢も耳側へ目を向ける条件です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -209,7 +209,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、内転位の方向は合っていますが、最大となる角度は約51度です。23度では最大になりません。",
+      "say": "三番は二十三度内転位でした。鼻側を向くことは合っていますが、最大となる五十一度まで回していません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、51度 内転位、が正解です。",
+      "say": "下斜筋の上転作用を強く見るときは、鼻側へ五十一度向けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -232,6 +232,28 @@
       "literal": "extorsion",
       "meaning": "原文の英語表記",
       "reading": "エクストーション"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "下斜筋の上転作用",
+      "rows": [
+        [
+          "内転",
+          "目を鼻側へ向ける"
+        ],
+        [
+          "最大",
+          "鼻側へ約51°"
+        ]
+      ]
     }
   ]
 }

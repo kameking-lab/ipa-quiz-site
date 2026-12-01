@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。加 齢です。",
+      "say": "正解は三番。体の内側の要因に当たるのは加齢です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "内因的要因は3の加齢。年齢に伴う身体機能や疾患感受性の変化は、生体側に属する。",
+      "say": "三番は加齢でした。年齢を重ねると、体の働きや病気へのなりやすさが変わります。もともと体の側にある変化なので内因です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、外傷は身体の外から受ける作用です。",
+      "say": "一番は外傷でした。ぶつかるなど、外から受けた力で生じます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、過食は生活行動による外因です。",
+      "say": "二番は過食でした。食べ過ぎという生活行動が関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、過労は生活、労働環境に関連する外因です。",
+      "say": "四番は過労でした。仕事や生活で体にかかった負担がきっかけとなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、感染は病原体という外因による。",
+      "say": "五番は感染でした。体の外から入り込む病原体が原因です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,9 +220,32 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "年齢に伴う身体機能や疾患感受性の変化は、生体側に属する。",
+      "say": "病気のきっかけを、体の側の性質と外からの影響に分けます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "病気につながる要因",
+      "rows": [
+        [
+          "内因",
+          "加齢など体の側の変化"
+        ],
+        [
+          "外因",
+          "外からの力・生活の負担・病原体"
+        ]
+      ]
     }
   ]
 }

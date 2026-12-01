@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "パネルD-15",
       "error_span": "パネルD-15",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "石原色覚検査表",
       "error_span": "石原色覚検査表",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランタンテスト",
       "error_span": "ランタンテスト",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "SPP-2〈標準色覚検査表第2 部〉",
       "error_span": "SPP-2〈標準色覚検査表第2 部〉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アノマロスコープです。",
+      "say": "正解は四番。赤緑色覚異常を確定する検査はアノマロスコープです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "先天赤緑色覚異常の確定診断には、アノマロスコープを用います。赤と緑の混色光が黄色の単色光と等しく見えるかを調べ、色覚異常の型、1型、2型、と程度、2色覚か異常3色覚か、を判定できます。ほかの選択肢は、スクリーニングや程度の把握に使う検査です。",
+      "say": "四番はアノマロスコープでした。赤と緑を混ぜた光を、黄色の光と見比べます。どの混ぜ方が黄色と同じに見えるかを調べると、赤緑色覚異常の型や程度を判断できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、パネルディー十五は色相の並べ替え検査です。重症度の大まかな分類や職業適性の評価には有用ですが、型や異常3色覚の程度まで確定することはできません。確定診断には使いません。",
+      "say": "一番はパネルディー十五でした。色の札を似た色の順に並べ、色の区別の程度を調べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、石原色覚検査表は仮性同色表で、先天赤緑色覚異常のスクリーニングに使います。型と程度の確定はできないので誤りです。",
+      "say": "二番は石原色覚検査表でした。色の点に隠れた数字などを読み、赤緑色覚異常の可能性を見つけます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -204,7 +204,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ランタンテストは、色のついた小さな光を提示して色名を答えさせる検査です。色の識別能力の評価や職業適性の検討に用います。先天色覚異常の確定診断法ではありません。",
+      "say": "三番はランタンテストでした。小さな色の光を見せ、何色か答える検査です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エスピーピー二、標準色覚検査表第2部、は後天色覚異常、特に青黄異常、の検出や先天異常の程度判定を補助する検査表です。確定診断用ではありません。",
+      "say": "五番は標準色覚検査表の第二部でした。後から生じた色覚の変化などを調べる検査表です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの選択肢は、スクリーニングや程度の把握に使う検査です。",
+      "say": "赤と緑の混合光を直接比べることが、型を確定する手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -235,6 +235,33 @@
       "literal": "SPP-2",
       "meaning": "色覚検査の部番号",
       "reading": "エスピーピー二"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "色覚検査の目的",
+      "rows": [
+        [
+          "アノマロスコープ",
+          "赤緑色覚異常の型と程度を判定"
+        ],
+        [
+          "石原色覚検査表",
+          "異常の可能性を見つける"
+        ],
+        [
+          "パネルD-15",
+          "似た色を並べる"
+        ]
+      ]
     }
   ]
 }

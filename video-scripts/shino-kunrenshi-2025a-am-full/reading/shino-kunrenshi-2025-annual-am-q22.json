@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "副尺視力",
       "error_span": "副尺視力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "最小視認閾",
       "error_span": "最小視認閾",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "明度識別閾",
       "error_span": "明度識別閾",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "コントラスト閾値",
       "error_span": "コントラスト閾値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。最小可読閾です。",
+      "say": "正解は二番。文字を読める最小の大きさを表す最小可読閾です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イー ティー ディー アール エス チャートは、文字を読み取れる最小の大きさを測る視力検査です。これは最小可読閾に当たります。文字数や段間隔が規格化されており、ログマー で評価します。",
+      "say": "二番は最小可読閾でした。閾とは、できるかどうかの境目です。このチャートでは、見えるだけでなく何の文字かを答えます。読める最小の大きさが分かります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、副尺視力、バーニア アキュイティ、は、線のずれを検出する能力です。イー ティー ディー アール エス チャートでは測りません。",
+      "say": "一番は副尺視力でした。二本の線の小さな位置ずれに気付けるかを測ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、最小視認閾は、点や線など視標の存在を認める最小の大きさです。文字の判読を求める イー ティー ディー アール エス チャートとは異なります。",
+      "say": "三番は最小視認閾でした。点などがあると分かる最小の大きさで、文字を読む必要はありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、明度識別閾は、明るさの差を識別する閾値です。イー ティー ディー アール エス チャートの測定対象ではありません。",
+      "say": "四番は明度識別閾でした。二つの明るさの差をどこまで見分けられるかを調べます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、コントラスト閾値は、ペリ ロブソン チャートなどでコントラストを変えて測ります。標準的な イー ティー ディー アール エス チャートは高コントラストで、コントラスト閾値は測りません。",
+      "say": "五番はコントラスト閾値でした。文字などと背景の明暗差が小さいときに、どこまで見分けられるかの境目です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "文字数や段間隔が規格化されており、ログマー で評価します。",
+      "say": "文字が何か分かる最小の大きさが最小可読閾です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -250,6 +250,33 @@
       "literal": "Pelli",
       "meaning": "原文の英語表記",
       "reading": "ペリ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "視覚検査で見分けるもの",
+      "rows": [
+        [
+          "副尺視力",
+          "線の位置のずれ"
+        ],
+        [
+          "最小可読閾",
+          "文字の種類"
+        ],
+        [
+          "最小視認閾",
+          "点などの存在"
+        ]
+      ]
     }
   ]
 }

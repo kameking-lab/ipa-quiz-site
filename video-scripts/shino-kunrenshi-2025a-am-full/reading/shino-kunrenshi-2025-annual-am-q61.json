@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "拡大鏡",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "暗所視支援眼鏡",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "盲人安全つえ〈白杖〉",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ニュートラル デンシティ フィルタです。",
+      "say": "正解は五番。光を一律に弱めるニュートラルデンシティフィルタです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ロービジョンケアは、残存視機能を活用して日常生活を支援するケアです。拡大鏡、単眼鏡などの光学的補助具、暗所視支援眼鏡、白杖による移動支援は、いずれも代表的な補助手段です。ニュートラル デンシティ フィルタは、波長に関係なく光量だけを均等に減らす減光用フィルタです。まぶしさ対策には、特定の波長を選択的にカットする遮光眼鏡を用いる。そのため、ロービジョンケアで必要とはいえず、これが正答となります。",
+      "say": "五番はニュートラルデンシティフィルタでした。これは光を、色にかかわらず同じように弱めるフィルタです。ロービジョンケアは残っている見え方を生活に役立てる支援で、まぶしさには特定の波長を減らす遮光眼鏡などを選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、拡大鏡は近方の文字や物を拡大して見る代表的な補助具で、ロービジョンケアに必要です。",
+      "say": "一番は拡大鏡でした。近くの文字などを大きくして見やすくします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、単眼鏡は遠方や中間距離を拡大して見る補助具で、ロービジョンケアに必要です。",
+      "say": "二番は単眼鏡でした。離れた標識などを拡大できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -204,7 +204,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、暗所視支援眼鏡は、夜盲など暗所での見えにくさを補う補助具で、ロービジョンケアに用いられる。",
+      "say": "三番は暗所視支援眼鏡でした。暗い場所での見えにくさを補います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -212,7 +212,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、白杖は、視覚障害者の安全な移動を助ける補助具です。ロービジョンケアにおける歩行、移動の支援として必要です。",
+      "say": "四番は白杖でした。歩くときに前の障害物や段差を知る支援具です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため、ロービジョンケアで必要とはいえず、これが正答となります。",
+      "say": "読む、遠くを見る、暗所で見る、歩くという目的に合わせて、補助具を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -230,6 +230,37 @@
       "literal": "Neutral density",
       "meaning": "原文の英語表記",
       "reading": "ニュートラル デンシティ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "ロービジョンケアの補助具",
+      "rows": [
+        [
+          "近くを見る",
+          "拡大鏡"
+        ],
+        [
+          "遠くを見る",
+          "単眼鏡"
+        ],
+        [
+          "暗い所で見る",
+          "暗所視支援眼鏡"
+        ],
+        [
+          "歩く",
+          "白杖"
+        ]
+      ]
     }
   ]
 }
