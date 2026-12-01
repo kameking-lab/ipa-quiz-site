@@ -1,0 +1,271 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-pm-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37pm.pdf#page=14",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "非接地配線方式の主たる目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者漏れ電流の防止"
+      },
+      {
+        "label_official": "2",
+        "text": "対地絶縁破壊の防止"
+      },
+      {
+        "label_official": "3",
+        "text": "停電時の電源確保"
+      },
+      {
+        "label_official": "4",
+        "text": "一線地絡時の電源供給継続"
+      },
+      {
+        "label_official": "5",
+        "text": "過電流の監視"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "非接地配線方式の主たる目的はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "非接地配線方式の主たる目的はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。患者漏れ電流の防止。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。対地絶縁破壊の防止。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。停電時の電源確保。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。一線地絡時の電源供給継続。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。過電流の監視。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "非接地配線方式の主たる目的はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。一線地絡時の電源供給継続です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「一線地絡時の電源供給継続」という内容でした。最初の一線地絡時に給電を継続することが主な目的です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「患者漏れ電流の防止」という内容でした。患者漏れ電流の制限は機器の絶縁や設計などに関わり、この配線方式の主目的とは異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「対地絶縁破壊の防止」という内容でした。絶縁破壊を起こさないようにすること自体より、一線地絡が起きた際の給電継続を目的とします。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「停電時の電源確保」という内容でした。停電時に電源を供給するには非常電源や無停電電源装置が必要です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「過電流の監視」という内容でした。絶縁状態の監視と、過電流の監視、遮断とは役割が異なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の一線地絡時に給電を継続することが主な目的です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者漏れ電流の防止",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "対地絶縁破壊の防止",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "停電時の電源確保",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "一線地絡時の電源供給継続",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "過電流の監視",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "臨床工学技士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "一線地絡時の電源供給継続"
+        ],
+        [
+          "判断の理由",
+          "最初の一線地絡時に給電を継続することが主な目的です"
+        ]
+      ]
+    }
+  ]
+}

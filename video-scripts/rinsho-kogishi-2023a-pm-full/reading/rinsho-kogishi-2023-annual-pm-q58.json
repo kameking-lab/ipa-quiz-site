@@ -1,0 +1,271 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-pm-q58",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37pm.pdf#page=22",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "ソフトウェアについて正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "組込みソフトウェアは電気機器に内蔵される。"
+      },
+      {
+        "label_official": "2",
+        "text": "ミドルウェアはハードウェアを管理・制御する。"
+      },
+      {
+        "label_official": "3",
+        "text": "応用ソフトウェアはOSとアプリケーションを仲介する。"
+      },
+      {
+        "label_official": "4",
+        "text": "DBMS（Data Base Management System）は入出力機器を制御する。"
+      },
+      {
+        "label_official": "5",
+        "text": "OSはデータベースを管理する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ソフトウェアについて正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。ソフトウェア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアについて正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。組込みソフトウェアは電気機器に内蔵される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ミドルウェアはハードウェアを管理、制御する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。応用ソフトウェアはOSとアプリケーションを仲介する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。DBMS、Data Base Management System、は入出力機器を制御する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。OSはデータベースを管理する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアについて正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。組込みソフトウェアは電気機器に内蔵されるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「組込みソフトウェアは電気機器に内蔵される」という内容でした。機器の内部に置かれ、機器が持つ専用の機能を実現します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ミドルウェアはハードウェアを管理、制御する」という内容でした。ハードウェアの資源管理や制御は主にOSやデバイスドライバが担う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「応用ソフトウェアはOSとアプリケーションを仲介する」という内容でした。OSとアプリケーションの間で共通機能を提供するのはミドルウェアです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「DBMS、Data Base Management System、は入出力機器を制御する」という内容でした。DBMSはデータベースを管理するもので、入出力機器の制御が主目的ではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「OSはデータベースを管理する」という内容でした。データベースの管理はDBMSが担う。OSは装置全体の資源などを管理します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "機器の内部に置かれ、機器が持つ専用の機能を実現します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "組込みソフトウェアは電気機器に内蔵される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ミドルウェアはハードウェアを管理・制御する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "応用ソフトウェアはOSとアプリケーションを仲介する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "DBMS（Data Base Management System）は入出力機器を制御する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "OSはデータベースを管理する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "ソフトウェア",
+      "rows": [
+        [
+          "選ぶ記述",
+          "組込みソフトウェアは電気機器に内蔵される"
+        ],
+        [
+          "判断の理由",
+          "機器の内部に置かれ、機器が持つ専用の機能を実現します"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-pm-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37pm.pdf#page=4",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "分時換気量が6000 mLの安静呼吸時において、吸気の酸素濃度が21％、呼気の平均酸素濃度が16％、肺胞の酸素分圧が100 mmHg、肺毛細血管の平均酸素分圧が85 mmHgのとき、酸素の肺拡散能［mL/（mmHg・分）］はおよそいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15"
+      },
+      {
+        "label_official": "2",
+        "text": "20"
+      },
+      {
+        "label_official": "3",
+        "text": "25"
+      },
+      {
+        "label_official": "4",
+        "text": "75"
+      },
+      {
+        "label_official": "5",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "臨床工学技士について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分時換気量が6000ミリリットルの安静呼吸時において、吸気の酸素濃度が21パーセント、呼気の平均酸素濃度が16パーセント、肺胞の酸素分圧が100ミリメートル水銀柱、肺毛細血管の平均酸素分圧が85ミリメートル水銀柱のとき、酸素の肺拡散能、ミリメートル水銀柱と分を掛けた積当たりのミリリットル、はおよそいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。80。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臨床工学技士について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。20です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「20」という内容でした。条件は、6000ミリリットル、21パーセント、16パーセント、100ミリメートル水銀柱、85ミリメートル水銀柱です。酸素摂取量300ミリリットル毎分を、平均分圧差15ミリメートル水銀柱で割ると20です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酸素摂取量300ミリリットル毎分を、平均分圧差15ミリメートル水銀柱で割ると20です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "mmHg",
+      "meaning": "単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "mL/(mmHg・分)",
+      "meaning": "肺拡散能の単位",
+      "reading": "ミリメートル水銀柱と分を掛けた積当たりのミリリットル"
+    },
+    {
+      "literal": "[ミリメートル水銀柱と分を掛けた積当たりのミリリットル]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、ミリメートル水銀柱と分を掛けた積当たりのミリリットル、"
+    },
+    {
+      "literal": "mL/分",
+      "meaning": "単位",
+      "reading": "ミリリットル毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "6000 mL、21 %、16 %、100 mmHg、85 mmHg"
+        ],
+        [
+          "途中式",
+          "酸素摂取量300 mL/分を、平均分圧差15 mmHgで割ると20です"
+        ],
+        [
+          "途中式",
+          "吸気と呼気の換気量を設問どおり共通に扱うと、酸素摂取量は6,000 × (0.21 − 0.16) = 300 mL/分です"
+        ],
+        [
+          "答え",
+          "20"
+        ]
+      ],
+      "pinned_numbers": [
+        "6000 mL",
+        "21 %",
+        "16 %",
+        "100 mmHg",
+        "85 mmHg"
+      ],
+      "progressive": true
+    }
+  ]
+}
