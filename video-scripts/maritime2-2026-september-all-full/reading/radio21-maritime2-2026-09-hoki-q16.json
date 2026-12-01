@@ -1,0 +1,376 @@
+{
+  "question_id": "radio21-maritime2-2026-09-hoki-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-hoki-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次に掲げる業務書類のうち、電波法施行規則（第３８条）の規定に照らし、国際航海に従事する船舶の義務船舶局であって国際通信を行うものに備付けを要するものを１、要しないものを２として解答せよ。",
+    "conditions": [
+      "ア　国際電気通信連合憲章、国際電気通信連合条約及び無線通信規則",
+      "イ　無線局の免許の申請書の添付書類の写し",
+      "ウ　無線従事者選解任届の写し",
+      "エ　無線設備等の検査実施報告書の写し",
+      "オ　海上移動業務及び海上移動衛星業務で使用する便覧"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      }
+    ],
+    "answer_official_label": "ア2、イ1、ウ1、エ2、オ1",
+    "answer_official_slots": {
+      "ア": "2",
+      "イ": "1",
+      "ウ": "1",
+      "エ": "2",
+      "オ": "1"
+    },
+    "answer_mode": "binary"
+  },
+  "ask": {
+    "text": "電波法施行規則に照らして、義務船舶局の業務書類の各記述に当てはまる番号を選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。義務船舶局の業務書類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に掲げる業務書類のうち、電波法施行規則、第38条、の規定に照らし、国際航海に従事する船舶の義務船舶局であって国際通信を行うものに備付けを要するものを1、要しないものを2として解答せよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述あ。国際電気通信連合憲章、国際電気通信連合条約及び無線通信規則。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述い。無線局の免許の申請書の添付書類の写し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述う。無線従事者選解任届の写し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述え。無線設備等の検査実施報告書の写し。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述お。海上移動業務及び海上移動衛星業務で使用する便覧。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電波法施行規則に照らして、義務船舶局の業務書類の各記述に当てはまる番号を選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-あ",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述あの正解は2番。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-い",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述いの正解は1番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-う",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述うの正解は1番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-え",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述えの正解は2番。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-お",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述おの正解は1番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-あ",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述あ。船舶局及び船舶地球局の欄は、国際通信を行う場合の書類として局名録や海上移動業務等で使用する便覧を列挙しているが、この憲章、条約、無線通信規則自体は列挙していない。したがって、要しないもの、を意味する2が条文に整合する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-い",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述い。第38条第1項の表一、二、が、無線局の免許の申請書の添付書類の写し、を明示している。再免許局についての範囲や省略提出書類に関する補足も置かれており、対象船舶局では備付けを要するため1に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-う",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述う。第38条第1項の表一、五、は、船舶局及び船舶地球局の備付書類として、無線従事者選解任届の写し、を列挙している。さらに同条第7項第四号も、電子申請等の場合にその電磁的記録を表示する方法で備付けとできる対象に挙げており、備付義務の存在を裏付けるため1に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-え",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述え。第38条の船舶局及び船舶地球局の欄は備付書類を具体的に列挙しているが、その中に、無線設備等の検査実施報告書の写し、はない。提示された直接条文だけを適用すれば、備付けを要しないものとして2に分類される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-お",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述お。第38条第1項の表一、八、が設問と同じ、海上移動業務及び海上移動衛星業務で使用する便覧、を掲げ、括弧書きで、国際通信を行う船舶局及び船舶地球局の場合に限る、とします。設問の局は国際通信を行う船舶局なので条件を満たし、1に当たります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正答は、記述あが2番、記述いが1番、記述うが1番、記述えが2番、記述おが1番です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "国際電気通信連合憲章、国際電気通信連合条約及び無線通信規則",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "ア",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "国際電気通信連合憲章、国際電気通信連合条約及び無線通信規則",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "無線局の免許の申請書の添付書類の写し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無線局の免許の申請書の添付書類の写し",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "無線従事者選解任届の写し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無線従事者選解任届の写し",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "無線設備等の検査実施報告書の写し",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "無線設備等の検査実施報告書の写し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "海上移動業務及び海上移動衛星業務で使用する便覧",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-お"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "海上移動業務及び海上移動衛星業務で使用する便覧",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-お"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ]
+}

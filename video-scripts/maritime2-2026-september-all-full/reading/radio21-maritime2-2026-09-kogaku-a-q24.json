@@ -1,0 +1,388 @@
+{
+  "question_id": "radio21-maritime2-2026-09-kogaku-a-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、捜索救助用レーダートランスポンダ(SART)について述べたものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+    "conditions": [
+      "ア　使用周波数帯は、3〔GHz〕帯である。",
+      "イ　動作スイッチを接(ON)にすると、待ち受け受信を開始する。",
+      "ウ　捜索側のレーダー電波を受信すると、自動的に同じ周波数帯の応答信号を送り返す。",
+      "エ　捜索側のレーダー電波を受信すると、その存在と接近情報を間欠音や光によって遭難者に知らせる。",
+      "オ　SARTから送信された応答信号を捜索船又は救難用航空機が受信したとき、レーダーの画面に表示される数値からSARTまでの距離のみを知ることができる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "ア2、イ1、ウ1、エ1、オ2",
+    "answer_official_slots": {
+      "ア": "2",
+      "イ": "1",
+      "ウ": "1",
+      "エ": "1",
+      "オ": "2"
+    },
+    "answer_mode": "binary"
+  },
+  "ask": {
+    "text": "捜索救助用レーダー応答器の各記述に当てはまる番号を選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。捜索救助用レーダー応答器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、捜索救助用レーダートランスポンダ、エスエーアールティー、について述べたものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述あ。使用周波数帯は、3ギガヘルツ帯である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述い。動作スイッチを接、オン、にすると、待ち受け受信を開始する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述う。捜索側のレーダー電波を受信すると、自動的に同じ周波数帯の応答信号を送り返す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述え。捜索側のレーダー電波を受信すると、その存在と接近情報を間欠音や光によって遭難者に知らせる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述お。エスエーアールティーから送信された応答信号を捜索船又は救難用航空機が受信したとき、レーダーの画面に表示される数値からエスエーアールティーまでの距離のみを知ることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "捜索救助用レーダー応答器の各記述に当てはまる番号を選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-あ",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述あの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-い",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述いの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-う",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述うの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-え",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述えの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-お",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述おの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-あ",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述あ。アは誤り。レーダーエスエーアールティーは9ギガヘルツ帯、エックスバンド、用であり、3ギガヘルツ帯、エスバンド、ではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-い",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述い。イは正しい。オンで待受受信に入り、捜索側のレーダー照射に応じて応答する。常時自発送信だけをする装置ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-う",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述う。ウは正しい。受けた9ギガヘルツ帯レーダーの信号に応答して同じ帯域に応答信号を返す。まったく別の3ギガヘルツ帯へ変換して返すのではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-え",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述え。エは正しい。レーダーの照射に応答したことと接近の状況を音や光の動作によって遭難者へ知らせます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-お",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述お。オは誤り。応答はレーダー画面上に一連のマーク等として現れ、距離に加えて方位も把握できます。距離のみを数値表示する装置ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正答は、記述あが2番、記述いが1番、記述うが1番、記述えが1番、記述おが2番です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "使用周波数帯は、3〔GHz〕帯である。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "ア",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "使用周波数帯は、3〔GHz〕帯である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "動作スイッチを接(ON)にすると、待ち受け受信を開始する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "動作スイッチを接(ON)にすると、待ち受け受信を開始する。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "捜索側のレーダー電波を受信すると、自動的に同じ周波数帯の応答信号を送り返す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "捜索側のレーダー電波を受信すると、自動的に同じ周波数帯の応答信号を送り返す。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "捜索側のレーダー電波を受信すると、その存在と接近情報を間欠音や光によって遭難者に知らせる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "捜索側のレーダー電波を受信すると、その存在と接近情報を間欠音や光によって遭難者に知らせる。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "SARTから送信された応答信号を捜索船又は救難用航空機が受信したとき、レーダーの画面に表示される数値からSARTまでの距離のみを知ることができる。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-お"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "SARTから送信された応答信号を捜索船又は救難用航空機が受信したとき、レーダーの画面に表示される数値からSARTまでの距離のみを知ることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-お"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SART",
+      "meaning": "英字または略記",
+      "reading": "エスエーアールティー"
+    },
+    {
+      "literal": "(",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "〔GHz〕",
+      "meaning": "変数または値の単位",
+      "reading": "ギガヘルツ"
+    },
+    {
+      "literal": "ON",
+      "meaning": "文中の表記",
+      "reading": "オン"
+    },
+    {
+      "literal": "GHz",
+      "meaning": "数値に付く単位",
+      "reading": "ギガヘルツ"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字または略記",
+      "reading": "エックス"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字または略記",
+      "reading": "エス"
+    }
+  ]
+}
