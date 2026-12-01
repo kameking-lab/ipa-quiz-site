@@ -1,0 +1,298 @@
+{
+  "question_id": "jken-system-260913-js01-q1-8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs01.pdf#page=3",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs01.pdf"
+  },
+  "original": {
+    "prompt": "次の命令網羅に関する記述中の                           に入れるべき適切な字句を解答\n         群から選べ。\n\n             命令網羅とは，プログラム内のすべての実行可能な命令を，少なくとも１回は実行\n         するようにテスト用データを設計する手法である。\n             ここで，次の流れ図で命令網羅を考える。\n\n                                                  No\n                                  X ＞ 10\n\n                                      Yes\n\n                                  処理Ａ                   処理Ｂ\n\n                                                  No\n                                  Y ＞ 10\n\n                                     Yes\n                                  処理Ｃ\n\n                                           図    流れ図\n\n             この時必要なテストデータの最小の組み合せは２件になり，(X, Y)の形で表現する\n         と     (8)   である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(0, 0) と (0, 11)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(0, 11) と (11, 0)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(11, 0) と (11, 10)"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label": "問題1 解答欄8"
+  },
+  "ask": {
+    "text": "空欄8に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。流れ図と命令網羅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の命令網羅に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。命令網羅とは、プログラム内のすべての実行可能な命令を、少なくとも1回は実行するようにテスト用データを設計する手法である。ここで、次の流れ図で命令網羅を考える。流れ図では、エックスが10を超えると処理エーに進み、超えないと処理ビーに進みます。処理ビーの後、ワイが10を超えると処理シーに進み、超えなければ終了します。この時必要なテストデータの最小の組み合せは2件になり、エックス、 ワイ、の形で表現すると空欄8 である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "流れ図は、変数エックスが10を超えると処理エーへ、超えないと処理ビーへ進みます。処理ビーからは変数ワイが10を超える場合だけ処理シーに進みます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。組、0と0、 と 組、0と11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。組、0と11、 と 組、11と0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。組、11と0、 と 組、11と10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄8に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。2組の入力で、実行できる全ての命令を通れるかを見ます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの最初の組は0と11です。入力から分岐をたどるとBとCを通ります。次の11と0はAを通ります。2組を合わせてA、B、Cを全部実行できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "同じ命令ばかり試さないよう、2つの通り道を組にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(0, 0) と (0, 11)",
+      "error_span": "(0, 0) と (0, 11)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(0, 11) と (11, 0)",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(11, 0) と (11, 10)",
+      "error_span": "(11, 0) と (11, 10)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ",",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "文字のラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文字のラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "(0, 0)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、0と0、"
+    },
+    {
+      "literal": "(0, 11)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、0と11、"
+    },
+    {
+      "literal": "(11, 0)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、11と0、"
+    },
+    {
+      "literal": "(11, 10)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、11と10、"
+    },
+    {
+      "literal": "(0,11)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、0と11、"
+    },
+    {
+      "literal": "(11,0)",
+      "meaning": "順序を持つ二つの値",
+      "reading": "組、11と0、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "命令を通る入力",
+      "rows": [
+        [
+          "入力 (0, 11)",
+          "BとC"
+        ],
+        [
+          "入力 (11, 0)",
+          "A"
+        ],
+        [
+          "2組の合計",
+          "A・B・C"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs01-p4.png"
+  ]
+}

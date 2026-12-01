@@ -1,0 +1,305 @@
+{
+  "question_id": "gijutsushi1-keiei-2025-III-13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=17"
+  },
+  "original": {
+    "prompt": "以下の製品規格、製品特性から算出される両側規格における工程能力指数の値として、最も近いものはどれか。",
+    "conditions": [
+      "【製品規格・製品特性】製品規格は、下限を8.0cm,上限を12.0cmとする。",
+      "製品特性は、正規分布で平均10.0cm,標準偏差0.5cmとする。",
+      "参照区間は,6σとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "0.4"
+      },
+      {
+        "label_official": "②",
+        "text": "1.3"
+      },
+      {
+        "label_official": "③",
+        "text": "2.5"
+      },
+      {
+        "label_official": "④",
+        "text": "3.3"
+      },
+      {
+        "label_official": "⑤",
+        "text": "8.0"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "工程能力指数。最も近いものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。工程能力指数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の製品規格、製品特性から算出される両側規格における工程能力指数の値として、最も近いものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "製品規格、製品特性、製品規格は、下限を8.0センチメートル、上限を12.0センチメートルとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "製品特性は、正規分布で平均10.0センチメートル、標準偏差0.5センチメートルとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "参照区間は、6シグマとする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。0.4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。1.3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。2.5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。3.3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。8.0。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程能力指数。最も近いものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は2番。製品が合格する幅を、普段の製品に見られるばらつきの幅と比べます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "規格は下限8.0、上限12.0センチメートルだから、合格する幅は4.0センチメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "参照区間は標準偏差0.5センチメートルの6倍です。幅は3.0センチメートルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "4.0を3.0で割ると約1.33。選択肢では1.3が最も近くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "両側規格の工程能力指数では、規格の全幅を標準偏差6個分の幅で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "0.4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "1.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct-2"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "3.3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "8.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "σ",
+      "meaning": "ギリシャ文字",
+      "reading": "シグマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "両側規格の工程能力指数",
+      "rows": [
+        [
+          "規格幅",
+          "12.0 − 8.0 = 4.0 cm"
+        ],
+        [
+          "参照区間",
+          "6 × 0.5 = 3.0 cm"
+        ],
+        [
+          "指数",
+          "4.0 ÷ 3.0 ≈ 1.33"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "規格の下限・上限",
+          "8.0 cm・12.0 cm"
+        ],
+        [
+          "標準偏差・参照区間",
+          "0.5 cm・6σ"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

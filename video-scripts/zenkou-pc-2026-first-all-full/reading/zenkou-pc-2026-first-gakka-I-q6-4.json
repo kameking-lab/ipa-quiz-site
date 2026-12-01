@@ -1,0 +1,335 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q6-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=20",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28",
+    "attribution": "出典：公益社団法人全国工業高等学校長協会 第51回パソコン利用技術検定試験 1級筆記。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "図の表１〜表４を参照し、次のSQL文で出力される表を選びなさい。\nSELECT kokyaku.k_id, kokyaku.k_name FROM denpyou, tyuumon, kokyaku\nWHERE tyuumon.k_id = kokyaku.k_id AND denpyou.d_id = tyuumon.d_id AND denpyou.id\nIN(22, 24);",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2007010 安部電気 / 2003003 渡辺商会"
+      },
+      {
+        "label_official": "イ",
+        "text": "2005006 会田自動車 / 2005009 沢田電気工事"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2005006 会田自動車 / 2005009 沢田電気工事 / 2027015 鈴木工務店"
+      },
+      {
+        "label_official": "エ",
+        "text": "2007001 工房渡辺 / 2004005 鈴木珈琲"
+      },
+      {
+        "label_official": "オ",
+        "text": "2005009 沢田電気工事"
+      },
+      {
+        "label_official": "カ",
+        "text": "2037013 香川製粉"
+      },
+      {
+        "label_official": "キ",
+        "text": "2005006 会田自動車 / 2037013 香川製粉"
+      }
+    ],
+    "answer_official_label": "キ",
+    "question_label": "【6】(4)"
+  },
+  "ask": {
+    "text": "この文で出力される表を選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。指定明細の顧客検索。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表1から表4の条件に基づき、次のエスキューエル文で出力される表を選びなさい。セレクト コキャク、ドット、ケー、アンダーバー、アイディー、 コキャク、ドット、ケー、アンダーバー、ネーム フロム デンピョウ、 チュウモン、 コキャク。ウェア チュウモン、ドット、ケー、アンダーバー、アイディー イコール コキャク、ドット、ケー、アンダーバー、アイディー アンド デンピョウ、ドット、ディー、アンダーバー、アイディー イコール チュウモン、ドット、ディー、アンダーバー、アイディー アンド デンピョウ、ドット、id。IN括弧、22、 24、括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "表1の明細idが22の行では、伝票番号が11、商品番号が1103、数量が1です。明細idが24の行では、伝票番号が13、商品番号が1104、数量が3です。表3の伝票番号11の顧客番号は2005006、伝票番号13の顧客番号は2037013です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1行目、2007010 安部電気。2行目、2003003 渡辺商会。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1行目、2005006 会田自動車。2行目、2005009 沢田電気工事。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1行目、2005006 会田自動車。2行目、2005009 沢田電気工事。3行目、2027015 鈴木工務店。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1行目、2007001 工房渡辺。2行目、2004005 鈴木珈琲。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。1行目、2005009 沢田電気工事。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。1行目、2037013 香川製粉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。1行目、2005006 会田自動車。2行目、2037013 香川製粉。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この文で出力される表を選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[キ]",
+      "say": "正解はキ。番号22と24は顧客番号ではなく、まず伝票の明細を指定する番号です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは会田自動車と香川製粉です。明細22は伝票11、明細24は伝票13です。注文表からそれぞれの顧客番号を引き、顧客表で名前を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[キ]",
+      "say": "明細番号から順に伝票番号、顧客番号、顧客名へ進みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2007010 安部電気 / 2003003 渡辺商会",
+      "error_span": "2007010 安部電気 / 2003003 渡辺商会",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2005006 会田自動車 / 2005009 沢田電気工事",
+      "error_span": "2005006 会田自動車 / 2005009 沢田電気工事",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2005006 会田自動車 / 2005009 沢田電気工事 / 2027015 鈴木工務店",
+      "error_span": "2005006 会田自動車 / 2005009 沢田電気工事 / 2027015 鈴木工務店",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2007001 工房渡辺 / 2004005 鈴木珈琲",
+      "error_span": "2007001 工房渡辺 / 2004005 鈴木珈琲",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "2005009 沢田電気工事",
+      "error_span": "2005009 沢田電気工事",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "2037013 香川製粉",
+      "error_span": "2037013 香川製粉",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "correct",
+      "judgement_span": "2005006 会田自動車 / 2037013 香川製粉",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "原文の記号",
+      "reading": " イコール "
+    },
+    {
+      "literal": ",",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ";",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "略語の読み",
+      "reading": "エスキューエル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "明細から顧客を探す",
+      "rows": [
+        [
+          "明細22 → 伝票11",
+          "会田自動車"
+        ],
+        [
+          "明細24 → 伝票13",
+          "香川製粉"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/zenkou-pc/51-1-sql-tables.png"
+  ]
+}

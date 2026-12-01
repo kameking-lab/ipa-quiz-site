@@ -1,0 +1,246 @@
+{
+  "question_id": "jken-system-260913-js01-q2-6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs01.pdf#page=5",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs01.pdf"
+  },
+  "original": {
+    "prompt": "検査するビット列には検査用の1ビットを付加します。偶数パリティでは総数が偶数になるようにします。\n\n次の水平垂直パリティに関する記述中の                      に入れるべき適切な字\n  句を解答群から選べ。なお(1)は設問１と同じ解答が入る。\n\n      水平垂直パリティとは，水平方向と垂直方向のパリティチェックを組み合わせるこ\n  とで誤ったビットの位置を特定するものである。なお，ここでは，どちらも偶数パリ\n  ティを使う。\n\n          次の図は，4 ビットのデータ４件で水平垂直パリティを表したものであり，「X」は\n           (1)     を表している。\n          この図では，行          (5)   と列     (6)   が交差するビットが誤っている。\n\n                                 列1   列2      列3   列4         X\n                           行1    1      0     1    0          0\n                           行2    0      1     1    0          1\n                           行3    1      1     0    0          0\n                           行4    0      0     1    1          0\n                            X    0      0     1    0\n\n                                 図    水平垂直パリティ\n\n          このように，水平垂直パリティチェックを用いることで，１ビットの誤りであれば，\n         ビット位置を特定して訂正することができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "エ",
+    "question_label": "問題2 解答欄6"
+  },
+  "ask": {
+    "text": "水平垂直パリティで空欄6に入る適切な番号はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。行と列のビット検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "検査するビット列には検査用の1ビットを付加します。偶数パリティでは1の総数が偶数になるようにします。次の水平垂直パリティに関する記述中の空欄に入れるべき適切な字句を解答群から選べ。なお、1、は設問1と同じ解答が入る。水平垂直パリティとは、水平方向と垂直方向のパリティチェックを組み合わせることで誤ったビットの位置を特定するものである。なお、ここでは、どちらも偶数パリティを使う。次の図は、4 ビットのデータ4件で水平垂直パリティを表したものであり、エックス、は空欄1 を表している。この図では、行空欄5 と列空欄6 が交差するビットが誤っている。水平垂直パリティの表です。列は1、2、3、4、エックスの順です。行1は1、0、1、0、0。行2は0、1、1、0、1。行3は1、1、0、0、0。行4は0、0、1、1、0。行エックスは列1から4まで、0、0、1、0です。このように、水平垂直パリティチェックを用いることで、1ビットの誤りであれば、ビット位置を特定して訂正することができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水平垂直パリティで空欄6に入る適切な番号はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。縦にも偶数の約束があります。列ごとに1を数えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは4列目です。この列だけ1が1個なので奇数です。先に分かった行の情報と合わせると、1個の誤りがある場所は2行目の4列目です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "行と列の両方を調べると、1個の誤りでは交点が分かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "文字のラベル",
+      "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "縦横パリティ",
+      "rows": [
+        [
+          "該当する行",
+          "2行目"
+        ],
+        [
+          "該当する列",
+          "4列目"
+        ],
+        [
+          "1ビットの誤り",
+          "行と列の交点"
+        ]
+      ]
+    }
+  ]
+}

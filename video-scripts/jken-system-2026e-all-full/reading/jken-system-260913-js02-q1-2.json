@@ -1,0 +1,336 @@
+{
+  "question_id": "jken-system-260913-js02-q1-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs02.pdf#page=3",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs02.pdf"
+  },
+  "original": {
+    "prompt": "問題１    次のデータ構造に関する記述を読み，各設問に答えよ。\n\n      単方向リストは，データを格納する要素と，次の要素の場所を示すポインタをセッ\n  トで管理するデータ構造である。データの追加や削除をポインタのつなぎ替えだけで\n  行えるため，データ処理を効率的に行うことができる。\n\n  [単方向リストの説明]\n      本問では，単方向リスト list を配列を用いた構造体で管理し，次のように表記す\n  る。なお，添字は 0 から始まる。\n      ・list[i].data：配列の i 番目の要素のデータ\n      ・list[i].next：配列の i 番目の要素の次ポインタ（次の要素の添字）\n      先頭の要素の添字は変数 head に格納されているため，list[head].data と記述する\n  ことで先頭のデータにアクセスできる。\n      なお，単方向リスト list には十分な領域があり，１つ以上のデータが格納されてい\n  るものとする。単方向リスト list の終端データの次ポインタには-1 が格納されてい\n  る。\n\n  [変数の説明]\n      head：リストの先頭要素が格納されている配列 list の添字。\n      del：単方向リストから探し出して削除したいデータを格納する変数。事前に入力さ\n         れているものとする。\n      i：リストを先頭から順にたどるための，現在調べている要素の添字を格納する変数。\n      prev：要素を削除する際の次ポインタのつなぎ替えに使用する変数。現在調べてい\n          る要素 list[i]の１つ前の要素の添字を保持する。\n\n次のデータ処理に関する記述中の               □   に入れるべき適切な字句を解\n              答群から選べ。\n\n               単方向リストにおけるデータの挿入と削除の仕組みについて考える。初期状態とし\n              て，表のようにデータが格納されている。なお，head には 0 が格納されている。\n\n                                  表   単方向リスト（初期状態）\n                   添字 i          0          1    2           3         …\n                list[i].data     10         30   20                    …\n                list[i].next     2          -1   1                     …\n\n               データの挿入では，データ「10」と「20」の間に，新しいデータ「15」を挿入する。\n              新しいデータは空いている添字 3 の要素に格納する。挿入処理では，まず list[3].data\n              に 15 を格納し，次にポインタをつなぎ替える。具体的には，元の順番である「10 →\n              20」を「10 → 15 → 20」にするため，list[3].next には            (1)   が格納され，\n              list[0].next には   (2)   が格納される。\n               次にデータの削除では，上記で挿入した後の状態から，データ「20」を削除する。\n              データ「20」は添字 2 の要素に格納されている。これをリストから切り離すためには，\n              その直前の要素であるデータ「15」の次ポインタをつなぎ替える必要がある。処理の\n              結果，list[3].next には      (3)   が格納される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "-1"
+      },
+      {
+        "label_official": "イ",
+        "text": "0"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1"
+      },
+      {
+        "label_official": "エ",
+        "text": "2"
+      },
+      {
+        "label_official": "オ",
+        "text": "3"
+      }
+    ],
+    "answer_official_label": "オ",
+    "question_label": "問題1 解答欄2"
+  },
+  "ask": {
+    "text": "空欄2に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。単方向リストの挿入と削除。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題1 次のデータ構造に関する記述を読み、各設問に答えよ。単方向リストは、データを格納する要素と、次の要素の場所を示すポインタをセットで管理するデータ構造である。データの追加や削除をポインタのつなぎ替えだけで行えるため、データ処理を効率的に行うことができる。単方向リストの説明、本問では、単方向リスト list を配列を用いた構造体で管理し、次のように表記する。なお、添字は 0 から始まる。listの添字アイのデータ、配列の アイ 番目の要素のデータ。listの添字アイの次ポインタ、配列の アイ 番目の要素の次ポインタ、次の要素の添字、先頭の要素の添字は変数 head に格納されているため、listの添字headのデータ と記述することで先頭のデータにアクセスできる。なお、単方向リスト list には十分な領域があり、1つ以上のデータが格納されているものとする。単方向リスト list の終端データの次ポインタにはマイナス1 が格納されている。変数の説明、head、リストの先頭要素が格納されている配列 list の添字。del、単方向リストから探し出して削除したいデータを格納する変数。事前に入力されているものとする。アイ、リストを先頭から順にたどるための、現在調べている要素の添字を格納する変数。prev、要素を削除する際の次ポインタのつなぎ替えに使用する変数。現在調べている要素 listの添字アイの1つ前の要素の添字を保持する。次のデータ処理に関する記述中の空欄に入れるべき適切な字句を解答群から選べ。単方向リストにおけるデータの挿入と削除の仕組みについて考える。初期状態として、表のようにデータが格納されている。なお、head には 0 が格納されている。単方向リストの初期状態です。添字0のデータは10、次ポインタは2。添字1のデータは30、次ポインタはマイナス1。添字2のデータは20、次ポインタは1。添字3のデータと次ポインタの欄は空です。データの挿入では、データ、10、と、20、の間に、新しいデータ、15、を挿入する。新しいデータは空いている添字 3 の要素に格納する。挿入処理では、まず listの添字3のデータに 15 を格納し、次にポインタをつなぎ替える。具体的には、元の順番である、10 の次に 20、を、10 の次に 15 の次に 20、にするため、listの添字3の次ポインタ には空欄1 が格納され、listの添字0の次ポインタ には空欄2 が格納される。次にデータの削除では、上記で挿入した後の状態から、データ、20、を削除する。データ、20、は添字 2 の要素に格納されている。これをリストから切り離すためには、その直前の要素であるデータ、15、の次ポインタをつなぎ替える必要がある。処理の結果、listの添字3の次ポインタ には空欄3 が格納される。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄2に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオ。新しいデータを間に入れたら、その手前からも新しい場所へつなぎます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは3です。10のすぐ後ろに15を入れます。15は場所3なので、10が入る場所0の次の欄を3に変えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[オ]",
+      "say": "場所0から場所3へ向きを変えると、10の次に15をたどれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "-1",
+      "error_span": "-1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": "0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": "2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "3",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "list[i].data",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字iのデータ"
+    },
+    {
+      "literal": "list[i].next",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字iの次ポインタ"
+    },
+    {
+      "literal": "list[head].data",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字headのデータ"
+    },
+    {
+      "literal": "list[i]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字i"
+    },
+    {
+      "literal": "list[3].data",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字3のデータ"
+    },
+    {
+      "literal": "list[3].next",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字3の次ポインタ"
+    },
+    {
+      "literal": "list[0].next",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "listの添字0の次ポインタ"
+    },
+    {
+      "literal": "→",
+      "meaning": "順序",
+      "reading": "の次に "
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "i",
+      "meaning": "文字のラベル",
+      "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "10の次を更新",
+      "rows": [
+        [
+          "手前のデータ10",
+          "場所0"
+        ],
+        [
+          "新しいデータ15",
+          "場所3"
+        ],
+        [
+          "更新",
+          "場所0の次を3へ"
+        ]
+      ]
+    }
+  ]
+}

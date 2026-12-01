@@ -1,0 +1,501 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q4-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=19",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28",
+    "attribution": "出典：公益社団法人全国工業高等学校長協会 第51回パソコン利用技術検定試験 1級筆記。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "次のSQL文の（c）にあてはまる語句を選びなさい。\n表１「denpyou」、表２「syouhin」から、d_idとd_id毎の数量の合計と合計金額、合計金額に対する消費税（10%）をそれぞれitems、total、taxとしてtotalの昇順に取り出すSQL文。\nSELECT denpyou.d_id, (a)(denpyou.t_qty) AS items, (a)(syouhin.s_price * denpyou.t_qty)\nAS (b), (a)(syouhin.s_price * denpyou.t_qty * 0.1) AS tax\nFROM denpyou, syouhin\nWHERE denpyou.s_id = syouhin.s_id\n(c) denpyou.d_id\n(d) (a)(syouhin.s_price * denpyou.t_qty) (e);",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "COUNT"
+      },
+      {
+        "label_official": "イ",
+        "text": "ORDER BY"
+      },
+      {
+        "label_official": "ウ",
+        "text": "AND"
+      },
+      {
+        "label_official": "エ",
+        "text": "OR"
+      },
+      {
+        "label_official": "オ",
+        "text": "MAX"
+      },
+      {
+        "label_official": "カ",
+        "text": "HAVING BY"
+      },
+      {
+        "label_official": "キ",
+        "text": "DESC"
+      },
+      {
+        "label_official": "ク",
+        "text": "items"
+      },
+      {
+        "label_official": "ケ",
+        "text": "SUM"
+      },
+      {
+        "label_official": "コ",
+        "text": "GROUP BY"
+      },
+      {
+        "label_official": "サ",
+        "text": "ASC"
+      },
+      {
+        "label_official": "シ",
+        "text": "total"
+      }
+    ],
+    "answer_official_label": "コ",
+    "question_label": "【4】(c)"
+  },
+  "ask": {
+    "text": "エスキューエル文の空欄シーに当てはまる語句を選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。エスキューエルの集計と並べ替え。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエスキューエル文の空欄シー にあてはまる語句を選びなさい。表1、デンピョウ、表2、ショウヒン、から、ディー、アンダーバー、アイディーとディー、アンダーバー、アイディー毎の数量の合計と合計金額、合計金額に対する消費税、10パーセント、をそれぞれアイテムズ、トータル、タックスとしてトータルの昇順に取り出すエスキューエル文。セレクト デンピョウ、ドット、ディー、アンダーバー、アイディー、 空欄エー 括弧、デンピョウ、ドット、ティー、アンダーバー、キューティーワイ、括弧閉じ アズ アイテムズ、 空欄エー 括弧、ショウヒン、ドット、エス、アンダーバー、プライス 掛ける デンピョウ、ドット、ティー、アンダーバー、キューティーワイ、括弧閉じ。アズ 空欄ビー 、 空欄エー 括弧、ショウヒン、ドット、エス、アンダーバー、プライス 掛ける デンピョウ、ドット、ティー、アンダーバー、キューティーワイ 掛ける 0点1、括弧閉じ アズ タックス。フロム デンピョウ、 ショウヒン。ウェア デンピョウ、ドット、エス、アンダーバー、アイディー イコール ショウヒン、ドット、エス、アンダーバー、アイディー。空欄シー デンピョウ、ドット、ディー、アンダーバー、アイディー。空欄ディー 空欄エー 括弧、ショウヒン、ドット、エス、アンダーバー、プライス 掛ける デンピョウ、ドット、ティー、アンダーバー、キューティーワイ、括弧閉じ 空欄イー。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。カウント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オーダーバイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アンド。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。オア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。マックス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。ハビングバイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。ディーイーエスシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。アイテムズ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。サム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。グループバイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[サ]",
+      "say": "サ。エーエスシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "サ"
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[シ]",
+      "say": "シ。トータル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "シ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスキューエル文の空欄シーに当てはまる語句を選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[コ]",
+      "say": "正解はコ。明細を全部ひとまとめにすると、どの伝票にいくら掛かったか分かりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コのグループバイで伝票番号を指定します。同じ番号を持つ明細が集まるので、数量や金額を伝票ごとに計算できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。ORDER BYは並べ替えの指定で、グループ分けに使うのはGROUP BYです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[コ]",
+      "say": "集計する単位が伝票なら、分けるキーも伝票番号です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "コ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "COUNT",
+      "error_span": "COUNT",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ORDER BY",
+      "error_span": "ORDER BY",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "AND",
+      "error_span": "AND",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "OR",
+      "error_span": "OR",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "MAX",
+      "error_span": "MAX",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "HAVING BY",
+      "error_span": "HAVING BY",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "incorrect",
+      "judgement_span": "DESC",
+      "error_span": "DESC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "items",
+      "error_span": "items",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "incorrect",
+      "judgement_span": "SUM",
+      "error_span": "SUM",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "correct",
+      "judgement_span": "GROUP BY",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "サ",
+      "verdict": "incorrect",
+      "judgement_span": "ASC",
+      "error_span": "ASC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "シ",
+      "verdict": "incorrect",
+      "judgement_span": "total",
+      "error_span": "total",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "略語の読み",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の記号",
+      "reading": " イコール "
+    },
+    {
+      "literal": "%",
+      "meaning": "原文の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ",",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ";",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "文字のラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "文字のラベル",
+      "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "伝票単位の集計",
+      "rows": [
+        [
+          "分けるキー",
+          "伝票番号 d_id"
+        ],
+        [
+          "指定する句",
+          "GROUP BY"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+{
+  "question_id": "cg-engineer-expert-2026-early-02d",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2026/a/exp_cg_26a.pdf#page=11",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2026/a/an03-exp_cg_26a.pdf",
+    "attribution": "出典：公益財団法人画像情報教育振興協会（CG-ARTS）2026年前期 CGエンジニア検定 エキスパート。"
+  },
+  "original": {
+    "prompt": "図４〈1〉の図形を図４〈2〉の図形に変換するために，式①において変換行列M を2つの行列の積で表現したものはどれか．ただし，図４〈1〉の図形は図１の図形と同一である． Y Z X Y' Z' X'",
+    "conditions": [
+      "右手座標系での3次元座標変換です。変換前の座標はX、Y、Z、変換後の座標はXダッシュ、Yダッシュ、Zダッシュです。同次座標の式1は、変換後のX、Y、Zと1を上から並べた列ベクトルが、4行4列の変換行列Mに、変換前のX、Y、Zと1を上から並べた列ベクトルを掛けたものに等しいという式です。座標軸の目盛り間隔は1です。座標軸まわりの回転の正方向は、各軸の正方向から原点を見たときの反時計回りです。",
+      "図1のけん玉では、緑の大皿がX軸の正方向、青の小皿が負方向にあります。赤い玉がY軸の正方向、けんの底の中皿が負方向です。けん玉の対称面はXY平面と一致します。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アの行列の組"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの行列の組"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ウの行列の組"
+      },
+      {
+        "label_official": "エ",
+        "text": "エの行列の組"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label": "第2問d"
+  },
+  "ask": {
+    "text": "図4の変換を表す二つの行列の積はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。二つの座標変換の積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図4の1の図形を図4の2の図形に変換するために、式1番において変換行列エム を2つの行列の積で表現したものはどれか。ただし、図4の1の図形は図1の図形と同一である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図4の1では赤い玉が上で、けんの底が下です。2では同じ二つの部分の上下が逆になり、けん玉の中心がエックス軸の正方向へずれています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "右手座標系での3次元座標変換です。変換前の座標はエックス、ワイ、ゼット、変換後の座標はエックスダッシュ、ワイダッシュ、ゼットダッシュです。同次座標の式1は、変換後のエックス、ワイ、ゼットと1を上から並べた列ベクトルが、4行4列の変換行列エムに、変換前のエックス、ワイ、ゼットと1を上から並べた列ベクトルを掛けたものに等しいという式です。座標軸の目盛り間隔は1です。座標軸まわりの回転の正方向は、各軸の正方向から原点を見たときの反時計回りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "図1のけん玉では、緑の大皿がエックス軸の正方向、青の小皿が負方向にあります。赤い玉がワイ軸の正方向、けんの底の中皿が負方向です。けん玉の対称面はXY平面と一致します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。左の行列。1行目、0、マイナス1、0、0。2行目、1、0、0、0。3行目、0、0、1、0。4行目、0、0、0、1。右の行列。1行目、1、0、0、0。2行目、0、1、0、マイナス1。3行目、0、0、1、0。4行目、0、0、0、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。左の行列。1行目、マイナス1、0、0、0。2行目、0、マイナス1、0、0。3行目、0、0、1、0。4行目、0、0、0、1。右の行列。1行目、1、0、0、マイナス1。2行目、0、1、0、0。3行目、0、0、1、0。4行目、0、0、0、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。左の行列。1行目、1、0、0、0。2行目、0、0、1、0。3行目、0、マイナス1、0、0。4行目、0、0、0、1。右の行列。1行目、1、0、0、0。2行目、0、1、0、1。3行目、0、0、1、0。4行目、0、0、0、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。左の行列。1行目、1、0、0、1。2行目、0、1、0、0。3行目、0、0、1、0。4行目、0、0、0、1。右の行列。1行目、0、0、マイナス1、0。2行目、0、1、0、0。3行目、1、0、0、0。4行目、0、0、0、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図4の変換を表す二つの行列の積はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。右の行列でエックスへマイナス一移動し、左の行列でゼット周りに百八十度回します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの行列の組は、右側が平行移動、左側が回転です。この問題の式では、座標を右に置くので、近い右の行列から働きます。エックスが一減ってから、ゼット軸の周りで半回転します。ワイの正を向いた玉は真下を向きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの左側はゼット周りに九十度です。真下へ向きを変えるには半回転が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの左側はエックス周りです。ワイに向いていた玉が、別の軸であるゼット側へ動きます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの右側はワイ周りに回します。ワイの正を向いた玉は、その軸の周りに回しても下を向きません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "座標を右に置く式では、右側から順に操作を読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの行列の組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "イの行列の組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ウの行列の組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "エの行列の組",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "４〈1〉",
+      "meaning": "図の枝番号",
+      "reading": "４の1"
+    },
+    {
+      "literal": "４〈2〉",
+      "meaning": "図の枝番号",
+      "reading": "４の2"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "M",
+      "meaning": "文字のラベル",
+      "reading": "エム"
+    },
+    {
+      "literal": "X",
+      "meaning": "文字のラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "文字のラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "文字のラベル",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "−",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "積の計算順",
+      "rows": [
+        [
+          "右の行列",
+          "X方向に−1移動"
+        ],
+        [
+          "左の行列",
+          "Z軸に180度回転"
+        ],
+        [
+          "玉の向き",
+          "Yの正から負へ"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "右側の行列",
+          "X方向に−1"
+        ],
+        [
+          "左側の行列",
+          "Z軸に180度"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/cg-engineer-expert/2026-early/02-common.webp",
+    "https://www.kakomon-ai.jp/images/cg-engineer-expert/2026-early/02d-1.webp"
+  ]
+}

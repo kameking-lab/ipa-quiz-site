@@ -1,0 +1,504 @@
+{
+  "question_id": "jken-system-260913-js01-q3-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_mondaijs01.pdf#page=8",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260913_kaitojs01.pdf"
+  },
+  "original": {
+    "prompt": "問題３    次のデータの管理に関する設問を読み，各設問に答えよ。\n\n          コンピュータで効率的にデータを処理するためには，データの格納方法を適切に選択\n         することが重要である。格納方法には，入力順に保存する方式や，一定の計算に基づい\n         て格納位置を決定する方式などがある。\n\n次のデータの格納に関する説明を読み，                                          に入れるべき適切な字\n          句を解答群から選べ。\n\n              データのキー値を基にして，データの格納場所を求める方法がある。\n              ここでは，要素数が 100 個の１次元配列 TBL に次の規則に従って入力データ X を格\n          納する。なお，入力データは正の値であり，配列の要素はすべて-1 に初期化され，各\n          配列の添字は 1 から始まる。\n         〔規則〕\n          (1) 以下の式によりハッシュ値 hash1 を求め，TBL[hash1]が-1 ならば，X を TBL[hash1]\n              に格納する。\n               hash1 = (X mod 100)＋1            ※ (a mod b)は，a を b で割った余りを返す。\n          (2) (1)で格納できないときは，以下の式によりハッシュ値 hash2 を求め，TBL[hash2]\n              が-1 ならば，TBL[hash2]に格納する。\n               hash2 = ((X＋3) mod 100)＋1\n          (3) (2)で格納できないときは，TBL[hash2]以降を順次探し，最初に見つかった空き領\n              域に格納する。ただし，配列の末尾からは先頭に戻って探す。\n\n              次は，入力データが，102，203，299，300 を順に格納した後の配列 TBL の内容であ\n          る。\n                           1        2      3         4      5   6    7      8     9     …   100\n                 配列 TBL   300    -1       102    203       -1   -1   -1    -1     -1    …   299\n                               図１       入力データ格納後の配列 TBL の状態\n\n              図１の配列 TBL の状態から，105 を格納する位置を求める。規則(1)により求めた位\n          置は空いているため              (1)       に格納する。続けて，303 を格納する位置を求める。規\n          則(1)により求めた            (2)       は空いていないため規則(2)に進む。規則(2)により求め\n          た位置は空いているため                   (3)     に格納する。さらに，199 を格納する位置を求める。\n          規則(1)により求めた               (4)        は空いていないため規則(2)に進む。規則(2)により求\n          めた      (5)     も空いていないため，規則(3)に進む。                               (5)        以降で最初に見つ\n          かった空いている位置である                        (6)        に格納する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "TBL[1]"
+      },
+      {
+        "label_official": "イ",
+        "text": "TBL[2]"
+      },
+      {
+        "label_official": "ウ",
+        "text": "TBL[3]"
+      },
+      {
+        "label_official": "エ",
+        "text": "TBL[4]"
+      },
+      {
+        "label_official": "オ",
+        "text": "TBL[5]"
+      },
+      {
+        "label_official": "カ",
+        "text": "TBL[6]"
+      },
+      {
+        "label_official": "キ",
+        "text": "TBL[7]"
+      },
+      {
+        "label_official": "ク",
+        "text": "TBL[8]"
+      },
+      {
+        "label_official": "ケ",
+        "text": "TBL[9]"
+      },
+      {
+        "label_official": "コ",
+        "text": "TBL[100]"
+      }
+    ],
+    "answer_official_label": "キ",
+    "question_label": "問題3 解答欄3"
+  },
+  "ask": {
+    "text": "空欄3に入れるべき適切な字句はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。配列へのデータ格納。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題3 次のデータの管理に関する設問を読み、各設問に答えよ。コンピュータで効率的にデータを処理するためには、データの格納方法を適切に選択することが重要である。格納方法には、入力順に保存する方式や、一定の計算に基づいて格納位置を決定する方式などがある。次のデータの格納に関する説明を読み、空欄に入れるべき適切な字句を解答群から選べ。データのキー値を基にして、データの格納場所を求める方法がある。ここでは、要素数が 100 個の1次元配列 ティービーエル に次の規則に従って入力データ エックス を格納する。なお、入力データは正の値であり、配列の要素はすべてマイナス1 に初期化され、各配列の添字は 1 から始まる。規則。規則1。以下の式によりハッシュ値 hash1 を求め、ティービーエルの添字hash1がマイナス1 ならば、エックス を ティービーエルの添字hash1に格納する。ハッシュ値hash1は、エックスを100で割った余りに1を足した値です。注記。エー mod ビーは、エーをビーで割った余りを返します。規則2。1、で格納できないときは、以下の式によりハッシュ値 hash2 を求め、ティービーエルの添字hash2がマイナス1 ならば、ティービーエルの添字hash2に格納する。ハッシュ値hash2は、エックスに3を足した結果を100で割り、その余りに1を足した値です。規則3。2、で格納できないときは、ティービーエルの添字hash2以降を順次探し、最初に見つかった空き領域に格納する。ただし、配列の末尾からは先頭に戻って探す。次は、入力データが、102、203、299、300 を順に格納した後の配列 ティービーエル の内容である。入力データ格納後の配列ティービーエルです。添字1は300、2はマイナス1、3は102、4は203。5から9まではそれぞれマイナス1。途中を省略し、添字100は299です。図1の配列 ティービーエル の状態から、105 を格納する位置を求める。規則1により求めた位置は空いているため空欄1 に格納する。続けて、303 を格納する位置を求める。規則その1により求めた空欄2 は空いていないため規則2に進む。規則2により求めた位置は空いているため空欄3 に格納する。さらに、199 を格納する位置を求める。規則1により求めた空欄4 は空いていないため規則2に進む。規則2により求めた空欄5 も空いていないため、規則3に進む。 空欄5 以降で最初に見つかった空いている位置である空欄6 に格納する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ティービーエルの添字1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ティービーエルの添字2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ティービーエルの添字3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ティービーエルの添字4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ティービーエルの添字5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。ティービーエルの添字6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。ティービーエルの添字7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。ティービーエルの添字8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。ティービーエルの添字9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。ティービーエルの添字100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄3に入れるべき適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[キ]",
+      "say": "正解はキ。最初に求めた場所が埋まっているので、別の式で候補を出します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは表の添字7です。2番目の規則は値303に3を足してから100で割ります。余り6に1を足した7が空いています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[キ]",
+      "say": "303は最初の候補4に入れられず、2番目の候補7に入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "キ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[1]",
+      "error_span": "TBL[1]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[2]",
+      "error_span": "TBL[2]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[3]",
+      "error_span": "TBL[3]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[4]",
+      "error_span": "TBL[4]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[5]",
+      "error_span": "TBL[5]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[6]",
+      "error_span": "TBL[6]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "correct",
+      "judgement_span": "TBL[7]",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[8]",
+      "error_span": "TBL[8]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[9]",
+      "error_span": "TBL[9]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "incorrect",
+      "judgement_span": "TBL[100]",
+      "error_span": "TBL[100]",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TBL[hash1]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字hash1"
+    },
+    {
+      "literal": "TBL[hash2]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字hash2"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "手順番号",
+      "reading": "その1"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "〔",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "〕",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "TBL",
+      "meaning": "略語の読み",
+      "reading": "ティービーエル"
+    },
+    {
+      "literal": "X",
+      "meaning": "文字のラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "a",
+      "meaning": "文字のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "文字のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "TBL[1]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字1"
+    },
+    {
+      "literal": "TBL[2]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字2"
+    },
+    {
+      "literal": "TBL[3]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字3"
+    },
+    {
+      "literal": "TBL[4]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字4"
+    },
+    {
+      "literal": "TBL[5]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字5"
+    },
+    {
+      "literal": "TBL[6]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字6"
+    },
+    {
+      "literal": "TBL[7]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字7"
+    },
+    {
+      "literal": "TBL[8]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字8"
+    },
+    {
+      "literal": "TBL[9]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字9"
+    },
+    {
+      "literal": "TBL[100]",
+      "meaning": "配列の添字または要素の項目",
+      "reading": "TBLの添字100"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の記号",
+      "reading": " イコール "
+    },
+    {
+      "literal": "+",
+      "meaning": "原文の記号",
+      "reading": " 足す "
+    },
+    {
+      "literal": "[",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "303の2番目の候補",
+      "rows": [
+        [
+          "加えてから割る",
+          "303 ＋ 3 = 306"
+        ],
+        [
+          "余りに1を足す",
+          "6 ＋ 1 = 7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "値・加える数・割る数",
+          "303・3・100"
+        ]
+      ]
+    }
+  ]
+}

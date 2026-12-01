@@ -1,0 +1,289 @@
+{
+  "question_id": "gijutsushi1-keiei-2025-III-28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=17"
+  },
+  "original": {
+    "prompt": "ある企業では製品Aと製品Bを製造販売している。製品Aは売上高に占める構成比が75%,変動費率が40%,製品Bは売上高に占める構成比が25%,変動費率が20%である。固定費は、工場の賃料が200千円、店舗の賃料が320千円のとき、この企業の損益分岐点売上高の値として、最も近いものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "185千円"
+      },
+      {
+        "label_official": "②",
+        "text": "500千円"
+      },
+      {
+        "label_official": "③",
+        "text": "800千円"
+      },
+      {
+        "label_official": "④",
+        "text": "1,500千円"
+      },
+      {
+        "label_official": "⑤",
+        "text": "2,080千円"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "損益分岐点売上高。最も近いものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。損益分岐点売上高。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある企業では製品エーと製品ビーを製造販売している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品エーは売上高に占める構成比が75パーセント、変動費率が40パーセント、製品ビーは売上高に占める構成比が25パーセント、変動費率が20パーセントである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "固定費は、工場の賃料が200千円、店舗の賃料が320千円のとき、この企業の損益分岐点売上高の値として、最も近いものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。185千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。500千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。800千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。1500千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。2080千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益分岐点売上高。最も近いものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。売上のうち変動費を引いた残りが、固定費をちょうど賄うところを求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "AとBの売上構成比は75と25パーセント、変動費率は40と20パーセントです。重み付きの変動費率は35パーセントで、売上の65パーセントが残ります。賃料は20万円と32万円で合計52万円。52万円を0.65で割ると80万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "2製品の変動費率を売上構成比で平均し、固定費を賄える売上を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "185千円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "500千円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "800千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "1,500千円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "2,080千円",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct"
+      ],
+      "kind": "calc",
+      "title": "損益分岐点の売上高",
+      "rows": [
+        [
+          "変動費率",
+          "0.75 × 0.40 ＋ 0.25 × 0.20 = 0.35"
+        ],
+        [
+          "固定費",
+          "200 ＋ 320 = 520千円"
+        ],
+        [
+          "売上高",
+          "520 ÷ (1 − 0.35) = 800千円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "A・Bの売上構成比",
+          "75%・25%"
+        ],
+        [
+          "A・Bの変動費率",
+          "40%・20%"
+        ],
+        [
+          "工場・店舗の賃料",
+          "200千円・320千円"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

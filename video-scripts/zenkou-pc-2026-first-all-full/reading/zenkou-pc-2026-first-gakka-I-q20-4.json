@@ -1,0 +1,166 @@
+{
+  "question_id": "zenkou-pc-2026-first-gakka-I-q20-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/51pc_kekka.pdf#page=28",
+    "attribution": "出典：公益社団法人全国工業高等学校長協会 第51回パソコン利用技術検定試験 1級筆記。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "次の記述が適切か答えなさい。\nANSIは工業分野の規格の統一、標準化を行っている国際機関である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_label": "【20】(4)"
+  },
+  "ask": {
+    "text": "記述が適切ならまる、不適切ならばつを選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。工業規格の標準化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述が適切か答えなさい。ANSIは工業分野の規格の統一、標準化を行っている国際機関である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が適切ならまる、不適切ならばつを選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。標準を作る機関は、活動をつなぐ範囲で区別できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述はANSIを「国際機関」としています。ANSIは米国の標準化活動を調整する組織です。国際的な標準化を行うISOなどとは役割が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "ANSIは米国の標準の調整、ISOなどは国際的な標準化です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": "○",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "標準化の機関",
+      "rows": [
+        [
+          "ANSI",
+          "米国の標準化活動を調整"
+        ],
+        [
+          "ISO",
+          "国際標準化機構"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "question_id": "gijutsushi1-keiei-2025-III-30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=17"
+  },
+  "original": {
+    "prompt": "投資案の表に示す5つの投資案のうち,1年後の収益が最も有利な投資案(正味利益)はどれか。",
+    "conditions": [
+      "なお、投資の元金は金利15パーセントで借り入れるものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "A案。投資額200万円、収益額364万円。"
+      },
+      {
+        "label_official": "②",
+        "text": "B案。投資額250万円、収益額423万円。"
+      },
+      {
+        "label_official": "③",
+        "text": "C案。投資額300万円、収益額478万円。"
+      },
+      {
+        "label_official": "④",
+        "text": "D案。投資額350万円、収益額536万円。"
+      },
+      {
+        "label_official": "⑤",
+        "text": "E案。投資額400万円、収益額585万円。"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "投資と元利返済。資案のうち、1年後の収益が最も有利な投資案、正味利益、はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。投資と元利返済。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "投資案の表に示す5つの投資案のうち、1年後の収益が最も有利な投資案、正味利益、はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、投資の元金は金利15パーセントで借り入れるものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。エー案。投資額200万円、収益額364万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。ビー案。投資額250万円、収益額423万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。シー案。投資額300万円、収益額478万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。ディー案。投資額350万円、収益額536万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。イー案。投資額400万円、収益額585万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "投資と元利返済。資案のうち、1年後の収益が最も有利な投資案、正味利益、はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は2番。返済する金額には、借りた元金と1年分の利子が含まれます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "2番のBは250万円を年15パーセントで借りるので、返済は250掛ける1.15で287.5万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "収益423万円から引くと135.5万円です。A、C、D、Eは順に134、133、133.5、125万円なので、Bが最大です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "収益の額だけではなく、元金と利子を返した後に手元に残る額を比べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "A案。投資額200万円、収益額364万円。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "B案。投資額250万円、収益額423万円。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct-2"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "C案。投資額300万円、収益額478万円。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "D案。投資額350万円、収益額536万円。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "E案。投資額400万円、収益額585万円。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略語",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略語",
+      "reading": "イー"
+    },
+    {
+      "literal": "−",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "投資の正味利益",
+      "rows": [
+        [
+          "Bの返済額",
+          "250 × 1.15 = 287.5万円"
+        ],
+        [
+          "Bの正味利益",
+          "423 − 287.5 = 135.5万円"
+        ],
+        [
+          "A・C・D・E",
+          "134・133・133.5・125万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "借入金利",
+          "年15%"
+        ],
+        [
+          "B案の元金・収益",
+          "250万円・423万円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/0f51d78cb2df57e5e203.png"
+  ]
+}

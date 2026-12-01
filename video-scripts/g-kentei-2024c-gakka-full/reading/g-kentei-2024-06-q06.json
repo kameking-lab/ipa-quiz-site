@@ -1,0 +1,287 @@
+{
+  "question_id": "g-kentei-2024-06-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jdla.org/certificate/general/issues/#g-issues_No04",
+    "answer_url": "https://www.jdla.org/certificate/general/issues/#ans",
+    "attribution": "出典：一般社団法人日本ディープラーニング協会「G検定の例題・過去問」 G検定2024#6に出題された過去問題。"
+  },
+  "original": {
+    "prompt": "カルバック・ライブラー情報量 (KL) に関する説明として、最も適切な選択肢を 1 つ選べ",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "2つの確率分布がどの程度異なるかを定量的に評価するための指標である。この指標は非対称であるため、分布Pから見たQと分布Qから見たPの距離は一致しない"
+      },
+      {
+        "label_official": "B",
+        "text": "2つの確率分布がどの程度異なるかを定量的に評価するための指標である。この指標は対称であるため、分布Pから見たQと分布Qから見たPの距離は一致する"
+      },
+      {
+        "label_official": "C",
+        "text": "1つの確率分布がどの程度一様分布に近いかを定量的に評価するための指標である"
+      },
+      {
+        "label_official": "D",
+        "text": "1つの確率分布がどの程度正規分布に近いかを定量的に評価するための指標である"
+      }
+    ],
+    "answer_official_label": "A",
+    "question_label": "第6回・公開Q6"
+  },
+  "ask": {
+    "text": "カルバック、ライブラー情報量の説明として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。二つの確率分布の違い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カルバック、ライブラー情報量 、ケーエル、 に関する説明として、最も適切な選択肢を 1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。2つの確率分布がどの程度異なるかを定量的に評価するための指標である。この指標は非対称であるため、分布ピーから見たキューと分布キューから見たピーの距離は一致しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。2つの確率分布がどの程度異なるかを定量的に評価するための指標である。この指標は対称であるため、分布ピーから見たキューと分布キューから見たピーの距離は一致する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。1つの確率分布がどの程度一様分布に近いかを定量的に評価するための指標である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。1つの確率分布がどの程度正規分布に近いかを定量的に評価するための指標である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "カルバック、ライブラー情報量の説明として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[A]",
+      "say": "正解はエー。二つの確率分布の違いを、向きのある指標で測る説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、二つの分布を比べる順番に意味があるという説明でした。確率分布とは、どの結果がどれくらい起こりやすいかを示すものです。ケーエル情報量では、基準の分布でよく起こる結果を重く見ます。基準を入れ替えると、値は一般に変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、いつも一様分布と比べるという説明でした。一様分布はどの結果も同じ確率ですが、比べる相手をそれに限る決まりはありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、いつも正規分布と比べるという説明でした。正規分布は中央が高い釣り鐘型ですが、これも比較相手の一例です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、二つの分布の違いを測る点は合っています。順番を逆にしても値が一致するという部分が誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[A]",
+      "say": "ケーエル情報量を読むときは、どちらの分布が基準かを確かめます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "この指標は非対称である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "この指標は対称である",
+      "error_span": "この指標は対称である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "一様分布に近いか",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "正規分布に近いか",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧による区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "列挙または節の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "KL",
+      "meaning": "略語の読み",
+      "reading": "ケーエル"
+    },
+    {
+      "literal": "P",
+      "meaning": "文字のラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "文字のラベル",
+      "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "基準を入れ替えたとき",
+      "rows": [
+        [
+          "Pを基準",
+          "Pで起こりやすい結果に重み"
+        ],
+        [
+          "Qを基準",
+          "Qで起こりやすい結果に重み"
+        ]
+      ]
+    }
+  ]
+}

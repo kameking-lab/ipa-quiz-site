@@ -1,0 +1,265 @@
+{
+  "question_id": "g-kentei-2024-04-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jdla.org/certificate/general/issues/#g-issues_No01",
+    "answer_url": "https://www.jdla.org/certificate/general/issues/#ans",
+    "attribution": "出典：一般社団法人日本ディープラーニング協会「G検定の例題・過去問」 G検定2024#4に出題された過去問題。"
+  },
+  "original": {
+    "prompt": "以下の文章を読み、空欄に最もよく当てはまる選択肢を1つ選べ\n\n人工知能は有限の処理能力しかないため、現実に起こりうる問題すべてに対処することができない (　) がある",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "フレーム問題"
+      },
+      {
+        "label_official": "B",
+        "text": "ブラックボックス問題"
+      },
+      {
+        "label_official": "C",
+        "text": "シンボルグラウンディング問題"
+      },
+      {
+        "label_official": "D",
+        "text": "最適化問題"
+      }
+    ],
+    "answer_official_label": "A",
+    "question_label": "第4回・公開Q1"
+  },
+  "ask": {
+    "text": "空欄に最もよく当てはまる選択肢を1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。人工知能の処理能力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の文章を読み、空欄に最もよく当てはまる選択肢を1つ選べ。人工知能は有限の処理能力しかないため、現実に起こりうる問題すべてに対処することができない 空欄 がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。フレーム問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。ブラックボックス問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。シンボルグラウンディング問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。最適化問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に最もよく当てはまる選択肢を1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[A]",
+      "say": "正解はエー。フレーム問題です。現実のすべては調べきれない、という話です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーのフレーム問題は、何を考えるべきかを絞る難しさです。掃除ロボットを思い浮かべてください。前にある椅子は避けますが、隣の部屋の時計まで調べる必要はありません。必要なことだけを選ぶのは、簡単ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーはブラックボックス問題でした。エーアイが答えを出した後で、なぜその答えになったのかを説明しにくい問題です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーはシンボルグラウンディング問題でした。たとえば、犬という文字を、実際の犬の姿や鳴き声とどう結び付けるかが問題です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーの最適化問題は、決めた条件の中で、いちばんよい候補を探すことです。たとえば、いちばん短い通学路を選びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[A]",
+      "say": "フレーム問題では、答えを探す前に、何を考えるかを絞ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "A"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "フレーム問題",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "ブラックボックス問題",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "シンボルグラウンディング問題",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "最適化問題",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "問題ごとに異なる困りごと",
+      "rows": [
+        [
+          "フレーム",
+          "関係する情報を選ぶ"
+        ],
+        [
+          "ブラックボックス",
+          "判断の理由を知る"
+        ],
+        [
+          "シンボルグラウンディング",
+          "記号と現実を結び付ける"
+        ],
+        [
+          "最適化",
+          "条件に合う最良の候補を探す"
+        ]
+      ]
+    }
+  ]
+}

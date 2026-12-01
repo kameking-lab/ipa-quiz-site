@@ -1,0 +1,298 @@
+{
+  "question_id": "gijutsushi1-keiei-2025-III-17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=17"
+  },
+  "original": {
+    "prompt": "図アは平均が500で標準偏差が12の正規分布を、図イは平均が200で標準偏差が20の正規分布を表している。それぞれの塗りつぶされた面積が等しいとき、図イ内のAについて、最も適切な値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "150"
+      },
+      {
+        "label_official": "②",
+        "text": "155"
+      },
+      {
+        "label_official": "③",
+        "text": "170"
+      },
+      {
+        "label_official": "④",
+        "text": "180"
+      },
+      {
+        "label_official": "⑤",
+        "text": "182"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "正規分布の面積。最も適切な値はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。正規分布の面積。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図アは平均が500で標準偏差が12の正規分布を、図イは平均が200で標準偏差が20の正規分布を表している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "それぞれの塗りつぶされた面積が等しいとき、図イ内のエーについて、最も適切な値はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図アでは平均500から、その右側の518までの曲線の下が塗られています。図イでは平均200より左のエーから、200までの曲線の下が塗られています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。155。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。170。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。180。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。182。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正規分布の面積。最も適切な値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。面積が同じなので、平均から標準偏差何個分離れているかを合わせます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "図アの平均は500、境界は518で、差は18です。標準偏差12で割ると、平均より右へ1.5個分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "図イは左側の面積なので、平均200から標準偏差20の1.5個分を引きます。200引く30で170です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "左右に対称な正規分布では、平均から等しい距離にある両端の面積は同じです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "150",
+      "error_span": "150",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "155",
+      "error_span": "155",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "170",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct-2"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "180",
+      "error_span": "180",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "182",
+      "error_span": "182",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略語",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "正規分布の面積をそろえる",
+      "rows": [
+        [
+          "図ア",
+          "(518 − 500) ÷ 12 = 1.5"
+        ],
+        [
+          "図イ",
+          "200 − 1.5 × 20 = 170"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "図アの平均・標準偏差・境界",
+          "500・12・518"
+        ],
+        [
+          "図イの平均と標準偏差",
+          "200・20"
+        ],
+        [
+          "条件",
+          "左右の面積が等しい"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-management-2025/2ebbd0bad3c3302672c4.png"
+  ]
+}

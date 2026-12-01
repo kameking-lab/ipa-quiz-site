@@ -1,0 +1,358 @@
+{
+  "question_id": "pe-first-nuclear-2025-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=22"
+  },
+  "original": {
+    "prompt": "原子力発電所の40年間の運転によって発生する使用済燃料が全量再処理されるとして、発生する高レベル放射性廃棄物(ガラス固化体)の本数に最も近い値はどれか。",
+    "conditions": [
+      "計算条件。",
+      "年間の総発電電力量は10000億 kWh。",
+      "総発電電力量に対する原子力発電の割合は15%。",
+      "原子力発電の熱効率は34%。",
+      "使用済燃料の燃焼度は48000 MWd/t。",
+      "使用済燃料に対するガラス固化体の発生量は1.3本/t。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "2,000本"
+      },
+      {
+        "label_official": "②",
+        "text": "15,000本"
+      },
+      {
+        "label_official": "③",
+        "text": "20,000本"
+      },
+      {
+        "label_official": "④",
+        "text": "200,000本"
+      },
+      {
+        "label_official": "⑤",
+        "text": "500,000本"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "ガラス固化体の発生量。最も近い値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。ガラス固化体の発生量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原子力発電所の40年間の運転によって発生する使用済燃料が全量再処理されるとして、発生する高レベル放射性廃棄物、ガラス固化体、の本数に最も近い値はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "計算条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "年間の総発電電力量は10000億 キロワット時。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "総発電電力量に対する原子力発電の割合は15パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "原子力発電の熱効率は34パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "使用済燃料の燃焼度は48000 メガワット日毎トン。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "使用済燃料に対するガラス固化体の発生量は1.3本毎トン。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。2000本。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。15000本。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。20000本。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。200000本。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。500000本。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガラス固化体の発生量。最も近い値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。発電した電力量から、廃棄物の本数まで単位を順番に変えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "全体は年間1兆キロワット時。原子力の割合15パーセントを掛け、40年分を足すと6兆キロワット時です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "熱効率34パーセントで割って熱を求めます。1メガワット日は2万4000キロワット時なので、約7億3500万メガワット日です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "燃焼度4万8000メガワット日毎トンで割ると約1万5300トンです。1トンあたり1.3本を掛けて、約2万本になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "電気、熱、使用済燃料のトン数、ガラス固化体の本数の順に換算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "2,000本",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "15,000本",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "20,000本",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct-2"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "200,000本",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "500,000本",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kWh",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "キロワット時"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "MWd/t",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "メガワット日毎トン"
+    },
+    {
+      "literal": "本/t",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "本毎トン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "ガラス固化体の本数",
+      "rows": [
+        [
+          "40年分の原子力電力量",
+          "6兆 kWh"
+        ],
+        [
+          "熱量と燃料量",
+          "約7.35 × 10⁸ MW・日 → 約15,300 t"
+        ],
+        [
+          "ガラス固化体",
+          "約15,300 × 1.3 ≈ 20,000本"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "年間総発電電力量と原子力割合",
+          "1兆 kWh・15%"
+        ],
+        [
+          "期間と熱効率",
+          "40年・34%"
+        ],
+        [
+          "燃焼度",
+          "48,000 MW・日/t"
+        ],
+        [
+          "ガラス固化体発生量",
+          "1.3本/t"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

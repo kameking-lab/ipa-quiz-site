@@ -1,0 +1,370 @@
+{
+  "question_id": "pe-first-nuclear-2025-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=22"
+  },
+  "original": {
+    "prompt": "ステンレス鋼、重量比でNiが8%、Crが18%、Feが74%のマクロ吸収断面積をcm⁻¹で表すとき、最も近い値はどれか。",
+    "conditions": [
+      "ただし、Ni、Cr、Feのミクロ吸収断面積はそれぞれ4.46、3.03、2.56 barn、1 barn=1×10⁻²⁴ cm²。",
+      "Ni、Cr、Feの原子量はそれぞれ58.7、52.0、55.8。",
+      "ステンレス鋼の密度は7.93 g/cm³とし、アボガドロ数を6.02×10²³とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "0.14"
+      },
+      {
+        "label_official": "②",
+        "text": "0.19"
+      },
+      {
+        "label_official": "③",
+        "text": "0.24"
+      },
+      {
+        "label_official": "④",
+        "text": "0.29"
+      },
+      {
+        "label_official": "⑤",
+        "text": "0.34"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "ステンレス鋼の吸収断面積。最も近い値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ステンレス鋼の吸収断面積。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ステンレス鋼、重量比でニッケルが8パーセント、クロムが18パーセント、鉄が74パーセントのマクロ吸収断面積を毎センチメートルで表すとき、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、ニッケル、クロム、鉄のミクロ吸収断面積はそれぞれ4.46、3.03、2.56 バーン、1 バーンイコール1かける10のマイナス24乗 平方センチメートル。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ニッケル、クロム、鉄の原子量はそれぞれ58.7、52.0、55.8。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ステンレス鋼の密度は7.93 グラム毎立方センチメートルとし、アボガドロ数を6.02かける10の23乗とする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。0.14。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。0.19。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。0.24。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。0.29。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。0.34。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ステンレス鋼の吸収断面積。最も近い値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。1個の原子についての吸収しやすさと、鋼全体での吸収しやすさを結びます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "鋼の密度は7.93グラム毎立方センチメートルです。ニッケル8、クロム18、鉄74パーセントをそれぞれ掛け、各元素の原子量で割ってアボガドロ数を掛けると、体積あたりの原子数になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "各元素の吸収断面積は順に4.46、3.03、2.56バーンです。平方センチメートルに換算して原子数密度に掛けると、順に約0.029、0.050、0.162毎センチメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "3つを足すと約0.241毎センチメートルなので、選択肢では0.24が最も近くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "材料全体の値を出すには、1個分の値に原子数密度を掛け、元素ごとに足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "0.14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "0.19",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "0.24",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct-2"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "0.29",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "0.34",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm⁻¹",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "毎センチメートル"
+    },
+    {
+      "literal": "Ni",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "ニッケル"
+    },
+    {
+      "literal": "Cr",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "クロム"
+    },
+    {
+      "literal": "Fe",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "鉄"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "barn",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "バーン"
+    },
+    {
+      "literal": "cm²",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "平方センチメートル"
+    },
+    {
+      "literal": "⁻²⁴",
+      "meaning": "指数",
+      "reading": "のマイナス24乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "g/cm³",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "グラム毎立方センチメートル"
+    },
+    {
+      "literal": "²³",
+      "meaning": "指数",
+      "reading": "の23乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "ステンレス鋼の吸収",
+      "rows": [
+        [
+          "原子数密度",
+          "密度 × 質量割合 ÷ 原子量 × アボガドロ数"
+        ],
+        [
+          "吸収への寄与",
+          "Ni 0.029、Cr 0.050、Fe 0.162 cm⁻¹"
+        ],
+        [
+          "合計",
+          "0.241 cm⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "質量割合 Ni・Cr・Fe",
+          "8%・18%・74%"
+        ],
+        [
+          "密度",
+          "7.93 g/cm³"
+        ],
+        [
+          "原子量 Ni・Cr・Fe",
+          "58.7・52.0・55.8"
+        ],
+        [
+          "ミクロ吸収断面積",
+          "4.46・3.03・2.56 b"
+        ],
+        [
+          "換算",
+          "1 b = 10⁻²⁴ cm²、Nₐ = 6.02 × 10²³ /mol"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
