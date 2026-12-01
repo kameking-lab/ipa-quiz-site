@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。漏電する、原因は、モーターの絶縁不良です。",
+      "say": "正解はウ。掃除機の漏電と、モーターの絶縁不良の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "漏電とモーターの絶縁不良の組合せが適切です。",
+      "say": "ウは、漏電の原因をモーターの絶縁不良とする組み合わせでした。絶縁は、電気が通る場所の外に流れないようにすることです。絶縁が傷むと電気が外へ漏れるおそれがあります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。軸受けの摩耗を、通電しない直接の原因と結び付ける組合せは適切ではありません。",
+      "say": "アは、電気が通らない原因を軸受けの摩耗としました。軸受けは回転する軸を支える部品なので、すり減ると音などの異常につながります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ごみの詰まりは吸込み不良などと関連し、この組合せは本問の正答ではありません。",
+      "say": "イは、ヒューズが切れることと、ごみ容器の詰まりを結び付けました。容器の詰まりから先に考えるのは、吸い込みの低下です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。プラグやスイッチの接触不良は電源系統の不具合であり、異常音との組合せは適切ではありません。",
+      "say": "エは、異常音の原因をプラグやスイッチの接触不良としました。接触不良は、電気がうまく通らなくなる不具合です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "電気系統の故障と、回転部分の機械的な不具合を分けて考えます。",
+      "say": "掃除機の故障は、電気、吸い込み、動く部品のどこに異常があるかを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "judgement_span": "漏電する＝モーターの絶縁不良",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
@@ -185,6 +185,27 @@
       "error_span": "異常音がする＝プラグ、スイッチの接触不良",
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "故障と確かめる箇所",
+      "rows": [
+        [
+          "漏電",
+          "電気を閉じ込める絶縁"
+        ],
+        [
+          "吸い込み低下",
+          "ごみの詰まり"
+        ],
+        [
+          "異音",
+          "軸受けなど動く部品"
+        ]
+      ]
     }
   ]
 }

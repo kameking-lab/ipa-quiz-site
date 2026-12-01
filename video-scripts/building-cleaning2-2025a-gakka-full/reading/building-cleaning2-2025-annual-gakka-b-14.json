@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。エレベータ、軽汚染エリア。この肢が当てはまります。",
+      "say": "正解はウ。この設問では、エレベーターを軽汚染とする区分が不適切です。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "本問の区分ではエレベータを軽汚染エリアとするウが不適切です。",
+      "say": "ウは、エレベーターを軽汚染エリアとする組み合わせでした。汚染レベルは、場所がどれくらい汚れやすいかの区分です。エレベーターには多くの人が乗り、床も汚れやすいので軽い区分にはしません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。玄関は土砂などを持ち込みやすく、極重汚染という組合せは適切です。",
+      "say": "アは、玄関を極重汚染とする組み合わせでした。外から来た人の靴が土や砂を直接持ち込みます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。事務所と中汚染エリアの組合せは、本問では適切です。",
+      "say": "イは、事務所を中汚染とする組み合わせでした。人が働いてほこりなどは出ますが、外に直接つながる玄関とは条件が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。廊下と重汚染エリアの組合せは、本問では適切です。",
+      "say": "エは、廊下を重汚染とする組み合わせでした。人が何度も通り、靴の汚れが運ばれやすい場所です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "利用者の通行や持ち込まれる汚れを踏まえて清掃計画を立てます。",
+      "say": "汚れの区分を考えるときは、人の出入りや、靴の土が持ち込まれる場所を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "玄関－極重汚染エリア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "事務所－中汚染エリア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -181,14 +181,14 @@
       "judgement_span": "エレベータ－軽汚染エリア",
       "error_span": "エレベータ－軽汚染エリア",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "廊下－重汚染エリア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -197,6 +197,31 @@
       "literal": "－",
       "meaning": "組合せや対話の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "設問の汚染レベル",
+      "rows": [
+        [
+          "玄関",
+          "極重汚染"
+        ],
+        [
+          "廊下",
+          "重汚染"
+        ],
+        [
+          "事務所",
+          "中汚染"
+        ],
+        [
+          "エレベーター",
+          "軽汚染とするのは不適切"
+        ]
+      ]
     }
   ]
 }

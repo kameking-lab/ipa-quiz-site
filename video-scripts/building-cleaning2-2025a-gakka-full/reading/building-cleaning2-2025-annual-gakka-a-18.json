@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。ごみを貯蔵所に運ぶのは、ごみ処理の途中です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "貯蔵所への運搬だけでごみ処理が終わるわけではありません。",
+      "say": "貯蔵所へ運んだところで、ごみの処理が終わるという記述でした。貯蔵所は回収されるまで一時的に置く場所です。そのあと、分けたごみを引き渡すなどの工程が残ります。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "貯留後の搬出なども含め、ビルから適切に引き渡すまでの流れを管理します。",
+      "say": "ごみを集めることと、建物から出して処理することは別の工程です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -116,7 +116,7 @@
       "judgement_span": "ビル管理のごみ処理は、貯蔵所に運搬することで終了する。",
       "error_span": "ビル管理のごみ処理は、貯蔵所に運搬することで終了する。",
       "reason_mode": "detailed",
-      "covered_by": "s06"
+      "covered_by": "s07"
     }
   ],
   "symbols": [
@@ -129,6 +129,27 @@
       "literal": "誤",
       "meaning": "記述の正誤を表す解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "建物のごみの流れ",
+      "rows": [
+        [
+          "収集",
+          "建物内からごみを集める"
+        ],
+        [
+          "貯蔵",
+          "決めた場所に一時保管"
+        ],
+        [
+          "引き渡し",
+          "回収や処分へつなぐ"
+        ]
+      ]
     }
   ]
 }

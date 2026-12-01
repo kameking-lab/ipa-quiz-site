@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。ドライフォーム方式、後退作業。この肢が当てはまります。",
+      "say": "正解はイ。後退作業をドライフォーム方式の特徴として挙げる組み合わせです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ドライフォーム方式は洗剤の泡でカーペットを洗う方式です。",
+      "say": "イは、ドライフォーム方式を後退作業と結び付けていました。フォームは泡のことです。少ない水分で作る洗剤の泡を使うのが、この方式の特徴です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。スチーム洗浄方式と高温・高圧の組合せは適切です。",
+      "say": "アは、スチーム洗浄を高温、高圧と結び付けた説明でした。温度と圧力を使って汚れを落とします。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水分を噴射して回収するエクストラクション方式の説明として適切です。",
+      "say": "ウは、エクストラクション方式で水分を多く噴射するという説明でした。水分で汚れを浮かせ、吸い取って回収する方式です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。パウダー方式では、汚れを吸着させた粉を真空掃除機で回収します。",
+      "say": "エは、パウダー方式で真空掃除機を使う説明でした。汚れを付けた粉を、真空掃除機で吸い取ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "泡を使う洗浄方式を、後退しながら作業することと結び付けた点が不適切です。",
+      "say": "洗浄方式は、カーペットに何を使い、汚れをどう回収するかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "スチーム洗浄方式－高温、高圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -173,14 +173,14 @@
       "judgement_span": "ドライフォーム方式－後退作業",
       "error_span": "ドライフォーム方式－後退作業",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "エクストラクション方式－多量の水分噴射",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "パウダー方式－真空掃除機",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -197,6 +197,31 @@
       "literal": "－",
       "meaning": "組合せや対話の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "カーペットの洗い方",
+      "rows": [
+        [
+          "ドライフォーム",
+          "少ない水分で作った泡"
+        ],
+        [
+          "スチーム",
+          "高温と圧力"
+        ],
+        [
+          "エクストラクション",
+          "水分を噴射して回収"
+        ],
+        [
+          "パウダー",
+          "汚れを付けた粉を吸引"
+        ]
+      ]
     }
   ]
 }

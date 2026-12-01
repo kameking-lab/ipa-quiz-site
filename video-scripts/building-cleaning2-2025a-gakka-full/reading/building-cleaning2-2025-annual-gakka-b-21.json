@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエ。目に見える汚れがある場合には、まず速乾性擦式手指消毒薬を使用する。この肢が当てはまります。",
+      "say": "正解はエ。目に見える汚れがある手を、まず速乾性消毒薬で処理するという手順です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "目に見える汚れがあるときは、まず石けんと流水で洗い落とします。",
+      "say": "エは、見える汚れがあっても、先に速乾性の薬を使うという説明でした。消毒薬をすり込むだけでは、汚れそのものは流せません。石けんと流水で先に洗い落とします。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。石けんと流水による手洗いは、手に一時的に付いた通過菌の除去に役立ちます。",
+      "say": "アは、石けんと流水で通過菌の多くを取り除けるという説明でした。通過菌は、触れた物などから手に一時的に付いた菌です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。微生物汚染が想定されるときには、状況に応じた手指衛生が必要です。",
+      "say": "イは、微生物による汚染が疑われるとき、消毒薬も使うという説明でした。手の汚れや作業の状況に応じて方法を選びます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ラビング法は、消毒薬を手指に擦り込む方法です。",
+      "say": "ウは、速乾性消毒薬を使うラビング法の説明でした。ラビングとは、手や指に薬をすり込むことです。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "汚れを残したまま速乾性手指消毒薬を使うエが不適切です。",
+      "say": "手に目で見える汚れが付いたら、まず石けんと流水で洗います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "微生物汚染が考えられる場合は、消毒薬を用いて手指衛生を行う",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "速乾性擦式手指消毒薬によるラビング法は、簡便に消毒できる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -184,7 +184,7 @@
       "judgement_span": "目に見える汚れがある場合には、まず速乾性擦式手指消毒薬を使用する",
       "error_span": "目に見える汚れがある場合には、まず速乾性擦式手指消毒薬を使用する",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     }
   ],
   "evidence": [
@@ -195,6 +195,23 @@
     {
       "claim": "目に見える汚れがあるときは、まず石けんと流水で洗い落とします。",
       "source": "https://www.mhlw.go.jp/content/001301258.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "手指を清潔にする方法",
+      "rows": [
+        [
+          "目で見える汚れ",
+          "石けんと流水で洗う"
+        ],
+        [
+          "ラビング法",
+          "適した場面で消毒薬をすり込む"
+        ]
+      ]
     }
   ]
 }

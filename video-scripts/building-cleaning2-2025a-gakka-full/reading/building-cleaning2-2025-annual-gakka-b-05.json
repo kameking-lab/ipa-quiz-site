@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。グリッパー工法で仕上げる。この肢が当てはまります。",
+      "say": "正解はイ。壁の仕上げにグリッパー工法を使うという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "グリッパー工法はカーペットの施工で使う方法です。",
+      "say": "イは、壁をグリッパー工法で仕上げるという説明でした。グリッパーはカーペットの端を固定する材料です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "壁仕上げの工法として挙げるイが不適切です。",
+      "say": "床の周囲に取り付け、カーペットを張った状態にするため、壁の仕上げには当たりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。石材やタイルによる壁面の仕上げはあります。",
+      "say": "アは、石材やタイルで壁を覆う方法でした。これらの材料を壁に取り付けて仕上げます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。塗装による壁面の仕上げはあります。",
+      "say": "ウは、壁を塗装する方法でした。表面に塗料を塗って仕上げます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。クロス、シート、フィルムの張付けによる壁面の仕上げはあります。",
+      "say": "エは、クロスなどを壁に張る方法でした。クロスとは、壁紙などの表面を覆う材料です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "床と壁の仕上げを分けて整理します。",
+      "say": "壁を覆う仕上げと、床でカーペットを固定する工法を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "石材・タイル工事で仕上げる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -179,14 +179,14 @@
       "judgement_span": "グリッパー工法で仕上げる",
       "error_span": "グリッパー工法で仕上げる",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "塗装工事で仕上げる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -194,8 +194,28 @@
       "verdict": "incorrect",
       "judgement_span": "クロス・シート・フィルムを張って仕上げる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "壁と床の仕上げ",
+      "rows": [
+        [
+          "壁",
+          "石材・タイル・塗装・クロスなど"
+        ],
+        [
+          "床のカーペット",
+          "グリッパーで端を固定"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。ポリオ、脳炎、黄熱病等は真菌性の病気である。この肢が当てはまります。",
+      "say": "正解はウ。ポリオや黄熱病を真菌性とする説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ポリオと黄熱病はウイルス性の疾患です。",
+      "say": "ウは、ポリオや黄熱病などを真菌性とする説明でした。真菌とは、カビなどの仲間です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "したがって、挙げられた病気をまとめて真菌性とする記述は不適切です。",
+      "say": "ポリオや黄熱病の原因はウイルスです。原因が違うため、まとめて真菌性とは言えません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。栄養源と適した温湿度がそろうことは、カビの発生条件の説明として適切です。",
+      "say": "アは、栄養と適した温度、湿度がそろうとカビが発生するという説明です。水分や汚れがたまる場所は、カビが育ちやすくなります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。本問では室内で検出される細菌の例として適切としています。",
+      "say": "イは、レジオネラ属菌などを室内環境で検出される細菌の例に挙げていました。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "常にすべての室内に存在するという意味ではありません。",
+      "say": "例として挙げたもので、どの部屋にもいつも存在するという意味ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。インフルエンザウイルスやノロウイルスは、事務所内でも感染対策の対象となります。",
+      "say": "エは、インフルエンザやノロウイルスを、事務所でも流行しうるウイルスとして挙げていました。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -164,7 +164,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "ポリオと黄熱病はウイルス性の疾患です。",
+      "say": "病気の分類は、原因がカビの仲間か、細菌か、ウイルスかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,14 +192,14 @@
       "judgement_span": "ポリオ、脳炎、黄熱病等は真菌性の病気である",
       "error_span": "ポリオ、脳炎、黄熱病等は真菌性の病気である",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "事務所内で流行するウイルスには、季節性・新型インフルエンザウイルス、ノロウイルスがある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -207,6 +207,26 @@
     {
       "claim": "ポリオと黄熱病はウイルス性の疾患です。したがって、挙げられた病気をまとめて真菌性とする記述は不適切です。",
       "source": "https://www.mhlw.go.jp/content/001301258.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "病気の原因の分類",
+      "rows": [
+        [
+          "真菌",
+          "カビなどの仲間"
+        ],
+        [
+          "ウイルス",
+          "ポリオや黄熱病などの原因"
+        ]
+      ]
     }
   ]
 }

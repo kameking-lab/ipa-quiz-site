@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はア。保護手袋は必ず着用する。",
+      "say": "正解はア。トイレ清掃では必ず保護手袋を着けます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "トイレ清掃では保護手袋を着用して、汚物や洗剤が手に直接触れるのを防ぎます。",
+      "say": "アは、トイレ清掃で必ず保護手袋を着けるという説明でした。手袋で覆えば、汚物や洗剤が手に直接触れるのを防げます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。洗剤は汚れと材質に合わせて選びます。",
+      "say": "イは、手に優しいと考えて弱アルカリ性洗剤を選ぶという説明でした。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "手への優しさだけで弱アルカリ性に固定しません。",
+      "say": "洗剤は汚れの種類や便器などの材料に合わせます。手を守るのには手袋を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。流水だけで済ませず、石けんを使って適切に手洗いします。",
+      "say": "ウは、作業後に流水だけで手を洗うという説明でした。石けんと水を使って洗います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。うがいだけでは、手指の汚染への対策になりません。",
+      "say": "エは、作業後にうがいだけをするという説明でした。それでは手に付いた汚れを落とせません。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -156,7 +156,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "作業後の手指衛生も必要です。",
+      "say": "手袋は作業中に手を守り、手洗いは作業後に手に付いた汚れを落とします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "judgement_span": "保護手袋は必ず着用する",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業後は流水のみで手洗いを行う",
       "error_span": "作業後は流水のみで手洗いを行う",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業後、うがいだけをしっかり行う",
       "error_span": "作業後、うがいだけをしっかり行う",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     }
   ],
@@ -203,6 +203,23 @@
     {
       "claim": "トイレ清掃では保護手袋を着用して、汚物や洗剤が手に直接触れるのを防ぎます。",
       "source": "https://www.mhlw.go.jp/content/001301258.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "清掃中と清掃後の手指衛生",
+      "rows": [
+        [
+          "作業中",
+          "保護手袋を着ける"
+        ],
+        [
+          "作業後",
+          "石けんと流水で手洗い"
+        ]
+      ]
     }
   ]
 }
