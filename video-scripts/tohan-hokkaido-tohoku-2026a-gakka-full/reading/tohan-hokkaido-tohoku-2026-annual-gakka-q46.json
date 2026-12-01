@@ -1,0 +1,264 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/0/_/%E3%80%90%E5%8D%88%E5%89%8D%E3%80%91.pdf#page=22",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "眼科用薬に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+    "conditions": [
+      "ａ 人工涙液は、涙液成分を補うことを目的とするもので、目の疲れや乾き、コンタクトレンズ装着時の不快感等に用いられる。",
+      "ｂ 一般用医薬品の点眼薬には、緑内障の症状改善を目的とした製品がある。",
+      "ｃ 点眼薬１滴の薬液の量は約５０μＬであるのに対して、結膜嚢の容積は３０μＬ程度とされており、一度に何滴も点眼しても効果が増すわけではない。",
+      "ｄ 点眼後は、しばらくまばたきを繰り返して、薬液を結膜嚢内に行き渡らせるとよい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｃ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｄ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "眼科用薬について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。眼科用薬。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "眼科用薬に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。人工涙液は、涙液成分を補うことを目的とするもので、目の疲れや乾き、コンタクトレンズ装着時の不快感等に用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。一般用医薬品の点眼薬には、緑内障の症状改善を目的とした製品がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。点眼薬1滴の薬液の量は約50ミューエルであるのに対して、結膜嚢の容積は30ミューエル程度とされており、一度に何滴も点眼しても効果が増すわけではない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。点眼後は、しばらくまばたきを繰り返して、薬液を結膜嚢内に行き渡らせるとよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "眼科用薬について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エー、シーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー。人工涙液は涙液成分を補い、目の乾きやコンタクトレンズ装着時の不快感などを和らげる。ビー。緑内障は一般用点眼薬の適応外であり、医療機関で診療を受ける。シー。点眼薬1滴は結膜嚢の容積より大きく、滴数を増やしても効果は増えない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "点眼後はまばたきを繰り返すより、しばらくまぶたを閉じる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ",
+      "error_span": "ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ",
+      "error_span": "ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ",
+      "error_span": "ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "μ",
+      "meaning": "単位・演算・記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "L",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エル"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 人工涙液は涙液成分を補い、目の乾きやコンタクトレンズ装着時の不快感などを和らげる。\nｂ 緑内障は一般用点眼薬の適応外であり、医療機関で診療を受ける。\nｃ 点眼薬1滴は結膜嚢の容積より大きく、滴数を増やしても効果は増えない。\nｄ 点眼後はまばたきを繰り返すより、しばらくまぶたを閉じる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

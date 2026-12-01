@@ -1,0 +1,243 @@
+{
+  "question_id": "tohan-kitakanto-koshinetsu-2026-annual-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/712491.pdf#page=19",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/712493.pdf"
+  },
+  "original": {
+    "prompt": "医療機関で治療を受けている人等の医薬品の使用に関する次の記述の正誤について、正しい組合せはどれか。",
+    "conditions": [
+      "ａ 一般用医薬品を使用することで、生活習慣病等の慢性疾患の症状が悪化したり、治療が妨げられることもある。",
+      "ｂ 疾患の程度や購入しようとする一般用医薬品の種類等に応じて、問題を生じるおそれがあれば使用を避けることができるよう情報提供がなされることが重要である。",
+      "ｃ 医療機関・薬局で交付された薬剤を使用している人については、登録販売者において一般用医薬品との併用の可否を判断することが義務づけられている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ正　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ正　ｂ正　ｃ誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ正　ｂ誤　ｃ誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ誤　ｂ正　ｃ誤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "治療中の人への情報提供について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。治療中の人への情報提供。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療機関で治療を受けている人等の医薬品の使用に関する次の記述の正誤について、正しい組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。一般用医薬品を使用することで、生活習慣病等の慢性疾患の症状が悪化したり、治療が妨げられることもある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。疾患の程度や購入しようとする一般用医薬品の種類等に応じて、問題を生じるおそれがあれば使用を避けることができるよう情報提供がなされることが重要である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。医療機関・薬局で交付された薬剤を使用している人については、登録販売者において一般用医薬品との併用の可否を判断することが義務づけられている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは正しい、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは正しい、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは正しい、ビーは誤り、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは誤り、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "治療中の人への情報提供について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーは正しい、ビーは正しい、シーは誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エー。一般用医薬品の使用で慢性疾患を悪化させたり、治療に影響したりすることがある。ビー。疾患や医薬品の種類に応じ、問題が懸念される場合は使用を避けられるよう必要な情報を伝える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "処方された薬との併用について必要に応じて、処方医や調剤を行った薬剤師への相談を勧める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ誤",
+      "error_span": "ｂ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ正　ｂ正　ｃ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ誤",
+      "error_span": "ｂ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤",
+      "error_span": "ａ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 一般用医薬品の使用で慢性疾患を悪化させたり、治療に影響したりすることがある。\nｂ 疾患や医薬品の種類に応じ、問題が懸念される場合は使用を避けられるよう必要な情報を伝える。\nｃ 処方された薬との併用について必要に応じて、処方医や調剤を行った薬剤師への相談を勧める。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

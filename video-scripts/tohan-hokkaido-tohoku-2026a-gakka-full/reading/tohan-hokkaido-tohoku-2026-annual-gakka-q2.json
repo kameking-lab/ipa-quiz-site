@@ -1,0 +1,264 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/0/_/%E3%80%90%E5%8D%88%E5%89%8D%E3%80%91.pdf#page=2",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "医薬品のリスク評価に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+    "conditions": [
+      "ａ 少量の医薬品の投与であれば、長期投与されても慢性的な毒性が発現することはない。",
+      "ｂ 医薬品の効果とリスクは、用量と作用強度の関係（用量-反応関係）に基づいて評価される。",
+      "ｃ ＬＤ５０とは、動物実験により求められる５０％致死量のことであり、薬物の毒性の指標として用いられる。",
+      "ｄ 「無作用量」とは、薬物の効果が発現し、有害反応が発現しない投与量のことである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医薬品のリスク評価について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。医薬品のリスク評価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品のリスク評価に関する以下の記述のうち、正しいものの組み合わせはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。少量の医薬品の投与であれば、長期投与されても慢性的な毒性が発現することはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。医薬品の効果とリスクは、用量と作用強度の関係、用量の反応関係、に基づいて評価される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。エルディー50とは、動物実験により求められる50パーセント致死量のことであり、薬物の毒性の指標として用いられる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。無作用量、とは、薬物の効果が発現し、有害反応が発現しない投与量のことである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品のリスク評価について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビー、シーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エー。少量でも長期投与で慢性毒性を生じることがある。ビー。効果とリスクは投与量と作用の強さの関係から評価する。シー。エルディー50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "無作用量は薬物の効果が検出されない量をいう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ",
+      "error_span": "ａ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ",
+      "error_span": "ａ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ",
+      "error_span": "ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位・演算・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "LD",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エルディー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 少量でも長期投与で慢性毒性を生じることがある。\nｂ 効果とリスクは投与量と作用の強さの関係から評価する。\nｃ LD50は試験動物の半数が死亡する用量であり、急性毒性の指標となる。\nｄ 無作用量は薬物の効果が検出されない量をいう。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

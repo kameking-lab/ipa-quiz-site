@@ -1,0 +1,196 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632745.pdf#page=31",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "衛生害虫に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ハエ（イエバエ、センチニクバエ等）は、赤痢菌、チフス菌、コレラ菌等の病原菌を媒介する。"
+      },
+      {
+        "label_official": "2",
+        "text": "フェノトリンが配合されたシャンプーは、ヒトに寄生するシラミの医薬品による防除に用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ゴキブリの卵は、医薬品の成分が浸透しやすい殻で覆われているため、燻蒸剤による防除が有効である。"
+      },
+      {
+        "label_official": "4",
+        "text": "トコジラミに刺されると激しい痒痛を生じ、アレルギー反応による全身の発熱を起こすことがある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "衛生害虫について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。衛生害虫。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "衛生害虫に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ハエ、イエバエ、センチニクバエ等、は、赤痢菌、チフス菌、コレラ菌等の病原菌を媒介する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フェノトリンが配合されたシャンプーは、ヒトに寄生するシラミの医薬品による防除に用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゴキブリの卵は、医薬品の成分が浸透しやすい殻で覆われているため、燻蒸剤による防除が有効である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。トコジラミに刺されると激しい痒痛を生じ、アレルギー反応による全身の発熱を起こすことがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "衛生害虫について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ゴキブリの卵は、医薬品の成分が浸透しやすい殻で覆われているため、燻蒸剤による防除が有効である、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ゴキブリの卵を覆う殻には成分が浸透しにくく、燻蒸剤は卵には効きにくい。1番イエバエなどは赤痢菌やコレラ菌などの病原菌を媒介することがある。2番フェノトリン配合シャンプーはヒトに寄生するシラミの防除に用いられる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "4番トコジラミに刺されると強い痒みや痛みを生じ、アレルギーで発熱することがある。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ハエ（イエバエ、センチニクバエ等）は、赤痢菌、チフス菌、コレラ菌等の病原菌を媒介する",
+      "error_span": "ハエ（イエバエ、センチニクバエ等）は、赤痢菌、チフス菌、コレラ菌等の病原菌を媒介する",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "フェノトリンが配合されたシャンプーは、ヒトに寄生するシラミの医薬品による防除に用いられる",
+      "error_span": "フェノトリンが配合されたシャンプーは、ヒトに寄生するシラミの医薬品による防除に用いられる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ゴキブリの卵は、医薬品の成分が浸透しやすい殻で覆われているため、燻蒸剤による防除が有効である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "トコジラミに刺されると激しい痒痛を生じ、アレルギー反応による全身の発熱を起こすことがある",
+      "error_span": "トコジラミに刺されると激しい痒痛を生じ、アレルギー反応による全身の発熱を起こすことがある",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ゴキブリの卵を覆う殻には成分が浸透しにくく、燻蒸剤は卵には効きにくい。 （1）イエバエなどは赤痢菌やコレラ菌などの病原菌を媒介することがある。 （2）フェノトリン配合シャンプーはヒトに寄生するシラミの防除に用いられる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

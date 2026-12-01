@@ -1,0 +1,235 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=7",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "ビタミンとその主な欠乏症に関する次の組み合わせのうち、適切でないものを1つ選びなさい。《ビタミン》 《主な欠乏症》",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンＥ ― くる病"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンＡ ― 夜盲症"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンＢ₁ ― 脚気"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンＢ₂ ― 口角炎"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ビタミンとその主な欠乏症について、適切でない組み合わせを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。ビタミンとその主な欠乏症。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビタミンとその主な欠乏症に関する次の組み合わせのうち、適切でないものを1つ選びなさい。ビタミン、主な欠乏症。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンイー、くる病。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンエー、夜盲症。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンビー1、脚気。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンビー2、口角炎。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンとその主な欠乏症について、適切でない組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ビタミンイー、くる病です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "くる病は主にビタミンディー欠乏による。ビタミンイーの欠乏では溶血などがみられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミンエー不足では暗い所で見えにくい夜盲症が起こる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビタミンビー1欠乏は脚気の原因となる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "エについて補足すると、ビタミンビー2が不足すると口角炎などの症状が起こり得る。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ビタミンＥ ― くる病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンＡ ― 夜盲症",
+      "error_span": "ビタミンＡ ― 夜盲症",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンＢ₁ ― 脚気",
+      "error_span": "ビタミンＢ₁ ― 脚気",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンＢ₂ ― 口角炎",
+      "error_span": "ビタミンＢ₂ ― 口角炎",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E",
+      "meaning": "変数・略語・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "A",
+      "meaning": "変数・略語・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B₁",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ビー1"
+    },
+    {
+      "literal": "B₂",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ビー2"
+    },
+    {
+      "literal": "D",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ビー"
+    }
+  ]
+}

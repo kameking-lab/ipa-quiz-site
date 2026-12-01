@@ -1,0 +1,204 @@
+{
+  "question_id": "tohan-tokai-hokuriku-2026-annual-gakka-q65",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.aichi.jp/uploaded/attachment/632746.pdf#page=5",
+    "answer_url": "https://www.pref.aichi.jp/uploaded/attachment/632747.pdf"
+  },
+  "original": {
+    "prompt": "血液に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "赤血球は骨髄で産生されるが、赤血球の数が少なすぎたり、赤血球中のヘモグロビン量が欠乏すると、血液は酸素を十分に供給できず、疲労や血色不良などの貧血症状が現れる。"
+      },
+      {
+        "label_official": "2",
+        "text": "白血球の約６０％を占めるリンパ球は、血管壁を通り抜けて組織の中に入り込むことができ、感染が起きた組織に遊走して集まり、細菌やウイルス等を食作用によって取り込んで分解する。"
+      },
+      {
+        "label_official": "3",
+        "text": "血漿は、９０％以上が水分からなり、アルブミン、グロブリン等のタンパク質のほか、微量の脂質、糖質、電解質を含む。"
+      },
+      {
+        "label_official": "4",
+        "text": "血管が損傷すると、損傷部位に血小板が粘着、凝集して傷口を覆う。このとき血小板から放出される酵素によって血液を凝固させる一連の反応が起こり、血漿タンパク質の一種であるフィブリノゲンが傷口で重合して線維状のフィブリンとなる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "血液について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。血液。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。赤血球は骨髄で産生されるが、赤血球の数が少なすぎたり、赤血球中のヘモグロビン量が欠乏すると、血液は酸素を十分に供給できず、疲労や血色不良などの貧血症状が現れる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。白血球の約60パーセントを占めるリンパ球は、血管壁を通り抜けて組織の中に入り込むことができ、感染が起きた組織に遊走して集まり、細菌やウイルス等を食作用によって取り込んで分解する。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。血漿は、90パーセント以上が水分からなり、アルブミン、グロブリン等のタンパク質のほか、微量の脂質、糖質、電解質を含む。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血管が損傷すると、損傷部位に血小板が粘着、凝集して傷口を覆う。このとき血小板から放出される酵素によって血液を凝固させる一連の反応が起こり、血漿タンパク質の一種であるフィブリノゲンが傷口で重合して線維状のフィブリンとなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。白血球の約60パーセントを占めるリンパ球は、血管壁を通り抜けて組織の中に入り込むことができ、感染が起きた組織に遊走して集まりという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "白血球の約60パーセントを占め、感染部位に遊走して食作用を示すのは好中球である。1番赤血球数やヘモグロビン量が減ると酸素運搬能力が落ち、貧血症状が生じる。3番血漿の90パーセント以上は水分で、各種タンパク質や少量の脂質などが含まれる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "4番血小板が損傷部に集まって凝固反応が起こり、フィブリンが形成される。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "赤血球は骨髄で産生されるが、赤血球の数が少なすぎたり、赤血球中のヘモグロビン量が欠乏すると、血液は酸素を十分に供給できず、疲労や血色不良などの貧血症状が現れる",
+      "error_span": "赤血球は骨髄で産生されるが、赤血球の数が少なすぎたり、赤血球中のヘモグロビン量が欠乏すると、血液は酸素を十分に供給できず、疲労や血色不良などの貧血症状が現れる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "白血球の約６０％を占めるリンパ球は、血管壁を通り抜けて組織の中に入り込むことができ、感染が起きた組織に遊走して集まり、細菌やウイルス等を食作用によって取り込んで分解する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血漿は、９０％以上が水分からなり、アルブミン、グロブリン等のタンパク質のほか、微量の脂質、糖質、電解質を含む",
+      "error_span": "血漿は、９０％以上が水分からなり、アルブミン、グロブリン等のタンパク質のほか、微量の脂質、糖質、電解質を含む",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血管が損傷すると、損傷部位に血小板が粘着、凝集して傷口を覆う。このとき血小板から放出される酵素によって血液を凝固させる一連の反応が起こり、血漿タンパク質の一種であるフィブリノゲンが傷口で重合して線維状のフィブリンとなる",
+      "error_span": "血管が損傷すると、損傷部位に血小板が粘着、凝集して傷口を覆う。このとき血小板から放出される酵素によって血液を凝固させる一連の反応が起こり、血漿タンパク質の一種であるフィブリノゲンが傷口で重合して線維状のフィブリンとなる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位・演算・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "白血球の約60％を占め、感染部位に遊走して食作用を示すのは好中球である。 （1）赤血球数やヘモグロビン量が減ると酸素運搬能力が落ち、貧血症状が生じる。 （3）血漿の90％以上は水分で、各種タンパク質や少量の脂質などが含まれる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}
