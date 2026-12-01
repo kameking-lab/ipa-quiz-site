@@ -108,7 +108,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しい。",
+      "say": "正解はまる。板の両面をめっきするために必要な電流は3アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "100ミリメートルは1デシメートル、50ミリメートルは0.5デシメートルです。片面の面積は1かける0.5で、0.5平方デシメートル。両面で1平方デシメートルです。これに、毎平方デシメートル3アンペアをかけると、電流は3アンペアになります。",
+      "say": "板の両面をめっきすると3アンペアになる、という記述です。条件は横100ミリメートル、縦50ミリメートルの板です。厚さは無視します。電流密度は、1平方デシメートルあたり3アンペアです。単位をそろえると横は1デシメートル、縦は0.5デシメートルです。かけ算で片面は0.5平方デシメートルです。両面なので2倍し、1平方デシメートルになります。1平方デシメートルあたり3アンペアなので、必要な電流は3アンペアです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -126,7 +126,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "両面をめっきするので、片面ではなく両面の面積を電流密度にかけます。",
+      "say": "めっきに必要な電流は、めっきする面積の合計に電流密度をかけて求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図の金属板の両面に電流密度3A/dm²でめっきする場合、理論上、3Aの電流が必要である",
+      "judgement_span": "両面に電流密度3A/dm²でめっきする場合、理論上、3A",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
@@ -145,8 +145,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図の金属板の両面に電流密度3A/dm²でめっきする場合、理論上、3Aの電流が必要である",
-      "error_span": "下図の金属板の両面に電流密度3A/dm²でめっきする場合、理論上、3Aの電流が必要である",
+      "judgement_span": "両面に電流密度3A/dm²でめっきする場合、理論上、3A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -170,5 +170,37 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "両面に必要な電流",
+      "rows": [
+        [
+          "片面の面積",
+          "1 dm × 0.5 dm ＝ 0.5 dm²"
+        ],
+        [
+          "両面の面積",
+          "0.5 dm² × 2 ＝ 1 dm²"
+        ],
+        [
+          "電流",
+          "3 A/dm² × 1 dm² ＝ 3 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "横 100 mm",
+        "縦 50 mm",
+        "電流密度 3 A/dm²",
+        "2面"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/mekki3/2025-early/q002.png"
   ]
 }
