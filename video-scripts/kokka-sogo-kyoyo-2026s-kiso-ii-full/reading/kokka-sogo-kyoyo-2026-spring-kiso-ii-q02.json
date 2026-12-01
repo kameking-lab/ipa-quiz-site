@@ -259,7 +259,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは0.05、ビーは20です。",
+      "say": "正解は5番。空欄エーは0.05メートル、空欄ビーは20ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -270,7 +270,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "棒の重心はピーから0.25メートルの位置です。回転軸はピーから0.20メートルなので、上向きの力の腕の長さは0.05メートルです。重心のまわりでは、20に0.25を掛けた値と、ダブリューに0.25を掛けた値と50に0.05を掛けた値の合計が等しく、キューのおもりは10ニュートンです。上向きの50ニュートンから両端のおもりの20と10ニュートンを引くと、棒の重さは20ニュートンです。",
+      "say": "力が物を回そうとするはたらきを、モーメントといいます。力の大きさに、中心から力の向きに垂直な距離を掛けます。条件は、回転軸がピーから0.20メートル、キューから0.30メートル。ピーのおもりが20ニュートン、軸の上向きの力が50ニュートンです。棒は一様で、長さは0.50メートルです。重心は中央なので、両端から0.25メートルです。軸は重心から0.05メートル離れます。これが空欄エーです。次に、重心のまわりで回すはたらきを比べます。ピー側は20かける0.25で、5ニュートンメートルです。逆に回す側の軸の分は、50かける0.05で、2.5ニュートンメートルです。残る2.5をキューまでの0.25メートルで割ると、キューのおもりは10ニュートンです。上向きの50から、おもりの20と10を引き、棒の重さは20ニュートンです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -282,7 +282,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "回転を止める条件と、鉛直方向の力がつり合う条件を順に使います。",
+      "say": "棒が静止するには、回すはたらきも、上下に動かす力も、それぞれつり合う必要があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -294,7 +294,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0／10",
-      "error_span": "0／10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -302,7 +302,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0／20",
-      "error_span": "0／20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -310,7 +310,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.05／10",
-      "error_span": "0.05／10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -318,7 +318,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.05／15",
-      "error_span": "0.05／15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -389,6 +389,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "棒の重さを求める",
+      "rows": [
+        [
+          "中央と軸の距離",
+          "0.25−0.20＝0.05 m"
+        ],
+        [
+          "回す力のつり合い",
+          "20×0.25＝W×0.25＋50×0.05"
+        ],
+        [
+          "Qのおもり",
+          "(5−2.5)÷0.25＝10 N"
+        ],
+        [
+          "棒の重さ",
+          "50−20−10＝20 N"
+        ]
+      ],
+      "caption": "中心からの距離を確かめてから力を比べる",
+      "pinned_numbers": [
+        "軸から両端 0.20 m、0.30 m",
+        "重心から両端 0.25 m",
+        "Pのおもり 20 N",
+        "軸の上向きの力 50 N"
+      ],
+      "progressive": true
     }
   ]
 }

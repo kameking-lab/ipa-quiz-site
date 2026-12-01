@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーが1より大きく2より小さい範囲です。",
+      "say": "正解は5番。エーが1より大きく、2より小さいときです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "絶対値の中身の符号はエックスがマイナス2と1のところで変わります。エックスがマイナス2より左、または1より右では、エックス足す1の全体を2乗して3を引いた値になります。この二つの境目の間では、2からエックスの2乗を引いた式になり、エックスが0で最大値2を取ります。境目での値は左がマイナス2、右が1です。高さエーの水平線が4点で交わるのは、エーが右の境目の値1より大きく、中央の最大値2より小さいときです。",
+      "say": "絶対値は、中身が負なら符号を逆にします。解を4個にするには、縦の値が、絶対値の式にエックスを足した値になる曲線を、高さエーで4回横切る必要があります。絶対値の中身は、エックスがマイナス2と1でゼロになります。その左と右では、エックス足す1の全体の2乗から3を引いた式です。境目の間では、2からエックスの2乗を引く式です。境目での高さは左がマイナス2、右が1で、中央の頂点は2です。中央で2回、外側で左右1回ずつ横切るには、高さが1を超え、2未満でなければなりません。高さが1や2のときは、端や頂点で交点が重なるため、範囲には入りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "絶対値の中身の符号でグラフを分け、水平線との交点を数えます。",
+      "say": "解が4個になるかは、中央の山の頂点と、左右の区間の端の高さで決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "−3＜a＜2",
-      "error_span": "−3＜a＜2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -204,7 +204,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "−2＜a＜1",
-      "error_span": "−2＜a＜1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "−1＜a＜1",
-      "error_span": "−1＜a＜1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0＜a＜1",
-      "error_span": "0＜a＜1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -283,6 +283,39 @@
       "literal": "≦",
       "meaning": "左辺が右辺以下",
       "reading": "小なりイコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "解が4個になる高さ",
+      "rows": [
+        [
+          "絶対値の中身が0",
+          "x＝−2、1"
+        ],
+        [
+          "中央の高さ",
+          "2−x²。最大値は2"
+        ],
+        [
+          "左右の境目の高さ",
+          "左は−2、右は1"
+        ],
+        [
+          "4つの異なる交点",
+          "1＜a＜2"
+        ]
+      ],
+      "caption": "境目や頂点では交点の数が減る",
+      "pinned_numbers": [
+        "切替点 x＝−2、1",
+        "境目の高さ −2、1",
+        "中央の最大値 2",
+        "必要な解 4個"
+      ],
+      "progressive": true
     }
   ]
 }
