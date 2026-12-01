@@ -1,0 +1,249 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kiso-q1-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=2",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "コイルに交流電流が流れると、コイル内には時間的に変化する磁束が生じ、流れる電流を妨げる向きに誘導起電力が生ずる。このときの誘導起電力の大きさは、コイルの自己インダクタンスと  空欄ウ  の積で表される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電流"
+      },
+      {
+        "label_official": "2",
+        "text": "電流変化率"
+      },
+      {
+        "label_official": "3",
+        "text": "周波数"
+      },
+      {
+        "label_official": "4",
+        "text": "磁束"
+      },
+      {
+        "label_official": "5",
+        "text": "磁束変化率"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "コイルの自己誘導について、空欄ウに入るものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の3。コイルの自己誘導。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コイルに交流電流が流れると、コイル内には時間的に変化する磁束が生じ、流れる電流を妨げる向きに誘導起電力が生ずる。このときの誘導起電力の大きさは、コイルの自己インダクタンスと空欄ウの積で表される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電流。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電流変化率。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。周波数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。磁束。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。磁束変化率。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コイルの自己誘導について、空欄ウに入るものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。電流変化率。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "自己誘導の起電力の大きさはエル、ディーアイスラッシュディーティー、です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "インダクタンスに掛ける量は電流そのものではなく、時間に対する電流の変化率です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電流",
+      "error_span": "電流",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "電流変化率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "周波数",
+      "error_span": "周波数",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "磁束",
+      "error_span": "磁束",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "磁束変化率",
+      "error_span": "磁束変化率",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "英字の名称",
+      "reading": "エル"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字の名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "i",
+      "meaning": "英字の名称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字の名称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "|",
+      "meaning": "記号の文脈上の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の文脈上の読み",
+      "reading": "スラッシュ"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kogaku-q5-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=12",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "ＩＳＤＮ基本ユーザ・網インタフェースにおけるバス配線の工事試験などについて述べた次の二つの記述は、  空欄ア  。\n\n記述Ａ。工事試験において、ＤＳＵから端末機器までのバス配線の送信線(ＴＡ／ＴＢ)の極性を確認するには、テスタの静電容量測定機能を用いる方法がある。\n\n記述Ｂ。バス配線上にモジュラジャックが複数ある場合、最終端のモジュラジャックを終端抵抗付きのものとする必要がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "ＡもＢも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "ＡもＢも正しくない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "バス配線の工事試験について、記述エーとビーの正誤の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5の1。バス配線の工事試験。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおけるバス配線の工事試験などについて述べた次の二つの記述は、空欄ア。記述エー。工事試験において、ディーエスユーから端末機器までのバス配線の送信線、ティーエースラッシュティービー、の極性を確認するには、テスタの静電容量測定機能を用いる方法がある。記述ビー。バス配線上にモジュラジャックが複数ある場合、最終端のモジュラジャックを終端抵抗付きのものとする必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バス配線の工事試験について、記述エーとビーの正誤の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビーのみ正しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ビーのみ正しい記述です。バスの末端には終端抵抗を置き、信号の反射を抑えます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "静電容量の測定だけで送信線の極性を判定するというエーは不適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａのみ正しい",
+      "error_span": "Ａのみ正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しい",
+      "error_span": "ＡもＢも正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しくない",
+      "error_span": "ＡもＢも正しくない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "英字の名称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の名称",
+      "reading": "エス"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字の名称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "U",
+      "meaning": "英字の名称",
+      "reading": "ユー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の名称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の文脈上の読み",
+      "reading": "スラッシュ"
+    }
+  ]
+}

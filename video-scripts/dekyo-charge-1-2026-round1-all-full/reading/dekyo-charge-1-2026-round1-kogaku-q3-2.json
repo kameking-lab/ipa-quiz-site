@@ -1,0 +1,244 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kogaku-q3-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=10",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "待時式トラヒックモデルにおいて、出線全塞がりのとき生起した呼は接続されるまで待つとともに待ち呼数に制限がない場合、呼の生起率λ、呼の平均待ち時間Ｗ及び平均待ち呼数Ｌは、Ｌ＝  空欄イ  の関係で表され、これは、一般に、リトルの公式といわれる。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "λW"
+      },
+      {
+        "label_official": "2",
+        "text": "√(λW)"
+      },
+      {
+        "label_official": "3",
+        "text": "λ/W"
+      },
+      {
+        "label_official": "4",
+        "text": "W/λ"
+      },
+      {
+        "label_official": "5",
+        "text": "1/(λW)"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "待時式の平均待ち呼数について、空欄イに入るものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3の2。待時式の平均待ち呼数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "待時式トラヒックモデルにおいて、出線全塞がりのとき生起した呼は接続されるまで待つとともに待ち呼数に制限がない場合、呼の生起率ラムダ、呼の平均待ち時間ダブリュー及び平均待ち呼数エルは、エルイコール空欄イの関係で表され、これは、一般に、リトルの公式といわれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ラムダとダブリューの積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ラムダとダブリューの積の平方根。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダブリュー分のラムダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ラムダ分のダブリュー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ラムダとダブリューの積を分母として、分子は1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "待時式の平均待ち呼数について、空欄イに入るものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ラムダとダブリューの積。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "リトルの公式は平均個数エルイコール到着率ラムダばつ平均滞在時間ダブリューです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "待ち行列に適用すると平均待ち呼数イコール呼の生起率ばつ平均待ち時間となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "λW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "√(λW)",
+      "error_span": "√(λW)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "λ/W",
+      "error_span": "λ/W",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "W/λ",
+      "error_span": "W/λ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/(λW)",
+      "error_span": "1/(λW)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "英字の名称",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字の名称",
+      "reading": "エル"
+    },
+    {
+      "literal": "λ",
+      "meaning": "記号の文脈上の読み",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の文脈上の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽・盤面の印",
+      "reading": "ばつ"
+    }
+  ]
+}
