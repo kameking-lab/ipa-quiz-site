@@ -1,0 +1,438 @@
+{
+  "question_id": "kisho-65-senmon-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_65_z1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_65_z1.zip"
+  },
+  "original": {
+    "prompt": "表は、A地点とB地点における日最高気温について、30日間の予報と実況の比較結果をとりまとめたものである。日最高気温の予報の検証について述べた次の文(a)～(c)の正誤の組み合わせとして正しいものを、下記の①～⑤の中から1つ選べ。",
+    "conditions": [
+      "(a) 一般論として、平均誤差(ME)が0に近いほど、予報値が実況と比べて大きく外れた回数は少ないと判断できる。",
+      "(b) 系統的な偏りを平均誤差(ME)により求めると、A地点とB地点ともに正の偏りがある。",
+      "(c) A地点とB地点の二乗平均平方根誤差(RMSE)によると、期間の平均としては、A地点の予報のほうが精度が高かったと判断できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正正正"
+      },
+      {
+        "label_official": "2",
+        "text": "正誤誤"
+      },
+      {
+        "label_official": "3",
+        "text": "誤正誤"
+      },
+      {
+        "label_official": "4",
+        "text": "誤誤正"
+      },
+      {
+        "label_official": "5",
+        "text": "誤誤誤"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "日最高気温予報の検証について、正誤の組み合わせとして正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.t",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。日最高気温予報の検証。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.f",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.p",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、エー地点とビー地点における日最高気温について、30日間の予報と実況の比較結果をとりまとめたものである。日最高気温の予報の検証について述べた次の文、記述エーから記述シーの正誤の組み合わせとして正しいものを、選択肢の1番から5番の中から1つ選べ。",
+      "transform_codes": [
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.n1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー 一般論として、平均誤差、エム・イー、が0に近いほど、予報値が実況と比べて大きく外れた回数は少ないと判断できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.n2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー 系統的な偏りを平均誤差、エム・イー、により求めると、エー地点とビー地点ともに正の偏りがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.n3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述シー エー地点とビー地点の二乗平均平方根誤差、アール・エム・エス・イー、によると、期間の平均としては、エー地点の予報のほうが精度が高かったと判断できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.g",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "予報値から実況値を引いた誤差が、プラス2度、プラス1度、0度、マイナス1度、マイナス2度の順です。エー地点の日数は5、6、12、3、4日。ビー地点は3、9、7、7、4日です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.o1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エーは正しい。記述ビーは正しい。記述シーは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.o2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述エーは正しい。記述ビーは誤り。記述シーは誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.o3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述エーは誤り。記述ビーは正しい。記述シーは誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.o4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述エーは誤り。記述ビーは誤り。記述シーは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.o5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述エーは誤り。記述ビーは誤り。記述シーは誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日最高気温予報の検証について、正誤の組み合わせとして正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.a",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。記述エーは誤り。記述ビーは誤り。記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.r1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容です。記述エーは誤り。記述ビーは誤り。記述シーは誤り。 条件は各地点30日分の誤差です。平均誤差は、符号をそのまま使うので、正負が打ち消し合うことがあります。エーでは誤差と日数を掛けて足すと5度、ビーでは0度です。30日で割ると、エーだけが正に偏っています。二乗平均平方根誤差は、誤差を二乗するので、打ち消し合いません。二乗した誤差に日数を掛けて足すと、エーは45、ビーは44です。それぞれを30で割り、その平方根は約1.225度と約1.211度です。小さいビーの方が、この指標では精度が高くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.s",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーの二乗平均平方根誤差が、条件から求めた結論です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正正正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "正誤誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "誤正誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "誤誤正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "誤誤誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.r1"
+    }
+  ],
+  "figure_transcription": "表：予報値－実況値(℃)が2,1,0,－1,－2の日数は、A地点で5,6,12,3,4日、B地点で3,9,7,7,4日。",
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "原文ラベル",
+      "reading": "記述エー"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "原文ラベル",
+      "reading": "記述シー"
+    },
+    {
+      "literal": "下記の",
+      "meaning": "原典への参照",
+      "reading": "選択肢の"
+    },
+    {
+      "literal": "①",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "5番"
+    },
+    {
+      "literal": "文記述",
+      "meaning": "原文ラベル",
+      "reading": "文、記述"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ME",
+      "meaning": "原文ラベル",
+      "reading": "エム・イー"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "原文ラベル",
+      "reading": "記述ビー"
+    },
+    {
+      "literal": "RMSE",
+      "meaning": "原文ラベル",
+      "reading": "アール・エム・エス・イー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・演算・関係の読み",
+      "reading": "は"
+    },
+    {
+      "literal": "2×",
+      "meaning": "式・演算・関係の読み",
+      "reading": "2掛ける"
+    },
+    {
+      "literal": "1×",
+      "meaning": "式・演算・関係の読み",
+      "reading": "1掛ける"
+    },
+    {
+      "literal": "5+",
+      "meaning": "式・演算・関係の読み",
+      "reading": "5足す"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・演算・関係の読み",
+      "reading": "引く"
+    },
+    {
+      "literal": "5/30",
+      "meaning": "式・演算・関係の読み",
+      "reading": "30分の5"
+    },
+    {
+      "literal": "45/30",
+      "meaning": "式・演算・関係の読み",
+      "reading": "30分の45"
+    },
+    {
+      "literal": "44/30",
+      "meaning": "式・演算・関係の読み",
+      "reading": "30分の44"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "度"
+    },
+    {
+      "literal": "≈",
+      "meaning": "式・演算・関係の読み",
+      "reading": "は約"
+    },
+    {
+      "literal": "/",
+      "meaning": "文の区切りまたは書式",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "imageUrls": [
+    "../../private-assets/kisho-65-66/r65/question/gakka(senmon_mondai)/p010.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../private-assets/kisho-65-66/r65/question/gakka(senmon_mondai)/p010.png"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.16,
+      0.32,
+      0.82,
+      0.51
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.r1",
+      "kind": "calc",
+      "title": "日最高気温予報の検証",
+      "pinned_numbers": [
+        [
+          "評価期間",
+          "各地点30日"
+        ],
+        [
+          "誤差の区分",
+          "+2、+1、0、−1、−2℃"
+        ],
+        [
+          "Aの日数",
+          "5、6、12、3、4"
+        ],
+        [
+          "Bの日数",
+          "3、9、7、7、4"
+        ]
+      ],
+      "rows": [
+        [
+          "Aの平均誤差",
+          "(10 + 6 − 3 − 8) ÷ 30 ≈ +0.17℃"
+        ],
+        [
+          "Bの平均誤差",
+          "(6 + 9 − 7 − 8) ÷ 30 = 0℃"
+        ],
+        [
+          "Aの二乗平均平方根誤差",
+          "√(45/30) ≈ 1.225℃"
+        ],
+        [
+          "Bの二乗平均平方根誤差",
+          "√(44/30) ≈ 1.211℃"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
