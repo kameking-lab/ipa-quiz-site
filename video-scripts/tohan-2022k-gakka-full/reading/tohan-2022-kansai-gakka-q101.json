@@ -1,0 +1,288 @@
+{
+  "question_id": "tohan-2022-kansai-gakka-q101",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R4touhanmondaiato.pdf#page=26",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R4touhanseitou.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の適正使用情報に関する記述について、正しいものの組合せを一つ選べ。\na 要指導医薬品は、医薬関係者の判断に従い、一般の生活者が使用するものである。\nb 添付文書等の適正使用情報は、一般の生活者に理解しやすい平易な表現でなされているが、その内容は一般的・網羅的なものとならざるをえない。\nc 一般用検査薬では確定診断ができるので、検査結果が陽性である場合の医師の診断を受ける必要性については、添付文書等に記載されていない。\nd 一般用医薬品の中には、添付文書の形ではなく、法第52条第2項に基づく「用法、用量その他使用及び取扱い上の必要な注意」等の記載を、外部の容器若しくは被包に行っている場合がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a、b)"
+      },
+      {
+        "label_official": "2",
+        "text": "(a、c)"
+      },
+      {
+        "label_official": "3",
+        "text": "(b、d)"
+      },
+      {
+        "label_official": "4",
+        "text": "(c、d)"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医薬品の適正使用情報に関する記述について、正しいものの組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q101.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問101。医薬品の適正使用情報に関する記述。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q101.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の適正使用情報に関する記述について、正しいものの組合せを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q101.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エー。要指導医薬品は、医薬関係者の判断に従い、一般の生活者が使用するものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q101.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビー。添付文書等の適正使用情報は、一般の生活者に理解しやすい平易な表現でなされているが、その内容は一般的、網羅的なものとならざるをえない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q101.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "シー。一般用検査薬では確定診断ができるので、検査結果が陽性である場合の医師の診断を受ける必要性については、添付文書等に記載されていない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q101.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ディー。一般用医薬品の中には、添付文書の形ではなく、法第52条第2項に基づく「用法、用量その他使用及び取扱い上の必要な注意」等の記載を、外部の容器若しくは被包に行っている場合がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q101.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q101.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q101.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q101.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーとディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q101.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の適正使用情報に関する記述について、正しいものの組合せを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q101.12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「ビーとディー」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q101.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとディー」という内容でした。エーは「要指導医薬品は、医薬関係者の判断に従い、一般の生活者が使用するものである」という記述です。この記述には誤りがあります。ビーは「添付文書等の適正使用情報は、その内容は一般的、網羅的なものとならざるをえない」という記述です。この記述は正しいです。シーは「一般用検査薬では確定診断ができるので、検査結果が陽性である場合の医師の診断を受ける必要性については、添付文書等に記載されていない」という記述です。この記述には誤りがあります。ディーは「一般用医薬品の中には、外部の容器若しくは被包に行っている場合がある」という記述です。この記述は正しいです。添付文書は広く利用者が理解できる平易な表現を使うが、個別の状況は販売時の説明で補う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q101.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "添付文書は広く利用者が理解できる平易な表現を使うが、個別の状況は販売時の説明で補う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a、b)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q101.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a、c)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q101.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(b、d)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q101.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(c、d)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q101.13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医薬品の適正使用情報に関する記述の判断根拠",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000045312/index_00001.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q101.13"
+      ],
+      "kind": "compare",
+      "title": "医薬品の適正使用情報に関する記述",
+      "rows": [
+        [
+          "A・誤",
+          "要指導医薬品は、医薬関係者の判断に従い、一般の生活者が使用するものである"
+        ],
+        [
+          "B・正",
+          "添付文書等の適正使用情報は、その内容は一般的・網羅的なものとならざるをえない"
+        ],
+        [
+          "C・誤",
+          "一般用検査薬では確定診断ができるので、検査結果が陽性である場合の医師の診断を受ける必要性"
+        ],
+        [
+          "D・正",
+          "一般用医薬品の中には、外部の容器若しくは被包に行っている場合がある"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
