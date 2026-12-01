@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。傷病者に反応がない場合は、約1分間呼吸の有無を観察し、正常な呼吸がないと判断したときに、胸骨圧迫を開始する。",
+      "say": "正解は3番。約1分も呼吸を確認してから胸骨圧迫を始める、という点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "誤りは3番です。正常な呼吸があるかの確認は10秒以内を目安とし、約1分も観察して胸骨圧迫を遅らせてはいけません。反応がなく普段どおりの呼吸がない、又は判断に迷う場合は、応援、119番通報、エーイーディーの手配とともに胸骨圧迫を開始します。成人の圧迫は胸が約5センチメートル沈む深さ、1分間100から120回で行います。エーイーディーの解析やショック時には離れ、ショック後又は不要の指示後は速やかに圧迫を再開します。",
+      "say": "3番は、反応のない人の呼吸を約1分確認するとしています。普段どおりの呼吸かの確認は、10秒以内を目安に行います。反応がなく、普段どおりの呼吸がないか迷う場合にも胸骨圧迫を始めます。4番の成人の胸骨圧迫は、胸が約5センチメートル沈む強さで、毎分100から120回です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "確認と中断を長引かせず、可能なら協力者と交代しながら続けることが重要です。",
+      "say": "反応がなければ応援を呼び、呼吸確認を長引かせず、必要な胸骨圧迫へ進みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,17 +169,17 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "傷病者に反応がない場合は、約１分間呼吸の有無を観察し、正常な呼吸がないと判断したときに、胸骨圧迫を開始する。",
-      "error_span": "傷病者に反応がない場合は、約１分間呼吸の有無を観察し、正常な呼吸がないと判断したときに、胸骨圧迫を開始する。",
+      "judgement_span": "約１分間呼吸の有無を観察",
+      "error_span": "約１分間呼吸の有無を観察",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "胸骨圧迫は、胸が約５cm沈む強さで、１分間に100～120回のテンポで行う。",
+      "judgement_span": "胸が約５cm沈む強さで、１分間に100～120回",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -241,6 +241,34 @@
       "literal": "(3)",
       "meaning": "項目番号",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "反応がないときの初期対応",
+      "rows": [
+        [
+          "協力を呼ぶ",
+          "119番通報・AED手配"
+        ],
+        [
+          "呼吸を確認",
+          "普段どおりかを10秒以内で判断"
+        ],
+        [
+          "胸骨圧迫",
+          "呼吸がない、または判断に迷う場合"
+        ]
+      ],
+      "caption": "成人の圧迫は約5 cm・毎分100〜120回"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "一般市民による成人の心肺蘇生",
+      "source": "https://www.fdma.go.jp/mission/enrichment/appropriate/appropriate001.html"
     }
   ]
 }

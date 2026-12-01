@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。炭酸ガスの分圧は、5キロパスカル以下としなければならない。",
+      "say": "正解は5番。炭酸ガスの分圧の上限は0点5キロパスカルです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "誤りは5番です。炭酸ガス、すなわち二酸化炭素の分圧の上限は0点五キロパスカルであり、5キロパスカルでは10倍になります。酸素は18キロパスカル以上、窒素は400キロパスカル以下という下限、上限の向きも区別します。酸素曝露量はユーピーティーディーで評価し、1日600ユーピーティーディーを超えてはいけません。1ユーピーティーディーは酸素分圧100キロパスカルに1分曝露した量を基準とする毒性量単位です。気体の割合が同じでも全圧が高いと分圧は増えるため、濃度だけでなく分圧で管理します。",
+      "say": "5番は、二酸化炭素の分圧を5キロパスカル以下としています。分圧は、混合気体の中でそれぞれの気体が受け持つ圧力です。規則の二酸化炭素の上限は0点5キロパスカルです。3番の酸素18キロパスカルは下限です。4番の窒素400キロパスカルは上限です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "小数点と単位キロパスカル、メガパスカルの取り違えに注意します。",
+      "say": "酸素の下限と、窒素・二酸化炭素の上限を、単位と合わせて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,24 +169,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "酸素の分圧は、18kPa未満であってはならない。",
+      "judgement_span": "酸素の分圧は、18kPa未満であってはならない",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "窒素の分圧は、400kPaを超えてはならない。",
+      "judgement_span": "窒素の分圧は、400kPaを超えてはならない",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "炭酸ガスの分圧は、５kPa以下としなければならない。",
-      "error_span": "炭酸ガスの分圧は、５kPa以下としなければならない。",
+      "judgement_span": "炭酸ガスの分圧は、５kPa以下",
+      "error_span": "炭酸ガスの分圧は、５kPa以下",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -257,6 +257,32 @@
     {
       "claim": "誤りは(5)です。炭酸ガス、すなわち二酸化炭素の分圧の上限は0.5kPaであり、5kPaでは10倍になります。酸素は18kPa以上、窒素は400kPa以下という下限・上限の向きも区別します。酸素曝露量はUPTDで評価し、1日600UPTDを超えてはいけません。1UPTDは酸素分圧100kPaに1分曝露した量を基準とする毒性量単位です。気体の割合が同じでも全圧が高いと分圧は増えるため、濃度だけでなく分圧で管理します。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000040"
+    },
+    {
+      "claim": "作業室等のガス分圧と酸素ばく露量",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000040#Mp-At_15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "作業室等の分圧の規定",
+      "rows": [
+        [
+          "酸素",
+          "18 kPa以上（下限）"
+        ],
+        [
+          "窒素",
+          "400 kPa以下"
+        ],
+        [
+          "二酸化炭素",
+          "0.5 kPa以下"
+        ]
+      ],
+      "caption": "二酸化炭素の上限は5 kPaの10分の1"
     }
   ]
 }

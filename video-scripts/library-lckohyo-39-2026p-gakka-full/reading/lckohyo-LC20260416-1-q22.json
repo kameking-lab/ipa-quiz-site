@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。温度が一定の場合、気体の体積は圧力に比例する。",
+      "say": "正解は5番。温度が一定なら、気体の体積は絶対圧力に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "誤りは5番です。温度と気体の量が一定なら、体積は絶対圧力に反比例し、圧力と体積の積が一定になります。圧力を2倍にすると体積は半分です。体積が一定のときの圧力は絶対温度に比例するので3番は正しい関係です。25度は273を足して約298ケルビン、0点一パーセントは100万分率に直して1000ピーピーエムになります。液体に溶ける気体量が温度一定でその気体の分圧に比例するのはヘンリーの法則です。",
+      "say": "5番は、温度が一定のとき気体の体積が圧力に比例するとしています。同じ量の気体なら、強く押すほど狭い場所に収まります。絶対圧力が2倍なら体積は半分です。1番の摂氏25度から絶対温度への換算は、約273を足して298ケルビンです。2番の0点1パーセントは0点001の割合です。100万倍して1000ピーピーエムです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "どの条件を一定にしているかと、圧力、温度に絶対値を用いることを確認します。",
+      "say": "気体の量と温度が一定なら、絶対圧力と体積を掛けた値が一定です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,17 +153,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "25℃は、絶対温度では約298Ｋである。",
+      "judgement_span": "25℃は、絶対温度では約298Ｋ",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "体積分率0.1％の二酸化炭素は、1000ppmである。",
+      "judgement_span": "0.1％の二酸化炭素は、1000ppm",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -185,8 +185,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "温度が一定の場合、気体の体積は圧力に比例する。",
-      "error_span": "温度が一定の場合、気体の体積は圧力に比例する。",
+      "judgement_span": "気体の体積は圧力に比例する",
+      "error_span": "気体の体積は圧力に比例する",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -266,6 +266,33 @@
       "literal": "・",
       "meaning": "原典の記号・用語",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "calc",
+      "title": "気体の関係と単位換算",
+      "rows": [
+        [
+          "温度一定",
+          "圧力が2倍なら体積は半分"
+        ],
+        [
+          "絶対温度",
+          "25 + 273 ≈ 298 K"
+        ],
+        [
+          "体積分率",
+          "0.001 × 1,000,000 = 1,000 ppm"
+        ]
+      ],
+      "caption": "圧力は絶対圧力、温度は絶対温度を使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "25 ℃（温度）",
+        "0.1%（二酸化炭素の体積分率）"
+      ]
     }
   ]
 }
