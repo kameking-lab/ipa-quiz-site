@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。締付けボルトを工作物から離すという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "締付ボルトは工作物寄りに配置すると、締板のてこの作用で工作物へ大きな締付け力を与えやすくなります。",
+      "say": "問題では、材料から離れた位置にボルトを置くとしていました。締板は、一端を台で、もう一端を材料で受けます。ボルトが材料に近いほど、締板の押す力が材料側に多く伝わります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "離すほどよいわけではありません。",
+      "say": "締板で材料を固定するときは、ボルトをできるだけ材料寄りに置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,17 +107,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "締金（締板）を使って工作物を締め付ける場合、締付ボルトはできるだけ工作物から離して締め付けるほうがよい。",
-      "error_span": "締金（締板）を使って工作物を締め付ける場合、締付ボルトはできるだけ工作物から離して締め付けるほうがよい。",
+      "judgement_span": "できるだけ工作物から離して",
+      "error_span": "できるだけ工作物から離して",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "締金（締板）を使って工作物を締め付ける場合、締付ボルトはできるだけ工作物から離して締め付けるほうがよい。",
-      "error_span": "締金（締板）を使って工作物を締め付ける場合、締付ボルトはできるだけ工作物から離して締め付けるほうがよい。",
-      "reason_mode": "brief",
+      "judgement_span": "できるだけ工作物から離して",
+      "error_span": "できるだけ工作物から離して",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -146,6 +146,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "締板で力を伝える",
+      "rows": [
+        [
+          "両端",
+          "工作物と受け台で支える"
+        ],
+        [
+          "ボルト",
+          "工作物側に寄せる"
+        ],
+        [
+          "締付け力",
+          "工作物側に多くかかる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

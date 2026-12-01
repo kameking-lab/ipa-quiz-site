@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。インバータを使えば三相誘導電動機の回転速度を変えられます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "誘導電動機の回転速度は電源周波数と関係します。",
+      "say": "問題は、インバータで電動機の速さを変えられるという記述でした。三相誘導電動機では、電気で回る磁界を作り、回転部を動かします。インバータが電気の波の回数を変えると、磁界が回る速さも変わります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インバータで供給する交流の周波数を変えることで回転速度を調整できます。",
+      "say": "電源の周波数を変えることで、電動機の回転速度を調整できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,16 +107,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "三相誘導電動機は、周波数変換器（インバータ）により回転速度を変えることができる。",
+      "judgement_span": "周波数変換器（インバータ）により回転速度を変えることができる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "三相誘導電動機は、周波数変換器（インバータ）により回転速度を変えることができる。",
-      "error_span": "三相誘導電動機は、周波数変換器（インバータ）により回転速度を変えることができる。",
+      "judgement_span": "周波数変換器（インバータ）により回転速度を変えることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -146,6 +146,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "インバータで速度を調整",
+      "rows": [
+        [
+          "インバータ",
+          "電源周波数を変える"
+        ],
+        [
+          "磁界",
+          "回る速さが変わる"
+        ],
+        [
+          "電動機",
+          "回転速度が変わる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

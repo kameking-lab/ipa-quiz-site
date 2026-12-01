@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。ダイカストにはコールドチャンバ式とホットチャンバ式があります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ダイカストには、射出機構を溶湯から分けるコールドチャンバ式と、溶湯内に射出機構を置くホットチャンバ式があります。",
+      "say": "問題は、ダイカストの方式を二つ挙げていました。ダイカストは、溶けた金属を圧力で金型に入れる鋳造法です。ホット式は押し込む機構を溶けた金属の中に置きます。コールド式は別に置き、注ぐたびに金属を供給します。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つのダイカスト方式は、溶けた金属に対して射出機構がどこにあるかで見分けられます。",
+      "say": "金属を押し込む機構の位置が、二つの方式の見分け方です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ダイカスト鋳造法には、コールドチャンバ式、ホットチャンバ式等がある。",
+      "judgement_span": "コールドチャンバ式、ホットチャンバ式",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "ダイカスト鋳造法には、コールドチャンバ式、ホットチャンバ式等がある。",
-      "error_span": "ダイカスト鋳造法には、コールドチャンバ式、ホットチャンバ式等がある。",
+      "judgement_span": "コールドチャンバ式、ホットチャンバ式",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "射出機構と溶けた金属",
+      "rows": [
+        [
+          "コールドチャンバ式",
+          "射出機構を別に置く"
+        ],
+        [
+          "ホットチャンバ式",
+          "射出機構を溶けた金属の中に置く"
+        ]
+      ]
     }
   ]
 }

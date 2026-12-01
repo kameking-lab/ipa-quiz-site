@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。サインバーを使って角度を測ることができます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "サインバーは、二つのローラの中心間距離と高さの差から角度を求める器具です。",
+      "say": "設問は、サインバーが角度の測定に使えるという内容でした。サインバーには、間隔が分かっている二つのローラがあります。測る面に傾きを合わせ、片側を持ち上げた高さを調べます。この高さとローラの間隔から角度が分かります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サインの関係を利用して精密な角度を設定、測定します。",
+      "say": "サインバーでは、高さの差を手掛かりに傾きを求めます。",
       "transform_codes": [
         "format"
       ],
@@ -107,16 +107,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "角度を測定するものの一つとして、サインバーがある。",
+      "judgement_span": "角度を測定するものの一つとして、サインバーがある",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "角度を測定するものの一つとして、サインバーがある。",
-      "error_span": "角度を測定するものの一つとして、サインバーがある。",
+      "judgement_span": "角度を測定するものの一つとして、サインバーがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -146,6 +146,28 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "サインバーで角度を求める",
+      "rows": [
+        [
+          "基準",
+          "ローラ中心間の距離"
+        ],
+        [
+          "測る値",
+          "ローラ中心の高さの差"
+        ],
+        [
+          "求める値",
+          "面の傾き"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。記号シーの面取りを30度とする説明は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "シーは45度の面取りを表す寸法補助記号です。",
+      "say": "設問では、面取り記号シーは30度を表すとしていました。面取りとは、部品のとがった角を削って小さな面を作ることです。図面でシーを使う場合、角を45度に削ることを示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -103,7 +103,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "30度とする記述は誤りで、ほかの角度の面取りとは表示を区別します。",
+      "say": "記号シーで角度を示す場合、読み取るのは45度です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -114,17 +114,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、寸法補助記号「C」で表す面取り角度は、30°である。",
-      "error_span": "日本産業規格(JIS)によれば、寸法補助記号「C」で表す面取り角度は、30°である。",
+      "judgement_span": "30°",
+      "error_span": "30°",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、寸法補助記号「C」で表す面取り角度は、30°である。",
-      "error_span": "日本産業規格(JIS)によれば、寸法補助記号「C」で表す面取り角度は、30°である。",
-      "reason_mode": "brief",
+      "judgement_span": "30°",
+      "error_span": "30°",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -178,6 +178,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "面取りの寸法補助記号",
+      "rows": [
+        [
+          "記号C",
+          "45°の面取り"
+        ],
+        [
+          "設問の角度",
+          "30°"
+        ]
+      ]
     }
   ]
 }

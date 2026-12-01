@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。上向き削りの方が仕上げ面は良いとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "一般に下向き削りの方が、刃先の上滑りが少なく、良好な仕上げ面を得やすくなります。",
+      "say": "記述は、上向き削りの方が仕上げ面をきれいにできるとしていました。上向き削りでは刃が入り始めるときに切りくずが薄く、刃がすべりやすくなります。下向き削りでは刃が最初から食い込みやすいです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送り機構のバックラッシには注意が必要です。",
+      "say": "一般に刃のすべりが少ない下向き削りの方が、よい仕上げ面を得やすいです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "一般に、フライス削りでは、上向き削りの方が下向き削りより仕上げ面は良くなる。",
-      "error_span": "一般に、フライス削りでは、上向き削りの方が下向き削りより仕上げ面は良くなる。",
+      "judgement_span": "上向き削りの方が下向き削りより仕上げ面は良くなる",
+      "error_span": "上向き削りの方が下向き削りより仕上げ面は良くなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "一般に、フライス削りでは、上向き削りの方が下向き削りより仕上げ面は良くなる。",
-      "error_span": "一般に、フライス削りでは、上向き削りの方が下向き削りより仕上げ面は良くなる。",
-      "reason_mode": "brief",
+      "judgement_span": "上向き削りの方が下向き削りより仕上げ面は良くなる",
+      "error_span": "上向き削りの方が下向き削りより仕上げ面は良くなる",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "フライス削りの刃の入り方",
+      "rows": [
+        [
+          "上向き削り",
+          "切り始めに刃がすべりやすい"
+        ],
+        [
+          "下向き削り",
+          "切り始めから刃が食い込みやすい"
+        ]
+      ]
     }
   ]
 }
