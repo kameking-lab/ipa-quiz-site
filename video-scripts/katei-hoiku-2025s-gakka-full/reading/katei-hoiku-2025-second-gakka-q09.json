@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はウ。長2度です。",
+      "say": "正解はウ。ミからファのシャープは長二度です。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ミとファは隣り合う音名なので2度です。調号によりファにシャープが付き、ミからファのシャープまでは半音二つ分です。したがって長2度になります。",
+      "say": "ウは長二度でした。条件は、ミの次がファで、調号のシャープがファに付くことです。ミとファは音名で隣り合うので二度です。ミから普通のファは半音1つ、そこからシャープで半音1つ上がり、合計で半音2つです。これが長二度です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。短2度は半音一つ分です。設問の間隔は半音二つ分になります。",
+      "say": "ク。短二度なら半音1つ分です。ここではファがシャープで上がり、半音2つになります。",
       "transform_codes": [],
       "choice_label": "ク"
     },
@@ -219,7 +219,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "音名で度数を数え、実際の半音の数で長・短を判断します。",
+      "say": "音程は、音名で何度かを決め、半音の数で長いか短いかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -300,7 +300,7 @@
       "verdict": "incorrect",
       "judgement_span": "短2度",
       "error_span": "短2度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -353,6 +353,46 @@
       "id": "figure1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "ミからファのシャープまでの音程",
+      "rows": [
+        [
+          "音名の距離",
+          "ミとファは隣同士で2度"
+        ],
+        [
+          "半音の数",
+          "1 ＋ 1 ＝ 2"
+        ],
+        [
+          "音程",
+          "長2度"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "下の音",
+          "ミ"
+        ],
+        [
+          "上の音",
+          "ファ♯"
+        ],
+        [
+          "調号",
+          "♯が1つ"
+        ]
+      ]
     }
   ]
 }

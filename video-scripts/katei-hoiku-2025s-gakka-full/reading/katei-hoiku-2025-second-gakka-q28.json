@@ -147,7 +147,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ、ウ、オ。かえるの王様。星の銀貨。ブレーメンの音楽隊です。",
+      "say": "正解はイ、ウ、オ。かえるの王様、星の銀貨、ブレーメンの音楽隊です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "グリム童話に入るのは、かえるの王様、星の銀貨、ブレーメンの音楽隊の三つです。",
+      "say": "イのかえるの王様、ウの星の銀貨、オのブレーメンの音楽隊がグリム童話です。グリム兄弟は、語り継がれてきた話を集めて本にしました。話の題名と、どの童話集や作者に当たるかを結び付けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。人魚姫はアンデルセンの童話です。",
+      "say": "ア。人魚姫は、アンデルセンが書いた童話です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。北風と太陽はイソップ寓話です。",
+      "say": "エ。北風と太陽はイソップ寓話です。寓話は、短い物語を通じて教訓を伝える話です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。赤い靴はアンデルセンの童話です。",
+      "say": "カ。赤い靴も、アンデルセンが書いた童話です。",
       "transform_codes": [],
       "choice_label": "カ"
     },
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "似た種類の物語でも、どの童話集に入るかを確かめます。",
+      "say": "グリム童話の3つを、アンデルセンの童話やイソップ寓話と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "人魚姫",
       "error_span": "人魚姫",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "かえるの王様",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "星の銀貨",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "北風と太陽",
       "error_span": "北風と太陽",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -240,7 +240,7 @@
       "verdict": "correct",
       "judgement_span": "ブレーメンの音楽隊",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤い靴",
       "error_span": "赤い靴",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -291,6 +291,33 @@
       "literal": "カ",
       "reading": "カ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "作品が属する童話と寓話",
+      "rows": [
+        [
+          "グリム童話",
+          "かえるの王様・星の銀貨・ブレーメンの音楽隊"
+        ],
+        [
+          "アンデルセン",
+          "人魚姫・赤い靴"
+        ],
+        [
+          "イソップ寓話",
+          "北風と太陽"
+        ]
+      ]
     }
   ]
 }

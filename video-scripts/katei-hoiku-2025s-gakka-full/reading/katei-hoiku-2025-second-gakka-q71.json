@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤っている記述です。",
+      "say": "正解はばつ。出題当時の日本では、母親の取得率のほうが高くなっています。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "出題当時の日本では、母親の育児休業取得率が父親を上回っていました。母親の方が低いという記述は誤りです。",
+      "say": "父親より母親の育児休業取得率が低い、という記述でした。取得率は、対象の人の中で実際に休業を取った割合です。出題時点の日本では、母親の取得率が父親を上回っています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "取得率を比較するときは、どの時点の統計かも確認します。",
+      "say": "人数そのものと、対象者のうち休業した人の割合を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本では，父親に比べて母親の育児休業の取得率は低い",
       "error_span": "日本では，父親に比べて母親の育児休業の取得率は低い",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -149,6 +149,26 @@
     {
       "claim": "出題当時の日本では、母親の育児休業取得率が父親を上回っていました。母親の方が低いという記述は誤りです。",
       "source": "https://www.mhlw.go.jp/toukei/list/71-r06.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "出題時点の育児休業の取得率",
+      "rows": [
+        [
+          "母親",
+          "父親より高い"
+        ],
+        [
+          "父親",
+          "母親より低い"
+        ]
+      ]
     }
   ]
 }

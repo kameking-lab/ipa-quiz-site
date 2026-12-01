@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はウ。筒井頼子です。",
+      "say": "正解はウ。はじめてのおつかいの文を書いたのは筒井頼子です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "はじめてのおつかいの文を書いたのは筒井頼子です。絵は林明子が担当しています。",
+      "say": "ウは筒井頼子でした。この絵本には、文章を書く人と絵を描く人がいます。はじめてのおつかいの文は筒井頼子、絵は林明子です。作者を答えるときは、ここで問われる役割も確認します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。センダックは、かいじゅうたちのいるところを作った作者です。",
+      "say": "ア。センダックは、かいじゅうたちのいるところの作者です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。レオ・レオニは、スイミーの作者です。",
+      "say": "イ。レオ・レオニは、魚が登場するスイミーの作者です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。いわむらかずおは、14ひきのあさごはんの作者です。",
+      "say": "エ。いわむらかずおは、14ひきのあさごはんを手がけました。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "絵本では、文の作者と絵の担当が分かれる場合があります。",
+      "say": "はじめてのおつかいは、文が筒井頼子、絵が林明子です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "センダック",
       "error_span": "センダック",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "レオ・レオニ",
       "error_span": "レオ・レオニ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "筒井頼子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "いわむらかずお",
       "error_span": "いわむらかずお",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -222,6 +222,37 @@
       "literal": "エ",
       "reading": "エ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "絵本と作者",
+      "rows": [
+        [
+          "はじめてのおつかい",
+          "文・筒井頼子"
+        ],
+        [
+          "かいじゅうたちのいるところ",
+          "モーリス・センダック"
+        ],
+        [
+          "スイミー",
+          "レオ・レオニ"
+        ],
+        [
+          "14ひきのあさごはん",
+          "いわむらかずお"
+        ]
+      ]
     }
   ]
 }

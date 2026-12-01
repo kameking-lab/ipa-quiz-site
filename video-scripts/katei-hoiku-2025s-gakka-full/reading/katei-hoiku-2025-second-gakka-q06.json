@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はオ。4分音符です。",
+      "say": "正解はオ。合計は四分音符1つ分です。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "16分音符2つを足すと8分音符1つ分です。さらに8分音符1つを足すので、合計は8分音符2つ分、つまり4分音符1つ分です。",
+      "say": "オは四分音符でした。条件は十六分音符が2つと、八分音符が1つです。十六分音符を2つ合わせると八分音符1つになります。そこにもう1つ八分音符を足すと、八分音符2つ分です。これは四分音符1つの長さです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。16分音符二つだけなら8分音符一つ分です。ここではさらに8分音符を足します。",
+      "say": "イ。八分音符1つ分という選択肢でした。十六分音符2つの長さはそれで合いますが、さらに八分音符をもう1つ足します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -219,7 +219,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "音符の長さを同じ単位にそろえてから足します。",
+      "say": "短い音符を同じ種類にそろえてから足すと、合計が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "8分音符",
       "error_span": "8分音符",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -353,6 +353,38 @@
       "id": "figure1",
       "kind": "formula",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "音符3つを足すとき",
+      "rows": [
+        [
+          "最初の2個",
+          "16分音符2個 ＝ 8分音符1個"
+        ],
+        [
+          "長さの合計",
+          "8分音符2個 ＝ 4分音符1個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "16分音符",
+          "2個"
+        ],
+        [
+          "8分音符",
+          "1個"
+        ]
+      ]
     }
   ]
 }

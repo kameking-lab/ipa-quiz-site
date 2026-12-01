@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤っている記述です。",
+      "say": "正解はばつ。裏側にはせりふ以外の指示も書かれます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "子供が見る側には絵があります。演じ手が見る裏側には、せりふ以外に語りや紙の抜き方など、進行の指示が載ることもあります。",
+      "say": "紙芝居の裏に書くのはせりふのみ、という記述でした。客席に向く側には絵があります。演じ手が見る側には、せりふに加えて、状況を説明する語りや、紙を抜くタイミングなども書かれることがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "せりふのみと限定している点が誤りです。",
+      "say": "客席の絵と演じ手のための文章は、それぞれ別の役割を持ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "紙芝居は，子供たちが見る側に絵が描かれ，裏側にせりふのみが書かれている",
       "error_span": "紙芝居は，子供たちが見る側に絵が描かれ，裏側にせりふのみが書かれている",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -143,6 +143,26 @@
       "literal": "×",
       "reading": "ばつ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "紙芝居の表と裏",
+      "rows": [
+        [
+          "子供が見る側",
+          "絵"
+        ],
+        [
+          "演じ手が見る側",
+          "せりふ・語り・動かし方の指示など"
+        ]
+      ]
     }
   ]
 }
