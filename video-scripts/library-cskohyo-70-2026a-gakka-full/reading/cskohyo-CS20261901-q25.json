@@ -139,7 +139,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。建設業の占める割合は二割程度である、という記述です。",
+      "say": "正解は二番。休業四日以上の死傷者のうち、建設業が二割程度という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "全国の休業四日以上の死傷者数に占める建設業の割合は一割程度で、死亡者数における建設業の構成比とは異なる。",
+      "say": "割合を求めるには、分母に誰を数えるかを確認します。二番の対象は、令和六年に休業四日以上となった全産業の死傷者です。このうち建設業は一割程度で、死亡者だけを数えた割合とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、令和六年の休業四日以上の死傷者のうち、男性の人数は全体の六割程度を占める。男女を合わせた死傷者総数が分母である。",
+      "say": "一番は、男女を合わせた死傷者のうち、男性が六割程度という結果です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、六十歳以上の死傷者は全体のおおむね三割を占める。年齢階層別の死傷者数を全体の人数で割って比較する。",
+      "say": "三番の六十歳以上は、死傷者全体のおよそ三割です。これは、働く人千人当たりの死傷者を求めた値とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -186,7 +186,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、外国人労働者の休業四日以上の死傷者数は、全死傷者数で割ると五パーセント程度であり、就業者数に占める割合と区別する。",
+      "say": "四番では死傷者全体を分母に、外国人労働者は五パーセント程度です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、発生件数では転倒が最も多く、動作の反動、無理な動作が次に多い。両者の合計は全体の約四割を占める。",
+      "say": "五番は事故の型を多い順に並べています。転倒と、動作の反動や無理な動作を合わせると、約四割です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "令和六年の休業四日以上の死傷者数に占める建設業の割合はおおむね一割である。",
+      "say": "令和六年の休業四日以上の死傷者全体では、建設業の割合はおよそ一割です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -223,23 +223,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "男性の占める割合は６割程度である。",
+      "judgement_span": "男性の占める割合は６割程度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "建設業の占める割合は２割程度である。",
-      "error_span": "建設業の占める割合は２割程度である。",
+      "judgement_span": "建設業の占める割合は２割程度",
+      "error_span": "建設業の占める割合は２割程度",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "60歳以上の高齢者の占める割合は３割程度である。",
+      "judgement_span": "60歳以上の高齢者の占める割合は３割程度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -247,17 +247,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "外国人労働者の占める割合は５％程度である。",
+      "judgement_span": "外国人労働者の占める割合は５％程度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "事故の型別では、「転倒」、「動作の反動・無理な動作」の順に多く、この二つの型の災害の占める割合は４割程度である。",
+      "judgement_span": "この二つの型の災害の占める割合は４割程度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -277,6 +277,43 @@
     {
       "claim": "全国の休業４日以上の死傷者数に占める建設業の割合は１割程度で、死亡者数における建設業の構成比とは異なる。",
       "source": "https://www.mhlw.go.jp/stf/newpage_58198.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "休業4日以上の死傷者に占める割合",
+      "rows": [
+        [
+          "建設業",
+          "約1割"
+        ],
+        [
+          "男性",
+          "約6割"
+        ],
+        [
+          "60歳以上",
+          "約3割"
+        ],
+        [
+          "外国人労働者",
+          "約5％"
+        ]
+      ],
+      "caption": "令和6年・分母は全産業の死傷者",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-13": 3
+      }
     }
   ]
 }

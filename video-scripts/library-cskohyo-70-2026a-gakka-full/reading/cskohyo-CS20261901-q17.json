@@ -178,7 +178,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述ハと記述ニです。",
+      "say": "正解は五番。非常時の降下手段のハと、油圧が上がり過ぎるのを防ぐニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "高所作業車構造規格が求めるのは、ハの非常時に地上へ降りる装置又は器具と、ニの油圧の過度な上昇を防ぐ安全弁です。イの制動装置の規定は油圧や空気圧を動力とする起伏装置を除きます。ロの平衡装置の規定は垂直昇降型を除きます。",
+      "say": "高所作業車の規格では、作業床から降りることと、装置の異常を防ぐことを考えます。ハは非常時に地上まで降りるための器具です。ニの安全弁は、油の圧力が上がり過ぎるのを防ぎます。イの制動装置については、油圧や空気圧で動く起伏装置はこの規定から除きます。ロの平衡装置の規定では、真上に昇降する型を除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非常時に降りる手段と、油圧が上がり過ぎないための安全弁を備えることが求められる。",
+      "say": "非常時に降りる手段と油圧の安全弁に加え、別の装置の規定では車の型による除外を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,15 +213,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ",
-      "error_span": "イ　ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ　ハ",
-      "error_span": "イ　ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -236,8 +236,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ　ニ",
-      "error_span": "ロ　ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -261,6 +261,32 @@
     {
       "claim": "高所作業車構造規格が求めるのは、ハの非常時に地上へ降りる装置又は器具と、ニの油圧の過度な上昇を防ぐ安全弁です。イの制動装置の規定は油圧や空気圧を動力とする起伏装置を除きます。ロの平衡装置の規定は垂直昇降型を除きます。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74070300&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "高所作業車の装置と適用範囲",
+      "rows": [
+        [
+          "非常時の降下手段",
+          "地上へ降りる装置や器具"
+        ],
+        [
+          "安全弁",
+          "油圧の上がり過ぎを防止"
+        ],
+        [
+          "起伏装置の制動",
+          "油圧・空気圧式は設問の規定から除外"
+        ],
+        [
+          "平衡装置",
+          "垂直昇降型を除外"
+        ]
+      ],
+      "caption": "対象の装置と車両の型を確認"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。監査の実施に監査対象部署の労働者を参加させる、という記述です。",
+      "say": "正解は二番。監査を行う側に、監査対象部署の労働者を参加させる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "監査対象の部門から独立した者に監査を担当させ、対象部署の労働者は説明や資料提供を行う側とすることで客観性を確保する。",
+      "say": "システム監査は、安全衛生活動の仕組みが計画どおり機能しているかを確かめます。二番は調べられる部署の人が、調べる側を担当するとしています。判断が偏らないように、監査は対象部署から独立した人に任せます。対象部署は情報を示す側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、建設業を除き、事業場ごと又は同一法人の複数事業場をまとめた単位で、システムに従う措置を実施することが基本である。",
+      "say": "一番は実施の単位です。建設業を除くと、事業場ごとか、同じ法人の複数の事業場をまとめる方法が基本です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、この指針は安全衛生活動を継続的に進める仕組みを定める。設備や物質ごとの具体的な法定措置を置き換えるものではない。",
+      "say": "三番の指針は安全活動を進める仕組みを示します。機械や物質ごとの法定措置を具体的に決めるものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、急迫した危険につながる緊急事態をあらかじめ想定し、発生のおそれを評価して、災害を防ぐための措置を定める。",
+      "say": "四番は災害の危険が迫る緊急事態を想定し、起こり得るかを先に評価して対策を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、事業者は監査結果を踏まえて、方針や手順を含む仕組み全体を定期的に見直し、妥当性と有効性を維持する。",
+      "say": "五番では監査で見つけたことを基に、事業者が仕組み全体を定期的に見直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "監査の客観性、公平性を保つため、監査対象部署から独立した監査員を選ぶ。",
+      "say": "監査する人は対象部署から独立させ、結果を事業者が仕組み全体の見直しに使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -212,23 +212,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "建設業に属する事業の仕事を行う事業者を除き、労働安全衛生マネジメントシステムに従って行う措置は、事業場又は法人が同一である二以上の事業場を一の単位として実施することを基本とする。",
+      "judgement_span": "法人が同一である二以上の事業場",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "システム監査の実施者は、監査対象部署における安全衛生計画の実施状況等の実情を承知していることが必要なので、システム監査には監査対象部署の労働者を参加させる。",
-      "error_span": "システム監査の実施者は、監査対象部署における安全衛生計画の実施状況等の実情を承知していることが必要なので、システム監査には監査対象部署の労働者を参加させる。",
+      "judgement_span": "監査対象部署の労働者を参加させる",
+      "error_span": "監査対象部署の労働者を参加させる",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "指針は、労働安全衛生法の規定に基づき機械、設備、化学物質等による危険又は健康障害を防止するため事業者が講ずべき具体的な措置を定めるものではない。",
+      "judgement_span": "具体的な措置を定めるものではない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -236,17 +236,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "事業者は、あらかじめ、労働災害発生の急迫した危険がある状態（緊急事態）が生ずる可能性を評価し、緊急事態が発生した場合に労働災害を防止するための措置を定める。",
+      "judgement_span": "緊急事態が発生した場合",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "事業者は、システム監査の結果を踏まえ、定期的に、労働安全衛生マネジメントシステムの妥当性及び有効性を確保するため、労働安全衛生マネジメントシステムの全般的な見直しを行う。",
+      "judgement_span": "全般的な見直し",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],

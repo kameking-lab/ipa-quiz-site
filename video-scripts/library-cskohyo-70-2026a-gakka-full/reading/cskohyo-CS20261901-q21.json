@@ -190,7 +190,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述イと記述ハです。",
+      "say": "正解は二番。黄りんを水中に保管するイと、過酸化ナトリウムを乾燥した場所に密閉して保管するハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イでは空気に触れると発火する黄りんを水中に置き、ハでは水分と反応する過酸化ナトリウムを乾燥した場所に密閉して保管します。ロの金属リチウムはエタノールと反応します。ニのアセチレン容器は立てて保管します。",
+      "say": "危険物の保管では、何に触れると反応するかを先に考えます。イの黄りんは空気に触れると発火するため、水で空気から隔てます。ハの過酸化ナトリウムは水分と反応するので、容器を閉じ、乾燥して風通しのよい場所で保管します。ロはリチウムをエタノールに入れていますが、両者は反応します。ニはアセチレンの容器を横にしていますが、保管時は立てて置きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄りんは空気との接触を防ぎ、過酸化ナトリウムは水分との接触を避ける必要がある。",
+      "say": "反応する相手が空気か水分かを確かめ、容器に指定された状態で保管します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,8 +224,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ　ロ",
-      "error_span": "イ　ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -240,8 +240,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ　ニ",
-      "error_span": "イ　ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -273,6 +273,28 @@
     {
       "claim": "イでは空気に触れると発火する黄りんを水中に置き、ハでは水分と反応する過酸化ナトリウムを乾燥した場所に密閉して保管します。ロの金属リチウムはエタノールと反応します。ニのアセチレン容器は立てて保管します。",
       "source": "https://anzeninfo.mhlw.go.jp/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "物質によって違う保管の考え方",
+      "rows": [
+        [
+          "黄りん",
+          "空気との接触を避ける"
+        ],
+        [
+          "過酸化ナトリウム",
+          "水分との接触を避ける"
+        ],
+        [
+          "アセチレン容器",
+          "立てて保管"
+        ]
+      ],
+      "caption": "避けたい接触を確認"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。アルミニウム合金は明確な疲労限を有する、という記述です。",
+      "say": "正解は二番。アルミニウム合金には、明確な疲労限があるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "多くの炭素鋼には明瞭な疲労限が見られる一方、アルミニウム合金の疲労強度は通常、指定した繰返し回数で示す。",
+      "say": "疲労限は、力を何度も加えても疲労破壊しない強さの境目です。二番はアルミニウム合金に明確な境目があるとしています。多くの炭素鋼には境目が見えますが、アルミニウム合金では通常、指定した繰返し回数での強さを示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、疲労は繰返し荷重による損傷の蓄積、応力腐食割れは応力と腐食環境の作用で進むため、いずれも時間の経過が関係する。",
+      "say": "一番は疲労破壊と応力腐食割れです。疲労では繰返しで、応力腐食割れでは材料に力がかかった腐食環境で、時間とともに損傷が進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、荷重を取り除くと元に戻るのは弾性変形であり、除荷しても残留変形が残るのは塑性変形である。",
+      "say": "三番は力を取り除いても形が戻らない変形で、塑性変形に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、力が加わった状態で時間の経過につれて変形が進む現象がクリープであり、高温の金属材料などで問題になる。",
+      "say": "四番のクリープは、力を受け続けている間に、時間とともに変形が進む現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、流動による表面の機械的損傷と腐食が相互に作用して材料の減肉などを生じるのがエロージョン、コロージョンである。",
+      "say": "五番は流体が表面を機械的に傷める作用と、腐食で材料が失われる作用が重なる現象です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "疲労限の見られる鋼と、明瞭な疲労限を示さないアルミニウム合金を区別する。",
+      "say": "疲労限の見られない合金では、何回繰り返したときの強さなのかを合わせて示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "疲労破壊及び応力腐食割れは、時間依存型の破壊である。",
+      "judgement_span": "時間依存型の破壊",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -221,31 +221,31 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "アルミニウム合金は、炭素鋼と異なり明確な疲労限を有する。",
-      "error_span": "アルミニウム合金は、炭素鋼と異なり明確な疲労限を有する。",
+      "judgement_span": "明確な疲労限を有する",
+      "error_span": "明確な疲労限を有する",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "材料に荷重が作用すると変形するが、その荷重が除去された後も変形が残ることを塑性変形という。",
+      "judgement_span": "荷重が除去された後も変形が残る",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "クリープは、広義には、物体が力を受け、変形が時間とともに進行する現象をいう。",
+      "judgement_span": "変形が時間とともに進行",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "エロージョン・コロージョンは、流体による機械的損傷と腐食の重畳により材料に損耗が生じる現象である。",
+      "judgement_span": "機械的損傷と腐食の重畳",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -262,6 +262,24 @@
     {
       "claim": "多くの炭素鋼には明瞭な疲労限が見られる一方、アルミニウム合金の疲労強度は通常、指定した繰返し回数で示す。",
       "source": "https://laws.e-gov.go.jp/law/417M60000400062"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "金属による疲労強度の表し方",
+      "rows": [
+        [
+          "多くの炭素鋼",
+          "明瞭な疲労限が見られる"
+        ],
+        [
+          "アルミニウム合金",
+          "指定した繰返し回数で強さを示す"
+        ]
+      ],
+      "caption": "繰返し荷重に対する違い"
     }
   ]
 }

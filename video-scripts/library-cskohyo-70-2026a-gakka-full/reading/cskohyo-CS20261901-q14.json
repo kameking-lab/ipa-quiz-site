@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。超音波探傷試験では波長が長いほど分解能が高くなる、という記述です。",
+      "say": "正解は三番。波長が長い超音波ほど、近くにある小さな欠陥を分けやすいという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長波長ほど分解能が高くなるという箇所が逆であり、一般に短波長の超音波ほど小さな欠陥を分離して検出しやすい。",
+      "say": "分解能は、近くにある別々のものを区別する力です。三番は超音波の波長が長いほど分解能が高いとしています。一般には波長が短い方が、小さな欠陥や近接した欠陥を別々に見つけやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、浸透液は開口部へ入り込み、表面の余分な液を取り除いて現像すると、亀裂の開口部が模様として現れる。",
+      "say": "一番の浸透探傷では、表面に開いたひびに液を入れ、その跡を出して欠陥を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、磁性体を磁化すると欠陥の周囲で磁束が漏れ、その箇所に磁粉が集まるので表面や表面近くの欠陥を特定できる。",
+      "say": "二番の磁粉探傷では、磁化した材料のひびなどから漏れる磁束に、小さな磁粉が集まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、透過した放射線の強さの違いを画像にして内部欠陥を調べる。厚い材料には透過力の高いガンマ線などを用いる。",
+      "say": "四番の放射線透過試験では、材料を通った放射線の量の差で内部を画像にします。厚い材料には透過力の高いガンマ線を使う例があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、導電性材料に誘導した渦電流が欠陥で変化することを利用し、探触子を接触させず表面や表面近くを調べられる。",
+      "say": "五番の渦電流探傷は、電気を通す材料に発生する電流の変化を読みます。触れずに表面付近を調べられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "超音波探傷では波長の短い方が一般に細かな欠陥を分離しやすい。",
+      "say": "超音波で細かく見分けたいときは、一般に短い波長の方が分解能が高くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,15 +211,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "浸透探傷試験は、染料を浸透させその余剰を除去した後、現像処理し、表面に開口した亀裂を検出する。",
+      "judgement_span": "表面に開口した亀裂",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "磁粉探傷試験は、磁性体に適用され、欠陥部で磁束が変化することで磁粉が模様を形成し、欠陥を可視化する。",
+      "judgement_span": "磁粉が模様を形成",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -227,15 +227,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "超音波探傷試験では、波長が長いほど分解能が高くなるが、試験体が厚い場合、減衰により検出が困難となる。",
-      "error_span": "超音波探傷試験では、波長が長いほど分解能が高くなるが、試験体が厚い場合、減衰により検出が困難となる。",
+      "judgement_span": "波長が長いほど分解能が高くなる",
+      "error_span": "波長が長いほど分解能が高くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "放射線透過試験は、エックス線又はガンマ線を用いて内部欠陥を画像化するが、試験体が厚い場合はガンマ線を用いる。",
+      "judgement_span": "試験体が厚い場合はガンマ線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -243,7 +243,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "渦電流探傷試験は、非接触により表面欠陥を検出することが可能で、導電性材料に適用される。",
+      "judgement_span": "導電性材料に適用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -253,6 +253,43 @@
     {
       "claim": "長波長ほど分解能が高くなるという箇所が逆であり、一般に短波長の超音波ほど小さな欠陥を分離して検出しやすい。",
       "source": "https://anzeninfo.mhlw.go.jp/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "非破壊検査で見る信号",
+      "rows": [
+        [
+          "超音波",
+          "短い波長で小さな欠陥を分けやすい"
+        ],
+        [
+          "浸透探傷",
+          "表面のひびに入った液"
+        ],
+        [
+          "磁粉探傷",
+          "欠陥の周囲に集まる磁粉"
+        ],
+        [
+          "渦電流探傷",
+          "導電性材料の電流の変化"
+        ]
+      ],
+      "caption": "材料と欠陥の場所に合わせる",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-14": 3
+      }
     }
   ]
 }

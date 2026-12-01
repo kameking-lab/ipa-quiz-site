@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。要求安全機能の作動が求められる確率で基準値が異なる、という記述です。",
+      "say": "正解は三番。安全機能が必要になる確率によって、基準値が変わるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "指針は要求安全機能の作動が求められる頻度によって基準値を区別する。記述は作動要求モードの判断基準を確率としている。",
+      "say": "機能安全は、必要なときに機械の安全機能が働くようにする考え方です。三番は作動を求められる確率でモードを決めるとしています。指針の基準は、作動を求められる頻度、つまり決まった期間にどれくらい繰り返し必要になるかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、要求安全度水準は、アイ・イー・シー、六万千五百八のエスアイエル又はアイエスオー、一万三千八百四十九のパフォーマンスレベルを使って表すことができる。",
+      "say": "一番は、必要な安全の程度を表す指標です。アイ・イー・シー六万千五百八の安全度水準か、アイ・エス・オー一万三千八百四十九のパフォーマンスレベルを使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、必要な安全度を適切に定めるため、危険性や有害性を調べ、それによりどのような危険事象が起こり得るかを特定する。",
+      "say": "二番は、何が危険かを調べ、その危険でどんな出来事が起こるかを特定する手順です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、多重化、診断、検査間隔の設定などを用いて危険側故障のリスクを低減し、決定した要求安全度水準を満たすよう製造する。",
+      "say": "四番は、安全関連システムを複数にしたり、故障を自動で診断したりして、必要な安全の程度を達成する対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、故障モード影響分析やフォールトツリー解析などでは、安全関連システムの故障に加え、予見できる誤使用によるリスクも調べる。",
+      "say": "五番では部品の故障だけでなく、予想できる誤った使い方もリスクの解析に含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作動要求モードを決めるのは作動を求められる頻度であり、単なる発生確率ではない。",
+      "say": "作動要求のモードは、決まった期間に安全機能がどれくらい必要になるかで決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "要求安全度水準を表す指標として、国際電気標準会議の規格61508の安全度水準又は国際標準化機構の規格13849のパフォーマンスレベルを用いる。",
+      "judgement_span": "安全度水準又は国際標準化機構の規格13849",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -222,23 +222,23 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "要求安全度水準の決定に当たっては、機械等における機能安全を適切に実現するため、リスクを解析することにより、労働者の就業に係る危険性又は有害性を特定し、その結果として発生する危険事象を特定する。",
+      "judgement_span": "危険事象を特定する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "要求安全度水準は、要求安全機能の作動が求められる確率により、その基準値が異なるため、要求安全機能ごとに作動要求モードを適切に決定する。",
-      "error_span": "要求安全度水準は、要求安全機能の作動が求められる確率により、その基準値が異なるため、要求安全機能ごとに作動要求モードを適切に決定する。",
+      "judgement_span": "作動が求められる確率",
+      "error_span": "作動が求められる確率",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "要求安全度水準を達成するため、安全関連システムの多重化による共通原因故障の低減、自動的な診断等による検知できない危険側故障に係る確率の低減、検査間隔の短縮等を要求事項として定め、これらに基づいて機械等を製造する。",
+      "judgement_span": "自動的な診断等",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -246,9 +246,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "故障モード影響分析、ハザード・オペレーション分析、フォールトツリー解析等の手法を用いて、安全関連システムの故障のみならず、予見可能な機械の誤使用を含めてリスク解析を実施する。",
+      "judgement_span": "予見可能な機械の誤使用を含めて",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -278,6 +278,24 @@
     {
       "claim": "指針は要求安全機能の作動が求められる頻度によって基準値を区別する。記述は作動要求モードの判断基準を確率としている。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00010230&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "安全機能の作動要求モード",
+      "rows": [
+        [
+          "頻度",
+          "期間当たりにどれくらい要求されるか"
+        ],
+        [
+          "確率",
+          "ある条件での起こりやすさ"
+        ]
+      ],
+      "caption": "作動を求められる頻度で区分"
     }
   ]
 }

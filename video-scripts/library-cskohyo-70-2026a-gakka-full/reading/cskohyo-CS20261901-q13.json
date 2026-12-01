@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述ロと記述ハです。",
+      "say": "正解は四番。溶接部の厚さを平均するロと、弾性限度で許容応力を決めるハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ロは、厚さの異なる板の突合せ継手の有効のど厚を平均としていますが、薄い方の板厚を使います。ハは弾性限度を基準としていますが、鋼材では一般に降伏点や耐力などを基準に安全率を見込みます。",
+      "say": "部材の強さは、力がかかる断面と、材料がどこまで耐えるかで考えます。ロは突合せ溶接の有効のど厚を両方の板厚の平均にしています。力を受ける厚さとして使うのは薄い方です。ハは弾性限度を基準にしています。鋼材では通常、変形が戻らなくなる目安の降伏点や耐力を基に、安全率を見込みます。イの曲げでは、形が曲げに抵抗する度合いを表す断面係数を、許容応力に掛けます。ニの薄い円筒では、円周方向の応力は軸方向の二倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "完全溶込みの突合せ継手は薄い側の板厚を基準とし、鋼材の許容応力は一般に降伏点などと安全率から定める。",
+      "say": "溶接部を計算する厚さは薄い板を基準にし、鋼材の許容応力には降伏点などと安全率を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ　ロ",
+      "judgement_span": "ロ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
@@ -221,7 +221,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ　ハ",
+      "judgement_span": "ハ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -262,6 +262,24 @@
     {
       "claim": "ロは、厚さの異なる板の突合せ継手の有効のど厚を平均としていますが、薄い方の板厚を使います。ハは弾性限度を基準としていますが、鋼材では一般に降伏点や耐力などを基準に安全率を見込みます。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "強度計算の2つの基準",
+      "rows": [
+        [
+          "板厚が異なる完全突合せ継手",
+          "薄い方の板厚を使う"
+        ],
+        [
+          "鋼材の許容応力",
+          "降伏点や耐力などに安全率を見込む"
+        ]
+      ],
+      "caption": "断面と材料の強さを区別"
     }
   ]
 }

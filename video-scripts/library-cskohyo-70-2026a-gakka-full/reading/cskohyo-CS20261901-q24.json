@@ -139,7 +139,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。建設機械等が起因物で最も多い、という記述です。",
+      "say": "正解は二番。建設業で休業四日以上の死傷者を起因物別に見たとき、建設機械等が最多という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "建設業の起因物の最多は仮設物、建築物、構築物等に該当するものであり、選択肢にある建設機械等は最多ではない。",
+      "say": "起因物は、災害の原因になった設備や物です。二番は建設業で最多の起因物を建設機械等としています。令和六年の建設業では、仮設物、建築物、構築物などの区分が最も多い結果です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、全産業の機械に起因する死傷災害を機械の区分別に見ると、フォークリフトなどを含む動力運搬機の件数が最も多い。",
+      "say": "一番は全産業で、機械が起因物だった死傷者に絞ります。その中では、荷を運ぶ動力運搬機が最も多くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、令和六年の全産業の死亡者数を事故の型で並べると、墜落、転落、道路での交通事故、はさまれ、巻き込まれの順である。",
+      "say": "三番は全産業の死亡者を事故の型で見ています。墜落と転落、道路での交通事故、はさまれと巻き込まれの順です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、製造業の死亡災害では、機械の可動部等でのはさまれ、巻き込まれが、事故の型別の死亡者数で最も多い。",
+      "say": "四番は製造業の死亡者に絞ります。型別では、はさまれと巻き込まれが最多です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、年齢層ごとに労働者数で割った千人率を比較すると、六十歳以上の値は三十から三十九歳の値の二倍以上である。",
+      "say": "五番の年千人率は、労働者千人当たり一年に何人が死傷したかです。六十歳以上は三十歳代の二倍以上です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "令和六年の建設業の休業四日以上の死傷者では、仮設物、建築物、構築物等が主な起因物である。",
+      "say": "災害統計では、全産業か業種別か、死傷か死亡か、物の分類か事故の型かを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -222,7 +222,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "全産業における起因物が機械である休業４日以上の死傷者数を機械別にみると、「動力運搬機」が最も多くなっている。",
+      "judgement_span": "「動力運搬機」が最も多く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -230,31 +230,31 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "建設業における休業４日以上の死傷者数を起因物別にみると、「建設機械等」が最も多くなっている。",
-      "error_span": "建設業における休業４日以上の死傷者数を起因物別にみると、「建設機械等」が最も多くなっている。",
+      "judgement_span": "「建設機械等」が最も多く",
+      "error_span": "「建設機械等」が最も多く",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "全産業における死亡者数を事故の型別にみると、多い方から、「墜落・転落」、「交通事故（道路）」、「はさまれ・巻き込まれ」の順となっている。",
+      "judgement_span": "「墜落・転落」、「交通事故（道路）」、「はさまれ・巻き込まれ」の順",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "製造業における死亡者数を事故の型別にみると、「はさまれ・巻き込まれ」が最も多くなっている。",
+      "judgement_span": "「はさまれ・巻き込まれ」が最も多く",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "年齢階層別死傷年千人率（休業４日以上）をみると、60歳以上は30～39歳の２倍以上となっている。",
+      "judgement_span": "60歳以上は30～39歳の２倍以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -276,6 +276,43 @@
     {
       "claim": "建設業の起因物の最多は仮設物・建築物・構築物等に該当するものであり、選択肢にある建設機械等は最多ではない。",
       "source": "https://www.mhlw.go.jp/stf/newpage_58198.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "令和6年の労働災害統計",
+      "rows": [
+        [
+          "建設業の死傷・起因物",
+          "仮設物・建築物・構築物等"
+        ],
+        [
+          "全産業の機械起因の死傷",
+          "動力運搬機"
+        ],
+        [
+          "全産業の死亡・事故の型",
+          "墜落・転落"
+        ],
+        [
+          "製造業の死亡・事故の型",
+          "はさまれ・巻き込まれ"
+        ]
+      ],
+      "caption": "集計の対象が変わると最多の区分も変わる",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-13": 3
+      }
     }
   ]
 }

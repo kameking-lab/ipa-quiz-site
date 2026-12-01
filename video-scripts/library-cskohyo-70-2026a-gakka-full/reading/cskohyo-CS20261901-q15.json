@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。活線センサーは磁場で活線を検知する、という記述です。",
+      "say": "正解は五番。ケーブルの活線センサーが、周囲の磁場で電圧の有無を見分けるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "電流が流れていない状態でも電圧が加わった活線は存在する。ケーブル切断事故を防ぐ活線センサーは電圧に伴う電界を検知する。",
+      "say": "活線は、電圧がかかった電線です。五番は磁場で見分けるとしています。電流が流れなくても電圧がかかったままの線があり、そのとき電流が作る磁場では見分けられません。切断事故防止のセンサーでは、電圧で生じる電界を検知します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、電線を流れる電流がつくる磁界をクランプ部分で検出し、導体を切断したり回路に計器を直列接続したりせずに測れる。",
+      "say": "一番のクランプメーターは電流を測ります。電流が作る磁場を、電線を挟んで検出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、被覆を挟んで電極と導体が容量結合するため、プローブ電圧を調節して結合による微小電流をなくした時点で導体電圧を求める。",
+      "say": "二番は被覆を挟んだ電線と測定端子が、コンデンサのように作用する方法です。わずかな電流がなくなるよう電圧を調整し、その値を読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、物体が放射する赤外線の強度は温度によって変化するので、放射率の影響を考慮して表面温度を求められる。",
+      "say": "三番の非接触温度計は、物体から出る赤外線の強さを使って温度を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、レーザーが対象まで往復する時間を測り、光速と走査方向から危険領域内にいる人までの距離や位置を推定できる。",
+      "say": "四番のレーザースキャナーは、光が対象に当たって戻るまでの時間から距離を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "活線かどうかの判定には電圧による電界を利用でき、負荷電流の磁界だけでは無負荷の活線を見分けられない。",
+      "say": "電流を測る場合は磁場、電圧がかかっているかを知る場合は電圧による電界が手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "クランプメーターは、測定対象の回路を流れる電流によって回路の周りに発生する磁場の強さを測定することにより電流の強さを測定する。",
+      "judgement_span": "磁場の強さを測定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -219,7 +219,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "非接触電圧計は、測定対象の被覆電線にプローブ（検出端子）を当てたとき、プローブ内の電極と測定対象の電線が静電容量結合することにより微小電流が流れるので、それがゼロになるようにプローブに電圧をかけ、その電圧により測定対象の電線の電圧の大きさを測定する。",
+      "judgement_span": "微小電流が流れるので、それがゼロになる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -227,24 +227,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "非接触温度計は、その物体が放出する赤外線のエネルギーを測定することにより温度を測定する。",
+      "judgement_span": "赤外線のエネルギー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "人が危険領域のどこに位置するかを検知するためのレーザースキャナーは、レーザーを放射し、対象の人体に当たって反射した光を受光するまでの時間を測定することにより人体までの距離を測定する。",
+      "judgement_span": "反射した光を受光するまでの時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ケーブルの切断工具に取り付けて、活線を誤って切断することを防止するための活線センサーは、活線の周りに発生する磁場を検出することにより活線か否かを検知する。",
-      "error_span": "ケーブルの切断工具に取り付けて、活線を誤って切断することを防止するための活線センサーは、活線の周りに発生する磁場を検出することにより活線か否かを検知する。",
+      "judgement_span": "周りに発生する磁場",
+      "error_span": "周りに発生する磁場",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -253,6 +253,43 @@
     {
       "claim": "電流が流れていない状態でも電圧が加わった活線は存在する。ケーブル切断事故を防ぐ活線センサーは電圧に伴う電界を検知する。",
       "source": "https://anzeninfo.mhlw.go.jp/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "触れずに量を測る方法",
+      "rows": [
+        [
+          "活線センサー",
+          "電圧が作る電界"
+        ],
+        [
+          "クランプメーター",
+          "電流が作る磁場"
+        ],
+        [
+          "非接触温度計",
+          "物体の赤外線"
+        ],
+        [
+          "レーザースキャナー",
+          "光が往復する時間"
+        ]
+      ],
+      "caption": "何が測定信号になるかを確認",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
     }
   ]
 }

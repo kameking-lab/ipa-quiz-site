@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。エーは引火性液体、区分一、ビーは酸化性固体、区分一、シーは有機過酸化物、タイプエー、です。",
+      "say": "正解は一番。エーは引火性液体の区分一、ビーは酸化性固体の区分一、シーは有機過酸化物のタイプエーです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "炎の絵は引火性液体の区分一、円の上に炎がある絵は酸化性固体の区分一、爆発する爆弾の絵は有機過酸化物のタイプエーに対応します。絵表示は複数の危険性区分で共通に使われるので、種類と区分の両方を照合します。",
+      "say": "安全データシートには、薬品の危険を絵で示す欄があります。一番のエーは炎だけの絵で、火の付きやすい液体に合います。ビーは円の上に炎があり、ほかの物の燃焼を助ける酸化性の固体に合います。シーは破片が飛ぶ爆弾で、有機過酸化物のタイプエーに合います。絵が同じでも、当てはまる物質や区分は一つとは限りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、酸化性ガスにビーを用いる点は合うが、爆発物区分一はシーの絵表示であり、自然発火性固体には炎の絵表示を用いる。",
+      "say": "二番の爆発物の区分一には、炎だけのエーではなく、爆弾のシーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、自己反応性化学品タイプエーにはシーを用いる。引火性液体区分一は炎のエーであり、酸化性を示すビーには当たらない。",
+      "say": "三番は炎が円に乗ったビーを引火性液体にしています。引火性液体の区分一はエーの炎です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、可燃性ガス区分一アンペアと有機過酸化物タイプエーの位置は合うが、引火性液体区分一はビーではなくエーの炎で表示される。",
+      "say": "四番の可燃性ガスと有機過酸化物の位置は合います。ビーに引火性液体を置く点が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、可燃性ガス区分一アンペアと酸化性ガス区分一の位置は合うが、自然発火性固体の絵表示はシーの爆発する爆弾ではなく炎である。",
+      "say": "五番の自然発火性固体には、爆弾ではなく炎の絵を使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炎、円上の炎、爆弾の爆発は、それぞれ引火性、酸化性、爆発性などの該当区分の絵表示である。",
+      "say": "炎だけ、円の上の炎、爆弾の破片を見分け、物質の種類と危険性の区分の両方を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,32 +252,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 爆発物（区分１） ／ Ｂ 酸化性ガス（区分１） ／ Ｃ 自然発火性固体（区分１）",
-      "error_span": "Ａ 爆発物（区分１） ／ Ｂ 酸化性ガス（区分１） ／ Ｃ 自然発火性固体（区分１）",
+      "judgement_span": "Ａ 爆発物（区分１）",
+      "error_span": "Ａ 爆発物（区分１）",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 自己反応性化学品（タイプＡ） ／ Ｂ 引火性液体（区分１） ／ Ｃ 爆発物（区分１）",
-      "error_span": "Ａ 自己反応性化学品（タイプＡ） ／ Ｂ 引火性液体（区分１） ／ Ｃ 爆発物（区分１）",
+      "judgement_span": "Ｂ 引火性液体（区分１）",
+      "error_span": "Ｂ 引火性液体（区分１）",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 可燃性ガス（区分１Ａ） ／ Ｂ 引火性液体（区分１） ／ Ｃ 有機過酸化物（タイプＡ）",
-      "error_span": "Ａ 可燃性ガス（区分１Ａ） ／ Ｂ 引火性液体（区分１） ／ Ｃ 有機過酸化物（タイプＡ）",
+      "judgement_span": "Ｂ 引火性液体（区分１）",
+      "error_span": "Ｂ 引火性液体（区分１）",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ 可燃性ガス（区分１Ａ） ／ Ｂ 酸化性ガス（区分１） ／ Ｃ 自然発火性固体（区分１）",
-      "error_span": "Ａ 可燃性ガス（区分１Ａ） ／ Ｂ 酸化性ガス（区分１） ／ Ｃ 自然発火性固体（区分１）",
+      "judgement_span": "Ｃ 自然発火性固体（区分１）",
+      "error_span": "Ｃ 自然発火性固体（区分１）",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -331,6 +331,28 @@
     {
       "claim": "炎の絵は引火性液体の区分一、円の上に炎がある絵は酸化性固体の区分一、爆発する爆弾の絵は有機過酸化物のタイプエーに対応します。絵表示は複数の危険性区分で共通に使われるので、種類と区分の両方を照合します。",
       "source": "https://anzeninfo.mhlw.go.jp/user/anzen/kag/kagaku_index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "SDSの3つの絵表示",
+      "rows": [
+        [
+          "A：炎",
+          "引火性液体の区分1など"
+        ],
+        [
+          "B：円の上に炎",
+          "酸化性固体の区分1など"
+        ],
+        [
+          "C：爆発する爆弾",
+          "有機過酸化物のタイプAなど"
+        ]
+      ],
+      "caption": "同じ絵を複数の危険性区分で使う"
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。平均アベイラビリティを、故障せずに遂行できる能力とする記述です。",
+      "say": "正解は二番。故障せずに求められた働きをする能力を、平均アベイラビリティと呼ぶ記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "示されているのは故障せず機能を遂行する信頼性の説明であり、稼働可能な度合いを時間平均した平均アベイラビリティとは異なる。",
+      "say": "アベイラビリティは、必要なときに動かせる度合いです。二番の、ある期間故障せずに働き続ける能力は信頼性です。平均アベイラビリティでは、修理で戻った時間も含め、使える状態だった度合いを平均します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、信頼度は、規定条件の下のある時間区間について、要求どおりに機能を遂行できる可能性を確率として表す。",
+      "say": "一番の信頼度は、指定された条件と期間で、求めた働きをする確率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、ヒューマンエラーには、要求される行為を誤って行う場合だけでなく、必要な行為を実施しなかった場合も含まれる。",
+      "say": "三番のヒューマンエラーには、やるべきことを間違える場合と、行わなかった場合が入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、共通モード故障では異なるアイテムに同じ故障モードが現れる。故障原因が共通であることをいう共通原因故障とは区別する。",
+      "say": "四番の共通モード故障では、別の部品に同じ故障の現れ方をします。原因が同じかを問う共通原因故障とは区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、保全度は、条件や手順、資源を指定した上で、保全が定められた時間内に完了する確率を表す。",
+      "say": "五番の保全度は、指定された手順や人員などで、時間内に保全を終えられる確率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "信頼性は継続して故障なく機能する能力で、アベイラビリティは必要なときに機能できることに着目する。",
+      "say": "故障せずに働き続けることと、修理して再び必要なときに使えることを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,23 +216,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "与えられた条件の下で、時間区間（t1,t2）に対して、要求どおりに機能を遂行できる確率を信頼度という。",
+      "judgement_span": "要求どおりに機能を遂行できる確率",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "アイテムが、与えられた条件の下で、与えられた期間、故障せずに、要求どおりに遂行できる能力を平均アベイラビリティという。",
-      "error_span": "アイテムが、与えられた条件の下で、与えられた期間、故障せずに、要求どおりに遂行できる能力を平均アベイラビリティという。",
+      "judgement_span": "故障せずに、要求どおりに遂行できる能力",
+      "error_span": "故障せずに、要求どおりに遂行できる能力",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "人間が実施する又は省略する行為と、意図される又は要求される行為との相違をヒューマンエラーという。",
+      "judgement_span": "実施する又は省略する行為",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -240,7 +240,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "システム内で同じ故障モードによって特徴付けられる異なるアイテムの故障を共通モード故障という。",
+      "judgement_span": "同じ故障モード",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -248,9 +248,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "規定の条件下で、規定の手順及び資源を用いて行われる、時刻 t ＝ 0で始まるアイテムに対する保全作業が、規定の時間間隔（t1,t2）内に終了する確率を保全度という。",
+      "judgement_span": "規定の時間間隔（t1,t2）内に終了する確率",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -280,6 +280,37 @@
     {
       "claim": "示されているのは故障せず機能を遂行する信頼性の説明であり、稼働可能な度合いを時間平均した平均アベイラビリティとは異なる。",
       "source": "https://laws.e-gov.go.jp/law/324AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "信頼性・信頼度・保全度",
+      "rows": [
+        [
+          "平均アベイラビリティ",
+          "使える度合いを期間で平均"
+        ],
+        [
+          "信頼度",
+          "期間中に要求した働きができる確率"
+        ],
+        [
+          "保全度",
+          "定めた時間内に保全が終わる確率"
+        ]
+      ],
+      "caption": "能力と確率、使える状態を区別",
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-14": 2
+      }
     }
   ]
 }

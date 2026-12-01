@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述イと記述ロと記述ニです。",
+      "say": "正解は一番。相対的な評価、周辺の作業者の予測、対策の優先順位を挙げたイ、ロ、ニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イの相対的な分類、ロの周辺作業者を含めた予測、ニの対策の優先順位は適切です。ハのように負傷や疾病ごとに別の尺度にすると優先度を比べにくくなるため、共通の尺度を使います。",
+      "say": "リスクを調べる目的は、重大な危険から順に対策を取ることです。イの相対的な分類でも、対策の順を比べられます。ロではその場の作業者だけでなく、近くの人にもどんなけがや病気が起きるかを考えます。ハは種類ごとに別の尺度で重さを見ます。優先度を比べるためには共通の尺度を使います。ニは危険の除去を優先し、設備の対策、管理の対策、最後に保護具の順で検討します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リスクの相対分類は可能で、周辺作業者も含めて共通の尺度で重篤度を評価し、根本的な対策から検討する。",
+      "say": "周りの人も含めて同じ尺度で危険を見積もり、まず危険の原因を取り除けるか考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,16 +229,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ　ハ",
-      "error_span": "イ　ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ハ　ニ",
-      "error_span": "ハ　ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -267,6 +267,32 @@
     {
       "claim": "イの相対的な分類、ロの周辺作業者を含めた予測、ニの対策の優先順位は適切です。ハのように負傷や疾病ごとに別の尺度にすると優先度を比べにくくなるため、共通の尺度を使います。",
       "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei14/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "リスクを下げる対策の優先順",
+      "rows": [
+        [
+          "1 危険の除去・低減",
+          "危険な工程をなくすなど"
+        ],
+        [
+          "2 工学的対策",
+          "設備で人を危険から離す"
+        ],
+        [
+          "3 管理的対策",
+          "手順や作業方法を変える"
+        ],
+        [
+          "4 保護具",
+          "作業者が身に着ける"
+        ]
+      ],
+      "caption": "法令で定められた措置も実施"
     }
   ]
 }

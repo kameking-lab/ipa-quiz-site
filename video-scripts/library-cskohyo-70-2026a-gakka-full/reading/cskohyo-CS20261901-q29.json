@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。通知事項の全てを残留リスクマップに記載しても、残留リスク一覧を省略できないという記述です。",
+      "say": "正解は四番。通知事項を図に全て詳しく書いても、残留リスク一覧は省略できないという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "指針は、残留リスクマップに通知事項の全てを詳細に記載した場合、残留リスク一覧による記載を省略できるとしている。",
+      "say": "残留リスクは、安全対策をしても機械に残る危険です。四番は、通知する内容をすべて機械の図に詳しく書いても、一覧を別に付けるとしています。指針では、必要な内容を全部詳しく図に示した場合、別の一覧を省略できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、適切な通知文書を作るには、危険性等の調査、調査後の安全措置、対象機械に適用される法令について知識をもつ者が必要である。",
+      "say": "一番では、危険の調べ方、安全に使う措置、関係する法令を知る人が通知を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、残留リスクマップは図や絵の上に残留リスクの場所等を示し、機械の使用者が危険の全体像を把握できるようにする。",
+      "say": "二番の残留リスクマップは、機械の絵や図に残った危険を示し、どこに何があるかを伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、残留リスク一覧は、準備、運転、保守など作業別に整理し、それぞれの段階で注意すべき残留リスク情報を詳しく示す。",
+      "say": "三番の一覧は、準備、運転、保守など、作業ごとに残る危険を詳しく伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、対象は使用によって労働者への危険や健康障害を生じ得る機械で、一般消費者の生活用の機械は事業場で使われても除外できる。",
+      "say": "五番は、家庭用など一般消費者向けの機械です。事業場で使われても、通知の対象から除ける場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "残留リスクマップに全通知事項を詳しく記載した場合は、別途一覧に同じ事項を記載することを省略できる。",
+      "say": "残留リスクの図だけで通知するには、知らせるべきことを全て詳しく記載します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,15 +211,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "通知事項を記載する文書は、機械に関する危険性等の調査の手法、その結果に基づく労働災害を防止するための措置の方法及び機械に適用される法令等について、十分な知識を有する者が作成する。",
+      "judgement_span": "十分な知識を有する者",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "残留リスクマップとは、当該機械の絵又は図を用いて通知事項の全部又は一部を簡潔に記載し、当該機械に関する危険性等の情報の全体像を示したものをいう。",
+      "judgement_span": "危険性等の情報の全体像",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -227,25 +227,25 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "残留リスク一覧とは、通知事項を、機械を稼働させるための準備作業、運転及び保守等の作業ごとに詳細に記載したものをいう。",
+      "judgement_span": "作業ごとに詳細に記載",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "残留リスクマップに通知事項の全てを詳細に記載した場合であっても、残留リスク一覧の方法による通知事項の記載を省略することはできない。",
-      "error_span": "残留リスクマップに通知事項の全てを詳細に記載した場合であっても、残留リスク一覧の方法による通知事項の記載を省略することはできない。",
+      "judgement_span": "省略することはできない",
+      "error_span": "省略することはできない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "危険性等の通知の対象となる機械とは、労働者に危険を及ぼし、又は労働者の健康障害をその使用により生ずるおそれのある機械であるが、家庭用電気機械器具など一般消費者の生活の用に供するための機械で、事業場で使用されるものは対象から除くことができる。",
+      "judgement_span": "対象から除くことができる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -253,6 +253,37 @@
     {
       "claim": "指針は、残留リスクマップに通知事項の全てを詳細に記載した場合、残留リスク一覧による記載を省略できるとしている。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00008000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "機械を渡すときの残留リスクの通知",
+      "rows": [
+        [
+          "全内容を詳しく記載したマップ",
+          "別の一覧は省略できる"
+        ],
+        [
+          "マップ",
+          "機械の図で危険の全体像を示す"
+        ],
+        [
+          "一覧",
+          "準備・運転・保守など作業ごとに記載"
+        ]
+      ],
+      "caption": "内容が揃っているかで一覧の要否を判断",
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1,
+        "reason-13": 2
+      }
     }
   ]
 }

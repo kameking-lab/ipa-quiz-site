@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。記述ロと記述ニです。",
+      "say": "正解は四番。水分と塩分を取るロと、深夜勤務の回数を制限するニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ロは作業中の水分と塩分を取る頻度を、ニは深夜勤務の回数を管理するので、いずれも作業管理です。イの原材料の形状を変えて発じんを抑える措置は作業環境管理です。ハは健康診断の所見に応じた措置なので健康管理です。",
+      "say": "作業管理は、作業の進め方や時間を変えて、体への負担を抑えることです。ロは暑い職場で、のどが渇く前から定期的に水分や塩分を取る決まりです。ニは一か月の深夜勤務を四回以内に抑える例です。どちらも働き方のルールです。イは原料を粒に変えて粉が舞う環境を改善します。ハは検診で所見があった人に応じて作業を替えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水分、塩分の定期摂取や深夜勤務回数の制限は、仕事の進め方や時間を管理するため作業管理に当たる。",
+      "say": "環境そのものを変えるのが作業環境管理、働き方を変えるのが作業管理、健康状態に応じるのが健康管理です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -214,8 +214,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ　ロ",
-      "error_span": "イ　ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -268,6 +268,28 @@
     {
       "claim": "ロは作業中の水分と塩分を取る頻度を、ニは深夜勤務の回数を管理するので、いずれも作業管理です。イの原材料の形状を変えて発じんを抑える措置は作業環境管理です。ハは健康診断の所見に応じた措置なので健康管理です。",
       "source": "https://anzeninfo.mhlw.go.jp/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "労働衛生管理の3区分",
+      "rows": [
+        [
+          "作業環境管理",
+          "原材料を粒にして粉の発生を抑える"
+        ],
+        [
+          "作業管理",
+          "水分・塩分の摂取や勤務回数を決める"
+        ],
+        [
+          "健康管理",
+          "健康診断の結果に応じて作業を替える"
+        ]
+      ],
+      "caption": "何を変える措置かを確認"
     }
   ]
 }

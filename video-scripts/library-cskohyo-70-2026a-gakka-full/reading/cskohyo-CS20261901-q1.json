@@ -134,7 +134,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。安全衛生方針の表明より先にリスクアセスメントを実施する、という記述です。",
+      "say": "正解は四番。危険性の調査を先に行い、その後に安全衛生方針を表明する、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "事業者が先に安全衛生方針を表明し、その方針の下で危険性や有害性等の調査を行って目標や計画に反映させる。",
+      "say": "安全衛生方針は、事業場が労働者の安全と健康をどう守るかを示す約束です。四番は危険性の調査を先にしています。まず事業者が方針を示し、それをもとに危険を調べ、具体的な目標や計画を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、労災補償費に加えて、操業停止、原因調査、代替要員などの間接的な損失が重なるため、間接コストが直接コストを上回る場合が多い。",
+      "say": "一番の間接コストは、補償費以外の損失です。操業の停止や代わりの人員など、複数の費用が重なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、事業者には労働災害の防止に取り組む責務があるため、事業場の責任者は安全衛生を自らの課題として率先して取り組む。",
+      "say": "二番は、災害を防ぐのが事業者の責務だという説明です。事業場のトップ自身が取り組みを進めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、ライン、スタッフ型では、現場の指揮系統が安全対策を実施し、専門スタッフがこれを支援するため、両者の役割を生かせる。",
+      "say": "三番のライン・スタッフ型では、現場の指揮系統が対策を実行し、専門の担当者が支援します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、一定期間に実施した活動の結果を事業場トップが確認し、必要な是正や翌期の方針の改善につなげる。",
+      "say": "五番は年度末などに実行した活動を確かめ、必要な改善を次に反映する手順です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全衛生方針を最初に明確にし、そこからリスクの調査、目標設定、計画へ反映する。",
+      "say": "事業者の方針を出発点に、危険の調査、目標、計画、実施後の見直しへ進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "労働災害が発生した場合、労働者災害補償保険により被災者に支払われる労災補償費を直接コストとし、それ以外の損失を間接コストとすると、一般に間接コストの方が大きい。",
+      "judgement_span": "間接コストの方が大きい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -221,15 +221,15 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "労働災害の防止は事業者の責務であり、この責務を全うするため、事業場トップは、労働者の安全と健康の確保を自らの課題と認識し率先してこれに取り組む。",
+      "judgement_span": "率先してこれに取り組む",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "安全担当者の配置の仕方として、ライン型、スタッフ型及びライン・スタッフ型の三つの型があるが、安全管理を最も効果的に推進するためには、ライン・スタッフ型が望ましい。",
+      "judgement_span": "ライン・スタッフ型が望ましい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -237,17 +237,17 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "初めに、危険性又は有害性等の調査（リスクアセスメント）を実施させ、次に",
-      "error_span": "初めに、危険性又は有害性等の調査（リスクアセスメント）を実施させ、次に",
+      "judgement_span": "初めに、危険性又は有害性等の調査",
+      "error_span": "初めに、危険性又は有害性等の調査",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "事業場トップは、年度の終わりなどの節目において、実施してきた安全衛生管理活動が適切に行われたかどうか確認し、必要があれば改善を指示する。",
+      "judgement_span": "必要があれば改善を指示",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -262,6 +262,32 @@
     {
       "claim": "事業者が先に安全衛生方針を表明し、その方針の下で危険性や有害性等の調査を行って目標や計画に反映させる。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74999504&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "安全衛生活動の順番",
+      "rows": [
+        [
+          "方針",
+          "安全衛生への姿勢を表明"
+        ],
+        [
+          "調査",
+          "危険性・有害性を調べる"
+        ],
+        [
+          "計画",
+          "目標と具体的な対策に反映"
+        ],
+        [
+          "見直し",
+          "活動の結果を確認し改善"
+        ]
+      ],
+      "caption": "事業者が先に方針を示す"
     }
   ]
 }

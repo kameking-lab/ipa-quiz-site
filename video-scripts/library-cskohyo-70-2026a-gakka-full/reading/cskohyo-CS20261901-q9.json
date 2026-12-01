@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。記述イと記述ハと記述ニです。",
+      "say": "正解は二番。相談窓口のイ、熱中症を早めに把握するハ、現場に合うリスク調査のニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "相談窓口を設けるイ、熱中症の初期症状をつかむ機器を使うハ、作業特有のリスクを調べるニが適切です。ロでは休業前後の体力の比較を避けていますが、実際には比較して復帰後に必要な配慮を検討します。",
+      "say": "高年齢の労働者を守るには、本人の状態と職場での危険を両方見ます。イの相談窓口では、負担や不調を伝えられます。ハは身に着ける機器などで熱中症の初期症状を捉えます。ニでは家庭と似た作業でも、職場の量や設備で危険が違うことを考えます。ロは休業前後の体力を比べないとしています。比較して復帰後に必要な配慮を見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相談窓口、熱中症の早期把握、職場固有のリスク評価を行い、休業前後の体力も比較する。",
+      "say": "高年齢者への対策では、本人の相談や体力の変化を、現場の作業に合わせた配慮につなげます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,8 +213,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ　ロ     ハ",
-      "error_span": "イ　ロ     ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -237,8 +237,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -267,6 +267,32 @@
     {
       "claim": "相談窓口を設けるイ、熱中症の初期症状をつかむ機器を使うハ、作業特有のリスクを調べるニが適切です。ロでは休業前後の体力の比較を避けていますが、実際には比較して復帰後に必要な配慮を検討します。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/anzen/newpage_00010.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "高年齢の労働者への対策",
+      "rows": [
+        [
+          "相談窓口",
+          "負担や体調の変化を相談"
+        ],
+        [
+          "熱中症",
+          "機器などで初期症状を把握"
+        ],
+        [
+          "作業のリスク",
+          "家庭と同じ作業でも職場固有の危険を調べる"
+        ],
+        [
+          "復職時",
+          "休業前後の体力を比較"
+        ]
+      ],
+      "caption": "本人の状態と職場の危険を確認"
     }
   ]
 }

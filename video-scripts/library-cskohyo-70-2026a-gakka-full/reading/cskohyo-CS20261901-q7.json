@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。身体アシストです。",
+      "say": "正解は三番。規格の協働運転の安全特性に挙げられていないのは、身体アシストです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "身体アシストは作業者の身体能力を補う用途です。この規格が挙げる協働運転の安全特性は、安全適合の監視停止、ハンドガイド、速度と間隔の監視、設計又は制御による動力と力の制限の四つです。",
+      "say": "協働運転は、人とロボットが同じ場所で作業する運転です。三番の身体アシストは、作業者の力などを補う用途です。規格が挙げる安全特性は、人の進入で止まる監視停止、手で誘導するハンドガイド、速度と距離の監視、接触した場合の動力や力の制限です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "協働運転の安全特性は監視停止、ハンドガイド、速度と間隔の監視、動力と力の制限である。",
+      "say": "協働運転の安全特性は、人との距離、進入、操作、接触したときの力を管理するためのものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "安全適合の監視停止（協働作業スペースへの人間の出入りを監視し、人間の進入時にはロボットを停止させるもの。）",
+      "judgement_span": "監視停止",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
@@ -185,15 +185,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "身体アシスト（ロボットがオペレーター身体能力の補助又は増強を行うことによって，必要なタスクを実行するための支援を行うもの。）",
-      "error_span": "身体アシスト（ロボットがオペレーター身体能力の補助又は増強を行うことによって，必要なタスクを実行するための支援を行うもの。）",
+      "judgement_span": "身体アシスト",
+      "error_span": "身体アシスト",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "速度及び間隔の監視（安全センサーを用いて、人とロボットの位置と距離を常に監視し、必要に応じてロボットの速度を制御し、人間とロボットの接触を回避するもの。）",
+      "judgement_span": "速度及び間隔の監視",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
@@ -228,6 +228,32 @@
     {
       "claim": "身体アシストは作業者の身体能力を補う用途です。この規格が挙げる協働運転の安全特性は、安全適合の監視停止、ハンドガイド、速度と間隔の監視、設計又は制御による動力と力の制限の四つです。",
       "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei14/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "協働運転の4つの安全特性",
+      "rows": [
+        [
+          "監視停止",
+          "人が入ると止まる"
+        ],
+        [
+          "ハンドガイド",
+          "作業者が手で誘導する"
+        ],
+        [
+          "速度・間隔の監視",
+          "人との距離に応じて制御"
+        ],
+        [
+          "動力・力の制限",
+          "接触したときの力などを抑える"
+        ]
+      ],
+      "caption": "身体能力を補う用途とは区別"
     }
   ]
 }

@@ -202,7 +202,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。近似式がイで、厳密値を与える式がニです。",
+      "say": "正解は三番。上限を示す近似式はイで、正確な値を出す式はニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "頂上事象にはエーが必要なので、ビー、シー、ディーの少なくとも一つが起きる確率に、独立なエーの確率をかけます。近似式イは三つの確率を単純に足しているので、重複分を含み上限になります。厳密式ニは二つずつの重複を引き、引き過ぎた三つ共通の重複を足し戻します。",
+      "say": "故障の木を表すエフ・ティー図は、何が重なると災害になるかを示します。条件は四つの事象が独立で、それぞれの確率がゼロでも一でもないことです。この例では、エーが起き、さらにビー、シー、ディーの少なくとも一つが起きたときに災害になります。イは最後の三つの確率をそのまま足すので、重なりも数え、上限になります。ニでは二つずつ同時に起きる分を引き、三つ全部が重なる分を一度足し戻します。これで重複せず数え、最後に独立なエーの確率を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "独立事象エーとビー、シー、ディーの和事象の積を求める。和の上限には単純和、厳密値には包除原理を使う。",
+      "say": "独立なエーの確率に、残りのうち少なくとも一つが起きる確率を掛け、重なりを調整します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -237,16 +237,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ　ロ",
-      "error_span": "イ　ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ　ハ",
-      "error_span": "イ　ハ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
@@ -359,6 +359,33 @@
     {
       "claim": "頂上事象にはエーが必要なので、ビー、シー、ディーの少なくとも一つが起きる確率に、独立なエーの確率をかけます。近似式イは三つの確率を単純に足しているので、重複分を含み上限になります。厳密式ニは二つずつの重複を引き、引き過ぎた三つ共通の重複を足し戻します。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00010230&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "calc",
+      "title": "頂上事象の確率と上限",
+      "rows": [
+        [
+          "上限",
+          "3事象の確率の単純和にPₐを掛ける"
+        ],
+        [
+          "厳密値",
+          "2事象が重なる分を引く"
+        ],
+        [
+          "最後の調整",
+          "3事象すべてが重なる分を足し、Pₐを掛ける"
+        ]
+      ],
+      "caption": "Aが起き、さらにB・C・Dのうち1つ以上が起きる",
+      "pinned_numbers": [
+        "4事象は独立",
+        "各確率は0・1以外"
+      ],
+      "progressive": true
     }
   ]
 }

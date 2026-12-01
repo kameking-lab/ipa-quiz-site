@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。自動停止式の過負荷防止装置の作動精度をプラスマイナス十パーセントとする記述です。",
+      "say": "正解は四番。過負荷防止装置の自動停止の精度を、プラスマイナス十パーセントとする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自動的に停止させる過負荷防止装置の基準はプラス十パーセント以内であり、プラス、マイナスの対称なプラスマイナス十パーセントではない。",
+      "say": "過負荷防止装置は、クレーンが能力を超える前に止めたり知らせたりする装置です。四番は自動停止するものの精度を、両側に十パーセントとしています。指針の基準はプラス十パーセント以内です。プラスマイナスとした点が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、重錘に触れるまでフック等を巻き上げ、巻過防止装置が動作して過剰な巻上げを防ぐかどうかを検査する。",
+      "say": "一番はフックを過度に巻き上げるのを防ぐ装置です。つり具が重錘に触れたときに装置が作動するかを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、定格速度が高いほど停止までに長い距離を要するため、巻過ぎ警報は所定の余裕がある位置で早めに作動することを確認する。",
+      "say": "二番では巻上げ速度が高いほど、警報を出すまでの距離の余裕を大きく取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、アウトリガで機体を水平にする装置を作動させ、作動後の機体の傾きが正負三十分、角度にして半度ずつの許容範囲にあるか確認する。",
+      "say": "三番の自動水平装置では、車体を支える装置で水平にし、傾きが左右に角度の三十分以内かを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番は、ジブが限界を超えて起きるのを防ぐ装置なので、徐々に起こし、最大ジブ傾斜角度に達する前の作動を確認する。",
+      "say": "五番の起伏制限装置は、腕を最大角度まで起こす前に作動することを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自動停止式の過負荷防止装置について、作動精度の基準はプラス十パーセント以内である。",
+      "say": "自動停止式の精度の基準では、プラス十パーセント以内という向きまで確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,15 +220,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "つり上げ装置の巻過防止装置は、フックその他のつり具が重錘に接触するまで巻き上げ、装置が正常に作動するかどうかを調べる。",
+      "judgement_span": "重錘に接触するまで",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "つり上げ装置の巻過ぎを防止するための警報装置は、フックその他のつり具の上端とシーブ等の接触下面との距離が所定の寸法に達したときに作動するかどうかを調べるが、その寸法は、つり上げロープの定格速度が大きくなるほど長く必要であること。",
+      "judgement_span": "定格速度が大きくなるほど長く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -236,7 +236,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アウトリガ自動水平装置は、装置を作動させて機体が水平になっているかどうかを調べるが、傾斜角度±30分の範囲で機体が水平になっていること。",
+      "judgement_span": "傾斜角度±30分",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -244,17 +244,17 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "過負荷防止装置は、試験荷重を定格荷重の範囲内でつり上げた後、ジブを徐々に倒して、装置が作動したときのジブ傾斜角度と当該移動式クレーンの定格荷重曲線によるジブ傾斜角度とを対比して精度を調べるが、自動的に停止させるものにあっては、その作動精度は±10％の範囲内であること。",
-      "error_span": "過負荷防止装置は、試験荷重を定格荷重の範囲内でつり上げた後、ジブを徐々に倒して、装置が作動したときのジブ傾斜角度と当該移動式クレーンの定格荷重曲線によるジブ傾斜角度とを対比して精度を調べるが、自動的に停止させるものにあっては、その作動精度は±10％の範囲内であること。",
+      "judgement_span": "作動精度は±10％",
+      "error_span": "作動精度は±10％",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "起伏制限装置は、ジブを徐々に起こして、ジブの傾斜角度が当該移動式クレーンの最大ジブ傾斜角度に達する前に制限装置が作動するかどうかを調べる。",
+      "judgement_span": "最大ジブ傾斜角度に達する前",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -284,6 +284,43 @@
     {
       "claim": "自動的に停止させる過負荷防止装置の基準はプラス10％以内であり、プラス・マイナスの対称な±10％ではない。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74039000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "移動式クレーンの安全装置の検査",
+      "rows": [
+        [
+          "過負荷防止装置の自動停止",
+          "作動精度は＋10％以内"
+        ],
+        [
+          "巻過ぎ警報",
+          "ロープが速いほど長い距離が必要"
+        ],
+        [
+          "自動水平装置",
+          "傾斜角度は±30分以内"
+        ],
+        [
+          "起伏制限",
+          "最大ジブ傾斜角度より前に作動"
+        ]
+      ],
+      "caption": "装置ごとに作動を確認",
+      "active": {
+        "reason-10": 0,
+        "reason-12": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
     }
   ]
 }
