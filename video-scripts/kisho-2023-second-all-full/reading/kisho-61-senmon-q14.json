@@ -1,0 +1,381 @@
+{
+  "question_id": "kisho-61-senmon-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_61_z.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_61_z.zip"
+  },
+  "original": {
+    "prompt": "気象の予報の利用者 A、B、C が次の文に示す要望を持っている。関係する気象要素\nについて、気象会社 X と Y の予報精度の検証結果が下表のとおりであるとき、それぞれ\nの利用者が契約する気象会社として最も適切な選択を、   下記の①〜⑤の中から1つ選べ。\n\n利用者 A: 気温が 30°Cを超えると、かき氷の需要が増えるので、翌日の最高気温の\n予報精度が高い方の気象会社と契約したい。\n\n利用者 B: 冬の関東平野部で野外イベントを複数回開催する予定である。雨が降ると延\n期しなければならないので、降水の有無の予報精度が高い方の気象会社と契約し\nたい。\n\n利用者 C: 降水確率で翌日の商品の入荷数を決めるので、降水確率予報の精度が高い\n方の気象会社と契約したい。\n\n表 予報精度の検証結果\n検証対象               検証指標            X社        Y社\n平均誤差                  -0.1        0.1\n翌日の最高気温予報(°C)\n二乗平均平方根誤差               1.4       1.0\n降水の有無の予報            スレットスコア                0.45      0.51\n降水確率予報              ブライアスコア                0.13      0.10\n\n利用者 A     利用者 B        利用者 C",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "X         X            X"
+      },
+      {
+        "label_official": "2",
+        "text": "X         Y            X"
+      },
+      {
+        "label_official": "3",
+        "text": "Y         X            Y"
+      },
+      {
+        "label_official": "4",
+        "text": "Y         Y            X"
+      },
+      {
+        "label_official": "5",
+        "text": "Y         Y            Y"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "予報精度と用途に応じた指標の記述で、適切ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。予報精度と用途に応じた指標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象の予報の利用者 エー、ビー、シー が次の文に示す要望を持っている。関係する気象要素について、気象会社 エックス と ワイ の予報精度の検証結果が下表のとおりであるとき、それぞれの利用者が契約する気象会社として最も適切な選択を。下記の1番から5番の中から1つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "利用者 エー、 気温が 30度セルシウスを超えると、かき氷の需要が増えるので、翌日の最高気温の予報精度が高い方の気象会社と契約したい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "利用者 ビー、 冬の関東平野部で野外イベントを複数回開催する予定である。雨が降ると延期しなければならないので、降水の有無の予報精度が高い方の気象会社と契約したい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "利用者 シー、 降水確率で翌日の商品の入荷数を決めるので、降水確率予報の精度が高い方の気象会社と契約したい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "表 予報精度の検証結果検証対象、検証指標、エックス社、ワイ社平均誤差、マイナス0.1、0.1 翌日の最高気温予報、度セルシウス、 二乗平均平方根誤差、1.4、1.0 降水の有無の予報、スレットスコア、0.45、0.51 降水確率予報、ブライアスコア、0.13、0.10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "利用者 エー、利用者 ビー、利用者 シー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス、エックス、エックス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス、ワイ、エックス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ワイ、エックス、ワイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ワイ、ワイ、エックス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ワイ、ワイ、ワイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予報精度と用途に応じた指標の記述で、適切ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c14",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。ワイ、ワイ、ワイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ワイ、ワイ、ワイ。ワイのアールエムエスイーは1.0、スレットスコアは0.51、ブライアスコアは0.10で、各用途でエックスより良い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エックス、エックス、エックス。エックスの平均誤差は小さいが、日ごとの最高気温の誤差はアールエムエスイーが小さいワイの方が小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エックス、ワイ、エックス。ビーの選択は合うが、最高気温のアールエムエスイーと降水確率のブライアスコアも小さいワイが優れる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ワイ、エックス、ワイ。降水の有無にはスレットスコアの大きい方が適し、0.51のワイが0.45のエックスより良い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ワイ、ワイ、エックス。ブライアスコアは予報確率と観測結果の平方誤差の平均なので、0.10のワイが0.13のエックスより良い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.c20",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "エーはアールエムエスイーの小さいワイ、ビーはスレットスコアの高いワイ、シーはブライアスコアの小さいワイが適する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "X         X            X",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "X         Y            X",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Y         X            Y",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Y         Y            X",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "Y         Y            Y",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q14.c15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "°C",
+      "meaning": "度セルシウス",
+      "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.c15",
+        "q14.c16",
+        "q14.c17",
+        "q14.c18",
+        "q14.c19"
+      ],
+      "kind": "compare",
+      "title": "予報精度と用途に応じた指標",
+      "rows": [
+        [
+          "Y         Y            Y",
+          "AはRMSEの小さいY、Bはスレットスコアの高いY、Cはブライアスコアの小さいYが適する"
+        ],
+        [
+          "X         X            X",
+          "Xの平均誤差は小さいが、日ごとの最高気温の誤差はRMSEが小さいYの方が小さくなります"
+        ],
+        [
+          "X         Y            X",
+          "Bの選択は合うが、最高気温のRMSEと降水確率のブライアスコアも小さいYが優れる"
+        ]
+      ],
+      "caption": "予報精度と用途に応じた指標"
+    }
+  ]
+}
