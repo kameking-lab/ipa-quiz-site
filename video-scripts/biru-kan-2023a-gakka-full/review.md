@@ -6,7 +6,7 @@
 
 ## 保留
 
-- official-answer-mismatch 1問
+- multiple-official-answers 1問
 
 [公式問題 1](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_am.pdf) [公式問題 2](https://www.jahmec.or.jp/kokka/shiken_pdf/2023/2023shiken_pm.pdf)
 
