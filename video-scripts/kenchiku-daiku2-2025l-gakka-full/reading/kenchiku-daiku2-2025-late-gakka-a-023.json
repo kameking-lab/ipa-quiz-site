@@ -1,0 +1,174 @@
+{
+  "question_id": "kenchiku-daiku2-2025-late-gakka-a-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kentei.javada.or.jp/pdf/R07%2D2%2DB42%2D%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89%2D2%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=4",
+    "answer_url": "https://kentei.javada.or.jp/pdf/R07%2D2%2DB42%2D%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89%2D2%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf"
+  },
+  "original": {
+    "prompt": "次図の屋根伏図は、方形屋根である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "屋根伏図について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。屋根伏図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "屋根を真上から見た長方形です。長方形の中央を横に一本の棟線が通り、左右の外周まで伸びています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した屋根伏図は、方形屋根である。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "屋根伏図について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "図は中央の棟線を挟んで二つの屋根面が並ぶ形です。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "方形屋根のように四方の屋根面が一つの頂点へ集まる形ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "次図の屋根伏図は、方形屋根である。",
+      "error_span": "次図の屋根伏図は、方形屋根である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "次図の屋根伏図は、方形屋根である。",
+      "error_span": "次図の屋根伏図は、方形屋根である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（○）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
