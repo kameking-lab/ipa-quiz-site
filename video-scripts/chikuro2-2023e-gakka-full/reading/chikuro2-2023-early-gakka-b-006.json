@@ -1,0 +1,278 @@
+{
+  "question_id": "chikuro2-2023-early-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図のアーチ積み構造のうち、継ぎ巻きアーチはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図のイ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図のロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図のハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図のニ"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_label_official": "B群 6"
+  },
+  "ask": {
+    "text": "次図のアーチ積み構造のうち、継ぎ巻きアーチはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。アーチの積み方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すアーチ積み構造のうち、継ぎ巻きアーチはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "れんがで組んだ4つのアーチの斜視図です。手前の開口の形と、上面に見えるれんがのつなぎ目を比べます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。開口は半円形で、上面にはれんがの区切りが格子状に見えます。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。開口は半円形で、上面の奥へ続く列どうしでつなぎ目の位置がずれています。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。開口は半円形で、上面には曲線に沿ったれんがの輪が並びます。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。開口はゆるい弧で、上面には細かいれんがの区切りが並びます。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次図のアーチ積み構造のうち、継ぎ巻きアーチはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。開口は半円形で、上面の奥へ続く列どうしでつなぎ目の位置がずれています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの図を振り返ります。開口は半円形で、上面の奥へ続く列どうしでつなぎ目の位置がずれています。図ロは奥行き方向に継ぎ目をずらして組み合わせる継ぎ巻きアーチです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの図を振り返ります。開口は半円形で、上面にはれんがの区切りが格子状に見えます。図イは図ロの継ぎ巻き構造とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの図を振り返ります。開口は半円形で、上面には曲線に沿ったれんがの輪が並びます。図ハは継ぎ巻きとして示された図ロとれんがのつながりが異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの図を振り返ります。開口はゆるい弧で、上面には細かいれんがの区切りが並びます。図ニは薄いれんがの積重ね方が図ロと異なり、設問の継ぎ巻きではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図ロは奥行き方向に継ぎ目をずらして組み合わせる継ぎ巻きアーチです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図のイ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "図のロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "図のハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "図のニ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "title": "問6。アーチの積み方。",
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/chikuro2/2023-early-b-006.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/questions/chikuro2/2023-early-b-006.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s15"
+      ],
+      "kind": "figure_marks",
+      "title": "アーチの積み方",
+      "rows": [
+        [
+          "着目点",
+          "図ロは奥行き方向に継ぎ目をずらして組み合わせる継ぎ巻きアーチである"
+        ]
+      ],
+      "marks": [
+        {
+          "box": [
+            0.25,
+            0.0,
+            0.5,
+            0.84
+          ]
+        }
+      ],
+      "caption": "アーチの積み方"
+    }
+  ]
+}

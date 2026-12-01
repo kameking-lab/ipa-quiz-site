@@ -1,0 +1,319 @@
+{
+  "question_id": "chikuro2-2023-early-gakka-b-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B61-%E7%AF%89%E7%82%89%EF%BC%88%E7%AF%89%E7%82%89%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、燃焼化学反応式の不完全燃焼を表すものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "C + O₂ → CO₂"
+      },
+      {
+        "label_official": "ロ",
+        "text": "C + 1/2O₂ → CO"
+      },
+      {
+        "label_official": "ハ",
+        "text": "CO + 1/2O₂ → CO₂"
+      },
+      {
+        "label_official": "ニ",
+        "text": "H₂ + 1/2O₂ → H₂O"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_label_official": "B群 21"
+  },
+  "ask": {
+    "text": "燃焼化学反応式の不完全燃焼を表すものはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。燃焼の反応式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、燃焼化学反応式の不完全燃焼を表すものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。炭素、シー、と、酸素、オーの下付き2、反応して、二酸化炭素、シーオーのオーに下付き2となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。炭素、シー、と2分の1の酸素、オーの下付き2、反応して、一酸化炭素、シーオーとなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。一酸化炭素、シーオー、と2分の1の酸素、オーの下付き2、反応して、二酸化炭素、シーオーのオーに下付き2となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。水素、エイチの下付き2と2分の1の酸素、オーの下付き2、反応して、水、エイチに下付き2、オーとなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃焼化学反応式の不完全燃焼を表すものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。炭素、シー、と2分の1の酸素、オーの下付き2、反応して、一酸化炭素、シーオー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、炭素、シー、と2分の1の酸素、オーの下付き2、反応して、一酸化炭素、シーオー、という内容でした。炭素が一酸化炭素までしか酸化されず、可燃成分を残す不完全燃焼です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、炭素、シー、と、酸素、オーの下付き2、反応して、二酸化炭素、シーオーのオーに下付き2、という内容でした。炭素が二酸化炭素まで酸化する完全燃焼を表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、一酸化炭素、シーオー、と2分の1の酸素、オーの下付き2、反応して、二酸化炭素、シーオーのオーに下付き2、という内容でした。一酸化炭素がさらに酸化され、二酸化炭素になる反応です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、水素、エイチの下付き2と2分の1の酸素、オーの下付き2、反応して、水、エイチに下付き2、オー、という内容でした。水素が水になる完全燃焼の反応です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "炭素が一酸化炭素までしか酸化されず、可燃成分を残す不完全燃焼です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "C + O₂ → CO₂",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "C + 1/2O₂ → CO",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "CO + 1/2O₂ → CO₂",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "H₂ + 1/2O₂ → H₂O",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問21。燃焼の反応式。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "燃焼の反応式",
+      "rows": [
+        [
+          "ロ",
+          "炭素が一酸化炭素までしか酸化されず、可燃成分を残す不完全燃焼である"
+        ],
+        [
+          "イ",
+          "炭素が二酸化炭素まで酸化する完全燃焼を表す"
+        ],
+        [
+          "ハ",
+          "一酸化炭素がさらに酸化され、二酸化炭素になる反応である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "燃焼の反応式"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "プラス"
+    },
+    {
+      "literal": "→",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から次へ"
+    },
+    {
+      "literal": "O₂",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "オーの下付き2"
+    },
+    {
+      "literal": "CO₂",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シーオーのオーに下付き2"
+    },
+    {
+      "literal": "H₂",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エイチの下付き2"
+    },
+    {
+      "literal": "CO",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シーオー"
+    },
+    {
+      "literal": "H₂O",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エイチに下付き2、オー"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "O",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "オー"
+    },
+    {
+      "literal": "H",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エイチ"
+    }
+  ]
+}
