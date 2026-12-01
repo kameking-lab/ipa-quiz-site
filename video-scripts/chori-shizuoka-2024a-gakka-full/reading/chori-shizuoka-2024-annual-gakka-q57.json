@@ -1,0 +1,256 @@
+{
+  "question_id": "chori-shizuoka-2024-annual-gakka-q57",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r6chorishishikenmondai.pdf#page=25",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r6chorishishikenkaito.pdf#page=1",
+    "law_reference_date": "2024-11-10"
+  },
+  "original": {
+    "prompt": "次の穀類の調理に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "米の炊飯には、「洗米と浸漬」、「加熱」、「蒸らし」の3つの段階がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "もち米は、加水量が少ないので蒸した方がよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "小麦粉に水を加えてこねた生地のうち、バッターより流動性のある生地をドウという。"
+      },
+      {
+        "label_official": "4",
+        "text": "小麦粉は、とろみをつける働きがあるため、ルウやスープに使用される。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "穀類の調理に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。穀類の調理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の穀類の調理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、米の炊飯には、洗米と浸漬、加熱、蒸らし、の3つの段階がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、もち米は、加水量が少ないので蒸した方がよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、小麦粉に水を加えてこねた生地のうち、バッターより流動性のある生地をドウという。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、小麦粉は、とろみをつける働きがあるため、ルウやスープに使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "穀類の調理に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。小麦粉に水を加えてこねた生地のうち、バッターより流動性のある生地をドウという。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "糊化は、でんぷんが水と熱で粘りを持つ変化です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、小麦粉に水を加えてこねた生地のうち、バッターより流動性のある生地をドウというという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "バッターは流動性が高く、ドウは生地として形を保てる程度のかたさがある。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、米の炊飯には、洗米と浸漬、加熱、蒸らし、の3つの段階があるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "通常の炊飯では洗米、浸漬で吸水させ、加熱してから蒸らす。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、もち米は、加水量が少ないので蒸した方がよいという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "もち米は吸水させた後、少ない水で加熱できる蒸し調理に適している。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、小麦粉は、とろみをつける働きがあるため、ルウやスープに使用されるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "小麦粉のでん粉が加熱で糊化すると、とろみが付き、ルウやスープに利用できます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "バッターは流動性が高く、ドウは生地として形を保てる程度のかたさがある。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "米の炊飯には、「洗米と浸漬」、「加熱」、「蒸らし」の3つの段階がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "もち米は、加水量が少ないので蒸した方がよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "小麦粉に水を加えてこねた生地のうち、バッターより流動性のある生地をドウという",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10",
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "小麦粉は、とろみをつける働きがあるため、ルウやスープに使用される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "穀類の調理",
+      "rows": [
+        [
+          "糊化",
+          "でんぷんが水と熱で粘りを持つ変化"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-shizuoka-2024-annual-gakka-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r6chorishishikenmondai.pdf#page=12",
+    "answer_url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/024/968/r6chorishishikenkaito.pdf#page=1",
+    "law_reference_date": "2024-11-10"
+  },
+  "original": {
+    "prompt": "次の食品の栄養価に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アミノ酸価（アミノ酸スコア）は、食品に含まれる全てのアミノ酸量を理想的な量と比較して評価するものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "緑黄色野菜は、油と一緒に調理した方がカロテンの吸収率が良くなり、ビタミンAとしての効力が高まる。"
+      },
+      {
+        "label_official": "3",
+        "text": "食品成分表の各成分は、食品の可食部100ｇ中に含まれる値を表している。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品のエネルギー量やたんぱく質、脂質等の成分含量は、水分含量により大きく異なる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品の栄養価に関する記述のうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。食品の栄養価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の栄養価に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、アミノ酸価、アミノ酸スコア、は、食品に含まれる全てのアミノ酸量を理想的な量と比較して評価するものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、緑黄色野菜は、油と一緒に調理した方がカロテンの吸収率が良くなり、ビタミンAとしての効力が高まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、食品成分表の各成分は、食品の可食部100グラム中に含まれる値を表している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、食品のエネルギー量やたんぱく質、脂質等の成分含量は、水分含量により大きく異なる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の栄養価に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アミノ酸価、アミノ酸スコア、は、食品に含まれる全てのアミノ酸量を理想的な量と比較して評価するものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アミノ酸価、アミノ酸スコア、は、食品に含まれる全てのアミノ酸量を理想的な量と比較して評価するものであるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "アミノ酸スコアは不可欠アミノ酸を基準パターンと比較し、最も不足するものの割合で評価する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、緑黄色野菜は、油と一緒に調理した方がカロテンの吸収率が良くなり、ビタミンAとしての効力が高まるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "カロテンは脂溶性のため油と組み合わせると吸収されやすく、体内で一部がビタミンAに変わる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、食品成分表の各成分は、食品の可食部100グラム中に含まれる値を表しているという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "食品成分表は可食部100グラム当たりの栄養成分値を示します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食品のエネルギー量やたんぱく質、脂質等の成分含量は、水分含量により大きく異なるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "水分の多い食品は、同じ重量でもエネルギーやその他の栄養素の濃度が低くなる場合がある。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "アミノ酸スコアは不可欠アミノ酸を基準パターンと比較し、最も不足するものの割合で評価する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "アミノ酸価（アミノ酸スコア）は、食品に含まれる全てのアミノ酸量を理想的な量と比較して評価するものである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "緑黄色野菜は、油と一緒に調理した方がカロテンの吸収率が良くなり、ビタミンAとしての効力が高まる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "食品成分表の各成分は、食品の可食部100ｇ中に含まれる値を表している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品のエネルギー量やたんぱく質、脂質等の成分含量は、水分含量により大きく異なる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "食品の栄養価",
+      "rows": [
+        [
+          "1番",
+          "アミノ酸スコアは不可欠アミノ酸を基準パターンと比較し"
+        ],
+        [
+          "2番",
+          "カロテンは脂溶性のため油と組み合わせると吸収されやすく"
+        ],
+        [
+          "3番",
+          "食品成分表は可食部100g当たりの栄養成分値を示す"
+        ],
+        [
+          "4番",
+          "水分の多い食品は"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}
