@@ -1,0 +1,236 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-am-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "治療に抗VEGF薬を使用するのはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "黄斑円孔"
+      },
+      {
+        "label_official": "2",
+        "text": "加齢黄斑変性"
+      },
+      {
+        "label_official": "3",
+        "text": "網膜色素変性"
+      },
+      {
+        "label_official": "4",
+        "text": "糖尿病黄斑浮腫"
+      },
+      {
+        "label_official": "5",
+        "text": "網膜中心動脈閉塞"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "治療に抗ブイ イー ジー エフ薬を使用するのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "黄斑円孔",
+      "error_span": "黄斑円孔",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "加齢黄斑変性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "網膜色素変性",
+      "error_span": "網膜色素変性",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "糖尿病黄斑浮腫",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "網膜中心動脈閉塞",
+      "error_span": "網膜中心動脈閉塞",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。抗血管内皮増殖因子薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "治療に抗ブイ イー ジー エフ薬を使用するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。黄斑円孔。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。加齢黄斑変性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。網膜色素変性。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。糖尿病黄斑浮腫。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。網膜中心動脈閉塞。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "治療に抗ブイ イー ジー エフ薬を使用するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は2番と4番。加齢黄斑変性と、糖尿病黄斑浮腫です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "抗ブイ イー ジー エフ薬は、血管内皮増殖因子の作用を抑えます。これにより脈絡膜新生血管や血管透過性の亢進を抑えます。硝子体内に注射し、滲出型加齢黄斑変性、糖尿病黄斑浮腫、網膜静脈閉塞症に伴う黄斑浮腫、病的近視の脈絡膜新生血管などに使います。したがって2と4が正解です。",
+      "transform_codes": [],
+      "choice_label": [
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、黄斑円孔は硝子体の牽引などで生じます。治療は硝子体手術で、抗ブイ イー ジー エフ薬は使いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、網膜色素変性は視細胞が変性する遺伝性疾患で、抗ブイ イー ジー エフ薬の適応ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、網膜中心動脈閉塞は急性の虚血性疾患で、治療は眼圧下降や血管拡張などの緊急処置です。抗ブイ イー ジー エフ薬は使いません。網膜静脈閉塞症の黄斑浮腫と区別します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "したがって2と4が正解です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "VEGF",
+      "meaning": "原文の記号または英字",
+      "reading": "ブイ イー ジー エフ"
+    }
+  ]
+}
