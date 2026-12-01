@@ -1,0 +1,276 @@
+{
+  "question_id": "kenchiku-daiku2-2023-late-gakka-b-024",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B44-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B44-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築基準法関係法令における用語とその定義の組合せとして、誤っているものはどれか。",
+    "conditions": [
+      "（用語）―（定義）"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "延べ床面積 ― 敷地の水平投影面積"
+      },
+      {
+        "label_official": "ロ",
+        "text": "建築 ― 建築物を新築し、増築し、改築し、又は移転すること"
+      },
+      {
+        "label_official": "ハ",
+        "text": "建ぺい率 ― 建築物の建築面積の敷地面積に対する割合"
+      },
+      {
+        "label_official": "ニ",
+        "text": "主要構造部 ― 壁、柱、床、はり、屋根又は階段"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "建築基準法関係法令の用語と定義の組合せで、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。建築用語と面積。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q49.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令における用語とその定義の組合せとして、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q49.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "用語、次に定義の順です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q49.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。延べ床面積 、 敷地の水平投影面積。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49.c05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。建築 、 建築物を新築し、増築し、改築し、又は移転すること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q49.c06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。建ぺい率 、 建築物の建築面積の敷地面積に対する割合。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q49.c07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。主要構造部 、 壁、柱、床、はり、屋根又は階段。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q49.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令の用語と定義の組合せで、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q49.c09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はい。延べ床面積 、 敷地の水平投影面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "いの肢は「延べ床面積 、 敷地の水平投影面積」でした。敷地の水平投影面積は敷地面積の説明です。延べ床面積は各階の床面積を合計したものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49.c11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろの肢は「建築 、 建築物を新築し、増築し、改築し、又は移転すること」でした。新築、増築、改築、移転を建築とする定義は適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q49.c12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "はの肢は「建ぺい率 、 建築物の建築面積の敷地面積に対する割合」でした。建築面積を敷地面積で割った割合が建ぺい率であり、組合せは適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q49.c13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "にの肢は「主要構造部 、 壁、柱、床、はり、屋根又は階段」でした。主要構造部として列挙される部位の組合せは適切です。法令には間柱などの除外もあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q49.c14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "土地の広さを示す敷地面積と、建物の各階の床を足した延べ床面積を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "延べ床面積 ― 敷地の水平投影面積",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.c10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "建築 ― 建築物を新築し、増築し、改築し、又は移転すること",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q49.c11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "建ぺい率 ― 建築物の建築面積の敷地面積に対する割合",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q49.c12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "主要構造部 ― 壁、柱、床、はり、屋根又は階段",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "―",
+      "meaning": "組合せを示す区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "い"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ろ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "は"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49.c10",
+        "q49.c14"
+      ],
+      "kind": "compare",
+      "title": "建築用語と面積",
+      "rows": [
+        [
+          "延べ床面積",
+          "各階の床面積の合計"
+        ],
+        [
+          "敷地面積",
+          "敷地の水平投影面積"
+        ],
+        [
+          "建ぺい率",
+          "建築面積 ÷ 敷地面積"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築用語と面積",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    },
+    {
+      "claim": "建築用語と面積",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ]
+}
