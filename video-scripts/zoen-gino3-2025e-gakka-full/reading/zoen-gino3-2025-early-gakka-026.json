@@ -1,0 +1,138 @@
+{
+  "question_id": "zoen-gino3-2025-early-gakka-026",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "都市公園法関係法令によれば、都市公園には、国が設置するものはない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "都市公園法関係法令に照らすと、この記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問26。都市公園の設置者。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市公園法関係法令によれば、都市公園には、国が設置するものはない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q26.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q26.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市公園法関係法令に照らすと、この記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q26.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつを選ぶかは、都市公園法関係法令で国が設置する都市公園はないという点で判断します。都市公園には地方公共団体が設置する公園のほか、法で定める目的のため国が設置する公園もあります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q26.c08",
+      "role": "summary",
+      "source_ref": null,
+      "say": "国営公園も都市公園に含まれます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "都市公園法関係法令によれば、都市公園には、国が設置するものはない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q26.c07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "都市公園法関係法令によれば、都市公園には、国が設置するものはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.c07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "第2条・国が設置する都市公園",
+      "source": "https://laws.e-gov.go.jp/law/331AC0000000079/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式解答のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式解答のラベル",
+      "reading": "ばつ"
+    }
+  ]
+}
