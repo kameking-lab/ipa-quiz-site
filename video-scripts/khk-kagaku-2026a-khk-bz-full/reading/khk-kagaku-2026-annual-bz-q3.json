@@ -1,0 +1,276 @@
+{
+  "question_id": "khk-kagaku-2026-annual-bz-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8BZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "分子量 44 の気体 A と分子量 28 の気体 B の混合気体があり、気体 A の分圧が 40.0 kPa、気体 B の分圧が 60.0 kPaであった。混合気体中の気体 A の質量が 17.6 gのとき、気体 B の質量はおよそいくらか。ただし、気体は理想気体として取り扱えるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12.2 g"
+      },
+      {
+        "label_official": "2",
+        "text": "13.4 g"
+      },
+      {
+        "label_official": "3",
+        "text": "14.8 g"
+      },
+      {
+        "label_official": "4",
+        "text": "15.5 g"
+      },
+      {
+        "label_official": "5",
+        "text": "16.8 g"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "混合気体の分圧から求める気体ビーの質量はおよそいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。混合気体の分圧。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分子量44の気体エーと分子量28の気体ビーの混合気体があり、気体エーの分圧が40点ゼロキロパスカル、気体ビーの分圧が60点ゼロキロパスカルであった。混合気体中の気体エーの質量が17点ろくグラムのとき、気体ビーの質量はおよそいくらか。ただし、気体は理想気体として取り扱えるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12点にグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。13点よんグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。14点はちグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。15点ごグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。16点はちグラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合気体の分圧から求める気体ビーの質量はおよそいくらですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。16点はちグラムです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "気体エーの質量17点ろくグラムを分子量44で割ると0点よんゼロゼロモルです。ビーとエーの分圧比は60点ゼロ対40点ゼロ、つまり1点ごです。ビーの物質量は0点ろくゼロゼロモルなので、分子量28を掛けて16点はちグラムとなります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "理想気体の混合物では、物質量の比が分圧の比に等しくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12.2 g",
+      "error_span": "12.2 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "13.4 g",
+      "error_span": "13.4 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "14.8 g",
+      "error_span": "14.8 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "15.5 g",
+      "error_span": "15.5 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "16.8 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kPa",
+      "meaning": "キロパスカル",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": " g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    },
+    {
+      "literal": ".0",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ゼロ"
+    },
+    {
+      "literal": ".6",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろく"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": ".2",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点に"
+    },
+    {
+      "literal": ".4",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よん"
+    },
+    {
+      "literal": ".8",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点はち"
+    },
+    {
+      "literal": ".5",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ご"
+    },
+    {
+      "literal": ".400",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点よんゼロゼロ"
+    },
+    {
+      "literal": ".600",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点ろくゼロゼロ"
+    }
+  ]
+}
