@@ -1,0 +1,155 @@
+{
+  "question_id": "kojo-bankin3-2023-early-gakka-003",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "プレス機械において、ストローク長さを容易に変更できるのは、油圧プレスより機械プレスである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "プレスの移動距離の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。プレスの移動距離。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プレス機械において、ストローク長さを容易に変更できるのは、油圧プレスより機械プレスである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q3.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q3.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プレスの移動距離の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q3.reason01",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつです。問題文は、油圧プレスより機械プレスのストローク長さを変えやすい、という内容でした。ストロークとは、押す部分が動く距離です。機械プレスでは回転を上下運動に変える仕組みで距離が制約されます。油圧プレスは油の力で動くので、止める位置を調整しやすいです。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q3.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ストロークを調整しやすいのは油圧プレスです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "プレス機械において、ストローク長さを容易に変更できるのは、油圧プレスより機械プレスである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "プレス機械において、ストローク長さを容易に変更できるのは、油圧プレスより機械プレスである。",
+      "error_span": "プレス機械において、ストローク長さを容易に変更できるのは、油圧プレスより機械プレスである。",
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3.reason01",
+      "kind": "compare",
+      "title": "ストロークの調整",
+      "rows": [
+        [
+          "油圧プレス",
+          "止める位置を調整しやすい"
+        ],
+        [
+          "機械プレス",
+          "駆動機構の制約を受ける"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}

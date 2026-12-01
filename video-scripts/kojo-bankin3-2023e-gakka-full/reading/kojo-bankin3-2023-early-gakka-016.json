@@ -1,0 +1,202 @@
+{
+  "question_id": "kojo-bankin3-2023-early-gakka-016",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が矢印のところで一致した。この製品の寸法は29.2mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "ノギスの目盛の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。ノギスの目盛。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "最小読取り値が0点05ミリメートルのノギスで製品の寸法を測定したところ、図に示された形の場合、本尺と副尺が矢印のところで一致した。この製品の寸法は29点2ミリメートルである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_overview01",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上側に本尺、下側に端数を読む副尺が並んだ目盛の図です。矢印は上下の線が一致する位置を示します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q16.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ノギスの目盛の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.reason01",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつです。問題文は、ノギスで読んだ寸法は29点2ミリメートル、という内容でした。条件は、副尺の最小読取り値が0点05ミリメートルです。副尺のゼロが通り過ぎた本尺の目盛は25ミリメートルです。次に、上下の線がそろった副尺の目盛を読んで、0点20ミリメートルを足します。足すと25点20ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q16.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノギスは副尺のゼロの位置で整数を読み、一致線で端数を読みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が矢印のところで一致した。この製品の寸法は29.2mmである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q16.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が矢印のところで一致した。この製品の寸法は29.2mmである。",
+      "error_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が矢印のところで一致した。この製品の寸法は29.2mmである。",
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kojo-bankin3/2023-early-a-016.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.reason01",
+      "kind": "calc",
+      "title": "ノギスの目盛",
+      "rows": [
+        [
+          "本尺",
+          "25 mm"
+        ],
+        [
+          "副尺",
+          "4 × 0.05 = 0.20 mm"
+        ],
+        [
+          "合計",
+          "25 + 0.20 = 25.20 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "最小読取り値 0.05 mm",
+        "記述の値 29.2 mm"
+      ],
+      "progressive": true,
+      "caption": "副尺の0で整数、一致線で端数"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}

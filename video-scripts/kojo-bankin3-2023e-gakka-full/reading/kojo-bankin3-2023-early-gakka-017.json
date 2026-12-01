@@ -1,0 +1,155 @@
+{
+  "question_id": "kojo-bankin3-2023-early-gakka-017",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "鉄鋼製品の防錆処理として、りん酸塩被膜処理を施した場合には、処理後に防錆油を塗布するなどの処理が必要である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "りん酸塩被膜と防錆の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。りん酸塩被膜と防錆。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄鋼製品の防錆処理として、りん酸塩被膜処理を施した場合には、処理後に防錆油を塗布するなどの処理が必要である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q17.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q17.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "りん酸塩被膜と防錆の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q17.reason01",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるです。問題文は、被膜処理の後に防錆油などを用いる、という内容でした。りん酸塩被膜は金属表面に作る薄い層です。油や塗料がなじみやすいので、その上に防錆油などを重ねます。表面を覆うことで、さびの原因になる水分や空気が届きにくくなります。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q17.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "りん酸塩被膜と防錆油などを組み合わせてさびを抑えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "鉄鋼製品の防錆処理として、りん酸塩被膜処理を施した場合には、処理後に防錆油を塗布するなどの処理が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "鉄鋼製品の防錆処理として、りん酸塩被膜処理を施した場合には、処理後に防錆油を塗布するなどの処理が必要である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q17.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q17.reason01",
+      "kind": "steps",
+      "title": "被膜と油で防錆",
+      "rows": [
+        [
+          "被膜を作る",
+          "表面に薄い層を作る"
+        ],
+        [
+          "油などを重ねる",
+          "水分や空気を遮る"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}
