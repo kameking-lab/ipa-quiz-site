@@ -1,0 +1,222 @@
+{
+  "question_id": "kyoin-okinawa-2026-annual-pm-27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/040/383/r8pm.pdf",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/040/383/r8-2syuuseiseitouhaiten.pdf",
+    "attribution": "出典：沖縄県教育委員会 2026年度実施 第1次 一般教養・教職教養（午後の部） 解答番号27。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "文部科学省のガイドの空欄を補いなさい。",
+    "conditions": [
+      "障害のある子供と障害のない子供、あるいは地域の障害のある人とが触れ合い、共に活動する交流及び（　）は、互いを尊重する大切さを学ぶ機会となる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "共同学習"
+      },
+      {
+        "label_official": "2",
+        "text": "触れ合い学習"
+      },
+      {
+        "label_official": "3",
+        "text": "共生学習"
+      },
+      {
+        "label_official": "4",
+        "text": "個別学習"
+      },
+      {
+        "label_official": "5",
+        "text": "一斉学習"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "のガイドの空欄を補いなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。特別支援教育。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文部科学省のガイドの空欄を補いなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "障害のある子供と障害のない子供、あるいは地域の障害のある人とが触れ合い、共に活動する交流及び空欄は、互いを尊重する大切さを学ぶ機会となる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。共同学習。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。触れ合い学習。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。共生学習。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。個別学習。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。一斉学習。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "のガイドの空欄を補いなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。共同学習です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "交流及び共同学習は、触れ合いと共に学ぶ機会を通じ、互いを尊重する態度を育てる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特別支援教育の問題では、問いが求める条件を確かめましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "共同学習",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "触れ合い学習",
+      "error_span": "触れ合い学習",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "共生学習",
+      "error_span": "共生学習",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "個別学習",
+      "error_span": "個別学習",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "一斉学習",
+      "error_span": "一斉学習",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(　)",
+      "meaning": "空欄",
+      "reading": "空欄"
+    }
+  ]
+}
