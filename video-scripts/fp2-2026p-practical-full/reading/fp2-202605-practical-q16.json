@@ -1,0 +1,287 @@
+{
+  "question_id": "fp2-202605-practical-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_q.pdf",
+    "answer_url": "https://www.jafp.or.jp/exam/mohan/files/j2_202605_a.pdf",
+    "law_reference_date": "公式問題に一律の記載なし"
+  },
+  "original": {
+    "prompt": "下記<資料>に基づき、真野さんが契約している火災保険に関する次の記述のうち、最も不適切なも\nのはどれか。なお、超過保険や一部保険には該当せず、保険契約は有効に継続しているものとする。ま\nた、記載のない事項については一切考慮しないものとする。\n\n<資料>\n\n火災保険証券\n\n保険契約者\n記名被保険者\n住所 ×××× ×-××\n氏名 真野 大輔 様\n保険契約者に同じ\n\n証券番号 ××-×××××\n\n火災保険期間 20××年×月×日 午後×時から\n\n20××年×月×日 午後×時まで\n\n5年間\n火災保険料 ××,×××円\n地震保険料 ××,×××円\n保険料払込方法 年払い\n地震保険期間 20××年×月×日から5年間\n\n保険の対象等\n\n保険の対象\n火災保険:建物、家財\n地震保険:建物、家財\n所在地\n保険契約者住所に同じ\n構造級別\nH構造(非耐火)\n面積\n78.60m2\n建物建築年月\n20××年×月\n\n建物・家財等に関する補償\n事故の種類\n補償の\n有無\n建物保険金額\n補償の\n有無\n家財保険金額\n1 火災、落雷、破裂・爆発\n○\n1,200万円\n(免責金額 0円)\n○\n600万円\n(免責金額 0円)\n2 風災、ひょう災、雪災\n○\n1,200万円\n(免責金額 0円)\n○\n600万円\n(免責金額 0円)\n3 盗難\n○\n1,200万円\n(免責金額 0円)\n○\n600万円\n(免責金額 0円)\n4 水災\n○\n1,200万円\n(免責金額 0円)\n○\n600万円\n(免責金額 0円)\n5 破損、汚損等\n○\n1,200万円\n(免責金額 1万円)\n○\n600万円\n(免責金額 1万円)\n6 地震、噴火、津波(地震\n保険)\n〇\n600万円\n○\n300万円\n\nその他の補償・付帯している特約\n個人賠償責任特約\n○\n日常生活での賠償事故の補償\n保険金額:1億円(免責金額 0円)\n※「補償の有無」について、○は有、×は無を示すものとする。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "噴火により、建物と家財が全損となった場合でも、補償の対象とならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "真野さんの飼い犬が、近所の子どもにかみついてケガをさせた場合の法律上の損害賠償責任は、補\n償の対象となる。"
+      },
+      {
+        "label_official": "3",
+        "text": "自宅の車庫に置いていた自動車が火災により損壊した場合でも、家財として補償の対象とならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "突風により、建物と家財が全損となった場合、合計で1,800万円の損害保険金が支払われる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "真野さんの火災保険について、最も不適切な記述はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。火災保険の補償範囲。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この後に読む資料に基づき、真野さんが契約している火災保険に関する次の記述のうち、最も不適切なものはどれか。なお、超過保険や一部保険には該当せず、保険契約は有効に継続しているものとする。また、記載のない事項については一切考慮しないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "火災保険証券です。保険契約者は真野大輔さん、記名被保険者は保険契約者と同じです。住所と証券番号は伏せ字です。火災保険期間は所定の日時から所定の日時までの5年間です。火災保険料、地震保険料は伏せ字で、保険料は年払いです。地震保険期間は所定の日から5年間です。火災保険と地震保険の対象はいずれも建物と家財です。所在地は保険契約者住所と同じ。構造級別はエイチ構造、非耐火です。面積は78.60平方メートル。建物建築年月は伏せ字です。補償は、建物と家財の順に読みます。火災、落雷、破裂または爆発。風災、ひょう災、雪災。盗難。水災。ここまでの4区分は、どれも補償ありで、建物1200万円、家財600万円、免責金額はそれぞれ0円です。破損、汚損等は補償ありで、建物1200万円、家財600万円、免責金額はそれぞれ1万円です。地震、噴火、津波は地震保険の補償ありで、建物600万円、家財300万円です。個人賠償責任特約があり、日常生活での賠償事故が補償されます。保険金額は1億円、免責金額は0円です。証券のまるは補償が有ることを、ばつは無いことを示します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。噴火により、建物と家財が全損となった場合でも、補償の対象とならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。真野さんの飼い犬が、近所の子どもにかみついてケガをさせた場合の法律上の損害賠償責任は、補、償の対象となる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自宅の車庫に置いていた自動車が火災により損壊した場合でも、家財として補償の対象とならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。突風により、建物と家財が全損となった場合、合計で1800万円の損害保険金が支払われる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真野さんの火災保険について、最も不適切な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。噴火で建物と家財が全損しても補償の対象にならない、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、噴火で建物と家財が全損しても補償されないという話でした。全損は、損害が最も重い区分です。この契約には地震保険があります。地震保険は、噴火による損害も対象にします。保険金額は建物600万円、家財300万円です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、飼い犬が人にかみつき、賠償責任を負った場合の話でした。個人賠償責任特約は、日常生活で他人に与えた損害の賠償を補う追加の契約です。この事故もその対象です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、自宅の車庫で焼けた自動車が家財として補償されないという話でした。火災保険の家財には家具などが含まれますが、車庫に置いた自動車は家財の対象に入りません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、突風で建物と家財が全損すると1800万円という話でした。突風は風災、つまり風で受ける被害です。条件は、建物1200万円、家財600万円、自己負担0円です。1200万円と600万円を足し、1800万円になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "事故の原因を確かめ、風なら風災、噴火なら地震保険の欄を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "補償の対象とならない",
+      "error_span": "補償の対象とならない",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "真野さんの飼い犬が、近所の子どもにかみついてケガをさせた場合の法律上の損害賠償責任は、補\n償の対象となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "自宅の車庫に置いていた自動車が火災により損壊した場合でも、家財として補償の対象とならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "突風により、建物と家財が全損となった場合、合計で1,800万円の損害保険金が支払われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "②",
+      "meaning": "丸囲み・ローマ数字のラベル",
+      "reading": "2"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "たす、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "噴火による全損",
+      "rows": [
+        [
+          "契約",
+          "地震保険"
+        ],
+        [
+          "建物",
+          "600万円"
+        ],
+        [
+          "家財",
+          "300万円"
+        ]
+      ]
+    },
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "突風で全損した場合",
+      "rows": [
+        [
+          "建物と家財",
+          "1,200万円 ＋ 600万円"
+        ],
+        [
+          "自己負担",
+          "0円"
+        ],
+        [
+          "損害保険金",
+          "1,800万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "建物1,200万円",
+        "家財600万円",
+        "自己負担0円"
+      ]
+    }
+  ]
+}

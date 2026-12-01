@@ -1,0 +1,202 @@
+{
+  "question_id": "ip-2026cbt-am-q61",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=29",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "PCの画面表示に必要なデータを保持するのに使われる、画面表示専用メモリはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "EEPROM"
+      },
+      {
+        "label_official": "イ",
+        "text": "VRAM"
+      },
+      {
+        "label_official": "ウ",
+        "text": "キャッシュメモリ"
+      },
+      {
+        "label_official": "エ",
+        "text": "フラッシュメモリ"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ピーシーの画面表示に必要なデータを保持するのに使われる、画面表示専用メモリはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。画面表示とメモリ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーシーの画面表示に必要なデータを保持するのに使われる、画面表示専用メモリはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。イーイーピーアールオーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ブイアールエーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キャッシュメモリ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。フラッシュメモリ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーシーの画面表示に必要なデータを保持するのに使われる、画面表示専用メモリはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ブイアールエーエム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "ブイアールエーエムは画像の描画や画面表示に使うデータを保持するメモリ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "シーピーユーの処理を助けるキャッシュメモリや、電源を切っても内容を保持するフラッシュメモリなどと、用途で区別します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "EEPROM",
+      "error_span": "EEPROM",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "VRAM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "キャッシュメモリ",
+      "error_span": "キャッシュメモリ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フラッシュメモリ",
+      "error_span": "フラッシュメモリ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "EEPROM",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イーイーピーアールオーエム"
+    },
+    {
+      "literal": "VRAM",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ブイアールエーエム"
+    },
+    {
+      "literal": "CPU",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シーピーユー"
+    }
+  ]
+}

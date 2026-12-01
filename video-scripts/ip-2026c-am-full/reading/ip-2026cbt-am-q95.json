@@ -1,0 +1,190 @@
+{
+  "question_id": "ip-2026cbt-am-q95",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=47",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "SQLインジェクションの対策などで用いられ、処理の誤動作を招かないように、利用者がWebサイトに入力した内容に含まれる有害な文字列を無害な文字列に置き換えることを何と呼ぶか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MACアドレスフィルタリング"
+      },
+      {
+        "label_official": "イ",
+        "text": "サニタイジング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ストライピング"
+      },
+      {
+        "label_official": "エ",
+        "text": "ソーシャルエンジニアリング"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "有害な入力文字列を無害な文字列に置き換えることを何と呼びますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問95。入力文字列の処理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエルインジェクションの対策などで用いられ、処理の誤動作を招かないように、利用者がウェブサイトに入力した内容に含まれる有害な文字列を無害な文字列に置き換えることを何と呼ぶか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エムエーシーアドレスフィルタリング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サニタイジング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ストライピング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ソーシャルエンジニアリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有害な入力文字列を無害な文字列に置き換えることを何と呼びますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。サニタイジングです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "サニタイジングは、入力に含まれる危険な文字列などを無害化する処理。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "本問は処理の名称を問うもので、エスキューエルインジェクションを防ぐ実装ではパラメータ化された問い合わせなど、用途に合った方法も組み合わせる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MACアドレスフィルタリング",
+      "error_span": "MACアドレスフィルタリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "サニタイジング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ストライピング",
+      "error_span": "ストライピング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ソーシャルエンジニアリング",
+      "error_span": "ソーシャルエンジニアリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "略語・単位の読み",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エムエーシー"
+    }
+  ]
+}

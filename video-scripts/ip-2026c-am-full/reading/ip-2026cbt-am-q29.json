@@ -1,0 +1,179 @@
+{
+  "question_id": "ip-2026cbt-am-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=13",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "プログラム開発業務の委託に当たり、請負契約における注文者及び請負業者の権利や義務について特段の取決めがない場合の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "請負業者が，更に別の業者に仕事の一部を請け負わせる場合は，事前に注文者の承諾を得なければならない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "完成したプログラムに欠陥があるときは，注文者はいつでも欠陥の改修を請求することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "注文者には，プログラムの引渡しを受けた時点で，報酬を支払う義務が生じる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "注文者は，プログラムの完成前であればいつでも請負業者に対して損害を賠償することなく請負契約を解除することができる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "特段の取決めがない請負契約で、注文者と請負業者の権利や義務の説明として、適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。プログラム開発の請負契約。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プログラム開発業務の委託に当たり、請負契約における注文者及び請負業者の権利や義務について特段の取決めがない場合の説明として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。請負業者が、更に別の業者に仕事の一部を請け負わせる場合は、事前に注文者の承諾を得なければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。完成したプログラムに欠陥があるときは、注文者はいつでも欠陥の改修を請求することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。注文者には、プログラムの引渡しを受けた時点で、報酬を支払う義務が生じる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。注文者は、プログラムの完成前であればいつでも請負業者に対して損害を賠償することなく請負契約を解除することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特段の取決めがない請負契約で、注文者と請負業者の権利や義務の説明として、適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。注文者には、プログラムの引渡しを受けた時点で、報酬を支払う義務が生じるです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "特段の取決めがないという条件の下では、目的物の引渡しと報酬の支払いを対応させるウが公式解答。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "欠陥の改修を、いつでも、請求できる、完成前なら、損害を賠償することなく、解除できるという無条件の説明は適切ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "請負業者が，更に別の業者に仕事の一部を請け負わせる場合は，事前に注文者の承諾を得なければならない。",
+      "error_span": "請負業者が，更に別の業者に仕事の一部を請け負わせる場合は，事前に注文者の承諾を得なければならない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "完成したプログラムに欠陥があるときは，注文者はいつでも欠陥の改修を請求することができる。",
+      "error_span": "完成したプログラムに欠陥があるときは，注文者はいつでも欠陥の改修を請求することができる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "注文者には，プログラムの引渡しを受けた時点で，報酬を支払う義務が生じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "注文者は，プログラムの完成前であればいつでも請負業者に対して損害を賠償することなく請負契約を解除することができる。",
+      "error_span": "注文者は，プログラムの完成前であればいつでも請負業者に対して損害を賠償することなく請負契約を解除することができる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "請負契約の修補や契約解除に関する規定。",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ]
+}

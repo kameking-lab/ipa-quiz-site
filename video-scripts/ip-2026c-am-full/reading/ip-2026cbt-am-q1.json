@@ -1,0 +1,255 @@
+{
+  "question_id": "ip-2026cbt-am-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=2",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "生成AIを用いた生成物の取扱いに関して、既存の著作物の著作権者から許諾を得ることが必要となる可能性のあるものだけを、全て挙げたものはどれか。",
+    "conditions": [
+      "a 好みのアーティストの楽曲に似た音楽が得られるように生成AIを用いて楽曲を生成し、その楽曲をインターネット上にアップロードし、無料で公開した。",
+      "b 好みのアーティストの楽曲に似た音楽が得られるように生成AIを用いて楽曲を生成し、その楽曲を自分のPC上に保管し、個人で視聴した。",
+      "c 生成AIで音楽を生成したところ、偶然好みのアーティストの楽曲に似た音楽が生成できたので、自分のPC上に保管し、個人で視聴した。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a，b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a，b，c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b，c"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "著作権者の許諾が必要となる可能性のあるものだけを、全て挙げた選択肢はどれですか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。生成エーアイと著作権。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生成エーアイを用いた生成物の取扱いに関して、既存の著作物の著作権者から許諾を得ることが必要となる可能性のあるものだけを、全て挙げたものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。好みのアーティストの楽曲に似た音楽が得られるように生成エーアイを用いて楽曲を生成し、その楽曲をインターネット上にアップロードし、無料で公開した。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。好みのアーティストの楽曲に似た音楽が得られるように生成エーアイを用いて楽曲を生成し、その楽曲を自分のピーシー上に保管し、個人で視聴した。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。生成エーアイで音楽を生成したところ、偶然好みのアーティストの楽曲に似た音楽が生成できたので、自分のピーシー上に保管し、個人で視聴した。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ビー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、ビー、シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー、シー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "著作権者の許諾が必要となる可能性のあるものだけを、全て挙げた選択肢はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "公式解答はエーだけ。既存の楽曲に似せた生成物をインターネットで公開するエーと、個人で保管、視聴するビー、シーを区別します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "無料での公開でも、公開する行為と個人で楽しむ行為は同じではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a，b",
+      "error_span": "a，b",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a，b，c",
+      "error_span": "a，b，c",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b，c",
+      "error_span": "b，c",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エーアイ"
+    },
+    {
+      "literal": "a ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エー。"
+    },
+    {
+      "literal": "b ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ビー。"
+    },
+    {
+      "literal": "PC",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "c ",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "シー。"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "図は、電解質にリン酸を用いた燃料電池の模式図である。電極部分は白金触媒をつけた多孔質の板であり、水素や酸素を通過させ、また、電解質水溶液部分では水溶液中をH⁺が移動する。このとき、標準状態におけるこの電池の起電力として最も妥当なのはどれか。ただし、水の標準生成ギブズエネルギーを−237 kJ·mol⁻¹、ファラデー定数を9.65×10⁴ C·mol⁻¹とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.615 V"
+      },
+      {
+        "label_official": "2",
+        "text": "0.965 V"
+      },
+      {
+        "label_official": "3",
+        "text": "1.23 V"
+      },
+      {
+        "label_official": "4",
+        "text": "2.45 V"
+      },
+      {
+        "label_official": "5",
+        "text": "3.08 V"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "この燃料電池の標準状態における起電力はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。リン酸型燃料電池。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、電解質にリン酸を用いた燃料電池の模式図である。電極部分は白金触媒をつけた多孔質の板であり、水素や酸素を通過させ、また、電解質水溶液部分では水溶液中を水素イオンが移動する。このとき、標準状態におけるこの電池の起電力として最も妥当なのはどれか。ただし、水の標準生成ギブズエネルギーをマイナス237キロジュール毎モル、ファラデー定数を9.65かける10の4乗クーロン毎モルとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左の電極に水素、右の電極に酸素が入り、水素イオンは電解質の中を左から右へ移ります。右では水と未反応の酸素が外に出て、左では未反応の水素が外に出ます。電極は外部回路でつながっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.615ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.965ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.23ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.45ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.08ボルト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この燃料電池の標準状態における起電力はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。燃料電池の起電力は、約1.23ボルトです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1.23ボルトでした。起電力は、電気を流す元になる電圧です。条件は、水1モル当たりのギブズエネルギー変化がマイナス237キロジュールです。ギブズエネルギーの減少が、電気の仕事に使える量の上限です。水1モルができると電子は2モル移動します。電子1モルの電気量は9万6500クーロンです。23万7千ジュールを、合計の19万3千クーロンで割ります。ジュールをクーロンで割るとボルトになり、約1.23です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.615ボルトでした。電子を4モルで数えるなら、水も2モルできます。両方を2倍にするので電圧は変わりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "水が何モルできるかを先にそろえ、エネルギーを電気量で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.615 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.965 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.23 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2.45 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.08 V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ガス・イオンの流れ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "水1 mol当たりの起電力",
+      "rows": [
+        [
+          "反応のエネルギー",
+          "237 kJ ＝ 237,000 J"
+        ],
+        [
+          "電子2 molの電気量",
+          "2 × 96,500 ＝ 193,000 C"
+        ],
+        [
+          "起電力",
+          "237,000 J ÷ 193,000 C ≈ 1.23 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "水1 mol",
+        "電子2 mol",
+        "237 kJ/mol",
+        "96,500 C/mol"
+      ]
+    }
+  ]
+}

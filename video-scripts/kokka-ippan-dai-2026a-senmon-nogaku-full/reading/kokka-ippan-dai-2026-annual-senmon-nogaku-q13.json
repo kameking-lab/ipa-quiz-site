@@ -1,0 +1,300 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-nogaku-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018483.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000018483.pdf#page=27"
+  },
+  "original": {
+    "prompt": "工芸作物に関する記述A〜Dのうち、妥当なもののみを挙げているのはどれか。\nA. サトウキビはイネ科の製糖用作物で、適切な栽培条件下では、高さが4 mほどに達する一年生草本である。染色体数が多く、種によって染色体数が異なること、C₄植物で光合成能力が高いことなどの特徴がある。\nB. ゴマはタデ科の一年生作物である。種子成分の約50％が油脂で、一般に、黒ゴマ系は含油量が高く、白ゴマ系は含油量が低い。種子にはカルシウムが多く含まれることが特徴である。\nC. ナタネは種子を油糧用原料などとするアブラナ科アブラナ属の総称で、一般に、在来（和種）ナタネと西洋（洋種）ナタネの二種を指す。現在我が国で栽培されているのは、主に西洋ナタネであるが、油糧用のナタネのほとんどを輸入に依存している。\nD. タバコはナス科の作物で、成長すると葉は長さ60 cmほどになり、乾燥した葉を製品たばこの原料として利用する。我が国で栽培されている品種には、黄色種、バーレー種などがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A、B"
+      },
+      {
+        "label_official": "2",
+        "text": "A、C"
+      },
+      {
+        "label_official": "3",
+        "text": "B、C"
+      },
+      {
+        "label_official": "4",
+        "text": "B、D"
+      },
+      {
+        "label_official": "5",
+        "text": "C、D"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "工芸作物について、妥当なもののみを挙げた選択肢はどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。工芸作物の性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工芸作物に関する記述エーからディーのうち、妥当なもののみを挙げているのはどれですか。エー。サトウキビはイネ科の製糖用作物で、適切な栽培条件下では、高さが4メートルほどに達する一年生草本である。染色体数が多く、種によって染色体数が異なること、シーフォー植物で光合成能力が高いことなどの特徴がある。ビー。ゴマはタデ科の一年生作物である。種子成分の約50パーセントが油脂で、一般に、黒ゴマ系は含油量が高く、白ゴマ系は含油量が低い。種子にはカルシウムが多く含まれることが特徴である。シー。ナタネは種子を油糧用原料などとするアブラナ科アブラナ属の総称で、一般に、在来、和種、ナタネと西洋、洋種、ナタネの二種を指す。現在我が国で栽培されているのは、主に西洋ナタネであるが、油糧用のナタネのほとんどを輸入に依存している。ディー。タバコはナス科の作物で、成長すると葉は長さ60センチメートルほどになり、乾燥した葉を製品たばこの原料として利用する。我が国で栽培されている品種には、黄色種、バーレー種などがある。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーとディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工芸作物について、妥当なもののみを挙げた選択肢はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ナタネのシーと、タバコのディーです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ナタネとタバコについての2つの記述でした。ナタネは、種から油を取る作物です。日本で育てる品種は主に西洋ナタネで、油の原料に使うナタネの大半は輸入に頼っています。タバコはナス科の作物で、製品に使うのは乾かした葉です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、サトウキビを1年で枯れる植物、ゴマをタデ科とする記述でした。サトウキビは、収穫後も株から芽を出せる多年生です。ゴマはゴマ科です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、サトウキビのエーとナタネのシーでした。ナタネは合いますが、サトウキビは翌年も同じ株を利用できます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ゴマのビーとナタネのシーでした。ゴマは油を取る植物でも、分類はタデ科ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ゴマのビーとタバコのディーでした。タバコはナス科で正しいですが、ゴマの分類が異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "工芸作物は、何科かに加え、種や葉などどの部分を原料にするかを押さえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A、B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A、C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B、C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B、D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "C、D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4 m",
+      "meaning": "値と計量単位",
+      "reading": "4メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "略語・単位の読み",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "加工に使う部分",
+      "rows": [
+        [
+          "ナタネ",
+          "種から油を取る"
+        ],
+        [
+          "タバコ",
+          "乾かした葉を使う"
+        ]
+      ]
+    }
+  ]
+}

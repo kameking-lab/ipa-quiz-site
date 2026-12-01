@@ -1,0 +1,214 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1802",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=25",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "問題①～⑤のそれぞれの文章（ア～ウ）について、各問題文の指示に従い正答を１つ選んで、その記号を解答用紙の解答欄にマークしなさい。\n\n金融商品取引法が定めている損失補てん等の禁止について述べたア〜ウの文章のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "金融商品取引業者は、有価証券の売買その他の取引又はデリバティブ取引につき、顧客に生じた損失の全部又は一部を負担し、あるいは、取引による顧客の利益が一定の水準に達しなかった場合に利益を提供し、又はその約束等をすることが禁じられているが、顧客が金融商品取引業者との間で、当該約束等をさせる行為も禁止されている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "金融商品取引業者が、損失補てん等の禁止に違反する行為をした場合、行政処分だけでなく刑事罰の対象になる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "金融商品取引業者は、顧客に生じた損失について、国民生活センター紛争解決委員会の仲介による和解が成立した場合、当該損失の賠償をするためには、金融商品取引法が定める事故確認を受ける必要がある。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "金融商品取引法の損失補てん等の禁止について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19の2。損失補てん等の禁止。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題番号1から番号5のそれぞれの文章、アからウ、について、各問題文の指示に従い正答を1つ選んで、その記号と答えなさい。金融商品取引法が定めている損失補てん等の禁止について述べたアからウの文章のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。金融商品取引業者は、有価証券の売買その他の取引又はデリバティブ取引につき、顧客に生じた損失の全部又は一部を負担し、あるいは、取引による顧客の利益が一定の水準に達しなかった場合に利益を提供し、又はその約束等をすることが禁じられているが、顧客が金融商品取引業者との間で、当該約束等をさせる行為も禁止されている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。金融商品取引業者が、損失補てん等の禁止に違反する行為をした場合、行政処分だけでなく刑事罰の対象になる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。金融商品取引業者は、顧客に生じた損失について、国民生活センター紛争解決委員会の仲介による和解が成立した場合、当該損失の賠償をするためには、金融商品取引法が定める事故確認を受ける必要がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金融商品取引法の損失補てん等の禁止について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。国民生活センターの仲介で和解しても事故確認が必要、という記述です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、損失を埋める約束をする業者に加え、要求して約束させる客も規制されるという話でした。損失補てんを結ぶ両側が禁止の対象になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、違反には行政処分だけでなく刑事罰もあり得るという話でした。禁止される損失補てんを行うと、それぞれの責任を問われる対象になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、国民生活センターの紛争解決委員会が仲介した和解にも、追加の事故確認が要るという話でした。本来の損失補てんは禁じられていますが、所定の手続きで成立した和解に基づく賠償には例外があります。この場合は別に事故確認を受ける必要はありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "金融商品取引業者は、有価証券の売買その他の取引又はデリバティブ取引につき、顧客に生じた損失の全部又は一部を負担し、あるいは、取引による顧客の利益が一定の水準に達しなかった場合に利益を提供し、又はその約束等をすることが禁じられているが、顧客が金融商品取引業者との間で、当該約束等をさせる行為も禁止されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "金融商品取引業者が、損失補てん等の禁止に違反する行為をした場合、行政処分だけでなく刑事罰の対象になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "事故確認を受ける必要がある",
+      "error_span": "事故確認を受ける必要がある",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲み番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸囲み番号",
+      "reading": "番号5"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "損失補てんと和解の例外",
+      "rows": [
+        [
+          "損失を埋める約束",
+          "原則禁止"
+        ],
+        [
+          "所定の仲介による和解",
+          "別途の事故確認なしで賠償できる例外"
+        ]
+      ]
+    }
+  ]
+}

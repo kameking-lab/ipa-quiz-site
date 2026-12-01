@@ -1,0 +1,215 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1805",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=26",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "問題①～⑤のそれぞれの文章（ア～ウ）について、各問題文の指示に従い正答を１つ選んで、その記号を解答用紙の解答欄にマークしなさい。\n\n個人の債務を整理する方法について述べたア〜ウの文章のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特定調停は、債務の返済ができなくなるおそれのある債務者（特定債務者）の経済的再生を図るため、特定債務者が負っている金銭債務に係る利害関係の調整を行うことを目的とする手続であり、個人に限り利用が可能である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "破産者が、債権者を害する目的で、破産財団に属し、又は属すべき財産の隠匿、損壊、債権者に不利益な処分その他の破産財団の価値を不当に減少させる行為をしたことは、免責不許可事由に該当する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "給与所得者等再生においては、給与またはこれに類する定期的な収入を得る見込みがあり、かつ、その収入額の変動が小さいと見込まれることが要件とされている。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "個人の債務を整理する方法について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19の5。債務整理の手続。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題番号1から番号5のそれぞれの文章、アからウ、について、各問題文の指示に従い正答を1つ選んで、その記号と答えなさい。個人の債務を整理する方法について述べたアからウの文章のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特定調停は、債務の返済ができなくなるおそれのある債務者、特定債務者、の経済的再生を図るため、特定債務者が負っている金銭債務に係る利害関係の調整を行うことを目的とする手続であり、個人に限り利用が可能である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。破産者が、債権者を害する目的で、破産財団に属し、又は属すべき財産の隠匿、損壊、債権者に不利益な処分その他の破産財団の価値を不当に減少させる行為をしたことは、免責不許可事由に該当する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。給与所得者等再生においては、給与またはこれに類する定期的な収入を得る見込みがあり、かつ、その収入額の変動が小さいと見込まれることが要件とされている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "個人の債務を整理する方法について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。特定調停を利用できるのは個人だけ、という記述です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、破産手続きで債権者に損をさせるため、財産を隠すと免責を認めない理由になるという話でした。免責は、一定の債務の支払責任を免れることです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、給与所得者等再生には、定期的な収入があり変動も小さいことが必要という話でした。計画に沿って返済する制度なので、今後の収入を見通せることが条件になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "アは、特定調停が個人しか使えないという話でした。特定調停は、返済が難しくなりそうなときに、裁判所で返し方などを話し合う手続きです。個人に加えて、法人も対象です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "個人に限り利用が可能である",
+      "error_span": "個人に限り利用が可能である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "破産者が、債権者を害する目的で、破産財団に属し、又は属すべき財産の隠匿、損壊、債権者に不利益な処分その他の破産財団の価値を不当に減少させる行為をしたことは、免責不許可事由に該当する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "給与所得者等再生においては、給与またはこれに類する定期的な収入を得る見込みがあり、かつ、その収入額の変動が小さいと見込まれることが要件とされている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲み番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸囲み番号",
+      "reading": "番号5"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "債務を整理する手続き",
+      "rows": [
+        [
+          "特定調停",
+          "個人も法人も利用できる"
+        ],
+        [
+          "給与所得者等再生",
+          "定期収入が見込まれ変動が小さいことなどが条件"
+        ]
+      ]
+    }
+  ]
+}

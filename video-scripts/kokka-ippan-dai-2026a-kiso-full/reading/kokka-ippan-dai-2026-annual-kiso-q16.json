@@ -1,0 +1,292 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃの三人が、全部で6個の荷物を分担して家まで持ち帰ることにした。初めは各人が2個の荷物を持っていたが、途中の三つの地点で、この三人の間でお互いに荷物の受渡しを行った。そして家に到着したときには、再び各人が2個の荷物を持っていた。次のことが分かっているとき、確実にいえるのはどれか。\nただし、同一地点において、誰かから荷物を受け取ることと、誰かに荷物を渡すことの両方を行った者はいなかったが、他の二人に荷物を渡すこと及び他の二人から荷物を受け取ること並びに一人に2個の荷物を渡すことは可能であったものとする。\n\n○ 各人が持っている荷物の個数は、どの地点においても、3個以下であった。\n○ Ａは、一つ目の地点で、荷物を1個渡した。\n○ Ｂは、二つ目の地点で、荷物を2個渡した。\n○ Ｃは、Ａ、Ｂの二人とそれぞれ1回ずつ、荷物を渡すか受け取るかした。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは、Ｃから荷物を1個受け取った。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａは、荷物を3個持っているときはなかった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂは、荷物を持っていないときがあった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｂは、ＡとＣの二人に荷物を渡した。"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｃは、荷物を1個しか持っていないときがあった。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "荷物の受け渡しについて、確実にいえるのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。荷物の受け渡し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーの三人が、全部で6個の荷物を分担して家まで持ち帰ることにした。初めは各人が2個の荷物を持っていたが、途中の三つの地点で、この三人の間でお互いに荷物の受渡しを行った。そして家に到着したときには、再び各人が2個の荷物を持っていた。次のことが分かっているとき、確実にいえるのはどれか。ただし、同一地点において、誰かから荷物を受け取ることと、誰かに荷物を渡すことの両方を行った者はいなかったが、他の二人に荷物を渡すこと及び他の二人から荷物を受け取ること並びに一人に2個の荷物を渡すことは可能であったものとする。まる各人が持っている荷物の個数は、どの地点においても、3個以下であった。まるエーは、一つ目の地点で、荷物を1個渡した。まるビーは、二つ目の地点で、荷物を2個渡した。まるシーは、エー、ビーの二人とそれぞれ1回ずつ、荷物を渡すか受け取るかした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、シーから荷物を1個受け取った。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは、荷物を3個持っているときはなかった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーは、荷物を持っていないときがあった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーは、エーとシーの二人に荷物を渡した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーは、荷物を1個しか持っていないときがあった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "荷物の受け渡しについて、確実にいえるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーは荷物をひとつも持っていないときがありました。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーの荷物が0個になるという話でした。各人は最初と最後に2個ずつ持ち、途中で持てるのは3個までです。最初の地点ではエーからシーへ1個渡すと、エー1個、ビー2個、シー3個です。ビーが次に2個渡すには、3個に達したシーでなくエーに渡します。するとエー3個、ビー0個、シー3個です。最後はエーとシーからビーへ1個ずつ戻します。最初にエーがビーへ渡す場合は、残りの2地点でシーとエー、シーとビーの受渡しを各1回にしながら全員2個に戻せません。条件を満たすのは、ビーが途中で0個になる渡し方です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーがシーから1個受け取るという話でした。2地点目でエーが2個受け取る相手はビーです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーが3個を持つときはなかったという話でした。1個に減ったエーがビーから2個受け取ると、3個になります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビーがエーとシーの両方に渡すという話でした。シーはすでに3個持っているので、ビーの2個を受け取るのはエーです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、シーが1個だけ持つときがあったという話でした。シーは2個で出発し、1つ目で3個になり、最後に1個渡して2個に戻ります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "荷物を追うときは、各人の残りと、受取りと手渡しを同時に行えない条件を照らします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは、Ｃから荷物を1個受け取った。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは、荷物を3個持っているときはなかった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ｂは、荷物を持っていないときがあった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂは、ＡとＣの二人に荷物を渡した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは、荷物を1個しか持っていないときがあった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "○",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "地点ごとの所持数",
+      "rows": [
+        [
+          "出発",
+          "A 2個・B 2個・C 2個"
+        ],
+        [
+          "地点1",
+          "A 1個・B 2個・C 3個"
+        ],
+        [
+          "地点2",
+          "A 3個・B 0個・C 3個"
+        ],
+        [
+          "地点3",
+          "A 2個・B 2個・C 2個"
+        ]
+      ]
+    }
+  ]
+}

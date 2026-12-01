@@ -1,0 +1,253 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=30",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "3種のペプチドを、あるタンパク質分解酵素によりカルボキシル末端アミノ酸残基を切断したときのミカエリス定数（K_M）と、酵素の単位時間当たりの代謝回転数（k_cat）を表に示す。この酵素反応に関する次の記述のア、イに当てはまるものの組合せとして最も妥当なのはどれか。ただし、この酵素反応はミカエリス・メンテン式に従うものとし、ペプチド同士の相互作用はないものとする。\n「これらのペプチドをそれぞれ同じ濃度になるように混合してこの酵素に提供したとき、最も速く消化されるペプチドは［ア］であり、最も遅く消化されるペプチドは［イ］である。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア Glu–Met–Thr–Ala–Gly・イ Glu–Met–Thr–Ala–Ala"
+      },
+      {
+        "label_official": "2",
+        "text": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Gly"
+      },
+      {
+        "label_official": "3",
+        "text": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Phe"
+      },
+      {
+        "label_official": "4",
+        "text": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Gly"
+      },
+      {
+        "label_official": "5",
+        "text": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Ala"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最速と最遅で消化されるペプチドの組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。ペプチドの酵素分解。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3種のペプチドを、あるタンパク質分解酵素によりカルボキシル末端アミノ酸残基を切断したときのミカエリス定数、ケーエム、と、酵素の単位時間当たりの代謝回転数、ケーキャット、を表に示す。この酵素反応に関する次の記述のア、イに当てはまるものの組合せとして最も妥当なのはどれか。ただし、この酵素反応はミカエリス、メンテン式に従うものとし、ペプチド同士の相互作用はないものとする。これらのペプチドをそれぞれ同じ濃度になるように混合してこの酵素に提供したとき、最も速く消化されるペプチドは空欄ア、であり、最も遅く消化されるペプチドは空欄イ、である。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "配列はカルボキシル末端に向けて読みます。各行は配列、ミカエリス定数をミリモル毎リットル、代謝回転数を毎秒の順です。グルタミン酸、メチオニン、スレオニン、アラニン、グリシン。4.0と24。グルタミン酸、メチオニン、スレオニン、アラニン、アラニン。1.5と30。グルタミン酸、メチオニン、スレオニン、アラニン、フェニルアラニン。0.5と18。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アグルタミン酸、メチオニン、スレオニン、アラニン、グリシン、イグルタミン酸、メチオニン、スレオニン、アラニン、アラニン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アグルタミン酸、メチオニン、スレオニン、アラニン、アラニン、イグルタミン酸、メチオニン、スレオニン、アラニン、グリシン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アグルタミン酸、メチオニン、スレオニン、アラニン、アラニン、イグルタミン酸、メチオニン、スレオニン、アラニン、フェニルアラニン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アグルタミン酸、メチオニン、スレオニン、アラニン、フェニルアラニン、イグルタミン酸、メチオニン、スレオニン、アラニン、グリシン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アグルタミン酸、メチオニン、スレオニン、アラニン、フェニルアラニン、イグルタミン酸、メチオニン、スレオニン、アラニン、アラニン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最速と最遅で消化されるペプチドの組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。末端がフェニルアラニンのものが最速、グリシンのものが最遅です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、フェニルアラニンが最速、グリシンが最遅という組合せでした。ペプチドは、アミノ酸が鎖になったものです。代謝回転数は酵素が1秒に処理できる回数の目安です。ミカエリス定数は、単独で測ったときに反応速度が最大の半分になる濃度です。同じ濃度で競合するときは、処理回数をこの濃度で割った値を比べます。グリシンは24割る4.0で6、アラニンは30割る1.5で20、フェニルアラニンは18割る0.5で36です。36が最大で、6が最小です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アラニンが最速、グリシンが最遅でした。アラニンの処理回数30は最大です。しかし混合した場合はミカエリス定数でも割るため、フェニルアラニンの方が速くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "同じ濃度で競う場合は、代謝回転数だけで決めず、ミカエリス定数で割って比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア Glu–Met–Thr–Ala–Gly・イ Glu–Met–Thr–Ala–Ala",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Gly",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Phe",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Gly",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Ala",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "三つの配列と二つの定数の全行"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "等濃度で混ぜたときの速さ",
+      "rows": [
+        [
+          "グリシン末端",
+          "24 ÷ 4.0 ＝ 6"
+        ],
+        [
+          "アラニン末端",
+          "30 ÷ 1.5 ＝ 20"
+        ],
+        [
+          "フェニルアラニン末端",
+          "18 ÷ 0.5 ＝ 36"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "同じ濃度で競合",
+        "代謝回転数24・30・18 s⁻¹",
+        "ミカエリス定数4.0・1.5・0.5 mmol/L"
+      ]
+    }
+  ]
+}

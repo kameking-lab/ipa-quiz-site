@@ -1,0 +1,294 @@
+{
+  "question_id": "chosashi-2025-am-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450010.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf"
+  },
+  "original": {
+    "prompt": "三角形により構成された区画において、Ａ点とＢ点を結ぶ直線の辺長と最も近い辺長の直線は、後記1 から5 までのうち、どれか。\n　　　　ただし、Ｂ点及びＣ点は、Ａ点とＤ点を結ぶ直線上の点であり、Ｆ点及びＢ点は、Ｅ点とＧ点を結ぶ直線上の点である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｃ点とＥ点を結ぶ直線"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂ点とＧ点を結ぶ直線"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂ点とＦ点を結ぶ直線"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｅ点とＤ点を結ぶ直線"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｃ点とＦ点を結ぶ直線"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エー点とビー点を結ぶ直線の辺長に最も近い直線はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。三角形で構成された区画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三角形により構成された区画において、エー点とビー点を結ぶ直線の辺長と最も近い辺長の直線は、後記1から5までのうち、どれか。ただし、ビー点及びシー点は、エー点とディー点を結ぶ直線上の点であり、エフ点及びビー点は、イー点とジー点を結ぶ直線上の点である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エー、ビー、シー、ディーはこの順に一直線上にあります。エーとビーの間の長さは6.00です。エーで、ディー側の線とイーへ向かう線との角は20度。ディーでの角は80度です。点イーで350度と記された外側の回転角があり、イーからシーへの線はエーディーに垂直です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー点とイー点を結ぶ直線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー点とジー点を結ぶ直線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー点とエフ点を結ぶ直線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イー点とディー点を結ぶ直線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー点とエフ点を結ぶ直線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー点とビー点を結ぶ直線の辺長に最も近い直線はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。長さが最も近いのは、イーとディーを結ぶ直線です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、イーとディーの間を選ぶ答えでした。条件は、エーとビーの長さが6、エーの角が20度、ディーの角が80度です。イーの外側の350度は、内側の10度に当たります。エービーイーの三角形では、残るビーの角は150度です。正弦定理は、三角形で辺の長さとその向かいの角の正弦を対応させます。6に150度の正弦を掛け、10度の正弦で割ると、エーイーが約17.28です。次のエーディーイーの三角形では、17.28に20度の正弦を掛け、80度の正弦で割ります。イーディーは約6です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "2つの三角形に共通するエーイーを先に求め、目的のイーディーにつなぎます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ点とＥ点を結ぶ直線",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ点とＧ点を結ぶ直線",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ点とＦ点を結ぶ直線",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ｅ点とＤ点を結ぶ直線",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ点とＦ点を結ぶ直線",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ジー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "正弦定理でつなぐ2つの三角形",
+      "rows": [
+        [
+          "最初の内角",
+          "360° − 350° ＝ 10°"
+        ],
+        [
+          "AE",
+          "6 × sin 150° ÷ sin 10° ≈ 17.28"
+        ],
+        [
+          "ED",
+          "17.28 × sin 20° ÷ sin 80° ≈ 6.00"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "AB 6.00",
+        "角E 350°の外回り",
+        "角A 20°",
+        "角D 80°"
+      ]
+    }
+  ]
+}

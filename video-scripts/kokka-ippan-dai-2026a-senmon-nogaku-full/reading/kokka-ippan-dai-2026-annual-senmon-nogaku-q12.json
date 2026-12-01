@@ -1,0 +1,257 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-nogaku-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018483.pdf#page=8",
+    "answer_url": "https://www.jinji.go.jp/content/000018483.pdf#page=27"
+  },
+  "original": {
+    "prompt": "イモ類に関する記述として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "サトイモは平安時代に我が国に渡来したといわれている。栽培には低温湿潤な環境が適し、土寄せにはイモの緑化を防止する効果がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "サツマイモは一般に、苗をほ場に植え付けて栽培する。苗を植え付ける方法には、正方形植えや並木植えなど独自の名称がある。イモの肥大にはケイ素の施用が有効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "サツマイモは不定根が肥大した塊根を食用とする。全ての根が肥大するわけではなく、細根や途中で肥大が止まった梗根も発生する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ジャガイモは、主茎の地上部の節からふく枝（ストロン）が伸長して地中に潜り、先端部近くが肥大して塊茎となる。イモ可食部の大部分は皮層が占めている。"
+      },
+      {
+        "label_official": "5",
+        "text": "ジャガイモにおいて、種芋の催芽処理から植え付けまでの期間（月齢）は、萌芽茎数に影響を及ぼす。月齢が進むと萌芽茎数が少なくなり、イモも小さくなる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "イモ類について最も妥当な記述はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。イモ類の発育。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イモ類に関する記述として最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。サトイモは平安時代に我が国に渡来したといわれている。栽培には低温湿潤な環境が適し、土寄せにはイモの緑化を防止する効果がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。サツマイモは一般に、苗をほ場に植え付けて栽培する。苗を植え付ける方法には、正方形植えや並木植えなど独自の名称がある。イモの肥大にはケイ素の施用が有効である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。サツマイモは不定根が肥大した塊根を食用とする。全ての根が肥大するわけではなく、細根や途中で肥大が止まったこうこんも発生する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジャガイモは、主茎の地上部の節からふく枝、ストロン、が伸長して地中に潜り、先端部近くが肥大して塊茎となる。イモ可食部の大部分は皮層が占めている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジャガイモにおいて、種芋の催芽処理から植え付けまでの期間、月齢、は、萌芽茎数に影響を及ぼす。月齢が進むと萌芽茎数が少なくなり、イモも小さくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イモ類について最も妥当な記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。サツマイモで食べる部分は、太くなった根です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、サツマイモの不定根が太くなって塊根になるという話でした。不定根は、苗の茎などから出てくる根です。その一部が養分を蓄えて太くなり、食べるイモになります。全部が太くなるわけではなく、細いままの根もあります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、サトイモには低温で湿った環境がよいという話でした。水分は必要ですが、熱帯などに由来するため暖かい条件を好みます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、サツマイモの苗を正方形植えや並木植えにするという話でした。サツマイモでは、苗を土に水平に挿す、斜めに挿すなど、挿す角度で分けます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ジャガイモのふく枝が地上の茎から出て地中に潜るという話でした。ふく枝は地下の茎の節から伸び、その先が太くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、芽出しの処理から日がたつほど芽の数が減るという話でした。種イモの生理的な老化とともに、先端の芽だけが伸びやすい性質が弱まり、複数の芽が伸びることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "サツマイモは根が太り、ジャガイモは地下の茎が太ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "サトイモは平安時代に我が国に渡来したといわれている。栽培には低温湿潤な環境が適し、土寄せにはイモの緑化を防止する効果がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "サツマイモは一般に、苗をほ場に植え付けて栽培する。苗を植え付ける方法には、正方形植えや並木植えなど独自の名称がある。イモの肥大にはケイ素の施用が有効である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "サツマイモは不定根が肥大した塊根を食用とする。全ての根が肥大するわけではなく、細根や途中で肥大が止まった梗根も発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ジャガイモは、主茎の地上部の節からふく枝（ストロン）が伸長して地中に潜り、先端部近くが肥大して塊茎となる。イモ可食部の大部分は皮層が占めている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ジャガイモにおいて、種芋の催芽処理から植え付けまでの期間（月齢）は、萌芽茎数に影響を及ぼす。月齢が進むと萌芽茎数が少なくなり、イモも小さくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "食べる部分はどこか",
+      "rows": [
+        [
+          "サツマイモ",
+          "根が太くなる塊根"
+        ],
+        [
+          "ジャガイモ",
+          "地下の茎の先が太くなる塊茎"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s13": 1
+      }
+    }
+  ]
+}

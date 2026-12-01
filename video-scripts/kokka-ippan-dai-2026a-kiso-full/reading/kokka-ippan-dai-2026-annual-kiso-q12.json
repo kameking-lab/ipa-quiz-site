@@ -1,0 +1,292 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "次の文のア、イに当てはまる数の組合せとして最も妥当なのはどれか。\n大学生60人にアルバイトについてのアンケート調査を行ったところ、飲食店で働いている大学生が48人、学習塾で働いている大学生が34人、コンビニエンスストアで働いている大学生が26人、アルバイトをしていない大学生が８人という結果が得られた。\nこのとき、飲食店と学習塾とコンビニエンスストアの三つで働いている大学生は、最も少ない場合【ア】人である。また、飲食店とコンビニエンスストアの二つで働き、学習塾では働いていない大学生は、最も多い場合【イ】人である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：０、イ：26"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：４、イ：18"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：８、イ：14"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：14、イ：12"
+      },
+      {
+        "label_official": "5",
+        "text": "ア：22、イ：４"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "アルバイトに関する空欄アとイの人数の組合せで、最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。アルバイトの掛け持ち。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文の空欄アとイに当てはまる数の組合せとして最も妥当なのはどれか。大学生60人にアルバイトについてのアンケート調査を行ったところ、飲食店で働いている大学生が48人、学習塾で働いている大学生が34人、コンビニエンスストアで働いている大学生が26人、アルバイトをしていない大学生が8人という結果が得られた。このとき、飲食店と学習塾とコンビニエンスストアの三つで働いている大学生は、最も少ない場合空欄ア人である。また、飲食店とコンビニエンスストアの二つで働き、学習塾では働いていない大学生は、最も多い場合空欄イ人である。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、0人、空欄イは、26人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、4人、空欄イは、18人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、8人、空欄イは、14人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、14人、空欄イは、12人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄アは、22人、空欄イは、4人。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アルバイトに関する空欄アとイの人数の組合せで、最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3か所で働く人は最少4人。飲食店とコンビニだけの人は最多18人です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄アが4人、イが18人でした。条件は、全員60人のうち8人が働いていません。働く人は52人です。店ごとの48人、34人、26人を足すと108人です。この数え方では、同じ人も職場ごとに数えます。全員が2か所以下なら、52かける2で104人分までです。超えた4人分には、3か所目で働く人が最低4人必要です。次に、塾で働かない人は52人から34人を引いて18人です。飲食店とコンビニだけの人は18人を超えません。実際、3か所が4人、飲食店と塾が26人、飲食店とコンビニが18人、塾とコンビニが4人なら、両方の限界に届きます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、3か所が0人で、飲食店とコンビニだけが26人でした。3か所が0人では、108人分の勤務先を埋められません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3か所が8人で、飲食店とコンビニだけが14人でした。3か所を4人にし、残りを2か所ずつに分けられるので、8人が最少にはなりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3か所が14人で、飲食店とコンビニだけが12人でした。塾で働かない18人全員を、飲食店とコンビニの両方に割り当てられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、3か所が22人で、飲食店とコンビニだけが4人でした。限界に届く割り振りがあるので、22人も4人も求める値ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "人数の下限や上限を出したら、その値を実際につくれる割り振りも確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア：０、イ：26",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ア：４、イ：18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：８、イ：14",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：14、イ：12",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ア：22、イ：４",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "数値の範囲・減算",
+      "reading": "ひく、"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "たす、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "掛け持ちする人数の限界",
+      "rows": [
+        [
+          "働く実人数",
+          "60 − 8 ＝ 52人"
+        ],
+        [
+          "勤務先ごとの合計",
+          "48 ＋ 34 ＋ 26 ＝ 108人分"
+        ],
+        [
+          "3か所勤務の下限",
+          "108 − 52 × 2 ＝ 4人"
+        ],
+        [
+          "塾で働かない人数",
+          "52 − 34 ＝ 18人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "全体60人",
+        "働かない8人",
+        "飲食店48人",
+        "塾34人",
+        "コンビニ26人"
+      ]
+    }
+  ]
+}

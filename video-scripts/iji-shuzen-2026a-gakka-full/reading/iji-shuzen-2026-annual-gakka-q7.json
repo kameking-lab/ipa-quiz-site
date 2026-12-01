@@ -1,0 +1,253 @@
+{
+  "question_id": "iji-shuzen-2026-annual-gakka-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026mondai.pdf#page=7",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026seikai.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "「長期修繕計画作成ガイドライン」に関する次の記述のうち、適切なものを全て含む組合せはどれか。\nア．数量計算は、既存マンションの場合、現状の長期修繕計画を踏まえ、保管している設計図書、数量計算書、修繕等の履歴、現状の調査・診断の結果等を参考として、算出する。\nイ．推定修繕工事費の設定に当たっては、災害や不測の事故などによる緊急の費用負担などの対応として予備費を設定することとし、例えば、年度ごとに推定修繕工事費の累計額に定率を乗じた額を計上しておくことも考えられる。\nウ．推定修繕工事費の算定に当たっては、単価は、修繕工事特有の施工条件等を考慮し、部位ごとに仕様を選択して、過去の計画修繕工事の契約実績、その調査データ、刊行物の単価、専門工事業者の見積価格等を参考として設定する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア・イ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア・ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ・ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "ア・イ・ウ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "長期修繕計画作成ガイドラインで、適切なものを全て含む組合せはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。推定修繕工事費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長期修繕計画作成ガイドライン、に関する次の記述のうち、適切なものを全て含む組合せはどれか。ア。数量計算は、既存マンションの場合、現状の長期修繕計画を踏まえ、保管している設計図書、数量計算書、修繕等の履歴、現状の調査、診断の結果等を参考として、算出する。イ。推定修繕工事費の設定に当たっては、災害や不測の事故などによる緊急の費用負担などの対応として予備費を設定することとし、例えば、年度ごとに推定修繕工事費の累計額に定率を乗じた額を計上しておくことも考えられる。ウ。推定修繕工事費の算定に当たっては、単価は、修繕工事特有の施工条件等を考慮し、部位ごとに仕様を選択して、過去の計画修繕工事の契約実績、その調査データ、刊行物の単価、専門工事業者の見積価格等を参考として設定する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、イ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、イ、ウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "長期修繕計画作成ガイドラインで、適切なものを全て含む組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アの数量、イの予備費、ウの単価の取り方が、すべて適切です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ア、イ、ウの全部を含む組合せです。修繕費を見積もるには、工事をする量と、量をひとつ増やすといくらかかるかを調べます。予定外の出費に備えるお金も確保します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のアとイには、ウの単価設定が入っていません。単価は、たとえば壁1平方メートルを直す値段です。材料や工事の条件を考え、過去の契約や専門業者の見積りなどを参考にします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のアとウには、イの予備費が入っていません。予備費は、災害や予想外の事故などに備えるお金です。たとえば年度ごとの推定工事費の累計に、決めた割合を掛けて見込みます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のイとウには、アの数量計算が入っていません。既存の建物なら、保存してある図面や過去の修繕の記録を使います。現地の調査や診断の結果も使い、直す箇所の面積や個数を見積もります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "工事の量、施工条件に合った単価、予定外に備える予備費を押さえましょう。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア・イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア・ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ・ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ア・イ・ウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "修繕費を見積もる材料",
+      "rows": [
+        [
+          "単価",
+          "契約実績・専門業者の見積りなど"
+        ],
+        [
+          "予備費",
+          "事故などの予定外の支出"
+        ],
+        [
+          "数量",
+          "図面・修繕履歴・現地診断など"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}

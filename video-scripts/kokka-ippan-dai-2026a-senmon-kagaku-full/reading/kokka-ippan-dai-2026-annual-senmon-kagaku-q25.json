@@ -1,0 +1,279 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kagaku-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018482.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000018482.pdf#page=36"
+  },
+  "original": {
+    "prompt": "0.10 mol·L⁻¹のリン酸（H₃PO₄）水溶液10 mLを0.10 mol·L⁻¹の水酸化ナトリウム水溶液で滴定したところ、図のような滴定曲線を得た。このとき、H₃PO₄、H₂PO₄⁻、HPO₄²⁻、PO₄³⁻のうち、点Xにおける被滴定液中で最も存在割合が大きい化学種及び二番目に存在割合が大きい化学種の組合せとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "最多H₃PO₄・二番目H₂PO₄⁻"
+      },
+      {
+        "label_official": "2",
+        "text": "最多H₂PO₄⁻・二番目HPO₄²⁻"
+      },
+      {
+        "label_official": "3",
+        "text": "最多HPO₄²⁻・二番目H₂PO₄⁻"
+      },
+      {
+        "label_official": "4",
+        "text": "最多HPO₄²⁻・二番目PO₄³⁻"
+      },
+      {
+        "label_official": "5",
+        "text": "最多PO₄³⁻・二番目HPO₄²⁻"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "点エックスで最も多い化学種と二番目に多い化学種はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。リン酸の滴定曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "0.10モル毎リットルのリン酸、リン酸、水溶液10ミリリットルを0.10モル毎リットルの水酸化ナトリウム水溶液で滴定したところ、図のような滴定曲線を得た。このとき、リン酸、リン酸二水素イオン、リン酸水素イオン、リン酸イオンのうち、点エックスにおける被滴定液中で最も存在割合が大きい化学種及び二番目に存在割合が大きい化学種の組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は滴定液を加えた量で単位はミリリットル、縦軸はピーエイチです。急上昇する箇所は10と20ミリリットル付近で、点エックスは18ミリリットル付近、ピーエイチ8弱です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。最多はリン酸、二番目はリン酸二水素イオン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。最多はリン酸二水素イオン、二番目はリン酸水素イオン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。最多はリン酸水素イオン、二番目はリン酸二水素イオン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。最多はリン酸水素イオン、二番目はリン酸イオン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。最多はリン酸イオン、二番目はリン酸水素イオン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点エックスで最も多い化学種と二番目に多い化学種はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。最も多いのはリン酸水素イオンで、次はリン酸二水素イオンです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、リン酸水素イオンが最多で、リン酸二水素イオンがその次でした。条件は、濃度0.10モル毎リットルのリン酸10ミリリットルと、同じ濃度の塩基です。10ミリリットルで、リン酸から水素イオンが1段階分取れます。20ミリリットルでは、2段階分が取れます。エックスは約18ミリリットルです。2段階目が半分終わる15ミリリットルより先なので、水素が1つ残ったリン酸水素イオンの方が多くなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、リン酸二水素イオンを最多としていました。それがリン酸水素イオンに変わる段階は、エックスですでに半分以上進んでいます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "当量点の間では、塩基を何ミリリットル加えたかを見て、中和が半分を過ぎたか考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "最多H₃PO₄・二番目H₂PO₄⁻",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "最多H₂PO₄⁻・二番目HPO₄²⁻",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "最多HPO₄²⁻・二番目H₂PO₄⁻",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "最多HPO₄²⁻・二番目PO₄³⁻",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "最多PO₄³⁻・二番目HPO₄²⁻",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "略語・単位の読み",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エックス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "滴定曲線の軸と点の位置"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "塩基の量とリン酸の形",
+      "rows": [
+        [
+          "10 mL",
+          "1段階目が完了"
+        ],
+        [
+          "15 mL",
+          "2段階目の中間"
+        ],
+        [
+          "約18 mL",
+          "HPO₄²⁻の方が多い"
+        ],
+        [
+          "20 mL",
+          "2段階目が完了"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "リン酸10 mL",
+        "両方とも0.10 mol/L",
+        "点Xは約18 mL"
+      ]
+    }
+  ]
+}

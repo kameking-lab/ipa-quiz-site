@@ -1,0 +1,209 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1401",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=21",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "問題①～⑤のそれぞれの文章（ア～ウ）について、各問題文の指示に従い正答を１つ選んで、その記号を解答用紙の解答欄にマークしなさい。\n\n民事訴訟に関するア～ウの文章のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "訴額が60 万円以下の金銭の支払いの請求を目的とする訴えについては、簡易裁判所において、少額訴訟による審理及び裁判を求めることができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "簡易裁判所においては、訴額が160 万円を超えない事件について第一審の裁判権を有する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "民事調停において当事者間に合意が成立し、これを調書に記載したときは、その記載は裁判上の和解と同一の効力を有する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "民事訴訟について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15の1。民事訴訟と民事調停。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題番号1から番号5のそれぞれの文章、アからウ、について、各問題文の指示に従い正答を1つ選んで、その記号と答えなさい。民事訴訟に関するアからウの文章のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。訴額が60万円以下の金銭の支払いの請求を目的とする訴えについては、簡易裁判所において、少額訴訟による審理及び裁判を求めることができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。簡易裁判所においては、訴額が160万円を超えない事件について第一審の裁判権を有する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。民事調停において当事者間に合意が成立し、これを調書に記載したときは、その記載は裁判上の和解と同一の効力を有する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民事訴訟について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。簡易裁判所の第1審を160万円以下とする記述です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、60万円以下のお金の請求に少額訴訟を使えるという記述です。少額訴訟は、少ない金額の争いを簡易裁判所で短い手続きで扱う制度です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、調停で合意した内容を書き残すと、裁判での和解と同じ効力があるという話でした。調書は、合意した内容を裁判所が正式に記録したものです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "イは、簡易裁判所の第1審を160万円以下とする話でした。訴額とは、裁判で求める利益を金額で表したものです。通常の民事事件を簡易裁判所が扱う境目は、原則140万円以下です。60万円以下は、その中で少額訴訟を使う際の別の条件です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "訴額が60 万円以下の金銭の支払いの請求を目的とする訴えについては、簡易裁判所において、少額訴訟による審理及び裁判を求めることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "160 万円を超えない",
+      "error_span": "160 万円を超えない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "民事調停において当事者間に合意が成立し、これを調書に記載したときは、その記載は裁判上の和解と同一の効力を有する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲み番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸囲み番号",
+      "reading": "番号5"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "簡易裁判所で使う金額の境目",
+      "rows": [
+        [
+          "通常の民事事件",
+          "原則140万円以下"
+        ],
+        [
+          "少額訴訟",
+          "60万円以下の金銭請求"
+        ]
+      ]
+    }
+  ]
+}

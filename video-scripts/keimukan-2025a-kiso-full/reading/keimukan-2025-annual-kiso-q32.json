@@ -1,0 +1,248 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=23",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "英文に対する和訳が最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "In spite of his busy schedule, he should attend the seminar.\n彼はそのセミナーに出席しなければならないため、結果的に忙しいスケジュールになる。"
+      },
+      {
+        "label_official": "2",
+        "text": "She has been learning violin since she was very young.\n彼女は小さい頃にバイオリンを習ったことがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "It is said that laughter is the best medicine.\n笑いは最良の薬であると言われている。"
+      },
+      {
+        "label_official": "4",
+        "text": "Don’t speak any Japanese in my class.\n私の授業では、頻繁には日本語を話してはいけません。"
+      },
+      {
+        "label_official": "5",
+        "text": "The more you eat, the more you want.\nあなたは好きなだけ食べてよい。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "英文に対する和訳が最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。英文和訳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "英文に対する和訳が最も妥当なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。In spite of his busy schedule, he should attend the seminar.。彼はそのセミナーに出席しなければならないため、結果的に忙しいスケジュールになる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。She has been learning violin since she was very young.。彼女は小さい頃にバイオリンを習ったことがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。It is said that laughter is the best medicine.。笑いは最良の薬であると言われている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Don’t speak any Japanese in my class.。私の授業では、頻繁には日本語を話してはいけません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。The more you eat, the more you want.。あなたは好きなだけ食べてよい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "英文に対する和訳が最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。It is said that laughter is the best medicine.。笑いは最良の薬であると言われているです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "It is said that は,何々と言われている,という表現で、the best medicine は,最良の薬,です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。In spite ofは、からにもかかわらず、を表す。忙しいことが出席の結果になるのではなく、忙しくても出席すべきだという文です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。has been learningは以前から学び続けていることを示す。幼少期に習った経験があるだけでは、今に続く意味を表せない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。否定の命令文のany Japaneseは日本語を一切使わないよう求めている。頻繁には、という回数の条件は英文にない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。The more ..., the more ... は,何々すればするほど、ますます...,です。好きなだけ食べる許可ではなく、食べるほどもっと欲しくなると述べている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "和訳は原文の受動表現と最上級を保っている。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "In spite of his busy schedule, he should attend the seminar.\n彼はそのセミナーに出席しなければならないため、結果的に忙しいスケジュールになる。",
+      "error_span": "In spite of his busy schedule, he should attend the seminar.\n彼はそのセミナーに出席しなければならないため、結果的に忙しいスケジュールになる。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "She has been learning violin since she was very young.\n彼女は小さい頃にバイオリンを習ったことがある。",
+      "error_span": "She has been learning violin since she was very young.\n彼女は小さい頃にバイオリンを習ったことがある。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "It is said that laughter is the best medicine.\n笑いは最良の薬であると言われている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Don’t speak any Japanese in my class.\n私の授業では、頻繁には日本語を話してはいけません。",
+      "error_span": "Don’t speak any Japanese in my class.\n私の授業では、頻繁には日本語を話してはいけません。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "The more you eat, the more you want.\nあなたは好きなだけ食べてよい。",
+      "error_span": "The more you eat, the more you want.\nあなたは好きなだけ食べてよい。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    }
+  ]
+}

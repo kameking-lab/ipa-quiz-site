@@ -1,0 +1,347 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "図のように一辺が1mの正方形を10個並べた図形上に、5mの線分Ａ₁Ａ₂、Ｂ₁Ｂ₂、Ｃ₁Ｃ₂を配置し、点Ｐが線分Ａ₁Ａ₂上を、点Ｑが線分Ｂ₁Ｂ₂上を、点Ｒが線分Ｃ₁Ｃ₂上を端から端まで往復する。ＰがＡ₁を、ＱがＢ₁を、ＲがＣ₁を同時に出発し、各線分上を往復しながら同じ距離を進んだとき、Ｐは10分、Ｑは15分、Ｒは18分を要した。\n同様に、ＰがＡ₁を、ＱがＢ₁を、ＲがＣ₁を同時に出発し、各線分上を往復しながら進み続けるとき、線分ＰＱ、ＱＲ、ＲＰで囲まれる図形の面積が初めて最大値5m²をとるまでに、Ｒが進んだ距離はいくらか。\nただし、三つの点はそれぞれ一定の速さで進むものとし、折り返しにかかる時間は考慮しないものとする。また、3点Ｐ、Ｑ、Ｒが一直線上に並んだときは、面積は0m²とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20m"
+      },
+      {
+        "label_official": "2",
+        "text": "25m"
+      },
+      {
+        "label_official": "3",
+        "text": "30m"
+      },
+      {
+        "label_official": "4",
+        "text": "35m"
+      },
+      {
+        "label_official": "5",
+        "text": "40m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "面積が初めて最大値5平方メートルをとるまでに、アールが進んだ距離はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。三点の往復運動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一辺が1メートルの正方形を10個並べた図形上に、5メートルの線分エー1、エー2、ビー1、ビー2、シー1、シー2、を配置し、点ピーが線分エー1、エー2、上を、点キューが線分ビー1、ビー2、上を、点アールが線分シー1、シー2、上を端から端まで往復する。ピーがエー1、を、キューがビー1、を、アールがシー1、を同時に出発し、各線分上を往復しながら同じ距離を進んだとき、ピーは10分、キューは15分、アールは18分を要した。同様に、ピーがエー1、を、キューがビー1、を、アールがシー1、を同時に出発し、各線分上を往復しながら進み続けるとき、線分ピーキュー、キューアール、アールピーで囲まれる図形の面積が初めて最大値5平方メートルをとるまでに、アールが進んだ距離はいくらか。ただし、三つの点はそれぞれ一定の速さで進むものとし、折り返しにかかる時間は考慮しないものとする。また、3点ピー、キュー、アールが一直線上に並んだときは、面積は0平方メートルとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "一辺1メートルの正方形10個を、横2マス、縦5マスに並べた形です。左端にエー1エー2、中央にビー1ビー2、右端にシー1シー2があり、三本とも下端が1、上端が2です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。25メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。35メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。40メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "面積が初めて最大値5平方メートルをとるまでに、アールが進んだ距離はいくらですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。点アールが進んだ距離は25メートルです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アールが25メートル進むと初めて最大面積になるという答えです。移動する線分は、どれも長さ5メートルです。左右のピーとアールが同じ端、中央のキューが反対側の端にあると、高さ5メートル、底辺2メートルの三角形になります。条件では、同じ距離にピーが10分、キューが15分、アールが18分です。速さは時間の逆の比なので、9対6対5です。アールが5メートル進む間にピーは9メートル、キューは6メートル進みます。端に着くには3点とも距離が5の倍数です。9、6、5を同時に5の倍数にする最初の正の回数は5回です。距離は45、30、25メートルです。45と25は5で割ると奇数、30は偶数です。左右は反対の端に着き、中央は出発側に戻るので、面積は最大です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "端に着く回数が奇数か偶数かを見れば、どちら側の端にいるかが分かります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "20m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "25m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "35m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "40m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "1m",
+      "meaning": "値と計量単位",
+      "reading": "1メートル"
+    },
+    {
+      "literal": "5m",
+      "meaning": "値と計量単位",
+      "reading": "5メートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "キュー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": "PQ",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピーキュー"
+    },
+    {
+      "literal": "QR",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "キューアール"
+    },
+    {
+      "literal": "RP",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アールピー"
+    },
+    {
+      "literal": "20m",
+      "meaning": "値と計量単位",
+      "reading": "20メートル"
+    },
+    {
+      "literal": "25m",
+      "meaning": "値と計量単位",
+      "reading": "25メートル"
+    },
+    {
+      "literal": "30m",
+      "meaning": "値と計量単位",
+      "reading": "30メートル"
+    },
+    {
+      "literal": "35m",
+      "meaning": "値と計量単位",
+      "reading": "35メートル"
+    },
+    {
+      "literal": "40m",
+      "meaning": "値と計量単位",
+      "reading": "40メートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "3点が端にそろう最初の距離",
+      "rows": [
+        [
+          "速さの比",
+          "9：6：5"
+        ],
+        [
+          "最初の到着距離",
+          "P 45 m・Q 30 m・R 25 m"
+        ],
+        [
+          "5 mごとの到着回数",
+          "P 9回・Q 6回・R 5回"
+        ],
+        [
+          "位置",
+          "P・Rは反対の端、Qは出発側"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "線分5 m",
+        "所要時間 P 10分・Q 15分・R 18分",
+        "最大面積5 m²"
+      ]
+    }
+  ]
+}

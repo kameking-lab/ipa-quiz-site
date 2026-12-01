@@ -1,0 +1,259 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "図のようなマス目で区切られた町がある。マス目の各辺は直線の道路を示しており、各辺の長さは全て同じである。また、×の付いた辺は通行できない道路であり、例えば、地点Ｐから地点Ｑの間の1 マスの道路は通行できない。いま、各道路の交差点で左折できないとすると、自動車で地点Ａを出発し、地点Ｐ、Ｒ、Ｓを経由して、最短距離で地点Ｂに行く場合、交差点で右折する回数は、地点Ｐ、Ｒ、Ｓの3回を含めて何回か。なお、交差点とは、二つ、三つ、四つのいずれかの道路が接する地点をいい、この図では地点Ａと地点Ｂを含めて合計36 か所ある。また、交差点や道路の途中でＵターンはしないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "7回"
+      },
+      {
+        "label_official": "2",
+        "text": "9回"
+      },
+      {
+        "label_official": "3",
+        "text": "11回"
+      },
+      {
+        "label_official": "4",
+        "text": "13回"
+      },
+      {
+        "label_official": "5",
+        "text": "15回"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "指定の地点を通る最短経路で、右折する回数は何回ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。最短経路と右折。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "縦横にマス目で区切られた町がある。マス目の各辺は直線の道路を示しており、各辺の長さは全て同じである。また、道路図のばつ印が付いた辺は通行できない道路であり、例えば、地点ピーから地点キューの間の1マスの道路は通行できない。いま、各道路の交差点で左折できないとすると、自動車で地点エーを出発し、地点ピー、アール、エスを経由して、最短距離で地点ビーに行く場合、交差点で右折する回数は、地点ピー、アール、エスの3回を含めて何回か。なお、交差点とは、二つ、三つ、四つのいずれかの道路が接する地点をいい、この町では地点エーと地点ビーを含めて合計36か所ある。また、交差点や道路の途中でユーターンはしないものとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "町は縦横5マスです。左下の交差点を原点とし、右に何マス、上に何マスの順で位置を読みます。出発点エーは左下。ピーは0と1、キューは0と2、アールは3と1、エスは3と0、目的地ビーは5と5です。通行できないのは、0と1、3と1、1と2、4と2、3と3、5と3、0と4、2と4の各地点から真上に1マスの区間です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。7回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。11回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。15回。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の地点を通る最短経路で、右折する回数は何回ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。9回です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "交差点を、位置、進行方向、通過地点、で区別し、直進又は右折で到達可能な状態を距離順に調べる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "最短は22辺で、ピー、アール、エスの3回とその後の6回を合わせて右折は9回です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "7回",
+      "error_span": "7回",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "9回",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "11回",
+      "error_span": "11回",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "13回",
+      "error_span": "13回",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "15回",
+      "error_span": "15回",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "P",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "キュー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "U",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ユー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

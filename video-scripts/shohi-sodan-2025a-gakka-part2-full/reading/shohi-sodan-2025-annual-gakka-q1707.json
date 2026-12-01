@@ -1,0 +1,173 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1707",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=24",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。\n\n預金者がキャッシュカードを盗難され、第三者が当該キャッシュカードを用いて不正に払い戻しをした場合、当該預金者に故意又は重過失がなくても、金融機関が当該預金者の軽過失を証明したときは、当該預金者は、預金者保護法による補償は受けられない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の7。盗難カードと預金者保護。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつと答えなさい。預金者がキャッシュカードを盗難され、第三者が当該キャッシュカードを用いて不正に払い戻しをした場合、当該預金者に故意又は重過失がなくても、金融機関が当該預金者の軽過失を証明したときは、当該預金者は、預金者保護法による補償は受けられない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。盗難カードでの不正出金は、預金者に軽い過失があっても補償が残る場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、金融機関が預金者の軽い不注意を証明すると、補償がなくなるという話でした。盗難カードによる不正な払戻しの制度では、軽い過失と重大な過失を区別します。軽い過失の場合も、条件を満たせば、原則として補償対象の額の4分の3が補償されます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "盗難カードによる不正な払戻しでは、軽い過失を理由に補償が全部なくなるわけではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（正しい）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×（誤っている）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しいことを示す記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "盗難カードと預金者の過失",
+      "rows": [
+        [
+          "軽い過失あり",
+          "要件を満たせば原則として対象額の3/4"
+        ],
+        [
+          "重大な過失・故意",
+          "軽い過失とは別の扱い"
+        ]
+      ]
+    }
+  ]
+}

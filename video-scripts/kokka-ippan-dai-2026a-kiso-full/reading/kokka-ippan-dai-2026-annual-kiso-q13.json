@@ -1,0 +1,323 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf"
+  },
+  "original": {
+    "prompt": "ある会社のＡ〜Ｅの5人に、ある週の月曜日から金曜日までの5日間を対象に会議に出席可能か、出席不可能かアンケートを行った。次のことが分かっているとき、確実にいえるのはどれか。\n\n○ Ａ〜Ｅの出席可能な日数はそれぞれ異なっていた。\n○ 各曜日の出席可能な人数はそれぞれ異なっていた。\n○ Ａ〜Ｅの役職は、部長、課長、係長のいずれかであり、部長が1人、課長が2人、係長が2人である。\n○ 課長どうしの出席可能な日数の差は3日であり、係長どうしの出席可能な日数の差は1日であった。\n○ Ｂは連続した3日間のみ出席可能であった。\n○ ＢとＣがともに出席不可能な日は2日あった。\n○ Ｅは係長ではない。\n○ アンケートの回答内容などの一部をまとめると、次のとおりとなる。\n\n| |月|火|水|木|金|出席可能な日数|\n|---|---|---|---|---|---|---|\n|Ａ|○||||○||\n|Ｂ|×||||○||\n|Ｃ|×||||○||\n|Ｄ|×||×||○||\n|Ｅ|×||||○||\n|出席可能な人数|1||3||5||\n\n（注）○は出席可能であることを示し、×は出席不可能であることを示している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは課長である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｃの出席可能な日数は1日であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "ＤとＥは役職が異なる。"
+      },
+      {
+        "label_official": "4",
+        "text": "係長はともに木曜日に出席可能であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "火曜日に出席可能な人数は4人であった。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "会議に出席できる曜日や役職について、確実にいえるのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。曜日別の会議出席。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある会社のエーからイーの5人に、ある週の月曜日から金曜日までの5日間を対象に会議に出席可能か、出席不可能かアンケートを行った。次のことが分かっているとき、確実にいえるのはどれか。まるエーからイーの出席可能な日数はそれぞれ異なっていた。まる各曜日の出席可能な人数はそれぞれ異なっていた。まるエーからイーの役職は、部長、課長、係長のいずれかであり、部長が1人、課長が2人、係長が2人である。まる課長どうしの出席可能な日数の差は3日であり、係長どうしの出席可能な日数の差は1日であった。まるビーは連続した3日間のみ出席可能であった。まるビーとシーがともに出席不可能な日は2日あった。まるイーは係長ではない。まるアンケートの回答内容などの一部をまとめると、次のとおりとなる。注。まるは出席可能、ばつは出席不可能であることを示します。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "表に記載のある曜日は月曜、水曜、金曜です。月曜はエーが出席可能、ビー、シー、ディー、イーは出席不可能です。水曜はディーが出席不可能で、出席可能な人数は3人です。金曜は全員が出席可能で5人です。月曜の出席可能な人数は1人です。ほかの欄は空欄です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは課長である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シーの出席可能な日数は1日であった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーとイーは役職が異なる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。係長はともに木曜日に出席可能であった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。火曜日に出席可能な人数は4人であった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会議に出席できる曜日や役職について、確実にいえるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。係長の2人とも、木曜日に出席できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、係長2人とも木曜に出席できるという話でした。ビーは金曜まで3日続けて出られるので、水曜から金曜です。シーがビーと一緒に出られないのは月曜と火曜です。火曜はビーとシーが不在なので、最多でも3人です。月曜1人、水曜3人、金曜5人が決まっています。残る火曜は2人、木曜は4人です。全員金曜に出るので、各人の日数は1日から5日まで異なります。エーが5日、イーが4日、ビーが3日です。課長は4日と1日の組です。係長は3日のビーと、2日の人です。2日の人は金曜と木曜に出ます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーが課長という話でした。5日出られるエーを課長にすると、相手は2日の人です。そうすると係長の1日差を作るには、係長ではないイーを入れる必要が出ます。エーが部長です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、シーの出席可能日が1日という話でした。シーは金曜だけのことも、木曜と金曜の両方に出られることもあります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ディーとイーの役職が異なるという話でした。ディーが1日、イーが4日なら、2人とも課長です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、火曜の出席可能者が4人という話でした。ビーとシーが出られないので火曜は4人にはなりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "曜日ごとの人数を先に絞り、次に人ごとの日数と役職を確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは課長である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃの出席可能な日数は1日であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＤとＥは役職が異なる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "係長はともに木曜日に出席可能であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "火曜日に出席可能な人数は4人であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "出席日数と係長",
+      "rows": [
+        [
+          "火曜と木曜の人数",
+          "火曜2人・木曜4人"
+        ],
+        [
+          "課長2人の出席日数",
+          "4日と1日"
+        ],
+        [
+          "係長2人の出席日数",
+          "3日と2日"
+        ],
+        [
+          "係長がそろう日",
+          "木曜・金曜"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

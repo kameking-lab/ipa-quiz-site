@@ -1,0 +1,398 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-senmon-noson-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016209.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000016209.pdf#page=33",
+    "attribution": "出典：人事院「2025年度 国家公務員採用一般職試験（高卒者試験） 農業土木区分 専門試験（多肢選択式）」No. 11。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "次は、土のせん断強さに関する記述であるが、A、B、Cに当てはまるものの組合せとして最も妥当なのはどれか。\n\n「盛土した場合など土に外力が作用すると、土中にせん断応力が発生し、ある面でせん断応力がその抵抗力よりも大きくなると、その面に沿って滑りが生じて破壊することがある。このせん断抵抗の最大値をせん断強さという。\nここで、\nc：粘着力［kN/m²］\nσ：破壊面に働く垂直応力［kN/m²］\nφ：せん断抵抗角（内部摩擦角）［°］\nとするとき、土のせん断強さτ［kN/m²］は、クーロンの式［A］により表すことができる。\nいま、ある土の供試体を用いて一面せん断試験を行ったところ、表のような測定結果が得られた。このとき、この土の粘着力は［B］［kN/m²］、せん断抵抗角の正接（tan φ）は［C］となる。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "τ＝c＋σ/tan φ、−33、0.6"
+      },
+      {
+        "label_official": "2",
+        "text": "τ＝c＋σ/tan φ、20、1.7"
+      },
+      {
+        "label_official": "3",
+        "text": "τ＝c＋σ/tan φ、30、1.7"
+      },
+      {
+        "label_official": "4",
+        "text": "τ＝c＋σtan φ、−33、1.7"
+      },
+      {
+        "label_official": "5",
+        "text": "τ＝c＋σtan φ、20、0.6"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "土のせん断強さについて、空欄エーからシーの組合せとして最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。土の一面せん断試験。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土のせん断強さについて、空欄エー、ビー、シーに当てはまる組合せとして最も妥当なのはどれか。盛土した場合など土に外力が作用すると、土中にせん断応力が発生します。ある面でせん断応力がその抵抗力よりも大きくなると、その面に沿って滑りが生じ、破壊することがあります。このせん断抵抗の最大値をせん断強さといいます。シーを粘着力、シグマを破壊面に働く垂直応力、ファイをせん断抵抗角、つまり内部摩擦角とします。シーとシグマの単位は1平方メートル当たりのキロニュートン、ファイの単位は度です。土のせん断強さタウも1平方メートル当たりのキロニュートンで、クーロンの式、空欄エーで表せます。土の供試体を用いた一面せん断試験の測定結果から、粘着力は空欄ビー、単位は1平方メートル当たりのキロニュートン、せん断抵抗角の正接、タンジェントファイは空欄シーとなります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "1回目は垂直応力が1平方メートル当たり100キロニュートン、せん断強さが同じ単位で80。2回目は垂直応力が200、せん断強さが140です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "1回目は垂直応力が1平方メートル当たり100キロニュートン、せん断強さが同じ単位で80。2回目は垂直応力が200、せん断強さが140です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで割った値。空欄ビーはマイナス33。空欄シーは0.6。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで割った値。空欄ビーは20。空欄シーは1.7。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで割った値。空欄ビーは30。空欄シーは1.7。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで掛けた値。空欄ビーはマイナス33。空欄シーは1.7。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで掛けた値。空欄ビーは20。空欄シーは0.6。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土のせん断強さについて、空欄エーからシーの組合せとして最も妥当なのはどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。空欄エーは、タウ イコール シーたす、シグマをタンジェントファイで掛けた値。空欄ビーは20。空欄シーは0.6。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "せん断強さは、垂直応力にせん断抵抗角の正接を掛け、粘着力を加えた値です。測定した二点の間では、せん断強さの差60を垂直応力の差100で割り、正接は0.6になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。0.6は測定値から求まる勾配です。垂直応力に掛けるのはタンジェントファイであり、それで割る式ではありません。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。粘着力20キロニュートン、エムの2乗は正しい。一方、垂直応力が100キロニュートン、エムの2乗増すとせん断強さが60キロニュートン、エムの2乗増すので、正接は1.7ではなく0.6です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。せん断強さは垂直応力とタンジェントファイの積に粘着力を加えて表す。表の二点の傾きは0.6で、切片は30ではなく20になる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。式の形は正しいが、表の二点を結んだ傾きは、140ひく80、200ひく100、イコール0.6です。切片も80ひく100かける0.6イコール20になる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の測定値に戻して80から100かける0.6を引くと、粘着力は20です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "τ＝c＋σ/tan φ、−33、0.6",
+      "error_span": "τ＝c＋σ/tan φ、−33、0.6",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "τ＝c＋σ/tan φ、20、1.7",
+      "error_span": "τ＝c＋σ/tan φ、20、1.7",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "τ＝c＋σ/tan φ、30、1.7",
+      "error_span": "τ＝c＋σ/tan φ、30、1.7",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "τ＝c＋σtan φ、−33、1.7",
+      "error_span": "τ＝c＋σtan φ、−33、1.7",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "τ＝c＋σtan φ、20、0.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "［A］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄A"
+    },
+    {
+      "literal": "［B］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄B"
+    },
+    {
+      "literal": "［C］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄C"
+    },
+    {
+      "literal": "°",
+      "meaning": "角度",
+      "reading": "度"
+    },
+    {
+      "literal": "正接(tan φ)",
+      "meaning": "せん断抵抗角の正接",
+      "reading": "正接、タンジェントファイ"
+    },
+    {
+      "literal": "σ",
+      "meaning": "垂直応力",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "τ",
+      "meaning": "せん断強さ",
+      "reading": "タウ"
+    },
+    {
+      "literal": "φ",
+      "meaning": "せん断抵抗角",
+      "reading": "ファイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "アルファベットの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "ひく"
+    },
+    {
+      "literal": "tan φ",
+      "meaning": "せん断抵抗角の正接",
+      "reading": "タンジェントファイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "数式の演算または関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "数式の演算または関係",
+      "reading": "たす"
+    },
+    {
+      "literal": " kN",
+      "meaning": "測定単位",
+      "reading": "キロニュートン"
+    },
+    {
+      "literal": "m",
+      "meaning": "変数または語句ラベル",
+      "reading": "エム"
+    },
+    {
+      "literal": "×",
+      "meaning": "数式の演算または関係",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

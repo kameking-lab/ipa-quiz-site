@@ -1,0 +1,273 @@
+{
+  "question_id": "chosashi-2025-pm-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001450011.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001450015.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "法定相続情報を記載した書面（以下「法定相続情報一覧図」という。）に関する次のアからオまでの記述のうち、正しいものの組合せは、後記1から5までのうち、どれか。\nア　法定相続情報一覧図の保管の申出を行う場合には、申出人が提出すべき法定相続情報一覧図には被相続人の本籍地の記載を要する。\nイ　法定相続情報一覧図の写しの再交付の申出は、当該法定相続情報一覧図の保存期間が満了するまで行うことができる。\nウ　法定相続情報一覧図の保管の申出の際に添付書面として提出された相続人の戸籍の全部事項証明書は、返却されない。\nエ　法定相続情報一覧図の保管の申出は、申出人を所有権の登記名義人とする不動産の所在地を管轄する登記所にすることができる。\nオ　土地の表示に関する登記を申請する場合において、相続があったことを証する情報として当該相続に係る法定相続情報一覧図を識別するための法定相続情報番号を提供するときは、法定相続情報一覧図の写しを提供することを要しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アウ"
+      },
+      {
+        "label_official": "2",
+        "text": "アエ"
+      },
+      {
+        "label_official": "3",
+        "text": "イウ"
+      },
+      {
+        "label_official": "4",
+        "text": "イオ"
+      },
+      {
+        "label_official": "5",
+        "text": "エオ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "法定相続情報一覧図に関する記述のうち、正しいものの組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。法定相続情報一覧図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "法定相続情報を記載した書面、以下、法定相続情報一覧図、という。に関する次のアからオまでの記述のうち、正しいものの組合せは、後記1から5までのうち、どれか。ア。法定相続情報一覧図の保管の申出を行う場合には、申出人が提出すべき法定相続情報一覧図には被相続人の本籍地の記載を要する。イ。法定相続情報一覧図の写しの再交付の申出は、当該法定相続情報一覧図の保存期間が満了するまで行うことができる。ウ。法定相続情報一覧図の保管の申出の際に添付書面として提出された相続人の戸籍の全部事項証明書は、返却されない。エ。法定相続情報一覧図の保管の申出は、申出人を所有権の登記名義人とする不動産の所在地を管轄する登記所にすることができる。オ。土地の表示に関する登記を申請する場合において、相続があったことを証する情報として当該相続に係る法定相続情報一覧図を識別するための法定相続情報番号を提供するときは、法定相続情報一覧図の写しを提供することを要しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アとウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アとエ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イとウ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イとオ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エとオ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "法定相続情報一覧図に関する記述のうち、正しいものの組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。一覧図の再交付を述べたイと、情報番号で写しを省略するオです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、保管中に一覧図の写しをもう一度得られるイと、相続情報番号で写しを省けるオでした。法定相続情報一覧図は、亡くなった人と相続人の関係を公的に証明するための図です。保管期間中は所定の申出人が写しを求められます。表示登記の申請では、指定の番号を出して写しを省く方法もあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アは、亡くなった人の本籍地を必ず図に書くという話でした。記載されるのは最後の住所などで、本籍地が必ず必要なわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ウは、添付した相続人の戸籍の証明書を返してもらえないという話でした。手続き後に返却を受けられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エは、申出人の不動産がある場所でも申請できるという話でした。不動産を理由に選ぶ場合の基準は、亡くなった人の名義の不動産です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "一覧図を使う相続手続きでは、写しが必要か、番号で代えられるかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アウ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アエ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イウ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "イオ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "エオ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    },
+    {
+      "literal": "エ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エ。"
+    },
+    {
+      "literal": "オ　",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "オ。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の判定に使用する公式参照資料",
+      "source": "https://laws.e-gov.go.jp/law/417M60000010018?occasion_date=20250401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "法定相続情報一覧図の利用",
+      "rows": [
+        [
+          "保管中",
+          "所定の人が写しの再交付を請求できる"
+        ],
+        [
+          "表示登記",
+          "情報番号の提供で写しを省略できる"
+        ]
+      ]
+    }
+  ]
+}

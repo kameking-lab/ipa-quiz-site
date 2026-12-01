@@ -1,0 +1,171 @@
+{
+  "question_id": "ip-2026cbt-am-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=19",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスデスクに関する記述として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受入テストの段階で，利用者からの不具合の報告を受け付ける窓口"
+      },
+      {
+        "label_official": "イ",
+        "text": "システム稼働後の段階で，利用者からの問合せを受け付ける窓口"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プログラム開発の段階で，利用者からの質問を受け付ける窓口"
+      },
+      {
+        "label_official": "エ",
+        "text": "要件定義の段階で，利用者からの要求を受け付ける窓口"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "サービスデスクに関する記述として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。利用者の問合せ窓口。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスデスクに関する記述として、最も適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。受入テストの段階で、利用者からの不具合の報告を受け付ける窓口。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。システム稼働後の段階で、利用者からの問合せを受け付ける窓口。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プログラム開発の段階で、利用者からの質問を受け付ける窓口。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。要件定義の段階で、利用者からの要求を受け付ける窓口。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービスデスクに関する記述として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。システム稼働後の段階で、利用者からの問合せを受け付ける窓口です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "サービスデスクは、運用中のサービスに関する利用者の問合せや障害連絡などを受け付ける窓口。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "開発工程の一時的な受付窓口ではなく、システム稼働後の利用者との接点に当たるイを選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受入テストの段階で，利用者からの不具合の報告を受け付ける窓口",
+      "error_span": "受入テストの段階で，利用者からの不具合の報告を受け付ける窓口",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "システム稼働後の段階で，利用者からの問合せを受け付ける窓口",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プログラム開発の段階で，利用者からの質問を受け付ける窓口",
+      "error_span": "プログラム開発の段階で，利用者からの質問を受け付ける窓口",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "要件定義の段階で，利用者からの要求を受け付ける窓口",
+      "error_span": "要件定義の段階で，利用者からの要求を受け付ける窓口",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

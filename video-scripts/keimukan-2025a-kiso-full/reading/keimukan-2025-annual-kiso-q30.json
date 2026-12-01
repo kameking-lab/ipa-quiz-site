@@ -1,0 +1,236 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=23",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "次の括弧内で示した部分について、漢字の使い方がいずれも妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "船内で乗客が［体兆］を崩したが、近くにいた医者が［応救処置］を行った。"
+      },
+      {
+        "label_official": "2",
+        "text": "お店の［収客］のため、［想意工夫］をして取り組んだ。"
+      },
+      {
+        "label_official": "3",
+        "text": "あの［著名］な映画監督は、人生の［喜怒愛楽］の表現が優れている。"
+      },
+      {
+        "label_official": "4",
+        "text": "弁論大会の予選［突破］を目指して、［首尾一貫］した主張を心掛けた。"
+      },
+      {
+        "label_official": "5",
+        "text": "先日テレビで［紹会］されていた人は、［伸進気鋭］の作家だ。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "二か所の漢字の使い方がいずれも妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。漢字の使い方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の括弧内で示した部分について、漢字の使い方がいずれも妥当なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。船内で乗客が体兆、漢字は身体の体に、兆しの兆、を崩したが、近くにいた医者が応救処置、漢字は応答の応、救助の救、処置、を行った。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。お店の収客、漢字は収入の収に、客、のため、想意工夫、漢字は想像の想、意味の意、工夫、をして取り組んだ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。あの著名、漢字は著者の著に、名前の名、な映画監督は、人生の喜怒愛楽、漢字は喜ぶ、怒る、愛する、楽しむの四文字、の表現が優れている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。弁論大会の予選突破、漢字は突くに、破る、を目指して、首尾一貫、漢字は首、しっぽの尾、数字の一、貫くの四文字、した主張を心掛けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。先日テレビで紹会、漢字は紹介の紹に、会う、されていた人は、伸進気鋭、漢字は伸びるに、進む、気持ちの気、鋭い、の作家だ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二か所の漢字の使い方がいずれも妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。弁論大会の予選突破、漢字は突くに、破る、を目指して、首尾一貫、漢字は首、しっぽの尾、数字の一、貫くの四文字、した主張を心掛けたです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "突破、は予選などの難関を通り抜ける意味で使われている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。身体の調子については、体調、と書く。急なけがや病気への手当ては、応急処置、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。店に客を集めることは、集客、と書く。新しい考えを出して工夫することは、創意工夫、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。名高いことを表す、著名、は妥当です。感情の喜び、怒り、悲しみ、楽しみをまとめた語は、喜怒哀楽、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。人を知らせるのは、紹介、と書く。新たに現れ意気盛んなことを示す語は、新進気鋭、です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "首尾一貫、は初めから終わりまで筋が通っていることを表す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "船内で乗客が［体兆］を崩したが、近くにいた医者が［応救処置］を行った。",
+      "error_span": "船内で乗客が［体兆］を崩したが、近くにいた医者が［応救処置］を行った。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "お店の［収客］のため、［想意工夫］をして取り組んだ。",
+      "error_span": "お店の［収客］のため、［想意工夫］をして取り組んだ。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "あの［著名］な映画監督は、人生の［喜怒愛楽］の表現が優れている。",
+      "error_span": "あの［著名］な映画監督は、人生の［喜怒愛楽］の表現が優れている。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "弁論大会の予選［突破］を目指して、［首尾一貫］した主張を心掛けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "先日テレビで［紹会］されていた人は、［伸進気鋭］の作家だ。",
+      "error_span": "先日テレビで［紹会］されていた人は、［伸進気鋭］の作家だ。",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ]
+}

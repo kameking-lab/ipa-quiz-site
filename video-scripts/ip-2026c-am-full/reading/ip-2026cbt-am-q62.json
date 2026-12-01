@@ -1,0 +1,189 @@
+{
+  "question_id": "ip-2026cbt-am-q62",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=30",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムの性能評価におけるベンチマークテストに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "評価対象のシステムで使われるものと同じデータ，同じプログラムを，ほかの疑似システム上で実行させて性能を評価する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "評価対象のシステムの動作特性を，取扱いの容易な形にモデル化したものを用いて，ほかの疑似システム上で実行させて性能を評価する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "評価対象のシステムのプログラムステップ数，ハードウェア性能，I/O回数の机上計算値などを基に処理時間を積算して性能を評価する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "標準的な処理を設定し，それを実行する評価用プログラムを，評価対象のシステム上で実際に実行させて性能を評価する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "システムの性能評価におけるベンチマークテストに関する記述として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。システムの性能評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムの性能評価におけるベンチマークテストに関する記述として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。評価対象のシステムで使われるものと同じデータ、同じプログラムを、ほかの疑似システム上で実行させて性能を評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。評価対象のシステムの動作特性を、取扱いの容易な形にモデル化したものを用いて、ほかの疑似システム上で実行させて性能を評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。評価対象のシステムのプログラムステップ数、ハードウェア性能、アイスラッシュオー回数の机上計算値などを基に処理時間を積算して性能を評価する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。標準的な処理を設定し、それを実行する評価用プログラムを、評価対象のシステム上で実際に実行させて性能を評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システムの性能評価におけるベンチマークテストに関する記述として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。標準的な処理を設定し、それを実行する評価用プログラムを、評価対象のシステム上で実際に実行させて性能を評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "ベンチマークテストは、共通の評価用プログラムなどを対象システムで実行して性能を測る方法。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "別の疑似システムでの再現や机上計算による推定ではなく、実際の実行結果に基づく点がポイント。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "評価対象のシステムで使われるものと同じデータ，同じプログラムを，ほかの疑似システム上で実行させて性能を評価する。",
+      "error_span": "評価対象のシステムで使われるものと同じデータ，同じプログラムを，ほかの疑似システム上で実行させて性能を評価する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "評価対象のシステムの動作特性を，取扱いの容易な形にモデル化したものを用いて，ほかの疑似システム上で実行させて性能を評価する。",
+      "error_span": "評価対象のシステムの動作特性を，取扱いの容易な形にモデル化したものを用いて，ほかの疑似システム上で実行させて性能を評価する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "評価対象のシステムのプログラムステップ数，ハードウェア性能，I/O回数の机上計算値などを基に処理時間を積算して性能を評価する。",
+      "error_span": "評価対象のシステムのプログラムステップ数，ハードウェア性能，I/O回数の机上計算値などを基に処理時間を積算して性能を評価する。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "標準的な処理を設定し，それを実行する評価用プログラムを，評価対象のシステム上で実際に実行させて性能を評価する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アイ"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "オー"
+    },
+    {
+      "literal": "／",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "スラッシュ"
+    }
+  ]
+}

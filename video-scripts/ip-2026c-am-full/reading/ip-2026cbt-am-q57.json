@@ -1,0 +1,206 @@
+{
+  "question_id": "ip-2026cbt-am-q57",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=27",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースで管理している「学生」表、「科目」表、「成績」表がある。1人の学生は複数の科目を履修するものとし、「学生」表に登録されていない学生や、「科目」表に登録されていない科目は「成績」表に登録できないものとするとき、外部キーとして設定するのが適切なものはどれか。",
+    "conditions": [
+      "ここで、表中の下線は主キーを表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "“学生”表の学生番号，“成績”表の学生番号"
+      },
+      {
+        "label_official": "イ",
+        "text": "“学生”表の学生名，“科目”表の科目名"
+      },
+      {
+        "label_official": "ウ",
+        "text": "“成績”表の学生番号と科目コード"
+      },
+      {
+        "label_official": "エ",
+        "text": "“成績”表の成績"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "外部キーとして設定するのが適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問57。学生と成績のデータ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースで管理している、学生、表、科目、表、成績、表がある。1人の学生は複数の科目を履修するものとし、学生、表に登録されていない学生や、科目、表に登録されていない科目は、成績、表に登録できないものとするとき、外部キーとして設定するのが適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ここで、表中の下線は主キーを表す。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "学生表の列は、主キーの学生番号と学生名です。ジーゼロゼロいち、鈴木次郎。ジーゼロゼロに、山田春子。科目表の列は、主キーの科目コードと科目名です。ケーゼロゼロいち、データベース。ケーゼロゼロに、コンピュータ。ケーゼロゼロさん、ネットワーク。成績表の列は、学生番号、科目コード、成績です。学生番号と科目コードに下線があります。行は順に、ジーゼロゼロいち、ケーゼロゼロいち、優。ジーゼロゼロいち、ケーゼロゼロに、可。ジーゼロゼロに、ケーゼロゼロに、良。ジーゼロゼロに、ケーゼロゼロさん、優です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。学生、表の学生番号、成績、表の学生番号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学生、表の学生名、科目、表の科目名。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。成績、表の学生番号と科目コード。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。成績、表の成績。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外部キーとして設定するのが適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。成績、表の学生番号と科目コードです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "成績表の学生番号から学生表を、科目コードから科目表を参照させると、未登録の学生、科目の成績登録を防げる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "参照する側である成績表の二つの項目を外部キーにするウが適切。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "“学生”表の学生番号，“成績”表の学生番号",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "“学生”表の学生名，“科目”表の科目名",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "“成績”表の学生番号と科目コード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "“成績”表の成績",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

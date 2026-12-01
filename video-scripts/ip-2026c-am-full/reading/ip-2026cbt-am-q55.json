@@ -1,0 +1,232 @@
+{
+  "question_id": "ip-2026cbt-am-q55",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=26",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoTのセキュリティに関する次の記述中の空欄エーと空欄ビーに入れる字句の適切な組合せはどれか。",
+    "conditions": [
+      "ネットワークカメラの画像を盗み見される脅威のうち、ネットワークカメラへの空欄エー対策として、第三者がカメラにアクセスして映像を閲覧できないようにするためには、空欄ビーで利用しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a：DDoS攻撃，b：初期パスワード"
+      },
+      {
+        "label_official": "イ",
+        "text": "a：DDoS攻撃，b：有線回線"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a：不正侵入，b：初期パスワード"
+      },
+      {
+        "label_official": "エ",
+        "text": "a：不正侵入，b：有線回線"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "アイオーティーのセキュリティに関する空欄エーと空欄ビーの適切な組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。ネットワークカメラの保護。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイオーティーのセキュリティに関する次の記述中の空欄エーと空欄ビーに入れる字句の適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ネットワークカメラの画像を盗み見される脅威のうち、ネットワークカメラへの空欄エー対策として、第三者がカメラにアクセスして映像を閲覧できないようにするためには、空欄ビーで利用しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、ディーディーオーエス攻撃、空欄ビーは、初期パスワード。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、ディーディーオーエス攻撃、空欄ビーは、有線回線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、不正侵入、空欄ビーは、初期パスワード。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、不正侵入、空欄ビーは、有線回線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイオーティーのセキュリティに関する空欄エーと空欄ビーの適切な組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。空欄エーは、不正侵入、空欄ビーは、初期パスワードです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "第三者がカメラへ入って映像を閲覧する行為は不正侵入に当たります。初期パスワードのまま使わず変更することが対策となります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーディーオーエス攻撃はサービスの利用を妨げる攻撃です。映像を第三者が閲覧するという設問の事例は別の問題です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。通信に有線回線を使っても、第三者によるカメラへのアクセスをそれだけで防ぐことはできません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ディーディーオーエス攻撃はサービスを使えなくする攻撃であり、有線か無線かだけでは不正な閲覧を防げない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a：DDoS攻撃，b：初期パスワード",
+      "error_span": "a：DDoS攻撃，b：初期パスワード",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a：DDoS攻撃，b：有線回線",
+      "error_span": "a：DDoS攻撃，b：有線回線",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "a：不正侵入，b：初期パスワード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a：不正侵入，b：有線回線",
+      "error_span": "a：不正侵入，b：有線回線",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IoT",
+      "meaning": "略語・単位の読み",
+      "reading": "アイオーティー"
+    },
+    {
+      "literal": "a：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄エーは、"
+    },
+    {
+      "literal": "b：",
+      "meaning": "穴埋め選択肢内の列ラベル",
+      "reading": "空欄ビーは、"
+    },
+    {
+      "literal": "DDoS",
+      "meaning": "略語・単位の読み",
+      "reading": "ディーディーオーエス"
+    }
+  ]
+}

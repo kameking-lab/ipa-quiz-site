@@ -1,0 +1,284 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "表は、ある家庭の2020～2024年の家計の収入と支出について示したものである。これらから確実にいえることとして最も妥当なのはどれか。ただし、支出の項目別割合とは、収入に対する各支出額の割合である。また、各年の収入は同年中に全て支出するものとし、次の年以降に繰り越すことはないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2020～2024年において、飲食費として支出した額は、毎年増加している。"
+      },
+      {
+        "label_official": "2",
+        "text": "2020～2024年において、住居費として支出した額が最も少なかった年は、2023年である。"
+      },
+      {
+        "label_official": "3",
+        "text": "2024年に光熱・水道費として支出した額は、2020年のそれの2倍を超えている。"
+      },
+      {
+        "label_official": "4",
+        "text": "2020～2024年のいずれの年においても、住居費として支出した額と被服費として支出した額の合計は、飲食費として支出した額よりも多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "2022年にその他として支出した額は、2024年のそれよりも少ない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "これらから確実にいえることとして最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。収入指数と支出割合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある家庭の2020から2024年の家計の収入と支出について示したものである。これらから確実にいえることとして最も妥当なのはどれか。ただし、支出の項目別割合とは、収入に対する各支出額の割合である。また、各年の収入は同年中に全て支出するものとし、次の年以降に繰り越すことはないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "2020年、2021年、2022年、2023年、2024年の順です。2020年を100とした収入の指数は、100、90、120、130、150です。支出の項目別割合はパーセントで読みます。飲食費は19、20、25、26、27。住居費は14、11、16、10、13。光熱、水道費は17、15、20、21、25。被服費は14、18、12、14、16。その他は36、36、27、29、19。合計は各年100パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2020から2024年において、飲食費として支出した額は、毎年増加している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2020から2024年において、住居費として支出した額が最も少なかった年は、2023年である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2024年に光熱、水道費として支出した額は、2020年のそれの2倍を超えている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2020から2024年のいずれの年においても、住居費として支出した額と被服費として支出した額の合計は、飲食費として支出した額よりも多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2022年にその他として支出した額は、2024年のそれよりも少ない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これらから確実にいえることとして最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2024年に光熱、水道費として支出した額は、2020年のそれの2倍を超えているです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "2020年の光熱、水道費は100かける、0.17は、17、2024年は150かける、0.25は、37.5となります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。収入指数に飲食費の割合を掛けると2020年は19、2021年は18になります。割合は上がっているが金額は一度下がっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。住居費は2021年が90かける、0.11は、9.9、2023年が130かける、0.10は、13です。割合が最小の年と金額が最小の年は一致しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。2023年は住居費と被服費を足して24パーセントであり、飲食費の26パーセントを下回る。同じ年ではそれぞれの割合だけで金額の大小が分かります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。その他の支出は2022年が120かける、0.27は、32.4、2024年が150かける、0.19は、28.5です。2022年の方が多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "37.5は17の2倍である34を超えている。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2020～2024年において、飲食費として支出した額は、毎年増加している。",
+      "error_span": "2020～2024年において、飲食費として支出した額は、毎年増加している。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2020～2024年において、住居費として支出した額が最も少なかった年は、2023年である。",
+      "error_span": "2020～2024年において、住居費として支出した額が最も少なかった年は、2023年である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2024年に光熱・水道費として支出した額は、2020年のそれの2倍を超えている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2020～2024年のいずれの年においても、住居費として支出した額と被服費として支出した額の合計は、飲食費として支出した額よりも多い。",
+      "error_span": "2020～2024年のいずれの年においても、住居費として支出した額と被服費として支出した額の合計は、飲食費として支出した額よりも多い。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2022年にその他として支出した額は、2024年のそれよりも少ない。",
+      "error_span": "2022年にその他として支出した額は、2024年のそれよりも少ない。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "かける、"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

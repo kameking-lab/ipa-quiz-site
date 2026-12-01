@@ -1,0 +1,169 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1502",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=22",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。\n\n金融経済教育推進機構（J-FLEC）の「家計の金融行動に関する世論調査2024 年」(二人以上世帯調査)によれば、金融資産保有世帯において、金融商品を選択する際に重視することとして、「収益性」とする世帯の割合が「安全性」とする世帯の割合を上回っている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16の2。家計の金融行動調査。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつと答えなさい。金融経済教育推進機構、ジェイフレック、の、家計の金融行動に関する世論調査2024年、二人以上世帯調査、によれば、金融資産保有世帯において、金融商品を選択する際に重視することとして、収益性、とする世帯の割合が、安全性、とする世帯の割合を上回っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。調査では、収益性を重視する割合が安全性を上回りました。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "記述は、金融資産を持つ世帯の調査で、収益性を重視する方が多いという話でした。収益性はどのくらい利益を得られるか、安全性は資産を失う危険の小ささです。2024年の2人以上世帯の調査では、この順で割合が高くなりました。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○（正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "×（誤っている）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "J-FLEC",
+      "meaning": "金融経済教育推進機構の略称",
+      "reading": "ジェイフレック"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しいことを示す記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "調査で比べたもの",
+      "rows": [
+        [
+          "調査対象",
+          "金融資産を持つ2人以上の世帯"
+        ],
+        [
+          "選ぶときに重視",
+          "収益性の割合が安全性を上回る"
+        ]
+      ]
+    }
+  ]
+}

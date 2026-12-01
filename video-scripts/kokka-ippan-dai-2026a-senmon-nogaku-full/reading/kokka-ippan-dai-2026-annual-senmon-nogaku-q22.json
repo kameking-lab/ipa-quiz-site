@@ -1,0 +1,237 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-nogaku-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018483.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000018483.pdf#page=27"
+  },
+  "original": {
+    "prompt": "自殖性植物のある一遺伝子座について、交配親P₁の遺伝子型をAA、交配親P₂の遺伝子型をaaとすると、F₁では全個体がAaのヘテロ接合体となった。また、F₂ではAA：Aa：aaの遺伝子型が1：2：1となった。自殖を続けたとき、F₆におけるAA：Aa：aaの遺伝子型の比の理論値として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/32：15/16：1/32"
+      },
+      {
+        "label_official": "2",
+        "text": "15/32：1/16：15/32"
+      },
+      {
+        "label_official": "3",
+        "text": "1/64：31/32：1/64"
+      },
+      {
+        "label_official": "4",
+        "text": "31/64：1/32：31/64"
+      },
+      {
+        "label_official": "5",
+        "text": "1/128：63/64：1/128"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "自殖を続けた第6世代での遺伝子型の比はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。自殖と遺伝子型。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自殖性植物のある一遺伝子座を考えます。交配親ピーワンの遺伝子型は大文字エー二つ、交配親ピーツーは小文字エー二つです。雑種第1世代では、すべての個体が大文字エーと小文字エーのヘテロ接合体になります。雑種第2世代では、大文字二つ、大小一つずつ、小文字二つの遺伝子型が、1対2対1となりました。自殖を続けたとき、雑種第6世代でのこの順の比の理論値として最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大文字二つは32分の1、大小一つずつは16分の15、小文字二つは32分の1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大文字二つは32分の15、大小一つずつは16分の1、小文字二つは32分の15。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。大文字二つは64分の1、大小一つずつは32分の31、小文字二つは64分の1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。大文字二つは64分の31、大小一つずつは32分の1、小文字二つは64分の31。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大文字二つは128分の1、大小一つずつは64分の63、小文字二つは128分の1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自殖を続けた第6世代での遺伝子型の比はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。64分の31、32分の1、64分の31です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、大文字2つが64分の31、大小ひとつずつが32分の1、小文字2つが64分の31でした。条件は、最初の世代が全部、大文字と小文字をひとつずつ持つことです。自殖は、同じ個体の花粉で種を作ることです。大小をひとつずつ持つ個体から、次の世代で同じ組が生まれる確率は半分です。同じ文字を2つ持つ個体からは、同じ文字の組しか生まれません。最初から第6世代までは5回半分にするので、大小の組は32分の1です。残る32分の31を対等な2組に分け、各64分の31です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大小の組が16分の1でした。半分にした回数が4回なので、それは第5世代の割合です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、大小の組が32分の31でした。32分の31は、同じ文字を2つ持つ組を合計した割合です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "世代の番号と交配の回数を区別し、違う文字を持つ組を毎世代半分にします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/32：15/16：1/32",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15/32：1/16：15/32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1/64：31/32：1/64",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "31/64：1/32：31/64",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/128：63/64：1/128",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "自殖5回で残る遺伝子型",
+      "rows": [
+        [
+          "F₁のAa",
+          "全体の1"
+        ],
+        [
+          "F₆のAa",
+          "(1/2)⁵ ＝ 1/32"
+        ],
+        [
+          "F₆のAAとaa",
+          "(1 − 1/32) ÷ 2 ＝ 各31/64"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "F₁は全てAa",
+        "自殖1回でAaは1/2",
+        "F₁からF₆まで5回"
+      ]
+    }
+  ]
+}

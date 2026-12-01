@@ -1,0 +1,213 @@
+{
+  "question_id": "ip-2026cbt-am-q74",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=36",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "表計算ソフトを用いて、二つの2進数アルファ、ベータの和を求める。アルファ、ベータの桁数は2桁に限定し、2の位、1の位の順に、アルファの各桁がセルB3、セルC3に、ベータの各桁がセルB4、セルC4に入力されている。ワークシートは、2進数アルファがいちゼロ、ベータがいちいちの例である。結果は、4の位、2の位、1の位の順にセルA5、セルB5、セルC5に表示したい。セルB2は1の位からの繰り上がりの情報を格納するために用いられ、セルC3足すセルC4が2と等しければ1、そうでなければ0を返すイフ関数が入力されている。セルB5に入力する式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IF(合計(B2:B4)＜2，合計(B2:B4)，IF(合計(B2:B4)＝2，0，1))"
+      },
+      {
+        "label_official": "イ",
+        "text": "IF(合計(B2:B4)＜2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))"
+      },
+      {
+        "label_official": "ウ",
+        "text": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，0，1))"
+      },
+      {
+        "label_official": "エ",
+        "text": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "セルビー5に入力する式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問74。表計算と2進数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表計算ソフトを用いて、二つの2進数アルファ、ベータの和を求める。アルファ、ベータの桁数は2桁に限定し、2の位、1の位の順に、アルファの各桁がセルビー3、セルシー3に、ベータの各桁がセルビー4、セルシー4に入力されている。ワークシートは、2進数アルファがいちゼロ、ベータがいちいちの例である。結果は、4の位、2の位、1の位の順にセルエー5、セルビー5、セルシー5に表示したい。セルビー2は1の位からの繰り上がりの情報を格納するために用いられ、セルシー3足すセルシー4が2と等しければ1、そうでなければ0を返すイフ関数が入力されている。セルビー5に入力する式はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "1行目の列エー、ビー、シーは、4の位、2の位、1の位です。2行目のビーには、1の位からの繰り上げを示す0が入っています。3行目のビーとシーは、2進数アルファの値、1と0です。4行目のビーとシーは、2進数ベータの値、1と1です。5行目のエー、ビー、シーに、結果を表す1、0、1が入っています。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。イフ関数。セルビー2からセルビー4までの合計が2未満なら、その合計を返す。そうでなければ、さらにイフ関数で、その合計が2と等しいときは0、等しくないときは1を返す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。イフ関数。セルビー2からセルビー4までの合計が2未満なら、その合計を返す。そうでなければ、さらにイフ関数で、その合計が2と等しいときは1、等しくないときは0を返す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。イフ関数。セルビー2からセルビー4までの合計が2より大きいなら、その合計を返す。そうでなければ、さらにイフ関数で、その合計が2と等しいときは0、等しくないときは1を返す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。イフ関数。セルビー2からセルビー4までの合計が2より大きいなら、その合計を返す。そうでなければ、さらにイフ関数で、その合計が2と等しいときは1、等しくないときは0を返す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セルビー5に入力する式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。イフ関数。セルビー2からセルビー4までの合計が2未満なら、その合計を返す。そうでなければ、さらにイフ関数で、その合計が2と等しいときは0、等しくないときは1を返すです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "2の位では、下の桁からの繰上がりビー2とビー3、ビー4を足す。合計が0、1ならそのまま、2なら0、3なら1を表示すればよい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "合計が2未満かを最初に判定し、2のとき0、それ以外で1とするアが該当します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "IF(合計(B2:B4)＜2，合計(B2:B4)，IF(合計(B2:B4)＝2，0，1))",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "IF(合計(B2:B4)＜2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))",
+      "error_span": "IF(合計(B2:B4)＜2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，0，1))",
+      "error_span": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，0，1))",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))",
+      "error_span": "IF(合計(B2:B4)＞2，合計(B2:B4)，IF(合計(B2:B4)＝2，1，0))",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

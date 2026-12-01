@@ -1,0 +1,196 @@
+{
+  "question_id": "ip-2026cbt-am-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_qs.pdf#page=2",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2026r08_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "BYODに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "企業の業務に，従業員が私物の携帯情報端末を許可を得た上で利用すること"
+      },
+      {
+        "label_official": "イ",
+        "text": "企業の業務の定型的な作業をソフトウェアのロボットで効率化すること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "企業の業務の流れを分析し，継続的に改善，最適化していくこと"
+      },
+      {
+        "label_official": "エ",
+        "text": "企業の業務の流れを見直し，抜本的にデザインし直すこと"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ビーワイオーディーに関する記述として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。私物端末の業務利用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーワイオーディーに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。企業の業務に、従業員が私物の携帯情報端末を許可を得た上で利用すること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。企業の業務の定型的な作業をソフトウェアのロボットで効率化すること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。企業の業務の流れを分析し、継続的に改善、最適化していくこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。企業の業務の流れを見直し、抜本的にデザインし直すこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーワイオーディーに関する記述として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。企業の業務に、従業員が私物の携帯情報端末を許可を得た上で利用することです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ビーワイオーディーはBring Your Own Deviceの略で、私物の端末を業務に利用すること。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ソフトウェアロボットによる定型作業の自動化はアールピーエー、業務の抜本的な再設計はビーピーアールに当たります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "企業の業務に，従業員が私物の携帯情報端末を許可を得た上で利用すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "企業の業務の定型的な作業をソフトウェアのロボットで効率化すること",
+      "error_span": "企業の業務の定型的な作業をソフトウェアのロボットで効率化すること",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "企業の業務の流れを分析し，継続的に改善，最適化していくこと",
+      "error_span": "企業の業務の流れを分析し，継続的に改善，最適化していくこと",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "企業の業務の流れを見直し，抜本的にデザインし直すこと",
+      "error_span": "企業の業務の流れを見直し，抜本的にデザインし直すこと",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BYOD",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビーワイオーディー"
+    },
+    {
+      "literal": "RPA",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "アールピーエー"
+    },
+    {
+      "literal": "BPR",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビーピーアール"
+    }
+  ]
+}

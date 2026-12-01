@@ -1,0 +1,300 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-kiso-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018471.pdf#page=31",
+    "answer_url": "https://www.jinji.go.jp/content/000018471.pdf#page=38"
+  },
+  "original": {
+    "prompt": "ある国のX県、Y県、Z県などについて、表は人口、図は人口密度を示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "X県、Y県、Z県の面積の合計は、この国の総面積の30％以上を占めている。"
+      },
+      {
+        "label_official": "2",
+        "text": "X県、Y県、Z県の人口の合計は、この国の総人口の50％以上を占めている。"
+      },
+      {
+        "label_official": "3",
+        "text": "X県、Y県、Z県のうち、面積が最も広いのはZ県である。"
+      },
+      {
+        "label_official": "4",
+        "text": "X県の人口は、この国の総人口の30％以上を占めている。"
+      },
+      {
+        "label_official": "5",
+        "text": "X県、Y県、Z県以外の地域の人口密度は、400人/km²以上である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "人口と人口密度から確実にいえることとして、最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。人口と人口密度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある国のエックス県、ワイ県、ゼット県などについて、表は人口、図は人口密度を示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "棒グラフの人口密度です。単位は1平方キロメートル当たりの人数。エックス県が4831人、ワイ県が2399人、ゼット県が1198人、全国が337人です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "地域ごとの人口は、エックス県3003千人、ワイ県1595千人、ゼット県1101千人、この三県以外の地域7098千人です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エックス県、ワイ県、ゼット県の面積の合計は、この国の総面積の30パーセント以上を占めている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス県、ワイ県、ゼット県の人口の合計は、この国の総人口の50パーセント以上を占めている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エックス県、ワイ県、ゼット県のうち、面積が最も広いのはゼット県である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エックス県の人口は、この国の総人口の30パーセント以上を占めている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エックス県、ワイ県、ゼット県以外の地域の人口密度は、400人スラッシュ平方キロメートル以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人口と人口密度から確実にいえることとして、最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3つの県で最も面積が広いのはゼット県です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ゼット県の面積が3県の中で最も広いという話でした。人口密度は、1平方キロメートル当たりに住む人数です。人口を人口密度で割ると、平方キロメートルで面積が出ます。エックス県は300万3千人を4831で割り、約622です。ワイ県は159万5千人を2399で割り、約665です。ゼット県は110万1千人を1198で割り、約919です。ゼット県は人口が最少でも、人口密度が低く、面積では最も広いと分かります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "人口の大小だけで判断せず、1平方キロメートル当たりの人数で割って面積を比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "X県、Y県、Z県の面積の合計は、この国の総面積の30％以上を占めている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "X県、Y県、Z県の人口の合計は、この国の総人口の50％以上を占めている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "X県、Y県、Z県のうち、面積が最も広いのはZ県である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "X県の人口は、この国の総人口の30％以上を占めている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "X県、Y県、Z県以外の地域の人口密度は、400人/km²以上である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "%",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "km²",
+      "meaning": "面積・体積の単位",
+      "reading": "平方キロメートル"
+    },
+    {
+      "literal": "／",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "スラッシュ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "人口密度から県の面積を比較",
+      "rows": [
+        [
+          "X県",
+          "3,003,000 ÷ 4,831 ≈ 622 km²"
+        ],
+        [
+          "Y県",
+          "1,595,000 ÷ 2,399 ≈ 665 km²"
+        ],
+        [
+          "Z県",
+          "1,101,000 ÷ 1,198 ≈ 919 km²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "人口 X 300.3万人・Y 159.5万人・Z 110.1万人",
+        "人口密度 X 4,831・Y 2,399・Z 1,198人/km²"
+      ]
+    }
+  ]
+}

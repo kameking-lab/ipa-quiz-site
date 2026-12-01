@@ -1,0 +1,258 @@
+{
+  "question_id": "fp1-2026-september-gakka-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf",
+    "answer_url": "https://www2.kinzai.or.jp/data/202609/fp01_g.pdf",
+    "law_reference_date": "2026-04-01",
+    "attribution": "出典：一般社団法人金融財政事情研究会 ファイナンシャル・プランニング技能検定1級 学科試験 基礎編（2026年9月）。改行・空白を整形し、選択肢番号1～4をア～エへ変更。"
+  },
+  "original": {
+    "prompt": "宅地の相続税評価に関する次の記述のうち、適切なものはいくつあるか。(a) 路線価方式により評価する宅地の価額は、宅地の課税時期における実際の地積と登記記録上の地積に差異がある場合、原則として、登記記録上の地積に基づいて評価する。(b) 倍率方式により評価する宅地の価額は、原則として、宅地の固定資産税評価額に国税局長が一定の地域ごとに定めた倍率を乗じて計算した金額に、当該宅地の形状等に応じた奥行価格補正や側方路線影響加算等を行って評価する。(c) 指定容積率が三大都市圏においては400％以上、それ以外の地域においては300％以上の地域に所在する宅地は、その地積の規模にかかわらず、地積規模の大きな宅地には該当しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "１つ"
+      },
+      {
+        "label_official": "2",
+        "text": "２つ"
+      },
+      {
+        "label_official": "3",
+        "text": "３つ"
+      },
+      {
+        "label_official": "4",
+        "text": "０（なし）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "宅地の相続税評価に関する次の記述のうち、適切なものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。宅地の相続税評価。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "宅地の相続税評価に関する次の記述のうち、適切なものはいくつあるか。a、路線価方式により評価する宅地の価額は、宅地の課税時期における実際の地積と登記記録上の地積に差異がある場合、原則として、登記記録上の地積に基づいて評価する。b、倍率方式により評価する宅地の価額は、原則として、宅地の固定資産税評価額に国税局長が一定の地域ごとに定めた倍率を乗じて計算した金額に、当該宅地の形状等に応じた奥行価格補正や側方路線影響加算等を行って評価する。c、指定容積率が三大都市圏においては400パーセント以上、それ以外の地域においては300パーセント以上の地域に所在する宅地は、その地積の規模にかかわらず、地積規模の大きな宅地には該当しない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1つ。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2つ。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3つ。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0、なし。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "宅地の相続税評価に関する次の記述のうち、適切なものはいくつありますか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。0、なし。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エー、誤り、路線価方式の宅地は、実際の地積、実測、で評価する。ビー、誤り、倍率方式は固定資産税評価額に倍率を乗じて評価し、奥行価格補正などは行わない。シー、誤り、容積率の除外基準は、東京都の特別区で400パーセント以上、それ以外の地域で300パーセント以上です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、シー、のうち適切な記述は一つもなく、1つではありません。いずれも評価のルールに反している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。2つが適切とはならない。エー、は地積、ビー、は補正の有無、シー、は容積率の基準地域の記述が、それぞれ誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。3つすべてが適切とはならない。いずれの記述も評価方法の原則に反しており、適切なものは0です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しいものは0なので4が正解。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "１つ",
+      "error_span": "１つ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２つ",
+      "error_span": "２つ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３つ",
+      "error_span": "３つ",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "０（なし）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "a",
+      "meaning": "変数または語句ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "変数または語句ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "変数または語句ラベル",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "(a)誤り：路線価方式の宅地は、実際の地積（実測）で評価する。(b)誤り：倍率方式は固定資産税評価額に倍率を乗じて評価し、奥行価格補正などは行わない。(c)誤り：容積率の除外基準は、東京都の特別区で400％以上、それ以外の地域で300％以上です。正しいものは０なので４が正解。",
+      "source": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf#page=29"
+    },
+    {
+      "claim": "(a)誤り：路線価方式の宅地は、実際の地積（実測）で評価する。(b)誤り：倍率方式は固定資産税評価額に倍率を乗じて評価し、奥行価格補正などは行わない。(c)誤り：容積率の除外基準は、東京都の特別区で400％以上、それ以外の地域で300％以上です。正しいものは０なので４が正解。",
+      "source": "https://www2.kinzai.or.jp/data/202609/fp01_g.pdf#page=1"
+    }
+  ]
+}

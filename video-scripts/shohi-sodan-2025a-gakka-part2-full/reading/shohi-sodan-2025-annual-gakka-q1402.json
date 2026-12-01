@@ -1,0 +1,209 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1402",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=21",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "問題①～⑤のそれぞれの文章（ア～ウ）について、各問題文の指示に従い正答を１つ選んで、その記号を解答用紙の解答欄にマークしなさい。\n\n個人情報保護法に関するア～ウの文章のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "生存する個人に関する情報のうち、特定の個人を識別することができるものは「個人情報」に当たるが、個人識別符号が含まれるものはこれに当たらない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "個人情報取扱事業者は、人の財産の保護のために必要があり、本人の同意を得ることが困難である場合、本人の同意を得ずに、個人情報の目的外利用が認められる場合がある。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "個人情報保護委員会は、必要な限度において、個人情報取扱事業者に対し、個人情報等の取扱いに関し必要な指導及び助言をすることができる。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "個人情報保護法について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15の2。個人情報の定義と取扱い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題番号1から番号5のそれぞれの文章、アからウ、について、各問題文の指示に従い正答を1つ選んで、その記号と答えなさい。個人情報保護法に関するアからウの文章のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。生存する個人に関する情報のうち、特定の個人を識別することができるものは、個人情報、に当たるが、個人識別符号が含まれるものはこれに当たらない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。個人情報取扱事業者は、人の財産の保護のために必要があり、本人の同意を得ることが困難である場合、本人の同意を得ずに、個人情報の目的外利用が認められる場合がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。個人情報保護委員会は、必要な限度において、個人情報取扱事業者に対し、個人情報等の取扱いに関し必要な指導及び助言をすることができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "個人情報保護法について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。個人識別符号を含むものは個人情報に当たらない、という記述です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、財産を守るのに必要で、本人の同意を得にくい場合の話でした。このような条件では、当初知らせた目的の外でも個人情報を使える場合があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、委員会が個人情報の扱いについて指導や助言をできるという話でした。保護のルールが守られるよう、必要な範囲で事業者の対応を促せます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "アは、個人識別符号を含む情報を除くという話でした。個人識別符号とは、法律で定められた、その人を見分けるための番号などです。その符号が含まれること自体が、個人情報に当たる条件のひとつです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "個人識別符号が含まれるものはこれに当たらない",
+      "error_span": "個人識別符号が含まれるものはこれに当たらない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "個人情報取扱事業者は、人の財産の保護のために必要があり、本人の同意を得ることが困難である場合、本人の同意を得ずに、個人情報の目的外利用が認められる場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "個人情報保護委員会は、必要な限度において、個人情報取扱事業者に対し、個人情報等の取扱いに関し必要な指導及び助言をすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸囲み番号",
+      "reading": "番号1"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸囲み番号",
+      "reading": "番号5"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "個人情報を見分ける条件",
+      "rows": [
+        [
+          "情報から本人を識別できる",
+          "個人情報"
+        ],
+        [
+          "個人識別符号を含む",
+          "個人情報"
+        ]
+      ]
+    }
+  ]
+}

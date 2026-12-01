@@ -1,0 +1,323 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=22",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "世界の気候帯を亜寒帯（冷帯）、温帯、乾燥帯、寒帯、熱帯の五つに分けた場合、次のア～エの説明の気候が含まれる気候帯名と、地図の凡例Ａ～Ｅの組合せとして最も妥当なのはどれか。\nア：夏は暑くて乾燥し、冬に降水が集中するため、乾燥に強いオリーブや冬の雨をいかした小麦の栽培などが盛んである。\nイ：一年を通じて気温が高く、主に昼過ぎから夕方にスコールと呼ばれる激しい雨が降り、ラトソルと呼ばれる赤色土が広く分布している。\nウ：冬は寒く、夏は比較的暖かい気候で、タイガと呼ばれる針葉樹の森が広がり、土壌は永久凍土が広く分布する。\nエ：一年の大半で気温が氷点下となり、樹木は育たないが、短い夏の間だけは地面の雪や氷が溶け、コケ類、地衣類、スゲなどが生育する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア－亜寒帯－B、ウ－温帯－A"
+      },
+      {
+        "label_official": "2",
+        "text": "ア－乾燥帯－D、イ－熱帯－B"
+      },
+      {
+        "label_official": "3",
+        "text": "イ－温帯－C、ウ－寒帯－D"
+      },
+      {
+        "label_official": "4",
+        "text": "イ－熱帯－A、エ－寒帯－E"
+      },
+      {
+        "label_official": "5",
+        "text": "ウ－乾燥帯－E、エ－亜寒帯－C"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "気候の説明に当てはまる気候帯名と、地図の凡例の組合せで最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。世界の気候帯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "世界の気候帯を亜寒帯、冷帯、温帯、乾燥帯、寒帯、熱帯の五つに分けた場合、次のアからエの説明の気候が含まれる気候帯名と、地図の凡例エーからイーの組合せとして最も妥当なのはどれか。ア。夏は暑くて乾燥し、冬に降水が集中するため、乾燥に強いオリーブや冬の雨をいかした小麦の栽培などが盛んである。イ。一年を通じて気温が高く、主に昼過ぎから夕方にスコールと呼ばれる激しい雨が降り、ラトソルと呼ばれる赤色土が広く分布している。ウ。冬は寒く、夏は比較的暖かい気候で、タイガと呼ばれる針葉樹の森が広がり、土壌は永久凍土が広く分布する。エ。一年の大半で気温が氷点下となり、樹木は育たないが、短い夏の間だけは地面の雪や氷が溶け、コケ類、地衣類、スゲなどが生育する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "気候区分の世界地図です。エーは赤道付近、ビーはサハラ砂漠やオーストラリア内陸を含む地域、シーは欧州などの中緯度、ディーはカナダやユーラシア北部に広がります。イーはグリーンランド、南極大陸、ユーラシア北端などに分布します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述アは、亜寒帯、凡例ビー。記述ウは、温帯、凡例エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述アは、乾燥帯、凡例ディー。記述イは、熱帯、凡例ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述イは、温帯、凡例シー。記述ウは、寒帯、凡例ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述イは、熱帯、凡例エー。記述エは、寒帯、凡例イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。記述ウは、乾燥帯、凡例イー。記述エは、亜寒帯、凡例シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "気候の説明に当てはまる気候帯名と、地図の凡例の組合せで最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。記述イは、熱帯、凡例エー。記述エは、寒帯、凡例イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "イは年中高温でスコールがある熱帯で、図の赤道付近のエーに対応します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。アは夏の乾燥と冬の降雨が特徴の地中海性気候で、温帯に当たります。ウはタイガが広がる亜寒帯であり、温帯ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。アは乾燥帯ではなく地中海性気候を含む温帯です。イは熱帯だが、赤道近くに広がる図の記号はエーです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。イは熱帯雨林を典型とする熱帯です。ウではタイガという森林が成立するので、樹木が育たない寒帯とは異なります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。タイガのウは亜寒帯、樹木が育たないエは寒帯です。ウを乾燥帯、エを亜寒帯とする組合せはどちらも誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "エは短い夏にコケ類などが育つ寒帯で、極地に広がるイーに対応します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア－亜寒帯－B、ウ－温帯－A",
+      "error_span": "ア－亜寒帯－B、ウ－温帯－A",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア－乾燥帯－D、イ－熱帯－B",
+      "error_span": "ア－乾燥帯－D、イ－熱帯－B",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イ－温帯－C、ウ－寒帯－D",
+      "error_span": "イ－温帯－C、ウ－寒帯－D",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "イ－熱帯－A、エ－寒帯－E",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ウ－乾燥帯－E、エ－亜寒帯－C",
+      "error_span": "ウ－乾燥帯－E、エ－亜寒帯－C",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア：",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ：",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ：",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    },
+    {
+      "literal": "エ：",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エ。"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "～",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
