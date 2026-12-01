@@ -1,0 +1,394 @@
+{
+  "question_id": "kisho-64-senmon-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_64_z.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_64_z.zip"
+  },
+  "original": {
+    "prompt": "ある民間気象会社が「日最大 1 時間降水量が 20mm 以上となる強い雨」の発生を予測するための指標（日最大 1 時間降水量と正の相関がある）を作成した。図は、夏のある10 日間における、翌日を対象とした指標の予測値と実況 （●：対象となる強い雨が発生、×：対象となる強い雨の発生なし）の経過を示したものである。この図について述べた次の文章の下線部(a)～(c)の正誤の組み合わせとして正しいものを、下記の①～⑤の中から 1つ選べ。ただし、空振り率、見逃し率は、全予報数に対する割合とする。",
+    "conditions": [
+      "図に示された 10 日間について、日最大 1 時間降水量が 20mm 以上となる強い雨が発生するか・しないかを、翌日を対象とした指標の予測値を判定に用いて予想することとし、判定基準を変更した場合の予想精度の変化について調べた。判定基準を指標の予測値 50 以上から 40 以上に変更した場合、変更前と比べて、スレットスコアは (a) 0.125 低くなり、空振り率は (b) 0.2 高くなる。また、見逃し率を下げることを期待するならば、判定基準を (c) 高くすればよい。",
+      "0.125低くなり",
+      "0.2高くなる",
+      "高く"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a) 正 ／ (b) 正 ／ (c) 誤"
+      },
+      {
+        "label_official": "2",
+        "text": "(a) 正 ／ (b) 誤 ／ (c) 正"
+      },
+      {
+        "label_official": "3",
+        "text": "(a) 正 ／ (b) 誤 ／ (c) 誤"
+      },
+      {
+        "label_official": "4",
+        "text": "(a) 誤 ／ (b) 正 ／ (c) 正"
+      },
+      {
+        "label_official": "5",
+        "text": "(a) 誤 ／ (b) 正 ／ (c) 誤"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "予報の検証指標について、正誤の組み合わせとして正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.t",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。予報の検証指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.f",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.p",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある民間気象会社が「日最大 1時間降水量が 20ミリメートル 以上となる強い雨」の発生を予測するための指標、日最大 1時間降水量と正の相関がある、を作成した。図は、夏のある10日間における、翌日を対象とした指標の予測値と実況 、黒丸、対象となる強い雨が発生、ばつ、対象となる強い雨の発生なし、の経過を示したものである。この図について述べた次の文章の下線部記述エーから記述シーの正誤の組み合わせとして正しいものを、選択肢の1番から5番の中から 1つ選べ。ただし、空振り率、見逃し率は、全予報数に対する割合とする。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.n1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図に示された 10日間について、日最大 1時間降水量が 20ミリメートル 以上となる強い雨が発生するか・しないかを、翌日を対象とした指標の予測値を判定に用いて予想することとし、判定基準を変更した場合の予想精度の変化について調べた。判定基準を指標の予測値 50以上から 40以上に変更した場合、変更前と比べて、スレットスコアは 記述エー 0.125低くなり、空振り率は 記述ビー 0.2高くなる。また、見逃し率を下げることを期待するならば、判定基準を 記述シー 高くすればよい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.u1",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述エーの判定箇所は、0.125低くなり。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.u2",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述ビーの判定箇所は、0.2高くなる。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.u3",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述シーの判定箇所は、高く。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.g",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "日ごとの指標には、強い雨が発生した黒丸と、発生しなかったバツ印があります。50以上は、発生が1日目、4日目、6日目で、発生なしは9日目です。40以上50未満は、発生が5日目と8日目で、発生なしは2日目と10日目です。残る3日目と7日目は40未満で発生なしです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.o1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エーは正しい 、 記述ビーは正しい 、 記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.o2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述エーは正しい 、 記述ビーは誤り 、 記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.o3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述エーは正しい 、 記述ビーは誤り 、 記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.o4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述エーは誤り 、 記述ビーは正しい 、 記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.o5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述エーは誤り 、 記述ビーは正しい 、 記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "予報の検証指標について、正誤の組み合わせとして正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.a",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。記述エーは誤り 、 記述ビーは正しい 、 記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.r1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容です。記述エーは誤り 、 記述ビーは正しい 、 記述シーは誤り。 条件は10日分で、予報ありとする基準を50以上から40以上に下げます。50以上では、当たりが3日、空振りが1日、見逃しが2日です。スレットスコアは3を6で割って0.50です。40以上では当たりが5日、空振りが3日、見逃しはゼロです。スレットスコアは5を8で割って0.625です。0.125上がったので、下がるという記述エーは誤りです。空振り率は全10日で割ります。0.1から0.3へ上がったので、記述ビーは正しいです。基準を上げると雨ありと予報する日が減ります。見逃しを減らしたいという記述シーは誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.s",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "雨ありとする基準を下げたときには、見逃しと空振りがどう変化するかを、別々に数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a) 正 ／ (b) 正 ／ (c) 誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a) 正 ／ (b) 誤 ／ (c) 正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(a) 正 ／ (b) 誤 ／ (c) 誤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(a) 誤 ／ (b) 正 ／ (c) 正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.r1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "(a) 誤 ／ (b) 正 ／ (c) 誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.r1"
+    }
+  ],
+  "figure_transcription": "100 90指 80 70標60 ＜実況＞の50 1時間降水量が20mm予 40 以上となる強い雨測 30 ● ： 発生値 20×： 発生なし10 0 1 2 3 4 5 6 7 8 9 10日にち",
+  "symbols": [
+    {
+      "literal": "●",
+      "meaning": "原文ラベル",
+      "reading": "黒丸"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "原文ラベル",
+      "reading": "記述エー"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "原文ラベル",
+      "reading": "記述シー"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "下記の",
+      "meaning": "原典への参照",
+      "reading": "選択肢の"
+    },
+    {
+      "literal": "×",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "①",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "数値・単位・記号の読み",
+      "reading": "5番"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "原文ラベル",
+      "reading": "記述ビー"
+    },
+    {
+      "literal": "/",
+      "meaning": "文の区切りまたは書式",
+      "reading": "、"
+    },
+    {
+      "literal": "＋",
+      "meaning": "式・演算・関係の読み",
+      "reading": "と"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "../../public/images/kisho/r64/question/senmon/p09.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/images/kisho/r64/question/senmon/p09.png"
+    }
+  ],
+  "figure_regions": [
+    [
+      0.17,
+      0.36,
+      0.86,
+      0.62
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.r1",
+      "kind": "calc",
+      "title": "予報の検証指標",
+      "pinned_numbers": [
+        [
+          "評価日数",
+          "10日"
+        ],
+        [
+          "旧基準",
+          "50以上"
+        ],
+        [
+          "新基準",
+          "40以上"
+        ]
+      ],
+      "rows": [
+        [
+          "50以上",
+          "適中3、空振り1、見逃し2"
+        ],
+        [
+          "40以上",
+          "適中5、空振り3、見逃し0"
+        ],
+        [
+          "スレットスコア",
+          "0.500 → 0.625"
+        ],
+        [
+          "空振り率",
+          "0.1 → 0.3"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
