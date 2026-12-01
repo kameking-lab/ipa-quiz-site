@@ -1,0 +1,290 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2023-annual-gakka-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/713479_62004501_misc.pdf#page=14",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/713479_62004500_misc.pdf"
+  },
+  "original": {
+    "prompt": "以下の記述にあてはまる購入者への対応として、最も適切でないものを下から一つ選びなさい。成人の女性がドラッグストア（店舗販売業）に来店し、鎮咳去痰薬のシロップ剤（１本１２０ｍＬ入り、一日最大６０ｍＬ服用）を１０本購入しようとレジにやって来た。女性に話を聞くと、１週間前にも同じ製品を購入し使用しており、咳症状が続いているため、まとめ買いをしたいとのことであった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妊婦への使用が望ましくない配合成分を含む可能性があるため、女性に妊娠の有無について確認する。"
+      },
+      {
+        "label_official": "2",
+        "text": "過去に服用歴があり、目的に合った使用がなされると判断できるため、そのまま販売する。"
+      },
+      {
+        "label_official": "3",
+        "text": "相互作用や飲み合わせにより医薬品の作用が減弱している可能性があるため、他に使用している医薬品や摂取している食品の有無について確認する。"
+      },
+      {
+        "label_official": "4",
+        "text": "症状が続いているため、医療機関を受診して医師の診療を受けるよう促す。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "シロップ剤の大量購入への対応について、最も適切なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。シロップ剤の大量購入への対応。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の記述にあてはまる購入者への対応として、最も適切でないものを下から一つ選びなさい。成人の女性がドラッグストア、店舗販売業、に来店し、鎮咳去痰薬のシロップ剤、1本120ミリリットル入り、一日最大60ミリリットル服用、を10本購入しようとレジにやって来た。女性に話を聞くと、1週間前にも同じ製品を購入し使用しており、咳症状が続いているため、まとめ買いをしたいとのことであった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。妊婦への使用が望ましくない配合成分を含む可能性があるため、女性に妊娠の有無について確認する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。過去に服用歴があり、目的に合った使用がなされると判断できるため、そのまま販売する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。相互作用や飲み合わせにより医薬品の作用が減弱している可能性があるため、他に使用している医薬品や摂取している食品の有無について確認する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。症状が続いているため、医療機関を受診して医師の診療を受けるよう促す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シロップ剤の大量購入への対応について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。過去に服用歴があり、目的に合った使用がなされると判断できるため、そのまま販売する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "相互作用は、併用した薬や食品が互いの作用に影響することです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、過去に服用歴があり、目的に合った使用がなされると判断できるため、そのまま販売するという内容でした。以前に使用した経験だけでは今回の適正使用を判断できず、購入量や症状が長引いている理由を確認する必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、妊婦への使用が望ましくない配合成分を含む可能性があるため、女性に妊娠の有無について確認するという内容でした。妊娠中の使用を避ける成分が含まれる場合があるため、実際の使用者と妊娠の可能性を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、相互作用や飲み合わせにより医薬品の作用が減弱している可能性があるため、他に使用している医薬品や摂取している食品の有無について確認するという内容でした。併用薬や食品との相互作用が考えられるため、購入者に薬や食品の使用状況を聞き取る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、症状が続いているため、医療機関を受診して医師の診療を受けるよう促すという内容でした。咳が長引いているときは、市販薬の使用を続ける前に、原因を調べるための受診を案内します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "以前に使用した経験だけでは今回の適正使用を判断できず、購入量や症状が長引いている理由を確認する必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妊婦への使用が望ましくない配合成分を含む可能性があるため、女性に妊娠の有無について確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "過去に服用歴があり、目的に合った使用がなされると判断できるため、そのまま販売する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "相互作用や飲み合わせにより医薬品の作用が減弱している可能性があるため、他に使用している医薬品や摂取している食品の有無について確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "症状が続いているため、医療機関を受診して医師の診療を受けるよう促す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "数値の単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.10",
+        "q17.11",
+        "q17.12",
+        "q17.13",
+        "q17.14"
+      ],
+      "kind": "compare",
+      "title": "シロップ剤の大量購入への対応",
+      "rows": [
+        [
+          "2番",
+          "以前に使用した経験だけでは今回の適正使用を判断できず"
+        ],
+        [
+          "1番",
+          "妊娠中の使用を避ける成分が含まれる場合があるため"
+        ],
+        [
+          "3番",
+          "併用薬や食品との相互作用が考えられるため、購入者に薬や食品の使用状況を聞き取る"
+        ],
+        [
+          "4番",
+          "咳が長引いているときは、市販薬の使用を続ける前に、原因を調べるための受診を案内します"
+        ]
+      ],
+      "active": {
+        "q17.10": 0,
+        "q17.11": 1,
+        "q17.12": 2,
+        "q17.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "シロップ剤の大量購入への対応の解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001149204.pdf"
+    }
+  ]
+}
