@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。四十です。",
+      "say": "正解はウ。カルノーサイクルの熱効率は四十パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "高温側は五百ケルビン、低温側は三百ケルビンです。一から低温側を高温側で割った値を引くと〇点四です。百分率では四十パーセントになります。",
+      "say": "ウの四十パーセントを求めます。条件は、高温側が二百二十七度、低温側が二十七度。ゼロ度は二百七十三ケルビンです。それぞれに二百七十三を足し、高温は五百、低温は三百です。理想的なカルノーサイクルの効率は、一から、低温側を高温側で割った値を引きます。一引く三百割る五百で〇点四、四十パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "カルノー効率は、二つの熱源の熱力学温度の比で決まります。",
+      "say": "熱効率の式に入れるのは、二つの温度の差だけでなく、ケルビンで表した低温と高温の比です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "60",
-      "error_span": "60",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -262,6 +262,34 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "カルノーサイクルの熱効率",
+      "caption": "温度は絶対温度に直す",
+      "pinned_numbers": [
+        "高温側 227 °C",
+        "低温側 27 °C",
+        "0 °C ＝ 273 K"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "高温側",
+          "227 ＋ 273 ＝ 500 K"
+        ],
+        [
+          "低温側",
+          "27 ＋ 273 ＝ 300 K"
+        ],
+        [
+          "熱効率",
+          "1 − 300 ÷ 500 ＝ 0.40 ＝ 40%"
+        ]
+      ]
     }
   ]
 }

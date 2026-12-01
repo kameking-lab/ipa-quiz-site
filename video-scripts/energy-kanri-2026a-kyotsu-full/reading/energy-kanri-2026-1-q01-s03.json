@@ -116,7 +116,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エネルギーを使用する者です。",
+      "say": "正解はイ。エネルギーを使用する者が、基本方針に留意して取り組みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "法第四条の努力義務を負うのはエネルギーを使用する者です。特定事業者だけを対象とする個別の義務より、主体が広くなっています。",
+      "say": "イは、エネルギーを使用する者です。法の第四条は、エネルギー使用を効率よくし、非化石への転換などに取り組むよう求めます。ウの特定事業者は、別の規定で指定される事業者です。第四条はもっと広く、使う人にかかります。アのように供給する立場であることは条件ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "規定を読むときは、使用者全般と特定事業者のどちらにかかる義務かを確認します。",
+      "say": "努力義務の範囲は、特定事業者かどうかだけでなく、条文で誰に求めているかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,8 +165,8 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "特定事業者",
-      "error_span": "特定事業者",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -213,6 +213,24 @@
     {
       "claim": "関係法令の規定",
       "source": "https://laws.e-gov.go.jp/law/354AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "法第4条の努力義務の主体",
+      "caption": "エネルギーの使用者全般が対象",
+      "rows": [
+        [
+          "対象",
+          "エネルギーを使用する者"
+        ],
+        [
+          "特定事業者",
+          "指定を受け、別に個別の義務がかかる"
+        ]
+      ]
     }
   ]
 }

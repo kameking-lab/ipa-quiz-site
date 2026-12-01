@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。五点一です。",
+      "say": "正解はエ。六百ケルビンで放射するエネルギーは、四百ケルビンの約五点一倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "放射率が一定なら、放散されるエネルギーは熱力学温度の四乗に比例します。六百を四百で割った一点五を四乗すると五点〇六二五で、約五点一倍です。",
+      "say": "エの約五点一倍を求めます。条件は、四百ケルビンと六百ケルビンで比べ、表面の放射率は同じです。放射率は表面が熱を放射しやすいかの目安です。六百を四百で割ると一点五です。放射の量は絶対温度の四乗に比例するので、一点五を四回掛けます。五点〇六二五なので、約五点一倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "放射エネルギーの比較では、熱力学温度の比を四乗します。",
+      "say": "表面の放射率が変わらないなら、放射の倍率は、ケルビンで求めた温度比の四乗です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1.5",
-      "error_span": "1.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -252,6 +252,30 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "温度が高いと放射はいくら増えるか",
+      "caption": "温度差ではなく温度の比の4乗",
+      "pinned_numbers": [
+        "同じ放射率",
+        "低温 400 K",
+        "高温 600 K"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "温度の比",
+          "600 ÷ 400 ＝ 1.5"
+        ],
+        [
+          "放射の比",
+          "1.5⁴ ＝ 5.0625 ≒ 5.1"
+        ]
+      ]
     }
   ]
 }

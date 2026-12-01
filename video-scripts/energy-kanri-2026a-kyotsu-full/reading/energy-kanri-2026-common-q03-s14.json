@@ -120,7 +120,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。基準を九十五パーセント以上、目標を九十八パーセント以上です。",
+      "say": "正解はウ。受電端の力率は、基準が九十五パーセント以上で、目標が九十八パーセント以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "設問の基準は九十五パーセント以上、目標は九十八パーセント以上です。発電所の所内補機が対象となるときは、この限りではありません。",
+      "say": "ウでは、基準が九十五パーセント以上、目標が九十八パーセント以上です。力率とは、交流で電圧と電流から見える電力のうち、実際に使う電力の割合です。基準と、さらに上を目指す目標を区別します。発電所の所内補機、つまり発電に必要な補助設備を対象とする場合は、この限りではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "基準と目標の数値を分けて覚え、対象外の条件も確認します。",
+      "say": "力率の基準と目標は別の数値で、発電所で発電を助ける設備が対象なら例外です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,8 +176,8 @@
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "基準を95％以上、目標を100％",
-      "error_span": "基準を95％以上、目標を100％",
+      "judgement_span": "目標を100％",
+      "error_span": "100％",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -223,6 +223,24 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "受電端の力率の基準と目標",
+      "caption": "所内補機を対象とするときは例外",
+      "rows": [
+        [
+          "基準",
+          "95%以上"
+        ],
+        [
+          "目標",
+          "98%以上"
+        ]
+      ]
     }
   ]
 }

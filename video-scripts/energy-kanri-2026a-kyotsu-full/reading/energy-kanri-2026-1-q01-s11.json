@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。第一種エネルギー管理指定工場等です。",
+      "say": "正解はア。本社は第一種エネルギー管理指定工場等です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "本社単体の年間使用量は原油換算で三千百キロリットルです。三千キロリットル以上なので、第一種エネルギー管理指定工場等に当たります。専ら事務所であることは、人の選任区分には関わりますが、第一種の指定を妨げません。",
+      "say": "アは第一種の指定です。本社だけの使用量は、年間三千百キロリットルに相当します。原油換算は、種類が違うエネルギーを原油の量に換算して比べる方法です。第一種の境目は年三千キロリットル以上なので、本社は第一種です。事業所が事務所であることは、何の担当者を選ぶかに関わる別の条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "指定区分と管理者や管理員の選任区分は別々に確認します。",
+      "say": "指定の種類は、本社か工場かという呼び方より、施設ごとの年間の原油換算使用量で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "第二種エネルギー管理指定工場等",
-      "error_span": "第二種エネルギー管理指定工場等",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -226,6 +226,28 @@
     {
       "claim": "関係法令の規定",
       "source": "https://laws.e-gov.go.jp/law/354AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "本社の指定区分を判定する",
+      "caption": "事業者全体の合計ではなく本社単体で判定",
+      "rows": [
+        [
+          "本社の使用量",
+          "年3,100 kL（原油換算）"
+        ],
+        [
+          "第1種の基準",
+          "年3,000 kL以上"
+        ],
+        [
+          "判定",
+          "第1種エネルギー管理指定工場等"
+        ]
+      ]
     }
   ]
 }

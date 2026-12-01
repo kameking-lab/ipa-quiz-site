@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[カ]",
-      "say": "正解はカ。記述二と記述三です。",
+      "say": "正解はカ。対象は変圧器と複層ガラスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "変圧器は特定エネルギー消費機器等、複層ガラスは特定熱損失防止建築材料の指定対象です。熱交換器一般を挙げた記述一は該当しません。",
+      "say": "カは、記述二の変圧器と三の複層ガラスです。変圧器は電圧を変える機器で、指定されたエネルギー消費機器です。複層ガラスは、ガラスを重ねて建物の熱が逃げにくくする材料です。記述一の熱交換器という広い品目は、この指定には入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[カ]",
-      "say": "機器と建築材料は、施行令が指定する品目を確認します。",
+      "say": "機器と建築材料は、熱や電気を扱うかだけで選ばず、施行令の指定品目を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "①と②",
-      "error_span": "①と②",
+      "error_span": "①",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -317,6 +317,24 @@
     {
       "claim": "関係法令の規定",
       "source": "https://laws.e-gov.go.jp/law/354AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "施行令で指定される品目",
+      "caption": "機器と建築材料で指定区分が違う",
+      "rows": [
+        [
+          "変圧器",
+          "特定エネルギー消費機器等"
+        ],
+        [
+          "複層ガラス",
+          "特定熱損失防止建築材料"
+        ]
+      ]
     }
   ]
 }

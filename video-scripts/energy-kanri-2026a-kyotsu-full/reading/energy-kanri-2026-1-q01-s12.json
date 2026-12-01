@@ -158,7 +158,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エネルギー管理者一名です。",
+      "say": "正解はア。機械工場が選ぶのは、エネルギー管理者一名です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "機械工場は製造業の第一種指定工場です。年間の原油換算使用量が一万九千キロリットルで、二万キロリットル未満の区分に当たるので、エネルギー管理者一名を選任します。",
+      "say": "アはエネルギー管理者一名です。機械工場は製造業の第一種指定工場です。この工場単体の年間使用量は原油換算で一万九千キロリットルです。二万キロリットル未満の区分に当たるので、一名を選びます。本社を足した事業者全体の量で人数を判定するわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "選任人数の判定には、事業の種類と工場の原油換算使用量を使います。",
+      "say": "エネルギー管理者の人数を判定するときは、工場の業種と、原油換算したエネルギーの量を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "エネルギー管理者2名",
-      "error_span": "エネルギー管理者2名",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -285,6 +285,28 @@
     {
       "claim": "関係法令の規定",
       "source": "https://laws.e-gov.go.jp/law/354AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "機械工場で選任する管理者",
+      "caption": "工場単体の使用量を用いる",
+      "rows": [
+        [
+          "機械工場",
+          "製造業の第1種指定工場"
+        ],
+        [
+          "施設の使用量",
+          "年19,000 kL（原油換算）"
+        ],
+        [
+          "判定",
+          "20,000 kL未満の区分で1名"
+        ]
+      ]
     }
   ]
 }

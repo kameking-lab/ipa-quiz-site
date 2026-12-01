@@ -141,7 +141,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。一点二掛ける十の二乗です。",
+      "say": "正解はイ。同じエネルギーを持つ水の速さは、毎秒約百二十メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "位置エネルギーと運動エネルギーを等しく置き、両辺を質量で割ります。速度の二乗は重力加速度と落差の積の二倍です。二掛ける九点八掛ける七百十四の平方根を取ると約百十八メートル毎秒です。",
+      "say": "イの毎秒約百二十メートルを計算します。条件は、落差が七百十四メートルで、重力加速度は九点八です。位置エネルギーは質量と重力加速度と高さの積。運動エネルギーは質量と速さの二乗を掛けた値の半分です。両方から質量を消すと、速さの二乗は二掛ける九点八掛ける七百十四です。平方根を取って毎秒約百十八メートルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "速さは、重力加速度と高さの積を二倍して平方根を取ります。",
+      "say": "同じ水の位置と運動のエネルギーを比べると、両方に同じ質量が掛かるので消去できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "6.0×10",
-      "error_span": "6.0×10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -292,6 +292,33 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "位置エネルギーに等しい速さ",
+      "caption": "位置と運動で水の質量は同じ",
+      "pinned_numbers": [
+        "落差 714 m",
+        "重力加速度 9.8 m/s²"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "等しいエネルギー",
+          "mgh ＝ mv²/2"
+        ],
+        [
+          "速度の2乗",
+          "v² ＝ 2 × 9.8 × 714"
+        ],
+        [
+          "速さ",
+          "約118 m/s（選択肢は1.2 × 10² m/s）"
+        ]
+      ]
     }
   ]
 }

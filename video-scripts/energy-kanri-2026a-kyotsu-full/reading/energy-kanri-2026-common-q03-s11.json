@@ -116,7 +116,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。通年エネルギー消費効率です。",
+      "say": "正解はイ。季節や運転時間の変化を含む指標は、通年エネルギー消費効率です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "通年エネルギー消費効率は、年間に必要な冷房と暖房の負荷を年間消費電力量で割った値です。季節や運転条件に応じて負荷が変わることを含めて評価します。",
+      "say": "イは通年エネルギー消費効率です。エアコンの負担は外の気温や運転時間によって変わります。この指標では、一年間に必要な冷房と暖房の負荷を、年間に使う電力量で割ります。アの成績係数は、ある運転条件で使った電力に対する能力を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "通年の性能を見るときは、特定の一条件ではなく、年間の負荷を考えます。",
+      "say": "エアコンの通年の効率は、一年間に冷やしたり暖めたりした量を、その間に使う電力で比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,8 +149,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "成績係数",
-      "error_span": "成績係数",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -214,6 +214,24 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "エアコンの効率を比べる指標",
+      "caption": "告示の指標は通年エネルギー消費効率",
+      "rows": [
+        [
+          "通年エネルギー消費効率",
+          "年間の冷暖房負荷 ÷ 年間の消費電力量"
+        ],
+        [
+          "成績係数",
+          "一定の条件で能力と消費電力の比を求める"
+        ]
+      ]
     }
   ]
 }

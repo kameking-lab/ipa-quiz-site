@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[キ]",
-      "say": "正解はキ。記述一と記述二と記述三です。",
+      "say": "正解はキ。設備、判断基準、二酸化炭素の三つとも報告します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "設備の状況、判断基準を守っている状況、エネルギー使用に伴う二酸化炭素の排出量はいずれも報告項目です。",
+      "say": "キは、記述一、二、三を全て選びます。一の新設や撤去、稼働の状況は、どんな設備でエネルギーを使ったかを示します。二の基準への遵守は、効率化や非化石への転換の基準を守っているかです。三の二酸化炭素は、エネルギーの使用に伴う排出量です。どれも定期報告に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[キ]",
-      "say": "定期報告は使用量だけでなく、設備や判断基準の遵守状況も含みます。",
+      "say": "毎年の報告では、使ったエネルギーだけでなく、設備や取組の実態と二酸化炭素の排出量も伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "①と③",
-      "error_span": "①と③",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -317,6 +317,28 @@
     {
       "claim": "関係法令の規定",
       "source": "https://laws.e-gov.go.jp/law/354AC0000000049"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "特定事業者の定期報告",
+      "caption": "使用量の数字だけを報告するわけではない",
+      "rows": [
+        [
+          "設備",
+          "新設・改造・撤去・稼働"
+        ],
+        [
+          "判断基準",
+          "守っている状況"
+        ],
+        [
+          "二酸化炭素",
+          "エネルギー使用に伴う排出量"
+        ]
+      ]
     }
   ]
 }

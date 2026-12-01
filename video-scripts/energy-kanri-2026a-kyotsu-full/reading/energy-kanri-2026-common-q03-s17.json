@@ -137,7 +137,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。七十九点九です。",
+      "say": "正解はオ。力率を百パーセントにするには、約七十九点九キロバールのコンデンサが必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "皮相電力は一点七三掛ける四百掛ける百八十五で、百二十八点〇二キロボルトアンペアです。皮相電力の二乗から有効電力百キロワットの二乗を引いて平方根を取ると、約七十九点九キロバールです。コンデンサでこの無効電力を打ち消します。",
+      "say": "オの七十九点九キロバールを求めます。条件は、三相の実際の消費が百キロワット、線間電圧四百ボルト、電流百八十五アンペアです。皮相電力は、電圧と電流から見た全体の大きさです。一点七三に四百と百八十五を掛け、千で割って百二十八点〇二キロボルトアンペアです。そこには実際に消費する電力と、行き来するだけの無効電力が含まれます。皮相電力の二乗から百の二乗を引いて、平方根を取ると、約七十九点九キロバールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "力率一にするには、負荷が使う無効電力に見合う容量が必要です。",
+      "say": "力率を百パーセントにするには、負荷の無効電力と同じ大きさで、逆向きに働く容量を用意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "78.6",
-      "error_span": "78.6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -268,6 +268,35 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "力率を100%にするコンデンサ",
+      "caption": "負荷の無効電力を打ち消す",
+      "pinned_numbers": [
+        "線間電圧 400 V",
+        "線電流 185 A",
+        "有効電力 100 kW",
+        "√3 ＝ 1.73"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "皮相電力",
+          "1.73 × 400 × 185 ÷ 1,000 ＝ 128.02 kVA"
+        ],
+        [
+          "無効電力",
+          "√(128.02² − 100²) ≒ 79.9 kvar"
+        ],
+        [
+          "必要な容量",
+          "約79.9 kvar"
+        ]
+      ]
     }
   ]
 }

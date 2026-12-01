@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。三百分の一です。",
+      "say": "正解はエ。一度上がると、気体の体積は元のおよそ三百分の一だけ増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "一定圧力では気体の体積が熱力学温度に比例します。二十五度は約二百九十八ケルビンなので、一度上昇した場合の増加割合は二百九十八分の一、約三百分の一です。",
+      "say": "エのおよそ三百分の一を求めます。条件は、圧力を変えず、二十五度から一度上げることです。同じ量の気体なら、体積は絶対零度をゼロとする温度に比例します。元の二十五度は約二百九十八ケルビン。増えた一ケルビンを二百九十八で割り、およそ三百分の一です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "体積の割合は、摂氏温度をそのまま分母にせず、熱力学温度を使って求めます。",
+      "say": "圧力が同じ気体で温度が一度上がる割合は、元の温度をケルビンに直してから求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1/100",
-      "error_span": "1/100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -277,6 +277,30 @@
     {
       "claim": "設問の条件と判定",
       "source": "https://www.eccj.or.jp/mgr1/test_past/pdf/r08/r08_1.pdf#page=15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "気体が1 °C温まったときの体積",
+      "caption": "圧力が一定なら体積は絶対温度に比例",
+      "pinned_numbers": [
+        "初めの温度 25 °C",
+        "上昇 1 °C",
+        "圧力一定"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "ケルビンへ換算",
+          "25 ＋ 273.15 ≒ 298 K"
+        ],
+        [
+          "元に対する増加分",
+          "1 ÷ 298 ≒ 1/300"
+        ]
+      ]
     }
   ]
 }
