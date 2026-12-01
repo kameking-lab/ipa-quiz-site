@@ -1,0 +1,233 @@
+{
+  "question_id": "kashikin-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/exam_paper_21st.pdf",
+    "answer_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/21st_answer.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "貸金業法第 10 条（廃業等の届出）に関する次の①～④の記述のうち、その内容が適切なものを １ つだけ選び、解答欄にその番号をマークしなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "廃業等の届出は、その事由が生じた日から ２ 週間以内に行わなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者である。"
+      },
+      {
+        "label_official": "4",
+        "text": "貸金業者が死亡した場合においては、その相続人（相続人が ２ 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者）は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "貸金業法第10条の廃業等の届出について、内容が適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。廃業等の届出。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貸金業法第10条、廃業等の届出、に関する次の1番から4番の記述のうち、その内容が適切なものを 1つだけ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。廃業等の届出は、その事由が生じた日から 2 週間以内に行わなければならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。貸金業者が死亡した場合においては、その相続人、相続人が 2 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者、は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貸金業法第10条の廃業等の届出について、内容が適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者であるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、第10条の廃業等の届出事由には破産手続開始決定があるが、民事再生手続開始決定はそれに当たらない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、廃業等の届出は該当する事由が生じた日から30日以内に行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、死亡した貸金業者の相続人による事業継続は死亡後60日間であり、30日間ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。",
+      "error_span": "貸金業者が民事再生手続開始の決定を受けた場合においては、当該貸金業者は、その旨をその登録をした内閣総理大臣又は都道府県知事に届け出なければならない。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "廃業等の届出は、その事由が生じた日から ２ 週間以内に行わなければならない。",
+      "error_span": "廃業等の届出は、その事由が生じた日から ２ 週間以内に行わなければならない。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "貸金業者である法人が合併により消滅した場合において、廃業等の届出をしなければならない者は、その消滅した法人を代表する役員であった者である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "貸金業者が死亡した場合においては、その相続人（相続人が ２ 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者）は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。",
+      "error_span": "貸金業者が死亡した場合においては、その相続人（相続人が ２ 人以上ある場合において、その全員の同意により事業を承継すべき相続人を選定したときは、その者）は、被相続人の死亡後 30 日間は、引き続き貸金業を営むことができる。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の正誤を判定するための法令の条文。",
+      "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    },
+    {
+      "claim": "設問の正誤を判定するための法令の条文。",
+      "source": "https://laws.e-gov.go.jp/law/358M50000040040?occasion_date=20260401"
+    },
+    {
+      "claim": "合併で法人が消滅した場合、その消滅法人の代表役員だった者が届出を行う。",
+      "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ]
+}

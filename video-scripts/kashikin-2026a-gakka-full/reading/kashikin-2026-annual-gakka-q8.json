@@ -1,0 +1,208 @@
+{
+  "question_id": "kashikin-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/exam_paper_21st.pdf",
+    "answer_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/21st_answer.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "貸金業法第 15 条（貸付条件の広告等）に関する次のａ～ｄの記述のうち、その内容が適切なものの個数を①～④の中から １ つだけ選び、解答欄にその番号をマークしなさい。\nａ　貸金業者が金銭の貸付けの条件について広告をする場合における貸付けの利率の表示は、その年率を百分率で少なくとも小数点以下 １ 位まで表示しなければならない。\nｂ　貸金業者が金銭の貸付けの条件について広告をする場合において、貸金業者の登録番号を表示するときは、登録番号の括弧書については、表示を省略することができる。\nｃ　貸金業者が金銭の貸付けの条件について広告をする場合において、貸金業者登録簿に登録されたホームページアドレスを表示するときは、貸金業者登録簿に登録された電話番号も併せて表示しなければならない。\nｄ　貸金業者が金銭の貸付けの条件について広告をする場合には、主な返済の例について表示しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "１個"
+      },
+      {
+        "label_official": "2",
+        "text": "２個"
+      },
+      {
+        "label_official": "3",
+        "text": "３個"
+      },
+      {
+        "label_official": "4",
+        "text": "４個"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "貸金業法第15条の貸付条件の広告等について、内容が適切な記述の個数はいくつですか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。貸付条件の広告。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貸金業法第15条、貸付条件の広告等、に関する次のエーからディーの記述のうち、その内容が適切なものの個数を1番から4番の中から 1つだけ選んでください。記述エー。貸金業者が金銭の貸付けの条件について広告をする場合における貸付けの利率の表示は、その年率を百分率で少なくとも小数点以下 1 位まで表示しなければならない。記述ビー。貸金業者が金銭の貸付けの条件について広告をする場合において、貸金業者の登録番号を表示するときは、登録番号の括弧書については、表示を省略することができる。記述シー。貸金業者が金銭の貸付けの条件について広告をする場合において、貸金業者登録簿に登録されたホームページアドレスを表示するときは、貸金業者登録簿に登録された電話番号も併せて表示しなければならない。記述ディー。貸金業者が金銭の貸付けの条件について広告をする場合には、主な返済の例について表示しなければならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4個。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貸金業法第15条の貸付条件の広告等について、内容が適切な記述の個数はいくつですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2個です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "適切なのはエー・シー。エーについては、実質年率を百分率で表示するときは少なくとも小数点以下1位まで示す。ビーについては、広告の登録番号は括弧書の更新回数を省略できない。シーについては、登録されたウェブサイトを表示するときも登録された電話番号を併せて表示する。ディーについては、主な返済の例は営業所での掲示事項だが、貸付条件の広告で一律に表示する事項ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "広告に表示する項目と、表示の精度はそれぞれ規定されています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "１個",
+      "error_span": "１個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "２個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３個",
+      "error_span": "３個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "４個",
+      "error_span": "４個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の正誤を判定するための法令の条文。",
+      "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    },
+    {
+      "claim": "設問の正誤を判定するための法令の条文。",
+      "source": "https://laws.e-gov.go.jp/law/358M50000040040?occasion_date=20260401"
+    },
+    {
+      "claim": "適切なのはエー・シー。エーについては、実質年率を百分率で表示するときは少なくとも小数点以下1位まで示す。ビーについては、広告の登録番号は括弧書の更新回数を省略できない。シーについては、登録されたウェブサイトを表示するときも登録された電話番号を併せて表示する。ディーについては、主な返済の例は営業所での掲示事項だが、貸付条件の広告で一律に表示する事項ではありません。",
+      "source": "https://laws.e-gov.go.jp/law/358AC1000000032?occasion_date=20260401"
+    }
+  ]
+}
