@@ -8,8 +8,13 @@ type SessionReader = () => Promise<SyncAccount | null>;
 const SessionReaderContext = createContext<SessionReader | null>(null);
 export const SYNC_SESSION_CHANGED = "sync:session-changed";
 
-export function affectsSyncIdentity(event: StorageEvent): boolean {
-  return event.key === null || event.key === LS_KEYS.syncLocalOwner || event.key === "nextauth.message";
+/**
+ * Whether a "storage" notification can change the signed-in account.
+ * Plain Events (no key) and cleared storage are treated as possibly changing it.
+ */
+export function affectsSyncIdentity(event: Event): boolean {
+  if (!(event instanceof StorageEvent)) return true;
+  return event.key == null || event.key === LS_KEYS.syncLocalOwner || event.key === "nextauth.message";
 }
 
 /** Share the browser's display/eligibility check with widgets that mount after hydration. */
@@ -31,7 +36,7 @@ export function SyncSessionObservationProvider({ children }: { children: ReactNo
   useEffect(() => {
     const invalidate = (event?: Event) => {
       // History, pet and theme writes from another tab do not change auth.
-      if (event instanceof StorageEvent && !affectsSyncIdentity(event)) return;
+      if (event?.type === "storage" && !affectsSyncIdentity(event)) return;
       current.current = null;
     };
     const events = ["focus", "online", "storage", "mobile:entitlement-changed", SYNC_SESSION_CHANGED];

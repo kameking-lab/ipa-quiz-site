@@ -44,7 +44,7 @@ export function useSyncIdentity(enabled = true) {
     }
     void check();
     const recheck = () => { void check(); };
-    const storage = (event: StorageEvent) => { if (affectsSyncIdentity(event)) recheck(); };
+    const storage = (event: Event) => { if (affectsSyncIdentity(event)) recheck(); };
     window.addEventListener("focus", recheck);
     window.addEventListener("storage", storage);
     window.addEventListener("mobile:entitlement-changed", recheck);
