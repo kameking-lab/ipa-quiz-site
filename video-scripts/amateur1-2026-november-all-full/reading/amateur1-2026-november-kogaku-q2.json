@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "二つのコイルは磁束を打ち消し合う向きに直列接続されています。相互インダクタンスは、結合係数0.5に、64と16の積の平方根をかけた16ミリヘンリーです。自己インダクタンスの和80から、その2倍の32を引き、48ミリヘンリーになります。",
+      "say": "2番は、48ミリヘンリーでした。条件は、コイルが64と16ミリヘンリーで、結合係数は0.5です。結合係数は、片方の磁気がもう片方にどれだけ届くかを表します。64と16の積の平方根は32です。0.5を掛けると、互いに及ぼす作用は16ミリヘンリーです。打ち消し合う向きなので、80から16の2倍の32を引き、48になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -284,6 +284,33 @@
     {
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "打ち消し合う直列コイルの合成",
+      "rows": [
+        [
+          "互いに及ぼす作用 M",
+          "0.5 × √(64 × 16) ＝ 16 mH"
+        ],
+        [
+          "コイル単体の和",
+          "64 ＋ 16 ＝ 80 mH"
+        ],
+        [
+          "打ち消す分を引く",
+          "80 − 2 × 16 ＝ 48 mH"
+        ]
+      ],
+      "pinned_numbers": [
+        "コイルA 64 mH",
+        "コイルB 16 mH",
+        "結合係数 0.5"
+      ],
+      "progressive": true
     }
   ]
 }

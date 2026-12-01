@@ -189,7 +189,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "交流の負荷はドレイン抵抗18キロオームと負荷抵抗6キロオームの並列です。積108を和24で割り、4.5キロオームになります。相互コンダクタンス8ミリジーメンスをかけると、電圧増幅度の大きさは36です。",
+      "say": "2番は、電圧が36倍でした。条件は、抵抗が18と6キロオームで、相互コンダクタンスは8ミリジーメンスです。この値は、入力電圧が変わると電流がどれだけ変わるかを表します。並列の2つの抵抗は、積108を和24で割って4.5キロオームです。8ミリジーメンスと4.5キロオームを掛けると、ミリとキロが打ち消し合って36になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -339,6 +339,29 @@
     {
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "並列の負荷から電圧増幅度を求める",
+      "rows": [
+        [
+          "2つの抵抗を並列にする",
+          "18 × 6 ÷ (18 ＋ 6) ＝ 4.5 kΩ"
+        ],
+        [
+          "電圧増幅度",
+          "8 mS × 4.5 kΩ ＝ 36"
+        ]
+      ],
+      "pinned_numbers": [
+        "相互コンダクタンス 8 mS",
+        "ドレイン抵抗 18 kΩ",
+        "負荷抵抗 6 kΩ"
+      ],
+      "progressive": true
     }
   ]
 }
