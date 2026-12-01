@@ -1,0 +1,318 @@
+{
+  "question_id": "yakuzaishi-2024-annual-practical-q238",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001226762.pdf#page=43",
+    "answer_url": "https://www.mhlw.go.jp/content/001228441.pdf#page=2"
+  },
+  "original": {
+    "prompt": "処方薬の注意すべき主な副作用はどれか。2つ選べ。",
+    "conditions": [
+      "問238–239の共通症例\n\n70 歳男性。同居している息子夫婦に付き添われて来局。20 歳の頃より喫煙習慣があり（ブリンクマン指数：1,200）、現在も1 日に10 本程度喫煙している。また職業上の粉じん曝露歴があった。数年前より労作時の息切れが出現し、徐々に症状が悪化したために近医を受診し、慢性閉塞性肺疾患（COPD）と診断され、以下の処方が出された。\n\n（処方）\nチオトロピウム臭化物吸入用カプセル18 µg 1 回1 カプセル1 日1 吸入　全56 カプセル\n\n問238（実務）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "排尿障害"
+      },
+      {
+        "label_official": "2",
+        "text": "徐脈"
+      },
+      {
+        "label_official": "3",
+        "text": "口腔内カンジダ症"
+      },
+      {
+        "label_official": "4",
+        "text": "下痢"
+      },
+      {
+        "label_official": "5",
+        "text": "口渇"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "処方薬の注意すべき主な副作用はどれですか。2つ選んでください。",
+    "direction": "other",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q238.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問238。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q238.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問238から239の共通症例。70 歳男性。同居している息子夫婦に付き添われて来局。20 歳の頃より喫煙習慣があり、ブリンクマン指数、1200、現在も1 日に10 本程度喫煙している。また職業上の粉じん曝露歴があった。数年前より労作時の息切れが出現し、徐々に症状が悪化したために近医を受診し、慢性閉塞性肺疾患、シー オー ピー ディー、と診断され、以下の処方が出された。処方、チオトロピウム臭化物吸入用カプセル18、ミュー、ジー 1 回1 カプセル1 日1 吸入 全56 カプセル。問238、実務。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q238.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "処方薬の注意すべき主な副作用はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q238.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。排尿障害。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q238.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。徐脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q238.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。口腔内カンジダ症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q238.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。下痢。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q238.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。口渇。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q238.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "処方薬の注意すべき主な副作用はどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q238.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、排尿障害。5番、口渇です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q238.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、排尿障害。チオトロピウムはムスカリン受容体を遮断して気管支を広げる。抗コリン作用に伴う口渇と排尿障害に注意します。膀胱排尿筋の収縮が抑えられると、尿が出にくくなることがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q238.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、口渇。唾液分泌が抑制され、口が乾くことがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q238.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、徐脈。徐脈は本問で選ぶ主な抗コリン性副作用ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q238.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、口腔内カンジダ症。口腔内カンジダ症は吸入ステロイドで特に注意します。処方は長時間作用性抗コリン薬です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q238.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、下痢。抗コリン作用による消化管症状では便秘などを考える。本問では下痢を主な副作用として選ばない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q238.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抗コリン作用に伴う口渇と排尿障害に注意します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "排尿障害",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "徐脈",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "口腔内カンジダ症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "下痢",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "口渇",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q238.c11",
+        "q238.c12"
+      ],
+      "kind": "table",
+      "title": "実務",
+      "rows": [
+        [
+          "1番",
+          "チオトロピウムはムスカリン受容体を遮断して気管支を広げる"
+        ],
+        [
+          "5番",
+          "唾液分泌が抑制され、口が乾くことがある"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μ",
+      "meaning": "演算・表記の記号",
+      "reading": "ミュー"
+    }
+  ]
+}
