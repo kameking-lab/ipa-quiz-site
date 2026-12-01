@@ -1,0 +1,315 @@
+{
+  "question_id": "sm-2024h-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_qs.pdf#page=11",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "アローダイアグラムで表される日程のプロジェクトにおいて、現在のクリティカルパスは作業 A,D,I,Jである。作業Dを2日,作業Jを1日短縮するとき、作業Fの総余裕日数は何日減少するか。ここで、総余裕日数とは、当該作業に先行する作業が遅れなしに完了したとき、総所要日数を増加させることなく、当該作業が遅れてもよい日数である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "作業の総余裕日数について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。作業の総余裕日数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アローダイアグラムで表される日程のプロジェクトにおいて、現在のクリティカルパスは作業 エー,ディー,アイ、ジェーである。作業ディーを2日、作業ジェーを1日短縮するとき、作業エフの総余裕日数は何日減少するか。ここで、総余裕日数とは、当該作業に先行する作業が遅れなしに完了したとき、総所要日数を増加させることなく、当該作業が遅れてもよい日数である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "丸は作業の区切り、矢印は作業で、数字は日数です。開始から作業エー3日、ビー3日、シー7日に分かれます。エーの後にディー4日。ビーの後にイー3日とエフ6日。シーの後にジー4日とエイチ7日です。ディーとイーが終わるとアイ6日が始まります。エフ、ジー、アイが終わるとジェー4日が始まり、エイチとジェーが終わると全作業が終わります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業の総余裕日数について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア。「1日」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーからディー、アイ、ジェーの経路がもとの最長です。ディーを2日、ジェーを1日短くします。エフが通る経路も、変更の前後で比べます。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「1」という内容でした。変更前の全体は最長の17日。エフを通る経路は13日なので、余裕は4日です。変更後は、ビーからイー、アイ、ジェーの経路が最長で15日になります。エフを通る経路は、ジェーが1日減って12日になります。余裕は3日に減ります。変更前の4日との差は1日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「2」という内容でした。誤りです。全体の所要日数は17日から15日へ2日短縮されますが、エフの後続作業ジェーも1日短縮されます。したがって、エフの総余裕日数が減るのは差の1日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「3」という内容でした。誤りです。ディーとジェーの短縮日数を足した3日は、従来の最長経路エーから次にディーから次にアイから次にジェーの短縮分です。変更後はビーから次にイーから次にアイから次にジェーが最長となるので、エフの余裕は3日減りません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「4」という内容でした。誤りです。4日は変更前のエフの総余裕日数です。変更後もビーから次にエフから次にジェーは12日で、全体の15日まで3日の余裕が残るため、減少は1日です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "余裕日数を求めるときは、短縮後にどの経路が最長になるかも確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "丸は作業の区切り、矢印は作業で、数字は日数です。開始から作業エー3日、ビー3日、シー7日に分かれます。エーの後にディー4日。ビーの後にイー3日とエフ6日。シーの後にジー4日とエイチ7日です。ディーとイーが終わるとアイ6日が始まります。エフ、ジー、アイが終わるとジェー4日が始まり、エイチとジェーが終わると全作業が終わります。",
+      "imageUrls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sm-2024h-am2-q19.png",
+      "page": 11
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.11",
+        "q19.12"
+      ],
+      "kind": "calc",
+      "title": "作業の総余裕日数",
+      "rows": [
+        [
+          "変更前の余裕",
+          "17 − 13 ＝ 4日"
+        ],
+        [
+          "変更後の余裕",
+          "15 − 12 ＝ 3日"
+        ],
+        [
+          "余裕の減少",
+          "4 − 3 ＝ 1日"
+        ]
+      ],
+      "pinned_numbers": [
+        "Dの短縮 2日",
+        "Jの短縮 1日",
+        "B 3日",
+        "F 6日",
+        "J 4日",
+        "I 6日"
+      ],
+      "progressive": true
+    }
+  ]
+}
