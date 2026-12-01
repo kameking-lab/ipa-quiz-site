@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、3.3です。",
+      "say": "正解は3番。出産千対で約3.3です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、分子は、妊娠満22週以後の死産2061胎と早期新生児死亡466人を合わせた2527です。分母は、出生770759人と妊娠満22週以後の死産2061胎を合わせた772820です。2527を772820で割って1000を掛けると、出産1000に対して約3.3になります。",
+      "say": "3番は3.3でした。出生は77万759人、22週以後の死産は2061胎、早期新生児死亡は466人です。死産と死亡を足し2527。出生と死産を足し77万2820。その数で2527を割り、1000を掛けると約3.3です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.6は早期新生児死亡のみを出生数で割った値、466割る770759かける1000およそ0.6、に相当し、早期新生児死亡率の値です。",
+      "say": "1番の0.6は、早期新生児死亡だけを出生で割った値に当たります。22週以後の死産も数えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2.7は妊娠満22週以後の死産のみを出産数で割った値、2061割る772820かける1000およそ2.7、で、早期新生児死亡を含めていない。",
+      "say": "2番の2.7は、22週以後の死産だけを出産で割った値に当たります。早期新生児死亡が抜けています。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、3.5は早期新生児死亡の代わりに新生児死亡、生後4週未満、609、を加えた場合、2670割る772820かける1000およそ3.5、に相当し、周産期死亡の定義に合わない。",
+      "say": "4番の3.5は、生後4週未満の新生児死亡を入れた場合の値です。数えるのは生後1週未満の早期新生児死亡です。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、4.4は乳児死亡、1356、を加えた場合、3417割る772820かける1000およそ4.4、に相当し、定義に合わない。",
+      "say": "5番の4.4は、乳児死亡まで含めた値に当たります。周産期死亡で対象とする期間より長いです。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周産期死亡率は、周産期死亡数を出産数で割り、1000を掛けた値です。",
+      "say": "周産期死亡率は、妊娠22週以後の死産と早期新生児死亡を数え、出産数千当たりに直します。",
       "transform_codes": []
     }
   ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "0. 6",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "2. 7",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "3. 5",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "4. 4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -267,5 +267,41 @@
       "kind": "table",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "周産期死亡率を出産千対で求める",
+      "rows": [
+        [
+          "分子",
+          "2,061 ＋ 466 ＝ 2,527"
+        ],
+        [
+          "分母",
+          "770,759 ＋ 2,061 ＝ 772,820"
+        ],
+        [
+          "出産千対",
+          "2,527 ÷ 772,820 × 1,000 ≈ 3.3"
+        ]
+      ],
+      "pinned_numbers": [
+        "出生 770,759人",
+        "妊娠22週以後の死産 2,061胎",
+        "早期新生児死亡 466人"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p05.webp"
   ]
 }

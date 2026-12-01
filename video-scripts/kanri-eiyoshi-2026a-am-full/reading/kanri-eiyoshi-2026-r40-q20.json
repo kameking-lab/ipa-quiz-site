@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「脱共役たんぱく質、ユーシーピー、は、ミトコンドリア内膜に存在する」という選択肢です。",
+      "say": "正解は5番。脱共役たんぱく質はミトコンドリアの内膜にあります。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ユーシーピーはミトコンドリア内膜に存在し、褐色脂肪組織のユーシーピー1は非ふるえ熱産生を担う。",
+      "say": "5番は、ユーシーピーが内膜にあるという内容です。褐色脂肪などでは、エーティーピーを作る経路を通さず、水素イオンの流れを熱に結びつけます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーエムピーのリン酸エステル結合は高エネルギー結合ではありません。高エネルギーリン酸化合物はエーティーピー、エーディーピー、クレアチンリン酸などです。",
+      "say": "1番は、エーエムピーを高エネルギーリン酸化合物としました。エーティーピーにはエネルギーを取り出せるリン酸同士の結合がありますが、エーエムピーにはありません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーティーピー合成酵素はミトコンドリア内膜を隔てたエイチプラス、プロトン、の濃度勾配によって駆動される。",
+      "say": "3番は、合成酵素がカルシウムの濃さの差で動くとしています。使うのは、内膜を挟んだ水素イオンの濃さの差です。",
       "transform_codes": [
         "format",
         "formula",
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電子伝達系では酸素が還元されて水が生じる。二酸化炭素はピルビン酸脱水素酵素反応やクエン酸回路で生じる。",
+      "say": "4番は、電子伝達系が二酸化炭素を作るという内容です。電子を最後に受け取る酸素は、水になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーティーピー合成酵素はミトコンドリア内膜に存在する。",
+      "say": "2番は、合成酵素が外膜にあるとしています。エーティーピーを作る酵素があるのは、内膜です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電子伝達系はミトコンドリア内膜でエヌエーディーエイチやエフエーディーエイチ2の電子を酸素に渡して水を生じ、その過程でエイチプラスを膜間腔へくみ出す。",
+      "say": "ミトコンドリアの内膜では、水素イオンの流れをエーティーピー作りに使う経路と、熱として使う経路があります。",
       "transform_codes": [
         "formula",
         "label"
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "AMP は、高エネルギーリン酸化合物である。",
       "error_span": "AMP は、高エネルギーリン酸化合物である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "ATP 合成酵素は、細胞内外のCa2+濃度勾配により駆動される。",
       "error_span": "ATP 合成酵素は、細胞内外のCa2+濃度勾配により駆動される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子伝達系では、二酸化炭素が産生される。",
       "error_span": "電子伝達系では、二酸化炭素が産生される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "correct",
       "judgement_span": "脱共役たんぱく質（UCP）は、ミトコンドリア内膜に存在する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -280,6 +280,33 @@
       "literal": "FADH2",
       "meaning": "略号・文字・単位の読み",
       "reading": "エフエーディーエイチ2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "ミトコンドリア内膜の働き",
+      "rows": [
+        [
+          "ATP合成酵素",
+          "水素イオンの流れでATPを作る"
+        ],
+        [
+          "UCP",
+          "ATPの合成を経ず熱産生に結びつく"
+        ],
+        [
+          "電子伝達系",
+          "酸素が電子を受け取って水ができる"
+        ]
+      ]
     }
   ]
 }

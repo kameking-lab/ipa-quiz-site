@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、酸素を含む六員環とベンゼン環がつながり、長い炭素鎖を持つ構造式です。",
+      "say": "正解は1番。ビタミンイーの一つ、アルファトコフェロールの構造です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この構造は、ビタミンイーのアルファトコフェロールです。クロマン環に長い炭素鎖がつながっています。体内の脂質の酸化を防ぎ、細胞の健康維持を助けるという表示に対応します。",
+      "say": "1番は、酸素の入った環に長い炭素の鎖が付いたアルファトコフェロールです。ビタミンイーの一つで、脂質の酸化を防ぐ働きがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2、はフラビリウム骨格を持つアントシアニジン、シアニジン、です。栄養機能食品の対象成分ではありません。",
+      "say": "2番は、環がつながったシアニジンです。植物の色素で、ここで問う栄養機能表示の対象ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、3、は二重結合を6つ持つ炭素数22の多価不飽和脂肪酸、ドコサヘキサエン酸、です。設問の機能表示が認められている成分ではありません。",
+      "say": "3番は、長い鎖に二重結合が六つあるディーエイチエーです。脂肪酸の一つです。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、4、はアスコルビン酸、ビタミンシー、です。ビタミンシーの機能表示は「皮膚や粘膜の健康維持を助けるとともに、抗酸化作用を持つ」という趣旨で、脂質の酸化防止をうたう表示ではありません。",
+      "say": "4番は、小さな環と複数の水酸基があるビタミンシーです。栄養機能表示では、皮膚や粘膜の健康などに関する別の文言を使います。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、5、は単糖2つがベータマイナス1、4結合した二糖類、ラクトース、です。栄養機能食品の対象成分ではありません。",
+      "say": "5番は、糖が二つつながった乳糖です。牛乳に含まれる糖で、この機能表示の成分ではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "栄養機能食品では、表示にある働きと、その表示が認められた栄養素を対応させます。",
+      "say": "食品の機能表示で、体の脂質を酸化から守ると示される栄養素は、ビタミンイーです。",
       "transform_codes": []
     }
   ],
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "構造式⑴（原本ページ画像の⑴を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑵（原本ページ画像の⑵を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑶（原本ページ画像の⑶を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑷（原本ページ画像の⑷を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑸（原本ページ画像の⑸を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -268,5 +268,31 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "機能表示に出るビタミン",
+      "rows": [
+        [
+          "E・α-トコフェロール",
+          "脂質を酸化から守る"
+        ],
+        [
+          "C・アスコルビン酸",
+          "皮膚や粘膜の健康維持など"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p24.webp"
   ]
 }

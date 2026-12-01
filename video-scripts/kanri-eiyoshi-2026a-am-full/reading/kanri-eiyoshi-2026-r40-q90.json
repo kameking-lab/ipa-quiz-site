@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番「卵は、卵黄から全卵へと進める」という選択肢です。",
+      "say": "正解は4番。離乳中期は卵黄から全卵へ進めます。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、卵は卵黄、固ゆで、から始め、中期にかけて卵黄から全卵へと進めていく。",
+      "say": "4番は、卵を卵黄から全卵へ進めるという内容です。固ゆでの卵黄から始め、子どもの様子を見ながら全卵に進めます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、離乳食を1日3回にするのは離乳後期、9から11か月頃、からです。中期は1日2回が目安。",
+      "say": "1番は、離乳食を1日3回にするという内容です。中期は1日2回が目安で、3回に進めるのは9か月から11か月ごろの後期です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、離乳中期は母乳または育児用ミルクを子どもの欲するままに、あるいは一定の回数与える時期であり、母乳を完了する時期ではありません。",
+      "say": "2番は、母乳をやめるという内容です。中期も、離乳食に加えて母乳や育児用ミルクを与えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、歯ぐきでつぶせる固さは離乳後期の目安です。中期は舌でつぶせる固さが目安。",
+      "say": "3番は、歯ぐきでつぶせる固さとしました。後期の目安です。中期は舌でつぶせる固さにします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、離乳中期の進め方の目安は、離乳食を1日2回とし、舌でつぶせる固さのものを与え、卵は卵黄から全卵へ進めるといった内容です。離乳食を与えるときは、くぼみの浅い、平らに近い、スプーンを下唇にのせ、子どもが上唇を閉じて取り込むのを待つのが一般的とされ、丸み、くぼみ、のあるスプーンを使うことは目安として示されていない。",
+      "say": "5番は、くぼみのあるスプーンを使うという内容です。唇で食べ物を取り込みやすいよう、離乳食を口へ運ぶときはくぼみの浅いスプーンを使います。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "授乳、離乳の支援ガイド、2019年改定版、による離乳中期、生後7から8か月頃、の目安を問う問題。",
+      "say": "離乳中期は生後7か月から8か月ごろです。1日2回を目安に、舌でつぶせる固さの食事を進めます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "離乳食は、１日３回にする。",
       "error_span": "離乳食は、１日３回にする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "母乳を完了する。",
       "error_span": "母乳を完了する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "卵は、卵黄から全卵へと進める。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "丸み（くぼみ）のある離乳食用スプーンを使用する。",
       "error_span": "丸み（くぼみ）のある離乳食用スプーンを使用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -232,6 +232,29 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "離乳中期と後期の目安",
+      "rows": [
+        [
+          "中期（7〜8か月ごろ）",
+          "1日2回。舌でつぶせる固さ"
+        ],
+        [
+          "後期（9〜11か月ごろ）",
+          "1日3回。歯ぐきでつぶせる固さ"
+        ]
+      ]
     }
   ]
 }

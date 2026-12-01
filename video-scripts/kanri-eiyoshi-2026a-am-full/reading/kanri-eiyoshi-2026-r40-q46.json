@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、トリプトファンです。",
+      "say": "正解は5番。必須アミノ酸のトリプトファンです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、トリプトファン、トリプトファン、はナイアシンに変換される必須アミノ酸で、ナイアシン当量の算出に用いられる。",
+      "say": "5番はトリプトファンでした。必須アミノ酸は体で十分作れず、食事から取る必要があります。トリプトファンの一部はナイアシンに変わります。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、グルタミックアシッド、グルタミン酸、は非必須アミノ酸で、ナイアシン当量の算出には用いない。",
+      "say": "1番はグルタミン酸です。うま味にも関係するアミノ酸ですが、この当量の計算には使いません。",
       "transform_codes": [
         "format",
         "label"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、グリシン、グリシン、は非必須アミノ酸で、ナイアシンの前駆体ではありません。",
+      "say": "2番はグリシンです。体でも作れるアミノ酸で、ナイアシンの材料として数えません。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、リジン、リシン、は必須アミノ酸だが、ナイアシンの合成材料ではありません。",
+      "say": "3番はリシンです。必須アミノ酸ですが、ナイアシンを作る材料にはなりません。",
       "transform_codes": [
         "format",
         "label"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、スレオニン、トレオニン、は必須アミノ酸だが、ナイアシン当量の算出には用いない。",
+      "say": "4番はトレオニンです。こちらも必須ですが、ナイアシンへ変わる種類ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ナイアシンは体内で必須アミノ酸のトリプトファンから一部合成され、その変換比は重量比でおよそ60分の1とされる。",
+      "say": "ナイアシン当量は、食品にもともとあるナイアシンに、体内でトリプトファンから作れる分を加えた考え方です。",
       "transform_codes": []
     }
   ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "glutamic acid",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "glycine",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "lysine",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "threonine",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -259,6 +259,29 @@
       "literal": "tryptophan",
       "meaning": "略号・文字・単位の読み",
       "reading": "トリプトファン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "ナイアシン当量に数えるもの",
+      "rows": [
+        [
+          "食品から",
+          "食品中のナイアシン"
+        ],
+        [
+          "体内で作る分",
+          "トリプトファンから作れるナイアシン分"
+        ]
+      ]
     }
   ]
 }

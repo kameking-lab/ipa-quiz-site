@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「アルファ、ラクトアルブミンは、ホエーたんぱく質の約20パーセントを占める」という選択肢です。",
+      "say": "正解は2番。アルファラクトアルブミンがホエーたんぱく質の約20パーセントを占めます。",
       "transform_codes": [
         "format",
         "label",
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アルファ、ラクトアルブミンはホエーたんぱく質の約20パーセントを占める。",
+      "say": "2番は、ホエーたんぱく質のうち約2割がアルファラクトアルブミンという内容です。ホエーは、牛乳を固めたとき残る液体です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、カゼインは牛乳たんぱく質の約80パーセントを占める。約20パーセントはホエーたんぱく質です。",
+      "say": "1番は、カゼインが全たんぱく質の2割としました。牛乳のたんぱく質では、カゼインは約8割です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、乳糖はラクターゼ、ベータ、ガラクトシダーゼ、によってグルコースとガラクトースに加水分解される。スクラーゼはショ糖を分解する酵素です。",
+      "say": "4番は、乳糖をスクラーゼが分解するとしました。乳糖をブドウ糖とガラクトースに分けるのはラクターゼです。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、牛乳は水の中に脂肪球が分散した水中油滴、オー毎ダブリュー、型エマルションです。油中水滴、ダブリュー毎オー、型はバターなどです。",
+      "say": "5番は、水の粒が油に散った形としました。牛乳では、水の中に乳脂肪の小さな粒が散っています。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、牛乳の脂質の大部分、約98パーセント、はトリグリセリドです。",
+      "say": "3番は、トリグリセリドを脂質の2パーセントとしています。これは乳脂肪の大部分を占めます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "牛乳のたんぱく質は約80パーセントがカゼイン、約20パーセントがホエー、乳清、たんぱく質です。",
+      "say": "牛乳の成分を割合で読むときは、牛乳全体、全たんぱく質、ホエー部分のどれを分母にするかを確かめます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "カゼインは、たんぱく質の約20％を占める。",
       "error_span": "カゼインは、たんぱく質の約20％を占める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "α─ラクトアルブミンは、ホエーたんぱく質の約20％を占める。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "乳糖は、スクラーゼによって加水分解される。",
       "error_span": "乳糖は、スクラーゼによって加水分解される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "油中水滴（W/O）型エマルションである。",
       "error_span": "油中水滴（W/O）型エマルションである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -279,6 +279,37 @@
       "literal": "W/O",
       "meaning": "油中水滴型の表記",
       "reading": "ダブリュー、オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "牛乳の成分と構造",
+      "rows": [
+        [
+          "カゼイン",
+          "全たんぱく質の約80％"
+        ],
+        [
+          "α-ラクトアルブミン",
+          "ホエーたんぱく質の約20％"
+        ],
+        [
+          "乳糖",
+          "ラクターゼで分解"
+        ],
+        [
+          "乳脂肪",
+          "小さな粒として水中に分散"
+        ]
+      ]
     }
   ]
 }

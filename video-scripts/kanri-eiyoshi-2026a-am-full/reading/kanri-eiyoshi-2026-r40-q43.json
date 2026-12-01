@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「食物繊維含量は、精白米より半つき米で多い」という選択肢です。",
+      "say": "正解は3番。半つき米はぬかを一部残すので、精白米より食物繊維が多くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、半つき米はぬか層が一部残っているため、精白米より食物繊維含量が多い。",
+      "say": "3番は、精白米より半つき米に食物繊維が多いという内容です。半つき米は、米の表面のぬかが一部残ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、もち米のでん粉はほぼアミロペクチンのみで、アミロース含量はうるち米のほうが多い。",
+      "say": "2番は、もち米の方がアミロースが多いとしています。もち米のでん粉は、ほとんどが枝分かれしたアミロペクチンです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、無洗米は精白米の表面のぬかを除いたもので、脂質の多いぬか層や胚芽を含む玄米よりも脂質含量は少ない。",
+      "say": "4番は、無洗米は玄米より油が多いという内容です。玄米には、脂質が多いぬかや胚芽が残っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、胚芽精米は胚芽を残して精白したもので、ビタミンビー1含量は精白米より多い。",
+      "say": "5番は、ビタミンビーワンが精白米に多いとしました。胚芽に含まれるので、胚芽を残した米の方が多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、日本食品標準成分表では、陸稲米のほうが水稲米よりたんぱく質含量が多い。",
+      "say": "1番は、水田で育つ米が、畑で育つ米よりたんぱく質が多いとしました。食品成分表では、陸稲米の方が多くなっています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "米は精白、搗精、が進むほど、ぬか層や胚芽に多い食物繊維、脂質、ビタミンビー1、ミネラルが減少する。",
+      "say": "米の外側のぬかや胚芽がどれだけ残るかで、食物繊維や脂質、ビタミンの量は変わります。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "アミロース含量は、うるち米よりもち米で多い。",
       "error_span": "アミロース含量は、うるち米よりもち米で多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "食物繊維含量は、精白米より半つき米で多い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂質含量は、玄米より無洗米で多い。",
       "error_span": "脂質含量は、玄米より無洗米で多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンB1含量は、胚芽精米より精白米で多い。",
       "error_span": "ビタミンB1含量は、胚芽精米より精白米で多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -222,6 +222,37 @@
       "literal": "B1",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "米の種類と残る成分",
+      "rows": [
+        [
+          "半つき米",
+          "ぬかが一部残り食物繊維が多い"
+        ],
+        [
+          "玄米",
+          "ぬかや胚芽が残り、無洗米より脂質が多い"
+        ],
+        [
+          "胚芽精米",
+          "胚芽が残りビタミンB1が多い"
+        ],
+        [
+          "もち米",
+          "でん粉はほぼアミロペクチン"
+        ]
+      ]
     }
   ]
 }

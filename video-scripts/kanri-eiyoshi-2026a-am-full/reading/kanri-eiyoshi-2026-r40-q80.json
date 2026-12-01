@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「代謝水は、水分出納における供給源となる」という選択肢です。",
+      "say": "正解は2番。代謝水は体に水分を補う供給源です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、代謝水は栄養素の酸化により体内で生成され、水分出納では飲料水、食物中の水と並ぶ供給、摂取、側の要素となる。",
+      "say": "2番は、代謝水が供給源になるという内容です。体は糖質や脂質などをエネルギーとして使う反応で水を作ります。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、代謝水は糖質、脂質、たんぱく質の酸化によって生じるため、その量は酸化される栄養素の量、エネルギー代謝量、に依存し、水分摂取量に比例するものではありません。",
+      "say": "1番は、飲む量に比例して代謝水が増えるとしました。代謝水の量は、エネルギーとして使う栄養素の量や種類で変わります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、可避尿量は水分摂取量に応じて増減する。水分摂取量の影響を受けにくいのは、老廃物の排泄に最低限必要な不可避尿量です。",
+      "say": "3番は、可避尿量が水分摂取量の影響を受けないとしました。可避尿量は必要最低限を超えて出る尿で、飲む量に応じて増減します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、不感蒸泄は皮膚や呼気から意識されずに失われる水分であり、発汗は含まない。",
+      "say": "4番は、不感蒸泄に発汗を含むとしました。不感蒸泄とは、息や皮膚などから普段意識せずに失う水分で、汗として出る分とは分けて数えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、最低限必要な水分摂取量を考える際には、不可避尿量と不感蒸泄量、などの損失、から、体内で生じる代謝水の量を差し引く必要があるため、両者の単純な和にはならない。",
+      "say": "5番は、必要最低限の水分摂取量を最低限の尿量と不感蒸泄の合計としました。体内で作る代謝水もあるので、その分を差し引いて摂取量を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水分の出入りの構成要素を問う問題。",
+      "say": "体の水分の出入りを考えるときは、飲食でとる水に、体内で作る代謝水を足します。",
       "transform_codes": []
     }
   ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "代謝水の産生量は、水分摂取量に比例する。",
       "error_span": "代謝水の産生量は、水分摂取量に比例する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "代謝水は、水分出納における供給源となる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "可避尿量は、水分摂取量の影響を受けない。",
       "error_span": "可避尿量は、水分摂取量の影響を受けない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "不感蒸泄は、発汗を含む。",
       "error_span": "不感蒸泄は、発汗を含む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,8 +214,31 @@
       "verdict": "incorrect",
       "judgement_span": "不可避水分摂取量は、不可避尿量と不感蒸泄量の和に等しい。",
       "error_span": "不可避水分摂取量は、不可避尿量と不感蒸泄量の和に等しい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "水分の出入り",
+      "rows": [
+        [
+          "入る",
+          "飲み水、食事の水、代謝で作る水"
+        ],
+        [
+          "出る",
+          "尿、便、汗、皮膚や呼気からの蒸発"
+        ]
+      ]
     }
   ]
 }

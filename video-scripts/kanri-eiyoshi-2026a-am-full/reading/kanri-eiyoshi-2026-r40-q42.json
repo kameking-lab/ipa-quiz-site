@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「ニューモシスチス肺炎は、日和見感染症である」という選択肢です。",
+      "say": "正解は3番。ニューモシスチス肺炎は日和見感染症です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ニューモシスチス肺炎は免疫不全状態で発症する日和見感染症です。",
+      "say": "3番はニューモシスチス肺炎です。健康なときには病気を起こしにくくても、免疫の働きが弱い人に肺炎を起こすことがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、梅毒はスピロヘータの一種である梅毒トレポネーマ、細菌、による感染症で、寄生虫感染症ではありません。",
+      "say": "1番は、梅毒を寄生虫の感染としました。梅毒は、トレポネーマという細菌が原因です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、マイコプラズマは細胞壁をもたない細菌であり、マイコプラズマ肺炎は細菌感染症です。",
+      "say": "2番は、マイコプラズマ肺炎をウイルスの感染としました。マイコプラズマは細胞壁を持たない細菌です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、結核は古くから知られる感染症で、いったん減少した後に再び問題となった再興感染症の代表例です。",
+      "say": "4番は、結核を新興感染症としました。結核は昔から知られ、再び公衆衛生上の問題となる再興感染症の例です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、再興感染症は、かつて流行し一時は制圧されたとみられたが、再び増加して公衆衛生上の問題となった感染症を指し、結核、マラリア、デング熱、狂犬病などが代表例として挙げられる。風疹はワクチンで予防可能な既知のウイルス感染症であり、一般に再興感染症の代表例には含まれません。",
+      "say": "5番は、風疹を再興感染症としました。この設問での再興感染症の代表例は、結核などです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "病原体の種類と感染症の分類を問う問題。",
+      "say": "日和見感染症は、病原体への抵抗力が落ちたときに起こりやすい感染症です。",
       "transform_codes": []
     }
   ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "梅毒は、寄生虫感染症である。",
       "error_span": "梅毒は、寄生虫感染症である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "マイコプラズマ肺炎は、ウイルス感染症である。",
       "error_span": "マイコプラズマ肺炎は、ウイルス感染症である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "ニューモシスチス肺炎は、日和見感染症である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "結核は、新興感染症である。",
       "error_span": "結核は、新興感染症である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -210,8 +210,35 @@
       "verdict": "incorrect",
       "judgement_span": "風疹は、再興感染症である。",
       "error_span": "風疹は、再興感染症である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "感染症を表す用語",
+      "rows": [
+        [
+          "日和見",
+          "免疫が弱くなったときに発症しやすい"
+        ],
+        [
+          "新興",
+          "新しく公衆衛生上の問題となった感染症"
+        ],
+        [
+          "再興",
+          "一度減少し、再び公衆衛生上の問題となる"
+        ]
+      ]
     }
   ]
 }

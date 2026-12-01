@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「国民生活基礎調査の健康票では、自己申告による傷病名が把握される」という選択肢です。",
+      "say": "正解は5番。国民生活基礎調査の健康票では、自分で申告した通院中の傷病名などを把握します。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、国民生活基礎調査の健康票では、世帯員が自己申告した通院中の傷病名などが把握される。",
+      "say": "5番は、国民生活基礎調査で傷病名を自分で答えるという内容です。健康票では、本人の自覚症状や通院中の病気などを尋ねます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、患者調査は3年に1回だが、国民生活基礎調査は毎年実施され、3年ごとに大規模調査が行われる。",
+      "say": "1番は、どちらも3年に1回としています。患者調査は3年ごとで、国民生活基礎調査は毎年、大規模調査は3年ごとです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、自覚症状のある人の割合、有訴者率、は国民生活基礎調査の健康票で示される。",
+      "say": "2番は、症状を感じている人の割合が患者調査で分かるという内容です。これは世帯に尋ねる国民生活基礎調査で分かります。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、患者調査は医療施設を受療した患者を数えるため、受診しない人が多い疾病の患者数は実際より少なく見積もられる。",
+      "say": "3番は、受診しない人が多い病気ほど患者数を多く見積もるという説明です。受診者を数えると、受診しない人は数に入りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、介護が必要となった原因は国民生活基礎調査、介護票、で把握される。",
+      "say": "4番は、介護が必要になった原因を患者調査が把握するという内容です。その情報を尋ねるのは国民生活基礎調査の介護票です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "患者調査は医療施設を対象に、調査日に受療した患者を把握する3年ごとの調査です。",
+      "say": "患者調査は医療機関で受診した人、国民生活基礎調査は世帯で暮らす人から、情報を集めます。",
       "transform_codes": []
     }
   ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "いずれも３年に１回行われる。",
       "error_span": "いずれも３年に１回行われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "患者調査では、自覚症状のある人の割合が示される。",
       "error_span": "患者調査では、自覚症状のある人の割合が示される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "患者調査では、受診しない人が多い疾病の患者数は、実際よりも多く見積もられる。",
       "error_span": "患者調査では、受診しない人が多い疾病の患者数は、実際よりも多く見積もられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,8 +212,35 @@
       "verdict": "correct",
       "judgement_span": "国民生活基礎調査の健康票では、自己申告による傷病名が把握される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "2つの保健統計調査",
+      "rows": [
+        [
+          "患者調査",
+          "医療施設で受診した人。3年ごと"
+        ],
+        [
+          "国民生活基礎調査",
+          "世帯を対象。毎年で3年ごとに大規模"
+        ],
+        [
+          "健康票・介護票",
+          "自覚症状や通院の傷病名、介護の原因"
+        ]
+      ]
     }
   ]
 }

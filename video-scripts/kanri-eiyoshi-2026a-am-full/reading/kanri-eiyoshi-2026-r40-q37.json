@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「妊娠高血圧症候群では、初産はリスク因子である」という選択肢です。",
+      "say": "正解は1番。初めて出産することは、妊娠高血圧症候群のリスク因子です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、初産は妊娠高血圧症候群のリスク因子の一つです。",
+      "say": "1番は、初産が妊娠高血圧症候群の危険因子という内容です。初めて妊娠、出産する場合に、起こりやすさを考える項目です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、妊娠高血圧症候群では胎盤の循環不全により、胎児発育不全、低出生体重児、となることが多い。巨大児は母体の高血糖、糖代謝異常、と関連する。",
+      "say": "2番は、妊娠高血圧で胎児が大きくなりやすいとしています。胎盤への血液の流れが不足し、成長が遅れる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、現行の分類、日本妊娠高血圧学会、日本産科婦人科学会による2018年の改訂、では、重症度は血圧値や母体の臓器障害などで判定し、尿たんぱくの多寡は重症度の判定に用いない。",
+      "say": "3番は、尿たんぱくの量で重症度を決めるとしています。現在の分類では、血圧や臓器の異常などから判断します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、妊娠糖尿病は、妊娠中に初めて発見または発症した「糖尿病に至っていない」糖代謝異常であり、妊娠中に診断された明らかな糖尿病は含まない。",
+      "say": "4番は、明らかな糖尿病を妊娠糖尿病に含めるという内容です。妊娠糖尿病は、糖尿病と診断するほどではない糖代謝の異常を指します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、妊娠糖尿病の治療は食事療法が基本で、血糖管理が不十分な場合はインスリンを用います。わが国では経口血糖降下薬は原則として用いない。",
+      "say": "5番は、飲み薬で血糖を下げるという内容です。食事療法が基本で、十分に管理できない場合はインスリンを使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "妊娠高血圧症候群、エイチディーピー、は、初産婦、高年妊娠、肥満、多胎妊娠、高血圧、糖尿病、腎疾患の既往などがリスク因子とされる。",
+      "say": "妊娠中の高血圧と血糖の異常は、それぞれ別の基準で診断し、胎児への影響や対応も異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "妊娠高血圧症候群では、初産はリスク因子である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "妊娠高血圧症候群では、胎児は巨大児であることが多い。",
       "error_span": "妊娠高血圧症候群では、胎児は巨大児であることが多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "妊娠高血圧症候群では、尿たんぱく量に基づき重症度を判定する。",
       "error_span": "妊娠高血圧症候群では、尿たんぱく量に基づき重症度を判定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "妊娠糖尿病には、妊娠中に診断された明らかな糖尿病が含まれる。",
       "error_span": "妊娠糖尿病には、妊娠中に診断された明らかな糖尿病が含まれる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "妊娠糖尿病では、経口血糖降下薬を使用する。",
       "error_span": "妊娠糖尿病では、経口血糖降下薬を使用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -224,6 +224,29 @@
       "literal": "HDP",
       "meaning": "略号・文字・単位の読み",
       "reading": "エイチディーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "妊娠中の血圧と血糖",
+      "rows": [
+        [
+          "妊娠高血圧症候群",
+          "初産はリスク。胎児の発育に注意"
+        ],
+        [
+          "妊娠糖尿病",
+          "明らかな糖尿病と区別。食事療法が基本"
+        ]
+      ]
     }
   ]
 }

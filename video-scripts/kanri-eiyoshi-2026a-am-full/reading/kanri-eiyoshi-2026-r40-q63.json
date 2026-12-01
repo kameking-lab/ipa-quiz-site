@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「調理操作は、大豆の吸水、軟化。浸漬液は、0.2から0.3パーセント重曹水」という選択肢です。",
+      "say": "正解は5番。大豆の吸水と軟化に、0.2から0.3パーセントの重曹水を用います。",
       "transform_codes": [
         "format",
         "label",
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、0.2から0.3パーセント程度の重曹水に浸すと、大豆の吸水と軟化が促される。",
+      "say": "5番は、大豆を薄い重曹水に浸す方法です。重曹水は弱いアルカリ性で、豆が水を吸ってやわらかくなるのを助けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.5パーセント食塩水は野菜の細胞液より浸透圧が低いので、細胞は水を吸ってしまい、脱水は起こらない。生野菜を脱水させるには、より高い濃度の食塩をふる、または食塩水に浸す必要がある。",
+      "say": "1番は、生野菜から水を抜くため、0.5パーセントの食塩水を使うとしました。この濃度では細胞の外の濃さが低く、水を引き出しにくくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、干ししいたけは、冷水、低温の水、でゆっくり戻すのがよいとされる。高い温度の湯で戻すと、うま味成分のグアニル酸が分解されて減りやすく、風味が落ちる。",
+      "say": "2番は、干ししいたけを40度から60度の湯で戻す案です。冷たい水で時間をかけて戻す方法が使われます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、あさりは海水性の貝なので、海水と同じくらいの約3パーセントの食塩水で砂出しする。水道水では十分に砂を吐かない。",
+      "say": "3番は、アサリを水道水で砂出しする案です。海に住む貝なので、海水に近い塩水を使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、魚肉の霜降りは、熱湯をかけたり熱湯にさっとくぐらせたりして表面を凝固させ、臭みやぬめりを除く操作です。酢水には浸さない。",
+      "say": "4番は、魚の霜降りを酢水でする案です。表面にさっと熱湯をかけるなどして、ぬめりや臭みを落とします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浸漬では、浸透圧、温度、ピーエイチが食品にどう作用するかを理解しておくことが大切です。",
+      "say": "浸す液を選ぶときは、水を吸わせる、塩で水を出す、臭みを取るなど、作業の目的を確かめます。",
       "transform_codes": [
         "label"
       ]
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "細切した生野菜の脱水　―　0. 5％食塩水",
       "error_span": "細切した生野菜の脱水　―　0. 5％食塩水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "干ししいたけの吸水・膨潤　―　40～60℃の湯",
       "error_span": "干ししいたけの吸水・膨潤　―　40～60℃の湯",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "あさりの砂出し　―　水道水",
       "error_span": "あさりの砂出し　―　水道水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "魚肉の霜降り　―　３％酢水",
       "error_span": "魚肉の霜降り　―　３％酢水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "大豆の吸水・軟化　―　0. 2～0. 3％重曹水",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -249,6 +249,37 @@
       "literal": "pH",
       "meaning": "水素イオン指数の表記",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食材を浸す目的と液",
+      "rows": [
+        [
+          "大豆の吸水・軟化",
+          "0.2〜0.3％の重曹水"
+        ],
+        [
+          "干ししいたけの吸水",
+          "低温の水"
+        ],
+        [
+          "アサリの砂出し",
+          "海水に近い食塩水"
+        ],
+        [
+          "魚の霜降り",
+          "熱湯で表面を処理"
+        ]
+      ]
     }
   ]
 }

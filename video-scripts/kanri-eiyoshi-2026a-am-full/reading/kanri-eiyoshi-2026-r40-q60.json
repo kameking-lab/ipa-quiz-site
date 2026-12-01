@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「アミラーゼは、果汁の清澄化に用いられる」という選択肢です。",
+      "say": "正解は1番。果汁を澄ませるために、アミラーゼを使うという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、果汁の清澄化に主に用いるのはペクチナーゼです。アミラーゼの代表的な用途はでん粉の糖化です。",
+      "say": "1番は、果汁を澄ませるのにアミラーゼを使うという内容です。通常、にごりに関わるペクチンを分解するペクチナーゼを使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ナリンギナーゼは、柑橘類の苦味成分であるナリンギンを分解し、苦味を除くのに用いられる。",
+      "say": "2番は、柑橘の苦味をナリンギナーゼで減らすという内容です。苦味を生むナリンギンを分解します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、レンニン、キモシン、はκ、カゼインを分解して乳を凝固させるため、チーズ製造に用いられる。",
+      "say": "3番は、チーズにレンニンを用いるという説明です。キモシンとも呼び、牛乳のたんぱく質に作用して乳を固めます。",
       "transform_codes": [
         "format",
         "label"
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、トランスグルタミナーゼはたんぱく質どうしを架橋するため、成型肉などの結着に用いられる。",
+      "say": "4番は、成型肉にトランスグルタミナーゼを使うという内容です。たんぱく質を互いに結び付けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、インベルターゼはショ糖をぶどう糖と果糖に加水分解するため、転化糖の製造に用いられる。",
+      "say": "5番は、インベルターゼで転化糖を作るという内容です。ショ糖をブドウ糖と果糖に分けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "果汁を清澄化する際には、主にペクチナーゼでペクチンを分解して濁りを除く。",
+      "say": "加工に用いる酵素は、何を分解するか、何をつなぐかを食品の変化と結び付けます。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "アミラーゼは、果汁の清澄化に用いられる。",
       "error_span": "アミラーゼは、果汁の清澄化に用いられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナリンギナーゼは、柑橘類の苦味除去に用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "レンニンは、チーズの製造に用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "トランスグルタミナーゼは、成型肉の製造に用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "インベルターゼは、転化糖の製造に用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -220,6 +220,37 @@
       "literal": "-",
       "meaning": "語句の区切りまたは対応",
       "reading": "短い区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食品加工に使う酵素",
+      "rows": [
+        [
+          "ペクチナーゼ",
+          "ペクチンを分解し果汁を澄ませる"
+        ],
+        [
+          "ナリンギナーゼ",
+          "柑橘の苦味成分を分解"
+        ],
+        [
+          "レンニン",
+          "乳を固める"
+        ],
+        [
+          "インベルターゼ",
+          "ショ糖を分解し転化糖を作る"
+        ]
+      ]
     }
   ]
 }

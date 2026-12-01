@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「ビタミンディー」という選択肢です。",
+      "say": "正解は2番。ビタミンディーの目安量は、くる病予防などをもとに定めます。",
       "transform_codes": [
         "format",
         "label"
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビタミンディーの目安量は母乳中の濃度かける哺乳量ではなく、くる病の予防などの観点から、日照の少ない乳児でも必要な量として設定されている。",
+      "say": "2番はビタミンディーです。日光を浴びて皮膚で作る分にも差があります。乳児の目安量は、くる病の予防などに必要な量をもとにしています。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0から5か月のたんぱく質の目安量は、母乳中のたんぱく質濃度に基準哺乳量を乗じて算出されている。",
+      "say": "1番はたんぱく質です。母乳に含まれる濃度に、1日当たりの基準となる哺乳量を掛けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、カルシウムの目安量は、母乳中のカルシウム濃度に基準哺乳量を乗じて算出されている。",
+      "say": "4番はカルシウムです。骨の材料にもなりますが、この月齢の目安量は母乳の濃度と哺乳量から求めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、葉酸の目安量は、母乳中の葉酸濃度に基準哺乳量を乗じて算出されている。",
+      "say": "3番は葉酸です。母乳1リットルに含まれる量に、1日の哺乳量をリットルで掛けると、摂取量を見積もれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、亜鉛の目安量は、母乳中の亜鉛濃度に基準哺乳量を乗じて算出されている。",
+      "say": "5番は亜鉛です。母乳にどれだけ含まれるかを、1日に飲む母乳の量と組み合わせて求めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乳児、0から5か月、の目安量、エーアイ、は、多くの栄養素で母乳中の濃度に基準哺乳量、0.78エル毎日、を乗じて算出される。",
+      "say": "生後0か月から5か月では、多くの栄養素を母乳の濃度と飲む量から見積もります。ビタミンディーは骨の発育から必要量を考えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "たんぱく質",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "カルシウム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -261,6 +261,29 @@
       "literal": "/",
       "meaning": "比、単位の分母、または併記",
       "reading": "毎"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "0〜5か月の目安量の決め方",
+      "rows": [
+        [
+          "母乳の濃度 × 哺乳量",
+          "たんぱく質、葉酸、カルシウム、亜鉛"
+        ],
+        [
+          "くる病の予防など",
+          "ビタミンD"
+        ]
+      ]
     }
   ]
 }

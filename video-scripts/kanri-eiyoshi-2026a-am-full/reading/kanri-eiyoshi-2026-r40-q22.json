@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「サイクリックエーエムピーは、プロテインキナーゼエーを活性化する」という選択肢です。",
+      "say": "正解は5番。サイクリックエーエムピーが、プロテインキナーゼエーを働かせます。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、サイクリックエーエムピーはプロテインキナーゼエーの調節サブユニットに結合し、触媒サブユニットを解離、活性化させる。",
+      "say": "5番は、サイクリックエーエムピーによるプロテインキナーゼエーの活性化です。この小さな分子が結合すると、酵素が働ける状態になります。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アドレナリンは水溶性で細胞膜を通過しないため、受容体、アルファ、ベータアドレナリン受容体、は細胞膜上のジーたんぱく質共役型受容体です。",
+      "say": "1番は、アドレナリンが核内の受容体へ結合するとしています。アドレナリンが結合するのは、細胞膜の受容体です。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、グルカゴン受容体はジーたんぱく質共役型受容体であり、チロシンキナーゼとしては働かない。",
+      "say": "3番は、グルカゴンの受容体をチロシンキナーゼとしています。これは、細胞内のジーたんぱく質を介して信号を伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、サイクリックエーエムピーはエーティーピーからアデニル酸シクラーゼによってつくられる。ホスホリパーゼシーはイノシトール三リン酸とジアシルグリセロールを生成する。",
+      "say": "4番は、ホスホリパーゼシーがサイクリックエーエムピーを作るという記述です。作るのはアデニル酸シクラーゼです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、インスリン受容体は細胞膜上のチロシンキナーゼ型受容体です。",
+      "say": "2番は、インスリンの受容体をジーたんぱく質共役型としました。この受容体自体が、たんぱく質にリン酸を付ける酵素です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アドレナリンやグルカゴンの受容体はジーたんぱく質共役型受容体で、Gsたんぱく質を介してアデニル酸シクラーゼを活性化しサイクリックエーエムピーを生成する。",
+      "say": "ホルモンの情報は受容体が受け取り、細胞の中では別の分子が信号を伝えます。",
       "transform_codes": [
         "label"
       ]
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "アドレナリンの受容体は、核内受容体である。",
       "error_span": "アドレナリンの受容体は、核内受容体である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "グルカゴンの受容体は、チロシンキナーゼとして働く。",
       "error_span": "グルカゴンの受容体は、チロシンキナーゼとして働く。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "cAMP は、ホスホリパーゼC によりつくられる。",
       "error_span": "cAMP は、ホスホリパーゼC によりつくられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "cAMP は、プロテインキナーゼA を活性化する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -262,6 +262,33 @@
       "literal": "ATP",
       "meaning": "略号・文字・単位の読み",
       "reading": "エーティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "cAMPを使う情報伝達",
+      "rows": [
+        [
+          "受容体",
+          "細胞の外からホルモンの合図を受ける"
+        ],
+        [
+          "合成",
+          "アデニル酸シクラーゼがcAMPを作る"
+        ],
+        [
+          "細胞内の反応",
+          "cAMPがプロテインキナーゼAを活性化"
+        ]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「反応の分類は、ローマ数字の2型。疾患または検査は、自己免疫性溶血性貧血」という選択肢です。",
+      "say": "正解は2番。自己免疫性溶血性貧血は、ツー型アレルギーに分類されます。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、自己免疫性溶血性貧血は、自己抗体と補体などにより赤血球が破壊されるローマ数字の2型アレルギーです。",
+      "say": "2番は、自己免疫性溶血性貧血とツー型です。免疫の抗体が自分の赤血球に反応し、赤血球が壊されることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、バセドウ病はティーエスエイチ受容体に対する自己抗体が受容体を刺激して起こり、ローマ数字の2型、刺激型としてブイ型と分類することもある、に分類される。ローマ数字の3型ではありません。",
+      "say": "3番は、バセドウ病をスリー型としました。抗体が甲状腺の受容体を刺激する病気で、ツー型の刺激型などに分類します。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ツベルクリン反応はティー細胞が関与するローマ数字の4型、遅延型、アレルギーを利用した検査です。",
+      "say": "4番は、ツベルクリン反応をスリー型としています。ティー細胞が関わり、時間をおいて現れるフォー型です。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、接触性皮膚炎は感作ティー細胞が関与するローマ数字の4型、遅延型、アレルギーです。",
+      "say": "1番は、接触性皮膚炎をワン型としました。皮膚が触れた物に対し時間をおいて起きる反応は、フォー型です。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アトピー型の気管支喘息はIgEが関与するアイ型、即時型、アレルギーです。",
+      "say": "5番は、気管支ぜんそくをフォー型としました。アトピー型では、アイジーイーが関わるワン型です。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アレルギー反応はアイ型、即時型、IgE、ローマ数字の2型、細胞傷害型、IgG毎IgM、ローマ数字の3型、免疫複合体型、ローマ数字の4型、遅延型、ティー細胞、に分類される。",
+      "say": "アレルギーの分類は、抗体が細胞に結びつく場合と、別の免疫反応で起こる場合を区別します。",
       "transform_codes": [
         "format",
         "formula",
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "Ⅱ型　―　自己免疫性溶血性貧血",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⅲ型　―　バセドウ病",
       "error_span": "Ⅲ型　―　バセドウ病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⅲ型　―　ツベルクリン反応",
       "error_span": "Ⅲ型　―　ツベルクリン反応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -270,6 +270,33 @@
       "literal": "/",
       "meaning": "比、単位の分母、または併記",
       "reading": "毎"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "免疫反応の型と例",
+      "rows": [
+        [
+          "1型",
+          "アトピー型の気管支ぜんそく"
+        ],
+        [
+          "2型",
+          "自己免疫性溶血性貧血"
+        ],
+        [
+          "4型",
+          "ツベルクリン反応や接触性皮膚炎"
+        ]
+      ]
     }
   ]
 }

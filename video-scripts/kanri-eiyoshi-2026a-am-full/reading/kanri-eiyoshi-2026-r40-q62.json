@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「レトルトパウチには、アルミニウムを使用しているものがある」という選択肢です。",
+      "say": "正解は2番。レトルトパウチには、アルミニウムを使ったものがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、レトルトパウチには、アルミ箔をはさんだ多層構造で遮光性と気体遮断性を高めたものがある。",
+      "say": "2番は、レトルトパウチにアルミニウムを使う内容です。何層かの材料を重ね、その間にアルミ箔を入れると光や気体を通しにくくできます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ティーエフエス、ティンフリースチール、は、スズの代わりに金属クロムとクロム酸化物でめっきした鋼板で、スズは使っていない。",
+      "say": "1番は、ティーエフエスにスズを使うとしました。名前にあるとおりスズを使わない鋼板で、クロムなどで表面を処理します。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ピーイーティーは強度や透明性に優れるが、ヒートシール性は低い。そのため、シール層にはポリエチレンやポリプロピレンを組み合わせる。",
+      "say": "3番は、ピーイーティーが熱で貼り合わせやすいとしました。強く透明ですが、密封する層には別の材料を組み合わせる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ポリスチレンは気体透過性が高く、気体遮断性は劣る。気体遮断性が高い材料には、エチレン、ビニルアルコール共重合体やポリ塩化ビニリデンなどがある。",
+      "say": "4番は、ポリスチレンが気体を通しにくいという内容です。気体を遮る力は高くありません。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、プラスチック製や紙製の容器包装、ピーイーティーボトルなどの識別表示、識別マーク、は、資源有効利用促進法で義務づけられている。任意ではありません。",
+      "say": "5番は、容器包装の材質などの識別表示が任意としています。対象となる容器包装は表示が必要です。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "包装材料は、材質ごとの特性、ヒートシール性、気体遮断性、耐熱性、と用途を対応させて理解する。",
+      "say": "食品を包む材料は、熱で閉じる力、ガスを通さない力、光を遮る力などを組み合わせて選びます。",
       "transform_codes": [
         "format"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "TFS 缶材には、スズを使用しているものがある。",
       "error_span": "TFS 缶材には、スズを使用しているものがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "レトルトパウチには、アルミニウムを使用しているものがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "PET は、ヒートシール性が優れている。",
       "error_span": "PET は、ヒートシール性が優れている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリスチレンは、気体遮断性が優れている。",
       "error_span": "ポリスチレンは、気体遮断性が優れている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "容器包装リサイクル法の対象となる容器包装の識別表示は、任意である。",
       "error_span": "容器包装リサイクル法の対象となる容器包装の識別表示は、任意である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -236,6 +236,37 @@
       "literal": "PET",
       "meaning": "略号・文字・単位の読み",
       "reading": "ピーイーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "包装資材と性質",
+      "rows": [
+        [
+          "アルミ箔",
+          "光や気体を通しにくい"
+        ],
+        [
+          "TFS",
+          "スズを使わない鋼板"
+        ],
+        [
+          "PET",
+          "透明で強い。密封には別の層を使う場合"
+        ],
+        [
+          "識別表示",
+          "対象の容器包装に必要"
+        ]
+      ]
     }
   ]
 }

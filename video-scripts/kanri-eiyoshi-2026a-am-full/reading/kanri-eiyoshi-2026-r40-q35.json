@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「骨格筋は、横紋を有する」という選択肢です。",
+      "say": "正解は2番。骨格筋にはしま模様の横紋があります。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、骨格筋はアクチンとミオシンが規則正しく配列しているため横紋を有する。",
+      "say": "2番は、骨格筋に横紋があるという内容です。アクチンとミオシンという細い構造が、規則正しく並ぶために見えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、肘関節の伸展は上腕三頭筋の収縮による。上腕二頭筋の収縮は肘関節の屈曲に働く。",
+      "say": "1番は、ひじを伸ばす筋を上腕二頭筋としました。二頭筋はひじを曲げ、三頭筋は伸ばす側に働きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ミトコンドリアを多く含み有酸素的なエネルギー産生に優れるのは遅筋線維、赤筋、です。速筋線維、白筋、は解糖系に依存する割合が大きい。",
+      "say": "3番は、速筋の方がミトコンドリアを多く含むとしました。長い時間働く遅筋の方に、酸素を使うこれらの小器官が多いです。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーティーピーを加水分解するエーティーピーアーゼ活性をもつのはミオシンの頭部です。アクチンには頭部はない。",
+      "say": "5番は、アクチンの頭でエーティーピーを分解するとしました。この分解を行うのはミオシンの頭です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、運動神経終末、神経筋接合部、の神経伝達物質はアセチルコリンです。",
+      "say": "4番は、運動神経の末端からアドレナリンが出るとしました。筋肉へ信号を伝えるのはアセチルコリンです。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "骨格筋と心筋は顕微鏡で横紋がみられる横紋筋であり、平滑筋には横紋がない。",
+      "say": "骨格筋は、繰り返し並んだたんぱく質が互いに動いて縮むため、しま模様が見えます。",
       "transform_codes": []
     }
   ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "肘関節の伸展は、上腕二頭筋の収縮による。",
       "error_span": "肘関節の伸展は、上腕二頭筋の収縮による。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "骨格筋は、横紋を有する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "速筋線維は、遅筋線維よりもミトコンドリアを多く含む。",
       "error_span": "速筋線維は、遅筋線維よりもミトコンドリアを多く含む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋収縮時には、アクチンの頭部でATP が加水分解される。",
       "error_span": "筋収縮時には、アクチンの頭部でATP が加水分解される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -224,6 +224,37 @@
       "literal": "ATP",
       "meaning": "略号・文字・単位の読み",
       "reading": "エーティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "骨格筋の動きに関わるもの",
+      "rows": [
+        [
+          "横紋",
+          "アクチンとミオシンの規則的な配列"
+        ],
+        [
+          "ATPを分解",
+          "ミオシンの頭部"
+        ],
+        [
+          "筋に指令を渡す物質",
+          "アセチルコリン"
+        ],
+        [
+          "ミトコンドリアが多い",
+          "遅筋線維"
+        ]
+      ]
     }
   ]
 }

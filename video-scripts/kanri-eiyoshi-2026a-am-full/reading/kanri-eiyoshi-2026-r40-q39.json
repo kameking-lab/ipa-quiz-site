@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「急性白血病では、出血傾向がみられる」という選択肢です。",
+      "say": "正解は5番。急性白血病では、出血しやすくなることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、急性白血病では血小板減少により出血傾向がみられる。",
+      "say": "5番は、急性白血病で出血しやすくなるという内容です。正常な血球が作られにくくなり、血を止める血小板が減ることが原因です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶血性貧血では赤血球の破壊でビリルビン産生が増え、尿中ウロビリノーゲンは増加する。",
+      "say": "1番は、溶血性貧血で尿中のウロビリノーゲンが減るとしました。赤血球が壊れてその材料が増え、尿中でも増えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、成人ティー細胞白血病、エーティーエル、はヒトティー細胞白血病ウイルス1型、エイチティーエルブイマイナス1、により起こる。ヒト免疫不全ウイルス、エイチアイブイ、はエイズの原因ウイルスです。",
+      "say": "2番は、成人ティー細胞白血病をエイチアイブイが原因としました。関係するのはヒトティー細胞白血病ウイルス1型です。",
       "transform_codes": [
         "format",
         "formula",
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、喫煙者では一酸化炭素ヘモグロビンの増加による組織の低酸素状態を代償して赤血球産生が増え、ヘモグロビン濃度は上昇しやすい。",
+      "say": "3番は、喫煙者でヘモグロビンが減るとしました。体が酸素不足を補うため赤血球を増やし、濃度が高くなることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、血友病は凝固因子、第ブイアイアイアイ因子または第アイエックス因子、の欠乏による疾患で、関節内出血や筋肉内出血などの深部出血が特徴的です。",
+      "say": "4番は、血友病で関節の中に出血しないという内容です。血を固める成分が足りないので、関節の中でも出血しやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "急性白血病では、白血病細胞が骨髄で増殖して正常な造血が抑制されるため、血小板減少による出血傾向、赤血球減少による貧血、正常白血球減少による易感染性がみられる。",
+      "say": "血液の病気では、血球が作られなくなるのか、壊されるのか、血を固める成分が足りないのかを見ます。",
       "transform_codes": []
     }
   ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶血性貧血では、尿中ウロビリノーゲンが減少する。",
       "error_span": "溶血性貧血では、尿中ウロビリノーゲンが減少する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "成人T 細胞白血病は、ヒト免疫不全ウイルスにより起こる。",
       "error_span": "成人T 細胞白血病は、ヒト免疫不全ウイルスにより起こる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "喫煙者では、ヘモグロビン濃度が低下する。",
       "error_span": "喫煙者では、ヘモグロビン濃度が低下する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "血友病では、関節内出血がみられない。",
       "error_span": "血友病では、関節内出血がみられない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "correct",
       "judgement_span": "急性白血病では、出血傾向がみられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -255,6 +255,33 @@
       "literal": "IX",
       "meaning": "略号・文字・単位の読み",
       "reading": "アイエックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "血液疾患で見られる変化",
+      "rows": [
+        [
+          "溶血性貧血",
+          "赤血球が壊れ、尿中ウロビリノーゲンが増える"
+        ],
+        [
+          "血友病",
+          "凝固因子が足りず、関節内出血など"
+        ],
+        [
+          "急性白血病",
+          "血小板が減り出血しやすい"
+        ]
+      ]
     }
   ]
 }

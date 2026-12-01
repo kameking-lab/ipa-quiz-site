@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「エンドサイトーシスは、膜動輸送である」という選択肢です。",
+      "say": "正解は5番。エンドサイトーシスは、膜の形を変えて物を取り込む膜動輸送です。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エンドサイトーシスは、膜の変形と小胞の形成による膜動輸送です。",
+      "say": "5番は、エンドサイトーシスが膜動輸送という内容です。細胞の膜がくぼみ、外の物を小さな袋に包んで取り込みます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、単純拡散は、物質が脂質二重層を直接通り抜けるもので、輸送体を必要としない。",
+      "say": "2番は、単純拡散に輸送体が必要としました。単純拡散では物が膜を直接通り抜けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、受動輸送は濃度勾配、電気化学的勾配、に従う輸送で、エーティーピーのエネルギーを必要としない。",
+      "say": "3番は、受動輸送でもエーティーピーが必要としました。受動輸送は濃さなどの差に従い、エーティーピーを直接使いません。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、二次性能動輸送は、ナトリウムイオン、ケープラス、ATPaseなどがエーティーピーを使ってつくったナトリウムイオンの濃度勾配を利用する。エーティーピーを直接使うのは一次性能動輸送です。",
+      "say": "4番は、二次性能動輸送がエーティーピーを直接使うという記述です。別の仕組みが作ったイオンの濃さの差を使います。",
       "transform_codes": [
         "format",
         "formula",
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、促進拡散は、輸送体を使いながら濃度勾配に従って物質を運ぶ受動輸送です。",
+      "say": "1番は、促進拡散を能動輸送としました。膜のたんぱく質の助けは借りますが、濃さの差に従う受動輸送です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "膜輸送は、受動輸送、単純拡散、促進拡散、能動輸送、一次性、二次性、膜動輸送、エンドサイトーシス、エキソサイトーシス、に分けて整理する。",
+      "say": "細胞が物を取り入れる方法は、物が膜を通り抜けるか、膜で包むか、エネルギーを使うかで区別します。",
       "transform_codes": [
         "format"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "単純拡散は、輸送担体（輸送体）を必要とする。",
       "error_span": "単純拡散は、輸送担体（輸送体）を必要とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "受動輸送は、ATP から生じるエネルギーを必要とする。",
       "error_span": "受動輸送は、ATP から生じるエネルギーを必要とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "二次性能動輸送は、ATP から生じるエネルギーを直接利用する。",
       "error_span": "二次性能動輸送は、ATP から生じるエネルギーを直接利用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "エンドサイトーシスは、膜動輸送である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -249,6 +249,37 @@
       "literal": "-",
       "meaning": "語句の区切りまたは対応",
       "reading": "短い区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "細胞膜を越える方法",
+      "rows": [
+        [
+          "単純拡散",
+          "膜を直接通る"
+        ],
+        [
+          "促進拡散",
+          "輸送体などを利用し濃さの差に従う"
+        ],
+        [
+          "2次性能動輸送",
+          "イオンの濃さの差を利用"
+        ],
+        [
+          "膜動輸送",
+          "膜で包んで取り込むなど"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「子宮内膜は、萎縮する」という選択肢です。",
+      "say": "正解は5番。更年期には子宮内膜が薄くなります。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エストロゲン分泌の低下により、子宮内膜は増殖しなくなり萎縮する。",
+      "say": "5番は、子宮内膜が萎縮するという内容です。子宮の内側にある膜はエストロゲンで厚くなるため、その分泌が減ると薄くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エストロゲンによる負のフィードバックが弱まるため、性腺刺激ホルモン放出ホルモン、GnRH、の分泌量は増加する。",
+      "say": "1番は、性腺刺激ホルモン放出ホルモンが減るとしました。エストロゲンが分泌を抑える働きが弱まり、このホルモンは増えます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同じく負のフィードバックの低下により、卵胞刺激ホルモン、エフエスエイチ、の分泌量は増加する。",
+      "say": "2番は、卵胞刺激ホルモンが減るとしました。卵巣から分泌を抑える信号が弱まり、脳下垂体から出る卵胞刺激ホルモンは増えます。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エストロゲンの減少により、エルディーエルコレステロールが上昇し、エイチディーエルコレステロールは低下する傾向となる。",
+      "say": "3番は、エイチディーエルコレステロールが上がるという内容です。更年期の脂質の変化ではエルディーエルコレステロールの上昇が代表的で、エイチディーエルが一律に上がるとはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エストロゲンには骨吸収を抑える作用があるため、その減少により骨吸収は亢進し、骨量が減少しやすくなる。",
+      "say": "4番は、骨吸収が抑えられるとしました。骨の分解を抑えるエストロゲンが減るため、骨吸収は進みやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "更年期には卵巣機能が低下してエストロゲン分泌が減る。",
+      "say": "卵巣から出るエストロゲンが減ると、子宮内膜の増殖や骨の調節などに変化が出ます。",
       "transform_codes": []
     }
   ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "性腺刺激ホルモン放出ホルモンの分泌量は、減少する。",
       "error_span": "性腺刺激ホルモン放出ホルモンの分泌量は、減少する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "卵胞刺激ホルモンの分泌量は、減少する。",
       "error_span": "卵胞刺激ホルモンの分泌量は、減少する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中HDL コレステロール値は、上昇する。",
       "error_span": "血中HDL コレステロール値は、上昇する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "骨吸収は、抑制される。",
       "error_span": "骨吸収は、抑制される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "correct",
       "judgement_span": "子宮内膜は、萎縮する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -235,6 +235,33 @@
       "literal": "LDL",
       "meaning": "略号・文字・単位の読み",
       "reading": "エルディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "エストロゲンが減ると",
+      "rows": [
+        [
+          "子宮内膜",
+          "薄くなる"
+        ],
+        [
+          "卵胞刺激ホルモン",
+          "分泌が増える"
+        ],
+        [
+          "骨吸収",
+          "骨の分解が進みやすくなる"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「エルシニア、エンテロコリチカは、0から5度で増殖する」という選択肢です。",
+      "say": "正解は2番。エルシニア・エンテロコリチカは、冷蔵温度でも増殖することがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エルシニア、エンテロコリチカは0から5度程度の低温でも増殖できるため、冷蔵保存中の食品でも増えるおそれがある。",
+      "say": "2番は、エルシニアが0度から5度でも増殖するという内容です。冷蔵している食品でも、長く置かないようにします。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、腸管出血性大腸菌が産生するのはベロ毒素、志賀毒素、です。テトロドトキシンはふぐ毒です。",
+      "say": "1番は、大腸菌がテトロドトキシンを作るとしました。テトロドトキシンはフグ毒で、腸管出血性大腸菌の毒素とは別です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ボツリヌス菌食中毒は、いずしなどの発酵保存食品、真空包装食品、缶詰、瓶詰など嫌気状態の食品が主な原因です。鶏肉の生食で多いのはカンピロバクター食中毒です。",
+      "say": "3番は、鶏肉の生食をボツリヌス菌の主な原因としました。鶏肉の生食で特に注意する細菌にはカンピロバクターがあります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、セレウス菌の嘔吐毒、セレウリド、は耐熱性が高く、通常の加熱調理では不活性化されない。一方、下痢毒は加熱で失活しやすい。",
+      "say": "4番は、セレウス菌の嘔吐の原因物質を加熱で無害にできるとしました。通常の再加熱に頼らず、調理後の衛生管理で予防します。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ノロウイルス食中毒は冬期、おおむね11月から3月、に多発し、夏期は少ない。",
+      "say": "5番は、ノロウイルスの食中毒が夏に多いという内容です。発生には冬に多くなる傾向があります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因微生物ごとに、毒素、原因食品、増えやすい温度、多発する季節を区別しておく必要がある。",
+      "say": "冷蔵や再加熱だけに頼らず、食材を清潔に扱い、適切な温度と期間で保存することが大切です。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "腸管出血性大腸菌は、テトロドトキシンを産生する。",
       "error_span": "腸管出血性大腸菌は、テトロドトキシンを産生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "エルシニア・エンテロコリチカは、０〜５℃で増殖する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "ボツリヌス菌による食中毒は、主に鶏肉の生食により発生する。",
       "error_span": "ボツリヌス菌による食中毒は、主に鶏肉の生食により発生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "セレウス菌が産生する嘔吐毒は、通常の加熱調理で不活性化される。",
       "error_span": "セレウス菌が産生する嘔吐毒は、通常の加熱調理で不活性化される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノロウイルスによる食中毒は、冬期に比べ夏期に多発する。",
       "error_span": "ノロウイルスによる食中毒は、冬期に比べ夏期に多発する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -232,6 +232,33 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食中毒予防の着目点",
+      "rows": [
+        [
+          "冷蔵",
+          "低温でも増える菌がいるため保存期間を守る"
+        ],
+        [
+          "再加熱",
+          "すでにできた毒素を除けない場合がある"
+        ],
+        [
+          "ノロウイルス",
+          "特に冬の流行に注意"
+        ]
+      ]
     }
   ]
 }

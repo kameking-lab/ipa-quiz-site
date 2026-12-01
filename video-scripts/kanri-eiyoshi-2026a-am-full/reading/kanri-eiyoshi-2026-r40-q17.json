@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、リソソームです。",
+      "say": "正解は4番。膜に包まれ、細胞内の不要な物を分解するリソソームです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、リソソームは一重膜に包まれた細胞小器官で、内部の加水分解酵素で不要物を分解する。",
+      "say": "4番はリソソームです。一枚の膜で囲まれ、中にある酵素で細胞の不要な成分を分解します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、核小体は核内にあるrRNA合成、リボソーム形成の場で、膜に包まれていない。",
+      "say": "1番は核小体です。核の中で、たんぱく質を作る装置の材料を組み立てる場所です。核小体自体に膜はありません。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、プロテアソームはユビキチン化たんぱく質を分解する巨大なたんぱく質複合体で、膜をもたない。",
+      "say": "3番はプロテアソームです。不要なたんぱく質を分解する装置で、膜に包まれていません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、中心体は微小管からなる中心小体で構成され、生体膜をもたない。",
+      "say": "2番は中心体です。細胞内の細い管を組織する場所で、膜は持ちません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、リボソームはrRNAとたんぱく質からなる複合体で、膜をもたない。",
+      "say": "5番はリボソームです。遺伝情報をもとにたんぱく質を作る装置で、膜は持ちません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細胞内の構造体のうち、リソソームは一重の生体膜に包まれ、内部に酸性条件で働く加水分解酵素を含む細胞小器官です。",
+      "say": "細胞の中には、膜で内部を区切る小器官と、膜で囲まれていない構造があります。",
       "transform_codes": []
     }
   ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "プロテアソーム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "リソソーム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -211,6 +211,33 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "細胞内の構造と膜",
+      "rows": [
+        [
+          "リソソーム",
+          "膜に包まれ、不要物を分解"
+        ],
+        [
+          "プロテアソーム",
+          "膜なし。たんぱく質を分解"
+        ],
+        [
+          "リボソーム",
+          "膜なし。たんぱく質を作る"
+        ]
+      ]
     }
   ]
 }

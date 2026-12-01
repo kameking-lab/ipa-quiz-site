@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「微量ミネラルは、亜鉛。生体内物質は、ディーエヌエーポリメラーゼ」という選択肢です。",
+      "say": "正解は2番。亜鉛とディーエヌエーポリメラーゼです。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ディーエヌエーポリメラーゼは亜鉛を含む酵素であり、亜鉛は核酸合成や細胞増殖に関与する。",
+      "say": "2番は、亜鉛とディーエヌエーポリメラーゼの組み合わせです。細胞が遺伝情報を写すときに使う酵素で、亜鉛はその酵素の働きに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、グルタチオンペルオキシダーゼはセレンを含む酵素です。鉄はヘモグロビンやミオグロビンなどの構成成分です。",
+      "say": "1番は、鉄とグルタチオンペルオキシダーゼを組み合わせました。過酸化物を処理するこの酵素は、代表的なものにセレンが含まれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ヘモグロビンの構成成分は鉄です。セレンはグルタチオンペルオキシダーゼなどの構成成分です。",
+      "say": "5番は、セレンとヘモグロビンです。赤血球が酸素を運ぶときは、ヘモグロビンに入っている鉄に酸素が結びつきます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、サイロキシン、甲状腺ホルモン、の構成成分はヨウ素です。",
+      "say": "3番は、銅とサイロキシンです。サイロキシンはヨウ素を含む甲状腺ホルモンです。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、セルロプラスミンは銅を含むたんぱく質で、血中の銅の大部分を運ぶ。",
+      "say": "4番は、ヨウ素とセルロプラスミンです。このたんぱく質は銅を含み、血液中で銅を運びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "微量ミネラルと、それを構成成分とする酵素、たんぱく質、ホルモンの組合せを問う問題。",
+      "say": "微量ミネラルは体に必要な量が少なくても、酵素やホルモンなどの一部になります。",
       "transform_codes": [
         "format"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄　―　グルタチオンペルオキシダーゼ",
       "error_span": "鉄　―　グルタチオンペルオキシダーゼ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "亜鉛　―　DNA ポリメラーゼ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "セレン　―　ヘモグロビン",
       "error_span": "セレン　―　ヘモグロビン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -224,6 +224,37 @@
       "literal": "DNA",
       "meaning": "略号・文字・単位の読み",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "微量ミネラルの組み合わせ",
+      "rows": [
+        [
+          "亜鉛",
+          "DNAポリメラーゼ"
+        ],
+        [
+          "鉄",
+          "ヘモグロビン"
+        ],
+        [
+          "ヨウ素",
+          "サイロキシン"
+        ],
+        [
+          "銅",
+          "セルロプラスミン"
+        ]
+      ]
     }
   ]
 }

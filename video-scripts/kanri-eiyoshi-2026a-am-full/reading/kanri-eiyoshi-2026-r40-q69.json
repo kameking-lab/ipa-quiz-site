@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「アルファ、アミラーゼは、アルファ、1、4グリコシド結合を分解する」という選択肢です。",
+      "say": "正解は1番。アルファアミラーゼは、アルファ1、4グリコシド結合を分解します。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アルファ、アミラーゼは、でん粉などのアルファマイナス1、4グリコシド結合を加水分解する。",
+      "say": "1番は、アルファアミラーゼがアルファ1、4結合を分解するという内容です。これは、でん粉のブドウ糖同士をつなぐ結合です。",
       "transform_codes": [
         "format",
         "formula",
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ペプシノーゲンは胃底腺の主細胞から分泌される。壁細胞が分泌するのは塩酸と内因子です。",
+      "say": "2番は、胃の壁細胞がペプシノーゲンを出すとしました。ペプシンのもとになる物質は、主細胞が出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、キモトリプシンの前駆体はキモトリプシノーゲンで、トリプシンによって活性化される。キモトリプシンはトリプシンの前駆体ではありません。",
+      "say": "3番は、キモトリプシンをトリプシンの前段階としました。キモトリプシンの前段階はキモトリプシノーゲンです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、膵リパーゼは、膵臓の外分泌部である腺房細胞から分泌される。ランゲルハンス島は、インスリンなどを分泌する内分泌部です。",
+      "say": "4番は、すい臓のランゲルハンス島からリパーゼが出るとしました。消化液を出すのは腺房細胞で、島はホルモンを出す場所です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、カルボキシペプチダーゼは、ペプチドのシー末端からアミノ酸を1個ずつ切り離すエキソ型酵素です。",
+      "say": "5番は、カルボキシペプチダーゼが鎖の途中を切る酵素としました。アミノ酸の鎖の端から切り離します。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消化酵素は、分泌する細胞、前駆体、チモーゲン、とその活性化、作用する結合と様式、エンド型かエキソ型か、を押さえておく。",
+      "say": "消化酵素を区別するときは、作られる場所と、食物のどの結合を切るかを見ます。",
       "transform_codes": [
         "format"
       ]
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "α─アミラーゼは、α─1，4グリコシド結合を分解する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "ペプシノーゲンは、壁細胞から分泌される。",
       "error_span": "ペプシノーゲンは、壁細胞から分泌される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "キモトリプシンは、トリプシンのチモーゲンである。",
       "error_span": "キモトリプシンは、トリプシンのチモーゲンである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "膵リパーゼは、ランゲルハンス島から分泌される。",
       "error_span": "膵リパーゼは、ランゲルハンス島から分泌される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "カルボキシペプチダーゼは、エンド型酵素である。",
       "error_span": "カルボキシペプチダーゼは、エンド型酵素である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -241,6 +241,37 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "消化に関わる酵素と細胞",
+      "rows": [
+        [
+          "α-アミラーゼ",
+          "でん粉のα-1,4結合を切る"
+        ],
+        [
+          "胃の主細胞",
+          "ペプシノーゲンを出す"
+        ],
+        [
+          "すい臓の腺房細胞",
+          "リパーゼなどを出す"
+        ],
+        [
+          "カルボキシペプチダーゼ",
+          "アミノ酸鎖の端から切る"
+        ]
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番「後期高齢者の肥満者割合の減少」という選択肢です。",
+      "say": "正解は4番。後期高齢者の肥満者割合を下げるという目標です。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高齢者についてはフレイル予防の観点から低栄養傾向の減少が目標であり「後期高齢者の肥満者割合の減少」という目標はない。",
+      "say": "4番は、後期高齢者の肥満を減らす目標です。高齢者の項目では、体力などの余力が落ちるフレイルを防ぐため、低栄養傾向を減らします。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、こどもの目標として「運動やスポーツを習慣的に行っていないこどもの減少」が設定されている。",
+      "say": "1番は、運動の習慣のない子どもを減らす目標です。子どもに体を動かす機会を増やします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、こどもの目標として「児童、生徒における肥満傾向児の減少」が設定されている。",
+      "say": "2番は、児童や生徒で肥満傾向の人を減らす目標です。これは子どもの項目に入ります。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、高齢者の目標として「低栄養傾向の高齢者の減少」が設定されている。",
+      "say": "3番は、低栄養の傾向がある高齢者を減らす目標です。食事の不足などから体力が落ちるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、女性の目標として「骨粗鬆症検診受診率の向上」が設定されている。",
+      "say": "5番は、女性の骨粗しょう症検診を広げる目標です。骨が弱くなる変化を早く見つける取組です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康日本21、第三次、のライフコースアプローチを踏まえた健康づくりでは、こども、運動習慣、肥満傾向児、20歳未満の飲酒喫煙、高齢者、低栄養傾向、ロコモティブシンドローム、社会活動、女性、若年女性のやせ、骨粗鬆症検診受診率、飲酒、妊娠中の喫煙、の目標が設定されている。",
+      "say": "健康日本21のライフコースアプローチは、子ども、女性、高齢者などの状況に合う目標を立てます。",
       "transform_codes": [
         "format"
       ]
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "運動やスポーツを習慣的に行っていないこどもの減少",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "児童・生徒における肥満傾向児の減少",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "後期高齢者の肥満者割合の減少",
       "error_span": "後期高齢者の肥満者割合の減少",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -219,6 +219,33 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "年代や生活の特徴に合わせた目標",
+      "rows": [
+        [
+          "子ども",
+          "運動習慣を増やし肥満傾向を減らす"
+        ],
+        [
+          "高齢者",
+          "低栄養傾向を減らす"
+        ],
+        [
+          "女性",
+          "骨粗しょう症検診の受診を増やす"
+        ]
+      ]
     }
   ]
 }

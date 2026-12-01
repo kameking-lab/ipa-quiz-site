@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「加工または保存の操作は、リコンディショニング。食品は、フライドポテト」という選択肢です。",
+      "say": "正解は5番。フライドポテト用のじゃがいもに行う、リコンディショニングです。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、リコンディショニングは、フライドポテトなどの原料じゃがいもの還元糖を減らし、揚げたときの褐変を抑える。",
+      "say": "5番は、フライドポテトの原料をリコンディショニングする組み合わせです。じゃがいもの還元糖を減らし、揚げたときに褐色になり過ぎるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ウインタリングは、油を冷却して融点の高い固形脂を除く操作で、サラダ油の製造に用います。",
+      "say": "1番は、冷凍ほうれんそうをウインタリングとしました。油を冷やして、高い温度で溶ける脂を取り除く操作です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、グレージングは、冷凍魚の表面に氷の膜を付けて乾燥や酸化を防ぐ操作で、冷凍まぐろなどに用います。",
+      "say": "2番は、バターをグレージングとしました。冷凍した魚などに氷の膜を付け、乾燥を防ぐ操作です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、チャーニングは、クリームを激しく攪拌して脂肪球を集合させる操作で、バターの製造に用います。",
+      "say": "3番は、サラダ油をチャーニングとしました。クリームをかき混ぜ、脂肪を集めてバターにする操作です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ブランチングは、冷凍する前の野菜を短時間加熱して酵素を失活させる操作で、冷凍ほうれんそうなどに用います。",
+      "say": "4番は、冷凍まぐろをブランチングとしました。冷凍野菜などを短く加熱し、色などを変える酵素を止める操作です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加工、保存の操作名と、それを使う食品を対応させる問題です。",
+      "say": "食品を加工するときには、色の変化、乾燥、酸化を防ぐなど、それぞれ別の目的で操作します。",
       "transform_codes": [
         "format"
       ]
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウインタリング　―　冷凍ほうれんそう",
       "error_span": "ウインタリング　―　冷凍ほうれんそう",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "グレージング　―　バター",
       "error_span": "グレージング　―　バター",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "チャーニング　―　サラダ油",
       "error_span": "チャーニング　―　サラダ油",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブランチング　―　冷凍まぐろ",
       "error_span": "ブランチング　―　冷凍まぐろ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -210,8 +210,39 @@
       "verdict": "correct",
       "judgement_span": "リコンディショニング　―　フライドポテト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "加工操作と食品の例",
+      "rows": [
+        [
+          "リコンディショニング",
+          "揚げるじゃがいもの褐変を抑える"
+        ],
+        [
+          "グレージング",
+          "冷凍魚に氷の膜を付ける"
+        ],
+        [
+          "チャーニング",
+          "クリームをかき混ぜてバターにする"
+        ],
+        [
+          "ブランチング",
+          "冷凍野菜を短時間加熱"
+        ]
+      ]
     }
   ]
 }

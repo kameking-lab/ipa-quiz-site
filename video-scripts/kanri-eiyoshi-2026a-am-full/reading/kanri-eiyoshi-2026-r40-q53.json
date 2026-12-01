@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「アスペルギルス属の一部は、オクラトキシンエーを生成する」という選択肢です。",
+      "say": "正解は3番。オクラトキシンエーは、一部のアスペルギルス属のカビが作る毒素です。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アスペルギルス属の一部はオクラトキシンエーを産生する。穀類やコーヒー豆などが汚染されることがある。",
+      "say": "3番は、アスペルギルス属の一部がオクラトキシンエーを作るという内容です。カビが食品を汚染すると問題になる毒素の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、デオキシニバレノールは、フザリウム属のカビが小麦、大麦、とうもろこしなどの穀類に産生するカビ毒です。魚介類が変質してできるものではありません。",
+      "say": "1番は、デオキシニバレノールを魚介類の変質と結びつけました。穀類で問題となるカビ毒です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピーシービーは脂溶性が高く分解されにくいため、体内の脂肪組織に蓄積しやすく、排泄されにくい。カネミ油症の原因物質です。",
+      "say": "2番は、ピーシービーが体の外へ出やすいという内容です。脂肪に溶けやすく、体にたまりやすい物質です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ヒスタミンは、赤身魚などでヒスチジンが細菌の脱炭酸作用を受けて生じ、アレルギー様食中毒を起こす。内分泌かく乱物質の例は、ビスフェノールエーやダイオキシン類などです。",
+      "say": "4番は、ヒスタミンがホルモンの働きを乱す物質だとしました。食中毒では、顔が赤くなったり、じんましんのような症状が出たりします。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、有機水銀、メチル水銀、は水俣病の原因物質です。イタイイタイ病の原因はカドミウムです。",
+      "say": "5番は、有機水銀をイタイイタイ病の原因としました。メチル水銀は水俣病、イタイイタイ病はカドミウムが原因です。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カビ毒は、産生するカビと汚染されやすい食品を対応させて覚える。",
+      "say": "食品に残る有害物質には、カビが作るものや、体にたまりやすい化学物質があります。",
       "transform_codes": []
     }
   ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "デオキシニバレノールは、主に魚介類の変質により生成される。",
       "error_span": "デオキシニバレノールは、主に魚介類の変質により生成される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリ塩化ビフェニル（PCB）は、生体内から排泄されやすい。",
       "error_span": "ポリ塩化ビフェニル（PCB）は、生体内から排泄されやすい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "アスペルギルス属の一部は、オクラトキシンA を生成する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒスタミンは、内分泌かく乱物質として作用する。",
       "error_span": "ヒスタミンは、内分泌かく乱物質として作用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機水銀は、イタイイタイ病の原因となる。",
       "error_span": "有機水銀は、イタイイタイ病の原因となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -232,6 +232,37 @@
       "literal": "A",
       "meaning": "略号・文字・単位の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "食品と関わる有害物質",
+      "rows": [
+        [
+          "デオキシニバレノール",
+          "穀類で問題になるカビ毒"
+        ],
+        [
+          "オクラトキシンA",
+          "一部のカビが作る毒素"
+        ],
+        [
+          "PCB",
+          "脂肪にたまりやすい"
+        ],
+        [
+          "メチル水銀",
+          "水俣病の原因"
+        ]
+      ]
     }
   ]
 }

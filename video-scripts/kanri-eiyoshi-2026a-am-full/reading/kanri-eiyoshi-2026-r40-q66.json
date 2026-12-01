@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、ビーかける4プラスディーかける9プラスエフかける3.75プラスエイチかける2です。",
+      "say": "正解は2番。ビーに4、ディーに9、エフに3.75、エイチに2を掛けて足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アミノ酸組成によるたんぱく質ビーに4、脂肪酸のトリアシルグリセロール当量ディーに9、注記に従い単糖当量エフに3.75、食物繊維総量エイチに2を掛けて、4項をすべて足します。",
+      "say": "2番は、四つの成分に対応する係数を掛けて足す式です。条件は可食部100グラムです。組成から求めたたんぱく質ビーに4、脂質ディーに9、単糖当量エフに3.75、食物繊維エイチに2を掛け、合計します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、八訂のエネルギー計算には食物繊維総量、2キロカロリー毎グラム、も含まれるため、エイチかける2が抜けている。",
+      "say": "1番は、ビー、ディー、エフまでの式です。食物繊維エイチに2を掛ける項が抜けています。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、たんぱく質、シー、脂質、イー、差引き法による利用可能炭水化物、ジー、は、組成に基づく値がない場合などに代わりに使う値です。この表には組成に基づく値、ビー、ディー、エフ、がある。食物繊維も加算されていない。",
+      "say": "3番は、シー、イー、ジーを使う式です。組成に基づく値が示されているので、今回はビー、ディー、エフを使います。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、差引き法の炭水化物、アイ、に4を掛けるのは七訂までの考え方に近く、八訂の算出方法ではありません。",
+      "say": "4番は、差し引きで求めた炭水化物アイに4を掛ける式です。八訂のこの表では、単糖に換算した値を用います。",
       "transform_codes": [
         "format",
         "label"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、炭水化物、アイ、には食物繊維も含まれるため、さらにエイチかける2を足すと食物繊維を二重に数えることになる。組成に基づく値も使われていない。",
+      "say": "5番は、炭水化物アイと食物繊維エイチを足す式です。アイに繊維が含まれるため、この組み合わせでは重複します。",
       "transform_codes": [
         "format",
         "formula",
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "八訂での計算は、どの成分値を使うかと、それぞれの換算係数の組合せがポイントです。",
+      "say": "食品成分表の八訂では、各成分の求め方を確かめ、それぞれに対応するエネルギーの係数を掛けます。",
       "transform_codes": []
     }
   ],
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "B ×４＋D ×９＋F × 3. 75",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "C ×４＋E ×９＋G ×４",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "C ×４＋E ×９＋I ×４",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "C ×４＋E ×９＋I ×４＋H ×２",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -330,5 +330,47 @@
       "kind": "table",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "食品成分表のエネルギー換算",
+      "rows": [
+        [
+          "B・たんぱく質",
+          "B × 4"
+        ],
+        [
+          "D・脂質",
+          "D × 9"
+        ],
+        [
+          "F・利用可能炭水化物",
+          "F × 3.75"
+        ],
+        [
+          "H・食物繊維",
+          "H × 2。4項を足す"
+        ]
+      ],
+      "pinned_numbers": [
+        "可食部基準 100 g",
+        "たんぱく質 4 kcal/g",
+        "脂質 9 kcal/g",
+        "単糖当量 3.75 kcal/g",
+        "食物繊維 2 kcal/g"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p27.webp"
   ]
 }

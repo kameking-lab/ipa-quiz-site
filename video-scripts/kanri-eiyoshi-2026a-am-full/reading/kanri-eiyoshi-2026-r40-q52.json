@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「横川吸虫は、あゆの生食により感染する」という選択肢です。",
+      "say": "正解は3番。横川吸虫は、アユなどを生で食べると感染することがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、横川吸虫は、あゆ、しらうおなどの淡水魚に寄生しており、これらを生で食べることで感染する。",
+      "say": "3番は、横川吸虫とアユでした。横川吸虫の幼虫がいる淡水魚を、生で食べると感染することがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アニサキスの終宿主は、くじらやいるかなどの海産哺乳類です。ヒトは幼虫が成虫になれない偶発的な宿主にとどまる。",
+      "say": "1番は、アニサキスの終宿主を人としました。成虫になる相手は、クジラなどの海に住む哺乳類です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、クドア、セプテンプンクタータは、主にひらめの生食で感染する。さわがにの生食で感染するのは肺吸虫です。",
+      "say": "2番は、クドアをサワガニと結び付けました。食中毒の原因として主に関わる魚は、ヒラメです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、有鉤条虫は豚肉の生食や加熱不足で感染する。牛肉の生食で感染するのは無鉤条虫です。",
+      "say": "5番は、有鉤条虫を牛肉と結び付けました。有鉤条虫は豚肉に関係し、牛肉と関係するのは無鉤条虫です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、サルコシスティス、フェアリーは、馬肉、馬刺し、の生食で感染する。",
+      "say": "4番は、サルコシスティス・フェアリーを豚肉としています。食中毒は、生の馬肉と関連します。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品から感染する寄生虫は、寄生虫と原因食品の組合せで覚えるのが基本です。",
+      "say": "寄生虫による食中毒を防ぐには、どの食品が関わるかを知り、適切な加熱などを行います。",
       "transform_codes": []
     }
   ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "アニサキスの終宿主は、ヒトである。",
       "error_span": "アニサキスの終宿主は、ヒトである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "クドア・セプテンプンクタータは、さわがにの生食により感染する。",
       "error_span": "クドア・セプテンプンクタータは、さわがにの生食により感染する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "横川吸虫は、あゆの生食により感染する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -214,8 +214,39 @@
       "verdict": "incorrect",
       "judgement_span": "有鉤条虫は、牛肉の生食により感染する。",
       "error_span": "有鉤条虫は、牛肉の生食により感染する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "寄生虫と食品",
+      "rows": [
+        [
+          "横川吸虫",
+          "アユなどの淡水魚"
+        ],
+        [
+          "クドア",
+          "ヒラメ"
+        ],
+        [
+          "有鉤条虫",
+          "豚肉"
+        ],
+        [
+          "サルコシスティス・フェアリー",
+          "馬肉"
+        ]
+      ]
     }
   ]
 }

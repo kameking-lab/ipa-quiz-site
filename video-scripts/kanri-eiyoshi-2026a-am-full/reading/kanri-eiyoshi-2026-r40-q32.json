@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「くも膜と軟膜の間は、脳脊髄液で満たされる」という選択肢です。",
+      "say": "正解は2番。くも膜と軟膜の間を、脳脊髄液が満たしています。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、くも膜と軟膜の間、くも膜下腔、は脳脊髄液で満たされている。",
+      "say": "2番は、くも膜と軟膜の間に脳脊髄液があるという内容です。この空間をくも膜下腔と呼び、液は脳や脊髄を衝撃から守ります。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、脳に血液を供給するのは内頸動脈と椎骨動脈です。外頸動脈は主に顔面や頭皮など頭蓋外に分布する。",
+      "say": "1番は、外頸動脈が脳へ血を送るとしています。主に顔や頭皮へ送る血管で、脳には内頸動脈や椎骨動脈が血を送ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、視覚野は後頭葉にある。前頭葉には運動野や運動性言語中枢、ブローカ野、などがある。",
+      "say": "3番は、視覚野が前頭葉にあるとしています。見た情報を処理する視覚野は後頭葉にあります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、血管運動中枢は延髄に存在する。視床下部には体温調節、摂食、飲水などの中枢がある。",
+      "say": "4番は、視床下部に血管の動きを調整する中心があるとしました。血管運動中枢は、脳幹の延髄にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自律神経系の節前ニューロンの神経伝達物質は、交感神経、副交感神経ともにアセチルコリンです。ノルアドレナリンは主に交感神経の節後ニューロンの伝達物質です。",
+      "say": "5番は、自律神経の節前細胞がノルアドレナリンを使うとしています。神経節へ伝える段階では、交感、副交感ともにアセチルコリンです。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脳は外側から硬膜、くも膜、軟膜の3層の髄膜に包まれ、くも膜と軟膜の間のくも膜下腔は脳脊髄液で満たされて脳を保護している。",
+      "say": "脳を包む膜の間には液のある空間があり、脳や脊髄を守る働きがあります。",
       "transform_codes": [
         "format"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "外頸動脈は、脳に血液を供給する。",
       "error_span": "外頸動脈は、脳に血液を供給する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "くも膜と軟膜の間は、脳脊髄液で満たされる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "視覚野は、前頭葉にある。",
       "error_span": "視覚野は、前頭葉にある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "視床下部には、血管運動中枢が存在する。",
       "error_span": "視床下部には、血管運動中枢が存在する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -216,8 +216,39 @@
       "verdict": "incorrect",
       "judgement_span": "自律神経系の節前ニューロンの神経伝達物質は、ノルアドレナリンである。",
       "error_span": "自律神経系の節前ニューロンの神経伝達物質は、ノルアドレナリンである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "神経系の位置と働き",
+      "rows": [
+        [
+          "くも膜下腔",
+          "脳脊髄液が満たす"
+        ],
+        [
+          "後頭葉",
+          "視覚野がある"
+        ],
+        [
+          "延髄",
+          "血管運動中枢がある"
+        ],
+        [
+          "自律神経の節前線維",
+          "アセチルコリンで伝達"
+        ]
+      ]
     }
   ]
 }

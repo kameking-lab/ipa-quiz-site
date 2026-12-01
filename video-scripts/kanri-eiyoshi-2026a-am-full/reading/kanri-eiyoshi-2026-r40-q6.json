@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「曝露は、結果の発生より前に存在していること」という選択肢です。",
+      "say": "正解は3番。原因と考える要因が、病気の発生より前にあることです。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、時間性、曝露が結果に先行すること、は、因果関係の成立に論理的に不可欠な唯一の条件です。",
+      "say": "3番は、曝露が結果より前にあるという条件です。曝露とは、ある要因の影響を受けることです。病気が先に起きていたなら、その後の曝露が原因にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、関連の強さは因果関係を支持する要素だが、関連が弱くても因果関係が存在する場合があり、必要不可欠ではありません。",
+      "say": "1番は、強い関連があることです。手がかりにはなりますが、弱い関連でも原因の場合はあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、一致性、再現性、は支持要素だが、研究が限られている段階でも因果関係はありうるため、必須条件ではありません。",
+      "say": "2番は、別の集団で同じ結果が得られることです。再現性は根拠を強めますが、それだけが必須の条件ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、量反応関係は因果関係を強く支持するが、閾値のある曝露などでは観察されないこともあり、必須ではありません。",
+      "say": "4番は、曝露の量に合わせ結果が変わることです。一定量を超えたときだけ影響が出る場合もあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、類似性、アナロジー、は補助的な根拠にとどまり、必要不可欠な条件ではありません。",
+      "say": "5番は、すでに知られる因果関係との類似です。似た例は考える材料ですが、初めて見つかる関係もあります。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒルの判定基準、関連の強さ、一致性、特異性、時間性、量反応関係、生物学的妥当性、整合性、実験的証拠、類似性など、のうち、必ず満たす必要があるのは時間性、原因が結果より先に存在すること、のみです。",
+      "say": "因果関係を考えるとき、原因は結果より先に起きていなければなりません。",
       "transform_codes": [
         "format",
         "label"
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "曝露と結果の間に、強い関連が認められること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "曝露と結果の関係が、異なる集団を対象とした研究で同様に示されていること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "曝露量と結果の間に、量反応関係が観察されること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "曝露と結果の関係が、既に報告されている因果関係に類似していること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -229,6 +229,29 @@
       "literal": "Hill",
       "meaning": "略号・文字・単位の読み",
       "reading": "ヒル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "因果関係に必要な順番",
+      "rows": [
+        [
+          "前",
+          "原因と考える要因の影響を受ける"
+        ],
+        [
+          "後",
+          "病気などの結果が起きる"
+        ]
+      ]
     }
   ]
 }

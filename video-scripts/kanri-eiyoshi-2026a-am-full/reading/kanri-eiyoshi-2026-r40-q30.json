@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、1.07です。",
+      "say": "正解は2番。尿たんぱくと尿クレアチニンの比は約1.07です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、尿たんぱく17.1ミリグラム毎デシリットルを、尿クレアチニン16.0ミリグラム毎デシリットルで割ります。同じ単位の比なので、クレアチニン1グラム当たり約1.07グラムです。",
+      "say": "2番は1.07でした。条件の尿たんぱくは17.1、尿クレアチニンは16.0で、どちらもミリグラム毎デシリットルです。17.1を16.0で割ると約1.07です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.94は尿クレアチニン割る尿たんぱく、16.0割る17.1、のように分子と分母を逆にした値で、比の定義に合わない。",
+      "say": "1番は0.94でした。たんぱく質の値を分子にするので、割る順を逆にしません。",
       "transform_codes": [
         "format",
         "formula"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、2.35は尿クレアチニン、16.0ミリグラム毎デシリットル、割る血清総たんぱく質、6.8グラム毎デシリットル、に相当する値で、血液検査値を混ぜた誤った計算です。尿たんぱく毎クレアチニン比は尿中の2つの濃度の比、17.1割る16.0、で求める。",
+      "say": "3番は2.35です。尿のクレアチニンと血液のたんぱく質を使うと、求める尿中の比になりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、2.51は尿たんぱく、17.1ミリグラム毎デシリットル、割る血清総たんぱく質、6.8グラム毎デシリットル、に相当する値で、分母に血液検査値を用いた誤った計算です。尿たんぱく毎クレアチニン比は尿クレアチニンで割って求める。",
+      "say": "4番は2.51です。分母を血液の総たんぱく質にすると、尿クレアチニンで補正した値になりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、15.5は尿たんぱく、17.1、割る血清クレアチニン、1.10、のように血清値を用いた誤った計算に相当する。比は尿中クレアチニンで割って求める。",
+      "say": "5番は15.5です。血液のクレアチニンで割ると、この値になります。使うのは尿中の値です。",
       "transform_codes": [
         "format",
         "formula"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "尿たんぱくとクレアチニンの比を求めるときは、尿の二つの濃度を使います。",
+      "say": "尿中のたんぱく質とクレアチニンを、同じ尿検体の値どうしで比べます。",
       "transform_codes": []
     }
   ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "0. 94",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "2. 35",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "2. 51",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -267,6 +267,38 @@
       "literal": "/",
       "meaning": "尿たんぱくを尿クレアチニンで割る比とその単位",
       "reading": "との比、または1グラム当たり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "尿たんぱく／クレアチニン比",
+      "rows": [
+        [
+          "分子",
+          "尿たんぱく 17.1 mg/dL"
+        ],
+        [
+          "分母",
+          "尿クレアチニン 16.0 mg/dL"
+        ],
+        [
+          "比",
+          "17.1 ÷ 16.0 ≈ 1.07 g/gCr"
+        ]
+      ],
+      "pinned_numbers": [
+        "尿たんぱく 17.1 mg/dL",
+        "尿クレアチニン 16.0 mg/dL"
+      ],
+      "progressive": true
     }
   ]
 }

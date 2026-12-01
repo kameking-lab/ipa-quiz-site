@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「イコサペンタエン酸、エイコサペンタエン酸、から、ロイコトリエンが生じる」という選択肢です。",
+      "say": "正解は5番。イーピーエーから、ロイコトリエンが作られます。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イーピーエーはリポキシゲナーゼ経路によりロイコトリエン、5系列、の前駆体となる。",
+      "say": "5番はイコサペンタエン酸です。イーピーエーと略します。体内で酵素の働きを受け、ロイコトリエンという情報を伝える物質の一部になります。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、炭素数8から10の脂肪酸は中鎖脂肪酸であり、短鎖脂肪酸は炭素数6以下、酢酸、プロピオン酸、酪酸など、を指します。",
+      "say": "1番は、炭素8個から10個のものを短鎖としました。その長さは中鎖に分類します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同じ炭素数18でも二重結合が3つのアルファ、リノレン酸は、1つのオレイン酸より融点が低い。",
+      "say": "2番は、アルファリノレン酸の方がオレイン酸より高温で溶けるとしています。炭素数が同じなら、二重結合が多いアルファリノレン酸の方が低温で溶けます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、飽和脂肪酸どうしでは炭素数が多いほど融点が高く、炭素数16のパルミチン酸は炭素数18のステアリン酸より融点が低い。",
+      "say": "3番は、パルミチン酸の方がステアリン酸より高温で溶けるという内容です。この飽和脂肪酸では、炭素数が多いステアリン酸の方が高くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、リノール酸はメチル基末端から6番目の炭素に最初の二重結合をもつエヌシックス系不飽和脂肪酸です。",
+      "say": "4番は、リノール酸がエヌスリー系という記述です。鎖の端から最初の二重結合の位置を数えると、エヌシックス系です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脂肪酸の融点は炭素数が多いほど高く、二重結合が多いほど低い。",
+      "say": "脂肪酸は、炭素の鎖の長さや二重結合の位置で性質が変わり、体内で別の物質の材料にもなります。",
       "transform_codes": []
     }
   ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "短鎖脂肪酸は、炭素数8～10 の脂肪酸である。",
       "error_span": "短鎖脂肪酸は、炭素数8～10 の脂肪酸である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "α─リノレン酸は、オレイン酸よりも融点が高い。",
       "error_span": "α─リノレン酸は、オレイン酸よりも融点が高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "パルミチン酸は、ステアリン酸よりも融点が高い。",
       "error_span": "パルミチン酸は、ステアリン酸よりも融点が高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "リノール酸は、n ─3系不飽和脂肪酸である。",
       "error_span": "リノール酸は、n ─3系不飽和脂肪酸である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -260,6 +260,37 @@
       "literal": "n-6",
       "meaning": "脂肪酸の系列",
       "reading": "エヌシックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "脂肪酸の性質",
+      "rows": [
+        [
+          "鎖の長さ",
+          "炭素8〜10個は中鎖"
+        ],
+        [
+          "融点",
+          "飽和脂肪酸では鎖が長いほど高い"
+        ],
+        [
+          "分類",
+          "リノール酸はn-6系"
+        ],
+        [
+          "EPA",
+          "ロイコトリエンの材料になる"
+        ]
+      ]
     }
   ]
 }

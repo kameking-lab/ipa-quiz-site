@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「アディポネクチンは、内臓脂肪の蓄積により減少する」という選択肢です。",
+      "say": "正解は5番。内臓脂肪が蓄積すると、アディポネクチンが減少します。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、内臓脂肪が蓄積して脂肪細胞が肥大すると、アディポネクチンの分泌は減少する。",
+      "say": "5番は、アディポネクチンが減るという内容です。脂肪細胞が出す物質ですが、内臓脂肪がたまり、脂肪細胞が大きくなると分泌が減ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、コルチゾールは糖新生を促進し、末梢での糖利用を抑えて血糖値を上昇させる。",
+      "say": "1番は、コルチゾールが血糖を下げるという内容です。糖を新たに作る反応を促し、血糖を上げる側に働きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アルドステロンは腎遠位尿細管、集合管でナトリウムイオンの再吸収とケープラスの排泄を促進する。",
+      "say": "3番は、アルドステロンがナトリウムの再吸収を抑えるという内容です。腎臓でナトリウムを体内へ戻すのを促します。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、バソプレシン、抗利尿ホルモン、は腎集合管で水の再吸収を促進する。",
+      "say": "2番は、バソプレシンが水の再吸収を抑えるとしています。腎臓から水を体に戻し、尿として失う水を減らします。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、セクレチンは膵臓からの重炭酸イオンに富む膵液の分泌を促進する。",
+      "say": "4番は、セクレチンがすい液を抑えるとしています。すい臓から、酸を中和する成分を含む液を出させます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アディポネクチンは脂肪細胞から分泌され、インスリン感受性の改善や抗動脈硬化作用をもつアディポサイトカインで、内臓脂肪の蓄積により分泌が減少する。",
+      "say": "脂肪細胞が出す情報伝達物質は、内臓脂肪が増えたとき、すべて同じ方向に変わるわけではありません。",
       "transform_codes": []
     }
   ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "コルチゾールは、血糖値を低下させる。",
       "error_span": "コルチゾールは、血糖値を低下させる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルドステロンは、Na+の再吸収を抑制する。",
       "error_span": "アルドステロンは、Na+の再吸収を抑制する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "アディポネクチンは、内臓脂肪の蓄積により減少する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -238,6 +238,37 @@
       "literal": "+",
       "meaning": "加算またはイオンの電荷",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "ホルモンなどの働き",
+      "rows": [
+        [
+          "コルチゾール",
+          "血糖を上げる"
+        ],
+        [
+          "バソプレシン",
+          "腎臓で水の再吸収を促す"
+        ],
+        [
+          "アルドステロン",
+          "ナトリウムの再吸収を促す"
+        ],
+        [
+          "アディポネクチン",
+          "内臓脂肪の蓄積で減少"
+        ]
+      ]
     }
   ]
 }

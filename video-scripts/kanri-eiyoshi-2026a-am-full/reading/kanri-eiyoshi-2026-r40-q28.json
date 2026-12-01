@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番「リンパ液は、リンパ節で濾過される」という選択肢です。",
+      "say": "正解は4番。リンパ液はリンパ節でこし取られます。",
       "transform_codes": [
         "format",
         "label"
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、リンパ液はリンパ節を通過する際に濾過され、細菌や異物が除去される。",
+      "say": "4番は、リンパ節でリンパ液をろ過するという説明です。リンパ節は途中にある小さな器官で、細菌や異物を取り除きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、静脈は壁が薄く伸展性に富む「容量血管」で、全血液量の多く、約3分の2程度、を蓄えており、容量は動脈より大きい。",
+      "say": "1番は、静脈が蓄えられる血液の量は動脈より少ないとしました。静脈は広がりやすく、多くの血液を蓄えます。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、肺静脈は肺で酸素化された動脈血を左心房へ運ぶため、全身から戻る静脈血を運ぶ下大静脈よりも二酸化炭素は少ない。",
+      "say": "2番は、肺静脈の方が下大静脈より二酸化炭素が多いとしています。肺静脈の血液は肺で二酸化炭素を放出したあとです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、毛細血管から濾出した液はいったん組織間液となり、それが毛細リンパ管に流入してリンパ液となる。毛細血管から直接流入するわけではありません。",
+      "say": "3番は、毛細血管からリンパ管へ直接流れるという記述です。いったん周囲の組織の間に出て、それからリンパ管に入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、胸管は左静脈角、左内頸静脈と左鎖骨下静脈の合流部、で静脈に流入する。右静脈角に流入するのは右リンパ本幹です。",
+      "say": "5番は、胸管が右側で静脈に入るとしました。胸管が合流するのは、左側の静脈角です。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体循環、肺循環とリンパ系の構造を問う問題。",
+      "say": "血管から出た液は組織を通ってリンパ管に集まり、リンパ節を通ってから血液へ戻ります。",
       "transform_codes": [
         "format"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "静脈の容量は、動脈の容量より小さい。",
       "error_span": "静脈の容量は、動脈の容量より小さい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺静脈を流れる血液は、下大静脈より二酸化炭素を多く含む。",
       "error_span": "肺静脈を流れる血液は、下大静脈より二酸化炭素を多く含む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンパ液は、毛細血管から毛細リンパ管に直接流入する。",
       "error_span": "リンパ液は、毛細血管から毛細リンパ管に直接流入する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "リンパ液は、リンパ節で濾過される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -218,8 +218,39 @@
       "verdict": "incorrect",
       "judgement_span": "胸管は、右静脈角の部分で静脈に流入する。",
       "error_span": "胸管は、右静脈角の部分で静脈に流入する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "液が血液に戻るまで",
+      "rows": [
+        [
+          "毛細血管",
+          "液が周囲の組織へ出る"
+        ],
+        [
+          "毛細リンパ管",
+          "組織の間の液が入る"
+        ],
+        [
+          "リンパ節",
+          "異物などがこし取られる"
+        ],
+        [
+          "胸管",
+          "左静脈角で静脈に合流"
+        ]
+      ]
     }
   ]
 }

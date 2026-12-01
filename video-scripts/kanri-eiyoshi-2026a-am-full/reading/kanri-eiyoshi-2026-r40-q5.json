@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「喫煙による影響が全て取り除かれたとき、罹患者数が最も減少すると考えられる疾患は、虚血性心疾患である」という選択肢です。",
+      "say": "正解は5番。喫煙による影響を除くと、減る人数は虚血性心疾患で最も多いです。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、虚血性心疾患の寄与危険は1500、2500から引く1000、で4疾患中最大であり、喫煙の影響を除いたときの罹患者数の減少が最も大きい。",
+      "say": "5番は、虚血性心疾患の罹患者が最も減るという内容です。条件は、10万人年当たり喫煙群2500人、非喫煙群1000人です。引くと1500人で、表の4疾患で一番大きい差です。",
       "transform_codes": [
         "format",
         "formula",
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、相対危険は虚血性心疾患2.5、2500割る1000、肺がん13、130割る10、で、関連は肺がんの方が強い。",
+      "say": "1番は、虚血性心疾患の方が肺がんより関連が強いとしました。条件の2500を1000で割ると2.5倍、肺がんは130を10で割って13倍です。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脳卒中の相対危険は2、1500割る750、で、肺がんの13より小さく、関連は肺がんの方が強い。",
+      "say": "2番は、脳卒中が肺がんより関連が強いとしました。脳卒中は1500を750で割って2倍で、肺がんの13倍より小さいです。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーオーピーディーの相対危険は7.5、30割る4、で、最も弱いのは相対危険2の脳卒中です。",
+      "say": "3番は、シーオーピーディーの関連が最も弱いという内容です。30を4で割ると7.5倍で、脳卒中の2倍より大きいです。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、寄与危険は脳卒中750、1500から引く750、シーオーピーディー26、30から引く4、で、減少が見込まれる罹患者数は脳卒中の方が多い。",
+      "say": "4番は、減る人数が脳卒中の方が少ないという説明です。条件の脳卒中の差は750人、シーオーピーディーは26人で、脳卒中の方が多いです。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "関連の強さは罹患率の比で、減少の大きさは罹患率の差で捉えます。",
+      "say": "病気との結びつきの強さは割合の比で、喫煙で増えた人数は割合の差で考えます。",
       "transform_codes": []
     }
   ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "喫煙と疾病の罹患との関連は、虚血性心疾患の方が肺がんより強い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "喫煙と疾病の罹患との関連は、脳卒中の方が肺がんより強い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "喫煙と疾病の罹患との関連は、COPD で最も弱い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "喫煙による影響が全て取り除かれたとき、減少すると考えられる罹患者数は、脳卒中の方がCOPD より少ない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -267,5 +267,47 @@
       "kind": "table",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "罹患の比と差を比べる",
+      "rows": [
+        [
+          "虚血性心疾患",
+          "2,500 ÷ 1,000 ＝ 2.5倍、差1,500"
+        ],
+        [
+          "肺がん",
+          "130 ÷ 10 ＝ 13倍、差120"
+        ],
+        [
+          "脳卒中",
+          "1,500 ÷ 750 ＝ 2倍、差750"
+        ],
+        [
+          "COPD",
+          "30 ÷ 4 ＝ 7.5倍、差26"
+        ]
+      ],
+      "pinned_numbers": [
+        "虚血性心疾患 2,500／1,000",
+        "肺がん 130／10",
+        "脳卒中 1,500／750",
+        "COPD 30／4",
+        "各値の単位 人／10万人年"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p06.webp"
   ]
 }

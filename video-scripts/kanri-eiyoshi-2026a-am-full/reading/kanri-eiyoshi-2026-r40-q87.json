@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「血中トリグリセリド値は、上昇する」という選択肢です。",
+      "say": "正解は5番。妊娠期は血中のトリグリセリドが増えます。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、妊娠期にはホルモンの影響で脂質代謝が変化し、血中トリグリセリド値は上昇する。",
+      "say": "5番は、血中トリグリセリドが増えるという内容です。ホルモンの変化に伴って脂質の運び方や利用が変わり、血液中の中性脂肪が増えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、血漿量の増加が赤血球の増加を上回るため血液が希釈され、ヘモグロビン値は低下する、生理的貧血。",
+      "say": "3番は、血中ヘモグロビン濃度が上がるとしました。赤血球も増えますが、血液の液体部分がさらに増えるため、濃度は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、妊娠期は循環血液量の増加に伴い、1回拍出量、心拍出量とも増加する。",
+      "say": "1番は、心臓が一度に送り出す量が減るという説明です。妊娠中は循環する血液が増え、一回に送り出す量も増えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、腎血漿流量の増加により、糸球体濾過量は増加する。",
+      "say": "2番は、腎臓が血液をろ過する量が減るとしました。腎臓に流れる血液が増え、ろ過量も増えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、血漿量の増加による希釈などにより、血中アルブミン値は低下する。",
+      "say": "4番は、血中アルブミン濃度が上がるとしました。血液の液体部分が増えて薄まるため、アルブミンの濃度は下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "妊娠期の母体の生理的変化を問う問題。",
+      "say": "妊娠中は血液の量や脂質の使い方が変わります。全体の量が増えても、血液に含まれる成分の濃度は下がることがあります。",
       "transform_codes": []
     }
   ],
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "血中ヘモグロビン値は、上昇する。",
       "error_span": "血中ヘモグロビン値は、上昇する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -212,8 +212,35 @@
       "verdict": "correct",
       "judgement_span": "血中トリグリセリド値は、上昇する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "妊娠期の変化",
+      "rows": [
+        [
+          "血中トリグリセリド",
+          "増える"
+        ],
+        [
+          "心臓の1回拍出量・腎臓のろ過量",
+          "増える"
+        ],
+        [
+          "ヘモグロビン・アルブミン濃度",
+          "血液が薄まり下がる"
+        ]
+      ]
     }
   ]
 }

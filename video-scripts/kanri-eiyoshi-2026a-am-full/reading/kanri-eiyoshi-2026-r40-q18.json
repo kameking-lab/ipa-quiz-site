@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、炭素と酸素の二重結合に隣り合う、窒素と水素の組が2か所ある構造式です。",
+      "say": "正解は1番。アミノ酸がつながったグルタチオンの構造です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、グルタチオンの構造です。グルタミン酸、システイン、グリシンに由来する部分がつながり、炭素と酸素が二重結合した炭素が、窒素に直接結合する部分が2か所あります。これがペプチド結合です。",
+      "say": "1番はグルタチオンです。三つのアミノ酸に由来する部分があり、酸素と二重結合した炭素と窒素のつながりが二か所あります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ヨウ素を3つ持つトリヨードチロニンです。アミノ基とカルボキシ基はありますが、両者が縮合したペプチド結合はありません。",
+      "say": "2番は、ヨウ素が三つあるトリヨードチロニンです。窒素はありますが、アミノ酸同士をつなぐ部分はありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アルドステロンです。ステロイドの環構造を持ち、ペプチド結合に必要な窒素がありません。",
+      "say": "3番は、環が連なるアルドステロンです。窒素がないため、この結合はありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、プロスタグランジンイー2です。五員環を持つ脂質由来の物質で、窒素はありません。",
+      "say": "4番は、炭素五つでできた環を持つプロスタグランジンイー2です。この構造にも窒素はありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -180,7 +180,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、活性型ビタミンディーの一つです。開いた環を含む骨格を持ち、ペプチド結合に必要な窒素がありません。",
+      "say": "5番は、環の一部が開いた活性型ビタミンディーです。窒素は含まれません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ペプチド結合を探すときは、炭素が酸素と二重結合し、その炭素が窒素と直接つながる箇所に注目します。",
+      "say": "ペプチド結合は、酸素と二重結合した炭素が、隣の窒素にも直接つながる形を手がかりにします。",
       "transform_codes": []
     }
   ],
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "構造式⑴（原本ページ画像の⑴を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑵（原本ページ画像の⑵を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑶（原本ページ画像の⑶を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑷（原本ページ画像の⑷を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "構造式⑸（原本ページ画像の⑸を参照）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -240,5 +240,35 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "構造式からペプチド結合を探す",
+      "rows": [
+        [
+          "目印",
+          "酸素と二重結合した炭素が窒素に直接結合"
+        ],
+        [
+          "グルタチオン",
+          "目印が2か所"
+        ],
+        [
+          "アルドステロンなど",
+          "窒素がなく、該当しない"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kanri-eiyoshi/40-am-p12.webp"
   ]
 }

@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「吸気は、鼻腔内で加湿される」という選択肢です。",
+      "say": "正解は1番。吸い込んだ空気は、鼻の中で湿り気を与えられます。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、吸気は鼻腔を通過する間に加温、加湿され、下気道や肺胞を乾燥から守る。",
+      "say": "1番は、空気が鼻の中で加湿されるという内容です。鼻の湿った粘膜を通ると水分が加わり、肺へ乾いた空気が入りにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、右主気管支は左より太く短く、分岐角が小さい、垂直に近い。そのため誤嚥した異物は右側に入りやすい。",
+      "say": "2番は、右の主気管支の角度が左より大きいとしました。右はより垂直に近く、分かれる角度が小さくなります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、右肺は上葉、中葉、下葉の3葉からなる。2葉なのは左肺です。",
+      "say": "3番は、右肺を二つの葉としました。右肺は三つ、左肺は二つです。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、胸膜腔内圧は安静時でも大気圧より低い陰圧に保たれており、これにより肺が膨らんだ状態が維持される。",
+      "say": "4番は、肺を包む膜の間の圧力が大気より高いとしています。安静時に大気より低い圧力があり、肺が広がるのに役立ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、肺胞の血液空気関門は、一般に肺胞上皮細胞、基底膜、毛細血管内皮細胞の3層で構成されると説明される。",
+      "say": "5番は、肺胞の空気と血液の境を二層としました。肺胞の細胞層、基底膜、毛細血管の細胞層を通って気体が移ります。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鼻腔は粘膜と豊富な血管によって吸気を加温、加湿し、塵埃を除去する役割をもつ。",
+      "say": "鼻は吸い込む空気を温めて湿らせ、気管支や肺を守ります。",
       "transform_codes": [
         "format"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "吸気は、鼻腔内で加湿される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "右主気管支は、左主気管支より分岐角が大きい。",
       "error_span": "右主気管支は、左主気管支より分岐角が大きい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "右肺は、２葉からなる。",
       "error_span": "右肺は、２葉からなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸膜腔内圧は、大気圧より高い。",
       "error_span": "胸膜腔内圧は、大気圧より高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,8 +218,39 @@
       "verdict": "incorrect",
       "judgement_span": "肺胞の血液空気関門は、２層である。",
       "error_span": "肺胞の血液空気関門は、２層である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "呼吸器の構造と役割",
+      "rows": [
+        [
+          "鼻腔",
+          "空気を温めて湿らせる"
+        ],
+        [
+          "右主気管支",
+          "左より垂直に近い"
+        ],
+        [
+          "肺葉",
+          "右3葉、左2葉"
+        ],
+        [
+          "胸膜腔",
+          "安静時は大気圧より低い"
+        ]
+      ]
     }
   ]
 }

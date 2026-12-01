@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「特定機能病院は、都道府県知事の承認を得た施設である」という選択肢です。",
+      "say": "正解は1番。特定機能病院は、都道府県知事の承認を得るという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、特定機能病院は厚生労働大臣の承認を得た病院であり、都道府県知事の承認は地域医療支援病院です。",
+      "say": "1番は、特定機能病院を承認するのは知事という内容です。高度な医療を担当する特定機能病院は、大臣が承認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、医師法第1条で、医師は医療及び保健指導を掌ることによって公衆衛生の向上、増進に寄与するとされている。",
+      "say": "4番は、医師が医療と保健指導を担当するという内容です。病気の治療や、健康を保つ助言に関わります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、作業療法士は、身体又は精神に障害のある者に対し、応用的動作能力または社会的適応能力の回復を図るため手芸、工作などの作業を行わせる者と定められている。",
+      "say": "5番は、作業療法士が作業を通して、社会に適応する力の回復を支えるという記述です。生活で必要な動作や活動を練習します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、介護医療院は医療法上の医療提供施設に含まれます。",
+      "say": "2番は、介護医療院も医療提供施設という内容です。長く療養する人への医療も提供します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、介護老人保健施設は医療法上の医療提供施設に含まれます。",
+      "say": "3番は、介護老人保健施設も医療提供施設という内容です。家へ戻るための支援などを行い、法律で医療提供施設に含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定機能病院は高度医療の提供、開発、研修を担う病院で、厚生労働大臣の承認を受ける。",
+      "say": "特定機能病院は、高度な医療などを担う病院で、承認するのは厚生労働大臣です。",
       "transform_codes": [
         "format"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "特定機能病院は、都道府県知事の承認を得た施設である。",
       "error_span": "特定機能病院は、都道府県知事の承認を得た施設である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "医師は、医療および保健指導をつかさどる者である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -214,8 +214,35 @@
       "verdict": "incorrect",
       "judgement_span": "作業療法士は、身体または精神に障害のある者に対し、社会的適応能力の回復を図るための作業を行わせる者である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "病院の承認と施設区分",
+      "rows": [
+        [
+          "特定機能病院",
+          "厚生労働大臣が承認"
+        ],
+        [
+          "地域医療支援病院",
+          "都道府県知事が承認"
+        ],
+        [
+          "医療提供施設",
+          "介護医療院や介護老人保健施設も含む"
+        ]
+      ]
     }
   ]
 }

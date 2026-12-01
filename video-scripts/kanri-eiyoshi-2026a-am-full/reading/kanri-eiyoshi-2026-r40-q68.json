@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「遺伝子多型は、集団の1パーセント未満の頻度で存在する遺伝子変異である」という選択肢です。",
+      "say": "正解は1番。集団で1パーセント未満の違いを遺伝子多型とする記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、遺伝子多型は、集団の1パーセント以上の頻度で存在する遺伝子の違いと定義される。",
+      "say": "1番は、遺伝子多型を1パーセント未満としました。一般に、集団で1パーセント以上に見られる違いを多型と呼びます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、遺伝子多型は、体質や生活習慣病のかかりやすさ、栄養素への反応などの個人差を生む要因の一つです。",
+      "say": "2番は、多型が体質の差に関わるという内容です。同じ食事でも反応に個人差が出る要因の一つです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エスエヌピー、一塩基多型、は、ある1つの塩基が別の塩基に置き換わった多型です。",
+      "say": "3番は、一つの塩基が別の塩基になるエスエヌピーです。塩基は遺伝情報の小さな単位です。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、倹約遺伝子は、エネルギー消費を抑えて体内にエネルギーを蓄えやすくする方向に働く遺伝子です。ベータ3アドレナリン受容体遺伝子などが知られている。",
+      "say": "4番は、倹約遺伝子がエネルギーの消費を抑えるという説明です。体がエネルギーを蓄えやすい働きを指す考え方です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ユーシーピー1は褐色脂肪組織での熱産生にかかわる。その遺伝子多型は、エネルギー消費の低下を通じて肥満のリスクを高める要因とされる。",
+      "say": "5番は、熱を生む働きに関わるユーシーピーワンの遺伝子の違いです。体質や肥満との関係が研究されています。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遺伝子多型とは、集団の中で1パーセント以上の頻度で見られる遺伝子配列の違いをいう。",
+      "say": "遺伝子多型は、集団に比較的よく見られる配列の違いで、体質の個人差にも関わります。",
       "transform_codes": [
         "number_unit"
       ]
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "遺伝子多型は、集団の1％未満の頻度で存在する遺伝子変異である。",
       "error_span": "遺伝子多型は、集団の1％未満の頻度で存在する遺伝子変異である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "体質の差を生む要因として、遺伝子多型がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "遺伝子多型の一種であるSNP は、１つの塩基が別の塩基に置換された遺伝子変異である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "倹約遺伝子は、エネルギー消費を抑制するように働く遺伝子である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "肥満のリスクを高める要因として、脱共役たんぱく質１（UCP １）の遺伝子変異がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -252,6 +252,33 @@
       "literal": "UCP1",
       "meaning": "略号・文字・単位の読み",
       "reading": "ユーシーピー1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "遺伝子の違いを表す用語",
+      "rows": [
+        [
+          "遺伝子多型",
+          "集団で1％以上に見られる配列の違い"
+        ],
+        [
+          "SNP",
+          "1つの塩基の置換"
+        ],
+        [
+          "体質",
+          "遺伝子の違いや生活環境などが関わる"
+        ]
+      ]
     }
   ]
 }

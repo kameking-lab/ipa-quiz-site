@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「グリセロールからのグルコース合成が亢進する」という選択肢です。",
+      "say": "正解は3番。空腹時の肝臓では、グリセロールから糖を作る反応が進みます。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脂肪組織の脂肪分解で生じたグリセロールは、肝臓で糖新生に使われ、グルコースの合成が亢進する。",
+      "say": "3番は、グリセロールから糖を作りやすくなるという内容です。体脂肪の分解で出たグリセロールを、肝臓が糖新生に使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、空腹時は、グルコースマイナス6、ホスファターゼによってグルコースマイナス6、リン酸からグルコースへの変換が進み、グルコースが血中に放出される。抑制されるのではなく亢進する。",
+      "say": "1番は、グルコース6リン酸をブドウ糖に変える反応が抑えられるとしています。空腹時は血液に糖を出すよう、この反応が進みます。",
       "transform_codes": [
         "formula",
         "label"
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、空腹時には、乳酸からピルビン酸を経てグルコースをつくる流れ、コリ回路、が進む。抑制されるのではなく亢進する。",
+      "say": "2番は、乳酸をピルビン酸に変える反応を抑えるとしました。乳酸を糖の材料にするとき、この向きの反応が進みます。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、脂肪酸はベータ酸化でアセチルシーオーエーになるが、ピルビン酸に戻すことはできない。そのため、グルコースの正味の合成材料にはならない。",
+      "say": "4番は、脂肪酸から糖を作るという内容です。脂肪酸の分解で主にできるアセチルシーオーエーは、ブドウ糖へ直接戻せません。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、リシンはケト原性のみのアミノ酸で、糖新生には利用されない。",
+      "say": "5番は、リシンから糖を作るとしました。リシンは糖ではなく、ケトン体などの材料になる側のアミノ酸です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空腹時の肝臓では、血糖を保つためにグリコーゲンの分解と糖新生が活発になる。",
+      "say": "空腹時の肝臓は、糖を蓄えから出すほか、脂肪から出たグリセロールや乳酸などを使って糖を作ります。",
       "transform_codes": []
     }
   ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "グルコース６─リン酸からグルコースへの変換が抑制される。",
       "error_span": "グルコース６─リン酸からグルコースへの変換が抑制される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "乳酸からピルビン酸への変換が抑制される。",
       "error_span": "乳酸からピルビン酸への変換が抑制される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "グリセロールからのグルコース合成が亢進する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂肪酸からのグルコース合成が亢進する。",
       "error_span": "脂肪酸からのグルコース合成が亢進する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -239,6 +239,33 @@
       "literal": "CoA",
       "meaning": "略号・文字・単位の読み",
       "reading": "シーオーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "空腹時に肝臓が糖を補う",
+      "rows": [
+        [
+          "脂肪組織",
+          "脂肪を分解しグリセロールを出す"
+        ],
+        [
+          "肝臓",
+          "グリセロールや乳酸から糖を作る"
+        ],
+        [
+          "血液",
+          "肝臓からブドウ糖を受け取る"
+        ]
+      ]
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ビタミンビー2です。",
+      "say": "正解は3番。体内量の飽和を指標にしたのはビタミンビー2です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビタミンビー2のイーエーアールは、摂取量を増やしたときに尿中排泄量が急増し始める点、すなわち体内量が飽和する摂取量をもとに設定されている。",
+      "say": "3番はビタミンビー2です。摂取量を増やして尿に出る量が急に増える点を調べます。体の中に保てる量が上限に達した目安です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビタミンエーのイーエーアールは、肝臓内のビタミンエー貯蔵量を最小限に維持できる摂取量、体内量の維持、をもとに設定されている。",
+      "say": "1番はビタミンエーです。肝臓に必要最低限のビタミンエーを蓄えておける摂取量が根拠です。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビタミンビー1は2020年版では体内飽和量を根拠としていたが、2025年版では飽和量を満たすという従来の観点に代えて、欠乏、不足を回避するための生化学的指標、赤血球トランスケトラーゼ活性係数、を用いて推定平均必要量が算定された。",
+      "say": "2番はビタミンビー1です。2025年版は不足を避けるため、赤血球の酵素の働きを示す指標を使います。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビタミンビー6のイーエーアールは、血漿中のピリドキサール5'、リン酸、ピーエルピー、濃度を一定値に維持できる摂取量、体内量の維持、をもとに設定されている。",
+      "say": "4番はビタミンビー6です。血液中で活性を持つ形の濃度を、一定以上に保つ量を調べます。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ビタミンシーの推定平均必要量は、2020年版では心臓血管系の疾病予防効果と抗酸化作用の観点から設定されていたが、2025年版では欠乏、不足を回避するために血漿アスコルビン酸濃度を一定に維持できる摂取量として算定されている。体内量の飽和を根拠とするものではありません。",
+      "say": "5番はビタミンシーです。2025年版は不足を防ぐため、血漿中のアスコルビン酸濃度を保つ量を使います。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "推定平均必要量、イーエーアール、の設定根拠の違いを問う問題。",
+      "say": "推定平均必要量は、集団の半数が必要量を満たす推定値です。栄養素によって判断の目安が違います。",
       "transform_codes": [
         "format",
         "label"
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンA",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンB1",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンB6",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンC",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -271,6 +271,37 @@
       "literal": "-",
       "meaning": "語句の区切りまたは対応",
       "reading": "短い区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "推定平均必要量を決めた手がかり",
+      "rows": [
+        [
+          "ビタミンB2",
+          "尿に出る量が急に増える点"
+        ],
+        [
+          "ビタミンB1",
+          "赤血球の酵素の働き"
+        ],
+        [
+          "ビタミンB6・C",
+          "血液中の濃度"
+        ],
+        [
+          "ビタミンA",
+          "肝臓に蓄える最低量"
+        ]
+      ]
     }
   ]
 }

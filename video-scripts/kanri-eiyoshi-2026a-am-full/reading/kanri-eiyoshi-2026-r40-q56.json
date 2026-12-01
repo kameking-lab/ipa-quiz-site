@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、くるみです。",
+      "say": "正解は2番。くるみは、アレルゲンの表示が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、くるみは特定原材料として表示が義務づけられている。",
+      "say": "2番はくるみでした。くるみは特定原材料に含まれるので、対象の食品では表示が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、いくらは特定原材料に準ずるもので、表示が推奨されている品目です。義務ではありません。",
+      "say": "1番はいくらです。表示が勧められる原材料です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ごまは表示が推奨されている品目で、義務ではありません。",
+      "say": "3番はごまです。表示を勧める区分に入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、さばは表示が推奨されている品目で、義務ではありません。",
+      "say": "4番はさばです。アレルギーへの配慮として表示が勧められています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、大豆は表示が推奨されている品目で、義務ではありません。",
+      "say": "5番は大豆です。こちらも義務ではなく、推奨される原材料です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -165,7 +165,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "表示が義務づけられている特定原材料は、えび、かに、くるみ、小麦、そば、卵、乳、落花生の8品目です。",
+      "say": "アレルゲンは、義務表示の特定原材料と、表示が勧められる原材料に分けられます。",
       "transform_codes": []
     }
   ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "いくら",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "くるみ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -209,6 +209,29 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "選択肢のアレルゲン表示",
+      "rows": [
+        [
+          "義務",
+          "くるみ"
+        ],
+        [
+          "推奨",
+          "いくら、ごま、さば、大豆"
+        ]
+      ]
     }
   ]
 }

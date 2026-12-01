@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番「胃全摘により欠乏が引き起こされる」という選択肢です。",
+      "say": "正解は5番。胃を全て切除すると、ビタミンビー12が欠乏しやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、胃全摘により内因子が分泌されなくなるため、ビタミンビー12が吸収できず、体内貯蔵が尽きると欠乏、巨赤芽球性貧血など、が生じる。",
+      "say": "5番は、胃を全て切除すると欠乏が起きるという内容です。内因子を作る胃がなくなると吸収しにくくなり、蓄えを使い切ると貧血などが起きます。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビタミンビー12は分子中にコバルトを含む。鉄ではありません。",
+      "say": "1番は、分子に鉄を含むとしました。中心に含まれる金属はコバルトです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、フラビン酵素の補酵素、エフエーディー、エフエムエヌ、となるのはビタミンビー2です。ビタミンビー12はメチオニン合成酵素などの補酵素として働く。",
+      "say": "2番は、フラビン酵素の補酵素になるという説明です。酵素の働きを助ける物質のうち、フラビンの仲間はビタミンビー2から作られます。",
       "transform_codes": [
         "format",
         "label"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、内因子はビタミンビー12と結合して回腸からの吸収を促進する。吸収を抑制するのではありません。",
+      "say": "3番は、内因子が吸収を抑えるとしました。内因子がビタミンビー12を吸収できる形にして、回腸まで届けます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高ホモシステイン血症は、ホモシステインからメチオニンへの再メチル化に必要なビタミンビー12の欠乏で起こりうる。過剰摂取によるものではありません。",
+      "say": "4番は、取りすぎるとホモシステインが血液に増えるとしました。ビタミンビー12が足りないとホモシステインを別の物質へ変える反応が進みにくくなり、血中で増えることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビタミンビー12、コバラミン、の構造、吸収、欠乏に関する問題。",
+      "say": "胃で作る内因子がビタミンビー12と結びつくと、小腸の終わりにある回腸で吸収できます。",
       "transform_codes": [
         "format",
         "label"
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "分子中に鉄を含む。",
       "error_span": "分子中に鉄を含む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "フラビン酵素の補酵素である。",
       "error_span": "フラビン酵素の補酵素である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "内因子により吸収が抑制される。",
       "error_span": "内因子により吸収が抑制される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "過剰摂取により高ホモシステイン血症になる。",
       "error_span": "過剰摂取により高ホモシステイン血症になる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "胃全摘により欠乏が引き起こされる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -253,6 +253,33 @@
       "literal": "B2",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "ビタミンB12の吸収",
+      "rows": [
+        [
+          "胃",
+          "内因子を作る"
+        ],
+        [
+          "小腸",
+          "内因子とビタミンB12が結合"
+        ],
+        [
+          "回腸",
+          "結合した状態で吸収される"
+        ]
+      ]
     }
   ]
 }
