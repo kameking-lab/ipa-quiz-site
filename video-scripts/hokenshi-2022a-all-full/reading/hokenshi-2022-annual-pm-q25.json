@@ -1,0 +1,364 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "平成30年（2018年）の難病患者に対する医療等に関する法律〈難病法〉による全国の特定医療費（指定難病）医療受給者証発行数の上位5疾病について、年齢別のグラフを示す。",
+    "conditions": [
+      "Aが示す疾患はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "潰瘍性大腸炎"
+      },
+      {
+        "label_official": "2",
+        "text": "後縦靱帯骨化症"
+      },
+      {
+        "label_official": "3",
+        "text": "Crohn〈クローン〉病"
+      },
+      {
+        "label_official": "4",
+        "text": "Parkinson〈パーキンソン〉病"
+      },
+      {
+        "label_official": "5",
+        "text": "全身性エリテマトーデス〈SLE〉"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "Aが示す疾患を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。指定難病の医療受給者証。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平成30年、2018年、の難病患者に対する医療等に関する法律、難病法、による全国の特定医療費、指定難病、医療受給者証発行数の上位5疾病について、年齢別のグラフを示す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーが示す疾患はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は年齢階級で、0歳から9歳の階級から75歳以上までです。縦軸は発行件数です。各年齢の棒は5種類の病気を積み上げています。エーは一番上の点模様の部分です。この帯は20歳代から厚くなり、40歳代で最も厚く、その後は薄くなります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。潰瘍性大腸炎。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。後縦靱帯骨化症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー・アール・オー・エイチ・エヌ、クローン、病。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピー・エー・アール・ケー・アイ・エヌ・エス・オー・エヌ、パーキンソン、病。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。全身性エリテマトーデス、エス・エル・イー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーが示す疾患を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.c12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番の、潰瘍性大腸炎という選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、潰瘍性大腸炎という内容でした。正答。エーの点模様は40歳代付近で厚くなり、公式正答の潰瘍性大腸炎に対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、後縦靱帯骨化症という内容でした。不正答。後縦靱帯骨化症は、図のエーとして指定された区分には対応しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シー・アール・オー・エイチ・エヌ、クローン、病という内容でした。不正答。クローン病も若い年齢層にみられますが、図の点模様を各年齢階級で追った場合のエーには当たりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ピー・エー・アール・ケー・アイ・エヌ・エス・オー・エヌ、パーキンソン、病という内容でした。不正答。75歳以上の棒全体が最も高くても、エーはその棒の上端の薄い区分です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、全身性エリテマトーデス、エス・エル・イー、という内容でした。不正答。この図で問われているのは、エーと同じ模様の区分の年齢別分布です。全身性エリテマトーデスはエーに該当しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "積み上げ棒グラフでは、棒の高さの全体ではなく、各疾病の帯の厚さで件数を比べます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "潰瘍性大腸炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.c13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "後縦靱帯骨化症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25.c14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Crohn〈クローン〉病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.c15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Parkinson〈パーキンソン〉病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25.c16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "全身性エリテマトーデス〈SLE〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.c17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "Crohn",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "シー・アール・オー・エイチ・エヌ"
+    },
+    {
+      "literal": "Parkinson",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "ピー・エー・アール・ケー・アイ・エヌ・エス・オー・エヌ"
+    },
+    {
+      "literal": "SLE",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エス・エル・イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸は年齢階級で、0歳から9歳の階級から75歳以上までです。縦軸は発行件数です。各年齢の棒は5種類の病気を積み上げています。エーは一番上の点模様の部分です。この帯は20歳代から厚くなり、40歳代で最も厚く、その後は薄くなります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/hokenshi/2022-annual-pm/q25.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/questions/hokenshi/2022-annual-pm/q25.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q25.c13",
+      "kind": "compare",
+      "title": "指定難病の医療受給者証",
+      "rows": [
+        [
+          "グラフの構造",
+          "年齢別の件数を積み上げる"
+        ],
+        [
+          "Aの読み方",
+          "棒全体ではなく点模様部分の厚さを見る"
+        ]
+      ]
+    }
+  ]
+}

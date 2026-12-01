@@ -1,0 +1,253 @@
+{
+  "question_id": "hokenshi-2022-annual-am-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03a_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "文部科学省が実施する学校保健統計調査で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "悉皆調査である。"
+      },
+      {
+        "label_official": "2",
+        "text": "毎年10月に行われる。"
+      },
+      {
+        "label_official": "3",
+        "text": "学校で実施する健康診断の結果に基づいている。"
+      },
+      {
+        "label_official": "4",
+        "text": "学校管理下で死亡した児童生徒数が集計されている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "文部科学省が実施する学校保健統計調査で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。学校保健統計調査。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文部科学省が実施する学校保健統計調査で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。悉皆調査である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。毎年10月に行われる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。学校で実施する健康診断の結果に基づいている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。学校管理下で死亡した児童生徒数が集計されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文部科学省が実施する学校保健統計調査で正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番の、学校で実施する健康診断の結果に基づいているという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、学校で実施する健康診断の結果に基づいているという内容でした。学校保健安全法に基づいて学校で実施された健康診断の結果を用い、発育状態や健康状態を調べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、悉皆調査であるという内容でした。全学校・全児童生徒を対象にする悉皆調査ではなく、抽出された学校・対象者について行う標本調査です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、毎年10月に行われるという内容でした。学校の健康診断結果に基づく調査であり、毎年10月という固定時期の説明は適切ではありません。年度の特例もあるため、実施期間は当該年度の要項で確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、学校管理下で死亡した児童生徒数が集計されているという内容でした。調査の対象は児童生徒等の発育・健康状態です。学校管理下の死亡事故を集計する災害統計とは目的・調査事項が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "学校健診の結果を基に、児童生徒の発育や健康を標本から調べます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "学校で実施する健康診断の結果に基づいている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "悉皆調査である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "毎年10月に行われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "学校管理下で死亡した児童生徒数が集計されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.c09",
+      "kind": "compare",
+      "title": "学校保健統計調査",
+      "rows": [
+        [
+          "調査方法",
+          "標本調査"
+        ],
+        [
+          "使う資料",
+          "学校の健康診断の結果"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "question_id": "hokenshi-2022-annual-pm-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03b_01.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "レセプト情報・特定健診等情報データベース〈NDB〉について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3年に1回データが更新される。"
+      },
+      {
+        "label_official": "2",
+        "text": "無作為抽出による標本調査である。"
+      },
+      {
+        "label_official": "3",
+        "text": "研究を目的に収集されたデータである。"
+      },
+      {
+        "label_official": "4",
+        "text": "年間1,000万件程度のデータが蓄積されている。"
+      },
+      {
+        "label_official": "5",
+        "text": "高齢者の医療の確保に関する法律に基づいている。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "レセプト情報・特定健診等情報データベース〈NDB〉について正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。医療・健診情報のデータベース。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "レセプト情報・特定健診等情報データベース、エヌ・ディー・ビー、について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3年に1回データが更新される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。無作為抽出による標本調査である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。研究を目的に収集されたデータである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。年間1000万件程度のデータが蓄積されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。高齢者の医療の確保に関する法律に基づいている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レセプト情報・特定健診等情報データベース、エヌ・ディー・ビー、について正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番の、高齢者の医療の確保に関する法律に基づいているという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、高齢者の医療の確保に関する法律に基づいているという内容でした。正答。高齢者の医療の確保に関する法律がエヌ・ディー・ビーの根拠です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、3年に1回データが更新されるという内容でした。不正答。3年ごとの標本調査で更新する仕組みではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、無作為抽出による標本調査であるという内容でした。不正答。一部の対象者を無作為に選ぶ調査ではなく、レセプト等に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、研究を目的に収集されたデータであるという内容でした。不正答。診療報酬の請求や健診の実施から生じた情報で、研究目的で一から集めるものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、年間1000万件程度のデータが蓄積されているという内容でした。不正答。レセプト等を大規模に蓄積するため、全体を年間1000万件程度とする説明は適切ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医療や健診のデータベースでは、どんな情報を集め、何に利用するための制度かを確認します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "高齢者の医療の確保に関する法律に基づいている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c10"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "3年に1回データが更新される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無作為抽出による標本調査である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q28.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "研究を目的に収集されたデータである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "年間1,000万件程度のデータが蓄積されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.c14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NDB",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エヌ・ディー・ビー"
+    }
+  ]
+}

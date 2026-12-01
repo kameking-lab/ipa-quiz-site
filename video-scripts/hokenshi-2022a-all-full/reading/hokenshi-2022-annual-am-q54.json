@@ -1,0 +1,248 @@
+{
+  "question_id": "hokenshi-2022-annual-am-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "住宅改修の後、保健師が1 年に1 回の家庭訪問を行い3 年が経過した。ある日、妻から「通院治療を続けてきたが、最近、夫がよく転ぶようになり食事中もむせることが多くなりました。病気が悪くなってきているようで不安です」と相談があった。保健師が確認する情報で優先度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "妻の健康状態"
+      },
+      {
+        "label_official": "2",
+        "text": "A さんのADL"
+      },
+      {
+        "label_official": "3",
+        "text": "A さんの世帯の経済状況"
+      },
+      {
+        "label_official": "4",
+        "text": "A さんの最近の食事内容"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "保健師が確認する情報で優先度が高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q54.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。在宅療養中の変化の確認。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅改修の後、保健師が1年に1回の家庭訪問を行い3年が経過した。ある日、妻から通院治療を続けてきたが、最近、夫がよく転ぶようになり食事中もむせることが多くなりました。病気が悪くなってきているようで不安ですと相談があった。保健師が確認する情報で優先度が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。妻の健康状態。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q54.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーさんのエー・ディー・エル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q54.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーさんの世帯の経済状況。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q54.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーさんの最近の食事内容。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q54.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保健師が確認する情報で優先度が高いものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q54.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番の、エーさんのエー・ディー・エルという選択肢です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q54.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーさんのエー・ディー・エルという内容でした。転倒やむせに関係するエーさんの生活機能を優先して確認する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q54.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、妻の健康状態という内容でした。妻の状態も大切だが、今回の変化を把握する優先情報ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q54.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーさんの世帯の経済状況という内容でした。経済状況より、まず現在の生活機能の変化を把握する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q54.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エーさんの最近の食事内容という内容でした。食事内容だけでなく、食べる動作を含むエー・ディー・エルを広く確認する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q54.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食事中のむせなどが増えたときは、生活に関わる変化の内容と程度を具体的に確認します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A さんのADL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q54.c09"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "妻の健康状態",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A さんの世帯の経済状況",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A さんの最近の食事内容",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q54.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "略語・ラベルの文字読み",
+      "reading": "エー・ディー・エル"
+    }
+  ]
+}
