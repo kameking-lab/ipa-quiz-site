@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。灯油は、硫黄分。軽油は、流動点。重油は、動粘度です。",
+      "say": "正解は4番。灯油は硫黄分、軽油は流動点、重油は動粘度の組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "灯油は硫黄分、軽油は低温で流れる性質を表す流動点、重油は動粘度が規定されています。この三つの対応をそろえたのは4番です。",
+      "say": "4番は、燃料ごとに規格で定められた品質を1つずつ選んでいます。灯油の硫黄分は、燃料中の硫黄の量です。軽油の流動点は、寒いときに油が流れるかを判断する温度です。重油の動粘度は、油の流れにくさに関わる値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。灯油の品質項目として動粘度を置く組合せが適切でない。",
+      "say": "1番は、灯油と動粘度の組合せが合いません。動粘度は、この問題の正しい組合せでは重油側にあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。灯油のセタン指数と軽油の煙点を入れ替えており、適切でない。",
+      "say": "2番は、灯油にセタン指数、軽油に煙点を当てています。セタン指数は軽油が着火しやすいかの目安で、煙点は灯油が煙を出しにくいかの目安です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。灯油の水分を品質項目とする組合せが適切でない。",
+      "say": "3番は、軽油にセタン指数を当てる点は合いますが、灯油に水分を当てる点が規格の組合せと合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。灯油の煙点、軽油の動粘度は対応するが、重油の密度を組み合わせる点が適切でない。",
+      "say": "5番は、灯油に煙点、軽油に動粘度を当てる点は合いますが、重油に密度を当てる点が合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "燃料ごとにどの品質項目を測定するかを押さえます。",
+      "say": "品質の規格を問われたら、着火、低温での流れ、油の粘りのどれを測る値かを整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "灯油：セタン指数（セタン価）／軽油：煙点／重油：水分",
       "error_span": "灯油：セタン指数（セタン価）／軽油：煙点／重油：水分",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -257,6 +257,30 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "燃料と品質の組合せ",
+      "rows": [
+        [
+          "灯油",
+          "硫黄分、煙点"
+        ],
+        [
+          "軽油",
+          "流動点、セタン指数"
+        ],
+        [
+          "重油",
+          "動粘度"
+        ]
+      ]
     }
   ]
 }

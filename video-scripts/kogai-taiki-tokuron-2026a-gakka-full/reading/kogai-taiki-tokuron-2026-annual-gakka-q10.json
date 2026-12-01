@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、5番。シーとエイチ結合を含まない水素や一酸化炭素の燃焼で生成するサーマルエヌオーエックスを、特にプロンプトエヌオーエックスと呼ぶです。",
+      "say": "正解は5番。水素などの燃焼で生じるサーマル窒素酸化物を、プロンプト窒素酸化物と呼ぶ、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "プロンプト窒素酸化物は、火炎中で炭化水素から生じる反応性の高い分子などが関わる経路で生成します。炭素と水素の結合を持たない水素や一酸化炭素の燃焼時に生じるサーマル窒素酸化物を、この名で呼ぶという説明が誤りです。",
+      "say": "5番は、水素や一酸化炭素を燃やすときのサーマル窒素酸化物を、プロンプトと呼んでいます。サーマルは、火炎の高温で空気中の窒素と酸素が反応してできるものです。プロンプトは、炭化水素の火炎で生じる反応性の高い成分が関わる別の経路です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。正しい。燃焼時に生じるエヌオーエックスの大部分は通常エヌオーである。",
+      "say": "1番は、燃焼で生じる窒素酸化物の90パーセント以上が通常は一酸化窒素という説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。正しい。燃料窒素は中間生成物を経てエヌオーエックスやエヌ2へ移る。",
+      "say": "2番は、固体燃料の窒素が途中の物質を経て、窒素酸化物か窒素分子になるという説明です。燃料由来の窒素酸化物をフューエル窒素酸化物と呼びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。正しい。燃料中のエヌエイチ3はフューエルエヌオーエックスの供給源となり得る。",
+      "say": "3番は、ガス燃料にアンモニアの形で窒素があると、フューエル窒素酸化物が多く出る場合がある、という説明です。アンモニアの分子には窒素が含まれています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。正しい。ゼットイーエルディーオーブイアイシーエイチ機構は高温でのサーマルエヌオーエックス生成に対応する。",
+      "say": "4番のゼルドビッチ機構は、高温で空気の窒素からサーマル窒素酸化物ができる反応を説明します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "窒素酸化物は、原料となる窒素と、火炎中の反応経路から分類します。",
+      "say": "窒素酸化物は、窒素が空気と燃料のどちらから来たかと、生成に関わる反応で整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "固体燃料中のN 分の多くは，HCN 等の中間生成物を経て，一部がフューエルNOx へ，その他がN2 となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガス燃料に含まれる窒素分の形態がNH3 である場合，多量のフューエルNOx を生成する可能性がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "Zeldovich 機構は，サーマルNOx の生成を説明する反応機構である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -287,6 +287,32 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "term_list",
+      "title": "燃焼でできる窒素酸化物",
+      "rows": [
+        [
+          "サーマル",
+          "高温で空気中の窒素が反応"
+        ],
+        [
+          "フューエル",
+          "燃料に含まれる窒素から生成"
+        ],
+        [
+          "プロンプト",
+          "炭化水素の火炎で生じる成分が関与"
+        ]
+      ]
     }
   ]
 }
